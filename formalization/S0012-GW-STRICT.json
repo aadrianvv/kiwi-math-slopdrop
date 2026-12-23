@@ -393,6 +393,27 @@
       "object_sha256": "8a6bf1027e3137905e71e3e2505cc744babf693d3eb3e9e385775233999936ef",
       "log_sha256": "df172d724a765046a5c66f1f9b8fa96b332381b0f21ae35e573c01e5435e58e1",
       "audit": "'KiwiLean.S0012.marker_survival_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ScheduleFlow",
+      "source_sha256": "95d2913388378219f7ececfa0758b2a1261fe2b64aa18f9647a41c29ecb6ea01",
+      "object_sha256": "eed1efd0bec39df00297c83caa92852e98ef929f27ad99eb6bc2647ecdcfbc94",
+      "log_sha256": "254625b43ebe33fc913636aba123964ee63dd019ebc6967206fcf4a0ad2d33e6",
+      "audit": "'KiwiLean.S0012.Schedule.actualFlow_supported' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.actualFlow_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.actualFlow_legal_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.measurable_actualFlow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/GeometricCost",
+      "source_sha256": "db1e6ba40d56141036da5071bac3b040341233fc1d43c9be163d8aa4968b23d0",
+      "object_sha256": "1958ce3351bbfbf30122fe0886482b0b96c38125a610d26086d15ab026ec5fc5",
+      "log_sha256": "2f73f7b49b2eacf538ce0ea633e673040cc5b5fda993ed3865007b3d494e6e80",
+      "audit": "'KiwiLean.S0012.polynomial_censor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.rate_marker_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/CappedWayLaw",
+      "source_sha256": "9e92c869fb20592ba3c8a6f758990c6876f700ce7c90b5a6dc167426f95472bc",
+      "object_sha256": "ef99e4ba2fc198b061b1dd0bab50bbf72c470386160fe40578b78d02ee84d769",
+      "log_sha256": "464bf77ab8b96804ebb707b5138769a428fe6b87557fdac0a5e214c2b6b79c74",
+      "audit": "'KiwiLean.S0012.actual_capped_survival' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
