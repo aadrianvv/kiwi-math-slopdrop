@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23MaskedCyclicArms
+import KiwiLean.R404.Dec23CoreMaskedArms
 import KiwiLean.R404.Dec23AnnularTransitBundles
 /-! Remove the single Menger defect without union over its location. For
 a ball surrounding the defect, each original disjoint open route must
