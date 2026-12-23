@@ -1,0 +1,23 @@
+{
+  "status": "partial; exact ray metric and true Hausdorff cover/lower-mass bridge, not full theorem",
+  "modules": [
+    {
+      "path": "KiwiLean/S0012/BoundaryMetric.lean",
+      "source_sha256": "4021349559613328c3163b1662f3f3c2bd97808c7f02b8c6e788f4bda6676929",
+      "object_sha256": "c4bdecd50db370cec1e25a25df77866c2b6bcb1331a64c18c98fa2998c2ea097",
+      "axiom_audit": "'KiwiLean.S0012.rayDist_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.rayCylinder_ediam' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.cylinderRadius_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/DimensionCover.lean",
+      "source_sha256": "7de7ffb049a5ab026b6d3da8d09ec09768c32d8c2fdaa424ac8539a380f3b3d0",
+      "object_sha256": "dfcaa65c91a4852c7d42d8c2766ddbcd52116435ca172dbe504a0799722b4f78",
+      "axiom_audit": "'KiwiLean.S0012.hausdorff_frequentCover_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.hausdorff_eventualCover_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.dim_frequentCover_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.dim_eventualCover_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/DimensionLower.lean",
+      "source_sha256": "8e6e7fb7d8a83687a354751fc005f3bb0f41485b2b0196281fbff144f6675b11",
+      "object_sha256": "6fba0250e11d7b49b218c2edb2dfe1579c6937c807404719601fb9b7fc5892e5",
+      "axiom_audit": "'KiwiLean.S0012.raySet_exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.mass_distribution_on_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_dim_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
