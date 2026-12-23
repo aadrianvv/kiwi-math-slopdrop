@@ -2,10 +2,9 @@
 
 Strict native checks, Lean 4.35.0 / mathlib 56a0058; exact source SHA-256 and object SHA-256 below. All are scoped supporting modules, NOT a full ranked closure.
 
-- `KiwiLean.R412.SearchTerminalShareGrowth | 2703d29e107329bd89b56eec80e25105a0a240b886d9463399a09c83b8eac2ba | 04f2d8e7964003fc9fa37ee9b35b7bc5fcecacee6b9fa1053897a38e8bb0bb80 | 3.031`
-- `KiwiLean.R412.SearchTerminalChartGrowth | be3227355ddb17c8204dc07d32c6c108139b4cfc133c336d610b8edf26baf3c9 | 734876922dd0fdf5c8281569f7013c332f985dcd90dd3932ff29c46f276abd9e | 2.413`
-- `KiwiLean.R412.SearchTerminalGuardGrowth | c00c26c0255787ca185bd0d6e04877f597afa1d9eb5a0557ef183e651ec33632 | f2edb5d61e392565748adedf2e911b27dd888f78b3161b5341b710c7d11b4c5e | 2.532`
-- `KiwiLean.R412.SearchMetadataOrdinalMask | e201fec87dba14d18eead03acd8ecbe2fee2e2fb136d02d94a3f9801c2c4979f | ba8eaffe64e13a4d07fdfbcd007e9df375805473a8360a6e450d809214ee5af9 | 3.125`
-- `KiwiLean.R412.SearchMetadataExpandedInput | 39f16c4e7fe8d4ad38fbbc31b215c4f17d1081e8ecfbfb6b1b6eb596e2be79b1 | c18c644bdcfd2121a67ad2fbb63ad3f665544185401bf0c7aa0ed63b1c9da2f3 | 3.421`
+- `KiwiLean.R412.SearchTerminalPageGuard | 671e907771ba815984b132180b3c64e34941f34d123ba7c34ab86574882ab004 | bcf0361fde0a094b7d8d2c20516abc7ad2444975ca22394a58e5d1bb98d32522 | 2.416`
+- `KiwiLean.R412.SearchTerminalPageGuardRead | c5db83bc8d6cdab2bb03d31cbdf7eb660d1d7ba96822249bb7984031f31607e7 | 815b6a7821dc54a8eb6d3bc4b83c06ad29a740e85b784e54e4027e9ebec9f8ba | 3.935`
+- `KiwiLean.R412.SearchTerminalPageOrder | 9d91c2940ff41f275447eca989a20a6a9c1dde9dfb168e26bbeda00dee950c22 | 01dc5e114d0d581adb76a2f4285e7ef5de1317aa57627b1ffabf55a9038bcba6 | 2.834`
+- `KiwiLean.R412.SearchTerminalPageOrderRead | 10110bdefd628c1f269591ebe74a8c3776115c38700712e55c6427c04967ef34 | 6188478efff6f6026f1d5c901d6f03d201b64f90f94952d461302b8e933bb300 | 4.140`
 
-Exact polynomial full guard budget (all input sizes, fixed host chart structure), actual repeated test desk, ordinal tag/forbidden/aux receipts. Full page, whole program and ranking closure remain under work.
+Actual PageMeta physical guard and ordered lanes, independently verified against original mathematical gate and path order from raw static and report-field receipts. Remaining full page join, concrete immutable-page model, and whole program expected-runtime closure are still under work.
