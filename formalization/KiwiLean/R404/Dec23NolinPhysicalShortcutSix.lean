@@ -24,7 +24,7 @@ private theorem fraction_for_six {e Λ : ℝ} (ep : 0<e) (Λn : 0≤Λ) :
 
 theorem shortcut_six_from_measured_window {e C β:ℝ}(ep:0<e)(c0:0≤C)(betap:0<β)
     (S:∀(z:Site)(s t:ℕ),1≤s → s<t → ∀p:Icc (0:ℝ) 1,
-      |(p:ℝ)-(critical:ℝ)|*(t:ℝ)^(3/4:ℝ)≤e →
+      |(p:ℝ)-(critical:ℝ)| *(t:ℝ)^(3/4:ℝ)≤e →
       (siteLaw p).real {ω|AnnularShortcutSixArms ω z s t}≤C*((s:ℝ)/(t:ℝ))^(2+β)):
     ∀ Λ : ℝ, 0≤Λ → ∃ d C β' : ℝ, 0<d ∧ d≤1 ∧ 0≤C ∧ 0<β' ∧ ∀ᶠ R : ℝ in atTop,
       ∀ p : Icc (0:ℝ) 1, |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ)) →
