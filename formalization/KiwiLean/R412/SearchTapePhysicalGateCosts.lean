@@ -25,27 +25,31 @@ local notation "M" => (4096*(C).j)
 local notation "A" => cutBound N (Fintype.card X)
 local notation "K" => (Classical.choose minCost_power)
 local notation "cart" => a.publishedCart p scr M
-theorem physical_gate_cost (rows:List RawLine) (actual:linesView rows=namedView (C).problem (C).order)
+local notation "rowSys" => a.w.printedMatrix a.z.2.key.standardPrint List.mem_finRange a.o
+local notation "visits" => (a.w.listing a.z.2.key.standardPrint List.mem_finRange).visit
+local notation "bank" => a.w.rawTables a.z.2.key.standardWords (Route.candidates a.z.2.key.RawRays) a.o (a.w.listing a.z.2.key.standardPrint List.mem_finRange).column.toEmbedding
+attribute [local irreducible] Shape.PreparedRow.printedMatrix Shape.PreparedRow.listing Shape.PreparedRow.rawTables Shape.rowSteps Shape.ruledAt Shape.siteAt
+theorem physical_gate_cost (rows:List RawLine) (actual:linesView rows=namedView (rowSys) (visits))
     (cap rwid:ℕ) (nz:1≤rwid) (fits:∀v∈rows,v.cells.length≤cap ∧ v.Fits rwid)
-    (sh:SupplySheet X a.z.2.key.Cells (outer m A) M N (C).l (C).steps (2*((C).l+4))) (u:(C).Tape)
-    (U:∀j i z slot ek x,value (sh.clockWord (cart).eq (j,i,some z,slot,ek,x)).1=(((u.1 j) i).1 z slot ek x).val)
-    (V:∀j i slot ek x,value (sh.clockWord (cart).eq (j,i,none,slot,ek,x)).1=(((u.1 j) i).2 slot ek x).val):
+    (sh:SupplySheet X a.z.2.key.Cells (outer m A) M N (C).l (C).steps (2*((C).l+4))) (u:Fin (outer m A)→Kit.Script X M N (C).steps)
+    (U:∀j i z slot ek x,value (sh.clockWord (cart).eq (j,i,some z,slot,ek,x)).1=(((u j) i).1 z slot ek x).val)
+    (V:∀j i slot ek x,value (sh.clockWord (cart).eq (j,i,none,slot,ek,x)).1=(((u j) i).2 slot ek x).val):
     let s:=a.lpWidth rows.length
     let r:=a.cartRate N M s
-    let trial:=(cart).attempt (C).positive (C).bits A rows sh
-    trial.2≤pageGameBill (cart).xs.length (cart).names.length m rows.length cap rwid (C).bits A M N (C).steps sh.clock.length K r r ∧
-    ∀q,trial.1=some (some q)→q.1.ok ∧ (C).problem.feasible q.1.point ∧
+    let trial:=(cart).attempt (C).positive a.w.rawWidth A rows sh
+    trial.2≤pageGameBill (cart).xs.length (cart).names.length m rows.length cap rwid a.w.rawWidth A M N (C).steps sh.clock.length K r r ∧
+    ∀(q:ActiveRecord (TapeStage X M) m),trial.1=some (some q)→q.1.ok ∧ (rowSys).feasible q.1.point ∧
       Coeffs q.1 s ∧ ProducedBy (fun v j=>(cart).play (C).positive sh v j) q:=by
   intro s r trial
   obtain ⟨box,short,cover,dim⟩:=a.true_system p scr
-  obtain ⟨same,table⟩:=physical_names (C).problem (C).order rows actual
-  let P:=occSystem (C).problem (C).order same
-  have region:=occ_region (C).problem (C).order same cover
+  obtain ⟨same,table⟩:=physical_names (rowSys) (visits) rows actual
+  let P:=occSystem (rowSys) (visits) same
+  have region:=occ_region (rowSys) (visits) same cover
   have bx:P.box:=fun y good=>box y ((region.point y).mpr good)
-  have bd:P.bits (C).bits:=fun j=>short _
+  have bd:P.bits a.w.rawWidth:=fun j=>short _
   have lt0:0<A:=by unfold cutBound;omega
-  have Z:=(cart).attempt_limits (C).positive (C).scales (a.publishedCart_topology p scr M) (C).bits A K rows P table
-    bx bd dim lt0 rfl cap rwid nz fits (Classical.choose_spec minCost_power) sh u.1 U V r r
+  have Z:=(cart).attempt_limits (C).positive (bank) (a.publishedCart_topology p scr M) a.w.rawWidth A K rows P table
+    bx bd dim lt0 rfl cap rwid nz fits (Classical.choose_spec minCost_power) sh u U V r r
     (fun v ok _ bounds=>a.true_cart_rates p scr M s v ok bounds)
   refine ⟨Z.1,?_⟩
   intro q hq;obtain ⟨ok,feas,width,tr⟩:=Z.2 q hq
@@ -55,21 +59,21 @@ theorem physical_gate_cost (rows:List RawLine) (actual:linesView rows=namedView 
 point. No user-supplied bound on the table, its denominators, or an ideal
 LP trajectory. The label count is the actual materialized label bank. -/
 theorem physical_kept_table (rows:ℕ)
-    (sh:SupplySheet X a.z.2.key.Cells (outer m A) M N (C).l (C).steps (2*((C).l+4))) (u:(C).Tape)
-    (U:∀j i z slot ek x,value (sh.clockWord (cart).eq (j,i,some z,slot,ek,x)).1=(((u.1 j) i).1 z slot ek x).val)
-    (V:∀j i slot ek x,value (sh.clockWord (cart).eq (j,i,none,slot,ek,x)).1=(((u.1 j) i).2 slot ek x).val)
+    (sh:SupplySheet X a.z.2.key.Cells (outer m A) M N (C).l (C).steps (2*((C).l+4))) (u:Fin (outer m A)→Kit.Script X M N (C).steps)
+    (U:∀j i z slot ek x,value (sh.clockWord (cart).eq (j,i,some z,slot,ek,x)).1=(((u j) i).1 z slot ek x).val)
+    (V:∀j i slot ek x,value (sh.clockWord (cart).eq (j,i,none,slot,ek,x)).1=(((u j) i).2 slot ek x).val)
     (v:TapeRow m) (st:TapeStage X M) (ok:v.ok) (sz:Coeffs v (a.lpWidth rows))
     (live:ProducedBy (fun y j=>(cart).play (C).positive sh y j) (v,some st)):
     let s:=a.lpWidth rows;let r:=a.cartRate N M s
     st.Canonical ∧ ∀x y,(⟨Kit.metricBits (cart).xs.length M N m (cart).names.length (r+s+1)+1,
       oldLookup (cart).xs.length r⟩:QueryCap).Holds (pageRead (cart).eq st.costs x y):=by
   intro s r
-  let Q:=(C).scales.kit M v.point;have H:=a.publishedCart_rows p scr M v ok
+  let Q:=(bank).kit M v.point;have H:=a.publishedCart_rows p scr M v ok
   have R:=a.true_cart_rates p scr M s v ok sz
   have B:=(cart).inputBits_of_rates v Q H r r s R sz
-  have T:=(cart).kept_costs (C).positive v Q H ok B sh u.1 U V st live r R.eq
+  have T:=(cart).kept_costs (C).positive v Q H ok B sh u U V st live r R.eq
   have names:(cart).names.toFinset=Q.labels.labels:=by ext i;simpa only [List.mem_toFinset] using H.names i
-  have num:Q.labels.labels.card=(cart).names.length:=names ▸ List.toFinset_card_of_nodup H.nameOnce
+  have num:Q.labels.labels.card=(cart).names.length:=(congrArg Finset.card names).symm.trans (List.toFinset_card_of_nodup H.nameOnce)
   refine ⟨T.2.1,?_⟩
   intro x y
   have z:=T.2.2 x y;rw [num] at z

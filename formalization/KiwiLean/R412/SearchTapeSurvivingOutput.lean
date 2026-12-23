@@ -31,7 +31,7 @@ theorem ClockCart.kept_costs (p:ClockCart X I m) (hm:0<M) (v:TapeRow m) (Q:Kit X
     ⟨rfl,rfl,H.fields hm sh ok j a z (clockHistory_canonical hm p.root make h u z live') h
       (Nat.le_of_lt_succ hn) _ (U j a) (V j a)⟩
   have bits:=clockHistory_bits Q QB hm p.root p.eq (p.tag M) make (coins j) (N+1) le_rfl id s run F
-  have xlen:p.xs.length=Fintype.card X:=H.xs ▸ H.card
+  have xlen:p.xs.length=Fintype.card X:=(congrArg List.length H.xs).trans H.card
   refine ⟨dim,can,?_⟩
   intro x y
   have C:=(can.read p.eq x y).2 _ (bits.1 x y).within

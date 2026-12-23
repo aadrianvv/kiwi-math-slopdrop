@@ -23,12 +23,14 @@ theorem popField_len (w:ℕ) (u:Word): (popField w u).1.1.length≤w:=by
     | nil=>simp [popField]
     | cons b r=>exact Nat.succ_le_succ (ih r)
 
+omit [Fintype X] [DecidableEq X] in
 theorem SupplySheet.clock_cap {R:ℕ} (sh:SupplySheet X E R M N l T t) (eq:X→X→Bool×ℕ) (k:ℕ)
     (bounds:∀x y,(eq x y).2≤k) (a:ClockAddr X R M N T):
     (sh.clockWord eq a).1.length≤M+5 ∧ (sh.clockWord eq a).2≤clockReadFee sh.clock.length R M N T k:=by
   have H:=sheetWords_fee sh eq (fun _ _=>(false,0)) k 0 0 bounds (fun _ _=>le_rfl)
   exact ⟨popField_len _ _,H.1 a⟩
 
+omit [Fintype X] [DecidableEq X] in
 theorem ClockCart.seen (p:ClockCart X I m) (hm:0<M) {A:ℕ} (sh:SupplySheet X E (outer m A) M N l T t)
     (v:TapeRow m) (j:Fin (outer m A)) (s:TapeStage X M) (H:(p.play hm sh v j).1=some (some s)):
     s.Dim p.xs.length (N+1):=
@@ -68,13 +70,13 @@ theorem ClockCart.attempt_limits (p:ClockCart X I m) (hm:0<M) (B:Tables X I L E 
     let hx:=(B.kit M v.point).labels.labels
     classical
     have labels:p.names.toFinset=hx:=by ext i;simpa only [List.mem_toFinset] using V.names i
-    have count:Q.labels.labels.card=rr:=labels ▸ List.toFinset_card_of_nodup V.nameOnce
+    have count:Q.labels.labels.card=rr:=(congrArg Finset.card labels).symm.trans (List.toFinset_card_of_nodup V.nameOnce)
     have cq:=p.play_fee v Q V common hm okv s w k cm Y sz sh (sh.clock_cap p.eq k Y.eq)
       j (coins j) (clock1 j) (clock2 j)
     rw [count] at cq;refine ⟨cq,?_⟩
     intro z done
     have dim:=p.seen hm sh v j z done
-    have xall:p.xs.length=Fintype.card X:=C.listed ▸ V.card
+    have xall:p.xs.length=Fintype.card X:=(congrArg List.length V.xs).trans V.card
     have nonzero:1≤p.xs.length:=List.length_pos_iff.mpr (by intro emp;have h:=V.cover p.root;rw [emp] at h;contradiction)
     have tk:∀u v,(p.tag M u v).2≤tagRate M k:=bothKeys_fee _ _ ordinalTest_work Y.eq
     have cost:=wordInspect_fee z.tree hm p.eq (p.tag M) V.eq p.baseAt p.extraAt v okv p.xs nonzero N (N+1) s k'

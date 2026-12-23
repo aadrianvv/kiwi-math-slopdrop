@@ -1,7 +1,7 @@
 import KiwiLean.R412.SearchTapeReachedBasis
 import KiwiLean.R412.SearchTapePhysicalPostGame
 import KiwiLean.R412.SearchTapeFeePortals
-import KiwiLean.R412.SearchTapeFeeInputs
+import KiwiLean.R412.SearchTapeChargedGateName
 
 /-! Every cap here is proved for the actually retained point and
 stage on the same flat coin record, even on a false host guess. -/
@@ -37,7 +37,7 @@ theorem trueGateFee (b:CoinField (C).words):
   obtain ⟨first,fresh,_,_⟩:=codeSheet_words C (P).img.points (books).es.data (P).keys.points.2 (books).es.total
     (listing_size _ (P).keys.points.2 (P).keys.points.1) (listing_size _ (books).es.total (books).es.unique) (cart).eq (dev).edge E D b
   have T:=(a.physical_gate_cost p s raw rows a.w.numCols a.rowW (Nat.le_add_right ..) fit
-    (sh b) (a.expectedLottery p s b) first fresh).1
+    (sh b) (a.expectedLottery p s b).1 first fresh).1
   simpa only [chargedGate,layerBudget,lev,bit,mass,cut,tries,yy,len,names,(a.priceWordLengths p s b).1] using T
 
 theorem reachedFees (b:CoinField (C).words)
@@ -57,7 +57,7 @@ theorem reachedFees (b:CoinField (C).words)
   obtain ⟨first,fresh,_,_⟩:=codeSheet_words C (P).img.points (books).es.data (P).keys.points.2 (books).es.total
     (listing_size _ (P).keys.points.2 (P).keys.points.1) (listing_size _ (books).es.total (books).es.unique) (cart).eq (dev).edge E D b
   have T:=(a.reached_report p s raw rows a.w.numCols a.rowW (Nat.le_add_right ..) fit
-    (sh b) (a.expectedLottery p s b) first fresh q live st kept).2
+    (sh b) (a.expectedLottery p s b).1 first fresh q live st kept).2
   simpa only [saveFee,savedDist,savedJoint,savedOld,savedScore,sourcePart,savedAmp,savedLong,
     lev,paint,mass,yy,len,xs,names,es] using T
 #print axioms trueGateFee

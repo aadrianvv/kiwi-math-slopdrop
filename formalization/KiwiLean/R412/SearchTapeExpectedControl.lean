@@ -46,9 +46,9 @@ theorem expected_control (placed:placementBook H a.z.2.key=some p) (bits:Word) (
     (listing_size _ (P).keys.points.2 (P).keys.points.1) (listing_size _ (books).es.total (books).es.unique) (cart).eq (dev).edge L D b
   have h:=a.true_system p scr
   have post (q:ActiveRecord (TapeStage X M) (C).m) (live:lp.1=some (some q)):=by
-    let rr:=a.physical_gate_cost p scr raw actual cap rwid nz fits sh u first fresh
+    let rr:=a.physical_gate_cost p scr raw actual cap rwid nz fits sh u.1 first fresh
     let aux:=a.publishedCart_rows p scr M q.1 ((rr.2 q live).1)
-    let receipts:=fun st e=>(a.reached_report p scr raw actual cap rwid nz fits sh u first fresh q live st e).1
+    let receipts:=fun st e=>(a.reached_report p scr raw actual cap rwid nz fits sh u.1 first fresh q live st e).1
     exact post_page_reads (C).print (C).chart (C).scales (C).aux (C).diagram (C).vertex (ForestMeter.flatAdj bits) (C).includeV
       cart dev (C).positive ordinalTest ordinalTest_true u.2.1 u.2.2 (fun j l i x=>sh.paintWord (cart).eq (j,l,i,x)) paint
       q aux send endDec pack receipts rfl (fun st e rs _=>terminal q.1.point (st.mean (C).positive (cart).eq ((cart).tag M))
