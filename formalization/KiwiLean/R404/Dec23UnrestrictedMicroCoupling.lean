@@ -148,7 +148,7 @@ theorem unrestricted_conditional_disk_arms_power {ι : Type*} [Fintype ι]
   rw [hCond₂] at hΓ₂
   have hMP : MeasurableSet P := by
     change MeasurableSet {w|∀i,OpenBetween w (locatedDisk R (z o) δ) (locatedDisk R (z i) δ)}
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun _=>measurableSet_openBetween _ _
   let Mismatch := (Prod.fst ⁻¹' P) ∆ (Prod.snd ⁻¹' P)
   have hAbs :

@@ -74,11 +74,11 @@ theorem unrestricted_point_comparison {ι : Type*} [Fintype ι]
     exact mem_iInter.mpr fun i => locatedPointArm_increasing R (x i) (z i) b (mem_iInter.mp hw i) he
   have hH : MeasurableSet H := by
     change MeasurableSet {w|∀i,Walk (openSites w) (x o) (x i)}
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun _=>measurableSet_walk (fun a=>(measurableSet_singleton true).preimage (measurable_pi_apply a)) _ _
   have hP : MeasurableSet P := by
     change MeasurableSet {w|∀i,OpenBetween w (locatedDisk R (z o) δ) (locatedDisk R (z i) δ)}
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun _=>measurableSet_openBetween _ _
   have hAm := hA.measurableSet hS
   have hSub : (H ∩ A) ∆ (P ∩ A) ⊆ ⋃ i, A ∩ (anyAnnularTrial (x i) t n)ᶜ := by

@@ -36,6 +36,7 @@ theorem physical_zero_disk_amplitude {ι:Type*}{l:Filter ι}
     calc _=B*(|(v:ℝ)-(critical:ℝ)| *r^(3/4:ℝ)):=by ring
          _≤1:=prod.le
   have E:=ready.scaled_disk_error env K1 (q:=v) le_rfl Rbig le_rfl
+  rw [dist_comm]
   change dist (r^armExponent*euclideanArmProb v r) (r^armExponent*diskProb r)≤_
   rw [Real.dist_eq]
   exact E.trans_eq (by ring)

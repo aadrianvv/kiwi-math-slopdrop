@@ -15,7 +15,7 @@ theorem finite_tag_partition {α ι:Type*}[Fintype ι][Nonempty ι](D:Finset α)
   let near (x:α):Prop:=∃j,P j x
   let E:=D.filter near
   let a (x:α):ι:=if h:near x then Classical.choose h else Classical.ofNonempty
-  have asg (x:α)(h:near x):P (a x) x:=by simp only [a,dif_pos h];exact Classical.choose_spec h
+  have asg (x:α)(h:near x):P (a x) x:=by simp only [a,dite_eq_left h];exact Classical.choose_spec h
   have ff:=far (D.filter fun x=>¬near x) (Finset.filter_subset _ _) (fun x hx j hj=>(Finset.mem_filter.mp hx).2 ⟨j,hj⟩)
   have each (j:ι):∑x∈E.filter (fun x=>a x=j),f x≤C:=by
     apply inner j _ ((Finset.filter_subset _ _).trans (Finset.filter_subset _ _))
@@ -65,8 +65,9 @@ theorem genuine_periodic_pivotal_sum {ι:Type*}[Fintype ι][Nonempty ι]{N s:ℕ
          have pen:(E.card:ℝ)≤(2*(N:ℝ)+1)^2:=by exact_mod_cast raw
          have bound:2*(N:ℝ)+1≤(2*U+1)*(s:ℝ):=by linarith only [comp,s1]
          exact (pen.trans (pow_le_pow_left₀ (by positivity) bound 2)).trans_eq (mul_pow ..)
-       exact far_tag_sum E (by omega:0<s) β0 area k f (fun x hx=>G.far_priced x ((shape _).mp (sub hx)) p v foreign
-         (fun j=>Nat.lt_of_not_ge (w x hx j)) cap fit A1 num)) (by
+       exact far_tag_sum E (by omega:0<s) β0 area k f (fun x hx=>by
+         simpa only [f,β,armExponent,neg_mul] using G.far_priced x ((shape _).mp (sub hx)) p v foreign
+           (fun j=>Nat.lt_of_not_ge (w x hx j)) cap fit A1 num)) (by
        intro j E sub w
        have incl:(E:Set Site)⊆boxAround (u j) (4*s):=by
           intro x hx

@@ -23,7 +23,9 @@ theorem boxed_measurable {ι:Type*}[Countable ι](U:Set Site)(D E:ι→Set Site)
     intro z
     by_cases hz:z∈U
     · change MeasurableSet {w:Config|w z=true ∧ z∈U}
-      simpa only [hz,and_true] using (measurableSet_singleton true).preimage (measurable_pi_apply z)
+      simp only [hz,and_true]
+      change MeasurableSet ((fun w:Config=>w z) ⁻¹' ({true}:Set Bool))
+      exact (measurableSet_singleton true).preimage (measurable_pi_apply z)
     · simp [Set.mem_inter_iff,hz]
   have eq:boxedLinks U D E=⋂i,⋃x:D i,⋃y:E i,{w:Config|Walk (openSites w∩U) x y}:=by
     ext w
