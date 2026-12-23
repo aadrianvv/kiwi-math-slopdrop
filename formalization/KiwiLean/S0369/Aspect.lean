@@ -474,4 +474,408 @@ theorem bigCols_card {N L : ℕ} {c : ℝ} (hc : 0 < c) (B' : Finset (RowB N L))
     nlinarith [hB, hup]
   exact le_of_mul_le_mul_right hkey hLr
 
+/-! ## The unrestricted rectangle sumset and its lower bound -/
+
+/-- The unrestricted sumset of a rectangle of the two sets. -/
+def fullRect {N q HL L : ℕ} (A' : Finset (RowA N q HL)) (B' : Finset (RowB N L)) :
+    Finset (SumSp N) :=
+  ((Finset.univ : Finset (Cell N q HL L)).filter
+      (fun z => rowOf z ∈ A' ∧ colOf z ∈ B')).image cellSum
+
+theorem mem_fullRect {N q HL L : ℕ} {A' : Finset (RowA N q HL)} {B' : Finset (RowB N L)}
+    {s : SumSp N} :
+    s ∈ fullRect A' B' ↔ ∃ (x : Fin N → Fin q) (u : Fin HL) (i : Fin N) (v : Fin L),
+      (x, u) ∈ A' ∧ (i, v) ∈ B' ∧ (addE x i, u.val + v.val) = s := by
+  rw [fullRect, Finset.mem_image]
+  constructor
+  · rintro ⟨z, hz, hzs⟩
+    obtain ⟨-, hcond⟩ := Finset.mem_filter.mp hz
+    obtain ⟨hrow, hcol⟩ := hcond
+    exact ⟨z.1.1, z.2.1, z.1.2, z.2.2, hrow, hcol, hzs⟩
+  · rintro ⟨x, u, i, v, hx, hv, hs⟩
+    exact ⟨((x, i), (u, v)), Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx, hv⟩, hs⟩
+
+theorem card_eq_sum_slice_image {α β : Type} [DecidableEq α] [DecidableEq β]
+    (W : Finset (α × β)) :
+    W.card = ∑ a ∈ W.image Prod.fst, (W.filter (fun w => w.1 = a)).card :=
+  Finset.card_eq_sum_card_fiberwise (fun _ hx => Finset.mem_image_of_mem Prod.fst hx)
+
+theorem fibA_large {N q HL : ℕ} {c : ℝ} {A' : Finset (RowA N q HL)} {x : Fin N → Fin q}
+    (hx : x ∈ bigRows A' c) : c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ) :=
+  mem_bigRows.mp hx
+
+theorem fibA_nonempty {N q HL : ℕ} {c : ℝ} (hc : 0 < c) (hHL : 0 < HL)
+    {A' : Finset (RowA N q HL)} {x : Fin N → Fin q} (hx : x ∈ bigRows A' c) :
+    (fibA A' x).Nonempty := by
+  have hpos : 0 < c / 2 * (HL : ℝ) := by
+    have hHLr : (0 : ℝ) < (HL : ℝ) := by exact_mod_cast hHL
+    nlinarith
+  have hge := fibA_large hx
+  have hcard : 0 < (fibA A' x).card := by
+    have : (0 : ℝ) < ((fibA A' x).card : ℝ) := lt_of_lt_of_le hpos hge
+    exact_mod_cast this
+  exact Finset.card_pos.mp hcard
+
+theorem fibB_nonempty {N L : ℕ} {c : ℝ} (hc : 0 < c) (hL : 0 < L)
+    {B' : Finset (RowB N L)} {i : Fin N} (hi : i ∈ bigCols B' c) :
+    (fibB B' i).Nonempty := by
+  have hpos : 0 < c / 2 * (L : ℝ) := by
+    have hLr : (0 : ℝ) < (L : ℝ) := by exact_mod_cast hL
+    nlinarith
+  have hge := mem_bigCols.mp hi
+  have hcard : 0 < (fibB B' i).card := by
+    have : (0 : ℝ) < ((fibB B' i).card : ℝ) := lt_of_lt_of_le hpos hge
+    exact_mod_cast this
+  exact Finset.card_pos.mp hcard
+
+/-- The slice of the full rectangle sumset over one digit sum has at least `c/2 * HL` points. -/
+theorem slice_lower {N q HL L : ℕ} {c : ℝ} (hc : 0 < c) (hL : 0 < L)
+    {A' : Finset (RowA N q HL)} {B' : Finset (RowB N L)} {x : Fin N → Fin q} {i : Fin N}
+    (hx : x ∈ bigRows A' c) (hi : i ∈ bigCols B' c) :
+    c / 2 * (HL : ℝ)
+      ≤ ((fullRect A' B').filter (fun w => w.1 = addE x i)).card := by
+  have hU := fibA_large hx
+  obtain ⟨v₀, hv₀⟩ := fibB_nonempty hc hL hi
+  have hinj : ∀ u ∈ fibA A' x, ∀ u' ∈ fibA A' x,
+      ((addE x i, u.val + v₀.val) : SumSp N) = (addE x i, u'.val + v₀.val) → u = u' := by
+    intro u _ u' _ h
+    have h2 := congrArg Prod.snd h
+    simp only at h2
+    exact Fin.ext (by omega)
+  have hsub : (fibA A' x).image (fun u => (addE x i, u.val + v₀.val))
+      ⊆ (fullRect A' B').filter (fun w => w.1 = addE x i) := by
+    intro s hs
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hs
+    refine Finset.mem_filter.mpr ⟨?_, rfl⟩
+    exact mem_fullRect.mpr ⟨x, u, i, v₀, mem_fibA.mp hu, mem_fibB.mp hv₀, rfl⟩
+  have hcard : ((fibA A' x).image (fun u => (addE x i, u.val + v₀.val))).card
+      = (fibA A' x).card := Finset.card_image_of_injOn hinj
+  calc c / 2 * (HL : ℝ) ≤ ((fibA A' x).card : ℝ) := hU
+    _ = (((fibA A' x).image (fun u => (addE x i, u.val + v₀.val))).card : ℝ) := by rw [hcard]
+    _ ≤ ((fullRect A' B').filter (fun w => w.1 = addE x i)).card := by
+      exact_mod_cast Finset.card_le_card hsub
+
+theorem fullRect_lower {m q HL L : ℕ} (hq : 2 ≤ q) (hHL : 1 ≤ HL) (hL : 1 ≤ L)
+    {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (A' : Finset (RowA (m + 1 + 1) q HL)) (B' : Finset (RowB (m + 1 + 1) L))
+    (hA : c * ((allA (m + 1 + 1) q HL).card : ℝ) ≤ (A'.card : ℝ))
+    (hB : c * ((allB (m + 1 + 1) L).card : ℝ) ≤ (B'.card : ℝ)) :
+    (c ^ 4 / 512) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ))
+        * ((allA (m + 1 + 1) q HL).card : ℝ)
+      ≤ ((fullRect A' B').card : ℝ) := by
+  classical
+  set P := bigRows A' c with hP
+  set Q := bigCols B' c with hQ
+  have hHLpos : 0 < HL := by omega
+  have hLpos : 0 < L := by omega
+  have hPc : c / 2 * ((q : ℝ) ^ (m + 1 + 1)) ≤ (P.card : ℝ) :=
+    bigRows_card hc0 A' hHLpos hA
+  have hQc : c / 2 * (((m + 1 + 1 : ℕ)) : ℝ) ≤ (Q.card : ℝ) :=
+    bigCols_card hc0 B' hLpos hB
+  have hbase := lower_bound (m := m) (q := q) hq (c := c / 2) (by linarith) (by linarith) P Q hPc hQc
+  set PS := fullSum P Q with hPSdef
+  have hwit : ∀ s ∈ PS, ∃ p ∈ P.product Q, addE p.1 p.2 = s := by
+    intro s hs
+    rw [hPSdef, fullSum, Finset.mem_image] at hs
+    exact hs
+  have hslice : ∀ s ∈ PS, c / 2 * (HL : ℝ)
+      ≤ (((fullRect A' B').filter (fun w => w.1 = s)).card : ℝ) := by
+    intro s hs
+    obtain ⟨p, hp, rfl⟩ := hwit s hs
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hp
+    exact slice_lower hc0 hLpos hp.1 hp.2
+  have hPScard : (PS.card : ℝ) * (c / 2 * (HL : ℝ))
+      ≤ ∑ s ∈ PS, (((fullRect A' B').filter (fun w => w.1 = s)).card : ℝ) := by
+    have hconst : ((PS.card : ℝ) * (c / 2 * (HL : ℝ)))
+        = ∑ s ∈ PS, (c / 2 * (HL : ℝ)) := by
+      rw [Finset.sum_const, nsmul_eq_mul]
+    rw [hconst]
+    exact Finset.sum_le_sum hslice
+  have hPSub : PS ⊆ (fullRect A' B').image Prod.fst := by
+    intro s hs
+    obtain ⟨p, hp, rfl⟩ := hwit s hs
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hp
+    obtain ⟨u₀, hu₀⟩ := fibA_nonempty hc0 hHLpos hp.1
+    obtain ⟨v₀, hv₀⟩ := fibB_nonempty hc0 hLpos hp.2
+    refine Finset.mem_image.mpr ⟨(addE p.1 p.2, u₀.val + v₀.val), ?_, rfl⟩
+    exact mem_fullRect.mpr ⟨p.1, u₀, p.2, v₀, mem_fibA.mp hu₀, mem_fibB.mp hv₀, rfl⟩
+  have hfull : ((fullRect A' B').card : ℝ)
+      = ∑ s ∈ (fullRect A' B').image Prod.fst,
+          (((fullRect A' B').filter (fun w => w.1 = s)).card : ℝ) := by
+    rw [card_eq_sum_slice_image (fullRect A' B')]
+    push_cast
+    ring
+  have hsumle : ∑ s ∈ PS, (((fullRect A' B').filter (fun w => w.1 = s)).card : ℝ)
+      ≤ ((fullRect A' B').card : ℝ) := by
+    rw [hfull]
+    exact Finset.sum_le_sum_of_subset_of_nonneg hPSub (fun s _ _ => by positivity)
+  have hstack : (c / 2 * (HL : ℝ)) * ((c / 2) ^ 3 / 32 * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ))
+      * (q : ℝ) ^ (m + 1 + 1))
+      ≤ ((fullRect A' B').card : ℝ) := by
+    have hHLnn : (0 : ℝ) ≤ c / 2 * (HL : ℝ) := by
+      have : (0 : ℝ) ≤ (HL : ℝ) := by positivity
+      nlinarith
+    have h1 : (c / 2 * (HL : ℝ)) * ((c / 2) ^ 3 / 32 * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ))
+        * (q : ℝ) ^ (m + 1 + 1)) ≤ (c / 2 * (HL : ℝ)) * (PS.card : ℝ) :=
+      mul_le_mul_of_nonneg_left hbase hHLnn
+    have h2 : (c / 2 * (HL : ℝ)) * (PS.card : ℝ) ≤ ((fullRect A' B').card : ℝ) := by
+      have h3 : (c / 2 * (HL : ℝ)) * (PS.card : ℝ)
+          = (PS.card : ℝ) * (c / 2 * (HL : ℝ)) := by ring
+      rw [h3]
+      exact le_trans hPScard hsumle
+    exact le_trans h1 h2
+  have hcardA : ((allA (m + 1 + 1) q HL).card : ℝ) = (q : ℝ) ^ (m + 1 + 1) * (HL : ℝ) := by
+    rw [card_allA]
+    push_cast
+    ring
+  rw [hcardA]
+  have hfin : (c ^ 4 / 512) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ))
+      * ((q : ℝ) ^ (m + 1 + 1) * (HL : ℝ))
+      = (c / 2 * (HL : ℝ)) * ((c / 2) ^ 3 / 32
+        * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)) := by
+    ring
+  rw [hfin]
+  exact hstack
+
+/-! ## Density of the refined graph and the negative answer at a slow aspect ratio -/
+
+theorem density_ge {m q H L : ℕ} (hq : 2 ≤ q) (hH : 1 ≤ H) (hL : 1 ≤ L) {δ : ℝ}
+    (hδ : δ ≤ (1 - 1 / (q : ℝ)) * (1 - 1 / (H : ℝ))) :
+    δ * ((allA (m + 1 + 1) q (H * L)).card : ℝ) * ((allB (m + 1 + 1) L).card : ℝ)
+      ≤ ((edges (m + 1 + 1) q (H * L) L).card : ℝ) := by
+  have hLHL : L ≤ H * L := by
+    have h1 : 1 * L ≤ H * L := Nat.mul_le_mul_right L hH
+    simpa using h1
+  have hcard := card_edges_ge (N := m + 1 + 1) (q := q) (HL := H * L) (L := L) hLHL
+  rw [card_graphPairs_univ (m := m + 1) (q := q) hq] at hcard
+  have hsub : H * L - L = (H - 1) * L := by
+    rw [Nat.sub_mul, Nat.one_mul]
+  rw [hsub] at hcard
+  have hcast : (((m + 1 + 1) * (q - 1) * q ^ (m + 1) * ((H - 1) * L * L) : ℕ) : ℝ)
+      ≤ ((edges (m + 1 + 1) q (H * L) L).card : ℝ) := by
+    exact_mod_cast hcard
+  have hq1 : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast (by omega : 1 ≤ q)
+  have hH1 : (1 : ℝ) ≤ (H : ℝ) := by exact_mod_cast hH
+  have hq0 : (0 : ℝ) < (q : ℝ) := by linarith
+  have hH0 : (0 : ℝ) < (H : ℝ) := by linarith
+  have hkey : δ * ((q : ℝ) * (H : ℝ)) ≤ ((q : ℝ) - 1) * ((H : ℝ) - 1) := by
+    have hexp : (1 - 1 / (q : ℝ)) * (1 - 1 / (H : ℝ))
+        = ((q : ℝ) - 1) / (q : ℝ) * (((H : ℝ) - 1) / (H : ℝ)) := by
+      field_simp
+    rw [hexp] at hδ
+    rw [div_mul_div_comm, le_div_iff₀ (by positivity : (0 : ℝ) < (q : ℝ) * (H : ℝ))] at hδ
+    linarith
+  have hAm : ((allA (m + 1 + 1) q (H * L)).card : ℝ) = (q : ℝ) ^ (m + 1 + 1) * ((H * L : ℕ) : ℝ) := by
+    rw [card_allA]
+    push_cast
+    ring
+  have hBm : ((allB (m + 1 + 1) L).card : ℝ) = ((m + 1 + 1 : ℕ) : ℝ) * (L : ℝ) := by
+    rw [card_allB]
+    push_cast
+    ring
+  rw [hAm, hBm]
+  have hpw : (q : ℝ) ^ (m + 1 + 1) = (q : ℝ) ^ (m + 1) * (q : ℝ) := pow_succ _ _
+  have hMnn : (0 : ℝ) ≤ ((m + 1 + 1 : ℕ) : ℝ) := by positivity
+  have hLnn : (0 : ℝ) ≤ (L : ℝ) := by positivity
+  have hqpow : (0 : ℝ) < (q : ℝ) ^ (m + 1) := pow_pos hq0 _
+  have hqsub : ((q - 1 : ℕ) : ℝ) = (q : ℝ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ q)]
+    norm_num
+  have hHsub : ((H - 1 : ℕ) : ℝ) = (H : ℝ) - 1 := by
+    rw [Nat.cast_sub hH]
+    norm_num
+  push_cast at hcast
+  rw [hqsub, hHsub] at hcast
+  have hLHc : ((H * L : ℕ) : ℝ) = (H : ℝ) * (L : ℝ) := by push_cast; ring
+  rw [hLHc, hpw]
+  have hMcast : ((m + 1 + 1 : ℕ) : ℝ) = ((m : ℝ) + 1 + 1) := by push_cast; ring
+  rw [hMcast]
+  have hmul : δ * (q : ℝ) * (H : ℝ) * ((m : ℝ) + 1 + 1) * (q : ℝ) ^ (m + 1) * (L : ℝ)
+        * (L : ℝ)
+      ≤ ((q : ℝ) - 1) * ((H : ℝ) - 1) * ((m : ℝ) + 1 + 1) * (q : ℝ) ^ (m + 1)
+        * (L : ℝ) * (L : ℝ) := by
+    have hnn : 0 ≤ ((m : ℝ) + 1 + 1) * (q : ℝ) ^ (m + 1) * (L : ℝ) * (L : ℝ) := by
+      positivity
+    have h := mul_le_mul_of_nonneg_right hkey hnn
+    nlinarith [h]
+  nlinarith [hcast, hmul, hMnn, hLnn, hqpow]
+
+theorem prodSum_card_lt_hl {m q H L : ℕ} (hq : 2 ≤ q) (hH : 1 ≤ H) (hL : 1 ≤ L) :
+    (prodSum (m + 1 + 1) q (H * L) L).card < (allA (m + 1 + 1) q (H * L)).card := by
+  have hLHL : L ≤ H * L := by
+    have h1 : 1 * L ≤ H * L := Nat.mul_le_mul_right L hH
+    simpa using h1
+  have hpos : 0 < H * L := Nat.mul_pos (by omega) (by omega)
+  exact prodSum_card_lt hq hL (by omega)
+
+theorem card_allB_le_allA {m q H L : ℕ} (hq : 2 ≤ q) (hH : 1 ≤ H) (_hL : 1 ≤ L) :
+    (allB (m + 1 + 1) L).card ≤ (allA (m + 1 + 1) q (H * L)).card := by
+  rw [card_allB, card_allA]
+  have h1 : m + 1 + 1 ≤ q ^ (m + 1 + 1) := by
+    have h2 : m + 1 + 1 ≤ 2 ^ (m + 1 + 1) := by
+      have h3 : 0 < m + 1 + 1 := by omega
+      exact le_of_lt Nat.lt_two_pow_self
+    exact le_trans h2 (Nat.pow_le_pow_left hq _)
+  calc (m + 1 + 1) * L = (m + 1 + 1) * (1 * L) := by rw [Nat.one_mul]
+    _ ≤ q ^ (m + 1 + 1) * (H * L) := Nat.mul_le_mul h1 (Nat.mul_le_mul_right L hH)
+
+/-- **The negative answer at an arbitrarily slowly unbounded aspect ratio.**  For every `0 < δ < 1`,
+every retention `c ∈ (0,1]`, every proposed constant `C` and every function diverging to infinity,
+there are side lengths and a graph of density at least `δ` whose restricted sumset is strictly smaller
+than `|A|`, for which every rectangle of relative size at least `c` has full sumset larger than
+`C|A|`, and whose aspect ratio is at most the prescribed diverging function of `|B|`. -/
+theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : ℝ) (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (ω : ℕ → ℕ) (hω : ∀ K : ℕ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → K ≤ ω N) :
+    ∃ m q H L : ℕ, 2 ≤ q ∧ 1 ≤ H ∧ 1 ≤ L
+      ∧ δ * ((allA (m + 1 + 1) q (H * L)).card : ℝ) * ((allB (m + 1 + 1) L).card : ℝ)
+          ≤ ((edges (m + 1 + 1) q (H * L) L).card : ℝ)
+      ∧ (prodSum (m + 1 + 1) q (H * L) L).card < (allA (m + 1 + 1) q (H * L)).card
+      ∧ (∀ (A' : Finset (RowA (m + 1 + 1) q (H * L))) (B' : Finset (RowB (m + 1 + 1) L)),
+            c * ((allA (m + 1 + 1) q (H * L)).card : ℝ) ≤ (A'.card : ℝ) →
+            c * ((allB (m + 1 + 1) L).card : ℝ) ≤ (B'.card : ℝ) →
+            C * ((allA (m + 1 + 1) q (H * L)).card : ℝ) < ((fullRect A' B').card : ℝ))
+      ∧ (allA (m + 1 + 1) q (H * L)).card ≤ ω ((allB (m + 1 + 1) L).card) * (allB (m + 1 + 1) L).card
+      ∧ (allB (m + 1 + 1) L).card ≤ (allA (m + 1 + 1) q (H * L)).card := by
+  classical
+  have hδpos : (0 : ℝ) < 1 - δ := by linarith
+  obtain ⟨q, hq⟩ := exists_nat_ge (2 / (1 - δ))
+  obtain ⟨H, hH⟩ := exists_nat_ge ((1 + δ) / (1 - δ))
+  have hq2 : 2 ≤ q := by
+    have h1 : (2 : ℝ) ≤ (q : ℝ) := by
+      have h2 : (2 : ℝ) ≤ 2 / (1 - δ) := by
+        rw [le_div_iff₀ hδpos]
+        nlinarith
+      linarith
+    exact_mod_cast h1
+  have hH1 : 1 ≤ H := by
+    have h1 : (1 : ℝ) ≤ (H : ℝ) := by
+      have h2 : (1 : ℝ) ≤ (1 + δ) / (1 - δ) := by
+        rw [le_div_iff₀ hδpos]
+        linarith
+      linarith
+    exact_mod_cast h1
+  have hq0 : (0 : ℝ) < (q : ℝ) := by
+    have : (0 : ℝ) < 2 := by norm_num
+    have h2 : (2 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq2
+    linarith
+  have hH0 : (0 : ℝ) < (H : ℝ) := by
+    have h2 : (1 : ℝ) ≤ (H : ℝ) := by exact_mod_cast hH1
+    linarith
+  have hδq : 1 - 1 / (q : ℝ) ≥ (1 + δ) / 2 := by
+    have hh : 2 ≤ (q : ℝ) * (1 - δ) := by
+      have h := hq
+      rw [div_le_iff₀ hδpos] at h
+      linarith [h]
+    have h1 : 1 / (q : ℝ) ≤ (1 - δ) / 2 := by
+      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2), div_mul_eq_mul_div, div_le_iff₀ hq0]
+      linarith [hh]
+    linarith
+  have hδH : 1 - 1 / (H : ℝ) ≥ 2 * δ / (1 + δ) := by
+    have hh : (1 + δ) ≤ (H : ℝ) * (1 - δ) := by
+      have h := hH
+      rw [div_le_iff₀ hδpos] at h
+      linarith [h]
+    have hpos1 : (0 : ℝ) < 1 + δ := by linarith
+    have h1 : 1 / (H : ℝ) ≤ (1 - δ) / (1 + δ) := by
+      rw [le_div_iff₀ hpos1, div_mul_eq_mul_div, div_le_iff₀ hH0]
+      linarith [hh]
+    have h2 : 2 * δ / (1 + δ) = 1 - (1 - δ) / (1 + δ) := by
+      field_simp
+      ring
+    rw [h2]
+    linarith
+  have hdens : δ ≤ (1 - 1 / (q : ℝ)) * (1 - 1 / (H : ℝ)) := by
+    have hpos1 : (0 : ℝ) < 1 + δ := by linarith
+    have h1 : (1 + δ) / 2 * (2 * δ / (1 + δ)) = δ := by
+      field_simp
+    have h2 : (0 : ℝ) ≤ 2 * δ / (1 + δ) := by positivity
+    have h3 : (0 : ℝ) ≤ 1 - 1 / (q : ℝ) := by linarith [hδq, hδ0]
+    have h4 := mul_le_mul hδq hδH h2 h3
+    linarith [h1, h4]
+  obtain ⟨m, hm⟩ := exists_nat_ge (512 * C / c ^ 4 * (q : ℝ))
+  have hbig : C < (c ^ 4 / 512) * (1 + (((m + 1 + 1 : ℕ)) : ℝ) / (q : ℝ)) := by
+    have hc4 : (0 : ℝ) < c ^ 4 := by positivity
+    have hq1 : (1 : ℝ) ≤ (q : ℝ) := by
+      have h2 : (2 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq2
+      linarith
+    have hmc : 512 * C / c ^ 4 * (q : ℝ) ≤ ((m : ℝ) + 1 + 1) := by
+      have h1 : 512 * C / c ^ 4 * (q : ℝ) ≤ (m : ℝ) := by
+        have h2 : 512 * C / c ^ 4 * (q : ℝ) ≤ (m : ℝ) := by
+          exact_mod_cast hm
+        exact h2
+      linarith
+    have hstep : 512 * C / c ^ 4 ≤ (((m + 1 + 1 : ℕ)) : ℝ) / (q : ℝ) := by
+      have hcast : (((m + 1 + 1 : ℕ)) : ℝ) = (m : ℝ) + 1 + 1 := by push_cast; ring
+      rw [hcast, le_div_iff₀ hq0]
+      linarith [hmc]
+    have heq : (c ^ 4 / 512) * (512 * C / c ^ 4) = C := by
+      field_simp
+    have hposc : (0 : ℝ) < c ^ 4 / 512 := by positivity
+    have hmono : (c ^ 4 / 512) * (512 * C / c ^ 4)
+        ≤ (c ^ 4 / 512) * (1 + (((m + 1 + 1 : ℕ)) : ℝ) / (q : ℝ)) := by
+      refine mul_le_mul_of_nonneg_left ?_ (le_of_lt hposc)
+      linarith [hstep]
+    have hdiff : (0 : ℝ) < (c ^ 4 / 512) * ((((m + 1 + 1 : ℕ)) : ℝ) / (q : ℝ)) := by
+      have h1 : (0 : ℝ) < (((m + 1 + 1 : ℕ)) : ℝ) := by
+        have h2 : 0 < m + 1 + 1 := by omega
+        exact_mod_cast h2
+      positivity
+    nlinarith [heq, hmono, hdiff]
+  obtain ⟨N₀, hN₀⟩ := hω (q ^ (m + 1 + 1) * H)
+  refine ⟨m, q, H, max 1 N₀, hq2, hH1, le_max_left 1 N₀, ?_, ?_, ?_, ?_, ?_⟩
+  · exact density_ge hq2 hH1 (le_max_left 1 N₀) hdens
+  · exact prodSum_card_lt_hl hq2 hH1 (le_max_left 1 N₀)
+  · intro A' B' hA hB
+    have hbound := fullRect_lower (m := m) (q := q) (HL := H * max 1 N₀) (L := max 1 N₀)
+      hq2 (by
+        have h1 : 0 < H := by omega
+        have h2 : 0 < max 1 N₀ := lt_of_lt_of_le Nat.zero_lt_one (le_max_left 1 N₀)
+        exact Nat.one_le_iff_ne_zero.mpr (Nat.ne_zero_of_lt (Nat.mul_pos h1 h2)))
+      (le_max_left 1 N₀) hc0 hc1 A' B' hA hB
+    have hlt : C * ((allA (m + 1 + 1) q (H * max 1 N₀)).card : ℝ)
+        < (c ^ 4 / 512) * (1 + (((m + 1 + 1 : ℕ)) : ℝ) / (q : ℝ))
+          * ((allA (m + 1 + 1) q (H * max 1 N₀)).card : ℝ) := by
+      have hpos : (0 : ℝ) < ((allA (m + 1 + 1) q (H * max 1 N₀)).card : ℝ) := by
+        rw [card_allA]
+        push_cast
+        positivity
+      nlinarith [hbig, hpos]
+    linarith [hbound, hlt]
+  · show (allA (m + 1 + 1) q (H * max 1 N₀)).card
+      ≤ ω ((allB (m + 1 + 1) (max 1 N₀)).card) * (allB (m + 1 + 1) (max 1 N₀)).card
+    have hge : q ^ (m + 1 + 1) * H ≤ ω ((m + 1 + 1) * max 1 N₀) := by
+      refine hN₀ _ ?_
+      have h1 : (1 : ℕ) ≤ max 1 N₀ := le_max_left 1 N₀
+      calc N₀ ≤ max 1 N₀ := le_max_right 1 N₀
+        _ ≤ (m + 1 + 1) * max 1 N₀ := by
+            have h2 : 1 * max 1 N₀ ≤ (m + 1 + 1) * max 1 N₀ :=
+              Nat.mul_le_mul_right _ (by omega)
+            simp
+    have hcardA : (allA (m + 1 + 1) q (H * max 1 N₀)).card = q ^ (m + 1 + 1) * (H * max 1 N₀) :=
+      card_allA _ _ _
+    have hcardB : (allB (m + 1 + 1) (max 1 N₀)).card = (m + 1 + 1) * max 1 N₀ := card_allB _ _
+    rw [hcardA, hcardB]
+    calc q ^ (m + 1 + 1) * (H * max 1 N₀)
+        = q ^ (m + 1 + 1) * H * max 1 N₀ := by ring
+      _ ≤ ω ((m + 1 + 1) * max 1 N₀) * max 1 N₀ := Nat.mul_le_mul_right _ hge
+      _ ≤ ω ((m + 1 + 1) * max 1 N₀) * ((m + 1 + 1) * max 1 N₀) := by
+          have h1 : (1 : ℕ) ≤ m + 1 + 1 := by omega
+          have h2 : max 1 N₀ ≤ (m + 1 + 1) * max 1 N₀ := by
+            have h3 : 1 * max 1 N₀ ≤ (m + 1 + 1) * max 1 N₀ := Nat.mul_le_mul_right _ h1
+            simp
+          exact Nat.mul_le_mul_left _ h2
+  · exact card_allB_le_allA hq2 hH1 (le_max_left 1 N₀)
+
 end KiwiLean.S0369
+
+#print axioms KiwiLean.S0369.card_allA
+#print axioms KiwiLean.S0369.card_allB
+#print axioms KiwiLean.S0369.card_edges_ge
+#print axioms KiwiLean.S0369.card_prodSum
+#print axioms KiwiLean.S0369.prodSum_card_lt
+#print axioms KiwiLean.S0369.bigRows_card
+#print axioms KiwiLean.S0369.bigCols_card
+#print axioms KiwiLean.S0369.slice_lower
+#print axioms KiwiLean.S0369.fullRect_lower
+#print axioms KiwiLean.S0369.density_ge
+#print axioms KiwiLean.S0369.aspect_ratio_failure

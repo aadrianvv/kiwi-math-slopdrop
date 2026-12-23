@@ -34,9 +34,13 @@ The Lean 4 development is in `formalization/KiwiLean/S0369/`. The main theorem i
 [`KiwiLean.S0369.no_uniform_constants`](../../../formalization/KiwiLean/S0369/Main.lean): for every
 `0 < δ < 1`, every retention `c ∈ (0,1]` and every proposed constant `C`, the digit-box graph is
 `δ`-dense, its restricted sumset is strictly smaller than `|A|` (the `K = 1` case strictly), and every
-rectangle of relative sizes at least `c` has full sumset larger than `C|A|`. The file also checks the
+rectangle of relative sizes at least `c` has full sumset larger than `C|A|`. The same file checks the
 exact edge count `n(q-1)q^{n-1}`, both halves of the minimax `Θ_c(1+εn)` and the Chebyshev step.
-The arbitrarily slowly diverging aspect-ratio refinement of Section 2 is not formalized. Exact scope
-and replay: [`formalization/S0369-SCOPE.md`](../../../formalization/S0369-SCOPE.md) and
-[`formalization/replays/check-s0369.sh`](../../../formalization/replays/check-s0369.sh).
 
+[`KiwiLean.S0369.aspect_ratio_failure`](../../../formalization/KiwiLean/S0369/Aspect.lean) covers
+Section 2 above: for every `0 < δ < 1`, `c ∈ (0,1]`, proposed `C` and every `ω → ∞`, the product of the
+digit example with an interval is `δ`-dense, has `|A +_G B| = (q^N - 1)(HL) < |A|`, gives every
+rectangle of relative sizes at least `c` the full sumset bound `(c⁴/512)(1 + N/q)|A|` uniformly in the
+interval length `L`, and satisfies `|A| ≤ ω(|B|)|B|`. Exact scope and replay:
+[`formalization/S0369-SCOPE.md`](../../../formalization/S0369-SCOPE.md) and
+[`formalization/replays/check-s0369.sh`](../../../formalization/replays/check-s0369.sh).

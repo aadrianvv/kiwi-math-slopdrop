@@ -1,9 +1,10 @@
 # S0369: distinct-summands Balog–Szemerédi counterexample
 
-The Lean theorem [`KiwiLean.S0369.no_uniform_constants`](KiwiLean/S0369/Main.lean) checks the
-ranked negative answer to Tao's question in [Croot–Lev (2007), §4.9](../results/number-theory-and-additive/s0369-tao-distinct-summands-balog-szemeredi/PROOF.md).
+The Lean development has two files and covers the whole ranked scope of
+[Croot–Lev (2007), §4.9](../results/number-theory-and-additive/s0369-tao-distinct-summands-balog-szemeredi/PROOF.md),
+including the negative answer at an arbitrarily slowly unbounded aspect ratio.
 
-## What is checked
+## The digit-box example (`KiwiLean/S0369/Main.lean`)
 
 Work in the digit box `A₀ = {0,…,q-1}^n` with second summand the standard basis `e_1,…,e_n` and the
 graph `G` keeping the pairs `(a, e_i)` whose digit `a_i` is at most `q - 2`.
@@ -31,16 +32,39 @@ graph `G` keeping the pairs `(a, e_i)` whose digit `a_i` is at most `q - 2`.
 - `no_uniform_constants`: for every `0 < δ < 1`, every `c ∈ (0,1]` and every proposed `C` there are
   `m, q` with a `δ`-dense graph whose restricted sumset is strictly smaller than `|A|`, and for which
   **every** rectangle with `|A'| ≥ c|A|`, `|B'| ≥ c|B|` has full sumset larger than `C|A|`.
-  So no constants depending only on `δ` and `K = 1` work.
 
 This covers both halves of the ranked minimax `Θ_c(1 + ε n)`: the lower bound on the example and the
 upper bound for arbitrary triples.
 
-## Not claimed
+## The aspect-ratio refinement (`KiwiLean/S0369/Aspect.lean`)
 
-The arbitrarily slowly diverging aspect-ratio refinement of the sidecar manuscript (the product of
-the digit example with an interval, giving failure even under `m/n ≤ ω(n)`). Its construction and
-fiber argument are not formalized here.
+The product of the digit example with an interval.  For `N = m + 1 + 1`, `H, L ≥ 1`, the first set
+is `A = A₀ × {0,…,HL-1}`, the second `B = B₀ × {0,…,L-1}`, and the graph keeps the pairs whose digit
+is at most `q - 2` whose last coordinates sum to at most `HL - 1`.
+
+- `card_allA`, `card_allB`: `|A| = q^N (HL)` and `|B| = N L`.
+- `lastSmall`, `card_lastSmall`, `card_edges_ge`: the graph has at least
+  `N (q-1) q^(N-1) ((HL - L) L)` edges.
+- `density_ge`: hence `δ |A| |B| ≤ |G|` whenever `δ ≤ (1 - 1/q)(1 - 1/H)`.
+- `prodSum_eq_imageSet`, `card_prodSum`: the restricted sumset is exactly
+  `(A₀ \ {0}) × {0,…,HL-1}`, so `|A +_G B| = (q^N - 1)(HL)`; `prodSum_card_lt` is the strict
+  inequality at `K = 1`.
+- `card_eq_sum_slice`, `fibA`, `fibB`, `card_eq_sum_fibA`: the fibre decomposition of a rectangle
+  over its digit row.
+- `bigRows`, `bigCols`, `bigRows_card`, `bigCols_card`: the rows and indices carrying a fibre of
+  length at least `c/2` of the maximum still have relative size at least `c/2`.
+- `slice_lower`: every slice of the full sumset over a digit sum in `P + Q` has at least `c/2 (HL)`
+  points, because the last coordinates contain a translate of a large fibre.
+- `fullRect_lower`: for every rectangle with `|A'| ≥ c|A|`, `|B'| ≥ c|B|`,
+  `(c^4/512)(1 + N/q) |A| ≤ |A' + B'|`, uniformly in `L`.  This is `≫_c (1 + N/q)|A|` in the
+  manuscript's notation.
+- `card_allB_le_allA`: the aspect ratio obeys `|B| ≤ |A|`.
+- `aspect_ratio_failure`: for every `0 < δ < 1`, every `c ∈ (0,1]`, every proposed `C` and every
+  function `ω` diverging to infinity there are `m, q, H, L` such that the graph is `δ`-dense, its
+  restricted sumset is strictly smaller than `|A|`, every rectangle of relative sizes at least `c`
+  has full sumset larger than `C|A|`, and `|A| ≤ ω(|B|) |B|`.  Since `|A|/|B| = q^N H/N` does not
+  depend on `L` while `|B| = N L` grows, this is failure at an arbitrarily slowly unbounded aspect
+  ratio.
 
 ## Replay
 

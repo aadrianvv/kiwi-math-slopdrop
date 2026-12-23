@@ -819,7 +819,13 @@ and proposed constant `C` there is a `δ`-dense digit-box graph whose restricted
 smaller than `|A|` and for which *every* rectangle of relative sizes at least `c` has full sumset
 larger than `C|A|`. The formalization also checks both halves of the minimax `Θ_c(1+εn)` — the
 Chebyshev lower bound `(c³/32)(1+εn)qⁿ` and the inclusion–exclusion upper bound `(1+εn)qⁿ` — and the
-exact edge count. The aspect-ratio refinement is not formalized. See the
+exact edge count.
+
+[The aspect-ratio refinement](KiwiLean/S0369/Aspect.lean) multiplies the example by an interval. The
+edge density stays at least `δ`, the restricted sumset stays `(A₀∖{0}) × {0,…,HL-1}`, and every
+rectangle of relative sizes at least `c` has full sumset at least `(c⁴/512)(1+N/q)|A|`, uniformly in
+the interval length. The aspect ratio `|A|/|B| = q^N H/N` is independent of the interval length while
+`|B|` grows, so the failure persists under `|A|/|B| ≤ ω(|B|)` for every `ω → ∞`. See the
 [strict replay script](replays/check-s0369.sh).
 
 ## S0141: Lassak's simplex-cycle inequality
