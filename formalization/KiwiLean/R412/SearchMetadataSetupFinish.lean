@@ -7,6 +7,7 @@ with the fixed verifier's placement. It accepts different dependent
 placement witnesses at this interface and never casts one into the
 other during execution. The pre-input shelf read proves agreement. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 6144
 set_option maxHeartbeats 450000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter

@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchMetadataPublishedCart
 import KiwiLean.R412.SearchMetadataClockPort
 import KiwiLean.R412.SearchMetadataClockBoardRead
 import KiwiLean.R412.SearchMetadataPublicClock
@@ -16,10 +17,6 @@ variable {h k:ℕ} (a:PriceCase h k) {V E:Type} [Fintype V] [Fintype E] {H:Diagr
 set_option quotPrecheck false
 local notation "S" => (a.currentImage p scr).1
 local notation "K" => a.pageKeys p scr
-def publishedCart (M:ℕ):=
-  let F:=a.pageDims p scr;(S).cartAt K a.o M F.1 F.2.1 F.2.2
-theorem publishedCart_public (M:ℕ): HEq (a.publishedCart p scr M) ((S).cellCart K a.o M):=
-  (S).cartAt_public K a.o M _ _ _
 variable [Nonempty a.z.2.key.Cells]
 local notation "T" => (a.w.toCode p scr a.o List.mem_finRange).scales
 theorem publishedCart_rows (M:ℕ) (y:TapeRow a.w.numCols) (ok:y.ok) :

@@ -14,7 +14,7 @@ theorem rawRail_original [Nonempty b.Cells] (p:Placement H b) (scr:b.Script) (o:
     let C:=w.toCode p scr o hx
     w.feed e x=C.chart.raw e x ∧ b.rowSteps g c D w.tag e=C.n e ∧
     w.rowMark ⟨e,j⟩=C.scales.site e j ∧
-    (b.rowRuler g xs c D w.tag e).sites (Fin.last _)=C.scales.right e ∧
+    w.rowMark ⟨e,Fin.last (b.rowSteps g c D w.tag e)⟩=C.scales.right e ∧
     (.inr (b.ruledFrom e): b.Points (X:=X))=C.scales.left e := ⟨w.rawFeed_eq p scr o hx e x,w.rawRank_eq p scr o hx e,w.rawSite_eq p scr o hx e j,
       w.rawRight_eq p scr o hx e,w.rawLeft_eq p scr o hx e⟩
 #print axioms rawRail_original

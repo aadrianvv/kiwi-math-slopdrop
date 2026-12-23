@@ -4,6 +4,7 @@ import KiwiLean.R412.SearchTapeFaceInterface
 The auxiliary finite maxima in Prop are only used to infer validity;
 time bounds use the independent explicit query circuits. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 3072
 set_option maxHeartbeats 450000
 namespace KiwiLean.R412.Routing.Diagram.Search.BoardMeter

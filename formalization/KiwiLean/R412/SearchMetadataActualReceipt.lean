@@ -1,6 +1,6 @@
 import KiwiLean.R412.SearchMetadataSubmittedReports
 import KiwiLean.R412.SearchTapeSenderPresent
-import KiwiLean.R412.SearchTapeExpectedControl
+import KiwiLean.R412.SearchTapeExpectedReceipt
 import KiwiLean.R412.SearchTerminalPageJoin
 import KiwiLean.R412.SearchTerminalExtraRead
 /-! Full guarded physical proposal semantics on a real host-admitted

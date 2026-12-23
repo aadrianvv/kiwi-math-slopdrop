@@ -32,7 +32,11 @@ attribute [local irreducible] rowAxis Shape.rowSteps Shape.ruledAt Shape.siteAt 
   have P:=savedFraction_exact rows o z t base w tag k e x
   have N:=savedCount_exact rows o z t base w tag k e
   have S:=savedSite_exact rows o z t base w tag k (⟨e,j⟩:w.Pins)
-  have R:=savedRight_exact rows o z t base w tag k e
+  have R:(savedRight (buildAxisRows rows o z t base k).1 (.inl o) k e).1=
+      w.rowMark ⟨e,Fin.last (z.2.key.rowSteps (edgeVal (rowEdge rows)) (clues o z.2) z.1.val w.tag e)⟩:=by
+    change (savedSite _ _ _ _ (savedCount _ _ _).1).1=_
+    rw [savedCount_exact rows o z t base w tag]
+    exact savedSite_exact rows o z t base w tag k ⟨e,Fin.last _⟩
   have L:=(z.2.key.endpoint_reads o k e).1
   exact ⟨P.trans B.1,N.trans B.2.1,S.trans B.2.2.1,R.trans B.2.2.2.1,L.trans B.2.2.2.2⟩
 #print axioms snapshot_rail

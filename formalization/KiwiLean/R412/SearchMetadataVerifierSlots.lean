@@ -3,6 +3,7 @@ import KiwiLean.R412.SearchMetadataVerifierBooks
 and fresh names. A node is either looked up in the variable source list
 or copies a pre-encoded fresh ordinal. No arbitrary host equality test. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 6144
 set_option maxHeartbeats 440000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter

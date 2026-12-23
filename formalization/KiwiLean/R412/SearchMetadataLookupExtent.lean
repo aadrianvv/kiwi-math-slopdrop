@@ -45,13 +45,19 @@ theorem lookupFees [Nonempty b.Cells] (K:s.Keys) (t:ℕ) (Q:s.LookupExtent d t):
   let e:=d.es.equiv.symm (Classical.choice (inferInstance : Nonempty b.Cells))
   have X:=getLE Q.x Q.k;have E:=getLE Q.e Q.k;have I:=getLE Q.i Q.k
   let P:=(3*t+4)*(t+1)+7;let L:=1+t*(t+6)+4
-  have flag {n:ℕ} (N:n≤t): (3*n+1)*(s.width+1)+4≤P:=by dsimp only [P];gcongr <;> omega
+  have flag {n:ℕ} (N:n≤t): (3*n+1)*(s.width+1)+4≤P:=by
+    dsimp only [P]
+    exact Nat.add_le_add (Nat.mul_le_mul (by omega : 3*n+1≤3*t+4) (Nat.add_le_add_right Q.k 1)) (by decide)
   have F {n:ℕ} (N:n≤t):(3*n+1)*(s.width+1)+3≤P:=by have J:=flag N;omega
   have cap:=nearCaps t
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · intro x
     have H:=(s.chartWire_fees d e x).1
-    have S:(3*s.tags.length+1+2)*(s.width+1)≤P:=by dsimp only [P];have J:=Q.tags;have D:=Q.k;gcongr <;> omega
+    have S:(3*s.tags.length+1+2)*(s.width+1)≤P:=by
+      dsimp only [P]
+      have J:=Q.tags
+      have A:3*s.tags.length+1+2≤3*t+4:=by omega
+      exact (Nat.mul_le_mul A (Nat.add_le_add_right Q.k 1)).trans (Nat.le_add_right _ 7)
     exact (by have W:=Q.k;omega : _≤fetchFee t t+P+4+t+4).trans cap.1
   · intro e x;exact ((s.chartWire_fees d e x).2.1.trans
       (Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add X E) (F Q.frozen)) 4)).trans cap.2.1

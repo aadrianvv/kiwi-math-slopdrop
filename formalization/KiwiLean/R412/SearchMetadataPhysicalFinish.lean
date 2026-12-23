@@ -4,6 +4,7 @@ import KiwiLean.R412.SearchTerminalCarrierBlueprint
 one which never admits a winning run. Source names and split/fresh edge
 names use the physical listings' own bijections. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 6144
 set_option maxHeartbeats 450000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter

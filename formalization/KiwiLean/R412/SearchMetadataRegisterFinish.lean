@@ -4,6 +4,7 @@ import KiwiLean.R412.SearchMetadataWireCount
 casts erase; the range generator takes the measured length itself.
 The source input cardinal n is the original explicit integer argument. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 6144
 set_option maxHeartbeats 420000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter

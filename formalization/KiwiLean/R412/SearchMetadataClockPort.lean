@@ -8,6 +8,7 @@ The source equality test locates both physical names and compares their
 ordinals. The profile uses paid live selected strips; the mask uses the
 raw signed-LP distances, not the normalized pseudometric. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 650000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot
