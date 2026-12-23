@@ -792,6 +792,48 @@
       "object_sha256": "33153c4adb939e21d650021a9c9e0c010503f2e0f33d1fb58f81a06e3f683f2d",
       "log_sha256": "916fb18fb8f0f4cca0ba337dd0ae79623068c2b09804c29e0d9b7c4c6584320a",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.headers_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawHeader_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageFields",
+      "source_sha256": "b2ff35ac361e25465e5fcf19b5c38e0f3ee0543aa2543078f5680854d8daf62e",
+      "object_sha256": "84dcba514c7e82e668325b490a52421a5b95656597946f690d06d29fe06a23f8",
+      "log_sha256": "d0e9b22b0935b6991f4f92e775e99994fbb58d31d501d1961f80cf065657d6a2",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageNumeric",
+      "source_sha256": "346449ad3a46adc8cb7690dd7bd4d2929cf062647ac3550710d4dfb1c3042281",
+      "object_sha256": "52979486b930d3118a2e9ff182152288ef1725558d7045de6fbd0ccaf7e0483c",
+      "log_sha256": "7623474d742551cd9f8cb6d8ed6a2c2296346c685db602f1913f3418f46fb22d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_numeric' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPayload",
+      "source_sha256": "982815fcb02fc077d3d49d6d7e27a764e2183e0bcb32691299f2a894cd76c65c",
+      "object_sha256": "3ab105b669db55ba9be1598be9714d525f1b2bca90e153ced8b9fcfa7271ea7c",
+      "log_sha256": "8c87297515c3e0cb51d2d57af6a29c481de4fcf1a2c76106e31f25f83f46fbaa",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.payloadFor_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.all_payloads_priced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPutOriginal",
+      "source_sha256": "eaf93641b2032c41696d93a568c12f1fef8a0e91b11d588ce43412d4c1e2d3b1",
+      "object_sha256": "2e6591caccdab288c7f867fae26771092b7c992b3ae11c526b45c4e14cd6e10f",
+      "log_sha256": "e7cb334aba9f0a15b302451dbac89d5053b6c7593a5277cbdd6a6fa3ab1aab39",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_original_page' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalPage",
+      "source_sha256": "96ead51f9a0dbc07195cb2a07130b4719793ffcb311ac98339b9e752d2604408",
+      "object_sha256": "0eb949195bbe1cdafa9b78d934592ff603669ec1632bd03eb54be85a6a37d8ae",
+      "log_sha256": "cb3af3acd47fe74f3a128d19fd777974d19ccd70ef571b3fb418d82e175e3727",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.expected_original' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_list_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_plan_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_constant_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalFees",
+      "source_sha256": "2558f3e5fa765ca80acfae924caea91508ebb5c5cecfa7978668850e29cc8cd9",
+      "object_sha256": "c2a377968bc9b3730b706bf41715abe7055d1bf48f1494c3b56a6f89aedbe5cb",
+      "log_sha256": "8498b066531c66853b0bacc5e156927125b5b307d1b6739e28bceb341b9e1440",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalActiveFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalPointFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.planPortFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
