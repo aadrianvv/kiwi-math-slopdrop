@@ -23,9 +23,9 @@ Context: with a = te^{−t} and T(w) = e^{aw}, Tⁿ(0) = e^t(1 + φ_tⁿ(−1)).
 | Question | Answer |
 |---|---|
 | (ii) Uniformly bounded by some constant | **Yes**, constant 10.82, all n, all degrees (Theorem 1) |
-| (i) Bounded by 1, n ≤ @N@, all degrees | **Yes**, computer-assisted; equality only at tⁿ (Theorem 2) |
+| (i) Bounded by 1, n ≤ 400, all degrees | **Yes**, computer-assisted; equality only at tⁿ (Theorem 2) |
 | (i) Bounded by 1, every n, degrees k ≤ 2n | **Yes**, small computation; equality only at tⁿ (Theorem 4) |
-| (i) Bounded by 1, n > @N@ and k > 2n | **Open** |
+| (i) Bounded by 1, n > 400 and k > 2n | **Open** |
 
 No counterexample was found, and the numerics strongly suggest that the answer is yes.
 

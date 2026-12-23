@@ -1,0 +1,4 @@
+(4.b) d=1 rank A=1 |s0|<=.9: min over (P,s0,A) of max over sampled admissible u of sigma_min = 0.04312
+(4.b) d=2 rank A=2 |s0|<=.9: min over (P,s0,A) of max over sampled admissible u of sigma_min = 0.02092
+(4.b) d=2 rank A=1 |s0|<=.9: min over (P,s0,A) of max over sampled admissible u of sigma_min = 0.01183
+DONE

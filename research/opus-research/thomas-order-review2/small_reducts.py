@@ -58,16 +58,17 @@ if lab==2:
     gens.append((2,swp([((0,0,.25),(1,0,.5))]),None)); gens.append((2,swp([((0,0,.25),(1,0,.25))]),None))
     gens.append((2,swp([((0,0,.25),(0,0,.5)),((1,0,.25),(1,0,.5))]),None))
 if A: gens.append((2,swp([(('a',),(0,0,.5))]),None))
-def exch(l,r):                           # (Q,a): exchanges Q_l + a (closed up to a circle at a) with Q_(1-l); r: reversed on the way back
+def exch(l,r):                           # (Q,a): exchanges Q_l + a (closed up to a circle at a) with Q_(1-l); r&1: reversed on the way back, r&2: on the way there
     k=1-l
     def f(p):
         if p==('a',): return (k,0,.5)
         L,s,x=p
-        if L==k: return (l,1-s,1-x) if r else (l,s,x)
+        if L==k: return (l,1-s,1-x) if r&1 else (l,s,x)
+        if r&2: s,x=1-s,1-x
         if s==0: return (k,0,.5+x/2)
         return (k,1,2*x) if x<.5 else (k,0,x-.5)
     return f
-if case=="(Q,a)": gens+=[(3,exch(l,r),None) for l in (0,1) for r in (0,1)]
+if case=="(Q,a)": gens+=[(3,exch(l,r),None) for l in (0,1) for r in range(4)]
 perms=list(itertools.permutations(range(n)))
 def allp(t): return [tuple(t[i] for i in p) for p in perms]
 sp=[k/32 for k in (4,5,6,8,10,11,12,16,20,24,28)]             # .25 and .5 with three points in every gap

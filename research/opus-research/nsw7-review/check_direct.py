@@ -104,15 +104,10 @@ if __name__=="__main__":
                 p=1.234; h=2e-3; a,u,v=[o.q(x,dl*tot) for x in(p,p+h,p-h)]; d=(u+v-2*np.cos(h)*a)/(2*(1-np.cos(h)))/a; f=o.curv(p,a)
                 print("%-12s beta=%.2f delta=%-6g min normalised 2nd difference %+.5f | (q+q'')/q: difference %.5f formula(3) %.5f"%(nm,b,dl,mn,d,f),flush=True)
     print("WORST second difference over all symmetric convex cases: %.3e"%worst)
-    # control: same code, non-symmetric convex g (even() dropped)
-    bad=9
-    for _ in range(12):
-        n=4; L=[(rng.uniform(.1,1),*(rng.normal(size=2)*10**rng.uniform(-.5,.7))) for _ in range(n)]
-        A=np.array(L)[:,1:]; ang=np.sort(np.arctan2(A[:,1],A[:,0])); gap=np.diff(np.r_[ang,ang[0]+2*np.pi]).max()
-        if gap>2.9: continue
-        o=G(L,2.5); tot=o.tail(0.,0.)+o.tail(np.pi,0.)
-        for p in np.linspace(0,2*np.pi,12,endpoint=False):
-            try: a,u,v=[o.q(x,.2*tot) for x in(p,p+.2,p-.2)]
-            except Exception: continue
-            bad=min(bad,(u+v-2*np.cos(.2)*a)/(2*(1-np.cos(.2)))/a)
-    print("CONTROL without central symmetry (beta=2.5, delta=.2): min second difference %.4f"%bad)
+    # control: same code, non-symmetric convex g=1+gauge of a triangle containing 0
+    bad=9; o=G([(1,1,0),(1,-.5,.9),(1,-.5,-.9)],2.5); tot=o.tail(0.,0.)+o.tail(np.pi,0.)
+    for dl in(.2,.35):
+        for p in np.linspace(0,2*np.pi,24,endpoint=False):
+            if min(o.tail(x,0.) for x in(p,p+.2,p-.2))<=dl*tot: continue      # q would be <=0; skip
+            a,u,v=[o.q(x,dl*tot) for x in(p,p+.2,p-.2)]; bad=min(bad,(u+v-2*np.cos(.2)*a)/(2*(1-np.cos(.2)))/a)
+    print("CONTROL without central symmetry (triangle, beta=2.5): min second difference %.4f"%bad)

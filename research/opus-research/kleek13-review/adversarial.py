@@ -45,30 +45,4 @@ for _ in range(20000):
     assert t<=1+1e-12
     b=(1+t)/2*Y(u,z,s)+(1-t)/2*Y(u,-z,s); bad=max(bad,np.linalg.norm((b1-b)@d))
 print("Lemma 3(i): worst visibility defect from V_s = %.1e"%bad,flush=True); assert bad<1e-12
-# --- (4.b): try to choose (P,s0,A) so that EVERY sampled admissible u has a in P with Aa=K_u Pi_u a.
-def score(x,d,smax=.9,rank=None):
-    if d==1: a=nz(x[:3]); P=a[:,None]
-    else: P,_=np.linalg.qr(x[:6].reshape(3,2))
-    N=np.linalg.svd(P.T)[2][d:].T                      # basis of P-perp
-    s0=N@x[6:6+N.shape[1]]; r=np.linalg.norm(s0); s0=s0*(smax*np.tanh(r)/(r+1e-15))
-    A=x[8:8+6*d].reshape(6,d)
-    if rank==1: A=np.outer(x[8:14],nz(x[14:16]))
-    out=[]
-    for th in range(9 if d==2 else 8):
-        base=N[:,0] if N.shape[1]==1 else np.cos(th*np.pi/4)*N[:,0]+np.sin(th*np.pi/4)*N[:,1]
-        for ph in (0,.05,.15,.3,.6):
-            for sg in ((0,) if d==1 else (0,1,2,3,4)):
-                dirp=P[:,0] if d==1 else P@np.array([np.cos(sg*2*np.pi/5),np.sin(sg*2*np.pi/5)])
-                u=np.cos(ph)*base+np.sin(ph)*dirp; g=P.T@w(u,s0)
-                xi=np.linalg.pinv(A.T,rcond=1e-9)@g
-                if np.linalg.norm(A.T@xi-g)>1e-9 or np.linalg.norm(xi)>=1: continue
-                out.append(np.linalg.svd(A-Kmat(u,s0)@(np.eye(3)-np.outer(u,u))@P,compute_uv=False)[-1])
-        if d==2: break
-    return max(out)
-for d,rk,n in ((1,None,8+6),(2,None,8+12),(2,1,16)):
-    best=9
-    for k in range(40):
-        x0=rng.normal(size=n); x0[8:]*=rng.choice([.1,.5,1])
-        r=minimize(score,x0,args=(d,.9,rk),method='Nelder-Mead',options=dict(maxiter=1500,maxfev=1500)); best=min(best,r.fun)
-    print("(4.b) d=%d rank=%s |s0|<=.9: min over A of max over admissible u of sigma_min = %.5f (must be > 0)"%(d,rk,best),flush=True); assert best>1e-6
 print("DONE")

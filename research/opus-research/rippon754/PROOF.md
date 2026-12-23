@@ -1,4 +1,4 @@
-**Verdict: Problem 7.54 PARTIALLY answered.** The coefficients *are* uniformly bounded by an absolute constant (proved here, constant 10.82, all n, all degrees). The bound 1, which is what the problem literally asks, is proved here only for n ≤ @N@ (all degrees; computer-assisted) and, for every n, for the coefficients of t^k with k ≤ 2n. For n > @N@ and k > 2n it remains open.
+**Verdict: Problem 7.54 PARTIALLY answered.** The coefficients *are* uniformly bounded by an absolute constant (proved here, constant 10.82, all n, all degrees). The bound 1, which is what the problem literally asks, is proved here only for n ≤ 400 (all degrees; computer-assisted) and, for every n, for the coefficients of t^k with k ≤ 2n. For n > 400 and k > 2n it remains open.
 
 *AI-generated research draft. Not peer reviewed.*
 
@@ -19,7 +19,7 @@ For a function u on |t| = ρ let M_ρ[u] be its mean with respect to dθ/2π, an
 
 **Theorem 1.** |a_{n,k}| < 10.82 for all n ≥ 1 and k ≥ 0.
 
-**Theorem 2** (computer-assisted)**.** For 1 ≤ n ≤ @N@: a_{n,n} = −1, and |a_{n,k}| < 1 for every k ≠ n.
+**Theorem 2** (computer-assisted)**.** For 1 ≤ n ≤ 400: a_{n,n} = −1, and |a_{n,k}| < 1 for every k ≠ n.
 
 **Proposition 3.** (a) a_{n,k} = 0 for k < n and a_{n,n} = −1 for every n; so "bounded by 1" has to include equality and no constant below 1 is possible.
 (b) There are rationals h_0 = 1, h_1 = −1/2, h_2 = −1/3, h_3 = −1/24, … with a_{n,n+m} = −h_m whenever 0 ≤ m ≤ n.
@@ -27,9 +27,9 @@ For a function u on |t| = ρ let M_ρ[u] be its mean with respect to dθ/2π, an
 
 **Theorem 4** (one small computation)**.** |h_m| < 0.77 for all m ≥ 1. Hence |a_{n,k}| < 1 for **every** n ≥ 1 and all n < k ≤ 2n.
 
-So what is left open is exactly the range n > @N@, k > 2n.
+So what is left open is exactly the range n > 400, k > 2n.
 
-**Not claimed.** The bound 1 for n > @N@ and k > 2n is not claimed, not even for all sufficiently large n. The constant 10.82 is not claimed to be near optimal. Theorems 2 and 4 depend on floating-point ball-arithmetic programs and on the stated accuracy of the C library functions; Theorem 1 and Proposition 3 use no computation beyond evaluating one logarithm.
+**Not claimed.** The bound 1 for n > 400 and k > 2n is not claimed, not even for all sufficiently large n. The constant 10.82 is not claimed to be near optimal. Theorems 2 and 4 depend on floating-point ball-arithmetic programs and on the stated accuracy of the C library functions; Theorem 1 and Proposition 3 use no computation beyond evaluating one logarithm.
 
 ## Proof of Theorem 1
 
@@ -109,7 +109,7 @@ For (c), Parseval's identity gives Σ_k |a_{n,k}|² = (1/2π)∫|x_n(e^{iθ})|²
 
 ## Proof of Theorem 2
 
-For n = 1, a_{1,k} = (−1)^k/k! for k ≥ 1. Let 2 ≤ n ≤ @N@. The program `verify.cpp` computes, by ball arithmetic on an adaptive subdivision of the half circle t = e^{iθ}, 0 ≤ θ ≤ π (enough because the a_{n,k} are real):
+For n = 1, a_{1,k} = (−1)^k/k! for k ≥ 1. Let 2 ≤ n ≤ 400. The program `verify.cpp` computes, by ball arithmetic on an adaptive subdivision of the half circle t = e^{iθ}, 0 ≤ θ ≤ π (enough because the a_{n,k} are real):
 
 * an upper bound B_n for (1/2π)∫|x_n(e^{iθ})|² dθ;
 * an enclosure of a_{n,2n+1} = (1/2π)∫ x_n(e^{iθ})e^{−i(2n+1)θ} dθ.
@@ -120,7 +120,13 @@ The numbers a_{n,n+m} = −h_m for 0 ≤ m ≤ min(n−1, 8) are known exactly: 
 
 The program checks for each n that the right side, evaluated with the lower bound for |a_{n,2n+1}|, is < 1 and that |a_{n,2n+1}| < 1. Its worst values are
 
-@OUT@
+```
+max over 2<=n<=400:  ||x_n||^2 bound 2.46816   |a_{n,2n+1}| in [0.3738, 0.6146]
+worst bound for |a_{n,k}|^2, all other k:  0.79577  (n = 36)
+ALL CHECKS PASSED   (1765958 arcs, tolerance 0.1)
+```
+
+(Here [0.3738, 0.6146] runs from the smallest midpoint to the largest upper end of the enclosures.) So for 2 ≤ n ≤ 400 every coefficient other than that of tⁿ has modulus below 0.893.
 
 How the enclosure works: on an arc with midpoint t_c and half-length δ, a ball (m, r) containing x_n(t) for all t of the arc is mapped to a ball containing t x_n(t) (radius r + δ(|m| + r)) and then to one containing e^{t x_n} − 1 (radius |e^{f}|(e^{r_f} − 1)). Every radius is enlarged by a relative 10^{−14} to cover rounding, and 10^{−6} is added to each final integral. If a radius exceeds the tolerance, the arc is halved. The assumption is IEEE double arithmetic with relative error below 10^{−15} in exp, expm1, sin and cos. ∎
 
@@ -163,7 +169,7 @@ For M = 40 the program certifies M_1[Ω] ≤ 1.33895 and J ≤ 2.00155 (for M = 
 ```
 g++ -O2 -fno-fast-math -ffp-contract=off -o verify verify.cpp
 ./verify 200 0.03      # about half a minute of CPU
-./verify @N@ 0.1       # about 20 minutes of CPU
+./verify 400 0.1       # about 75 seconds of CPU
 g++ -O2 -fno-fast-math -ffp-contract=off -o omega omega.cpp
 ./omega 40 0.05        # seconds
 python table.py        # python-flint; exact rational table

@@ -13,7 +13,7 @@ for k in range(1,1500): A.append((Fr(2*k+1)*(A[k] if k%2==0 else x*A[k])-k*A[k-1
 zeros=[k for k in range(2,1501,2) if A[k-1]==A[k]]
 print("(A) even 2<=k<=1500 with P_k'(sqrt(3/7))=0:",zeros)
 # (B)
-t=mp.sqrt(mp.mpf(3)/7)
+mp.mp.dps=24; t=mp.sqrt(mp.mpf(3)/7)
 for tt in (mp.mpf('0.3'),t):
     for k in (2,4,6):
         th=mp.mpf('0.7')
@@ -30,10 +30,10 @@ for tt in (mp.mpf('0.3'),t):
                     zk=mp.findroot(lambda z:z*r(z)-tt,tt); zk2=mp.findroot(lambda z:z*r(z)+tt,-tt)
                     return mp.quad(lambda z:r(z)**3/3,[zk2,0,zk])+tt**3/3*((1/zk**2-1)/2+(1/zk2**2-1)/2)
                 n=24; return sum(f(2*mp.pi*(i+mp.mpf(1)/2)/n) for i in range(n))*2*mp.pi/n
-            mp.mp.dps=22; h=mp.mpf('1e-4'); fd=(vol(h)-vol(-h))/(2*h); mp.mp.dps=40
+            mp.mp.dps=16; h=mp.mpf('1e-4'); fd=(vol(h)-vol(-h))/(2*h); mp.mp.dps=24
             print("(B) t=%s k=%d finite difference %s  formula %s"%(mp.nstr(tt,5),k,mp.nstr(fd,10),mp.nstr(ex,10)))
 # (C)
-eps=mp.mpf(1)/1000; l=1+mp.sqrt(2); q=-32*eps/(1+16*eps); lam=1+q; m=(1+l*l)*q/2; P=mp.hypot(l,1+m); Pm=mp.hypot(l,1-m/lam); h=2/(1+l*l)
+mp.mp.dps=40; eps=mp.mpf(1)/1000; l=1+mp.sqrt(2); q=-32*eps/(1+16*eps); lam=1+q; m=(1+l*l)*q/2; P=mp.hypot(l,1+m); Pm=mp.hypot(l,1-m/lam); h=2/(1+l*l)
 cp=(1+m)/P; cm=(1-m/lam)/Pm; W=(1-cm)/(1-cp); w=W/lam
 print("(C) lam=%s m=%s b+=%s b-=%s w=%s lam^2=%s kappa=%s"%tuple(mp.nstr(v,9) for v in (lam,m,mp.degrees(mp.acos(cp)),mp.degrees(mp.acos(cm)),w,lam**2,mp.log(w)/mp.log(lam))), " residuals",mp.nstr(Pm-P/lam,3),mp.nstr(P*h-lam*cp-cm,3))
 # (D) areas: ellipse K; orbit identity g(S(x))=g(x)+G(S x), with G from areas by finite differences of an exactly computed cap area
