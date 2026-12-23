@@ -129,12 +129,11 @@ The unimodality theorem itself. The remaining obligations are exactly the manusc
 1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, i.e.
    `D_C k · D_A ℓ ≥ D_C ℓ · D_A k` for `k < ℓ` and `C ≤ A`. For a single-coordinate step
    `C = (R, a)`, `A = (R, a+1)` inequality (4) is **complete** (`D_ratio_cons`, `D_ratio_pair`), in all
-   three regimes and at all degrees. What remains is the iteration over the coordinates of a general
-   `C ≤ A`, one unit at a time: this needs (i) invariance of the truncated drops under permutation of the
-   coordinates (the drops depend only on the box, not on the order of the coordinates), so that the
-   single-coordinate step applies to an arbitrary coordinate, and (ii) the chaining of the ratio
-   inequalities through the intermediate boxes `C = V_0 ≤ … ≤ V_s = A`, where `D_pos_iff` gives
-   positivity of every intermediate drop at the two indices as soon as `D_C ℓ · D_A k > 0`.
+   three regimes and at all degrees, and the one-coordinate step is available at an arbitrary coordinate
+   (`D_ratio_step`, via the permutation symmetry `D_perm`). What remains is the chaining of these steps
+   through the intermediate boxes `C = V_0 ≤ … ≤ V_s = A` of a general `C ≤ A`: it is a purely algebraic
+   composition, and `D_pos_iff` provides the positivity of every intermediate drop at the two indices as
+   soon as `D_C ℓ · D_A k > 0` (the case `D_C ℓ · D_A k = 0` is trivial).
 2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
    then flat, then strictly decreasing, including the odd middle-degree case analysis.  The shape of
    `S` itself (its strict-increase, constant and strict-decrease ranges) is checked in

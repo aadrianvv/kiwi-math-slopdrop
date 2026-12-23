@@ -1,4 +1,4 @@
-import KiwiLean.R229.Support
+import KiwiLean.R229.Lemma3
 import Mathlib.Data.Finset.Pi
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -79,10 +79,54 @@ theorem D_perm (σ : Equiv.Perm (Fin r)) (V : Fin r → ℕ) (k : ℤ) :
     rw [rdrop, rdrop, p_perm σ V m, p_perm σ V (m + 1)]
   rw [D, D, nint_perm σ V, show rdrop (fun i => V (σ i)) k = rdrop V k from congrFun h3 k]
 
+
+/-- **Lemma 4 (4) at an arbitrary coordinate.**  If `W` is obtained from `V` by increasing the coordinate
+`i` by one, then `D_V ℓ · D_W k ≤ D_V k · D_W ℓ` for `k ≤ ℓ`.  The proof transports the box along the
+transposition `0 ↔ i` and applies the single-coordinate comparison. -/
+theorem D_ratio_step (V : Fin (r + 1) → ℕ) (i : Fin (r + 1)) {k ℓ : ℤ} (hk : k ≤ ℓ) :
+    D V ℓ * D (Function.update V i (V i + 1)) k
+      ≤ D V k * D (Function.update V i (V i + 1)) ℓ := by
+  classical
+  set W : Fin (r + 1) → ℕ := Function.update V i (V i + 1) with hW
+  set σ : Equiv.Perm (Fin (r + 1)) := Equiv.swap 0 i with hσ
+  have hσ0 : σ 0 = i := by rw [hσ]; exact Equiv.swap_apply_left 0 i
+  have hσne : ∀ j : Fin r, σ (Fin.succ j) ≠ i := by
+    intro j hj
+    rw [hσ] at hj
+    rw [Equiv.swap_apply_eq_iff, Equiv.swap_apply_right] at hj
+    exact Fin.succ_ne_zero j hj
+  have hWne : ∀ j : Fin r, W (σ (Fin.succ j)) = V (σ (Fin.succ j)) := by
+    intro j
+    rw [hW]
+    exact Function.update_of_ne (hσne j) _ _
+  have e1 : (fun j => V (σ j)) = Fin.cons (V i) (fun j => V (σ (Fin.succ j))) := by
+    funext j
+    refine Fin.cases ?_ ?_ j
+    · show V (σ 0) = V i
+      rw [hσ0]
+    · intro j
+      rfl
+  have e2 : (fun j => W (σ j)) = Fin.cons (V i + 1) (fun j => V (σ (Fin.succ j))) := by
+    funext j
+    refine Fin.cases ?_ ?_ j
+    · show W (σ 0) = V i + 1
+      rw [hσ0, hW]
+      exact Function.update_self i (V i + 1) V
+    · intro j
+      show W (σ (Fin.succ j)) = V (σ (Fin.succ j))
+      exact hWne j
+  have hstep := D_ratio_pair (a := V i) (R := fun j => V (σ (Fin.succ j)))
+    (fun s => D_nonneg r _ s) (D_lc r _) hk
+  rw [← e1, ← e2] at hstep
+  rw [D_perm σ V ℓ, D_perm σ V k, D_perm σ W k, D_perm σ W ℓ] at hstep
+  rw [hW]
+  exact hstep
+
 /-! ### Axiom audit -/
 
 #print axioms KiwiLean.R229.p_perm
 #print axioms KiwiLean.R229.nint_perm
 #print axioms KiwiLean.R229.D_perm
+#print axioms KiwiLean.R229.D_ratio_step
 
 end KiwiLean.R229
