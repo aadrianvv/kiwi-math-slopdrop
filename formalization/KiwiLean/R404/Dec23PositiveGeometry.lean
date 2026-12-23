@@ -67,7 +67,9 @@ theorem canonicalTests_of_uniform_strips {q b K M : ℝ} {lmin J : ℕ}
     have hl80 : 80≤l := hlmin.trans hl
     have hqA : 0≤a := by dsimp [a]; positivity
     have hqA1 : a≤1 := by dsimp [a]; exact pow_le_one₀ hq.le hq1
-    have hsmall : a^4≤a := by nlinarith [mul_nonneg hqA (sub_nonneg.mpr hqA1),pow_le_one₀ hqA hqA1 (n:=3)]
+    have hsmall : a^4≤a := by
+      rw [show a^4=a*a^3 by ring]
+      exact mul_le_of_le_one_right hqA (pow_le_one₀ hqA hqA1)
     have hb := red.literal_bridges hm (by omega) hJ room
     obtain ⟨hp,hp'⟩ := near_window_bias_le_quarter (by omega) p hNear
     have hClosed (t : ℕ) (ht : 20≤t) (htl : t≤l) (z : Site) : a^4≤(siteLaw p).real (closedCircuitRSWEvent z t) :=

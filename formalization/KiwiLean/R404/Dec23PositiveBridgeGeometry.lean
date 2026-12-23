@@ -17,8 +17,8 @@ private theorem core_rect_left {l : ℕ} (a : ℤ) {z : Site}
   have hy : |z.2|≤((l/4:ℕ):ℤ) := by
     push_cast at hy₂; exact abs_le.mpr ⟨hy₁,by linarith⟩
   change max (z.1-a*(l:ℤ)).natAbs (z.2-0).natAbs≤l/4
-  rw [hx,sub_self,Int.natAbs_zero,sub_zero,zero_max,← Int.natCast_natAbs] at *
-  exact_mod_cast hy
+  rw [← Int.natCast_natAbs] at hy
+  simpa [hx] using (show z.2.natAbs≤l/4 by exact_mod_cast hy)
 
 private theorem core_rect_right {l : ℕ} (a : ℤ) {z : Site}
     (hz : z∈axisRectangle (a*(l:ℤ)) (-((l/4:ℕ):ℤ)) (8*l) (2*(l/4)))
@@ -28,8 +28,8 @@ private theorem core_rect_right {l : ℕ} (a : ℤ) {z : Site}
     push_cast at hy₂; exact abs_le.mpr ⟨hy₁,by linarith⟩
   have he : z.1=(a+8)*(l:ℤ) := by push_cast at hx; linarith [hx]
   change max (z.1-(a+8)*(l:ℤ)).natAbs (z.2-0).natAbs≤l/4
-  rw [he,sub_self,Int.natAbs_zero,sub_zero,zero_max,← Int.natCast_natAbs] at *
-  exact_mod_cast hy
+  rw [← Int.natCast_natAbs] at hy
+  simpa [he] using (show z.2.natAbs≤l/4 by exact_mod_cast hy)
 
 private theorem core_rect_inside (l : ℕ) (a : ℤ) :
     axisRectangle (a*(l:ℤ)) (-((l/4:ℕ):ℤ)) (8*l) (2*(l/4)) ⊆ shieldWindow l (a-2) (a+10) (-2) 2 := by
