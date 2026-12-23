@@ -829,6 +829,113 @@ lemma doubleBody_addBox (K L : ConvexBody (Fin m → ℝ)) (B : Finset (Fin m)) 
 end KiwiLean.S0004
 ```
 
+## `optional/s0004-ellipse-bridge/S0004EndpointMarginal.lean`
+
+```lean
+import KiwiLean.ThirdParty.HoBrunnMinkowski.PrekopaLeindler
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.Convex.Quasiconvex
+
+/-! Convert the already-vendored Ho sum-form Prékopa–Leindler into the usual
+normalized barycentric version for the *two actual extreme-height coordinates*.
+No alternate upstream library is needed. The dilation Jacobians exactly cancel
+the published Ho prefactor. -/
+namespace KiwiLean.S0004
+open Set Filter MeasureTheory
+open scoped ENNReal Pointwise Topology
+noncomputable section
+
+abbrev EndpointPlane := Fin 2 → ℝ
+
+lemma lintegral_endpoint_dilate (f : EndpointPlane → ℝ≥0∞) (hf : Measurable f) {c:ℝ} (hc : 0<c) :
+    (∫⁻ x : EndpointPlane, f (c⁻¹ • x)) = ENNReal.ofReal (c^2) * ∫⁻ x, f x := by
+  rw [← lintegral_map hf (measurable_const_smul _),Measure.map_addHaar_smul volume (inv_ne_zero hc.ne'),
+    lintegral_smul_measure,smul_eq_mul,Module.finrank_fin_fun,inv_pow,inv_inv,abs_of_nonneg (sq_nonneg c)]
+
+/-- The factor on the left of the Ho theorem is canceled by the two true
+area Jacobians; the functions may vanish or take the value infinity. -/
+theorem endpoint_prekopa {a b : ℝ} (ha : 0<a) (hb : 0<b) (hab : a+b=1)
+    (f g h : EndpointPlane → ℝ≥0∞) (hf : Measurable f) (hg : Measurable g) (hh : Measurable h)
+    (H : ∀ x y, f x^a * g y^b ≤ h (a • x+b • y)) :
+    (∫⁻ x, f x)^a * (∫⁻ x, g x)^b ≤ ∫⁻ x, h x := by
+  have h1 : b<1 := by linarith
+  have ha' : 1-b=a := by linarith
+  let F (x : EndpointPlane) := f (a⁻¹ • x)
+  let G (x : EndpointPlane) := g (b⁻¹ • x)
+  have hp : KiwiLean.ThirdParty.HoBrunnMinkowski.PLConditions 2 b F G h := by
+    refine ⟨hb,h1,hf.comp (measurable_const_smul _),hg.comp (measurable_const_smul _),hh,fun x y => ?_⟩
+    simpa [F,G,ha',smul_inv_smul₀ ha.ne',smul_inv_smul₀ hb.ne'] using H (a⁻¹ • x) (b⁻¹ • y)
+  have hp' := KiwiLean.ThirdParty.HoBrunnMinkowski.prekopa_leindler (d:=1) hp
+  change ENNReal.ofReal (((1-b)^((1+1)*(1-b)) * b^((1+1)*b))⁻¹) * (∫⁻ x, f (a⁻¹ • x))^(1-b) *
+    (∫⁻ x, g (b⁻¹ • x))^b ≤ ∫⁻ x, h x at hp'
+  rw [ha',show (1+1:ℝ)=2 by norm_num,lintegral_endpoint_dilate f hf ha,lintegral_endpoint_dilate g hg hb,
+    ENNReal.mul_rpow_of_nonneg _ _ ha.le,ENNReal.mul_rpow_of_nonneg _ _ hb.le,
+    ENNReal.ofReal_rpow_of_pos (pow_pos ha 2),ENNReal.ofReal_rpow_of_pos (pow_pos hb 2)] at hp'
+  have ap : (a^2)^a = a^(2*a) := (Real.rpow_natCast_mul ha.le 2 a).symm
+  have bp : (b^2)^b = b^(2*b) := (Real.rpow_natCast_mul hb.le 2 b).symm
+  rw [ap,bp] at hp'
+  let A := a^(2*a)
+  let B := b^(2*b)
+  have hpA : 0<A := Real.rpow_pos_of_pos ha _
+  have hpB : 0<B := Real.rpow_pos_of_pos hb _
+  have cancel : ENNReal.ofReal ((A*B)⁻¹) * ENNReal.ofReal A * ENNReal.ofReal B = 1 := by
+    rw [mul_assoc,← ENNReal.ofReal_mul hpA.le,← ENNReal.ofReal_mul (inv_nonneg.mpr (mul_pos hpA hpB).le),
+      inv_mul_cancel₀ (mul_pos hpA hpB).ne',ENNReal.ofReal_one]
+  refine le_trans (le_of_eq ?_) hp'
+  calc
+    _ = (ENNReal.ofReal ((A*B)⁻¹)*ENNReal.ofReal A*ENNReal.ofReal B) * ((∫⁻ x, f x)^a*(∫⁻ x, g x)^b) := by rw [cancel,one_mul]
+    _ = _ := by dsimp only [A,B]; ac_rfl
+
+/-- Real-valued normalized version, using measurability and finiteness of the
+actual compactly supported rectangle profiles. -/
+theorem endpoint_prekopa_real {a b : ℝ} (ha : 0<a) (hb : 0<b) (hab : a+b=1)
+    (f g h : EndpointPlane → ℝ) (hf : Measurable f) (hg : Measurable g) (hh : Measurable h)
+    (fi : Integrable f) (gi : Integrable g) (hi : Integrable h)
+    (fn : ∀x,0≤f x) (gn : ∀x,0≤g x) (hn : ∀x,0≤h x)
+    (H : ∀ x y, f x^a * g y^b ≤ h (a • x+b • y)) :
+    (∫ x, f x)^a * (∫ x, g x)^b ≤ ∫ x, h x := by
+  have HP := endpoint_prekopa ha hb hab (fun x => ENNReal.ofReal (f x)) (fun x => ENNReal.ofReal (g x))
+    (fun x => ENNReal.ofReal (h x)) hf.ennreal_ofReal hg.ennreal_ofReal hh.ennreal_ofReal (by
+      intro x y
+      rw [ENNReal.ofReal_rpow_of_nonneg (fn x) ha.le,ENNReal.ofReal_rpow_of_nonneg (gn y) hb.le,
+        ← ENNReal.ofReal_mul (Real.rpow_nonneg (fn x) a)]
+      exact ENNReal.ofReal_le_ofReal (H x y))
+  rw [←ofReal_integral_eq_lintegral_ofReal fi (.of_forall fn),←ofReal_integral_eq_lintegral_ofReal gi (.of_forall gn),
+    ←ofReal_integral_eq_lintegral_ofReal hi (.of_forall hn),ENNReal.ofReal_rpow_of_nonneg (integral_nonneg fn) ha.le,
+    ENNReal.ofReal_rpow_of_nonneg (integral_nonneg gn) hb.le,←ENNReal.ofReal_mul (Real.rpow_nonneg (integral_nonneg fn) _)] at HP
+  exact (ENNReal.ofReal_le_ofReal_iff (integral_nonneg hn)).mp HP
+
+/-- Convex superlevels of the normalized, physical two-coordinate integral. -/
+theorem quasiconcave_endpoint_integral (D : Set ℝ) (hD : Convex ℝ D) (f : ℝ → EndpointPlane → ℝ)
+    (hm : ∀t∈D,Measurable (f t)) (hi : ∀t∈D,Integrable (f t)) (hn : ∀t∈D,∀x,0≤f t x)
+    (hc : ∀t∈D, ∀u∈D, ∀a b:ℝ, 0<a → 0<b → a+b=1 → ∀x y,
+      f t x ^ a * f u y ^ b ≤ f (a*t+b*u) (a • x+b • y)) :
+    QuasiconcaveOn ℝ D (fun t => ∫ x, f t x) := by
+  intro r t ht u hu a b ha hb hab
+  have htu : a*t+b*u ∈ D := hD ht.1 hu.1 ha hb hab
+  refine ⟨htu,?_⟩
+  change r ≤ ∫ x, f (a*t+b*u) x
+  rcases ha.eq_or_lt with he | ha
+  · have hb1 : b=1 := by linarith
+    simpa [←he,hb1] using hu.2
+  rcases hb.eq_or_lt with he | hb
+  · have ha1 : a=1 := by linarith
+    simpa [←he,ha1] using ht.2
+  by_cases hr : 0<r
+  · have hp := endpoint_prekopa_real ha hb hab (f t) (f u) (f (a*t+b*u)) (hm t ht.1) (hm u hu.1) (hm _ htu)
+      (hi t ht.1) (hi u hu.1) (hi _ htu) (hn t ht.1) (hn u hu.1) (hn _ htu) (hc t ht.1 u hu.1 a b ha hb hab)
+    have hp' := mul_le_mul (Real.rpow_le_rpow hr.le ht.2 ha.le) (Real.rpow_le_rpow hr.le hu.2 hb.le)
+      (Real.rpow_nonneg hr.le _) (Real.rpow_nonneg (integral_nonneg (hn t ht.1)) _)
+    rw [←Real.rpow_add hr,hab,Real.rpow_one] at hp'
+    exact hp'.trans hp
+  · exact (le_of_not_gt hr).trans (integral_nonneg (hn _ htu))
+
+#print axioms quasiconcave_endpoint_integral
+end
+end KiwiLean.S0004
+```
+
 ## `optional/s0004-ellipse-bridge/S0004ExtrusionBridge.lean`
 
 ```lean
@@ -887,6 +994,187 @@ theorem chain_mixedVolume_axisSegment (x x' : ℕ → ℝ) (hx : StrictMono x) (
 end KiwiLean.S0004
 ```
 
+## `optional/s0004-ellipse-bridge/S0004FibreComparison.lean`
+
+```lean
+import S0004PolarizedProduct
+import S0004MixedBrunn
+import S0004PositiveChains
+
+/-! From normalized actual polarized volume to the **physical chain assignment
+sum**. Only the easy Minkowski inclusion is required, not the obstacle split.
+The zero-mass case need not pass through AF. -/
+namespace KiwiLean.S0004
+open Set Filter MeasureTheory AFEquality
+open scoped Pointwise BigOperators
+noncomputable section
+
+variable {d m : ℕ}
+
+lemma bagMV_repeat_mono (X Y : Body d) (inc : (X : Set (Space d)) ⊆ Y)
+    (m : ℕ) (T : Multiset (Body d)) (h : m+T.card=d) :
+    bagMV (m • {X}+T) ≤ bagMV (m • {Y}+T) := by
+  induction m generalizing T with
+  | zero => simp
+  | succ m ih =>
+    have hs : (m • ({X} : Multiset (Body d))+T).card+1=d := by
+      have H (j:ℕ) : (j • ({X} : Multiset (Body d))).card = j := by
+        induction j with
+        | zero => simp
+        | succ j ih => rw [succ_nsmul,Multiset.card_add,ih,Multiset.card_singleton]
+      rw [Multiset.card_add,H]; omega
+    have H := bagMV_mono X Y (m • {X}+T) hs inc
+    have HI := ih ({Y}+T) (by simp; omega)
+    rw [show (m+1) • ({X} : Multiset (Body d))+T={X}+(m • {X}+T) by rw [succ_nsmul]; abel,
+      show (m+1) • ({Y} : Multiset (Body d))+T=m • {Y}+({Y}+T) by rw [succ_nsmul]; abel]
+    have ee : {Y}+(m • ({X} : Multiset (Body d))+T)=m • {X}+({Y}+T) := by abel
+    rw [ee] at H
+    exact H.trans HI
+
+/-- Weighted geometric form needed for the Prékopa step; proved using actual
+geometric-mean interpolation and positive directions, not an assumed BM. -/
+lemma mixed_brunn_log (X Y : Body d) (T : Multiset (Body d)) {m : ℕ} (hm : 0<m) (h : m+T.card=d) (hd : 2≤d)
+    {δ : ℝ} (hδ : 0<δ) (hcomp : (↑(δ • X) : Set (Space d)) ⊆ Y)
+    {c e : ℝ} (hc : 0≤c) (he : 0≤e) (hce : c+e=1)
+    (hX : 0<bagMV (m • {X}+T)) (hY : 0<bagMV (m • {Y}+T)) :
+    bagMV (m • {X}+T)^c * bagMV (m • {Y}+T)^e ≤ bagMV (m • {c • X+e • Y}+T) := by
+  let a := bagMV (m • {X}+T)^(m⁻¹:ℝ)
+  let b := bagMV (m • {Y}+T)^(m⁻¹:ℝ)
+  have ha : 0<a := Real.rpow_pos_of_pos hX _
+  have hb : 0<b := Real.rpow_pos_of_pos hY _
+  have ha' : a^m=bagMV (m • {X}+T) := Real.rpow_inv_natCast_pow hX.le hm.ne'
+  have hb' : b^m=bagMV (m • {Y}+T) := Real.rpow_inv_natCast_pow hY.le hm.ne'
+  have H := mixed_brunn_power X Y T h hd hδ hcomp ha hb hc he ha'.le hb'.le
+  have hw := Real.geom_mean_le_arith_mean2_weighted hc he ha.le hb.le hce
+  have power := pow_le_pow_left₀ (mul_nonneg (Real.rpow_nonneg ha.le _) (Real.rpow_nonneg hb.le _)) hw m
+  rw [mul_pow,Real.rpow_pow_comm ha.le,Real.rpow_pow_comm hb.le,ha',hb'] at power
+  exact power.trans H
+
+private lemma coe_list_replicate_eq_nsmul {α : Type*} (X : α) (m : ℕ) :
+    ((List.replicate m X : List α) : Multiset α) = m • {X} := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [List.replicate_succ,succ_nsmul,add_comm]
+    change {X}+((List.replicate m X : List α) : Multiset α) = _
+    rw [ih]
+
+lemma bagMV_append_const (X : Body (m+m)) (Q : Fin m → Body (m+m)) :
+    bagMV (m • {X}+((List.ofFn Q : List _) : Multiset _)) = mixedVolume (Fin.append (fun _ : Fin m => X) Q) := by
+  rw [← bagMV_ofFn,List.ofFn_fin_append,List.ofFn_const,← Multiset.coe_add,coe_list_replicate_eq_nsmul]
+
+/-- The actual, unnormalized-by-chord-width two-chain sum. -/
+def assignmentMass (x : ℕ → ℝ) (U V : Fin m → ℝ) : ℝ :=
+  ∑ S : Finset (Fin m), volume.real (selectedChain x U S) * volume.real (selectedChain x V Sᶜ)
+
+lemma assignmentMass_nonneg (x : ℕ → ℝ) (U V : Fin m → ℝ) : 0≤assignmentMass x U V :=
+  Finset.sum_nonneg fun _ _ => mul_nonneg measureReal_nonneg measureReal_nonneg
+
+def boxFactor (m : ℕ) : ℝ := (m.factorial:ℝ) / (m+m).factorial
+
+lemma boxFactor_pos (m : ℕ) : 0<boxFactor m := by unfold boxFactor; positivity
+
+lemma chain_bagMV_exact (x : ℕ → ℝ) (hx : StrictMono x) (U V : Fin m → ℝ)
+    (hU₀ : ∀ i, 0≤U i) (hV₀ : ∀ i, 0≤V i) (hU : ConcaveChain x U) (hV : ConcaveChain x V) :
+    bagMV (m • {doubleBody (piPolygonalBody x hx U hU₀) (piPolygonalBody x hx V hV₀)}+
+      ((List.ofFn (coordinateSquare m) : List _) : Multiset _)) = boxFactor m * assignmentMass x U V := by
+  rw [bagMV_append_const]
+  have H := chain_assignments_as_actual_mixedVolume x hx U V hU₀ hV₀ hU hV
+  unfold boxFactor assignmentMass
+  field_simp [Nat.factorial_ne_zero] at H ⊢
+  linarith
+
+lemma chain_blend_mem (x : ℕ → ℝ) (hx : StrictMono x) {U W y z : Fin m → ℝ}
+    {c e :ℝ} (hc : 0≤c) (he :0≤e) (hy : y ∈ PolygonalPoly x U) (hz : z ∈ PolygonalPoly x W) :
+    c • y+e • z ∈ PolygonalPoly x (c • U+e • W) := by
+  rw [polygonalPoly_eq hx] at *
+  intro i
+  obtain ⟨hy0,hyu,hyc⟩ := hy i
+  obtain ⟨hz0,hzu,hzc⟩ := hz i
+  refine ⟨add_nonneg (mul_nonneg hc hy0) (mul_nonneg he hz0),
+    add_le_add (mul_le_mul_of_nonneg_left hyu hc) (mul_le_mul_of_nonneg_left hzu he),?_⟩
+  rw [neighbor_add,neighbor_smul,neighbor_smul]
+  exact add_le_add (mul_le_mul_of_nonneg_left hyc hc) (mul_le_mul_of_nonneg_left hzc he)
+
+lemma chain_blend_concave (x : ℕ → ℝ) (hx : StrictMono x) {U W : Fin m → ℝ}
+    {c e :ℝ} (hc : 0≤c) (he :0≤e) (hU : ConcaveChain x U) (hW : ConcaveChain x W) :
+    ConcaveChain x (c • U+e • W) := by
+  rw [chain_concave_iff_neighbor hx] at *
+  intro i
+  rw [neighbor_add,neighbor_smul,neighbor_smul]
+  exact add_le_add (mul_le_mul_of_nonneg_left (hU i) hc) (mul_le_mul_of_nonneg_left (hW i) he)
+
+/-- A common positive scalar fits both ceiling pairs (the product-body
+containment used in mixed-row interpolation). -/
+lemma paired_ceiling_scale (U V U' V' : Fin m → ℝ) (hU : ∀i,0≤U i) (hV :∀i,0≤V i)
+    (hU' : ∀i,0<U' i) (hV' :∀i,0<V' i) : ∃δ:ℝ,0<δ ∧ (∀i,δ*U i≤U' i) ∧ (∀i,δ*V i≤V' i) := by
+  obtain ⟨a,ha,H⟩ := exists_positive_common_scale U U' hU hU'
+  obtain ⟨b,hb,J⟩ := exists_positive_common_scale V V' hV hV'
+  refine ⟨min a b,lt_min ha hb,fun i => ?_,fun i => ?_⟩
+  · exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (hU i)).trans (by simpa only [mul_comm] using (H i).le)
+  · exact (mul_le_mul_of_nonneg_right (min_le_right _ _) (hV i)).trans (by simpa only [mul_comm] using (J i).le)
+
+/-- At fixed knots, the true complementary-assignment mass is jointly
+log-concave on strictly positive concave upper/lower ceilings. All geometric
+quantities and normalizations are computed, and no AF, projection, or volume
+identity is left to the caller. This is the precise precursor to marginalizing
+the two endpoint heights on their open rectangle. -/
+theorem assignmentMass_logconcave (x : ℕ → ℝ) (hx : StrictMono x) (hm : 0<m)
+    (U V U' V' : Fin m → ℝ) (hU₀ : ∀i,0<U i) (hV₀ : ∀i,0<V i) (hU'₀ : ∀i,0<U' i) (hV'₀ : ∀i,0<V' i)
+    (hU : ConcaveChain x U) (hV : ConcaveChain x V) (hU' : ConcaveChain x U') (hV' : ConcaveChain x V')
+    {c e :ℝ} (hc : 0<c) (he :0<e) (hce : c+e=1) :
+    assignmentMass x U V^c * assignmentMass x U' V'^e ≤ assignmentMass x (c • U+e • U') (c • V+e • V') := by
+  let W := c • U+e • U'
+  let H := c • V+e • V'
+  have hW (i) : 0≤W i := add_nonneg (mul_nonneg hc.le (hU₀ i).le) (mul_nonneg he.le (hU'₀ i).le)
+  have hH (i) : 0≤H i := add_nonneg (mul_nonneg hc.le (hV₀ i).le) (mul_nonneg he.le (hV'₀ i).le)
+  let X := doubleBody (piPolygonalBody x hx U (fun i => (hU₀ i).le)) (piPolygonalBody x hx V (fun i => (hV₀ i).le))
+  let Y := doubleBody (piPolygonalBody x hx U' (fun i => (hU'₀ i).le)) (piPolygonalBody x hx V' (fun i => (hV'₀ i).le))
+  let Z := doubleBody (piPolygonalBody x hx W hW) (piPolygonalBody x hx H hH)
+  let T : Multiset (Body (m+m)) := (List.ofFn (coordinateSquare m) : List _)
+  have hcard : m+T.card=m+m := by simp [T]
+  have hMX : bagMV (m • {X}+T) = boxFactor m * assignmentMass x U V := chain_bagMV_exact x hx U V _ _ hU hV
+  have hMY : bagMV (m • {Y}+T) = boxFactor m * assignmentMass x U' V' := chain_bagMV_exact x hx U' V' _ _ hU' hV'
+  have hMZ : bagMV (m • {Z}+T) = boxFactor m * assignmentMass x W H := chain_bagMV_exact x hx W H _ _
+    (chain_blend_concave x hx hc.le he.le hU hU') (chain_blend_concave x hx hc.le he.le hV hV')
+  obtain ⟨δ,hδ,ds,dt⟩ := paired_ceiling_scale U V U' V' (fun i => (hU₀ i).le) (fun i => (hV₀ i).le) hU'₀ hV'₀
+  have dom : (↑(δ • X) : Set _) ⊆ Y := by
+    rintro z ⟨w,⟨⟨y,v⟩,⟨hy,hv⟩,rfl⟩,rfl⟩
+    refine ⟨⟨δ • y,δ • v⟩,⟨?_,?_⟩,(doubleCoords m).map_smul δ (y,v)⟩
+    · apply polygonalPoly_mono x ds
+      rw [polygonalPoly_eq hx] at hy ⊢
+      exact smul_mem_chainPoly _ hδ.le hy
+    · apply polygonalPoly_mono x dt
+      rw [polygonalPoly_eq hx] at hv ⊢
+      exact smul_mem_chainPoly _ hδ.le hv
+  have inc : (↑(c • X + e • Y) : Set _) ⊆ Z := by
+    rintro z ⟨_,⟨_,⟨⟨y,v⟩,⟨hy,hv⟩,rfl⟩,rfl⟩,_,⟨_,⟨⟨y',v'⟩,⟨hy',hv'⟩,rfl⟩,rfl⟩,rfl⟩
+    refine ⟨⟨c • y+e • y',c • v+e • v'⟩,
+      ⟨chain_blend_mem x hx hc.le he.le hy hy',chain_blend_mem x hx hc.le he.le hv hv'⟩,?_⟩
+    change doubleCoords m (c • (y,v)+e • (y',v')) = _
+    rw [map_add,map_smul,map_smul]
+  have h₀ := assignmentMass_nonneg x U V
+  have h₁ := assignmentMass_nonneg x U' V'
+  rcases h₀.eq_or_lt with h₀ | p₀
+  · rw [← h₀,Real.zero_rpow hc.ne',zero_mul]; exact assignmentMass_nonneg ..
+  rcases h₁.eq_or_lt with h₁ | p₁
+  · rw [← h₁,Real.zero_rpow he.ne',mul_zero]; exact assignmentMass_nonneg ..
+  have Hlog := mixed_brunn_log X Y T hm hcard (by omega) hδ dom hc.le he.le hce
+    (by rw [hMX]; exact mul_pos (boxFactor_pos _) p₀) (by rw [hMY]; exact mul_pos (boxFactor_pos _) p₁)
+  have HH := Hlog.trans (bagMV_repeat_mono _ _ inc m T hcard)
+  rw [hMX,hMY,hMZ,Real.mul_rpow (boxFactor_pos m).le p₀.le,Real.mul_rpow (boxFactor_pos m).le p₁.le] at HH
+  have scal : boxFactor m^c * boxFactor m^e = boxFactor m := by rw [← Real.rpow_add (boxFactor_pos m),hce,Real.rpow_one]
+  apply (mul_le_mul_iff_right₀ (boxFactor_pos m)).mp
+  change boxFactor m*(assignmentMass x U V^c*assignmentMass x U' V'^e) ≤ boxFactor m*assignmentMass x W H
+  calc
+    _ = (boxFactor m^c * assignmentMass x U V^c)*(boxFactor m^e * assignmentMass x U' V'^e) := by rw [mul_mul_mul_comm,scal]
+    _ ≤ _ := HH
+
+#print axioms assignmentMass_logconcave
+end
+end KiwiLean.S0004
+```
+
 ## `optional/s0004-ellipse-bridge/S0004MixedBrunn.lean`
 
 ```lean
@@ -937,7 +1225,8 @@ private lemma bagMV_pair_eq {k : ℕ} (X Y : Body (k+2)) (f : Fin k → Body (k+
   change _ = mixedVolume (Fin.cons X (Fin.cons Y f))
   rw [← bagMV_ofFn,List.ofFn_cons,List.ofFn_cons]
   congr 1
-  simp [Multiset.cons_eq_add_singleton,add_assoc,add_comm,add_left_comm]
+  rw [add_assoc]
+  rfl
 
 /-- The adjacent AF comparison is true on genuine bags, including flat bodies. -/
 lemma bagMV_AF (X Y : Body d) (s : Multiset (Body d)) (h : s.card + 2 = d) :
@@ -955,8 +1244,7 @@ lemma bagMV_mono (X Y : Body d) (s : Multiset (Body d)) (h : s.card+1=d)
   obtain ⟨f,he⟩ := listOf_card s (show s.card = k by omega)
   have H (K : Body (k+1)) : bagMV ({K}+s) = mixedVolume (Fin.cons K f) := by
     rw [← bagMV_ofFn,List.ofFn_cons,← he]
-    congr 1
-    simp [Multiset.cons_eq_add_singleton,add_comm]
+    rfl
   rw [H,H]
   exact mixedVolume_mono_of_area (mixedAreaMeasure_represents f) hXY
 
@@ -972,7 +1260,7 @@ lemma bagMV_weighted_head (X Y : Body d) (s : Multiset (Body d)) (h : s.card+1=d
   let f := Fin.tail g
   have tail : s = {W} + ((List.ofFn f : List _) : Multiset _) := by
     rw [← hg,List.ofFn_succ]
-    simp [W,f,Multiset.cons_eq_add_singleton,add_comm]
+    rfl
   have H (K : Body (k+2)) : bagMV ({K}+s) = afVolume K W f := by rw [tail,← add_assoc,bagMV_pair_eq]
   rw [H,H,H,afVolume_perturb (mixedAreaMeasure_represents _) _ _ he]
   have zero : afVolume (0 : Body (k+2)) W f = 0 := by
@@ -1509,5 +1797,138 @@ theorem diagonalDifferences_assignments (a : Finset ι → Finset ι → ℝ) :
     · simp [g,h,fwdDiff_iter_eq_sum_shift]
   · simp
 
+end KiwiLean.S0004
+```
+
+## `optional/s0004-ellipse-bridge/S0004StrictAverage.lean`
+
+```lean
+import KiwiLean.S0004.SelectedCluster
+import KiwiLean.S0004.ClusterPolynomial
+import S0004QuasiconcaveLimit
+import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+/-! Assemble the strict cluster comparison for actual finite sums of chain
+volumes. The shift may depend continuously on the common compact rectangle of
+endpoint samples. No polynomial, coefficient integrability, scaling limit, or
+positive gap is postulated by the caller. -/
+namespace KiwiLean.S0004
+open Set Filter MeasureTheory Polynomial
+open scoped Polynomial BigOperators Topology
+noncomputable section
+
+private lemma continuous_coeff_product {f g : ℝ → ℝ[X]}
+    (hf : ∀j, Continuous (fun x => (f x).coeff j)) (hg : ∀j, Continuous (fun x => (g x).coeff j)) (j:ℕ) :
+    Continuous (fun x => (f x*g x).coeff j) := by
+  simp_rw [coeff_mul]
+  exact continuous_finsetSum _ (fun i _ => (hf i.1).mul (hg i.2))
+
+lemma continuous_shifted_coeff (P : ℝ[X]) (δ : ℝ) (j : ℕ) :
+    Continuous (fun x : ℝ => (P.comp (C x + C δ * X)).coeff j) := by
+  let F (t : ℝ) : ℝ[X] := C t + C δ * X
+  have hF (i : ℕ) : Continuous (fun x => (F x).coeff i) := by
+    simp only [F,coeff_add,coeff_C]
+    by_cases h : i=0 <;> simp [h] <;> fun_prop
+  have hpow (n : ℕ) (i : ℕ) : Continuous (fun x => ((F x)^n).coeff i) := by
+    induction n generalizing i with
+    | zero => simp; exact continuous_const
+    | succ n ih => simp only [pow_succ]; exact continuous_coeff_product ih hF i
+  induction P using Polynomial.induction_on' with
+  | add P Q hp hq => simpa only [add_comp,coeff_add] using hp.add hq
+  | monomial n c => simp only [monomial_comp,coeff_C_mul]; exact continuous_const.mul (hpow n j)
+
+/-- The nontrivial assignments on the actual finite sample set. -/
+def properAssignments (k : ℕ) : Finset (Finset (Fin (k+2))) :=
+  Finset.univ.filter (fun S => S.Nonempty ∧ Sᶜ.Nonempty)
+
+lemma properAssignments_nonempty (k : ℕ) : (properAssignments k).Nonempty := by
+  let i : Fin (k+2) := ⟨0,by omega⟩
+  let j : Fin (k+2) := ⟨1,by omega⟩
+  have ne : j≠i := by intro h; have H:=congrArg Fin.val h; omega
+  refine ⟨{i},Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.singleton_nonempty _,⟨j,?_⟩⟩⟩
+  simpa using ne
+
+/-- The true normalized polynomial of the surviving assignments. -/
+def actualClusterPoly (k : ℕ) (a s b W : ℝ) : ℝ[X] :=
+  clusterPolynomial (properAssignments k) (k+2) W
+    (fun S => selectedWeight S a s b * selectedWeight Sᶜ a s b) Finset.card
+
+lemma actualClusterPoly_nonconstant (k : ℕ) {a s b W : ℝ} (has : a<s) (hsb : s<b) (hW : 0<W) :
+    0 < (actualClusterPoly k a s b W).natDegree := by
+  apply clusterPolynomial_nonconstant _ (properAssignments_nonempty k) _ W hW
+  · intro j _; exact mul_pos (selectedWeight_pos _ has hsb) (selectedWeight_pos _ has hsb)
+  · intro j hj
+    obtain ⟨_,h1,h2⟩ := Finset.mem_filter.mp hj
+    have H := j.card_add_card_compl
+    simp only [Fintype.card_fin] at H
+    exact ⟨Finset.card_pos.mpr h1,by have := Finset.card_pos.mpr h2; omega⟩
+
+variable {Ω : Type*} [MeasurableSpace Ω] {k : ℕ}
+
+def rawClusterAverage (μ : Measure Ω) (k:ℕ) (a s b B : ℝ) (U V : ClusterCeiling (k+2) Ω B) (e:ℝ) : ℝ :=
+  ∑ S : Finset (Fin (k+2)), ∫ ω, selectedMass (uniformCluster k a s b e) (U.sample e ω) S *
+    selectedMass (uniformCluster k a s b e) (V.sample e ω) Sᶜ ∂μ
+
+lemma averagedCluster_eq_raw_div (μ : Measure Ω) (k:ℕ) (a s b B : ℝ) (U V : ClusterCeiling (k+2) Ω B) (e:ℝ) :
+    averagedCluster μ k a s b B U V e = rawClusterAverage μ k a s b B U V e / e^k := by
+  simp only [averagedCluster,rawClusterAverage,integral_div,Finset.sum_div]
+
+variable [TopologicalSpace Ω] [BorelSpace Ω] [CompactSpace Ω] [T2Space Ω]
+
+/-- Eventual *unscaled* strict gain at distinct physical clustered positions,
+obtained from the all-assignment DCT and nonconstant shifted polynomial.
+The remaining geometric inputs here, evenness and quasiconcavity at actual
+positions, belong to the separate conditional Steiner/mixed-volume argument. -/
+theorem strict_raw_cluster_average (μ : Measure Ω) [IsFiniteMeasure μ]
+    {a s b W B δ : ℝ} (has : a<s) (hsb : s<b) (hB : 0≤B) (hW : 0<W) (hδ : δ≠0)
+    (hμ : μ.real univ ≠ 0) (r : Ω → ℝ) (hr : Continuous r)
+    (U V : ℝ → ClusterCeiling (k+2) Ω B)
+    (hu : ∀ t∈Icc (-1:ℝ) 1, ∀ ω, (U t).limit ω = r ω + δ*t)
+    (hv : ∀ t∈Icc (-1:ℝ) 1, ∀ ω, (V t).limit ω = W-(r ω + δ*t))
+    (hqc : ∀ᶠ e in 𝓝[>] (0:ℝ), QuasiconcaveOn ℝ (Icc (-1:ℝ) 1)
+      (fun t => rawClusterAverage μ k a s b B (U t) (V t) e))
+    (he : ∀ᶠ e in 𝓝[>] (0:ℝ), ∀ t∈Icc (-1:ℝ) 1,
+      rawClusterAverage μ k a s b B (U (-t)) (V (-t)) e = rawClusterAverage μ k a s b B (U t) (V t) e) :
+    ∀ᶠ e in 𝓝[>] (0:ℝ), rawClusterAverage μ k a s b B (U 1) (V 1) e <
+      rawClusterAverage μ k a s b B (U 0) (V 0) e := by
+  let P := actualClusterPoly k a s b W
+  let Q := shiftedAverage μ P r δ
+  let J (e t : ℝ) := averagedCluster μ k a s b B (U t) (V t) e
+  have hj (e t : ℝ) : J e t = rawClusterAverage μ k a s b B (U t) (V t) e / e^k :=
+    averagedCluster_eq_raw_div ..
+  have hnc : 0<Q.natDegree := shiftedAverage_nonconstant μ P r δ hδ hμ (actualClusterPoly_nonconstant k has hsb hW)
+  have hqcJ : ∀ᶠ e in 𝓝[>] (0:ℝ), QuasiconcaveOn ℝ (Icc (-1:ℝ) 1) (J e) := by
+    filter_upwards [hqc,self_mem_nhdsWithin (s:=Ioi (0:ℝ))] with e hq he0
+    simp_rw [show J e = (fun z : ℝ => z/e^k) ∘ (fun t => rawClusterAverage μ k a s b B (U t) (V t) e) by funext t; exact hj e t]
+    exact QuasiconcaveOn.monotone_comp (fun _ _ h => div_le_div_of_nonneg_right h (pow_pos he0 k).le) hq
+  have heJ : ∀ᶠ e in 𝓝[>] (0:ℝ), ∀ t∈Icc (-1:ℝ) 1, J e (-t)=J e t :=
+    he.mono (fun e H t ht => by rw [hj,hj,H t ht])
+  have hi (j : ℕ) : Integrable (fun ω => (P.comp (C (r ω)+C δ*X)).coeff j) μ :=
+    ((continuous_shifted_coeff P δ j).comp hr).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have lim (t : ℝ) (ht : t∈Icc (-1:ℝ) 1) : Tendsto (fun e => J e t) (𝓝[>] (0:ℝ)) (𝓝 (Q.eval t)) := by
+    have H := tendsto_averagedCluster μ has hsb hB (U t) (V t)
+    have heq : (∑ S ∈ properAssignments k, ∫ ω, selectedWeight S a s b * (U t).limit ω^S.card *
+      (selectedWeight Sᶜ a s b * (V t).limit ω^Sᶜ.card) ∂μ) = Q.eval t := by
+      rw [eval_shiftedAverage μ P r δ hδ (fun j _ => hi j) t]
+      simp only [P,actualClusterPoly,clusterPolynomial_eval]
+      rw [integral_finsetSum]
+      · apply Finset.sum_congr rfl
+        intro S _
+        apply integral_congr_ae
+        apply Filter.Eventually.of_forall
+        intro ω
+        rw [hu t ht ω,hv t ht ω,Finset.card_compl,Fintype.card_fin]
+        ring
+      · intro S _
+        apply Continuous.integrable_of_hasCompactSupport _ (HasCompactSupport.of_compactSpace _)
+        fun_prop
+    exact heq ▸ H
+  have H := eventually_strict_comparison_of_cluster J Q hnc hqcJ heJ lim
+  filter_upwards [H,self_mem_nhdsWithin (s:=Ioi (0:ℝ))] with e hh he0
+  rw [hj,hj] at hh
+  exact (div_lt_div_iff_of_pos_right (pow_pos he0 k)).mp hh
+
+#print axioms strict_raw_cluster_average
+end
 end KiwiLean.S0004
 ```
