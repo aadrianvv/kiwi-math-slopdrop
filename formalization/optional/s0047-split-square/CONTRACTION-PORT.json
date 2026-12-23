@@ -1,0 +1,682 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "upstream_lean": "4.34.1",
+  "upstream_mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "target_lean": "4.35.0",
+  "target_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "license": "Apache-2.0",
+  "license_source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/LICENSE",
+  "files": [
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/GeneralDetection.lean",
+      "git_blob": "a024465c330af43d426e2a1835431708f3509190",
+      "upstream_sha256": "38158deb262cb11747057f53ff273e8b25d7cbb40567f72aece3df7d1526afb8",
+      "ported_sha256": "042bb354992ef3ff25372d4b32ae9b414ebe5a1d48791f80fa310109d295411e",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.Saxl.SpechtDuality\n"
+          ]
+        ],
+        [
+          "copy",
+          3,
+          5
+        ],
+        [
+          "copy",
+          10,
+          12
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          12,
+          13
+        ],
+        [
+          "copy",
+          14,
+          28
+        ],
+        [
+          "copy",
+          55,
+          58
+        ],
+        [
+          "copy",
+          60,
+          61
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/PolynomialDetection.lean",
+      "git_blob": "f8a1afdce1b4b24b9a9d8845ac329b13dc0e86e3",
+      "upstream_sha256": "ed21558790fbc1634be07a21d3507c3b07aaca35119188bf705ccb549f614b5f",
+      "ported_sha256": "136c0fb246df7c4e37d92a484170d38078007df1220aecebe8f5b4ee3a403756",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import Mathlib.Algebra.MvPolynomial.Funext\n"
+          ]
+        ],
+        [
+          "copy",
+          2,
+          168
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/SquareDetection.lean",
+      "git_blob": "f3b58030a8e97f68717f35b0dcb82a9bd726a81a",
+      "upstream_sha256": "ebcaffe37b01339b57595042adeffabef827b0298d2e21cae74289d459b1cfd9",
+      "ported_sha256": "5356ab5293323db9d8122eef0ffa6fac4922802f2cd1585680d33b415d36e904",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.Saxl.CyclicTensor\n"
+          ]
+        ],
+        [
+          "copy",
+          2,
+          89
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/SymmetricPairs.lean",
+      "git_blob": "2670cbb002de5a8154e29058397f935242fe9cf2",
+      "upstream_sha256": "ce10ead32dd27de217f805ff257deb70b4621fa7402c7cace49a6dd5ea01a6c9",
+      "ported_sha256": "31f2672aea9c6e77a018d5aa18745036129ab4cc1e3eeb55145077a95db3a889",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.Saxl.PositionTensor\n"
+          ]
+        ],
+        [
+          "copy",
+          3,
+          5
+        ],
+        [
+          "copy",
+          10,
+          12
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          12,
+          13
+        ],
+        [
+          "copy",
+          23,
+          30
+        ],
+        [
+          "copy",
+          317,
+          320
+        ],
+        [
+          "copy",
+          322,
+          323
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Semigroup/SemigroupTensor.lean",
+      "git_blob": "74b3f96d8ae747e89d8f4ca017bc88fe955f2b86",
+      "upstream_sha256": "55e4c7bffb02fa48202f4b19e36251cd5544de26d5616111a5877bec368a85da",
+      "ported_sha256": "2d56e4a81b2d2eeef69f1a60d3d2971aebd2295c3deebbf2bcab7ba46afa3244",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.UniversalSquare.Specht.StandardColumns\n",
+            "import OAI.RepresentationTheory.UniversalSquare.Support.WordRelabel\n",
+            "import OAI.RepresentationTheory.UniversalSquare.Support.CommonBasis\n",
+            "import KiwiLean.S0047.TensorPolytabloidSpan\n"
+          ]
+        ],
+        [
+          "copy",
+          3,
+          5
+        ],
+        [
+          "copy",
+          10,
+          12
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          12,
+          13
+        ],
+        [
+          "copy",
+          14,
+          60
+        ],
+        [
+          "literal",
+          [
+            "  exact (KiwiLean.S0047.Contraction.polytabloid_action t e).symm\n"
+          ]
+        ],
+        [
+          "copy",
+          61,
+          62
+        ],
+        [
+          "literal",
+          [
+            "\n",
+            "end Saxl\n",
+            "\n",
+            "namespace Saxl.FlagColumns\n"
+          ]
+        ],
+        [
+          "copy",
+          63,
+          118
+        ],
+        [
+          "copy",
+          130,
+          131
+        ],
+        [
+          "literal",
+          [
+            "end Saxl.FlagColumns\n"
+          ]
+        ],
+        [
+          "copy",
+          154,
+          155
+        ],
+        [
+          "copy",
+          157,
+          158
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Specht/ColumnReorder.lean",
+      "git_blob": "ae72757e649203d7722d8ba2cf389242f506c5e1",
+      "upstream_sha256": "f8dce350afc7d8d75ea366cca1ef324f4a23e8f58cfff7e340cdda9cf8ab4cc0",
+      "ported_sha256": "6d9c28ff7267bce4e2ac8368946f287cc447f74a1b30cd8ccd63917573a5b5b1",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.Saxl.ColumnContraction\n",
+            "import OAI.RepresentationTheory.Saxl.RepeatedProjection\n"
+          ]
+        ],
+        [
+          "copy",
+          4,
+          6
+        ],
+        [
+          "copy",
+          11,
+          13
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          13,
+          14
+        ],
+        [
+          "copy",
+          15,
+          96
+        ],
+        [
+          "copy",
+          130,
+          149
+        ],
+        [
+          "copy",
+          188,
+          191
+        ],
+        [
+          "copy",
+          193,
+          194
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Specht/FlagColumns.lean",
+      "git_blob": "da46c54506b7cf1417708c10d7f7147482363604",
+      "upstream_sha256": "158352cf892419d647129846c7d90a5c8e4032c3c8fd39d585b34c5ff65115e8",
+      "ported_sha256": "dc0b49082828d62e5e07879be8e1782be545832ca0d89fe36eb020a891fc2e99",
+      "pieces": [
+        [
+          "copy",
+          2,
+          3
+        ],
+        [
+          "copy",
+          4,
+          6
+        ],
+        [
+          "copy",
+          11,
+          13
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          13,
+          103
+        ],
+        [
+          "copy",
+          215,
+          218
+        ],
+        [
+          "copy",
+          220,
+          221
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Specht/RepeatedColumns.lean",
+      "git_blob": "f272b6bf84e414cd163f901783b0d557fa99e872",
+      "upstream_sha256": "254513dc95389301a13e7bd0ac3737c54bdc19e4a210798c3ccd82304fa8cad1",
+      "ported_sha256": "a68cd04887ec998deef717e439796f35a0aeb6151ff51fe768f07d11f361a5b8",
+      "pieces": [
+        [
+          "copy",
+          1,
+          264
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Specht/StandardColumns.lean",
+      "git_blob": "10524232f9010abf847e85d92f4ab44d61e34bdd",
+      "upstream_sha256": "b3d9f64db997cde3cb2f4e71e36c311f4e0115b866f32619f8805ae9293bf620",
+      "ported_sha256": "bf0d9d442c5c09f1dd3919740f263e36efd194653c3336b35868b1a6467cd5fa",
+      "pieces": [
+        [
+          "copy",
+          3,
+          5
+        ],
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.UniversalSquare.Support.SingletonPairs\n"
+          ]
+        ],
+        [
+          "copy",
+          5,
+          7
+        ],
+        [
+          "literal",
+          [
+            "noncomputable section\n",
+            "open scoped TensorProduct\n"
+          ]
+        ],
+        [
+          "copy",
+          7,
+          8
+        ],
+        [
+          "copy",
+          13,
+          114
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          114,
+          116
+        ],
+        [
+          "copy",
+          118,
+          119
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Specht/ZeroColumns.lean",
+      "git_blob": "a4e349afa90b910ab611f72185a16b9131c790a8",
+      "upstream_sha256": "7e63c27168ed1406498218dc5cb0d2097016ac5ef245a944587d115b04b64002",
+      "ported_sha256": "441e2e546b4fac82d3884bb4bcfe48254f751e8b242ca323dc6d2fb73b27ae70",
+      "pieces": [
+        [
+          "copy",
+          2,
+          5
+        ],
+        [
+          "literal",
+          [
+            "noncomputable section\n",
+            "open scoped TensorProduct\n"
+          ]
+        ],
+        [
+          "copy",
+          5,
+          6
+        ],
+        [
+          "copy",
+          11,
+          12
+        ],
+        [
+          "copy",
+          13,
+          174
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          174,
+          176
+        ],
+        [
+          "copy",
+          178,
+          179
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Support/CommonBasis.lean",
+      "git_blob": "89ebcf4a68760ea7d5d28cacc7aa0c73254ff110",
+      "upstream_sha256": "b9f734cd17d258e58ca09d1c0b513772aa69284b44ccf5ba9b8d45b0b688a833",
+      "ported_sha256": "64b071c1b6141ee7b6849be03d2b4bcbaa9bb93fb4111a3130d04d6ae283abcb",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.UniversalSquare.Contraction.PolynomialDetection\n",
+            "import OAI.RepresentationTheory.UniversalSquare.Contraction.GeneralDetection\n",
+            "import OAI.RepresentationTheory.Saxl.BandFactorization\n"
+          ]
+        ],
+        [
+          "copy",
+          3,
+          5
+        ],
+        [
+          "copy",
+          10,
+          12
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          12,
+          13
+        ],
+        [
+          "copy",
+          14,
+          31
+        ],
+        [
+          "copy",
+          51,
+          70
+        ],
+        [
+          "copy",
+          107,
+          110
+        ],
+        [
+          "copy",
+          112,
+          113
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Support/SingletonPairs.lean",
+      "git_blob": "a2c6f3878f0b33c30acd8108e114361362719716",
+      "upstream_sha256": "39481cb52c572ca50c5a8dfc820ed466fa720baf0450e2a6635e8bd26531ded6",
+      "ported_sha256": "8e70ec83925f6db5553ba86b1ef35d87a128ba61836925ad75f46b051bc5b25f",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.UniversalSquare.Contraction.SymmetricPairs\n",
+            "import OAI.RepresentationTheory.Saxl.BandFactorization\n"
+          ]
+        ],
+        [
+          "copy",
+          5,
+          7
+        ],
+        [
+          "literal",
+          [
+            "noncomputable section\n",
+            "open scoped TensorProduct\n"
+          ]
+        ],
+        [
+          "copy",
+          7,
+          8
+        ],
+        [
+          "copy",
+          13,
+          14
+        ],
+        [
+          "copy",
+          20,
+          69
+        ],
+        [
+          "copy",
+          259,
+          262
+        ],
+        [
+          "copy",
+          264,
+          265
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Support/WordContents.lean",
+      "git_blob": "66b7fab5fb0adcacb94c13ed38524624d903c68f",
+      "upstream_sha256": "bb2f14c7732f4ae0be4b96b9de747666d08dd9383e4d35dd9cbcf3171d79f4c7",
+      "ported_sha256": "d8ab1c0c3b260211921c6d78eb8e964dd0f0c327b2663217ad03d9c6436a2e87",
+      "pieces": [
+        [
+          "copy",
+          2,
+          3
+        ],
+        [
+          "copy",
+          5,
+          6
+        ],
+        [
+          "copy",
+          11,
+          13
+        ],
+        [
+          "copy",
+          69,
+          101
+        ],
+        [
+          "literal",
+          [
+            "\n"
+          ]
+        ],
+        [
+          "copy",
+          101,
+          103
+        ],
+        [
+          "copy",
+          105,
+          106
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Support/WordRelabel.lean",
+      "git_blob": "744e54db005ae26b10f1776e6b89189832201d1f",
+      "upstream_sha256": "95e23f39cd4878c9b823b13d1e9f977b91a5ccb81aacd28098f11dac640dca72",
+      "ported_sha256": "38c089981c7074dd9546564c50a83396041db78a7d3f953054c47d402a653286",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.Saxl.BandFactorization\n",
+            "import OAI.RepresentationTheory.Saxl.RepeatedProjection\n"
+          ]
+        ],
+        [
+          "copy",
+          3,
+          5
+        ],
+        [
+          "copy",
+          10,
+          11
+        ],
+        [
+          "copy",
+          12,
+          14
+        ],
+        [
+          "literal",
+          [
+            "namespace Saxl\n"
+          ]
+        ],
+        [
+          "copy",
+          14,
+          25
+        ],
+        [
+          "copy",
+          31,
+          76
+        ],
+        [
+          "copy",
+          93,
+          96
+        ],
+        [
+          "copy",
+          98,
+          99
+        ]
+      ]
+    }
+  ],
+  "extracts": [
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Contraction/ContractionNecessary.lean",
+      "git_blob": "a7a3059d668e1ba1b6579c91b7d956764f975f57",
+      "upstream_sha256": "b54e3d0156c0e5b0b8e3aa8a523d731b6052a226805cfe45c912800ba57c001f",
+      "target": "KiwiLean/S0047/TensorPolytabloidSpan.lean",
+      "declarations": [
+        "polytabloid_action",
+        "spechtTensor_linear_ext"
+      ],
+      "ported_sha256": "4eaa6b7402327e6282d3b928df11a67699eb631d891586aaa2bff39bf436311b"
+    }
+  ]
+}
