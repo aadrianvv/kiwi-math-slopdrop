@@ -20,6 +20,7 @@ The module proves:
 - For `0 < b < 1-p`, `mixingTime p b = log ((1-p)/b)`, where `mixingTime` is the literal `sInf` of `{t | 0 ≤ t ∧ worstTV p t ≤ b}`.
 - Exact sharpness data: `exp (p*t) * stationarySurvival p t = 1-p`, quasi-stationary point mass at zero with TV distance `p`, rate/mean and amplitude absolute errors `p`, and `mixingRatio p b = p * log ((1-p)/b) / (1-p)`.
 - The combined `twoState_sharpness_data` theorem assembling these formulas.
+- Uniform sharpness lower bounds: `mixingRatio` is positive and at most `2*p*log(1/b)`, and every error `E = p` satisfies `(1/2)/log(1/b) ≤ E / mixingRatio p b`. `twoState_sharpness_lower_bounds` instantiates this for the rate/mean error, amplitude error, QSD TV error, and time-zero Kolmogorov error.
 
 ## Reproducible verification
 
@@ -30,8 +31,8 @@ lake build KiwiLean.S0580.TwoState
 ./replays/check-s0580.sh
 ```
 
-The replay checks nine source hashes, recompiles the eight local S0001 dependency modules and the S0580 module from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints twenty-three new axiom reports.
+The replay checks nine source hashes, recompiles the eight local S0001 dependency modules and the S0580 module from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints twenty-eight new axiom reports.
 
 ## Outstanding ranked scope
 
-The general finite irreducible-chain bounds, killed-semigroup resurrection contraction, general quasi-stationary fixed point, general rate and amplitude estimates, TV/W1 bounds, reversible estimates, and maximal correlation remain unformalized. For the two-state family, the exact formulas above are proved, but the limiting asymptotic statement as `p → 0` (including a positive lower bound for error divided by the mixing ratio) is not yet formalized, so no complete sharpness-asymptotic claim is made.
+The general finite irreducible-chain bounds, killed-semigroup resurrection contraction, general quasi-stationary fixed point, general rate and amplitude estimates, TV/W1 bounds, reversible estimates, and maximal correlation remain unformalized. For the two-state family, the exact formulas and the explicit uniform positive lower bounds for rate, amplitude, QSD, and time-zero TV error divided by the mixing ratio are proved. The normalized-W1 lower bound is not yet formalized; it needs a survival-integral Wasserstein development and additional integrability estimates, so no complete W1 sharpness claim is made.

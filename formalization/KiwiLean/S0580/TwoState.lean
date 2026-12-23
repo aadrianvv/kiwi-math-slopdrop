@@ -360,6 +360,70 @@ theorem mixingRatio_eq {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
   rw [mixingRatio, mixingTime_eq_log hp0 hp1 hb hba, stationaryMean_eq hp0]
   field_simp [hp0.ne']
 
+theorem mixingRatio_pos {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) : 0 < mixingRatio p b := by
+  rw [mixingRatio_eq hp0 hp1 hb hba]
+  have hlog : 0 < Real.log ((1 - p) / b) := by
+    apply Real.log_pos
+    exact (lt_div_iff₀ hb).mpr (by simpa using hba)
+  exact div_pos (mul_pos hp0 hlog) (by linarith)
+
+theorem mixingRatio_le_two {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) :
+    mixingRatio p b ≤ 2 * p * Real.log (1 / b) := by
+  have hb1 : b < 1 := by linarith
+  have hlog1 : 0 < Real.log (1 / b) := by
+    apply Real.log_pos
+    exact (lt_div_iff₀ hb).mpr (by simpa using hb1)
+  have hlogle : Real.log ((1 - p) / b) ≤ Real.log (1 / b) := by
+    apply Real.log_le_log (div_pos (by linarith) hb)
+    exact div_le_div_of_nonneg_right (by linarith) hb.le
+  rw [mixingRatio_eq hp0 hp1 hb hba]
+  apply (div_le_iff₀ (by linarith : (0 : ℝ) < 1 - p)).mpr
+  calc
+    p * Real.log ((1 - p) / b) ≤ p * Real.log (1 / b) :=
+      mul_le_mul_of_nonneg_left hlogle hp0.le
+    _ = (2 * p * Real.log (1 / b)) * (1 / 2 : ℝ) := by ring
+    _ ≤ (2 * p * Real.log (1 / b)) * (1 - p) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      linarith
+
+theorem error_div_mixingRatio_ge {p b E : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) (hE : E = p) :
+    (1 / 2 : ℝ) / Real.log (1 / b) ≤ E / mixingRatio p b := by
+  have hb1 : b < 1 := by linarith
+  have hlog1 : 0 < Real.log (1 / b) := by
+    apply Real.log_pos
+    exact (lt_div_iff₀ hb).mpr (by simpa using hb1)
+  rw [hE]
+  apply (le_div_iff₀ (mixingRatio_pos hp0 hp1 hb hba)).mpr
+  calc
+    ((1 / 2 : ℝ) / Real.log (1 / b)) * mixingRatio p b ≤
+        ((1 / 2 : ℝ) / Real.log (1 / b)) * (2 * p * Real.log (1 / b)) :=
+      mul_le_mul_of_nonneg_left (mixingRatio_le_two hp0 hp1 hb hba) (by positivity)
+    _ = p := by field_simp [hlog1.ne']
+
+def timeZeroError (p : ℝ) : ℝ := |stationarySurvival p 0 - Real.exp (-(p * 0))|
+
+theorem timeZeroError_eq {p : ℝ} (hp0 : 0 < p) : timeZeroError p = p := by
+  have h : stationarySurvival p 0 - Real.exp (-(p * 0)) = -p := by
+    rw [stationarySurvival_eq le_rfl]
+    simp only [mul_zero, neg_zero, Real.exp_zero, mul_one]
+    ring
+  rw [timeZeroError, h, abs_neg, abs_of_nonneg hp0.le]
+
+theorem twoState_sharpness_lower_bounds {p b : ℝ} (hp0 : 0 < p) (hp1 : p < 1 / 2)
+    (hb : 0 < b) (hba : b < 1 - p) :
+    (1 / 2 : ℝ) / Real.log (1 / b) ≤ |p * stationaryMean p - 1| / mixingRatio p b ∧
+      (1 / 2 : ℝ) / Real.log (1 / b) ≤ |(1 - p) - 1| / mixingRatio p b ∧
+      (1 / 2 : ℝ) / Real.log (1 / b) ≤
+        totalVariation quasiStationary (stationary p) / mixingRatio p b ∧
+      (1 / 2 : ℝ) / Real.log (1 / b) ≤ timeZeroError p / mixingRatio p b := by
+  exact ⟨error_div_mixingRatio_ge hp0 hp1 hb hba (rate_mean_error hp0),
+    error_div_mixingRatio_ge hp0 hp1 hb hba (amplitude_error hp0.le),
+    error_div_mixingRatio_ge hp0 hp1 hb hba (quasiStationary_tv hp0.le),
+    error_div_mixingRatio_ge hp0 hp1 hb hba (timeZeroError_eq hp0)⟩
+
 theorem weightedMean_eq {p : ℝ} (hp0 : 0 < p) :
     weightedMean p = (1 - p) / p := by
   rw [weightedMean, Fin.sum_univ_two]

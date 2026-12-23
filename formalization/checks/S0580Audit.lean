@@ -23,3 +23,8 @@ import KiwiLean.S0580.TwoState
 #print axioms KiwiLean.S0580.amplitude_error
 #print axioms KiwiLean.S0580.mixingRatio_eq
 #print axioms KiwiLean.S0580.twoState_sharpness_data
+#print axioms KiwiLean.S0580.mixingRatio_pos
+#print axioms KiwiLean.S0580.mixingRatio_le_two
+#print axioms KiwiLean.S0580.error_div_mixingRatio_ge
+#print axioms KiwiLean.S0580.timeZeroError_eq
+#print axioms KiwiLean.S0580.twoState_sharpness_lower_bounds
