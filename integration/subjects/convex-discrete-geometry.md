@@ -10,7 +10,7 @@
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **1.** | [Polynomial simultaneous reduction of a lattice and its dual](../../results/discrete-geometry-and-tilings/r189-seysen-polynomial-reduction/PROOF.md) | R189 | ✅ | [✓](../../review/reports/r189.md#5-prior-work) | 11H | 52C | assigned |
 | **9.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](../../results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ✅ | [✓](../../review/reports/r192.md#5-prior-work) | 52A | 46B | assigned |
-| **10.** | [Schäffer’s unrestricted girth conjecture](../../results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) | S0002 | 🖥️ | [✓](../../review/reports/s0002.md#5-prior-work) | 52A21 | 53C60 52A38 | assigned |
+| **10.** | [Schäffer’s unrestricted girth conjecture](../../results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) | S0002 | ✅ | [✓](../../review/reports/s0002.md#5-prior-work) | 52A21 | 53C60 52A38 | assigned |
 | **14.** | [Sharp order for discrete slicing in every codimension](../../results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ✅ | [✓](../../review/reports/r193.md#5-prior-work) | 52C | 11H | assigned |
 | **23.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](../../review/reports/r052.md#5-prior-work) | 52C | - | assigned |
 | **27.** | [Rademacher–Vempala random-section convexity conjecture](../../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) | S0006 | ✅ | [✓](../../review/reports/s0006.md#5-prior-work) | 52A30 | 68Q25 60D05 | assigned |

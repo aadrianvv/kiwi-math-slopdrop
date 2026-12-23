@@ -1,0 +1,19 @@
+'KiwiLean.S0002.PhysicalFourier.schaffer_actual_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0002.PhysicalFourier.schaffer_actual_noneuclidean_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0002.PhysicalFourier.schaffer_full_ranked_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0002.PhysicalFourier.unrestricted_second_variation_ge_pi_over_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0002.Arclength.actual_girth_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0002.PhysicalFourier.NegativeTrial.negative_actual_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.S0002.PhysicalFourier.uniform_near_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0002.FamilyHessian.blend_energy_uniform_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0002.PhysicalFourier.interpolant_radial_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

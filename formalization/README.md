@@ -807,3 +807,7 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 ## S0004: Ellipse maximizes planar convex-position probability
 
 [Full manuscript scope](S0004-SCOPE.md) verified, including the actual normalized iid law and the directional equality characterization. External Alexandrov–Fenchel source licensed and pinned; see the [strict replay script](replays/check-s0004.sh).
+
+## S0002: Schäffer’s unrestricted girth conjecture
+
+[Full ranked scope](S0002-SCOPE.md) verified, including strict unrestricted girth and nonellipsoidal equality at 2π. [Strict replay](replays/check-s0002.sh).

@@ -1,0 +1,2185 @@
+{
+  "byte_identical_strict_rebuild_of_newer_sources": [
+    {
+      "module": "KiwiLean.S0002.GirthContinuity",
+      "source_sha256": "419b68740d5b8e4f5d7f5820f58a1e332a2e05e8c2e12e7921ccfd546d0b6d4a",
+      "object_sha256": "470519f784d851203e8909548cb59b4555faaa8c8fe6625e92f0cfd7b5104716"
+    },
+    {
+      "module": "KiwiLean.S0002.EqualityCompanion",
+      "source_sha256": "527fd3045c7c1f04b23d96658b3f6d3997ebd17ddaff0631c11c0f0b42ac5cd1",
+      "object_sha256": "3aa6a8adeb0e2abcb351c836ed98c40d25baa78630cba485a906e3a8d122671d"
+    }
+  ],
+  "root": "KiwiLean.S0002.SchafferActualTheorems",
+  "closure_size": 155,
+  "modules": [
+    {
+      "module": "KiwiLean.S0002.AntiperiodicGap",
+      "source": "KiwiLean/S0002/AntiperiodicGap.lean",
+      "source_sha256": "b5216ddce78b53baf52099ae9ab3643b81c932d7a9db9471f2457a9ff8e6f121",
+      "object_sha256": "c527e24ffe31759dc698a3ba2adc054e81879900a35aacef5fc32b7988a9772e",
+      "source_size": 9329
+    },
+    {
+      "module": "KiwiLean.S0002.AbsorbJetErrors",
+      "source": "KiwiLean/S0002/AbsorbJetErrors.lean",
+      "source_sha256": "b8a219a5828a9adb52883e2c54aac87744a86082a9d5fd1c661ea71c82b5d906",
+      "object_sha256": "587c9c8b46fcdf17a7845f6ec16b4ffc0313193c2edebf5c65a3e458482e6b88",
+      "source_size": 2662
+    },
+    {
+      "module": "KiwiLean.S0002.PerturbationPolynomial",
+      "source": "KiwiLean/S0002/PerturbationPolynomial.lean",
+      "source_sha256": "e6bbd1f5e0f62482f7eec819d27a7775b0292ca5781318ec2d872fa3fdca0615",
+      "object_sha256": "44e717cd39c430db3300a049e21c326813971aff15e0ddb3780abb286ca9ecd3",
+      "source_size": 4802
+    },
+    {
+      "module": "KiwiLean.S0002.EuclideanPerturbation",
+      "source": "KiwiLean/S0002/EuclideanPerturbation.lean",
+      "source_sha256": "264bbbe760aeae62be66f44b110138419d3aa365ef1b7fee246971a79fe49c42",
+      "object_sha256": "26fa1915d136da3050d60afb16b04da1666dad8a9612bd443f0e6208bae3af0d",
+      "source_size": 2815
+    },
+    {
+      "module": "KiwiLean.S0002.EuclideanOrbit",
+      "source": "KiwiLean/S0002/EuclideanOrbit.lean",
+      "source_sha256": "2ade7e16ad27710dfa7087d7817649effb451f4bbf5918f546d5aab619ce89f0",
+      "object_sha256": "8db1478b33a1b4e1db07485800160cdcd2183c2eb5340d4a71604f9a6e50ce88",
+      "source_size": 2787
+    },
+    {
+      "module": "KiwiLean.S0002.JacobiModes",
+      "source": "KiwiLean/S0002/JacobiModes.lean",
+      "source_sha256": "8d4d2cff3da98dc0aae8aa55e4b66b499362d61d40b35c1115499c32c256dcb6",
+      "object_sha256": "41b1226e62ded288e5daf30fdfd501c92ba15fe97770d066e8e2d98442fc2f68",
+      "source_size": 6809
+    },
+    {
+      "module": "KiwiLean.S0002.FourierPairing",
+      "source": "KiwiLean/S0002/FourierPairing.lean",
+      "source_sha256": "e628427a40aaf972b361b26f9d830832e0d17af3d0d2d8f13ebec8a5512f32bf",
+      "object_sha256": "887cda9a3f301ad99b584a260e22a5ff43790096477b722f94cec100323cfb2f",
+      "source_size": 7630
+    },
+    {
+      "module": "KiwiLean.S0002.FiniteVariation",
+      "source": "KiwiLean/S0002/FiniteVariation.lean",
+      "source_sha256": "6eafe9ed6967bc95152eedcdd442ba467c0e2770fa8ddd9f4062aaf6d9289491",
+      "object_sha256": "c51f365d09242b68745e6da0af5233a36c6e69dc6af42a869fcd9ee240685a5d",
+      "source_size": 5952
+    },
+    {
+      "module": "KiwiLean.S0002.UnrestrictedVariation",
+      "source": "KiwiLean/S0002/UnrestrictedVariation.lean",
+      "source_sha256": "79d341ae773425a35494a6fdbbbb55f75c792f8b8ea464522a4d329a650064eb",
+      "object_sha256": "7d8f9bdf1c79d10b71168f88d90e58011d5be010e0f5ce17c7afe9d758139f81",
+      "source_size": 8827
+    },
+    {
+      "module": "KiwiLean.S0002.MovingFrameEnergy",
+      "source": "KiwiLean/S0002/MovingFrameEnergy.lean",
+      "source_sha256": "7dfb66926046c3eb73e70b1a6ed68c68b62f37ef1495a99151416d848b990364",
+      "object_sha256": "d06b6e74273c0af4c69df9c5bca8b9dba7ffe5a3fe9c8159a78385bba2652ccb",
+      "source_size": 4495
+    },
+    {
+      "module": "KiwiLean.S0002.RadialPullback",
+      "source": "KiwiLean/S0002/RadialPullback.lean",
+      "source_sha256": "7410318179d9dadf653685922004439df4b66ad788966eb48f2d7d3ddae94795",
+      "object_sha256": "d19faeb804d17afc3970a1bca53cbe9d82882f65e285d72b506837617c0b78d7",
+      "source_size": 6238
+    },
+    {
+      "module": "KiwiLean.S0002.VelocityLocalization",
+      "source": "KiwiLean/S0002/VelocityLocalization.lean",
+      "source_sha256": "9bde868284b7f777a7f4cab3d6859b8a2a837ca8210a391dcbef22263ce204c5",
+      "object_sha256": "e30ac9aa5eff23402f66d509db82e8c594e372912e69371574d9fe6cb43472a2",
+      "source_size": 3769
+    },
+    {
+      "module": "KiwiLean.S0002.FirstModeGap",
+      "source": "KiwiLean/S0002/FirstModeGap.lean",
+      "source_sha256": "c2ae1baa421865f4c2d8223224063d29683601cc6a41c2692e28f82b925cbd59",
+      "object_sha256": "ab5f8c41f526cf7f30a12d106e7dcf188ef837920bfbb329abd3ca2d05aa1194",
+      "source_size": 5255
+    },
+    {
+      "module": "KiwiLean.S0002.FullReducedVariation",
+      "source": "KiwiLean/S0002/FullReducedVariation.lean",
+      "source_sha256": "f27a9930ee85513b510cb53df62e367106224ff97f12f47051261641ace9f04d",
+      "object_sha256": "46e3ac99e73242efcb76581d529c92da5931694521fd7dd8e2ed3ac6447332bb",
+      "source_size": 1230
+    },
+    {
+      "module": "KiwiLean.S0002.AntipodalSup",
+      "source": "KiwiLean/S0002/AntipodalSup.lean",
+      "source_sha256": "e394894e4437ee0a2943294a7165a68568b12c653d549e774b815a9248a3adbb",
+      "object_sha256": "c3c78c1c51f78d7dcb7531d529f90e45e01f836c75879125618754f203535d82",
+      "source_size": 2989
+    },
+    {
+      "module": "KiwiLean.S0002.FirstModeProjection",
+      "source": "KiwiLean/S0002/FirstModeProjection.lean",
+      "source_sha256": "d26f24b3b36ddea853d4fcb0d9988d822ee96c1ac80b6b414de046dc0ec0c58b",
+      "object_sha256": "039ad1715390804ab60778ce1b9988a5e7e938927b7dc71b578debd069505d24",
+      "source_size": 4002
+    },
+    {
+      "module": "KiwiLean.S0002.RoundProjectionData",
+      "source": "KiwiLean/S0002/RoundProjectionData.lean",
+      "source_sha256": "afd22c52bc32415b06fb5d34f778e5089b67d5ececa21b316883f342022236ca",
+      "object_sha256": "46800891c831737e6ff12969eb767e3633b0efd74d862639ab414c4fccf8aaad",
+      "source_size": 3602
+    },
+    {
+      "module": "KiwiLean.S0002.RoundProjectionEnergy",
+      "source": "KiwiLean/S0002/RoundProjectionEnergy.lean",
+      "source_sha256": "1d12da2f882220cf88c5883ca2b5eee14890ddbb81f4c1f2aa27de3d22e59838",
+      "object_sha256": "0ea030f3764cb70ef237c20055a7012e864244abf4dcafb3283d2911f212efb4",
+      "source_size": 3709
+    },
+    {
+      "module": "KiwiLean.S0002.FirstFrame",
+      "source": "KiwiLean/S0002/FirstFrame.lean",
+      "source_sha256": "9f6eb1d3745ccdfbc45961cd7f2cde079ae515b0e022b0436e49feec0ed476bb",
+      "object_sha256": "b841cb7d1cf0d0b89c192c6db4ce460c2ab19d36be5a830bef14976027e9993e",
+      "source_size": 3682
+    },
+    {
+      "module": "KiwiLean.S0002.RoundLocalization",
+      "source": "KiwiLean/S0002/RoundLocalization.lean",
+      "source_sha256": "1e0407ba5be6c3b2f97a723ed92dbf0862480794d31e844386be6a0d7de265e0",
+      "object_sha256": "061d66a25d57a10a8f598bf97c77199ec5461500f0c3cfb08296fbec34804cd3",
+      "source_size": 2922
+    },
+    {
+      "module": "KiwiLean.S0002.KineticLocalization",
+      "source": "KiwiLean/S0002/KineticLocalization.lean",
+      "source_sha256": "8f4daf76b028e825f6b3bfb76fc81fc8c78089fa06851a6150574b51058a678e",
+      "object_sha256": "0d4b365e0b5f7e196456d67d013a66d3366930dcbe1e729203a1987a6aaec6a7",
+      "source_size": 3566
+    },
+    {
+      "module": "KiwiLean.S0002.H1IntegralBound",
+      "source": "KiwiLean/S0002/H1IntegralBound.lean",
+      "source_sha256": "0e4cdd7e05f7025cf0fe62d526a1a96fcc58af1b7c7b3b09caac82b6756f1f85",
+      "object_sha256": "61d1779519c81ada4633fc6f771f60830b045c1edc8f5b763d3c3a96ac594e0a",
+      "source_size": 2029
+    },
+    {
+      "module": "KiwiLean.S0002.SpeedObservables",
+      "source": "KiwiLean/S0002/SpeedObservables.lean",
+      "source_sha256": "2ddea9fd9761dbde5eda031b12d175344ce1b1215a12add05bc070435aa32901",
+      "object_sha256": "f18eb4598f943a054d6934d39605c455ea5e7240c61701c7c12422e585503668",
+      "source_size": 3968
+    },
+    {
+      "module": "KiwiLean.S0002.FirstCoefficientControl",
+      "source": "KiwiLean/S0002/FirstCoefficientControl.lean",
+      "source_sha256": "dac91e66f5619eb273cda4237a3d7921a9da3f618fca5dfe294e3355da60c325",
+      "object_sha256": "3f64b4a8923c76ab4142c8e5dad4910e750fece1f709b90385ea73b68df74755",
+      "source_size": 6423
+    },
+    {
+      "module": "KiwiLean.S0002.RadialJet",
+      "source": "KiwiLean/S0002/RadialJet.lean",
+      "source_sha256": "1b0f98ff3806b0bc7e5aab61bc1740c2e1f0a895948fe88690a1d1ec6117860c",
+      "object_sha256": "47848320d885f0d92fcc1a8e5188e26cc56801d4e093e8c7521140756e99e5e2",
+      "source_size": 5206
+    },
+    {
+      "module": "KiwiLean.S0002.UniformSpeedJet",
+      "source": "KiwiLean/S0002/UniformSpeedJet.lean",
+      "source_sha256": "8ec9559bb3e2d39d30bd871b6c8ed831c6b840bb71806176f4541b0d7e0006c5",
+      "object_sha256": "41fc65ab997ed4d9a79d7e1aeaa5c102d6b674066451181715dd0fcf6dfe1fed",
+      "source_size": 6752
+    },
+    {
+      "module": "KiwiLean.S0002.IntegratedSpeedTaylor",
+      "source": "KiwiLean/S0002/IntegratedSpeedTaylor.lean",
+      "source_sha256": "ca0dbaef8e6539a110cb5529d5169f7725a533037bd4ddd36a519ad0a2694269",
+      "object_sha256": "a1c6fdc88e3cefd03f15265e129d1aa23f268066ae513e339a3345e62111ac23",
+      "source_size": 3742
+    },
+    {
+      "module": "KiwiLean.S0002.SpeedComparison",
+      "source": "KiwiLean/S0002/SpeedComparison.lean",
+      "source_sha256": "66bc7fcd7b408d7a996ffdc0992117f1cb2db9db477769fa1756d9bc4a6e8db8",
+      "object_sha256": "096057a30cbee8a5ca1d8f37f46942416bc61c383b9b8122996926d77cc82dd3",
+      "source_size": 5061
+    },
+    {
+      "module": "KiwiLean.S0002.ActualBootstrap",
+      "source": "KiwiLean/S0002/ActualBootstrap.lean",
+      "source_sha256": "5c95ae30a80e1b3d3f1e40c08bf313017566148bd102df935613e22875ec2133",
+      "object_sha256": "8baa0f46e0a66f48476ab926266e26a6e140bfa905f2bcf675b817110b06315c",
+      "source_size": 5633
+    },
+    {
+      "module": "KiwiLean.S0002.StereographicFrame",
+      "source": "KiwiLean/S0002/StereographicFrame.lean",
+      "source_sha256": "a3104bcf992a7f643cb0ad967ac91ea761b128f8e8446f1f8fa67c6016df2835",
+      "object_sha256": "e426270744c0fe1ab8c8fc4b1180c93e6627dcad7705bbf91c98d6621d8e179b",
+      "source_size": 2263
+    },
+    {
+      "module": "KiwiLean.S0002.FramePlane",
+      "source": "KiwiLean/S0002/FramePlane.lean",
+      "source_sha256": "2542a07249aa527d5af3d9a794042dac0e914fe2b28fd4f64938a479dbcbd4f6",
+      "object_sha256": "15ca29da9ec9818cc39cc684c19239abc29ba47386bb1945c31e4ed9a6dcba2e",
+      "source_size": 5672
+    },
+    {
+      "module": "KiwiLean.S0002.EuclideanFrame",
+      "source": "KiwiLean/S0002/EuclideanFrame.lean",
+      "source_sha256": "befafcdb762fd56b9dd7deafbae28ddf6e22695d7a56c9a0ddcec2f6bcb01a58",
+      "object_sha256": "14654fcd743c2483e945abe5a374ab7b5ae35693454baf1b0672da8b103c003a",
+      "source_size": 4892
+    },
+    {
+      "module": "KiwiLean.S0002.CircleLaurent",
+      "source": "KiwiLean/S0002/CircleLaurent.lean",
+      "source_sha256": "ae7e928ee0dbce10abe2068d52830268c9e5a24ad1ab8df37ce740aa4aeec74f",
+      "object_sha256": "c2b711e1c73cf7fb068dc6bfa7f24bb53979e3a59832e220daa77b7b5c018ed6",
+      "source_size": 4104
+    },
+    {
+      "module": "KiwiLean.S0002.PerturbationLaurent",
+      "source": "KiwiLean/S0002/PerturbationLaurent.lean",
+      "source_sha256": "7aac773a9618f77f7137c1ad69b7308fbf56c370087b4ba894b3658148ed4913",
+      "object_sha256": "f30a92735fedca95809e66d8eb35f976d586eb448840dec28f6d882f8e27d485",
+      "source_size": 2748
+    },
+    {
+      "module": "KiwiLean.S0002.PerturbationBands",
+      "source": "KiwiLean/S0002/PerturbationBands.lean",
+      "source_sha256": "ed804b8704095e134aeeeedf63c60441ef45f1b7e8e616bad514dc03916fe032",
+      "object_sha256": "a4da117845f1191d49b6609c42544ea96eeef2eecb2b35d2850cbcb37d880537",
+      "source_size": 5526
+    },
+    {
+      "module": "KiwiLean.S0002.LaurentReconstruction",
+      "source": "KiwiLean/S0002/LaurentReconstruction.lean",
+      "source_sha256": "0937f52a327d97a5f667dd4ffe24dd182217a6e0a28efa2cb06b9e4ef7d5623b",
+      "object_sha256": "3362434e4e1213be96505dedbeb0bf8bee02cf1647690287e438e6e6148eaef7",
+      "source_size": 5281
+    },
+    {
+      "module": "KiwiLean.S0002.PhysicalVariation",
+      "source": "KiwiLean/S0002/PhysicalVariation.lean",
+      "source_sha256": "aafa601e97028c22992689edb27defec90caefac12ad9d14f8f16c3383825e68",
+      "object_sha256": "803f37949ef3d8c7799dc712c5e91326432d88d3ae8647620f68cbdfd0efdd76",
+      "source_size": 3349
+    },
+    {
+      "module": "KiwiLean.S0002.EuclideanCircleJet",
+      "source": "KiwiLean/S0002/EuclideanCircleJet.lean",
+      "source_sha256": "68561542f4e184899bd7d004fdc2cc30dcf25cce826b4a63de6bc2bf1a446615",
+      "object_sha256": "32821e9814b3bc06e47cb38409d474858845091da7c81b8c41dd9918108c6774",
+      "source_size": 3367
+    },
+    {
+      "module": "KiwiLean.S0002.MovingFrameLinear",
+      "source": "KiwiLean/S0002/MovingFrameLinear.lean",
+      "source_sha256": "25f6ec8a289ac13c9c2990eb45758e38b37a3d27db04c5af6427fc3a71a52e55",
+      "object_sha256": "0e293035d5b5e5a709e0b4d4a5f8d9c16d348dd28d58209872a4967a9d8d7499",
+      "source_size": 4109
+    },
+    {
+      "module": "KiwiLean.S0002.DensePolyCertificate",
+      "source": "KiwiLean/S0002/DensePolyCertificate.lean",
+      "source_sha256": "232e9098469c502ddd1a57ed7222a919228e61e617ab0c923833d47c13192045",
+      "object_sha256": "21afd178ad49607dc58fcd050ef7369ef0d0fea96d099d3cee35e8eebf628e11",
+      "source_size": 4624
+    },
+    {
+      "module": "KiwiLean.S0002.DenseLaurent",
+      "source": "KiwiLean/S0002/DenseLaurent.lean",
+      "source_sha256": "ab203cc359d719c1e28e553c9aee9cda982b5d88838d650caa7f055ef987282f",
+      "object_sha256": "2a942c0a97beb9084819903b883d4f03be938f0acedab8b965a9368f0bc81432",
+      "source_size": 6637
+    },
+    {
+      "module": "KiwiLean.S0002.PackedIdentity",
+      "source": "KiwiLean/S0002/PackedIdentity.lean",
+      "source_sha256": "22bd2db70ce52693c0919993f054ef1993f748929b295665c0ebb51420f03efe",
+      "object_sha256": "9dfa14e9ca9227144fe85a5eeee2d4346ec79226528e4801fd14b92f783bd0bf",
+      "source_size": 3390
+    },
+    {
+      "module": "KiwiLean.S0002.DensePolyInteger",
+      "source": "KiwiLean/S0002/DensePolyInteger.lean",
+      "source_sha256": "9fa96bd4ec5328d5fc2d5da8a34087c6674d50384b512c7b28d9f68470cda73e",
+      "object_sha256": "53dee27b4f9eb5ebec0230ae4218e2dacda0e83890563cb8cb066af68d9da1ed",
+      "source_size": 4241
+    },
+    {
+      "module": "KiwiLean.S0002.DenseLaurentInteger",
+      "source": "KiwiLean/S0002/DenseLaurentInteger.lean",
+      "source_sha256": "46e154713bd103aeb0592f5b91bce900cf5109145e0e80f4be587c25484e0978",
+      "object_sha256": "4076b290005db18bad3873447d4713c139fb7fcb5871732e397951318cd47f78",
+      "source_size": 4640
+    },
+    {
+      "module": "KiwiLean.S0002.DensePolyBounds",
+      "source": "KiwiLean/S0002/DensePolyBounds.lean",
+      "source_sha256": "cfba345da3ee4af42aee72ff2b79ee3f42e0b684319d6236f8932efb8b9def49",
+      "object_sha256": "b255fb2a62b00e4469a2ae2b14a4aa4d1f81a821f7e3e5cfa20d91c7abc5552b",
+      "source_size": 6177
+    },
+    {
+      "module": "KiwiLean.S0002.DenseLaurentBounds",
+      "source": "KiwiLean/S0002/DenseLaurentBounds.lean",
+      "source_sha256": "a826a58735ddb4d83f58b4ebcd74e795cb6497960717e6c24cd95325de62001a",
+      "object_sha256": "cd915e81b629b4802942c43529cbb2a756107fca9743f694dbe8133968ef6122",
+      "source_size": 6719
+    },
+    {
+      "module": "KiwiLean.S0002.PerturbationClear",
+      "source": "KiwiLean/S0002/PerturbationClear.lean",
+      "source_sha256": "eec5c7dafe0da581ef77467d6e7e4112cfcef34be8de0c0134517bf51743b789",
+      "object_sha256": "0aaad99d60cc9ce9cdf2d24c8f0fdad4e544897bd6133d7dc2951dfd447dc4dd",
+      "source_size": 6738
+    },
+    {
+      "module": "KiwiLean.S0002.PackedFrameData",
+      "source": "KiwiLean/S0002/PackedFrameData.lean",
+      "source_sha256": "6b91b889574fd53b2be3733d860b442b3800c2fc8589493970ce5e4bd7240fe0",
+      "object_sha256": "23bc9f65a7b485ac667de0e65a9b5b2e92c66f9f75769085d62ff1786746f0e1",
+      "source_size": 5627
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousInput",
+      "source": "KiwiLean/S0002/HomogeneousInput.lean",
+      "source_sha256": "40cf3c3c9c157bca30a08758c4814871520fca5ba68d68c1e7a3d6e73ca2d6f0",
+      "object_sha256": "b8bf304ae58e70277d9b329cae0b4eb0115b6bece0d26b8a2d02f59e1c62a63a",
+      "source_size": 4881
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousBridge",
+      "source": "KiwiLean/S0002/HomogeneousBridge.lean",
+      "source_sha256": "055d9e2e8a78dafe7fe9d200f8f283be95b1e8981447bb3d534bd6e8a495bc69",
+      "object_sha256": "2cac30c5a4171d1996baf76aa9aeffec68df20a635fa55735c2bbe5cdb71d1f6",
+      "source_size": 2087
+    },
+    {
+      "module": "KiwiLean.S0002.LaurentWeight",
+      "source": "KiwiLean/S0002/LaurentWeight.lean",
+      "source_sha256": "8cbbec7b121ffb66b4af9e7fa2f0bcc06ce6dd4712deb34ed89e85911c409b36",
+      "object_sha256": "0fc6c5fdf909254c79fbfaa9d44da738ec85cbfeb223216eda4630cf738bb18f",
+      "source_size": 5121
+    },
+    {
+      "module": "KiwiLean.S0002.PackedQPolynomial",
+      "source": "KiwiLean/S0002/PackedQPolynomial.lean",
+      "source_sha256": "01cde2b376880f6be54b673ebec5576718450848ae53dd988b0fdd209bc3ebe7",
+      "object_sha256": "5e4dba773ca03719cbb580d957113a5ce685aa74cb2fc7aa44da1fe1fcb68a4f",
+      "source_size": 5050
+    },
+    {
+      "module": "KiwiLean.S0002.PackedPhysicalFourier",
+      "source": "KiwiLean/S0002/PackedPhysicalFourier.lean",
+      "source_sha256": "874f5c5b6a5051f052b2482e1c8330ee4b063853cafebae2b5be20ad59d2d561",
+      "object_sha256": "7e48838a03fcfe626b85f4b35c32dd1158ee8253cfaab51f5decce610772d4a7",
+      "source_size": 2966
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousCell",
+      "source": "KiwiLean/S0002/HomogeneousCell.lean",
+      "source_sha256": "e0784a4e8b4da14d7c9afc4a24c62e8d8ce1efbd0bef3470c587ec96ef9f4b4f",
+      "object_sha256": "f20c69e156103c93b42e6e7ed3f7e2849d2dcb5334ba145fd810b8bc2c04ec9e",
+      "source_size": 2046
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousPacked",
+      "source": "KiwiLean/S0002/HomogeneousPacked.lean",
+      "source_sha256": "100ce90983fa46200a4a78371d847218e4906d9a2692a426f92603e701c42068",
+      "object_sha256": "625512775d25662ca3d670a278d7bb260e9b9ca7cc68966c071d811bebbafc30",
+      "source_size": 4328
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousTable0",
+      "source": "KiwiLean/S0002/HomogeneousTable0.lean",
+      "source_sha256": "1a553fdce42d54580a8ab36a3ff77ea3d53d46be1630ed7429318298fb468a47",
+      "object_sha256": "8f3951c1d6eb340cccf5f4c49aeedcb0f6bd071769d9ef2e78ae33178c0b26a7",
+      "source_size": 42686
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousPacked0",
+      "source": "KiwiLean/S0002/HomogeneousPacked0.lean",
+      "source_sha256": "527e047af40f26df46c2801ed9db6d3cb821b28161655399a52a82187e4231be",
+      "object_sha256": "4915edcbcfe1e8c4cdc4e3ec3a7248012fb6a4ebdadd6b09e4bd6c7bb9a74ae2",
+      "source_size": 970
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousTable1",
+      "source": "KiwiLean/S0002/HomogeneousTable1.lean",
+      "source_sha256": "c1f449095b2947ad1f2c6197372c874bda615013c28a3e6017238d16e4d8ab65",
+      "object_sha256": "2dfe0a1b5c6b7762ffd16a21f0f58c78ef00980136d69c1187116567fbd9c997",
+      "source_size": 42675
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousPacked1",
+      "source": "KiwiLean/S0002/HomogeneousPacked1.lean",
+      "source_sha256": "07bb378b8a401d84bd156062ee93f1dd512b37605d4f2566a4fd198bc67ccc5c",
+      "object_sha256": "4d17dc3a26fc08bba8e82d7a2a8ab44cfddacfdc2e450a00554d1bbc22b97b22",
+      "source_size": 970
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousTable2",
+      "source": "KiwiLean/S0002/HomogeneousTable2.lean",
+      "source_sha256": "0bb17a77b279af32bfdac03d82bb049a17b2579baaf58595d88fb8c89c2f52b8",
+      "object_sha256": "ebfa0c28c2ef6ae0cdaf97d41cf2c6aa548f0e96c606d1a9750b4a82e64e05b0",
+      "source_size": 42677
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousPacked2",
+      "source": "KiwiLean/S0002/HomogeneousPacked2.lean",
+      "source_sha256": "c2550cd86f29d783f40d763a5cdae5dac29af62113fc2b888697ad9c503021b6",
+      "object_sha256": "8087393493cf90c2c06c989f9f9fe4af9b51d0f09c3f37143fbd1d8c45a3de36",
+      "source_size": 970
+    },
+    {
+      "module": "KiwiLean.S0002.HomogeneousSquare",
+      "source": "KiwiLean/S0002/HomogeneousSquare.lean",
+      "source_sha256": "13730159ee4d0253f06822690264e27ed080d932f1561ec341330410ac4c2df3",
+      "object_sha256": "87fd2499d4cad46f8e66b8f7a25d05cc1a613a1e4312957b8c03812d73c5d974",
+      "source_size": 11220
+    },
+    {
+      "module": "KiwiLean.S0002.PackedQBounds",
+      "source": "KiwiLean/S0002/PackedQBounds.lean",
+      "source_sha256": "4670637ecd0b14ca21aab9cde00543a1d63d97d89b172d9c31802816fdcb2937",
+      "object_sha256": "6559e7457c7c1fbd2a52ccac1d4a6ca411a3aeea246877b2ff284d79b4093f11",
+      "source_size": 7209
+    },
+    {
+      "module": "KiwiLean.S0002.PackedFourierBoundsCheck",
+      "source": "KiwiLean/S0002/PackedFourierBoundsCheck.lean",
+      "source_sha256": "efc08b49399e5ed75c9cf2d7dbab8118a562ad7e9f00058ec73d734a812698ad",
+      "object_sha256": "b3022c5bc75f5aa2b127e443f56e23f12800af550ea837bddf898cc9b16bd417",
+      "source_size": 1072
+    },
+    {
+      "module": "KiwiLean.S0002.PackedQSemantic",
+      "source": "KiwiLean/S0002/PackedQSemantic.lean",
+      "source_sha256": "5fa63693f4c6d1910eb77f79bb6c4087d07f2959dd274e61b158e543afa979d6",
+      "object_sha256": "8a668c97ceef3b11aefd6921be91d0ace871d3bd14fbf4be29765957d331354d",
+      "source_size": 7371
+    },
+    {
+      "module": "KiwiLean.S0002.FourierPhase",
+      "source": "KiwiLean/S0002/FourierPhase.lean",
+      "source_sha256": "44f433212f7d0051173a4918407091a0522a36fd4a9b912699821a30968715c1",
+      "object_sha256": "9117e56286fcddf40599553c31c15f99f77709bbd8a2ada5e865fc38175e54fc",
+      "source_size": 3955
+    },
+    {
+      "module": "KiwiLean.S0002.PhysicalFramePhase",
+      "source": "KiwiLean/S0002/PhysicalFramePhase.lean",
+      "source_sha256": "0074f92117fbd76d72a88cb538150775badfe745671b9650a8cb70d8f034ccb8",
+      "object_sha256": "eaffb24d44e77b4339c1a0c31afffafa2172c2e3478bf6ef99a072b29d1a9f19",
+      "source_size": 3879
+    },
+    {
+      "module": "KiwiLean.S0002.SpatialReflection",
+      "source": "KiwiLean/S0002/SpatialReflection.lean",
+      "source_sha256": "1dd1fbfa8f2ed4e8551ec3822ca6244500335c651a54f93be8e769f75ebe8b9f",
+      "object_sha256": "121ab5e6494a7bb59bdc8a0d430ea9caed3d295e0811980626461539d681cb1d",
+      "source_size": 2657
+    },
+    {
+      "module": "KiwiLean.S0002.OuterPolynomial",
+      "source": "KiwiLean/S0002/OuterPolynomial.lean",
+      "source_sha256": "aced094e28fe9e81856dc67039f15621f834b131daf18d34d8348084c657773b",
+      "object_sha256": "6617719d7fac34ffffbf5d0100cc9d6e3fba209a16440db186d3657ca54b00c7",
+      "source_size": 7150
+    },
+    {
+      "module": "KiwiLean.S0002.PackedDifferenceEven",
+      "source": "KiwiLean/S0002/PackedDifferenceEven.lean",
+      "source_sha256": "f1a7d690333530f872d0589fd311106ca692775193fd233058d55ca876ede64e",
+      "object_sha256": "8c38166cfb0d5770f0c0d3dda852d3eb63fa1dd639944ace33e28fe6d41d6c64",
+      "source_size": 1694
+    },
+    {
+      "module": "KiwiLean.S0002.OuterLaurentDegree",
+      "source": "KiwiLean/S0002/OuterLaurentDegree.lean",
+      "source_sha256": "6271db4097e4571060a59817a06054f401d44ee4060eb5a1b5bc0c2171bbaf2f",
+      "object_sha256": "92c96070f33b6d9e6b292159d3a030b186b65400a0bb2131d4f442c6d47bbeaf",
+      "source_size": 4593
+    },
+    {
+      "module": "KiwiLean.S0002.PackedOuterDegree",
+      "source": "KiwiLean/S0002/PackedOuterDegree.lean",
+      "source_sha256": "6c53a9a3b504977a1f65eec98b919c429f90a0b8741f7318dfac2d09bded70f6",
+      "object_sha256": "dd6f94a2e41fb6845cded4102a70a5aad46bf09f73758b7a1eee0b28083abe05",
+      "source_size": 2279
+    },
+    {
+      "module": "KiwiLean.S0002.PackedSmallFactor",
+      "source": "KiwiLean/S0002/PackedSmallFactor.lean",
+      "source_sha256": "41b60539b003b0ebbd85107a3f6a9f05447c46747756a294bfccd1395b2f4b4b",
+      "object_sha256": "3b96b6987f3eb386896f1c4a7b46ef82ddb2e08e8057af3b15a78fc9a73dc0ca",
+      "source_size": 3524
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid00",
+      "source": "KiwiLean/S0002/PackedGrid00.lean",
+      "source_sha256": "d779ec788c483e624a39807d9cd738aef11f25f0970c8b0141d5e9df717c2327",
+      "object_sha256": "8f2dd197c4979a1e91531490e7f30eeaee0c99f000250e2004fe5d53c2d1cb6c",
+      "source_size": 2004
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid01",
+      "source": "KiwiLean/S0002/PackedGrid01.lean",
+      "source_sha256": "c61baf6721967a08ec74e5f1d1809c51b6dd4efc4c03904a8c86d4030496cb6e",
+      "object_sha256": "28246302ac46cd235a0df23b998c1c73eb1d890568d6adb925fb15cc0eb6d9c2",
+      "source_size": 2004
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid02",
+      "source": "KiwiLean/S0002/PackedGrid02.lean",
+      "source_sha256": "2568335c4a68b3caedce78168b2c98f1670d35b69a07b1a1dc4d925a29a092e6",
+      "object_sha256": "428bb0419d13209777c81f339ba21f4f6f6cf6b8d96b50395136848059bf049a",
+      "source_size": 2004
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid03",
+      "source": "KiwiLean/S0002/PackedGrid03.lean",
+      "source_sha256": "72070c8ec73cb00503cc72d53a075edcc47e9d5199e898c4cc7b5eb8ba07c1bc",
+      "object_sha256": "6fc7f9149a7659cfe20348ea7bde0b174884d4fab4a3eb7d2291736be3602182",
+      "source_size": 2008
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid04",
+      "source": "KiwiLean/S0002/PackedGrid04.lean",
+      "source_sha256": "09d437e515a37e069d22bd7abcbe55cc0b763261149222dc782472dadec6a3ff",
+      "object_sha256": "0fec4aae76994832ee76a44aad71bf170575992699328ad707579a91234e0138",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid05",
+      "source": "KiwiLean/S0002/PackedGrid05.lean",
+      "source_sha256": "929d9a7ba74af40ec7918797081327525a90c5c2b85baf4edd598354e3e6fe1c",
+      "object_sha256": "6be6e28acdb36d9cd39bdcc4860a1c810f84938f86b4988254522e2f325f9c91",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid06",
+      "source": "KiwiLean/S0002/PackedGrid06.lean",
+      "source_sha256": "9e4552c164425d9b859d239b9d19a89467545b6cb848fcf221906ee0f87d9b07",
+      "object_sha256": "2fb5828c6001791e542c73d9ed1a641690ee1d240f7ff0fd587d55a2badbaa01",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid07",
+      "source": "KiwiLean/S0002/PackedGrid07.lean",
+      "source_sha256": "8b24f765f20dd02fd757e11f9e28432af72992e2ed3c55f937f2acfd45cd0318",
+      "object_sha256": "8cefe5a79b47a0b4d582d26dae555affed8d5c7e5d81b995114affe52e10fb1d",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid08",
+      "source": "KiwiLean/S0002/PackedGrid08.lean",
+      "source_sha256": "b4693d43c92472e4c74fce1b93577cea018b8e35a359bed94c76edf87f8fe87d",
+      "object_sha256": "aa37e88daf5fc39a81b353c17766f46640697c0ecfe59b8b727a3f4dd08e23e7",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid09",
+      "source": "KiwiLean/S0002/PackedGrid09.lean",
+      "source_sha256": "76e2877bf5db8f4d9735a31902fc457e5c00d2e7834e2abd92d0c5f0e518e906",
+      "object_sha256": "1768f7fe71bbf84e3d1661b476651d478e3c2a857bde570b3a8a48ee8eb3721d",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid10",
+      "source": "KiwiLean/S0002/PackedGrid10.lean",
+      "source_sha256": "cd4adda105d341045237624f91dafa0564d7baa49649f025b37d801022f6f5b7",
+      "object_sha256": "10af45021e25a87f7ec3717d5964c44cced9bab64ef3cfd9f22d8f59cab41292",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid11",
+      "source": "KiwiLean/S0002/PackedGrid11.lean",
+      "source_sha256": "cf605b337d064a8d7e7d8c9e850dbe9fa89955c648dabd7d475ff413beb1d633",
+      "object_sha256": "32f58807888e46d7bf22210c2d64a682ef9a8345a0c4a098400cc3f476415ecb",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid12",
+      "source": "KiwiLean/S0002/PackedGrid12.lean",
+      "source_sha256": "d51001412487f33be54e6e847960baf9efbb60ccae22e6e0bb3379f0c01dbdbf",
+      "object_sha256": "11a2f088a45acfd8ede81725775f431eee19f01725df0ce9a5187cbea8e48579",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid13",
+      "source": "KiwiLean/S0002/PackedGrid13.lean",
+      "source_sha256": "4fba13581adffacd225d238b20ea980cf4c366fb3cc3f68d8973b7c277d9c15d",
+      "object_sha256": "4ea32e1b0f24c1b7b8591a7f346cdbbe5043c10bc5c6d2302a60e6ce79d47287",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid14",
+      "source": "KiwiLean/S0002/PackedGrid14.lean",
+      "source_sha256": "6c54d74d5bd6492a26629c5822dec45aab124f8e2b6ca23fa5e8ddc5ad5ebdeb",
+      "object_sha256": "c835792b0f85c2407ced276e72ccd23353c7cca5996583d4c0ad3b063cf6c527",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid15",
+      "source": "KiwiLean/S0002/PackedGrid15.lean",
+      "source_sha256": "867a73be90ba261de9b9e32cd4664f86cf9969d64267d1d0c20e9876e540e331",
+      "object_sha256": "c243f3fa8b210cc35127499ec11a80a5f8d332742ac702b6de602344aa691238",
+      "source_size": 2010
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGrid16",
+      "source": "KiwiLean/S0002/PackedGrid16.lean",
+      "source_sha256": "a1c99c18176ae4a28ed72b20fcd224be51c039e80a096d2f15ef5af5b5acd37c",
+      "object_sha256": "0552972bb74df71bae9026e077af87616f3c5258110f51c6451d49c4d42b9fe5",
+      "source_size": 750
+    },
+    {
+      "module": "KiwiLean.S0002.PackedGridAll",
+      "source": "KiwiLean/S0002/PackedGridAll.lean",
+      "source_sha256": "26a1a1a6c27f1fc6cb2ce90c7e906b275c984cbbdeca1f3a96debe99334217fd",
+      "object_sha256": "d85ada4b236c0b1a305e7f959e1ba75e3b48221f1c48a41aaad6886657fc5c42",
+      "source_size": 2105
+    },
+    {
+      "module": "KiwiLean.S0002.PackedFourierIdentityGrid",
+      "source": "KiwiLean/S0002/PackedFourierIdentityGrid.lean",
+      "source_sha256": "176f6bfbd2785dd93208bddbc9721a0250306c860e98454ede18ec9b76ae9a9c",
+      "object_sha256": "55fbc8822369e1fcb4b06b3208cde7f657c6bfbd147390777e13a25ca6db2be8",
+      "source_size": 1962
+    },
+    {
+      "module": "KiwiLean.S0002.ActualChartCertificate",
+      "source": "KiwiLean/S0002/ActualChartCertificate.lean",
+      "source_sha256": "8da9a40332eaf2f849cb295e1cc58b15f110cb22d434981c8662708b5cc2508e",
+      "object_sha256": "80303769decd1e4b8c2972e449bcf5cd490598a9fad89cb53ce8986708ad0470",
+      "source_size": 435
+    },
+    {
+      "module": "KiwiLean.S0002.FrameTransfer",
+      "source": "KiwiLean/S0002/FrameTransfer.lean",
+      "source_sha256": "5767d1ad74c7da8587a3a972b1a87f5c0f6de6f856395a1d2ec4ac7debad60c1",
+      "object_sha256": "f4d1bd31ed70ef1ef43aec6d5bf233bccf968d94166d817f7f207b5fc8f0a48f",
+      "source_size": 1565
+    },
+    {
+      "module": "KiwiLean.S0002.ActualGlobalCertificate",
+      "source": "KiwiLean/S0002/ActualGlobalCertificate.lean",
+      "source_sha256": "07b53167e041a21dfb615bb070694066f8e841f75dc409d001f2d1588cafc3ad",
+      "object_sha256": "8e69cf0b351efe0efa083ccb777757c26057604c6224f68e1ff516f498bc5760",
+      "source_size": 1605
+    },
+    {
+      "module": "KiwiLean.S0002.ScaledVariation",
+      "source": "KiwiLean/S0002/ScaledVariation.lean",
+      "source_sha256": "210288af3c59da16f02091fb4f2fb8f9b39dafbac5e4f5ec660063d464f5ac9b",
+      "object_sha256": "b6322c466daecb0d66358366febfb3865b6909799a4f581ae7cc0024e198fefa",
+      "source_size": 1404
+    },
+    {
+      "module": "KiwiLean.S0002.PhysicalCoefficients",
+      "source": "KiwiLean/S0002/PhysicalCoefficients.lean",
+      "source_sha256": "4259388c0185a97d28292b1348255f9af7cf3996c83b7a4afd8834e859eed5c9",
+      "object_sha256": "0d5deafd04aa2b098106a8675924cd2b1aa8587e75069b8745adc594310f7a5f",
+      "source_size": 4412
+    },
+    {
+      "module": "KiwiLean.S0002.AmbientLinearField",
+      "source": "KiwiLean/S0002/AmbientLinearField.lean",
+      "source_sha256": "335486da6cd662c9affa17653cedd856c7c177ef08ce0a99f9da59612e2297f5",
+      "object_sha256": "fba6d7d981183e59707165496fb998c7d27454c380174b612460fbc79ce6019d",
+      "source_size": 484
+    },
+    {
+      "module": "KiwiLean.S0002.LoopObservables",
+      "source": "KiwiLean/S0002/LoopObservables.lean",
+      "source_sha256": "fce727068ac4e88329538bf52e726474984e4dcb61c0f4dd8fd8115482a6d885",
+      "object_sha256": "b5cfdad93794d235d1e9beec2cfb9f3ee9c608257f3f4eff8b9b636fcf9d048b",
+      "source_size": 1692
+    },
+    {
+      "module": "KiwiLean.S0002.AmbientTaylor",
+      "source": "KiwiLean/S0002/AmbientTaylor.lean",
+      "source_sha256": "4aa942b481344128e2800c6051ab9f5d9722a46f2bee5b2c657596a146a338a8",
+      "object_sha256": "96f4e795368d7540e0eac463f85803ec492790069f77b5083987155cd3949b85",
+      "source_size": 3677
+    },
+    {
+      "module": "KiwiLean.S0002.PhysicalJetEstimate",
+      "source": "KiwiLean/S0002/PhysicalJetEstimate.lean",
+      "source_sha256": "5ba0702bd829c0a21fc1d3a81efaaae9c179bc69b306b6d3ba1a0a56e93c7f66",
+      "object_sha256": "2914c80173d00cac1366870ef6d00af409be95eb02b00735746207b92da1c770",
+      "source_size": 5191
+    },
+    {
+      "module": "KiwiLean.S0002.IntegratedFrameJets",
+      "source": "KiwiLean/S0002/IntegratedFrameJets.lean",
+      "source_sha256": "caa4a9ee57278959ca0b1fd5e870094b0c90bf87ba97021d577648d29ec21255",
+      "object_sha256": "7ebfb5a72579d960a12b18933c557312a0ee4dc37098f18e0d01ec2bd69b0b76",
+      "source_size": 5714
+    },
+    {
+      "module": "KiwiLean.S0002.CircleWeights",
+      "source": "KiwiLean/S0002/CircleWeights.lean",
+      "source_sha256": "a5771cf2bd1523c2aa16c8a17375ef9951adbfe91ebc09e1199f946d7d0b5303",
+      "object_sha256": "a7cfebaacc91781c4de2b46a881d4eaf3976685a1bd2232dd0dd7ec8d351f58e",
+      "source_size": 3930
+    },
+    {
+      "module": "KiwiLean.S0002.CoordinateRegularity",
+      "source": "KiwiLean/S0002/CoordinateRegularity.lean",
+      "source_sha256": "6b4ae234b2e19165ad793c2ec57216066ebb2d5144e6850637f8d2f0826fd287",
+      "object_sha256": "7b711adfe620bea2ed2f2aa9a499223f46809c21715072d711cc5f76bb28b73d",
+      "source_size": 5376
+    },
+    {
+      "module": "KiwiLean.S0002.ActualForcing",
+      "source": "KiwiLean/S0002/ActualForcing.lean",
+      "source_sha256": "b0b313a1f25bc274964061d208a5a4a130eea7dd888d0be4fccd795ed2456e26",
+      "object_sha256": "6cd3436bf361969e487f2d28f12afe45543a024e066c32a3f7254e101561e56a",
+      "source_size": 4125
+    },
+    {
+      "module": "KiwiLean.S0002.ActualKinetic",
+      "source": "KiwiLean/S0002/ActualKinetic.lean",
+      "source_sha256": "cca73a9541a0b8c1ba4ecde87dbf041f6cf01968c10002105c133c83ef5186f8",
+      "object_sha256": "2dc76e9d336976dff6983b4be505d01506270f8fa3b381956ea76bcb90eeddd5",
+      "source_size": 3743
+    },
+    {
+      "module": "KiwiLean.S0002.SelectedFrameJets",
+      "source": "KiwiLean/S0002/SelectedFrameJets.lean",
+      "source_sha256": "8dc5f56cf9017658de614a5c5da25b6335f36bdd53058bd24adc8045081d3dcc",
+      "object_sha256": "6c2fb5ffbaaa9b7e07401db4688b4699f36fa8f6ef6cf0a0a9ccbfb4de9d6fc9",
+      "source_size": 5738
+    },
+    {
+      "module": "KiwiLean.S0002.PositiveEndpoint",
+      "source": "KiwiLean/S0002/PositiveEndpoint.lean",
+      "source_sha256": "c7d8b0acf4116e459db1a4fbeccb8ad337a88a5c12a8077c3728604ec01c484d",
+      "object_sha256": "a578cfdf0b3418b61558f472c99a9891a9a84ccc1ea931155b4d9a08b1453115",
+      "source_size": 3126
+    },
+    {
+      "module": "KiwiLean.S0002.NegativeRDirection",
+      "source": "KiwiLean/S0002/NegativeRDirection.lean",
+      "source_sha256": "a4e0e97c596d9784547016ccc81083a918be29fd2b6987cba9d60cd9c13f5ee5",
+      "object_sha256": "8ad481bdeff9e1e96e0925fa05743e68457be0e1de2186d61851448394ecdd80",
+      "source_size": 3440
+    },
+    {
+      "module": "KiwiLean.S0002.TrialGeometry",
+      "source": "KiwiLean/S0002/TrialGeometry.lean",
+      "source_sha256": "eab126918898afd64c89b9325c6446095f4d88db4239e116bd93e7389432cb1b",
+      "object_sha256": "feaf8b7cf698456c77b5be3f0cbf5234d5e850b9f3fdb6497cd78113cc426215",
+      "source_size": 3295
+    },
+    {
+      "module": "KiwiLean.S0002.NegativeTrialFrame",
+      "source": "KiwiLean/S0002/NegativeTrialFrame.lean",
+      "source_sha256": "4c5bb6590b428c6b71864d54e9afc7d69a02aa5492228332dfb047e0c98cbecc",
+      "object_sha256": "325ce014cf86a1a7cfd604433d66804f148e0f0f88f4f25c8476972d4c363244",
+      "source_size": 4083
+    },
+    {
+      "module": "KiwiLean.S0002.TrialSpeedJet",
+      "source": "KiwiLean/S0002/TrialSpeedJet.lean",
+      "source_sha256": "1f259b623b6a8d6eec5f1345a291473846f91566131f989e6c52349b700a16b6",
+      "object_sha256": "bfd13c0dad5b8cb3b271e985c9fb1e238c274a6efc0b546be9ced2a2fd6a7982",
+      "source_size": 2702
+    },
+    {
+      "module": "KiwiLean.S0002.TrialParameterGeometry",
+      "source": "KiwiLean/S0002/TrialParameterGeometry.lean",
+      "source_sha256": "12e13840f76dea7a608fc5db8107201e0cc112fc2aee519ec6273cac04027656",
+      "object_sha256": "f53c86ccc7321b642d3bc262330570be46b5a6a7b0c9929edf22832a73045be2",
+      "source_size": 3919
+    },
+    {
+      "module": "KiwiLean.S0002.TrialVariableJet",
+      "source": "KiwiLean/S0002/TrialVariableJet.lean",
+      "source_sha256": "4d21be28a5a2306f54202b181d4b2af608eb5b1aea12e876249441aa452342b5",
+      "object_sha256": "06f23b0e1191e3b9d3d55974ce92a7bb23d04d0cb9b4b52396cbad51feb92a6d",
+      "source_size": 4522
+    },
+    {
+      "module": "KiwiLean.S0002.NegativeTrialJet",
+      "source": "KiwiLean/S0002/NegativeTrialJet.lean",
+      "source_sha256": "7e3daab11df430dfbcd41f0c1648ead6c09536878c051e6958bfa1f9f64422b9",
+      "object_sha256": "6094835bec42da74f91072b73db8ea43a03025b6bdf2a966683b4561a1fcc4a3",
+      "source_size": 5061
+    },
+    {
+      "module": "KiwiLean.S0002.NegativeTrialIntegral",
+      "source": "KiwiLean/S0002/NegativeTrialIntegral.lean",
+      "source_sha256": "f457d8e6e2feb682c651f6477fd336055aeebe4f3d374ec3ed109593e08dd8cc",
+      "object_sha256": "b576bc52c5f2e3ef679e078dbe5c2088b6b68e8912843966478834b9ee44f75c",
+      "source_size": 5540
+    },
+    {
+      "module": "KiwiLean.S0002.NegativeTrialSmooth",
+      "source": "KiwiLean/S0002/NegativeTrialSmooth.lean",
+      "source_sha256": "d54ab285ddb3b081b9d4b3c214b40520e665f1ad353d13d2876f4034d13a6158",
+      "object_sha256": "6f8a527cd493bb662d5d3c713798cdc555c2c8e5dbca9c6141f8ba7844adc287",
+      "source_size": 3098
+    },
+    {
+      "module": "KiwiLean.S0002.GaugeMetric",
+      "source": "KiwiLean/S0002/GaugeMetric.lean",
+      "source_sha256": "233b28d4128944b6070884ffea97802df3cd5eff6f40352e2aba92c168be21d7",
+      "object_sha256": "66f14f2f975e24a580d68ea4eaa21c25cf88cf0703b58ce7d868b21196beedda",
+      "source_size": 4534
+    },
+    {
+      "module": "KiwiLean.S0002.ArclengthSpeed",
+      "source": "KiwiLean/S0002/ArclengthSpeed.lean",
+      "source_sha256": "f95bcbbd432f063861f9117160827056be240912893aa0704e662b7894beac0e",
+      "object_sha256": "b6f09c7f014a37077b3347d92411776d60bc1ed57177e38f3f951447c358e71b",
+      "source_size": 5419
+    },
+    {
+      "module": "KiwiLean.S0002.GaugeLengthUpper",
+      "source": "KiwiLean/S0002/GaugeLengthUpper.lean",
+      "source_sha256": "1702add5703ae8bb72487489af0833a20c081dca2868ffef2c9eda2887043b2a",
+      "object_sha256": "b55994623eb4aeaf1a0c0923badf3e887d0c49ba74455c6dab2c4014c0019ed8",
+      "source_size": 2993
+    },
+    {
+      "module": "KiwiLean.S0002.AntipodalExtension",
+      "source": "KiwiLean/S0002/AntipodalExtension.lean",
+      "source_sha256": "97da2e1da448b2d912929d06de85678c6f37310fe72284344bd5700e73dd21e7",
+      "object_sha256": "f6ad3852f3df27c58d743508b3fad7193f453940f5f369dceee4d913bb70e647",
+      "source_size": 5569
+    },
+    {
+      "module": "KiwiLean.S0002.SmoothPathUpper",
+      "source": "KiwiLean/S0002/SmoothPathUpper.lean",
+      "source_sha256": "3970518656629b8e6214f8c4443386942370d53ed401ffa09a17ffb8d7f7eeb5",
+      "object_sha256": "c965c234112e53d5ecc30e5bfd154cd043da3c6e154ef09b24dd8a3afcbabc8e",
+      "source_size": 3816
+    },
+    {
+      "module": "KiwiLean.S0002.RectifiableArclength",
+      "source": "KiwiLean/S0002/RectifiableArclength.lean",
+      "source_sha256": "50fe29fb40a358d6508ebb00be4ea859b8ad53918f0f584e30e3b7db109a9dfa",
+      "object_sha256": "ef785bf410ea5ab47a88737786cf054686318ebd00b45d9e273dc947ff69b707",
+      "source_size": 4395
+    },
+    {
+      "module": "KiwiLean.S0002.RectifiableLoop",
+      "source": "KiwiLean/S0002/RectifiableLoop.lean",
+      "source_sha256": "9d1aefed88a9e986fc3275fb6bec501983930581ff4745b406e38c6c15376ffc",
+      "object_sha256": "36d4ae95762e48565893bdceef691c07283f6ddd636756beb34e69292ab6d69e",
+      "source_size": 4655
+    },
+    {
+      "module": "KiwiLean.S0002.PhysicalMetricLength",
+      "source": "KiwiLean/S0002/PhysicalMetricLength.lean",
+      "source_sha256": "2216e773640eaf76b875e8e06c35f17647900ba9bb34a9bc0e2921d4096ffb9d",
+      "object_sha256": "3f1bda9f3190428e9d7411ff01ecc20ba2d05710aac454c2680398637084ec72",
+      "source_size": 4294
+    },
+    {
+      "module": "KiwiLean.S0002.ActualPathLower",
+      "source": "KiwiLean/S0002/ActualPathLower.lean",
+      "source_sha256": "1e64ef07dc94050737cfc4e302bc6c21045c4f0ef0f4abcc5a47f28cd2553087",
+      "object_sha256": "fdcf563ddde96e723d94d1f68538c2cf12c769399efe6d313c068506bc552fb0",
+      "source_size": 3641
+    },
+    {
+      "module": "KiwiLean.S0002.RoundLoopLipschitz",
+      "source": "KiwiLean/S0002/RoundLoopLipschitz.lean",
+      "source_sha256": "47769bbe65859cab9fd5c0c528e880f4e7d1f4bed23bf5ae36e1905b1252458b",
+      "object_sha256": "de803bb8022517bdbd6354b6762c77e1d916367d2a391ac19792103f34dd26ad",
+      "source_size": 2696
+    },
+    {
+      "module": "KiwiLean.S0002.ActualPathUpper",
+      "source": "KiwiLean/S0002/ActualPathUpper.lean",
+      "source_sha256": "c1a689cc5e91167e9d9689fd3ee6db460490e7dbb3db0e3a830c0ba4c662ca22",
+      "object_sha256": "792150dc0e3e33efed9cd090c046acaad8a6e45304ac233dfcf9a294afbd909d",
+      "source_size": 3859
+    },
+    {
+      "module": "KiwiLean.S0002.GirthContinuity",
+      "source": "KiwiLean/S0002/GirthContinuity.lean",
+      "source_sha256": "419b68740d5b8e4f5d7f5820f58a1e332a2e05e8c2e12e7921ccfd546d0b6d4a",
+      "object_sha256": "470519f784d851203e8909548cb59b4555faaa8c8fe6625e92f0cfd7b5104716",
+      "source_size": 2862
+    },
+    {
+      "module": "KiwiLean.S0002.ActualGirthInfimum",
+      "source": "KiwiLean/S0002/ActualGirthInfimum.lean",
+      "source_sha256": "a40cde6d3c4359f380831b2e12e52a0701a8cdf444f36712aafa96585249e8f7",
+      "object_sha256": "e0a6c29124f59f5a77b7ab3bff7526803c72c832124404f108d7220bc94a6f23",
+      "source_size": 2849
+    },
+    {
+      "module": "KiwiLean.S0002.NegativeTrialEndpoint",
+      "source": "KiwiLean/S0002/NegativeTrialEndpoint.lean",
+      "source_sha256": "57dbe7512cb8452d7f48c7ed1e84c60c25cc3981695f03af6f3fd8fb639d8ac7",
+      "object_sha256": "0848accc6e04669765f8ce69cf07d58ad22c84ee18f645958f4f0503704e5064",
+      "source_size": 2701
+    },
+    {
+      "module": "KiwiLean.S0002.EqualityCompanion",
+      "source": "KiwiLean/S0002/EqualityCompanion.lean",
+      "source_sha256": "527fd3045c7c1f04b23d96658b3f6d3997ebd17ddaff0631c11c0f0b42ac5cd1",
+      "object_sha256": "3aa6a8adeb0e2abcb351c836ed98c40d25baa78630cba485a906e3a8d122671d",
+      "source_size": 4556
+    },
+    {
+      "module": "KiwiLean.S0002.EqualityOctahedral",
+      "source": "KiwiLean/S0002/EqualityOctahedral.lean",
+      "source_sha256": "ca89f5d01ef15494cb738b720ea67d4e648f5ec123e95ecb836cb9c33cb7f760",
+      "object_sha256": "b79c8afe1768d7a880a8303bb780d7798b8cff1c27b481ba1d04c38fe7528e9e",
+      "source_size": 4782
+    },
+    {
+      "module": "KiwiLean.S0002.UniformRelative",
+      "source": "KiwiLean/S0002/UniformRelative.lean",
+      "source_sha256": "6a64c48793e6c9adcc72a7e7bf535b748ff71352465a27ca5578edadd0036dc5",
+      "object_sha256": "f0a942ae06e3619fcb92da529ac68db085686ea96a44155ecb8b3bce22679b90",
+      "source_size": 1518
+    },
+    {
+      "module": "KiwiLean.S0002.PathSpeedContinuity",
+      "source": "KiwiLean/S0002/PathSpeedContinuity.lean",
+      "source_sha256": "9b71ddaed891d522ab60d39d478c44ef16f9be08455830b0e20bc191248aab87",
+      "object_sha256": "78e5e0e4d2e65cd8623da8ddbe88798fedecc0a4f58a8de3a9a3c667ff230f56",
+      "source_size": 8068
+    },
+    {
+      "module": "KiwiLean.S0002.ActualNonellipsoid",
+      "source": "KiwiLean/S0002/ActualNonellipsoid.lean",
+      "source_sha256": "65e17954f94976c1c6664573e966e1468eda8c9c639883d7b49941d543366b31",
+      "object_sha256": "dc8bf23c8c4839b43eef83e384872cb27ffe50c479d983f506ba4956addd0dcc",
+      "source_size": 2067
+    },
+    {
+      "module": "KiwiLean.S0002.NonemptyRoundLoop",
+      "source": "KiwiLean/S0002/NonemptyRoundLoop.lean",
+      "source_sha256": "f9eac00bc716295bae8dc98ae09b25370b9cfb19bb6eb38ea4913db15fd9df26",
+      "object_sha256": "355951ce5e1cd7a1177e0767eaca1f66353e0fa766f6538352cc242e82a2199a",
+      "source_size": 821
+    },
+    {
+      "module": "KiwiLean.S0002.FamilyHessianBase",
+      "source": "KiwiLean/S0002/FamilyHessianBase.lean",
+      "source_sha256": "1691b6fcf1d017e591b3da2041259111b72b5ef575b408fb5b2e246330d9e035",
+      "object_sha256": "c8255d5516801882f9baf4797aaf915499b1413015110e4a1605c586c656298f",
+      "source_size": 3960
+    },
+    {
+      "module": "KiwiLean.S0002.BlendShapeCore",
+      "source": "KiwiLean/S0002/BlendShapeCore.lean",
+      "source_sha256": "47de4144d4763fe0e768cb3d58504b25007e5f631f0b5e8b312a9ba6d05fb31c",
+      "object_sha256": "1da6922ad06be810fc1940a2d51f9133a1665d84baf77d44512293cff958962b",
+      "source_size": 1365
+    },
+    {
+      "module": "KiwiLean.S0002.FamilyHessianZero",
+      "source": "KiwiLean/S0002/FamilyHessianZero.lean",
+      "source_sha256": "1756505e9f6bca851029dd42ca88daa421e089c05cd4de8ed969fd18e09e6f6a",
+      "object_sha256": "e40a39f996226ecc538611f7b1c3ea4984a97735e63ba5d9a8c67791553c5458",
+      "source_size": 1362
+    },
+    {
+      "module": "KiwiLean.S0002.FamilyHessianUniform",
+      "source": "KiwiLean/S0002/FamilyHessianUniform.lean",
+      "source_sha256": "4455268d91c936395a63ab4d7479b5006eadd965f31defb59d3968491629c907",
+      "object_sha256": "9c14211b1499b363961db4b013a78074041fa8a552750ee6eaf128ba663ada2a",
+      "source_size": 2244
+    },
+    {
+      "module": "KiwiLean.S0002.FamilyHessian",
+      "source": "KiwiLean/S0002/FamilyHessian.lean",
+      "source_sha256": "f0439176f546ae0df7e3480b7948bf4b4d59bd0dfad945d60778e6c14d11da39",
+      "object_sha256": "881e7c4c88fbdbd1039776308097c653add59f7cca94ea54c98d59b1b3ec0be2",
+      "source_size": 759
+    },
+    {
+      "module": "KiwiLean.S0002.GaugeConvex",
+      "source": "KiwiLean/S0002/GaugeConvex.lean",
+      "source_sha256": "c2de972c8f11dd9bc839be48db9c2c3473ec9cd4f19714e79a59d2c73fa2b6c0",
+      "object_sha256": "90cd3d1247f29659599bf9c4353bf122dbaadd64bfcf97e566e519dd3e2f762e",
+      "source_size": 3397
+    },
+    {
+      "module": "KiwiLean.S0002.GaugeCriterion",
+      "source": "KiwiLean/S0002/GaugeCriterion.lean",
+      "source_sha256": "a004257278ec82daa35ce3806011e8030d3bb249cd40ee6561a9e1f716bd4544",
+      "object_sha256": "a1907ab2bba62412e0b835bc2dd6b467ff75b24ab1f93e699f92fd111cbe79b6",
+      "source_size": 5058
+    },
+    {
+      "module": "KiwiLean.S0002.GaugeRadialNorm",
+      "source": "KiwiLean/S0002/GaugeRadialNorm.lean",
+      "source_sha256": "f63e54cab0781c8d814bd8bd802d2036e72dc34bcca2c7c6194ff6e50a333d55",
+      "object_sha256": "b8cf23b21891cc4ab595b3e9dfa3546ab8281e4acc058ffa7cb9f2480e7d6abd",
+      "source_size": 1987
+    },
+    {
+      "module": "KiwiLean.S0002.FamilyGaugeCore",
+      "source": "KiwiLean/S0002/FamilyGaugeCore.lean",
+      "source_sha256": "35a38d44f76b87d82721dadc7ad45ca496248ef3572da79cfa44585c50f92b33",
+      "object_sha256": "ff2e3ede966e11ab96a194700ad5d2165f3c366fc1fd5063984936f5480729fe",
+      "source_size": 3075
+    },
+    {
+      "module": "KiwiLean.S0002.FamilyConvexity",
+      "source": "KiwiLean/S0002/FamilyConvexity.lean",
+      "source_sha256": "2efbd49353f15e5a090e15bd667e0958cfd620b67d44b7ea37d78eedd40cb72e",
+      "object_sha256": "7e131e3b34fe0f09011f4f7a0a5a4eee59e6f7c64cc6d1f85a252e79346e9872",
+      "source_size": 846
+    },
+    {
+      "module": "KiwiLean.S0002.GaugeRadialBounds",
+      "source": "KiwiLean/S0002/GaugeRadialBounds.lean",
+      "source_sha256": "9246fce2a32abc707599e89d2dc67c3ac9ec776b0004807dd695c0084be169c6",
+      "object_sha256": "0678c2c6be53d175c6bbda30acf641451505a2758d2f121471bc74ec8537816f",
+      "source_size": 1848
+    },
+    {
+      "module": "KiwiLean.S0002.RadialConversions",
+      "source": "KiwiLean/S0002/RadialConversions.lean",
+      "source_sha256": "bbbc9a92df056bb3c683f9e1abc76d2c3392967704be0fededbac99ee2471435",
+      "object_sha256": "9697021837c8c72c00284d07c4360d2c5291f5f9ad01c5bac4e347dd78937372",
+      "source_size": 2025
+    },
+    {
+      "module": "KiwiLean.S0002.BlendNormFamily",
+      "source": "KiwiLean/S0002/BlendNormFamily.lean",
+      "source_sha256": "c656826c9d83c8e0287924e20b8f2b0ed58fda6e73a8bf0ad62d6abcedb0db9b",
+      "object_sha256": "d9f6139dca6ac9386c9b710c08bf3b94691c5539955e3de593c0d648c28ca70d",
+      "source_size": 2001
+    },
+    {
+      "module": "KiwiLean.S0002.UniformBlendCore",
+      "source": "KiwiLean/S0002/UniformBlendCore.lean",
+      "source_sha256": "d16ede7a5bc2cef793bf0da5be11b3734c83dd2a390d6fcf930844c1bb7dedc2",
+      "object_sha256": "6643478178cc4a70bab4d6582a82bf12de641492eee496f80c1a857712b4a6a6",
+      "source_size": 2954
+    },
+    {
+      "module": "KiwiLean.S0002.UniformBlendComparison",
+      "source": "KiwiLean/S0002/UniformBlendComparison.lean",
+      "source_sha256": "4f074a0394a72a0bbb3e37d75a8ae474e202e3fa2d6f70dc1548689fb5fc53d2",
+      "object_sha256": "4ff1e58b50c499f7541adcbb49a96735642f6cf3ceb31007bcced0e745ddd8ff",
+      "source_size": 1655
+    },
+    {
+      "module": "KiwiLean.S0002.EqualityIntermediate",
+      "source": "KiwiLean/S0002/EqualityIntermediate.lean",
+      "source_sha256": "2ffb1dca24c61abac1f136219e3b5914099fae24391fea6413c6b87ca657f490",
+      "object_sha256": "306ed7c0e5a1a2ea7308bcb402b05cec6531a6b717585d1429cb6a05eac0da82",
+      "source_size": 898
+    },
+    {
+      "module": "KiwiLean.S0002.ActualAnalytic",
+      "source": "KiwiLean/S0002/ActualAnalytic.lean",
+      "source_sha256": "1c4e5f446d4c71e24ab1f51bb10786142dec875fa778a882643543327e32c79b",
+      "object_sha256": "1c08fdc5a0e3558dc18106dc22ec333e16ca77feaf7467d8770da7e8e988fe66",
+      "source_size": 1072
+    },
+    {
+      "module": "KiwiLean.S0002.SchafferActualTheorems",
+      "source": "KiwiLean/S0002/SchafferActualTheorems.lean",
+      "source_sha256": "6ef7141969ce02bb68b69dff4d3ab37e5438eb9d6756952ebd668d2b0943764e",
+      "object_sha256": "0fa1b80ef57b4a5d8bfdb45c5d1f975ae2bb1c30b0c20b6e905c5d3acae3c08a",
+      "source_size": 8371
+    }
+  ],
+  "edges": [
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.PositiveEndpoint"
+    ],
+    [
+      "KiwiLean.S0002.PositiveEndpoint",
+      "KiwiLean.S0002.AbsorbJetErrors"
+    ],
+    [
+      "KiwiLean.S0002.AbsorbJetErrors",
+      "KiwiLean.S0002.AntiperiodicGap"
+    ],
+    [
+      "KiwiLean.S0002.PositiveEndpoint",
+      "KiwiLean.S0002.ActualBootstrap"
+    ],
+    [
+      "KiwiLean.S0002.ActualBootstrap",
+      "KiwiLean.S0002.FirstCoefficientControl"
+    ],
+    [
+      "KiwiLean.S0002.FirstCoefficientControl",
+      "KiwiLean.S0002.KineticLocalization"
+    ],
+    [
+      "KiwiLean.S0002.KineticLocalization",
+      "KiwiLean.S0002.VelocityLocalization"
+    ],
+    [
+      "KiwiLean.S0002.VelocityLocalization",
+      "KiwiLean.S0002.EuclideanOrbit"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanOrbit",
+      "KiwiLean.S0002.EuclideanPerturbation"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanPerturbation",
+      "KiwiLean.S0002.PerturbationPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.VelocityLocalization",
+      "KiwiLean.S0002.MovingFrameEnergy"
+    ],
+    [
+      "KiwiLean.S0002.MovingFrameEnergy",
+      "KiwiLean.S0002.UnrestrictedVariation"
+    ],
+    [
+      "KiwiLean.S0002.UnrestrictedVariation",
+      "KiwiLean.S0002.AntiperiodicGap"
+    ],
+    [
+      "KiwiLean.S0002.UnrestrictedVariation",
+      "KiwiLean.S0002.FiniteVariation"
+    ],
+    [
+      "KiwiLean.S0002.FiniteVariation",
+      "KiwiLean.S0002.FourierPairing"
+    ],
+    [
+      "KiwiLean.S0002.FourierPairing",
+      "KiwiLean.S0002.JacobiModes"
+    ],
+    [
+      "KiwiLean.S0002.VelocityLocalization",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.KineticLocalization",
+      "KiwiLean.S0002.RoundLocalization"
+    ],
+    [
+      "KiwiLean.S0002.RoundLocalization",
+      "KiwiLean.S0002.RoundProjectionEnergy"
+    ],
+    [
+      "KiwiLean.S0002.RoundProjectionEnergy",
+      "KiwiLean.S0002.RoundProjectionData"
+    ],
+    [
+      "KiwiLean.S0002.RoundProjectionData",
+      "KiwiLean.S0002.FirstModeProjection"
+    ],
+    [
+      "KiwiLean.S0002.FirstModeProjection",
+      "KiwiLean.S0002.FirstModeGap"
+    ],
+    [
+      "KiwiLean.S0002.FirstModeGap",
+      "KiwiLean.S0002.UnrestrictedVariation"
+    ],
+    [
+      "KiwiLean.S0002.FirstModeProjection",
+      "KiwiLean.S0002.FullReducedVariation"
+    ],
+    [
+      "KiwiLean.S0002.FullReducedVariation",
+      "KiwiLean.S0002.UnrestrictedVariation"
+    ],
+    [
+      "KiwiLean.S0002.FirstModeProjection",
+      "KiwiLean.S0002.AntipodalSup"
+    ],
+    [
+      "KiwiLean.S0002.AntipodalSup",
+      "KiwiLean.S0002.AntiperiodicGap"
+    ],
+    [
+      "KiwiLean.S0002.RoundProjectionData",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.RoundLocalization",
+      "KiwiLean.S0002.FirstFrame"
+    ],
+    [
+      "KiwiLean.S0002.FirstCoefficientControl",
+      "KiwiLean.S0002.H1IntegralBound"
+    ],
+    [
+      "KiwiLean.S0002.H1IntegralBound",
+      "KiwiLean.S0002.AntiperiodicGap"
+    ],
+    [
+      "KiwiLean.S0002.FirstCoefficientControl",
+      "KiwiLean.S0002.SpeedObservables"
+    ],
+    [
+      "KiwiLean.S0002.SpeedObservables",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.ActualBootstrap",
+      "KiwiLean.S0002.IntegratedSpeedTaylor"
+    ],
+    [
+      "KiwiLean.S0002.IntegratedSpeedTaylor",
+      "KiwiLean.S0002.UniformSpeedJet"
+    ],
+    [
+      "KiwiLean.S0002.UniformSpeedJet",
+      "KiwiLean.S0002.RadialJet"
+    ],
+    [
+      "KiwiLean.S0002.RadialJet",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.IntegratedSpeedTaylor",
+      "KiwiLean.S0002.SpeedObservables"
+    ],
+    [
+      "KiwiLean.S0002.ActualBootstrap",
+      "KiwiLean.S0002.SpeedComparison"
+    ],
+    [
+      "KiwiLean.S0002.SpeedComparison",
+      "KiwiLean.S0002.SpeedObservables"
+    ],
+    [
+      "KiwiLean.S0002.PositiveEndpoint",
+      "KiwiLean.S0002.SelectedFrameJets"
+    ],
+    [
+      "KiwiLean.S0002.SelectedFrameJets",
+      "KiwiLean.S0002.IntegratedFrameJets"
+    ],
+    [
+      "KiwiLean.S0002.IntegratedFrameJets",
+      "KiwiLean.S0002.AmbientLinearField"
+    ],
+    [
+      "KiwiLean.S0002.AmbientLinearField",
+      "KiwiLean.S0002.PhysicalCoefficients"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalCoefficients",
+      "KiwiLean.S0002.EuclideanFrame"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanFrame",
+      "KiwiLean.S0002.EuclideanOrbit"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanFrame",
+      "KiwiLean.S0002.FramePlane"
+    ],
+    [
+      "KiwiLean.S0002.FramePlane",
+      "KiwiLean.S0002.StereographicFrame"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalCoefficients",
+      "KiwiLean.S0002.EuclideanCircleJet"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanCircleJet",
+      "KiwiLean.S0002.PhysicalVariation"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalVariation",
+      "KiwiLean.S0002.LaurentReconstruction"
+    ],
+    [
+      "KiwiLean.S0002.LaurentReconstruction",
+      "KiwiLean.S0002.PerturbationBands"
+    ],
+    [
+      "KiwiLean.S0002.PerturbationBands",
+      "KiwiLean.S0002.PerturbationLaurent"
+    ],
+    [
+      "KiwiLean.S0002.PerturbationLaurent",
+      "KiwiLean.S0002.PerturbationPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PerturbationLaurent",
+      "KiwiLean.S0002.CircleLaurent"
+    ],
+    [
+      "KiwiLean.S0002.CircleLaurent",
+      "KiwiLean.S0002.AntiperiodicGap"
+    ],
+    [
+      "KiwiLean.S0002.LaurentReconstruction",
+      "KiwiLean.S0002.FourierPairing"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalVariation",
+      "KiwiLean.S0002.FullReducedVariation"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanCircleJet",
+      "KiwiLean.S0002.RadialJet"
+    ],
+    [
+      "KiwiLean.S0002.EuclideanCircleJet",
+      "KiwiLean.S0002.EuclideanOrbit"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalCoefficients",
+      "KiwiLean.S0002.MovingFrameLinear"
+    ],
+    [
+      "KiwiLean.S0002.MovingFrameLinear",
+      "KiwiLean.S0002.UnrestrictedVariation"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalCoefficients",
+      "KiwiLean.S0002.ActualGlobalCertificate"
+    ],
+    [
+      "KiwiLean.S0002.ActualGlobalCertificate",
+      "KiwiLean.S0002.ActualChartCertificate"
+    ],
+    [
+      "KiwiLean.S0002.ActualChartCertificate",
+      "KiwiLean.S0002.PackedQSemantic"
+    ],
+    [
+      "KiwiLean.S0002.PackedQSemantic",
+      "KiwiLean.S0002.PackedPhysicalFourier"
+    ],
+    [
+      "KiwiLean.S0002.PackedPhysicalFourier",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedQPolynomial",
+      "KiwiLean.S0002.PackedFrameData"
+    ],
+    [
+      "KiwiLean.S0002.PackedFrameData",
+      "KiwiLean.S0002.DenseLaurentInteger"
+    ],
+    [
+      "KiwiLean.S0002.DenseLaurentInteger",
+      "KiwiLean.S0002.DenseLaurent"
+    ],
+    [
+      "KiwiLean.S0002.DenseLaurent",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.DenseLaurentInteger",
+      "KiwiLean.S0002.DensePolyInteger"
+    ],
+    [
+      "KiwiLean.S0002.DensePolyInteger",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.DensePolyInteger",
+      "KiwiLean.S0002.PackedIdentity"
+    ],
+    [
+      "KiwiLean.S0002.PackedFrameData",
+      "KiwiLean.S0002.DenseLaurentBounds"
+    ],
+    [
+      "KiwiLean.S0002.DenseLaurentBounds",
+      "KiwiLean.S0002.DenseLaurent"
+    ],
+    [
+      "KiwiLean.S0002.DenseLaurentBounds",
+      "KiwiLean.S0002.DensePolyBounds"
+    ],
+    [
+      "KiwiLean.S0002.DensePolyBounds",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.PackedFrameData",
+      "KiwiLean.S0002.PerturbationClear"
+    ],
+    [
+      "KiwiLean.S0002.PerturbationClear",
+      "KiwiLean.S0002.PerturbationPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedFrameData",
+      "KiwiLean.S0002.StereographicFrame"
+    ],
+    [
+      "KiwiLean.S0002.PackedFrameData",
+      "KiwiLean.S0002.PerturbationLaurent"
+    ],
+    [
+      "KiwiLean.S0002.PackedQPolynomial",
+      "KiwiLean.S0002.HomogeneousBridge"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousBridge",
+      "KiwiLean.S0002.HomogeneousInput"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousInput",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.PackedQPolynomial",
+      "KiwiLean.S0002.LaurentWeight"
+    ],
+    [
+      "KiwiLean.S0002.LaurentWeight",
+      "KiwiLean.S0002.JacobiModes"
+    ],
+    [
+      "KiwiLean.S0002.PackedPhysicalFourier",
+      "KiwiLean.S0002.PerturbationLaurent"
+    ],
+    [
+      "KiwiLean.S0002.PackedQSemantic",
+      "KiwiLean.S0002.PhysicalVariation"
+    ],
+    [
+      "KiwiLean.S0002.PackedQSemantic",
+      "KiwiLean.S0002.HomogeneousSquare"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousSquare",
+      "KiwiLean.S0002.HomogeneousCell"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousCell",
+      "KiwiLean.S0002.HomogeneousBridge"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousSquare",
+      "KiwiLean.S0002.HomogeneousPacked0"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked0",
+      "KiwiLean.S0002.HomogeneousPacked"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked",
+      "KiwiLean.S0002.DensePolyInteger"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked",
+      "KiwiLean.S0002.DensePolyBounds"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked",
+      "KiwiLean.S0002.HomogeneousBridge"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked0",
+      "KiwiLean.S0002.HomogeneousTable0"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousTable0",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousSquare",
+      "KiwiLean.S0002.HomogeneousPacked1"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked1",
+      "KiwiLean.S0002.HomogeneousPacked"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked1",
+      "KiwiLean.S0002.HomogeneousTable1"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousTable1",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousSquare",
+      "KiwiLean.S0002.HomogeneousPacked2"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked2",
+      "KiwiLean.S0002.HomogeneousPacked"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousPacked2",
+      "KiwiLean.S0002.HomogeneousTable2"
+    ],
+    [
+      "KiwiLean.S0002.HomogeneousTable2",
+      "KiwiLean.S0002.DensePolyCertificate"
+    ],
+    [
+      "KiwiLean.S0002.PackedQSemantic",
+      "KiwiLean.S0002.PackedFourierBoundsCheck"
+    ],
+    [
+      "KiwiLean.S0002.PackedFourierBoundsCheck",
+      "KiwiLean.S0002.PackedPhysicalFourier"
+    ],
+    [
+      "KiwiLean.S0002.PackedFourierBoundsCheck",
+      "KiwiLean.S0002.PackedQBounds"
+    ],
+    [
+      "KiwiLean.S0002.PackedQBounds",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedFourierBoundsCheck",
+      "KiwiLean.S0002.HomogeneousSquare"
+    ],
+    [
+      "KiwiLean.S0002.ActualChartCertificate",
+      "KiwiLean.S0002.PackedFourierIdentityGrid"
+    ],
+    [
+      "KiwiLean.S0002.PackedFourierIdentityGrid",
+      "KiwiLean.S0002.PackedDifferenceEven"
+    ],
+    [
+      "KiwiLean.S0002.PackedDifferenceEven",
+      "KiwiLean.S0002.PackedQSemantic"
+    ],
+    [
+      "KiwiLean.S0002.PackedDifferenceEven",
+      "KiwiLean.S0002.SpatialReflection"
+    ],
+    [
+      "KiwiLean.S0002.SpatialReflection",
+      "KiwiLean.S0002.PhysicalFramePhase"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalFramePhase",
+      "KiwiLean.S0002.FourierPhase"
+    ],
+    [
+      "KiwiLean.S0002.FourierPhase",
+      "KiwiLean.S0002.PhysicalVariation"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalFramePhase",
+      "KiwiLean.S0002.FramePlane"
+    ],
+    [
+      "KiwiLean.S0002.SpatialReflection",
+      "KiwiLean.S0002.PackedPhysicalFourier"
+    ],
+    [
+      "KiwiLean.S0002.PackedDifferenceEven",
+      "KiwiLean.S0002.OuterPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.OuterPolynomial",
+      "KiwiLean.S0002.DensePolyInteger"
+    ],
+    [
+      "KiwiLean.S0002.OuterPolynomial",
+      "KiwiLean.S0002.DensePolyBounds"
+    ],
+    [
+      "KiwiLean.S0002.PackedFourierIdentityGrid",
+      "KiwiLean.S0002.PackedSmallFactor"
+    ],
+    [
+      "KiwiLean.S0002.PackedSmallFactor",
+      "KiwiLean.S0002.PackedQBounds"
+    ],
+    [
+      "KiwiLean.S0002.PackedSmallFactor",
+      "KiwiLean.S0002.PackedOuterDegree"
+    ],
+    [
+      "KiwiLean.S0002.PackedOuterDegree",
+      "KiwiLean.S0002.PackedQBounds"
+    ],
+    [
+      "KiwiLean.S0002.PackedOuterDegree",
+      "KiwiLean.S0002.OuterLaurentDegree"
+    ],
+    [
+      "KiwiLean.S0002.OuterLaurentDegree",
+      "KiwiLean.S0002.OuterPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.OuterLaurentDegree",
+      "KiwiLean.S0002.DenseLaurentBounds"
+    ],
+    [
+      "KiwiLean.S0002.PackedFourierIdentityGrid",
+      "KiwiLean.S0002.PackedGridAll"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid00"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid00",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid01"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid01",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid02"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid02",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid03"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid03",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid04"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid04",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid05"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid05",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid06"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid06",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid07"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid07",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid08"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid08",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid09"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid09",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid10"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid10",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid11"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid11",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid12"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid12",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid13"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid13",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid14"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid14",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid15"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid15",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.PackedGridAll",
+      "KiwiLean.S0002.PackedGrid16"
+    ],
+    [
+      "KiwiLean.S0002.PackedGrid16",
+      "KiwiLean.S0002.PackedQPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.ActualGlobalCertificate",
+      "KiwiLean.S0002.FrameTransfer"
+    ],
+    [
+      "KiwiLean.S0002.FrameTransfer",
+      "KiwiLean.S0002.PhysicalFramePhase"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalCoefficients",
+      "KiwiLean.S0002.ScaledVariation"
+    ],
+    [
+      "KiwiLean.S0002.ScaledVariation",
+      "KiwiLean.S0002.PhysicalVariation"
+    ],
+    [
+      "KiwiLean.S0002.AmbientLinearField",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.IntegratedFrameJets",
+      "KiwiLean.S0002.FirstCoefficientControl"
+    ],
+    [
+      "KiwiLean.S0002.IntegratedFrameJets",
+      "KiwiLean.S0002.LoopObservables"
+    ],
+    [
+      "KiwiLean.S0002.LoopObservables",
+      "KiwiLean.S0002.SpeedObservables"
+    ],
+    [
+      "KiwiLean.S0002.LoopObservables",
+      "KiwiLean.S0002.VelocityLocalization"
+    ],
+    [
+      "KiwiLean.S0002.IntegratedFrameJets",
+      "KiwiLean.S0002.PhysicalJetEstimate"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalJetEstimate",
+      "KiwiLean.S0002.UniformSpeedJet"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalJetEstimate",
+      "KiwiLean.S0002.AmbientTaylor"
+    ],
+    [
+      "KiwiLean.S0002.SelectedFrameJets",
+      "KiwiLean.S0002.ActualForcing"
+    ],
+    [
+      "KiwiLean.S0002.ActualForcing",
+      "KiwiLean.S0002.CircleWeights"
+    ],
+    [
+      "KiwiLean.S0002.CircleWeights",
+      "KiwiLean.S0002.PhysicalCoefficients"
+    ],
+    [
+      "KiwiLean.S0002.ActualForcing",
+      "KiwiLean.S0002.CoordinateRegularity"
+    ],
+    [
+      "KiwiLean.S0002.CoordinateRegularity",
+      "KiwiLean.S0002.PhysicalCoefficients"
+    ],
+    [
+      "KiwiLean.S0002.CoordinateRegularity",
+      "KiwiLean.S0002.VelocityLocalization"
+    ],
+    [
+      "KiwiLean.S0002.ActualForcing",
+      "KiwiLean.S0002.FirstCoefficientControl"
+    ],
+    [
+      "KiwiLean.S0002.ActualForcing",
+      "KiwiLean.S0002.AmbientLinearField"
+    ],
+    [
+      "KiwiLean.S0002.SelectedFrameJets",
+      "KiwiLean.S0002.ActualKinetic"
+    ],
+    [
+      "KiwiLean.S0002.ActualKinetic",
+      "KiwiLean.S0002.CoordinateRegularity"
+    ],
+    [
+      "KiwiLean.S0002.ActualKinetic",
+      "KiwiLean.S0002.FirstCoefficientControl"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.NegativeTrialEndpoint"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialEndpoint",
+      "KiwiLean.S0002.NegativeTrialIntegral"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialIntegral",
+      "KiwiLean.S0002.NegativeTrialJet"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialJet",
+      "KiwiLean.S0002.NegativeTrialFrame"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialFrame",
+      "KiwiLean.S0002.NegativeRDirection"
+    ],
+    [
+      "KiwiLean.S0002.NegativeRDirection",
+      "KiwiLean.S0002.PerturbationPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.NegativeRDirection",
+      "KiwiLean.S0002.FiniteVariation"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialFrame",
+      "KiwiLean.S0002.EuclideanOrbit"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialFrame",
+      "KiwiLean.S0002.TrialGeometry"
+    ],
+    [
+      "KiwiLean.S0002.TrialGeometry",
+      "KiwiLean.S0002.EuclideanPerturbation"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialFrame",
+      "KiwiLean.S0002.StereographicFrame"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialJet",
+      "KiwiLean.S0002.TrialParameterGeometry"
+    ],
+    [
+      "KiwiLean.S0002.TrialParameterGeometry",
+      "KiwiLean.S0002.TrialSpeedJet"
+    ],
+    [
+      "KiwiLean.S0002.TrialSpeedJet",
+      "KiwiLean.S0002.TrialGeometry"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialJet",
+      "KiwiLean.S0002.TrialVariableJet"
+    ],
+    [
+      "KiwiLean.S0002.TrialVariableJet",
+      "KiwiLean.S0002.TrialSpeedJet"
+    ],
+    [
+      "KiwiLean.S0002.TrialVariableJet",
+      "KiwiLean.S0002.RadialJet"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialIntegral",
+      "KiwiLean.S0002.UniformSpeedJet"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialEndpoint",
+      "KiwiLean.S0002.NegativeTrialSmooth"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialSmooth",
+      "KiwiLean.S0002.NegativeTrialJet"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialEndpoint",
+      "KiwiLean.S0002.SmoothPathUpper"
+    ],
+    [
+      "KiwiLean.S0002.SmoothPathUpper",
+      "KiwiLean.S0002.GaugeLengthUpper"
+    ],
+    [
+      "KiwiLean.S0002.GaugeLengthUpper",
+      "KiwiLean.S0002.GaugeMetric"
+    ],
+    [
+      "KiwiLean.S0002.GaugeLengthUpper",
+      "KiwiLean.S0002.ArclengthSpeed"
+    ],
+    [
+      "KiwiLean.S0002.SmoothPathUpper",
+      "KiwiLean.S0002.AntipodalExtension"
+    ],
+    [
+      "KiwiLean.S0002.SmoothPathUpper",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.NegativeTrialEndpoint",
+      "KiwiLean.S0002.ActualGirthInfimum"
+    ],
+    [
+      "KiwiLean.S0002.ActualGirthInfimum",
+      "KiwiLean.S0002.ActualPathLower"
+    ],
+    [
+      "KiwiLean.S0002.ActualPathLower",
+      "KiwiLean.S0002.GaugeMetric"
+    ],
+    [
+      "KiwiLean.S0002.ActualPathLower",
+      "KiwiLean.S0002.RectifiableLoop"
+    ],
+    [
+      "KiwiLean.S0002.RectifiableLoop",
+      "KiwiLean.S0002.AntipodalExtension"
+    ],
+    [
+      "KiwiLean.S0002.RectifiableLoop",
+      "KiwiLean.S0002.ArclengthSpeed"
+    ],
+    [
+      "KiwiLean.S0002.RectifiableLoop",
+      "KiwiLean.S0002.RectifiableArclength"
+    ],
+    [
+      "KiwiLean.S0002.RectifiableLoop",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.ActualPathLower",
+      "KiwiLean.S0002.PhysicalMetricLength"
+    ],
+    [
+      "KiwiLean.S0002.PhysicalMetricLength",
+      "KiwiLean.S0002.RectifiableArclength"
+    ],
+    [
+      "KiwiLean.S0002.ActualGirthInfimum",
+      "KiwiLean.S0002.ActualPathUpper"
+    ],
+    [
+      "KiwiLean.S0002.ActualPathUpper",
+      "KiwiLean.S0002.GaugeLengthUpper"
+    ],
+    [
+      "KiwiLean.S0002.ActualPathUpper",
+      "KiwiLean.S0002.RoundLoopLipschitz"
+    ],
+    [
+      "KiwiLean.S0002.RoundLoopLipschitz",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.ActualPathUpper",
+      "KiwiLean.S0002.AntipodalExtension"
+    ],
+    [
+      "KiwiLean.S0002.ActualGirthInfimum",
+      "KiwiLean.S0002.GirthContinuity"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.ActualNonellipsoid"
+    ],
+    [
+      "KiwiLean.S0002.ActualNonellipsoid",
+      "KiwiLean.S0002.EqualityOctahedral"
+    ],
+    [
+      "KiwiLean.S0002.EqualityOctahedral",
+      "KiwiLean.S0002.EqualityCompanion"
+    ],
+    [
+      "KiwiLean.S0002.EqualityOctahedral",
+      "KiwiLean.S0002.PerturbationPolynomial"
+    ],
+    [
+      "KiwiLean.S0002.ActualNonellipsoid",
+      "KiwiLean.S0002.EuclideanPerturbation"
+    ],
+    [
+      "KiwiLean.S0002.ActualNonellipsoid",
+      "KiwiLean.S0002.PathSpeedContinuity"
+    ],
+    [
+      "KiwiLean.S0002.PathSpeedContinuity",
+      "KiwiLean.S0002.UniformRelative"
+    ],
+    [
+      "KiwiLean.S0002.UniformRelative",
+      "KiwiLean.S0002.GirthContinuity"
+    ],
+    [
+      "KiwiLean.S0002.PathSpeedContinuity",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.ActualNonellipsoid",
+      "KiwiLean.S0002.NegativeTrialFrame"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.NonemptyRoundLoop"
+    ],
+    [
+      "KiwiLean.S0002.NonemptyRoundLoop",
+      "KiwiLean.S0002.NegativeTrialFrame"
+    ],
+    [
+      "KiwiLean.S0002.NonemptyRoundLoop",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.BlendNormFamily"
+    ],
+    [
+      "KiwiLean.S0002.BlendNormFamily",
+      "KiwiLean.S0002.FamilyConvexity"
+    ],
+    [
+      "KiwiLean.S0002.FamilyConvexity",
+      "KiwiLean.S0002.FamilyGaugeCore"
+    ],
+    [
+      "KiwiLean.S0002.FamilyGaugeCore",
+      "KiwiLean.S0002.FamilyHessian"
+    ],
+    [
+      "KiwiLean.S0002.FamilyHessian",
+      "KiwiLean.S0002.BlendShapeCore"
+    ],
+    [
+      "KiwiLean.S0002.BlendShapeCore",
+      "KiwiLean.S0002.FamilyHessianBase"
+    ],
+    [
+      "KiwiLean.S0002.FamilyHessianBase",
+      "KiwiLean.S0002.EuclideanPerturbation"
+    ],
+    [
+      "KiwiLean.S0002.BlendShapeCore",
+      "KiwiLean.S0002.NegativeTrialFrame"
+    ],
+    [
+      "KiwiLean.S0002.FamilyHessian",
+      "KiwiLean.S0002.FamilyHessianUniform"
+    ],
+    [
+      "KiwiLean.S0002.FamilyHessianUniform",
+      "KiwiLean.S0002.FamilyHessianZero"
+    ],
+    [
+      "KiwiLean.S0002.FamilyHessianZero",
+      "KiwiLean.S0002.FamilyHessianBase"
+    ],
+    [
+      "KiwiLean.S0002.FamilyGaugeCore",
+      "KiwiLean.S0002.GaugeCriterion"
+    ],
+    [
+      "KiwiLean.S0002.GaugeCriterion",
+      "KiwiLean.S0002.GaugeConvex"
+    ],
+    [
+      "KiwiLean.S0002.FamilyGaugeCore",
+      "KiwiLean.S0002.GaugeRadialNorm"
+    ],
+    [
+      "KiwiLean.S0002.GaugeRadialNorm",
+      "KiwiLean.S0002.RadialPullback"
+    ],
+    [
+      "KiwiLean.S0002.BlendNormFamily",
+      "KiwiLean.S0002.RadialConversions"
+    ],
+    [
+      "KiwiLean.S0002.RadialConversions",
+      "KiwiLean.S0002.GaugeRadialBounds"
+    ],
+    [
+      "KiwiLean.S0002.GaugeRadialBounds",
+      "KiwiLean.S0002.GaugeRadialNorm"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.UniformBlendComparison"
+    ],
+    [
+      "KiwiLean.S0002.UniformBlendComparison",
+      "KiwiLean.S0002.UniformBlendCore"
+    ],
+    [
+      "KiwiLean.S0002.UniformBlendCore",
+      "KiwiLean.S0002.ActualNonellipsoid"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.EqualityIntermediate"
+    ],
+    [
+      "KiwiLean.S0002.EqualityIntermediate",
+      "KiwiLean.S0002.GirthContinuity"
+    ],
+    [
+      "KiwiLean.S0002.SchafferActualTheorems",
+      "KiwiLean.S0002.ActualAnalytic"
+    ],
+    [
+      "KiwiLean.S0002.ActualAnalytic",
+      "KiwiLean.S0002.UniformBlendCore"
+    ]
+  ],
+  "missing_sources": [],
+  "missing_objects": [],
+  "source_newer_than_object": [],
+  "stale_import_chronology": []
+}

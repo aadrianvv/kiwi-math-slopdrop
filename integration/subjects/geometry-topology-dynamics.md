@@ -113,7 +113,7 @@ The following entries have a different primary field.
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **10.** | [Schäffer’s unrestricted girth conjecture](../../results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) | S0002 | 🖥️ | [✓](../../review/reports/s0002.md#5-prior-work) | 52A21 | 53C60 52A38 | assigned |
+| **10.** | [Schäffer’s unrestricted girth conjecture](../../results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) | S0002 | ✅ | [✓](../../review/reports/s0002.md#5-prior-work) | 52A21 | 53C60 52A38 | assigned |
 | **51.** | [Auerbach’s projectively equivalent sections problem](../../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md) | S0011 | ⬜ | [✓](../../review/reports/s0011.md#5-prior-work) | 52A20 | 51A 57R 22E | assigned |
 | **86.** | [Zelinskii's sphere problem and sharp affine-plane complement topology](../../results/discrete-geometry-and-tilings/s0034-zelinskii-two-convex-topological-sphere/PROOF.md) | S0034 | ⬜ | [✓](../../review/reports/s0034.md#5-prior-work) | 52A30 | 55N05 55Q05 | assigned |
 | **91.** | [Peres's lacunary-cosine global points of increase conjecture](../../results/analysis-probability-and-optimization/s0036-peres-lacunary-cosine-global-increase/PROOF.md) | S0036 | ⬜ | [✓](../../review/reports/s0036.md#5-prior-work) | 60G50 | 37B10 42A55 | assigned |
