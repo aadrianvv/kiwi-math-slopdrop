@@ -1,6 +1,9 @@
 # Klee K13 (Valentine): unique minimal convex sets of visibility -- STATUS
 
-AI-generated research draft, not peer reviewed. Verdict so far: NOT SOLVED (work in progress).
+AI-generated research draft, not peer reviewed.
+
+**Verdict: DISPROVED for every n >= 27** (PROOF.md, Theorem 1), for arbitrary and for closed convex sets of visibility.
+n = 2 is true (Valentine 1953). **3 <= n <= 26 is open** as far as this work goes.
 
 ## Source (Klee 1960, printed p. 37, retyped edition), verbatim
 https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Intuitive_Geometry.pdf#page=41
@@ -17,18 +20,30 @@ https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Int
 > obtained some related results in the n-dimensional case.
 
 ## Reading
-Settled by the text: minimal means minimal in U_x (among those containing x), not globally minimal.
-One ambiguity remains: members of U_x closed, or arbitrary convex sets. Both are to be treated.
+Settled by the text: minimal = minimal in U_x (among those containing x). Klee does not say "closed"; both versions are treated.
 
-## Results so far (to be written out)
-1. U = compact convex sets of visibility. Under the hypothesis two members of U that meet have intersection in U.
-2. If V, V' in U are disjoint and lie in one convex subset of X, separate them by a hyperplane H, take z in H on a segment
-   [v,v']. conv(z,V) and conv(z,V') meet only in z, so {z} is in U: X is starshaped.
-3. Hence: YES in every dimension if X is a finite union of convex sets. (Counterexamples cannot be finite unions.)
-4. Candidate counterexamples: X = graph of z = s.b over a convex D in R^k x R^k. p, q see each other iff
-   (s-s').(b-b') = 0. V_s = the fibre of D over s. V_s is a set of visibility for all s iff the support function
-   h(s,u) of the fibre is constant along lines of direction u. Need no "transversal" b = b0 + K s (K antisymmetric).
-   k=2 looks obstructed; trying k=3 (R^7), Q a regular tetrahedron with a Klein four-group symmetry.
+## Files
+- PROOF.md: counterexample in R^27 with full proof; Theorem 2, a positive result when countably many closed convex sets of
+  visibility cover X (closed reading).
+- verify.py: exact check of two identities and the constants, random tests of the inequalities.
 
-## Not reached
-Valentine, Proc. AMS 4 (1953) 917-921: ams.org answered 403 to automated access; not pursued.
+## Correction
+An earlier version of this file said that the answer is yes in all dimensions for finite unions of convex sets. That is NOT proved:
+a set of visibility may be spread over several pieces, and the argument needs it inside one convex subset of X. Only Theorem 2 stands.
+
+## Dead ends (for work on lower dimensions)
+- Graph of z = s.b over a convex D in R^k x R^k (dimension 2k+1). Fibres can be made sets of visibility, but slightly tilted null
+  k-planes near a fibre are then also sets of visibility (worked out for k = 2, sketched for k = 3), so uniqueness fails.
+  This is why the product z = (matrix)(vector) with at least two rows is used.
+- Same graph with a 2x2 matrix b, or s in R^2: if the support values on rank-one matrices do not depend on s, there is always a
+  transversal convex set of visibility. Linear programs over polynomial families (degree <= 9, floating point) found no example
+  with variable support values; not a proof of impossibility.
+- An extra fibre coordinate not coupled to z does not help: a transversal can use it freely.
+- R^27 is not optimised. The 6 rows are used only so that a vector outside a 5-dimensional space exists (PROOF.md, 4.4).
+  With 3 rows the same scheme would live in R^15; Section 4.5 would then need a new argument. Not attempted in full.
+
+## Not reached / not done
+- Valentine, Proc. AMS 4 (1953) 917-921: ams.org answered 403 to an automated request (sent to a mistyped article address); not pursued.
+  So his planar proof was not read, and it was not reconstructed; where it uses n = 2 is not identified.
+- Literature searched: web (general, and restricted to hexagonmath.org), OpenAlex (14 works citing Valentine 1953), Zenodo, and the
+  2020 survey "Starshaped sets" (lists the higher-dimensional problem as open). No solution found. The zbMATH API returned no usable (JSON) answer, so zbMATH was not searched.

@@ -80,7 +80,16 @@ Own code, no code shared with the earlier scripts. Python with python-flint. Sam
 The ordered field ℚ(t), t a positive infinitesimal, replaces "a very small rational": finite, unit, infinitesimal and standard part are decided exactly. Checked for each tuple: bar-basis; Lemma 7 by enumerating all partitions, and for **every** partition with only infinite pivots the chord-free cycle, the unit det κ[I,J] and the infinite growth of |det C|; every finite pivot → chart of the predicted type;
 (2.2), weights > 0 and finite, rank, z⁻; then the transfer: the same chart covers the *real* tuples U(10⁻³⁰), U(10⁻⁶⁰) with one bound c.
 
-@@NA@@
+| arguments | N | tuples | charts found (one per finite pivot) | remarks |
+|---|---|---|---|---|
+| `2 2 0 1500 11` | 6 | 1500 | case 1: 1841; case 3: 1103 + 185 with α_b infinitesimal; II₂: 211 | 2988 exchanges; 446 tuples with a single finite pivot |
+| `2 4 0 200 13` | 12 | 200 | case 1: 293; case 3: 118 + 35 infinitesimal; II₂: 8 | 450 exchanges |
+| `3 2 0 400 12` | 8 | 400 | case 1: 687; case 2: 8; case 3: 141 + 37 infinitesimal; II₂: 40 | 1718 exchanges; 26 times Lemma 7(a); 104 single pivots |
+| `3 3 0 80 14` | 12 | 80 | case 1: 153; case 2: 1; case 3: 23 + 2 infinitesimal; II₂: 13 | 409 exchanges |
+| `4 2 0 2 15` | 10 | 2 | case 1: 4; case 3: 2 + 1 infinitesimal | 32 exchanges; a run with 15 tuples was stopped unfinished after 8 minutes |
+| `2 3 1 300 16`, `3 3 2 60 17` | 10, 14 | 300, 60 | Lemma 5, type I | with repeated points in about 70% of the tuples |
+
+No failure. Type II_m with m ≥ 3 did not turn up here; II₃ is covered in 4.2, larger m only by the older `full_glue.py`.
 
 `exchange_l2.py`: the l = 2 example of 3.1.
 

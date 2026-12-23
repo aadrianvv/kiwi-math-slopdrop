@@ -433,3 +433,38 @@ The tests below are samples with exact rational arithmetic; the proof does not d
 1. **Lemma 7** (Section 5): the shortest cycle has no chords, and the exchange makes $|\det C|$ larger while $B'$ stays a bar-basis. This gives $m\le n$, without which the simplices would need the frequency $n$ in Lemma 10 and two more dimensions.
 2. **Lemma 6, case 3, and Corollary 9**: $\alpha_b$ may be infinitesimal but positive, the chart must be rational and the weights finite; then one formula $\Theta_{\mathcal C,c}$ is transferred.
 3. **Step 2 of Proposition 12** with the order of choices: for two charts of the same type the simplex inequalities hold with equality allowed, and everything else is absorbed by $\varepsilon$, which is chosen after $W_m,f_m,c_s,R$ and before $L_s,g_s$.
+
+## Remarks added after the review
+
+An independent AI referee rederived every numbered statement of Sections 1–10 and found **no gap and no mathematical
+repair**, both for the main theorem (exactly r+1 facets, all 2 ≤ n ≤ r, polytopes and convex bodies) and for the (†)
+form (at most r+1 facets) ([report](../kleek22-affine-review/REPORT.md)). This is not human peer review.
+
+1. **Points confirmed.** §0: the quotation, notation and both slips of the retyped page are right (the first slip is
+   this text's own inference, the second is Grünbaum's, confirmed by Klee's Acta paper). Lower bound: complete;
+   "proper" is needed in the argument for bodies and correctly removed for polytopes. Compactness: in Lemma 6 case 3,
+   D depends only on a finite quantity, not on α_b. Lemma 7: correct for every cycle length (the referee built an
+   n = 3 configuration whose shortest cycle has length 2, so the general argument is needed). Proposition 12: the
+   order of choices is not circular, both ε conditions suffice, equality between same-type charts is allowed;
+   properness and dim P = d are proved. The case table is exhaustive. For (†) with r+1 = k(n+1), k ≥ 2, the added
+   charts have size N−1, are all of type I and have the same dimension d; Proposition 12 never uses equal chart sizes.
+2. **Wording points (none is a mathematical repair; not carried out in the text above).**
+   W1 (the referee insists on this one): in Lemma 10 replace "otherwise the nonzero integer m−m′ would be a rational
+   multiple of π" by "otherwise m−m′ = 2π(i′/m′ − i/m + q) for some q ∈ ℤ; as m−m′ is a nonzero integer, π would be
+   rational". W2: K22 does not say that P is bounded; the proof of Proposition 1 does not use boundedness. W3: in
+   Lemma 11 say that F is a nonempty polyhedron. W4: for k = 1 there are no relation rows and no blocks, and in 2.2
+   "k" is the number of rows of the chart, which is k−1 for the added charts in (†). W5: in case (†) add
+   "(N−1 ≥ n+1 since k ≥ 2)". W6: in Lemma 6 case 3 say why D is an ordinary rational (β_{y₀}κ_b is finite; D does
+   not depend on α_b, which may be infinitesimal). W7: attribute the two slips separately. W8: several letters carry
+   more than one meaning (K, E, D, B, R, W, L, s, c, F, N_m). W9: §13's "not tested: a gluing with charts of the two
+   sizes" is superseded by the referee's `mixed_glue.py`.
+3. **The referee's exact tests** (own code; samples only): mixed gluing for (n, N) = (2,6), (2,9), (2,12), (3,8),
+   (3,12) with targets of every facet number from n+1 to N (for example one 4-polytope with 16 hexagons, 8
+   pentagons, 8 quadrilaterals and 8 triangles as proper sections; negative controls fail as they should); Lemmas
+   4–7 and Proposition 8 over ℚ(t) on more than 2,500 near-degenerate tuples; Lemma 10 with θ_m = m certified in ball
+   arithmetic for n = 2 to 12. The coordinating session reran `mixed_glue.py 2 2 2 1` (11,664 exact inequalities,
+   none violated; all 10 targets proper sections of one 4-polytope) and `lemma10_arb.py 8`.
+4. **Weakest step, in the referee's view:** Lemma 7 through Proposition 8 and Corollary 9; the finite chart family
+   exists only by compactness, so no computation can confirm it as a whole.
+5. **Not checked:** any complete chart family; literature and priority (no search; Lindenstrauss 1966, Davis 1953,
+   Melzak 1959, Shephard 1964 unread); Klee's Acta paper beyond its introduction and §4.1–4.2.

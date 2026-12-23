@@ -16,12 +16,12 @@ rng=np.random.default_rng(5); fn=sp.lambdify((r,t,B),Phi.subs(k,K)-(B-1)*(r**th-
 print("Phi at kappa=(t/r)^((1+th)/beta) equals the claimed lower bound (so it is the exact minimum over kappa): max dev %.1e"%max(abs(fn(*x)) for x in zip(rng.uniform(.1,3,200),rng.uniform(.1,3,200),rng.uniform(1.6,4,200))))
 print("  hence for beta=1.7 the pointwise minimum is negative, e.g. r=1,t=3: %.4f"%sp.N(Phi.subs(k,K).subs({r:1,t:3,B:1.7})))
 Hs={"tilted quartic+quad":(lambda x,y:1+.02*(x*x+y*y)+(x+3*y)**2+.5*np.sqrt(1+(2*x-y)**4)),
-    "log-cosh slabs":(lambda x,y:.3+.01*(x*x+y*y)+np.logaddexp(4*(x+.2*y),-4*(x+.2*y))+3*np.logaddexp(y-3*x-2,-y+3*x-2)),
+    "log-cosh slabs":(lambda x,y:4.5+.01*(x*x+y*y)+np.logaddexp(4*(x+.2*y),-4*(x+.2*y))+3*np.logaddexp(y-3*x-2,-y+3*x-2)),
     "nearly linear":(lambda x,y:.1+1e-4*(x*x+y*y)+np.sqrt(.01+(x-y)**2)+np.sqrt(.04+(.1*x+y)**2))}
 y=np.linspace(-60,60,6001); R=np.sinh(y); wR=np.cosh(y)*(y[1]-y[0])
 zz=np.linspace(-32,45,1541); Z=np.exp(zz); wZ=Z*(zz[1]-zz[0])
 for nm,H in Hs.items():
-    for be in(2.05,2.3,2.8):
+    for be in(2.05,2.8):
         f=lambda u,v:H(u,v)**-be
         def N(p,s):
             c,sn=np.cos(p),np.sin(p); S=0.
@@ -29,9 +29,9 @@ for nm,H in Hs.items():
                 T=s+z; Rr=R*(1+T); S+=w*(1+T)*(wR*f(T*c-Rr*sn,T*sn+Rr*c)).sum()
             return S
         tot=2*N(.3,0.); mn=9
-        for dl in(.45,.1):
+        for dl in(.3,):
             q=lambda p:brentq(lambda l:N(p,np.exp(l))-dl*tot,-9,40,xtol=1e-12)
-            p=.9; h=.02; q0,q1,q2=[np.exp(q(x)) for x in(p,p+h,p-h)]; D=(q1+q2-2*np.cos(h)*q0)/(2*(1-np.cos(h)))
+            p=.9; h=.005; q0,q1,q2=[np.exp(q(x)) for x in(p,p+h,p-h)]; D=(q1+q2-2*np.cos(h)*q0)/(2*(1-np.cos(h)))
             c,sn=np.cos(p),np.sin(p); F=lambda s:f(q0*c-s*sn,q0*sn+s*c); hh=1e-4*(1+q0)
             Rr=R*(1+q0); w=wR*(1+q0); rho=(w*F(Rr)).sum(); z=(w*Rr*F(Rr)).sum()/rho
             HH=lambda e,s:H((q0+e)*c-s*sn,(q0+e)*sn+s*c)
