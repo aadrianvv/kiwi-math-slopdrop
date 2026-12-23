@@ -71,6 +71,20 @@
       "object_sha256": "a714173877ecbb2848c69ea330a83e1ace8e019f80f0893af673ce4132586085",
       "log_sha256": "1a31ead1361352f3467215fb36594d93bf332bd5162dae06b1eaa76b4c72a8cd",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_D' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_delta' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataColumnScan",
+      "source_sha256": "226381b89a63abb97954a495ff86088167f78c6cef7e6fd452af5d3f938b8fef",
+      "object_sha256": "c14ee48641897be4dd59586c76e9fdb7d6d8f1fc2079a4fad297af8dde3f7ef5",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAlphabetExact",
+      "source_sha256": "24d75f4d6b870b54f1cf4b7336c6d5d114c7544502c0c18f52ad9e3a73eca84e",
+      "object_sha256": "58102ddc579ce22e5c75c4659983342deebfdd1c81c9b2a90d90c6e636e732e7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
     }
   ]
 }
