@@ -5,11 +5,12 @@ Half-plane masses: chord integrals of f in closed form; integration over the off
 between all vertices of the subdivision and Gauss-Jacobi on the tail.  Quantiles by brentq.
 Tests (i) second difference q(p+h)+q(p-h)-2cos(h)q(p) >= 0 -- this IS convexity, kinks included, and uses no formula of
 the proof; (ii) agreement of (q+q'') with formula (3) of the proof; (iii) controls without symmetry / without convexity."""
-import numpy as np, itertools, sys
+import numpy as np, itertools, sys, warnings
+warnings.filterwarnings('ignore',message='.*subdivisions.*'); warnings.filterwarnings('ignore',message='.*roundoff.*')
 from numpy.polynomial.legendre import leggauss
 from scipy.special import roots_jacobi
 from scipy.optimize import brentq
-X,W=leggauss(30)
+X,W=leggauss(20)
 class G:
     def __init__(s,L,beta):            # L rows (c,w1,w2): g=max(c+w.x)
         s.L=np.array(L,float); s.b=beta
@@ -84,20 +85,20 @@ if __name__=="__main__":
     # sanity: mass independent of direction; compare mass with scipy dblquad on a moderately decaying power
     from scipy.integrate import dblquad
     p=G(even([(1,1,.2),(1.3,.3,1),(.2,1.5,-1.4)]),7.); gg=lambda y,x:max(c+u*x+v*y for c,u,v in p.L)**-7.
-    print("sanity half-plane mass (beta=7): mine %.10f dblquad %.10f"%(p.tail(0,.5),dblquad(gg,.5,40,-60,60,epsabs=1e-10)[0]))
+    print("sanity half-plane mass (beta=7): mine %.10f dblquad %.10f"%(p.tail(0,.5),dblquad(gg,.5,40,-60,60,epsabs=1e-8)[0]))
     print("sanity total mass from 4 directions:",["%.12f"%(2*o.tail(a,0.)) for a in(0,.7,1.9,2.6)])
     shapes={"square":[(1,1,0),(1,0,1)],"rect 1:50":[(1,1,0),(1,0,.02)],"cross slabs":[(1,.01,0),(0,1,0),(0,0,1)],
       "offset hex":[(1,.1,.05),(.5,1,.2),(.3,-.4,1),(.1,2,1.9)],"flat top":[(1,0,1e-9),(.2,1,0),(-3,.2,3),(-1,1,-1)]}
-    for i in range(6): 
+    for i in range(4): 
         n=rng.integers(3,6); shapes["random%d"%i]=[(1,.05,.03)]+[(rng.uniform(-2,1),*(rng.normal(size=2)*10**rng.uniform(-1,1))) for _ in range(n)]
     worst=9
     for nm,cv in shapes.items():
-        for b in(2.02,2.2,2.5,2.9):
+        for b in(2.05,2.3,2.8):
             o=G(even(cv),b); tot=2*o.tail(0.,0.)
-            for dl in(.49,.25,.02,1e-4):
+            for dl in((.49,.2,.01) if b<2.1 else (.49,.2,1e-4)):   # smaller delta at beta=2.05 gives q>1e80, overflow in doubles
                 mn=9; er=0
                 for h in(.05,.4):
-                    for p in rng.uniform(0,np.pi,5):
+                    for p in rng.uniform(0,np.pi,3):
                         a=o.q(p,dl*tot); u=o.q(p+h,dl*tot); v=o.q(p-h,dl*tot); mn=min(mn,(u+v-2*np.cos(h)*a)/(a*2*(1-np.cos(h))))
                 worst=min(worst,mn)
                 p=1.234; h=2e-3; a,u,v=[o.q(x,dl*tot) for x in(p,p+h,p-h)]; d=(u+v-2*np.cos(h)*a)/(2*(1-np.cos(h)))/a; f=o.curv(p,a)

@@ -12,7 +12,9 @@ from scipy.optimize import brentq
 Nn, jj = 4, 3
 Ps = jj*np.pi/(2*Nn); a = np.pi/(4*Nn); om = 4*Nn
 eps = 1.2e-3
-eta = 4.0e-9
+eta = 3.0e-9
+import sys
+NPB = int(sys.argv[1]) if len(sys.argv) > 1 else 100      # steps per block; the discrepancy should fall like NPB^-4
 e0 = lambda T: eps*np.sin(om*T)
 de0 = lambda T: eps*om*np.cos(om*T)
 def solve_plus(x):          # Theta with Theta - e0(Theta) = x
@@ -34,10 +36,10 @@ Tmap = lambda T: solve_plus(T+e0(T))
 TL = brentq(lambda T: Tmap(T)-(a-T), 0, a/2); TR = a-TL
 def bump(s): 
     s = np.asarray(s, float); out = np.zeros_like(s); m = np.abs(s) < 1
-    out[m] = np.exp(-1/(1-s[m]**2)); return out
+    out[m] = (1-s[m]**2)**8; return out
 def dbump(s):
     s = np.asarray(s, float); out = np.zeros_like(s); m = np.abs(s) < 1
-    out[m] = np.exp(-1/(1-s[m]**2))*(-2*s[m]/(1-s[m]**2)**2); return out
+    out[m] = -16*s[m]*(1-s[m]**2)**7; return out
 mid, hw = (TL+TR)/2, 0.95*(TR-TL)/2
 def length(e_of, n=8001):
     T = np.linspace(TL, TR, n); cs = CubicSpline(T, e_of(T))
@@ -45,10 +47,10 @@ def length(e_of, n=8001):
     h = T[1]-T[0]; return h/3*(f[0]+f[-1]+4*f[1:-1:2].sum()+2*f[2:-1:2].sum())
 al = lambda T, mu: eta*(dbump((T-mid)/hw)+mu*bump((T-mid)/hw))
 L0 = length(e0)
-mu = brentq(lambda m: length(lambda T: e0(T)+al(T, m))-L0, -500, 500, xtol=1e-14)
+mu = brentq(lambda m: length(lambda T: e0(T)+al(T, m))-L0, -3, 3, xtol=1e-14)
 print(f"eps={eps} eta={eta} D0=[{TL:.6f},{TR:.6f}] mu={mu:.6e} length defect={length(lambda T: e0(T)+al(T,mu))-L0:.1e}")
 
-def forward(e_of, npb=60, dmin=2e-4):
+def forward(e_of, npb=NPB, dmin=2e-4):
     """returns (Theta, e) samples of the new curve from D0 to near the attracting point a"""
     T = np.linspace(TL, TR, 4001); cs = CubicSpline(T, e_of(T)); x = T-cs(T)
     ep = cs(T, 1)/(1-cs(T, 1)); lam = (1-om*eps)/(1+om*eps); ds = -np.log(lam)/npb
@@ -90,7 +92,13 @@ TT = np.concatenate([bT[:m], Tm, fT[k:]]); al_all = np.concatenate([be[:m], e0(T
 print("max |alpha| = %.3e ; |alpha| near the ends (dist 2e-4): %.1e, %.1e" % (abs(al_all).max(), abs(al_all[0]), abs(al_all[-1])))
 for d in (1e-2, 3e-3, 1e-3, 3e-4):
     w = (a-TT < d) & (a-TT > d/1.5); print("   sup|alpha| at distance ~%.0e from attractor: %.2e" % (d, abs(al_all[w]).max()))
-sp = CubicSpline(np.concatenate([[0], TT, [a]]), np.concatenate([[0], al_all, [0]]))
+spc = CubicSpline(TT, al_all)
+def sp(T, der=0):           # spline, with a cubic taper to 0 on the last 2e-4 next to each fixed point
+    T = np.asarray(T, float); out = spc(np.clip(T, TT[0], TT[-1]), der)
+    for w, m, sg in ((TT[0], T < TT[0], 1.0), (a-TT[-1], T > TT[-1], -1.0)):
+        z = (T if sg > 0 else a-T)/w; v = al_all[0] if sg > 0 else al_all[-1]
+        g = [z*z*(3-2*z), sg*(6*z-6*z*z)/w, (6-12*z)/w**2][der]; out = np.where(m, v*g, out)
+    return out
 def alpha(T, der=0):
     T = np.mod(T, np.pi/Nn); return np.where(T < a, sp(np.minimum(T, a), der), 0.0)
 Psi = lambda T, on=1: Ps+e0(T)+on*alpha(T)

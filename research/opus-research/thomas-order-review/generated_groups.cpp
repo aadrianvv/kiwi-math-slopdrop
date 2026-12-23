@@ -37,7 +37,7 @@ int main(int c,char**v){ s=atoi(v[1]);named_=atoi(v[2]);n=atoi(v[3]);K=atoi(v[4]
     vector<pair<V,V>> tys; vector<pair<int,int>> ias;
     for(int m1=0;m1<(1<<k);m1++)for(int m2=0;m2<(1<<k);m2++)if(__builtin_popcount(m1)==__builtin_popcount(m2)){V x(k),y(k);for(int j=0;j<k;j++){x[j]=m1>>j&1;y[j]=m2>>j&1;}tys.push_back({x,y});}
     auto each=[&](const V&x,const V&y,int i,int j,const V&pp,const V&ip,int sg){Gen g;g.k=k;g.ty=x;g.ty2=y;g.ia=i;g.ia2=j;g.pp=pp;g.ip=ip;g.sg=V(G);for(int q=0;q<G;q++)g.sg[q]=sg>>q&1;add(g);};
-    if(S==0||k==0||(k==1&&s==1)){
+    if(S==0||k==0||(k<=2&&s==1)){
       for(auto&T:tys){int np=s*accumulate(T.first.begin(),T.first.end(),0);
         for(int i=0;i<max(1,k);i++)for(int j=0;j<max(1,k);j++){ if(named_){if(!T.first[i]||!T.second[j])continue;}else if(i||j)continue;
           V pp(np);iota(pp.begin(),pp.end(),0);do{V ip(G);iota(ip.begin(),ip.end(),0);do{for(int sg=0;sg<(1<<G);sg++)each(T.first,T.second,i,j,pp,ip,sg);}while(next_permutation(ip.begin(),ip.end()));}while(next_permutation(pp.begin(),pp.end()));}}
