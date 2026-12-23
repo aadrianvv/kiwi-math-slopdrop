@@ -1,0 +1,31 @@
+{
+  "module": "KiwiLean.R007.WindowLimit",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WindowLimit.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "ca4f7222d09ce5aa2b70e18551dd386983fdbda0ff1a9950362197efbb0b87eb",
+  "object_sha256": "7f2e7e202baeb4119b40d506a851b7ab8ee847e4e7d631563839e482dbe97bc2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WindowLimit\tca4f7222d09ce5aa2b70e18551dd386983fdbda0ff1a9950362197efbb0b87eb\t7f2e7e202baeb4119b40d506a851b7ab8ee847e4e7d631563839e482dbe97bc2\t3.713",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.narrow_windows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.mesoscopic_trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.narrow_windows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.mesoscopic_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
