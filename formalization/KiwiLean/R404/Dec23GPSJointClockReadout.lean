@@ -133,7 +133,7 @@ theorem joint_clock_readout (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)
       exact pair_error (p2 w).1 (p2 w).2 (Real.exp_pos _).le
         (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (onepos (M n w))))
         (B.kernel_error (r:=r n) hT (S n) (A n) (mA n) (z n) φ nn w small.le) (B.kernel_error (r:=r n) hT (S n) (A n) (mA n) (z n) ψ mm w small.le)
-    simpa only [measureReal_univ_eq_one,mul_one] using norm_integral_le_of_norm_le_const (μ:=siteLaw half) (Eventually.of_forall cost)
+    simpa only [probReal_univ,mul_one] using norm_integral_le_of_norm_le_const (μ:=siteLaw half) (Eventually.of_forall cost)
   simpa only [sub_add_cancel,zero_add] using vanish.add cv
 
 #print axioms joint_clock_readout

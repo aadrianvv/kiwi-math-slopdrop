@@ -36,7 +36,7 @@ theorem angular_quad_price (Q : Quad Plane) : ∃ K : ℝ,0<K ∧
   have E : R^(3/4:ℝ)*R^(5/4:ℝ) = R^2 := by rw [←Real.rpow_add rp];norm_num
   have lower := mul_le_mul (local_q_T rate T hr hT) S (Finset.sum_nonneg (fun _ _ => measureReal_nonneg)) (mul_nonneg hT hr)
   apply lower.trans_eq
-  rw [← E]; field_simp <;> ring
+  rw [← E]; field_simp
 
 
 theorem window_of_one_point (d : Set (Quad Plane)) (hd : Dense d) {δ : ℝ} (dp : 0<δ)

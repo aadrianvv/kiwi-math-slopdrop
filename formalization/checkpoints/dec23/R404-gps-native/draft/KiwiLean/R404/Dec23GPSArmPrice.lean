@@ -34,7 +34,7 @@ theorem quad_price (Q : Quad Plane) : ∃ K : ℝ,0<K ∧
   have E : R^(3/4:ℝ)*R^(5/4:ℝ) = R^2 := by rw [←Real.rpow_add rp];norm_num
   have lower := mul_le_mul (q_T rate T hr hT) S (Finset.sum_nonneg (fun _ _ => measureReal_nonneg)) (mul_nonneg hT hr)
   apply lower.trans_eq
-  rw [← E]; field_simp <;> ring
+  rw [← E]; field_simp
 
 /-- Only localized arm costs at finitely many strictly macroscopic radii
 are needed to get arbitrarily small *actual trajectory* error. One mesh-

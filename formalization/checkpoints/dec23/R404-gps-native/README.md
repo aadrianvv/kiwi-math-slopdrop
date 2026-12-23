@@ -281,12 +281,53 @@ The actual physical process now satisfies `protected_cutoff_cost` and `signed_wi
 
 The original common-source theorem `GPSPlane.true_guarded_alternating` now passes native Lean at the standard three axioms. A guarded discrepancy in the true scaled Voronoi mosaic exposes a changed site whose true finite punctured box has four pairwise-disjoint paths, in the cyclically alternating order of the *six exact incoming directions* of the project's original `Clock.Threads`. This is not a two-open/two-closed count or a guessed separation rule. The checked physical pivot module is accompanied by the actual-star sector proof, separator-arc splitting, parity and order conversion, and the original `TriangularClockThreads`. Other newly checked independent modules are the mass-uniform disjoint first-arrival time-bin kernel and the homeomorphism matching a specified boundary arc on its full two-arc Jordan model. None assumes a continuum marked law. The local four-arm stability estimate of GPS Lemmas 8.4–8.5, the continuum critical pivotal-measure limit, and the network convergence still remain proof obligations. Drafts include actual two-field finite one-bit exposure, two-spoke winding, finite switched-network and explicit sampled Poisson-cloud constructions; only source-hash-matched compiler receipts count as strict.
 
+### Signed clock and developing-pivot work, 08:54 UTC
+
+The original imported `Dec23GPSJointClockReadout.joint_clock_readout`
+is now strict. The initial (not independent) critical state is carried
+in the joint weak limit with the unmarked empirical pivot measure; both
+physical time directions, and a distinct spatial test for each disjoint
+time bin, are then observed. This is a joint Laplace-functional convergence
+result, not a assertion of full path-law tightness or network convergence.
+`Dec23GPSFinitePoissonCloud.actual_cloud_laplace` now strictly constructs
+the continuum law with a genuine independent Poisson count and sequence of
+iid spatial samples (including mass zero), and proves its exact Laplace
+transform. The combined signed conditional Poisson-cloud readout is staged.
+
+The genuine arbitrary-activation local four-arm event is measurable,
+punctured, monotone in outer radius, and independent of its own activation
+gate. The actual compact quad metric error on an entire signed time window
+now reduces to the alternating local four-arm discrepancy of one admissible
+intermediate configuration, not four unrelated flanks. Exact joint
+translation of the base colors and activation field reduces site prices to
+the literal origin event in `Dec23GPSCenteredDeveloping`. The finite
+scaled one-point-to-trajectory adapter is in replay; no blanket marked
+four-arm bound is presumed proved.
+
+The staged nonlinear GPS Lemmas 8.4–8.5 route uses the two-spoke winding
+invariant to separate the two same-color rays in the full punctured box.
+Thus an arm-event pivot is a genuine single-color terminal pivot, with
+opposite colored arms obtained by the existing literal protected-pivot
+theorem. A freely filled inner box preserves the single-hex root and
+angular order, while making annular tests measurable on exactly the
+physical annulus. One activated site and three other disjoint supports
+factor under the true two-field law; a dyadic count of those sites and
+a double induction give the expected exponent 3/4. These stages are
+listed in `draft/` until their individual receipts succeed. The analytic
+route uses the critical, **unmarked** two-scale four-arm comparison:
+the fixed-inner radius up-to-constants power in Du–Gao–Li–Zhuang (1.6)
+plus critical quasi-multiplicativity; their Lemma 2.6(3) exponent with
+an o(1) alone does not give a sharp uniform prefactor. No false claim
+of proving those critical priors or the continuum GPS trajectory is made.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
 
 - `KiwiLean.R404.Dec23GPSActivatedClocks`
 - `KiwiLean.R404.Dec23GPSAlmostCrossing`
+- `KiwiLean.R404.Dec23GPSAlternatingMetric`
+- `KiwiLean.R404.Dec23GPSAlternatingWindow`
 - `KiwiLean.R404.Dec23GPSAnnealedCutoffError`
 - `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSArcBoundaryMatch`
@@ -296,6 +337,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSBumpExpectation`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSCenteredDeveloping`
 - `KiwiLean.R404.Dec23GPSClockIntervals`
 - `KiwiLean.R404.Dec23GPSClockLandingOrder`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
@@ -307,17 +349,20 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSCycleFork`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
+- `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
 - `KiwiLean.R404.Dec23GPSFourRays`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
 - `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
+- `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSLocalActivation`
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSLocalCollar`
 - `KiwiLean.R404.Dec23GPSLocalCyclicArms`
+- `KiwiLean.R404.Dec23GPSLocalImportant`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSLocalSignedWindow`
 - `KiwiLean.R404.Dec23GPSLocalTileCount`

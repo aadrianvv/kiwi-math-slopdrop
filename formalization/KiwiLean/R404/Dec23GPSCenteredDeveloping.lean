@@ -12,7 +12,8 @@ theorem physical_shift (x i : Site) (t : ℕ) (u : Config) :
     physicalArms (x+i) t u ↔ physicalArms i t (shiftConfig x u) := by
   have E : shiftConfig (x+i) u=shiftConfig i (shiftConfig x u) := by
     funext j;change u ((x+i)+j)=u (x+(i+j));rw [add_assoc]
-  simp only [physicalArms,E]
+  let P (v : Config) := ∃ A : Clock.Threads v {z | latticeDist 0 z=t},∀n,A.region n⊆boxAround 0 t
+  exact (congrArg P E).to_iff
 theorem developing_shift (x i : Site) (t : ℕ) (w act : Config) :
     developing (x+i) t w act ↔ developing i t (shiftConfig x w) (shiftConfig x act) := by
   have transport (p j : Site) (u v : Config) : developing (p+j) t u v →

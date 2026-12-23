@@ -27,7 +27,7 @@ theorem localized_exposure {i : Site} {k t : ℕ} (kp : 1≤k) (kt : k≤t) {w a
   obtain ⟨u,possible,yes⟩:=developed
   let S:=nearSites i k
   let x:=mixture S u w
-  have inside {z : Site} (h : z∈S) : x z=w z := if_pos h
+  have inside {z : Site} (h : z∈S) : x z=w z := ite_eq_left h
   have mixed : mixture S x u=u := by
     funext j
     by_cases h : j∈S <;> simp [mixture,x,h]
@@ -39,7 +39,7 @@ theorem localized_exposure {i : Site} {k t : ℕ} (kp : 1≤k) (kt : k≤t) {w a
   rcases mix h with e|e
   · by_cases s : h∈S
     · exact (dif (e.trans (inside s))).elim
-    · exact possible h ni (fun uu => dif (e.trans ((if_neg s).trans uu)))
+    · exact possible h ni (fun uu => dif (e.trans ((ite_eq_right s).trans uu)))
   · exact possible h ni (fun uu => dif (e.trans uu))
 
 theorem physical_pivotal_congr {i j : Site} {t : ℕ} {u v : Config} (same : EqOn u v (boxAround i t \ {i})) :
@@ -59,10 +59,10 @@ theorem armSwitch_local {i j : Site} {t : ℕ} {u v a b : Config} (env : EqOn u 
       (qb : ∀z∈boxAround i t \ {i}, z≠j→c z=d z) : armSwitch i j t w c → armSwitch i j t y d := by
     rintro ⟨z,ok,hit⟩
     let V (h : Site) := if h∈boxAround i t \ {i} then z h else y h
-    refine ⟨V,fun h ni nj diff => ?_,(physical_pivotal_congr (fun h hh => by simp [V,hh])).mp hit⟩
+    refine ⟨V,fun h ni nj diff => ?_,(physical_pivotal_congr (fun h hh => by simp only [V,ite_eq_left hh])).mp hit⟩
     by_cases H : h∈boxAround i t \ {i}
-    · rw [←qb _ H nj];exact ok h ni nj (fun e => diff (by simp [V,H,e,eq H]))
-    · exact (diff (by simp [V,H])).elim
+    · rw [←qb _ H nj];exact ok h ni nj (fun e => diff (by simpa only [V,ite_eq_left H,e] using eq H))
+    · exact (diff (by simp only [V,ite_eq_right H])).elim
   exact ⟨lift env bits,lift env.symm (fun z h n => (bits z h n).symm)⟩
 
 theorem armSwitch_meas (i j : Site) (t : ℕ) : MeasurableSet {p : Config×Config | armSwitch i j t p.1 p.2} := by

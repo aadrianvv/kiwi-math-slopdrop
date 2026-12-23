@@ -37,14 +37,14 @@ def ClockBins.signedCloud (m : FiniteMeasure Z) : Measure ((J→Cloud Z)×(J→C
 
 theorem ClockBins.signed_sample_kernel (m : FiniteMeasure Z) (φ ψ : J→Z→ᵇℝ) (nn : ∀j z,0≤φ j z) (mm : ∀j z,0≤ψ j z) :
     (∫uv,rowRead φ uv.1*rowRead ψ uv.2 ∂B.signedCloud m)=Real.exp (-(GPSBump.evaluate (B.bill φ nn+B.bill ψ mm) m)) := by
-  haveI : IsProbabilityMeasure (B.rowCloud m) := by dsimp [rowCloud];infer_instance
+  have : IsProbabilityMeasure (B.rowCloud m) := by dsimp [rowCloud];infer_instance
   rw [signedCloud,integral_prod_mul (μ:=B.rowCloud m) (ν:=B.rowCloud m) (rowRead φ) (rowRead ψ),B.row_kernel _ _ nn,B.row_kernel _ _ mm,←Real.exp_add]
   congr 1
   change _= -(∫z,B.bill φ nn z+B.bill ψ mm z ∂(m:Measure Z))
   rw [integral_add ((B.bill φ nn).integrable (μ:=(m:Measure Z))) ((B.bill ψ mm).integrable (μ:=(m:Measure Z)))]
   ring
 
-variable [MeasurableSpace (FiniteMeasure Z)] [OpensMeasurableSpace (FiniteMeasure Z)]
+variable [MeasurableSpace (FiniteMeasure Z)]
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [OpensMeasurableSpace (X×FiniteMeasure Z)]
 
 theorem joint_actual_poisson_cloud (S : ℕ→Finset Site) (r : ℕ→ℝ≥0)

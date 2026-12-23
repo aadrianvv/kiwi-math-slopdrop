@@ -46,11 +46,11 @@ theorem sample_kernel (p : ProbabilityMeasure Z) (intensity : ℝ≥0) {h : Z→
   let μ := Measure.infinitePi (fun _ : ℕ => (p:Measure Z))
   have I : Integrable (sampleRead h) (sampleLaw p intensity) := by
     let P := sampleLaw p intensity
-    haveI : IsProbabilityMeasure P := by dsimp [P,sampleLaw];infer_instance
+    have : IsProbabilityMeasure P := by dsimp [P,sampleLaw];infer_instance
     refine (integrable_const (μ:=P) (1:ℝ)).mono' (sample_meas m).aestronglyMeasurable (Eventually.of_forall (fun c => ?_))
     change |∏j : Finset.range c.1,h (c.2 j.val)|≤1
     rw [abs_of_nonneg (Finset.prod_nonneg (fun _ _ => (unit _).1))]
-    exact Finset.prod_le_one (fun _ _ => (unit _).1) (fun _ _ => (unit _).2)
+    exact Finset.prod_le_one₀ (fun _ _ => (unit _).1) (fun _ _ => (unit _).2)
   have iid (n : ℕ) : (∫u,sampleRead h (n,u) ∂μ)=(∫z,h z ∂(p:Measure Z))^n := by
     let S := Finset.range n
     let f (u : S→Z) := ∏j : S,h (u j)
@@ -62,8 +62,8 @@ theorem sample_kernel (p : ProbabilityMeasure Z) (intensity : ℝ≥0) {h : Z→
     rw [integral_fintype_prod_eq_prod (fun _ : S => h),Finset.prod_const,Finset.card_univ,Fintype.card_coe,Finset.card_range]
   change (∫c,sampleRead h c ∂(poissonMeasure intensity).prod μ)=_
   rw [integral_prod (sampleRead h) I]
-  simp_rw [iid]
-  exact poisson_pgf intensity _
+  change (∫n,(∫u,sampleRead h (n,u) ∂μ) ∂poissonMeasure intensity)=_
+  exact (integral_congr_ae (Eventually.of_forall iid)).trans (poisson_pgf intensity _)
 
 variable [Nonempty Z] [TopologicalSpace Z] [OpensMeasurableSpace Z]
 
@@ -86,7 +86,7 @@ theorem actual_cloud_laplace (m : FiniteMeasure Z) (f : Z→ᵇℝ) (nn : ∀z,0
   rw [sample_kernel _ _ mh unit]
   congr 1
   conv_rhs => rw [mass,integral_smul_nnreal_measure,integral_sub (integrable_const (1:ℝ)) iH,integral_const]
-  simp only [measureReal_univ_eq_one,one_smul,NNReal.smul_def,smul_eq_mul]
+  simp only [NNReal.smul_def,smul_eq_mul,probReal_univ,one_mul]
   change (m.mass:ℝ)*((∫z,h z ∂(m.normalize:Measure Z))-1)= -((m.mass:ℝ)*(1-∫z,h z ∂(m.normalize:Measure Z)))
   ring
 

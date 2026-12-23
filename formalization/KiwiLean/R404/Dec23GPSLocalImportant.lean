@@ -19,7 +19,7 @@ theorem physical_congr {i : Site} {t : ℕ} {u v : Config} (same : EqOn u v (box
     have inB : i+z∈boxAround i t := by
       change latticeDist i (i+z)≤t
       simpa only [add_zero] using ((latticeDist_add_left i 0 z).trans_le (show latticeDist 0 z≤t from loc n hz))
-    refine ⟨ne,(eq ⟨inB,fun hit => ne (add_left_cancel (show i+z=i+0 by simpa only [add_zero] using hit))⟩).symm.trans clr⟩
+    refine ⟨ne,(eq ⟨inB,fun hit => ne (add_left_cancel (show i+z=i+0 by simpa only [add_zero] using (mem_singleton_iff.mp hit)))⟩).symm.trans clr⟩
   exact ⟨move same,move same.symm⟩
 
 theorem physical_mono {i : Site} {t k : ℕ} (hk : 1≤k) (kt : k≤t) {w : Config} :
@@ -59,10 +59,10 @@ theorem developing_local {i : Site} {t : ℕ} {w w' a a' : Config}
       developing i t x b → developing i t y c := by
     rintro ⟨U,allowed,hit⟩
     let V (j : Site) := if j∈boxAround i t \ {i} then U j else y j
-    refine ⟨V,fun j ne nd => ?_,(physical_congr (fun z hz => by simp [V,hz])).mp hit⟩
+    refine ⟨V,fun j ne nd => ?_,(physical_congr (fun z hz => by simp only [V,ite_eq_left hz])).mp hit⟩
     by_cases h : j∈boxAround i t \ {i}
-    · rw [←e2 h];exact allowed j ne (fun q => nd (by simp [V,h,q,e1 h]))
-    · exact (nd (by simp [V,h])).elim
+    · rw [←e2 h];exact allowed j ne (fun q => nd (by simpa only [V,ite_eq_left h,q] using e1 h))
+    · exact (nd (by simp only [V,ite_eq_right h])).elim
   exact ⟨send we ae,send we.symm ae.symm⟩
 
 theorem developing_meas (i : Site) (t : ℕ) : MeasurableSet {p : Config×Config | developing i t p.1 p.2} := by

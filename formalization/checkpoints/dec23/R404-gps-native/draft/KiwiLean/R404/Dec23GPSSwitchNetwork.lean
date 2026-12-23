@@ -28,19 +28,19 @@ def layout (F : Finset Site) (U A B : Set Site) : Net F where
   stop i := decide (stop U B i.val)
   edge i j := decide (link U i.val j.val)
 
-def Net.accepts {v : Type*} (N : Net v) (on : v→Bool) : Prop := N.direct=true ∨
-  ∃i j : v,on i=true ∧ N.start i=true ∧ ReflTransGen (fun h k => N.edge h k=true ∧ on k=true) i j ∧ N.stop j=true
+def Net.accepts {v : Type*} (N : Net v) (enabled : v→Bool) : Prop := N.direct=true ∨
+  ∃i j : v,enabled i=true ∧ N.start i=true ∧ ReflTransGen (fun h k => N.edge h k=true ∧ enabled k=true) i j ∧ N.stop j=true
 
-def live (F : Finset Site) (on : F→Bool) : Set Site := {z | ∃i:F,i.val=z ∧ on i=true}
+def live (F : Finset Site) (enabled : F→Bool) : Set Site := {z | ∃i:F,i.val=z ∧ enabled i=true}
 
-theorem exact_reach (F : Finset Site) (U A B : Set Site) (on : F→Bool) :
-    paths (U∪live F on) A B ↔ (layout F U A B).accepts on := by
-  let V := U∪live F on
-  let E := fun h k : F => link U h.val k.val ∧ on k=true
-  let route (i : F) := ∃b : F, on b=true ∧ start U A b.val ∧ ReflTransGen E b i
-  have act {i : F} (en : on i=true) : i.val∈V := Or.inr ⟨i,rfl,en⟩
-  have sv {i : F} (en : on i=true) : U∪{i.val} ⊆ V := union_subset subset_union_left (singleton_subset_iff.mpr (act en))
-  have snd {i j : F} (oi : on i=true) (oj : on j=true) : U∪{i.val,j.val} ⊆ V :=
+theorem exact_reach (F : Finset Site) (U A B : Set Site) (enabled : F→Bool) :
+    paths (U∪live F enabled) A B ↔ (layout F U A B).accepts enabled := by
+  let V := U∪live F enabled
+  let E := fun h k : F => link U h.val k.val ∧ enabled k=true
+  let route (i : F) := ∃b : F, enabled b=true ∧ start U A b.val ∧ ReflTransGen E b i
+  have act {i : F} (en : enabled i=true) : i.val∈V := Or.inr ⟨i,rfl,en⟩
+  have sv {i : F} (en : enabled i=true) : U∪{i.val} ⊆ V := union_subset subset_union_left (singleton_subset_iff.mpr (act en))
+  have snd {i j : F} (oi : enabled i=true) (oj : enabled j=true) : U∪{i.val,j.val} ⊆ V :=
     union_subset subset_union_left (insert_subset (act oi) (singleton_subset_iff.mpr (act oj)))
   simp only [Net.accepts,layout,decide_eq_true_eq]
   constructor
@@ -71,7 +71,7 @@ theorem exact_reach (F : Finset Site) (U A B : Set Site) (on : F→Bool) :
     · exact Or.inr ⟨i,j,en,sU,reach,b,mb,W⟩
   · rintro (⟨a,ha,b,hb,W⟩|⟨i,j,ei,⟨a,ha,front⟩,trace,b,hb,back⟩)
     · exact ⟨a,ha,b,hb,W.mono subset_union_left⟩
-    · have walk (j : F) (p : ReflTransGen E i j) : on j=true ∧ Walk V i.val j.val := by
+    · have walk (j : F) (p : ReflTransGen E i j) : enabled j=true ∧ Walk V i.val j.val := by
         induction p with
         | refl => exact ⟨ei,Walk.refl (act ei)⟩
         | tail q e ih => exact ⟨e.2,ih.2.trans ((show link U _ _ from e.1).mono (snd ih.1 e.2))⟩
@@ -90,10 +90,10 @@ theorem network_of_fixed_background (F : Finset Site) (D A B : Set Site) (w afte
     · rintro ⟨white,inD⟩;by_cases memF : z∈F
       · exact Or.inr ⟨⟨z,memF⟩,rfl,by simp [active,inD,(show after z=true from white)]⟩
       · exact Or.inl ⟨⟨(fixed ⟨inD,memF⟩).trans white,inD⟩,memF⟩
-    · rintro (⟨⟨white,inD⟩,miss⟩|⟨i,hi,on⟩)
+    · rintro (⟨⟨white,inD⟩,miss⟩|⟨i,hi,enabled⟩)
       · exact ⟨(fixed ⟨inD,miss⟩).symm.trans white,inD⟩
-      · rw [active,Bool.and_eq_true,decide_eq_true_eq] at on
-        exact hi ▸ on
+      · rw [active,Bool.and_eq_true,decide_eq_true_eq] at enabled
+        exact hi ▸ enabled
   change paths (openSites after ∩ D) A B ↔ _
   rw [eq,exact_reach]
 #print axioms network_of_fixed_background

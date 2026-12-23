@@ -8,7 +8,7 @@ path for the same-color pair would form a two-spoke closed walk whose integer
 winding separates these two exterior sectors. No continuum Jordan axiom. -/
 noncomputable section
 open Real Set Function
-open scoped Classical BigOperators
+open scoped BigOperators
 namespace KiwiLean.R404.Triangular.GPSLocal
 open PlaneCell
 
@@ -26,7 +26,10 @@ theorem shell_exit (z : Site) (t : ℕ) (far : latticeDist 0 z=t) :
     cases a with
     | ofNat n =>
       refine ⟨((n+1:ℕ),b),Or.inl ⟨by simp,rfl⟩,?_⟩
-      simp only [boxAround,mem_ofPred_eq,latticeDist,sub_zero,siteRadius,max_le_iff,Int.natCast_natAbs] at *
+      change n=t at far
+      change ¬latticeDist 0 ((n+1:ℕ),b)≤t
+      rw [latticeDist,sub_zero]
+      change ¬max (n+1) b.natAbs≤t
       omega
     | negSucc n =>
       refine ⟨(Int.negSucc (n+1),b),Or.inl ⟨by simp [Int.negSucc_eq],rfl⟩,?_⟩
@@ -36,7 +39,10 @@ theorem shell_exit (z : Site) (t : ℕ) (far : latticeDist 0 z=t) :
     cases b with
     | ofNat n =>
       refine ⟨(a,(n+1:ℕ)),Or.inr (Or.inl ⟨rfl,by simp⟩),?_⟩
-      simp only [boxAround,mem_ofPred_eq,latticeDist,sub_zero,siteRadius,max_le_iff,Int.natCast_natAbs] at *
+      change n=t at far
+      change ¬latticeDist 0 (a,(n+1:ℕ))≤t
+      rw [latticeDist,sub_zero]
+      change ¬max a.natAbs (n+1)≤t
       omega
     | negSucc n =>
       refine ⟨(a,Int.negSucc (n+1)),Or.inr (Or.inl ⟨rfl,by simp [Int.negSucc_eq]⟩),?_⟩
@@ -63,6 +69,7 @@ theorem exterior_no_path {U : Set Site} {z q : Site} {r : ℕ} (hq : q∈U) {i j
     (hij : i≤j) (hi : exteriorCell U z r (star q i)) (hj : exteriorCell U z r (star q j))
     (hs : i≤s ∧ s<j) (ht : ¬(i≤t ∧ t<j)) :
     ¬Walk (U \ {q}) (starRay q s) (starRay q t) := by
+  classical
   intro path
   obtain ⟨L,hL,hF⟩:=DartLoop.of_path_around_star (adjacent_starRay _ _) (adjacent_starRay _ _) hq path
   have he : JoinedIn (latticeGraphTrace U)ᶜ (star q i).barycenter (star q j).barycenter :=
@@ -139,15 +146,20 @@ theorem opposite_clusters {w : Config} {t : ℕ} (A : Clock.Threads w {z | latti
     obtain ⟨y,far,path⟩:=A.reaches j
     apply exit_ray_exterior room far
     rw [←coord]
-    exact path.mono (fun u hu hit => by
-      obtain ⟨neq,col⟩:=A.colored j u hu
-      rcases hit with e|⟨_,e⟩
-      · exact neq e
-      · exact other (col.symm.trans e))
+    refine Walk.mono (V:=Vᶜ) ?_ path
+    intro u hu
+    change u∉V
+    intro hV
+    obtain ⟨neq,col⟩:=A.colored j u hu
+    rcases hV with e|⟨_,e⟩
+    · exact neq e
+    · exact other (col.symm.trans e)
   have base : (0:Site)∈V := mem_insert _ _
   have P : Walk (V \ {0}) (starRay 0 (bundleDir A.direction n)) (starRay 0 (bundleDir A.direction m)) := by
     rw [←coord,←coord]
-    exact walk.mono (fun _ h => ⟨Or.inr ⟨h.1,h.2.2⟩,h.2.1⟩)
+    refine Walk.mono (V:=V \ {0}) ?_ walk
+    intro z h
+    exact ⟨Or.inr ⟨h.1,h.2.2⟩,h.2.1⟩
   obtain ⟨j,k,cj,ck,order,cases⟩:=found A.direction A.ordered nm same
   rcases cases with H|H
   · exact exterior_no_path base order (trip _ cj) (trip _ ck) H.1 H.2 P
