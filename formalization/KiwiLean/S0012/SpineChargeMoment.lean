@@ -2,7 +2,14 @@ import KiwiLean.S0012.SpineCharge
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! A finite positive power moment dominates the exponential charge moment;
 as the cutoff grows the charge moment tends to one. -/

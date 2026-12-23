@@ -1,7 +1,14 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! Deterministic charge bound for the backwards stationary GW spine.
 The convolution expansion of an autoregressive sequence can visit a large
@@ -36,7 +43,7 @@ theorem charge_le_log {b A x : ℝ} (hb : 1<b) (hA : 0<A) (h : A<x) :
 probability. `x` denotes the initial state and successive scaled innovations. -/
 theorem spine_large_charge (x : ℕ→ℝ) (W : ℕ→ℝ) (m b R : ℝ)
     (hm : 1<m) (hb : 1<b) (hbm : b<m) (hR : 0<R)
-    (hx : ∀ j,0≤x j) (hW : ∀ i, W i=∑ j∈Finset.range (i+1), x j/m^(i-j))
+    (_hx : ∀ j,0≤x j) (hW : ∀ i, W i=∑ j∈Finset.range (i+1), x j/m^(i-j))
     (i : ℕ) (hi : R<W i) :
     ∃ j≤i, i-j<charge b ((1-b/m)*R) (x j) := by
   let r := b/m
@@ -62,9 +69,7 @@ theorem spine_large_charge (x : ℕ→ℝ) (W : ℕ→ℝ) (m b R : ℝ)
         intro j _
         dsimp [r]; rw [div_pow]; ring
       _ = _ := by
-        rw [← Finset.sum_range_reflect (fun h => A*r^h) (i+1)]
-        apply Finset.sum_congr rfl
-        intro j _; congr 2; omega
+        simpa using Finset.sum_range_reflect (fun h => A*r^h) (i+1)
   have hs : ∑ h∈Finset.range (i+1), r^h ≤ 1/(1-r) := by
     have H := (summable_geometric_of_lt_one rp.le rl).sum_le_tsum (Finset.range (i+1)) (fun _ _ => by positivity)
     rw [tsum_geometric_of_lt_one rp.le rl] at H

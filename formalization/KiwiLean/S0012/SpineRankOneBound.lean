@@ -1,13 +1,20 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! Weighted denominator truncation for the exact spine averaging operator.
 Only the finite sample calculation is used here, allowing arbitrary
 Galton–Watson laws at the subsequent probabilistic layer. -/
 namespace KiwiLean.S0012
-open Set Filter MeasureTheory
+open Set Filter MeasureTheory Finset
 open scoped ENNReal NNReal Topology MeasureTheory Classical BigOperators
 noncomputable section
 
@@ -74,7 +81,7 @@ theorem expected_weighted_ratio_truncate [DecidableEq ι] (P : Measure Ω) (I : 
     exact H.trans (by unfold f b; simp only [apply_ite,ENNReal.ofReal_zero])
   calc
     _ ≤ ∫⁻ ω, f ω+∑ i∈I,b i ω ∂P := lintegral_mono_ae H
-    _ = _ := by rw [lintegral_add_left hf,lintegral_finset_sum _ (fun i _ => hb i)]
+    _ = _ := by rw [lintegral_add_left hf,lintegral_finsetSum _ (fun i _ => hb i)]
 
 #print axioms weighted_ratio_cs
 #print axioms weighted_ratio_truncate

@@ -1,5 +1,12 @@
 import KiwiLean.S0012.FlowProducts
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! From separated local probability splits to exponential global
 Hellinger affinity, with an explicit low-defect exceptional path term. -/
@@ -72,7 +79,12 @@ theorem path_affinity_defect_bound (T : Tree) (m u : SplitRule)
     rw [exactPath v hl.2,mul_comm (ρ^k) (pathMass q v)]
     apply mul_le_mul_of_nonneg_left _ (pathMass_nonneg q (normalized_nonneg T m u) v)
     have H := pathMass_defect_bound S D ρ hρ hS hdefect v
-    exact H.trans (pow_le_pow_right_of_le_one₀ hρ hr (Finset.mem_filter.mp hv).2)
+    refine H.trans ?_
+    have hk : k≤defectCount D v := (Finset.mem_filter.mp hv).2
+    calc
+      ρ^(defectCount D v) = ρ^(k+(defectCount D v-k)) := by rw [Nat.add_sub_of_le hk]
+      _ = ρ^k*ρ^(defectCount D v-k) := pow_add _ _ _
+      _ ≤ ρ^k := mul_le_of_le_one_right (pow_nonneg hρ k) (pow_le_one₀ hρ hr)
   have gsum : hellinger G (pathMass m) (pathMass u)≤ρ^k := by
     unfold hellinger
     calc

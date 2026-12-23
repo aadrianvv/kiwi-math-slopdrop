@@ -1,9 +1,12 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 
 /-! Exact finite Hellinger affinity and total-variation split defect. -/
 namespace KiwiLean.S0012
+open Finset
 open scoped BigOperators Classical
 noncomputable section
 

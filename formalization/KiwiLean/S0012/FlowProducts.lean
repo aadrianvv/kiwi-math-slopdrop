@@ -1,6 +1,13 @@
 import KiwiLean.S0012.Generation
 import KiwiLean.S0012.AffinityTV
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! Multiplicative flow products on literal finite legal Ulam paths.
 This deterministic module does not presume stationarity of either flow. -/

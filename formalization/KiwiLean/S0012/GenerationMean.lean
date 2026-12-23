@@ -1,7 +1,14 @@
 import KiwiLean.S0012.Generation
 import KiwiLean.S0012.Branching
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! True first moment of every legal GW generation, using the root and
 entire iid forest distribution on the literal Ulam product probability. -/
@@ -31,7 +38,7 @@ theorem generation_expected_rec (n : ℕ) :
   let G := ∫⁻ T, (generation T n:ℝ≥0∞) ∂gw ν
   have forestInt (k : ℕ) : ∫⁻ X, F k X ∂Measure.infinitePi (fun _ : ℕ => gw ν) = (k:ℝ≥0∞)*G := by
     unfold F
-    rw [lintegral_finset_sum _ (fun i _ => (gen_measENN n).comp (measurable_pi_apply i))]
+    rw [lintegral_finsetSum _ (fun i _ => (gen_measENN n).comp (measurable_pi_apply i))]
     have he (i : ℕ) : ∫⁻ X : ℕ → Tree, (generation (X i) n:ℝ≥0∞) ∂Measure.infinitePi (fun _ : ℕ => gw ν) = G :=
       (measurePreserving_eval_infinitePi (fun _ : ℕ => gw ν) i).lintegral_comp (gen_measENN n)
     simp [he]

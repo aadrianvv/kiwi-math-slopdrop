@@ -2,7 +2,14 @@ import KiwiLean.S0012.SpineCount
 import KiwiLean.S0012.SpineChargeMoment
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! Chernoff bound for high visits of an actual autoregressive trajectory
 from independent innovations. The first state may have a different law. -/

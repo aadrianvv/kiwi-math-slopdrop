@@ -1,55 +1,90 @@
 {
-  "status": "UNVERIFIED work-in-progress only; no badge. Prior dimension-strict packet is independent; these modules encode finite-weight spine tail, defect-affinity and expected truncated rank-one estimates toward the remaining probabilistic bridge.",
+  "status": "Work-in-progress only; AffinityTV strict and independent; all other source-only drafts pending kernel, not full GW theorem. Combined modules are alternative replay units that amortize cold imports, not additional mathematical claims.",
   "modules": [
     {
-      "path": "KiwiLean/S0012/GenerationMean.lean",
-      "source_sha256": "fbaa8bcf9e5f0b5b95709174ec7bb5d2d97e435d1a75c3883d58deea082e41ee",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/GenerationMean.lean",
+      "digest": "13c4872ecf561c03b055f0fd16d2c6d2ae004f7de04c5e49738b56b226c70456",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/SmallWDecay.lean",
-      "source_sha256": "baaae58c10114e6992476a8837c3c8e5726fd20f235bd8c71d811bd9fe1db326",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/GenerationTests.lean",
+      "digest": "13ad521a5d110454bcd282521f946b473934c53dca088bb246b190dfd7b847c1",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/SpineCharge.lean",
-      "source_sha256": "4f7febefcd75539ef5497ca4fb26507b44ea6022e5e243dbc68ff58bc973dd24",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/SmallWDecay.lean",
+      "digest": "8ea4b89933f7dcb02cf7610b7acd44bc098805826104ef55fe99e6ed441b3f3d",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/SpineCount.lean",
-      "source_sha256": "d0b430cc2ded0db4b724d568302bf7d64dd5da212598a326556ae6e6df9a0da0",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/SpineCharge.lean",
+      "digest": "ec143c48b1b70268b53f56fef9e718e6a0aa30c0a808469ffe28d918b631a6e0",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/SpineChargeMoment.lean",
-      "source_sha256": "9fe40d8fda4a1d727dc2bd295d02e7cd82b930c810e4b4233932f82b8a6ceab7",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/SpineCount.lean",
+      "digest": "7da20a8b3d83d2e374873d2e1b70c47803c9b9bc116defc7dfc3c424b44f1438",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/SpineExponential.lean",
-      "source_sha256": "dc00cccdd142697ebcefd73c2ec070f490ef5b90992a31e36954ef9e7a66b6e7",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/SpineChargeMoment.lean",
+      "digest": "18f9a718f08818a84341096a05d6e777a7c4260919da56cb245072f382381f13",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/AffinityTV.lean",
-      "source_sha256": "1d987ffe1276fa8042ea6bd7e5b9523ed669b5c86160936514022cfdbb37d757",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/SpineExponential.lean",
+      "digest": "36cf67fb5a8e9ef2f9daf76d7f8d7e106a0b4eb410da5b84b1aecae36583df4c",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/FlowProducts.lean",
-      "source_sha256": "db3516340e15fbab802f84aa7fc8369f64d89e4dcd5719cd400d014786efcc41",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/AffinityTV.lean",
+      "digest": "fa57a22bed891ccb56e4b34caa3a9299e804ac98f466fecfd7329b835a9158ff",
+      "status": "strict verified standard axioms only"
     },
     {
-      "path": "KiwiLean/S0012/AffinityPathMass.lean",
-      "source_sha256": "83dccdcf823ca39832de1e7de32023f8521d74e3edef711c816cec3e9a7f1d22",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/FlowProducts.lean",
+      "digest": "b4e1678cfefb860f6df3afb0f4c081446ad62cc89f309788ac2475fe412a72d4",
+      "status": "source-only; no strict compile receipt"
     },
     {
-      "path": "KiwiLean/S0012/SpineRankOneBound.lean",
-      "source_sha256": "d37154c4d800f8980b9f3c51f7a32d5a7c2d0758e4ee1ac1f499ece28bad9764",
-      "status": "source-only; strict compile not yet confirmed"
+      "path": "formalization/KiwiLean/S0012/AffinityPathMass.lean",
+      "digest": "b9d7ef8bd971d910153e4a2ef8d70f07bdb24f17babca090f73595e9fa1cfa89",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineRankOneBound.lean",
+      "digest": "0223d3e8bec46adb99c0f66333bf9e0af54013fed451bc77938ab24f231c42c5",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineIndependentMoments.lean",
+      "digest": "3ac2112c6810185a17806a938a987709e7c320df2825ab7556226b1c0b03349e",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineTiltAvoidance.lean",
+      "digest": "c845b9a91d5cf20e80ca5fb39ff99bf4434929c321be17e26595813a9896c3b2",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SmallWForest.lean",
+      "digest": "2e5776451950b2ef6ec9a572f218ae14e86e20997c7c7165713c8e6b48c4bc36",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineStepLaw.lean",
+      "digest": "6512b91af24a88ffc783cfba158310124d24e4cdff26cd1ac9c3028c6e32481e",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineDeterministic.lean",
+      "digest": "9983f568c6a767124774cb704a06c4410983e7f07b96282838fd41116edddaee",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "formalization/KiwiLean/S0012/SpineProbabilistic.lean",
+      "digest": "c8b76897374b3a90ea98dea9c119f35eb0e85edcf8037274e15bd948de4d84bb",
+      "status": "source-only; no strict compile receipt"
     }
   ]
 }
