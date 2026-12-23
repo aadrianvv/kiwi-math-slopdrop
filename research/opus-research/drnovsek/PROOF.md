@@ -171,3 +171,31 @@ Expected final lines: `part 1: exact block identity OK`, `part 2: recursion OK`,
 - Citing papers checked by text search for shifts and for this question, not read in full: *Positive commutators of positive square-zero operators* ([arXiv:2512.22988](https://arxiv.org/abs/2512.22988)), *Positive self-commutators of positive operators* ([arXiv:2501.03733](https://arxiv.org/abs/2501.03733)), *Commutators greater than a perturbation of the identity* ([arXiv:2311.05329](https://arxiv.org/abs/2311.05329)). None treats the question.
 - The problem list [arXiv:2410.00416](https://arxiv.org/abs/2410.00416) still poses the general version as Problem 17.
 - These were keyword searches, so an unindexed or differently worded solution could have been missed.
+
+---
+
+## Remarks added after the review
+
+An independent AI referee looked for an error and found **no mathematical gap** ([report](../drnovsek-review/REPORT.md)):
+the source is read correctly and the theorem answers Question 4.4 as posed; Proposition 1 is correct; the assembly of
+Section 3 is correct, with two wording fixes. The coordinating session had also verified every line by hand. This is
+not human peer review.
+
+1. **Wording fix (Section 3, partition).** W_k = w_{y_{k−1}} is controlled by the length of I_{k−1}, not of I_k. Read:
+   "choose I_{k−1} long enough that W_k ≤ 2^{−k}".
+2. **Wording fix (p = ∞).** Finitely supported vectors are not dense in ℓ^∞, so one sentence is needed to say that the
+   matrix product is the operator composition there: the rows of A and B are uniformly absolutely summable, so by
+   Tonelli's theorem (AB)x = A(Bx) entrywise for every bounded x. This does not affect p = 2, the case of the question.
+3. **Source.** arXiv:1707.00882v1 was read directly. "Positive" means entrywise nonnegative matrices on ℓ². The paper
+   excludes a diagonal factor, and a quasinilpotent factor when one factor is compact; its Theorem 5.3 gives C as a
+   commutator of positive operators without compactness. The construction contradicts none of this.
+4. **Referee's numerics (own code, ball arithmetic).** Proposition 1 for seven weight types (constant, 1/√i, 1/log,
+   1/log log, long constant stretches, 3^{−i}, a drop to 10^{−40}), sizes up to 128: ‖A‖ ≤ 2.35 and ‖B‖ ≤ 110.3 in
+   ℓ¹, ℓ², ℓ^∞; commutator error at most 2·10⁻¹²⁷; no entry certified negative. One run at 700 bits failed a norm
+   assertion through precision loss and passed at 1400 and 5000 bits. Assembly with 4 to 6 blocks: error below
+   10⁻³⁰⁰, ‖B‖ ≤ 3, and with weights 100^{−stage} the block norms of A are 5.2·10², 5.2, 5.2·10⁻², 5.2·10⁻⁴,
+   5.2·10⁻⁶, so the decay is visible.
+5. **Priority.** No earlier answer found (arXiv, OpenAlex, Crossref, zbMATH Open, Zenodo, web). None of the four works
+   citing the source treats the question; arXiv:2410.00416 still poses the general version as open. Not excluded:
+   several late-2026 Zenodo deposits under embargo by an author who has worked on that problem list. Not consulted:
+   MathSciNet, Google Scholar, the published Studia Math. text.

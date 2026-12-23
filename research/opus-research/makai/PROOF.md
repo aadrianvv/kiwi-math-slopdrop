@@ -18,7 +18,7 @@ then for k-simplices, 1 ≤ k ≤ d−2) and in Makai–Martini–Nguyên–Solt
 Known before: k = 0 (Danzer–Grünbaum), k = d−1 (trivial), k = 1, d = 3 (Talata; Csikós–Kiss–Swanepoel–de Wet), and (earlier unrefereed notes
 of this repository) k = d−2.
 
-## Verdict: DISPROVED in general; two ranges remain open
+## Verdict: SOLVED — the conjecture as stated (all k, d) is DISPROVED; two ranges of (k,d) remain open
 
 Let N(k,t) be the maximum size of a k-antipodal set of k-simplices in R^{k+t} (t = d−k). The conjecture says N(k,t) = 2^t.
 
@@ -46,8 +46,8 @@ Hence N(k+k′, t+t′) ≥ N(k,t)·N(k′,t′).
 
 ## 1. Seven sets in R^4 with codimensions 2, 2, 3, 3, 3, 3, 4
 
-The idea: for faces of a cube one has Σ 2^{−codim} ≤ 1, and the conjecture is equivalent in spirit to that inequality for general antipodal families.
-The following family has Σ 2^{−codim} = 2/4 + 4/8 + 1/16 = 17/16.
+The idea: pairwise disjoint faces of a cube satisfy Σ 2^{−codim} ≤ 1, and by the refinement in Section 2 any antipodal family violating this inequality
+yields a counterexample to the conjecture. The following family has Σ 2^{−codim} = 2/4 + 4/8 + 1/16 = 17/16.
 
 Take the points p_i and the direction vectors (coordinates multiplied by 1000 for the p_i)
 
