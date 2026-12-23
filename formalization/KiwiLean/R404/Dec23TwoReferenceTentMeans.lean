@@ -14,7 +14,7 @@ def SignedReferenceTentMeans (s:ℝ):Prop:=
     Tendsto (fun n=>leadingArgument (m n) (p n)) atTop (𝓝 s)→
     Tendsto (fun n=>(m n:ℝ)^(5/91:ℝ)*(∫ω,referenceAreaTemplate (m n) c v ω ∂siteLaw (p n))) atTop (𝓝 I)
 
-theorem normalized_anchor_error {c v:ℝ}(cp:0<c)(vp:0<v):
+theorem normalized_anchor_error {c v:ℝ}(cp:0<c)(_vp:0<v):
     Tendsto (fun n:ℕ=>(n:ℝ)^(5/91:ℝ)*(((1+2*v)/v)*(1/(anchorVolume c n:ℝ)))) atTop (𝓝 0):=by
   have H:=(normalized_tent_rounding cp).const_mul (((1+2*v)/v)/2)
   rw [mul_zero] at H

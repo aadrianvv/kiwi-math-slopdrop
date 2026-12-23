@@ -76,7 +76,8 @@ theorem paired_root_probe (W:Finset Site)(idx:Site→ι)(Q:ι→Set Site)(G:Site
         have h:=lip (k*m) (k*proxy)
         rw [←mul_sub,abs_mul,abs_of_nonneg k0,←mul_assoc] at h
         exact h.trans ((mul_le_mul_of_nonneg_left H ell).trans_eq (mul_add ..))
-    · simp only [ite_eq_right active,ite_eq_right (fun g=>active (eq.mp g)),sub_self,abs_zero,zero_add];exact loc
+    · have off:¬(G z ∧ pairGuard U (Q (idx z)) B O):=fun g=>active (eq.mp g)
+      simp only [ite_eq_right active,ite_eq_right off,sub_self,abs_zero,zero_add];exact loc
   · rw [ite_eq_right clean]
     have I:0≤(if rootGuard U z B O then min 1 (L*k*e) else 0):=by split <;> first | exact inner | exact le_rfl
     have H (q:Prop) [Decidable q] (x:ℝ) (hx:0≤x ∧ x≤1) :

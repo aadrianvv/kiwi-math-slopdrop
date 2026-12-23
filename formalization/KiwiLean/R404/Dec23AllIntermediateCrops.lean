@@ -15,7 +15,7 @@ private theorem code_interpolate {m a b c:ℕ}(ab:a≤b)(bc:b≤c)(eq:cropCode m
   · have mc:c<m:=by
       by_contra too
       have h:(0:ℝ)=(a:ℝ)+1:=by simpa only [cropCode,ite_eq_right too,ite_eq_left small] using eq
-      linarith only [h,Nat.cast_nonneg a]
+      linarith only [h,(Nat.cast_nonneg a:0≤(a:ℝ))]
     have ca:c=a:=by
       simpa only [cropCode,ite_eq_left mc,ite_eq_left small,add_left_inj,Nat.cast_inj] using eq
     exact congrArg f (by omega)
@@ -30,7 +30,7 @@ theorem crop_code_controls_every_window (m N:ℕ)(w:Config)
     fullStatistic f w=f (originCluster w∩W).ncard:=by
   let C:=originCluster w
   have sm:(C∩boxAround 0 N).ncard≤(C∩W).ncard:=
-    ncard_le_ncard (inter_subset_inter_left C large) (fin.subset inter_subset_right)
+    ncard_le_ncard (fun _ h=>⟨h.1,large h.2⟩) (fin.subset inter_subset_right)
   by_cases cf:C.Finite
   · have hi:(C∩W).ncard≤C.ncard:=ncard_le_ncard inter_subset_left cf
     change (if C.Finite then cropCode m C.ncard else 0)=cropCode m (C∩boxAround 0 N).ncard at good
@@ -43,7 +43,7 @@ theorem crop_code_controls_every_window (m N:ℕ)(w:Config)
     have low:m≤(C∩boxAround 0 N).ncard:=by
       by_contra! h
       rw [cropCode,ite_eq_left h] at good
-      linarith only [good,Nat.cast_nonneg (C∩boxAround 0 N).ncard]
+      linarith only [good,(Nat.cast_nonneg (C∩boxAround 0 N).ncard:0≤((C∩boxAround 0 N).ncard:ℝ))]
     change (if C.Finite then f C.ncard else 0)=_
     rw [ite_eq_right cf,cut _ (low.trans sm)]
 
@@ -59,7 +59,7 @@ theorem simultaneous_crop_probability {K k:ℝ}(K0:0≤K)(kp:0<k)
   intro p t n N s ht hs fits
   let m:=reservoirCoreThreshold k (8*t)
   have cut:∀a:ℕ,m≤a→cropCode m a=0:=fun _ h=>ite_eq_right (not_lt.mpr h)
-  refine (measureReal_mono (t:={w|fullStatistic (cropCode m) w≠boxStatistic (cropCode m) N w}) ?_ (measure_ne_top _ _)).trans (safe p t n N s ht hs fits _ cut)
+  refine (measureReal_mono (s₂:={w|fullStatistic (cropCode m) w≠boxStatistic (cropCode m) N w}) ?_ (measure_ne_top _ _)).trans (safe p t n N s ht hs fits _ cut)
   rintro w ⟨W,f,fin,large,stop,wrong⟩ good
   exact wrong (crop_code_controls_every_window m N w good W fin large f stop)
 

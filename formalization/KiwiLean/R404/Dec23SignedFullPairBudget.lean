@@ -47,8 +47,14 @@ theorem signed_full_pair_budget (W I:Finset Site)(inc:I⊆W)(idx:Site→ι)(Q:ι
     rw [eq];exact bad_anchor_count ..
   have nod: (∑z∈I,if pass z then m else 0)=((I.filter pass).card:ℝ)*m:=by rw [←Finset.sum_filter];simp
   have farCost:(∑z∈I,near z)≤nearRootPairs I W M (shortcutThresholdConfig p v):=
-    short_root_mass_sum I W .. inter_subset_left idx far M collar
-  have D:pairAreaProbe far φ d=k*∑z∈I,H z:=finite_pair_probe U W I idx Q G k B O far φ
+    short_root_mass_sum I W (shortcutThresholdConfig p v) U inter_subset_left idx far M collar
+  have D:pairAreaProbe far φ d=k*∑z∈I,H z:=by
+    change pairAreaProbe far φ (physicalPairDiagram U W I idx Q G k B O)=_
+    rw [finite_pair_probe]
+    apply congrArg (fun a:ℝ=>k*a)
+    apply Finset.sum_congr rfl
+    intro z _
+    by_cases h:G z ∧ terminalPair U (Q (idx z)) B ∧ ¬terminalPair U (Q (idx z)) O <;> simp [H,pairGuard,h]
   rw [D]
   change |k*(∑z∈I,A z)-k*(∑z∈I,H z)|≤_
   rw [←mul_sub,abs_mul,abs_of_nonneg k0,←Finset.sum_sub_distrib]
@@ -57,7 +63,7 @@ theorem signed_full_pair_budget (W I:Finset Site)(inc:I⊆W)(idx:Site→ι)(Q:ι
        _=k*((∑z∈I,bad z)+((I.filter pass).card:ℝ)*m+(L*k)*(∑z∈I,near z)):=by
          rw [Finset.sum_add_distrib,Finset.sum_add_distrib,nod,Finset.mul_sum]
        _≤k*(occupationError I p r s t v+((I.filter pass).card:ℝ)*m+(L*k)*nearRootPairs I W M (shortcutThresholdConfig p v)):=
-          mul_le_mul_of_nonneg_left (add_le_add (add_le_add_right failures _) (mul_le_mul_of_nonneg_left farCost (mul_nonneg L0 k0))) k0
+          mul_le_mul_of_nonneg_left (add_le_add (add_le_add failures le_rfl) (mul_le_mul_of_nonneg_left farCost (mul_nonneg L0 k0))) k0
        _= _:=by dsimp only [T,m];rw [mul_assoc L k (occupationError W p r s t v)];ring
 
 #print axioms signed_full_pair_budget

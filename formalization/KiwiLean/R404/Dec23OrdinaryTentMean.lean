@@ -19,7 +19,7 @@ theorem integral_template_rounding (p:Icc (0:ℝ) 1){n:ℕ}{v:ℝ}(np:0<n)(vp:0<
   rw [←integral_clusterTent p n width,←integral_sub I J]
   calc _≤∫ω,|clusterTent n w ω-areaTemplate n v ω| ∂siteLaw p:=abs_integral_le_integral_abs
        _≤∫_ω:Config,2/(w:ℝ) ∂siteLaw p:=integral_mono (I.sub J).abs (integrable_const _) (fun ω=>fixed_tent_error np vp width _)
-       _= _:=by simp
+       _= _:=by simp [w]
 
 def positiveTentWidth (h:ℕ):ℝ:=1/(4*(h:ℝ))
 
@@ -42,17 +42,16 @@ theorem OrdinaryTentMean.lattice {x:ℝ}{h:ℕ}(H:OrdinaryTentMean x h)(hp:0<h)
     apply squeeze_zero' (Eventually.of_forall (fun _=>dist_nonneg)) _ ((normalized_tent_rounding vp).comp grow)
     filter_upwards [grow.eventually_gt_atTop 0,grow.eventually (physical_width_positive vp)] with n np wp
     rw [Real.dist_eq]
-    change |(m n:ℝ)^(5/91:ℝ)*_-(m n:ℝ)^(5/91:ℝ)*_|≤_
     rw [←mul_sub,abs_mul,abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _),abs_sub_comm]
     exact mul_le_mul_of_nonneg_left (integral_template_rounding (p n) np vp wp) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
   apply (pack.div ((physical_width_ratio vp).comp grow) vp.ne').congr'
   filter_upwards [grow.eventually_gt_atTop 0,grow.eventually (physical_width_positive vp)] with n np wp
   have mp:0<(m n:ℝ):=Nat.cast_pos.mpr np
   have wpos:0<(w n:ℝ):=Nat.cast_pos.mpr wp
-  change ((m n:ℝ)^(5/91:ℝ)*tentPacket (m n) (w n) (p n))/((w n:ℝ)/(m n:ℝ))=_
+  change ((m n:ℝ)^(5/91:ℝ)*tentPacket (m n) (w n) (p n))/((w n:ℝ)/(m n:ℝ))=(m n:ℝ)^(96/91:ℝ)*tentPacket (m n) (w n) (p n)/(w n:ℝ)
   have eq:(m n:ℝ)^(5/91:ℝ)*(m n:ℝ)=(m n:ℝ)^(96/91:ℝ):=by
     rw [←Real.rpow_add_one mp.ne'];norm_num
-  rw [←eq];field_simp [mp.ne',wpos.ne'];ring
+  rw [←eq];field_simp [mp.ne',wpos.ne']
 
 #print axioms integral_template_rounding
 #print axioms OrdinaryTentMean.lattice

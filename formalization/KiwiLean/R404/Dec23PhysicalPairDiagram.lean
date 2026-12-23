@@ -41,7 +41,8 @@ theorem finite_pair_probe (U:Set Site)(W I:Finset Site)(idx:Site→ι)(Q:ι→Se
   apply Finset.sum_congr rfl
   intro z _
   by_cases gz:G z
-  · simp [gz,row,Finset.sum_ite_eq']
+  · rw [Finset.sum_eq_single_of_mem (idx z) (Finset.mem_univ _) (fun j _ ne=>by simp [Ne.symm ne])]
+    simp [gz,row]
   · simp [gz]
 
 theorem continuous_pairAreaProbe (far:ι→Finset ι){φ:ℝ→ℝ}(hc:Continuous φ):
@@ -49,17 +50,22 @@ theorem continuous_pairAreaProbe (far:ι→Finset ι){φ:ℝ→ℝ}(hc:Continuou
   apply continuous_iff_continuousAt.mpr
   intro d
   have lock:Tendsto (Prod.fst:PairDiagram ι→PairBits ι) (𝓝 d) (𝓝 d.1):=continuous_fst.continuousAt
-  rw [nhds_discrete,tendsto_pure] at lock
+  rw [nhds_discrete (PairBits ι),tendsto_pure] at lock
   let M:=fun u:PairDiagram ι=>pairAreaProbe far φ (d.1,u.2)
   have so:Continuous M:=by
     unfold M pairAreaProbe
     apply continuous_finsetSum
     intro j _
-    split
-    · exact ((continuous_apply j).comp (continuous_snd.comp continuous_snd)).mul
-        (hc.comp (continuous_finsetSum _ (fun i _=>(continuous_apply i).comp (continuous_fst.comp continuous_snd))))
-    · exact continuous_const
-  exact so.continuousAt.tendsto.congr' (lock.mono (fun u eq=>by change pairAreaProbe far φ (d.1,u.2)=pairAreaProbe far φ u;rw [←eq];rfl))
+    dsimp only
+    by_cases h : (d.1.2.1 j && !d.1.2.2 j) = true
+    · simp only [ite_eq_left h]
+      exact ((continuous_apply j).comp (continuous_snd.comp continuous_snd)).mul
+        (hc.comp (by
+          exact continuous_finsetSum (f:=fun i (u:PairDiagram ι)=>u.2.1 i) ((far j).filter (fun i=>d.1.1 j i=true))
+            (fun i _=>(continuous_apply i).comp (continuous_fst.comp continuous_snd))))
+    · simp only [ite_eq_right h]
+      exact continuous_const
+  exact so.continuousAt.tendsto.congr' (lock.mono (fun u eq=>by change pairAreaProbe far φ (d.1,u.2)=pairAreaProbe far φ u;rw [←eq]))
 
 #print axioms finite_pair_probe
 #print axioms continuous_pairAreaProbe

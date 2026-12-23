@@ -38,7 +38,7 @@ theorem tent_scale_error {a b:ℝ}(ap:0<a)(ab:a≤b)(gap:b≤a+1)(x:ℝ):
     positivity
   apply (volumeTent_lipschitz _ _).trans
   rw [abs_of_nonneg (sub_nonneg.mpr (div_le_div_of_nonneg_left low.le ap ab))]
-  have eq:x/a-x/b=(x/b)*((b-a)/a):=by field_simp [ap.ne',bp.ne'];ring
+  have eq:x/a-x/b=(x/b)*((b-a)/a):=by field_simp [ap.ne',bp.ne']
   rw [eq]
   calc _≤2*(1/a):=mul_le_mul ((div_le_iff₀ bp).mpr high.le) (div_le_div_of_nonneg_right (by linarith only [gap]) ap.le)
                      (div_nonneg (sub_nonneg.mpr ab) ap.le) (by norm_num)
@@ -64,7 +64,7 @@ theorem normalized_tent_rounding {v:ℝ}(vp:0<v):
   change (2*(n:ℝ)^(-(86/91:ℝ)))/((physicalTentWidth n v:ℝ)/(n:ℝ))=_
   have eq:(n:ℝ)^(-(86/91:ℝ))*(n:ℝ)=(n:ℝ)^(5/91:ℝ):=by
     rw [←Real.rpow_add_one nr.ne'];norm_num
-  rw [←eq];field_simp [nr.ne',wr.ne'];ring
+  rw [←eq];field_simp [nr.ne',wr.ne']
 
 #print axioms physical_width_ratio
 #print axioms fixed_tent_error

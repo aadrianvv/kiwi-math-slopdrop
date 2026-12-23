@@ -7,7 +7,7 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
 open scoped ENNReal symmDiff Classical
-variable {ι:Type*} [Fintype ι]
+variable {ι:Type*}
 
 theorem short_root_mass_sum (I W:Finset Site)(ω:Config)(U:Set Site)(op:U⊆openSites ω)
     (idx:Site→ι)(far:ι→Finset ι)(M:ℕ)

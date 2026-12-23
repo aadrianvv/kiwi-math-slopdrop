@@ -50,8 +50,10 @@ theorem leading_limit_from_tent_means {x:ℝ} (upper:UniformLocalUpper (|x|+1) 1
     let f:=(j:ℝ)^(96/91:ℝ)*tentPacket j w (p n)/(w:ℝ)
     have one:|f-leadingAtom j (p n)|≤B/(h:ℝ):=by
       have U:=rowBound (p n) small w lp
-      rw [mul_div_assoc] at U
-      exact U.trans ((mul_le_mul_of_nonneg_left wide hB).trans_eq (by ring))
+      calc _ ≤ B*((2*w+1:ℕ):ℝ)/(m n:ℝ):=U
+           _ = B*(((2*w+1:ℕ):ℝ)/(m n:ℝ)):=mul_div_assoc ..
+           _ ≤ B*(1/(h:ℝ)):=mul_le_mul_of_nonneg_left wide hB
+           _ = _:=by ring
     change |leadingAtom j (p n)-T.intensity/positiveTentWidth h|≤(B+1)/(h:ℝ)
     have H:=abs_sub_le (leadingAtom j (p n)) f (T.intensity/positiveTentWidth h)
     rw [abs_sub_comm (leadingAtom j (p n)) f] at H
