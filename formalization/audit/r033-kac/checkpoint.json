@@ -40,6 +40,48 @@
       "lean": "4.35.0",
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "axioms": "'KiwiLean.R033.finite_gaussian_kac' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DegreeDrop",
+      "git_blob": "28933f56b82dec1c5e72e9fa82942982b1df2826",
+      "source": "3c907e7a6227eb77025633679016140f07ceec89cb21c5b2d485737fd166a828",
+      "dependencies": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "object": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.avoid_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.odd_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.degree_pair' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BorelRoots",
+      "git_blob": "3624e31883a5d9402bde84e69a5b70627f0fad73",
+      "source": "d64abd34247594e946f5983a7f33672103f6da505c762bd95bbfaf7fb82e73e9",
+      "dependencies": {
+        "KiwiLean.R033.DegreeDrop": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c"
+      },
+      "object": "953b2348efe2af22d441519772e52ae7a44fd6cca36f424929eb4d030a874205",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.compactRoots_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.measurable_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AtomMass",
+      "git_blob": "bc952f3fd784814d58c9fe6faf413e6770b44405",
+      "source": "277e46c821f59a0a8c48e9eac4da89c75ee47d3923a577504e071ac97f3c906e",
+      "dependencies": {
+        "KiwiLean.R033.BorelRoots": "953b2348efe2af22d441519772e52ae7a44fd6cca36f424929eb4d030a874205"
+      },
+      "object": "e1d85d547b10f7f5a944f2888ee8e430952daea0e845ef7de0ccd7c699c40862",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.prefix_two_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.exact_degree_drop' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
