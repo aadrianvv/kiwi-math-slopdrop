@@ -58,8 +58,9 @@ def extendedFlow (T : Tree) : Measure BoundaryRay := choiceFlow (fun v => (s.ext
 instance (T : Tree) : IsProbabilityMeasure (s.extendedFlow T) := by unfold extendedFlow; infer_instance
 
 theorem extendedFlow_append (T : Tree) (v : Address) (i : ℕ) : s.extendedFlow T (addressCone (v++[i]))=
-    s.extendedFlow T (addressCone v)*s.extendedLaw (below T v) i :=
-  (choiceFlow_cone_append _ v i).trans (by rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)])
+    s.extendedFlow T (addressCone v)*s.extendedLaw (below T v) i := by
+  unfold extendedFlow
+  exact (choiceFlow_cone_append _ v i).trans (by rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)])
 
 theorem extendedFlow_live_prefix {T : Tree} (hT : InfiniteTree T) (v : Address)
     (hp : s.extendedFlow T (addressCone v) ≠ 0) : Legal T v ∧ InfiniteTree (below T v) := by

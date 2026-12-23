@@ -17,7 +17,9 @@ def capWords (B : ℕ) : ℕ→Finset Address
 
 theorem mem_capWords_length {B n : ℕ} {w : Address} (h : w∈capWords B n) : w.length=n := by
   induction n generalizing w with
-  | zero => have he : w=[] := by simpa [capWords] using h; simp [he]
+  | zero =>
+    have he : w=[] := by simpa [capWords] using h
+    simp [he]
   | succ n ih =>
     obtain ⟨i,_,hi⟩ := Finset.mem_biUnion.mp h
     obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp hi
@@ -44,7 +46,9 @@ theorem sum_capWords_succ {A : Type*} [AddCommMonoid A] (B n : ℕ) (f : Address
 theorem cappedCount_word_sum (B D n : ℕ) (T : Tree) :
     cappedCount B D n T=∑ w∈capWords B n,if way B D T w then 1 else 0 := by
   induction n generalizing T with
-  | zero => simp [cappedCount,capWords,way]
+  | zero =>
+    simp only [cappedCount,capWords,Finset.sum_singleton,way]
+    by_cases h : T []=D <;> simp [h]
   | succ n ih =>
     rw [sum_capWords_succ,cappedCount]
     by_cases h : T []≤B

@@ -19,7 +19,9 @@ theorem tsum_address_by_head (f : Address→ℝ≥0∞) :
     ∑' w : Address,f w = f [] + ∑' i : ℕ, ∑' w : Address,f (i::w) := by
   rw [←consPartition.tsum_eq f,ENNReal.summable.tsum_sum ENNReal.summable]
   change (∑' _ : Unit,f [])+(∑' p : ℕ×Address,f (p.1::p.2))=_
-  rw [tsum_unique,ENNReal.tsum_prod]
+  have h0 : (∑' _ : Unit,f [])=f [] := by simp [tsum_fintype]
+  rw [h0]
+  exact congrArg (fun z : ℝ≥0∞=>f []+z) (ENNReal.tsum_prod (f:=fun (i : ℕ) (w : Address)=>f (i::w)))
 
 namespace Schedule
 variable (s : Schedule)
@@ -74,7 +76,7 @@ theorem terminalWeight_offsearch (n : ℕ) {T : Tree}
 theorem total_terminalWeight (n : ℕ) (T : Tree) :
     (∑' v : Address,s.terminalWeight n v T)=if s.eligible (fun U=>s.CensoredOK U n) n T then 1 else 0 := by
   by_cases h : s.eligible (fun U=>s.CensoredOK U n) n T
-  · rw [if_pos h,s.terminalWeight_mass n h]
+  · rw [ite_eq_left h,s.terminalWeight_mass n h]
   · simp [h,s.terminalWeight_offsearch n h]
 
 #print axioms terminalWeight_mass

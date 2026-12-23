@@ -34,7 +34,7 @@ theorem terminalWeight_shape (n : ℕ) {w : Address} {T : Tree} (h : s.terminalW
     refine ⟨trivial,((s.distance_eq_zero_iff (fun U=>s.CensoredOK U n) n ⟨[],hD⟩).mpr hD).symm,Nat.zero_le _⟩
   | cons i w ih=>
     have hD : T []≠s.marker n := by intro hh;exact h (by simp [terminalWeight,hh])
-    rw [terminalWeight,if_neg hD] at h
+    rw [terminalWeight,ite_eq_right hD] at h
     obtain ⟨ha,hb⟩:=mul_ne_zero_iff.mp h
     have hi : i∈s.shortSet n T := by by_contra hh;exact ha (by simp [unifSplit,hh])
     obtain ⟨hi',hshort⟩:=(s.mem_shortSet n T i).mp hi
@@ -51,7 +51,7 @@ theorem stageKernel_shape (J : ℕ→ℕ) (n : ℕ) {v : Address} {T : Tree} (h 
   | nil=>exact False.elim (h rfl)
   | cons i w=>
     have hs : s.stageOK J n T := by by_contra hh;exact h (by simp [stageKernel,hh])
-    rw [stageKernel,if_pos hs] at h
+    rw [stageKernel,ite_eq_left hs] at h
     obtain ⟨ha,hb⟩:=mul_ne_zero_iff.mp h
     have hi : i∈s.censoredCandidates n T := by by_contra hh;exact ha (by simp [unifSplit,hh])
     have hi' : i<T [] := hs.1 ▸ (Finset.mem_range.mp (Finset.mem_filter.mp (show i∈s.censoredCandidates n T from hi)).1)

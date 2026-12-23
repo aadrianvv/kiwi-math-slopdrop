@@ -11,6 +11,19 @@ open Set Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Topology Classical BigOperators
 noncomputable section
 
+theorem heavy_uniform_cones :
+    ∀ᵐ T ∂gw offspring, ∀ v : Address, Legal T v →
+      limitUniform baseMean T (addressCone v)=ENNReal.ofReal
+        (popLimit baseMean (below T v)/(baseMean^v.length*popLimit baseMean T)) ∧
+      Tendsto (fun n => (generation (below T v) n:ℝ)/(generation T (n+v.length):ℝ)) atTop
+        (𝓝 (limitUniform baseMean T (addressCone v)).toReal) := by
+  apply actual_uniform_cones offspring baseMean_gt_one offspringMean_actual
+  · exact offspring_ge_two.mono (fun _ h=>le_trans (by decide : 1≤2) h)
+  · refine ⟨Measurable.of_discrete.aestronglyMeasurable,
+      (hasFiniteIntegral_iff_ofReal (ae_of_all _ (fun k : ℕ=>
+        mul_nonneg (Nat.cast_nonneg k) (sq_nonneg _)))).mpr ?_⟩
+    simpa only [Real.rpow_two] using offspring_log_moment (s:=(2:ℝ)) (by norm_num)
+
 theorem heavy_leafless : ∀ᵐ T ∂gw offspring, Leafless T := by
   have H : ∀ᵐ T ∂gw offspring,∀ v : Address,2≤T v := ae_all_iff.mpr (fun v=>
     (measurePreserving_eval_infinitePi (fun _ : Address=>offspring) v).quasiMeasurePreserving.tendsto_ae offspring_ge_two)
@@ -55,6 +68,7 @@ theorem heavy_gw_witness :
   rw [polynomialSchedule.extendedFlow_leafless hl]
   exact ⟨hl,hn,hsu,le_antisymm hd hg,hf,polynomialSchedule.actualFlow_legal_positive T⟩
 
+#print axioms heavy_uniform_cones
 #print axioms ae_full_mass_dimension
 #print axioms heavy_gw_witness
 end

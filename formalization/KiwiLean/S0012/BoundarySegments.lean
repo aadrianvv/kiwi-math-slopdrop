@@ -15,8 +15,8 @@ theorem measurable_ray_coord (i : ℕ) : Measurable (fun x : BoundaryRay=>x.seq 
   let f:=fun v : Address=>v[i]?.getD 0
   have H (x : BoundaryRay) : f (rayPrefix x.seq (i+1))=x.seq i := by
     simp [f,rayPrefix,List.getElem?_ofFn]
-  exact (Measurable.congr (f:=fun x=>f (rayPrefix x.seq (i+1)))
-    ((measurable_of_countable f).comp (measurable_boundary_prefix (i+1))) (fun x=>H x))
+  have he : (fun x : BoundaryRay=>f (rayPrefix x.seq (i+1)))=(fun x=>x.seq i) := funext H
+  rw [←he];exact (measurable_of_countable f).comp (measurable_boundary_prefix (i+1))
 
 theorem measurable_tailRay (k : ℕ) : Measurable (tailRay k) :=
   continuous_boundary_mk.measurable.comp (measurable_pi_iff.mpr (fun i=>measurable_ray_coord (k+i)))
@@ -35,7 +35,7 @@ theorem prepend_preimage_afterCone (v : Address) (E : Set BoundaryRay) : prepend
   change (tailRay v.length (prependRay v x)∈E ∧ rayPrefix (prependRay v x).seq v.length=v) ↔ x∈E
   simp only [tail_prepend,prependRay_prefix,and_true]
 
-theorem consistent_afterCone (M : Tree→Measure BoundaryRay) [∀ T,IsProbabilityMeasure (M T)] (T : Tree) (v : Address)
+theorem consistent_afterCone (M : Tree→Measure BoundaryRay) (T : Tree) (v : Address)
     {E : Set BoundaryRay} (hE : MeasurableSet E)
     (hC : ∀ B,MeasurableSet B→M T (B∩addressCone v)=M T (addressCone v)*M (below T v) (prependRay v ⁻¹' B)) :
     M T (afterCone v E)=M T (addressCone v)*M (below T v) E := by

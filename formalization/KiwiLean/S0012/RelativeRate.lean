@@ -21,8 +21,8 @@ theorem capped_first_moment_convergence (ν : Measure ℕ) [IsProbabilityMeasure
   let f := fun k : ℕ=>ν {k}*(k:ℝ≥0∞)
   have he : ∑' k,f k = ENNReal.ofReal m := by
     rw [←hν,offspringMean,lintegral_countable']; exact tsum_congr fun k=>mul_comm _ _
-  have hs := ENNReal.hasSum_toReal (f:=f) (he ▸ ENNReal.ofReal_ne_top)
-  rw [←ENNReal.tsum_toReal_eq (fun k : ℕ=>ENNReal.mul_ne_top (measure_ne_top ν {k}) (by finiteness)),he,ENNReal.toReal_ofReal hm] at hs
+  have hs := ENNReal.hasSum_toReal (f:=f) (by rw [he];exact ENNReal.ofReal_ne_top)
+  rw [←ENNReal.tsum_toReal_eq (f:=f) (fun k : ℕ=>ENNReal.mul_ne_top (measure_ne_top ν {k}) (by finiteness)),he,ENNReal.toReal_ofReal hm] at hs
   have H (k : ℕ) : (f k).toReal=ν.real {k}*(k:ℝ) := by simp [f,Measure.real,ENNReal.toReal_mul]
   simp only [H] at hs
   refine ⟨?_,?_⟩

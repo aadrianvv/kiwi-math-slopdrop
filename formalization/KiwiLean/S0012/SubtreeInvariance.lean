@@ -47,7 +47,9 @@ theorem liveChildren_map {φ : Reindex} {T U : Tree} (h : PresentsIso φ T U) :
   ext j;obtain ⟨i,rfl⟩:=(φ []).surjective j
   simp only [Finset.mem_map_equiv,Equiv.symm_apply_apply,liveChildren_mem]
   have he:=(h [] trivial).2 i
-  exact and_congr he (fun hi=>infinite_iso (shiftReindex_iso h i hi))
+  constructor
+  · rintro ⟨hl,hi⟩;exact ⟨he.mp hl,(infinite_iso (shiftReindex_iso h i hl)).mp hi⟩
+  · rintro ⟨hl,hi⟩;exact ⟨he.mpr hl,(infinite_iso (shiftReindex_iso h i (he.mpr hl))).mpr hi⟩
 
 namespace Schedule
 variable (s : Schedule)

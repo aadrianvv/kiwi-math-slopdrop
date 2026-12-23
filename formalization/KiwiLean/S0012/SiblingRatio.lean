@@ -25,13 +25,13 @@ theorem product_ratio_null (ρ μ : Measure ℝ) [IsProbabilityMeasure ρ] [IsPr
       change x/(x+y)=r at h
       have e := (div_eq_iff (add_pos hp hy).ne').mp (h.trans hr)
       simp only [one_mul] at e; linarith
-    exact le_antisymm ((measure_mono_ae hs).trans_eq measure_empty) (zero_le _)
+    exact le_antisymm ((measure_mono_ae hs).trans_eq measure_empty) (bot_le)
   · have hs : Prod.mk y ⁻¹' E ≤ᵐ[μ] ({r*y/(1-r)} : Set ℝ) := by
       filter_upwards [hx] with x hp h
       change x/(x+y)=r at h
       have e := (div_eq_iff (add_pos hp hy).ne').mp h
       change x=r*y/(1-r); apply (eq_div_iff (sub_ne_zero.mpr hr.symm)).mpr; nlinarith
-    exact le_antisymm ((measure_mono_ae hs).trans_eq (hμ _)) (zero_le _)
+    exact le_antisymm ((measure_mono_ae hs).trans_eq (hμ _)) (bot_le)
 
 theorem ae_sibling_ratio_irrational (ν : Measure ℕ) [IsProbabilityMeasure ν] {W : Tree→ℝ}
     (hW : Measurable W) (hN : ∀ᵐ k ∂ν,2≤k) (hw : ∀ᵐ T ∂gw ν,0<W T)
@@ -80,8 +80,9 @@ theorem Schedule.heavy_not_unif (s : Schedule) :
   simp only [List.length_cons,List.length_nil,Nat.zero_add,pow_one] at eqA
   have e := (ENNReal.ofReal_eq_ofReal_iff (div_nonneg hc (mul_pos hm hr).le) (s.transition_pos T ht).le).mp eqA
   have E : W (below T [0])+olderSiblings W T=m*W T := by
-    rw [hsm]; rw [mul_div_cancel₀ _ hm.ne']
-    exact Finset.add_sum_erase _ _ (Finset.mem_range.mpr ht)
+    calc
+      _ = ∑ i∈Finset.range (T []),W (below T [i]) := Finset.add_sum_erase _ _ (Finset.mem_range.mpr ht)
+      _ = _ := by rw [hsm];field_simp [hm.ne']
   obtain ⟨q,hq⟩:=s.transition_rat T 0
   apply hT q
   rw [E]; exact e.trans hq.symm

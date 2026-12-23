@@ -23,8 +23,10 @@ theorem nearMarker_upper (D L : ℕ) : gw ν {T | nearMarker D L T} ≤ ∑ j∈
     rintro T ⟨v,hv,hl,hdeg⟩
     refine Set.mem_iUnion₂.mpr ⟨v.length,Finset.mem_range.mpr (by omega),?_⟩
     have hmem : v∈level T v.length := (mem_level T _ v).mpr ⟨rfl,hl⟩
-    have hle := Finset.single_le_sum (f:=fun a => f (below T a)) (fun _ _=>zero_le _) hmem
-    simpa [f,below,hdeg] using hle
+    have hle := Finset.single_le_sum (f:=fun a => f (below T a)) (fun _ _=>bot_le) hmem
+    have he : f (below T v)=1 := by simp [f,below,hdeg]
+    change 1≤generationTest T v.length f
+    rw [←he];exact hle
   apply (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
   apply Finset.sum_le_sum; intro j _
   have hx := meas_ge_le_lintegral_div (μ:=gw ν) (f:=fun T => generationTest T j f) (measurable_generationTest j hD).aemeasurable

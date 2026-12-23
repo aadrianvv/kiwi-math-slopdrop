@@ -115,7 +115,8 @@ theorem eventual_positive_stage_survival : ∀ᶠ n in atTop, ∀ k : ℕ,
   let f:=fun i=> (polynomialSchedule.stageProb offspring minimumChildren (n+i)).toReal
   have h1 (i) : f i≤1 := by simpa [f] using ENNReal.toReal_mono ENNReal.one_ne_top (polynomialSchedule.stageProb_le_one offspring minimumChildren (n+i))
   have hs:=product_deficit_le f (fun _=>ENNReal.toReal_nonneg) h1 k
-  have S := (summable_nat_add_iff n).mpr summable_star_loss
+  have S : Summable (fun i : ℕ=>4/expectedChildren (n+i)) := by
+    simpa only [Nat.add_comm] using (summable_nat_add_iff n).mpr summable_star_loss
   have hh : (∑ i∈Finset.range k,(1-f i))≤ ∑' i : ℕ,4/expectedChildren (n+i) := by
     apply le_trans (Finset.sum_le_sum (fun i _=>actual_stageProb_deficit (hN (n+i) (by omega)).1))
     exact S.sum_le_tsum _ (fun i _=>div_nonneg (by norm_num) (hN (n+i) (by omega)).1.le)

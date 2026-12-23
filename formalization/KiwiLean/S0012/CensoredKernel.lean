@@ -146,7 +146,7 @@ theorem stageKernel_fresh (ν : Measure ℕ) [IsProbabilityMeasure ν] (J : ℕ�
   have h2:=star_condition ν (s.marker n) (Measurable.tsum (s.measurable_stageKernel J n))
     (fun T h=>by simp [s.stage_other_root J n _ h])
   rw [h1,h2,mul_assoc] at H
-  exact ENNReal.mul_left_cancel hν (measure_ne_top ν _) H
+  exact (ENNReal.mul_right_inj hν (measure_ne_top ν _)).mp H
 
 #print axioms stageKernel_mass
 #print axioms stageKernel_fresh

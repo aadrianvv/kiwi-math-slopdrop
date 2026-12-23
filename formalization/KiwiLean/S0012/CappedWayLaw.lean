@@ -16,7 +16,11 @@ def wayAt (B D n : ℕ) : Set Tree := {T | ∃ w : Address,w.length=n ∧ way B 
 theorem measurableSet_wayAt (B D n : ℕ) : MeasurableSet (wayAt B D n) := by
   simp only [wayAt,ofPred_exists]
   apply MeasurableSet.iUnion; intro w
-  by_cases h : w.length=n <;> simp [h,measurableSet_way]
+  by_cases h : w.length=n
+  · have he : {T : Tree | w.length=n ∧ way B D T w}={T : Tree | way B D T w} := by ext T;simp only [h,true_and]
+    rw [he];exact measurableSet_way B D w
+  · have he : {T : Tree | w.length=n ∧ way B D T w}=∅ := by ext T;simp [h]
+    rw [he];exact MeasurableSet.empty
 
 theorem wayAt_zero (B D : ℕ) : wayAt B D 0={T : Tree | T []=D} := by
   ext T; constructor
@@ -123,7 +127,7 @@ theorem actual_capped_survival (ν : Measure ℕ) [IsProbabilityMeasure ν] (B D
     change (∑ k∈Finset.range (B+1),ν.real {k}*(k:ℝ))*z n*(1-(B:ℝ)*z n)≤_
     rw [Finset.sum_mul,Finset.sum_mul];apply Finset.sum_le_sum;intro k hk
     simp only [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (bernoulli_capped_lower (r:=z n) measureReal_nonneg measureReal_le_one
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (bernoulli_capped_lower (r:=z n) (B:=(B:ℝ)) (k:=k) measureReal_nonneg measureReal_le_one
       (by exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))) measureReal_nonneg
 
 #print axioms actual_capped_survival

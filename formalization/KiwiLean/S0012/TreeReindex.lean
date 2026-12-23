@@ -40,7 +40,7 @@ theorem rename_injective (φ : Reindex) : Function.Injective (rename φ) := by
     | cons j v =>
       have hh := List.cons.inj h
       have he : i=j := (φ []).injective hh.1
-      subst j; exact congrArg (List.cons i) (ih _ _ hh.2)
+      subst j; exact congrArg (List.cons i) (ih (shiftReindex φ i) hh.2)
 
 /-- All rooted isomorphisms of locally finite unordered trees lift (by
 extension on the unused indices) to such systems of local permutations. -/

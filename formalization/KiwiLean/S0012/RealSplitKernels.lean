@@ -83,7 +83,7 @@ theorem star_censored_by_barrier (n : ℕ) {T : Tree} (h : T []=s.marker n)
 
 theorem positiveSplit_dominates (n : ℕ) {C A : Finset ℕ} (hA : A.Nonempty) (i : ℕ) :
     (1-noise n)*unifSplit A i≤positiveSplit n C A i := by
-  rw [positiveSplit,if_pos hA];exact le_add_of_nonneg_right (mul_nonneg (noise_pos n).le (unifSplit_nonneg _ _))
+  rw [positiveSplit,ite_eq_left hA];exact le_add_of_nonneg_right (mul_nonneg (noise_pos n).le (unifSplit_nonneg _ _))
 
 theorem ordinary_transition_sandwich (n : ℕ) {T : Tree} (hcl : s.cleanThrough T n (s.depth n))
     (h : T []≠s.marker n) {i : ℕ} (hi : i∈s.shortSet n T) :

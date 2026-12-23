@@ -47,9 +47,11 @@ theorem product_atom_bound (ρ μ : Measure ℝ) [IsProbabilityMeasure ρ] [IsPr
     by_cases h : y≤z
     · rw [Set.indicator_of_mem (show y∈Set.Iic z from h)]; exact hp _
     · rw [Set.indicator_of_notMem (show y∉Set.Iic z from h)]
-      apply le_of_eq (ae_iff.mp ?_)
-      filter_upwards [hn] with x hx hxe
-      change x=z-y at hxe; linarith
+      have hS : ({z-y}:Set ℝ) ⊆ {x : ℝ | ¬0≤x} := by
+        intro x hx hx'
+        have he : x=z-y := hx
+        linarith
+      exact le_of_eq (measure_mono_null hS (ae_iff.mp hn))
   apply (lintegral_mono hb).trans_eq
   rw [lintegral_indicator measurableSet_Iic,lintegral_const, Measure.restrict_apply_univ]
 

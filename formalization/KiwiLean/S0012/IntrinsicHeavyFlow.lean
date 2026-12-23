@@ -41,6 +41,17 @@ theorem heavy_positive_natural {T U : Tree} (e : ChildIsomorphism T U) (h : Infi
     (polynomialSchedule.extendedFlow T).map (renameRay e.reindex)=polynomialSchedule.extendedFlow U :=
   polynomialSchedule.extendedFlow_iso e.presents h
 
+/-- The nonuniform law differs from the literal limit of normalized
+descendant counts, simultaneously on a common probability-one set. -/
+theorem heavy_distinct_with_counts :
+    ∀ᵐ T ∂gw offspring, polynomialSchedule.extendedFlow T≠limitUniform baseMean T ∧
+      ∀ v : Address, Legal T v →
+      Tendsto (fun n => (generation (below T v) n:ℝ)/(generation T (n+v.length):ℝ)) atTop
+        (𝓝 (limitUniform baseMean T (addressCone v)).toReal) := by
+  filter_upwards [heavy_gw_witness,heavy_uniform_cones] with T h hu
+  exact ⟨h.2.1,fun v hv=>(hu v hv).2⟩
+
+#print axioms heavy_distinct_with_counts
 #print axioms heavy_positive_natural
 #print axioms heavy_positive_exact
 end

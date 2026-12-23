@@ -78,7 +78,7 @@ theorem goodPairs_of_all_stages {s : ℕ} {a b : ℝ} (ha : 0<a) (hab : a<b)
   intro d hd
   have H:=true_entropy_cylinder (ha.trans hab) hJ hent hT d s le_rfl [] trivial (Nat.zero_le _) x
     (by simpa only [below_nil] using Set.mem_iInter.mp hx d)
-  simpa only [below_nil] at H
+  simp only [below_nil] at H
   apply H.trans (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_))
   have h1 : b*(1+(entropyDepth (s+1):ℝ))≤(d:ℝ)*(b-a) :=
     (div_le_iff₀ (sub_pos.mpr hab)).mp (hN.trans (by exact_mod_cast hd))

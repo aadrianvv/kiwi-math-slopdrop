@@ -36,7 +36,7 @@ theorem one_sub_pow_le (x : ℝ) (hx : 0≤x) (hx1 : x≤1) (k : ℕ) : 1-x^k≤
 theorem stageKeep_real (n : ℕ) : (stageKeep n).toReal=(1-noise (n+1))^(entropyDepth (n+1)+1) := by
   rw [stageKeep,ENNReal.toReal_pow,keep,ENNReal.toReal_ofReal (sub_nonneg.mpr (noise_lt_one _).le)]
 
-theorem stageKeep_one (n : ℕ) : stageKeep n≤1 := pow_le_one₀ (zero_le _) (keep_le_one _)
+theorem stageKeep_one (n : ℕ) : stageKeep n≤1 := pow_le_one₀ (bot_le) (keep_le_one _)
 theorem stageKeep_deficit (n : ℕ) : 1-(stageKeep n).toReal≤noiseLoss n := by
   rw [stageKeep_real]
   simpa only [sub_sub_cancel,Nat.cast_succ,noiseLoss] using one_sub_pow_le (1-noise (n+1)) (sub_nonneg.mpr (noise_lt_one _).le)
@@ -54,7 +54,8 @@ theorem eventual_keep_budget : ∀ᶠ n in atTop,∀ k : ℕ,(1/2:ℝ≥0∞)≤
   have hf:=product_deficit_le f h0 h1 k
   have hbudget : (∑ i∈Finset.range k,(1-f i))≤ ∑' i : ℕ,noiseLoss (n+i) := by
     apply (Finset.sum_le_sum (fun i _=>stageKeep_deficit (n+i))).trans
-    have H := (summable_nat_add_iff n).mpr summable_noiseLoss
+    have H : Summable (fun i : ℕ=>noiseLoss (n+i)) := by
+      simpa only [Nat.add_comm] using (summable_nat_add_iff n).mpr summable_noiseLoss
     exact H.sum_le_tsum _ (fun i _=>noiseLoss_nonneg (n+i))
   have hP : keepingProduct k n≠∞ := ENNReal.prod_ne_top (fun i _ => ne_top_of_le_ne_top ENNReal.one_ne_top (stageKeep_one _))
   apply (ENNReal.toReal_le_toReal (by norm_num) hP).mp
