@@ -1,6 +1,7 @@
 import KiwiLean.R404.Dec23PositiveSiteAssembly
 import KiwiLean.R404.Dec23CriticalAnchoredPowers
 import KiwiLean.R404.Dec23BalancedWindowReadout
+import KiwiLean.R404.Dec23CriticalThreeAperture
 /-! Correct four-arm nearcritical aperture for the actual independent triangular
 site law. Critical input only: DGLZ's one-root sharp four and nonendpoint
 variable-four and six powers, and the standard critical one-arm envelope.

@@ -67,7 +67,7 @@ theorem periodic_pivot_has_physical_rays (π:Site→+Γ) (A B:Set Γ) (w:Γ→Bo
     intro u hu;by_cases eq:π u=π i
     · exact Or.inr eq
     · left
-      simpa only [U,openSites,broadcast,mem_ofPred_eq,Function.comp_apply,Function.update_of_ne eq] using hu
+      simpa only [U,lo,openSites,broadcast,mem_ofPred_eq,Function.comp_apply,Function.update_of_ne eq] using hu
   have enough:links π (U∪π ⁻¹' {π i}) A B:=by
     obtain ⟨a,ha,b,hb,path⟩:=yes
     exact ⟨a,ha,b,hb,path.mono inc⟩

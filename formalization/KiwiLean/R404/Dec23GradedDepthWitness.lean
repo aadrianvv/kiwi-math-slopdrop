@@ -14,7 +14,7 @@ def gradedPrice (K B:ℝ):ℝ:=armBudget K*wallPrice B*((48:ℝ)^(5/4:ℝ)*48^(9
 
 theorem armBudget_nonneg {K:ℝ}(K1:1≤K):0≤armBudget K:=by
   have K0:=zero_le_one.trans K1
-  have ap:=zero_le_one.trans (annFourCost_ge K1)
+  have ap:=zero_le_one.trans (rootFourCoeff_ge K1)
   have g₁:=exponent_grid_gap (by norm_num:(2:ℝ)<5/2)
   have g₂:=exponent_grid_gap (by norm_num:(5/4:ℝ)<2)
   exact add_nonneg ap (div_nonneg (mul_nonneg ap (suffixBudget_nonneg (mul_nonneg K0 (by positivity)) (sub_pos.mpr g₁) 2)) (sub_nonneg.mpr g₂.le))
@@ -56,8 +56,8 @@ theorem true_depth_witness {Q:ShellQuery}{K B:ℝ}(K1:1≤K) (p:Icc (0:ℝ) 1) (
   have bound:Q.whites≤2+2:=by rcases Q.kind with k|k <;> omega
   obtain ⟨L,sub,read,pay⟩:=anchored_local_pivot_witness (k:=Q.whites) (m:=2) v (geomGrid 3) (geomGrid a) bound Q.pos Q.ordered
     (geomGrid_strict (by decide:0<3)) (geomGrid_strict (by omega:0<a)) (by norm_num [geomGrid]) (by simpa [geomGrid] using a3) (by simp [geomGrid,a])
-    room apart ports far p (mul_nonneg K0 (by positivity)) (mul_nonneg K0 (by positivity)) (mul_nonneg (zero_le_one.trans (le_max_left 1 B)) (by positivity)) (by positivity)
-    (exponent_grid_gap (by norm_num:(2:ℝ)<5/2)) (exponent_grid_gap (by norm_num:(5/4:ℝ)<2)) (by positivity)
+    room apart ports far p (mul_nonneg K0 (by positivity)) (mul_nonneg K0 (by positivity)) (mul_nonneg (zero_le_one.trans (le_max_left 1 B)) (by positivity)) (by positivity:0≤((2:ℝ)^(5/2:ℝ))⁻¹)
+    (exponent_grid_gap (by norm_num:(2:ℝ)<5/2)) (exponent_grid_gap (by norm_num:(5/4:ℝ)<2)) (by positivity:0≤((2:ℝ)^(5/16:ℝ))⁻¹)
     (exponent_grid_gap (by norm_num:(9/32:ℝ)<5/16)) four six tri
   refine ⟨L,sub,read,pay.trans ?_⟩
   change (armBudget K*(dyadicRatio (5/4))^G.N)*(wallPrice B*(dyadicRatio (9/32))^G.M)≤_

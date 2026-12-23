@@ -95,7 +95,7 @@ theorem actual_outer_site {Q:ShellQuery}{K B:ℝ}(K1:1≤K){p:Icc (0:ℝ) 1}(cp:
   have ch:axialCornerDepth Q.center v.val Q.outer≤1+(Q.outer:ℝ):=by
     have hh:=cornerGap_at_most_inner_radius (c:=Q.center) (x:=v.val) (r:=Q.outer) (dt.trans (by omega))
     change 1+((cornerGap Q.center v.val Q.outer:ℕ):ℝ)≤1+(Q.outer:ℝ)
-    exact add_le_add_left (by exact_mod_cast hh) _
+    exact add_le_add_right (by exact_mod_cast hh) _
   have xh:0<axialCornerDepth Q.center v.val Q.outer:=by unfold axialCornerDepth;positivity
   have w:=Real.rpow_le_rpow_of_nonpos xh ch (by norm_num:-(9/32:ℝ)≤0)
   rw [depth_eq_inside dt,anchorWeight,oneGateBudget]
