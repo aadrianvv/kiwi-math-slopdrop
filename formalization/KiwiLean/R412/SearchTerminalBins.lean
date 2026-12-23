@@ -22,7 +22,7 @@ theorem maxKey_read (xs : List Word) : value (maxKey xs).1=xs.toFinset.sup value
     unfold maxKey
     dsimp only
     split
-    · next h=>rw [max_eq_left (le_of_lt ((wordLT_read _ _).mp h))];rfl
+    · next h=>rw [←ih,max_eq_left (le_of_lt ((wordLT_read _ _).mp h))]
     · next h=>
       have H : value x≤value (maxKey xs).1 := le_of_not_gt (fun z=>h ((wordLT_read _ _).mpr z))
       rw [←ih,max_eq_right H]
@@ -52,15 +52,12 @@ theorem keyWord_read (top : Word) (index : Fin n→Word×ℕ) (left right : Fin 
   unfold keyWord
   split
   · rfl
-  · rw [Bool.and_eq_true,decide_eq_true_eq]
-    split
-    · rfl
-    · rw [plus_value];rfl
+  · cases closed <;> by_cases h:x=right <;> simp [h,plus_value,value]
 
 theorem sortedKeys_sort (xs : List Word) :
     (sortedKeys xs).1.map value=(xs.map value).toFinset.sort := by
   apply List.Pairwise.eq_of_mem_iff (sortedKeys_sorted xs)
-  · exact Finset.sortedLT_sort _
+  · exact (Finset.sortedLT_sort ((xs.map value).toFinset)).pairwise
   · intro a
     rw [sortedKeys_mem]
     simp

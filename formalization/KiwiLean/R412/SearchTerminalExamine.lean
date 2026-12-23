@@ -54,10 +54,12 @@ theorem terminalExamine_read (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→F
   have H : (terminalFixed path D u).1=Z.fixed D u:=terminalFixed_read path _ D u
   have K : (terminalFees path fee N).1=Z.goodFees N:=terminalFees_read ..
   unfold terminalExamine Frame.verify
+  dsimp only
   rw [H,K]
   split
   · next h=>
-    have hfees : Z.Fees N:=(Z.goodFees_iff N).mp (Bool.and_eq_true.mp h).2
+    have HH : Z.fixed D u=true ∧ Z.goodFees N=true := by simpa only [Bool.and_eq_true] using h
+    have hfees : Z.Fees N:=(Z.goodFees_iff N).mp HH.2
     have HJ:=judge_exact Z g m (List.finRange f) (List.finRange n) (List.finRange v) N
       (fun i=>by simp) (fun i=>by simp) (fun i=>by simp) hfees
     have HR:=terminalRate_read (BFSWork.distance g (List.finRange v))
@@ -66,12 +68,17 @@ theorem terminalExamine_read (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→F
     -- At Fin n the target cardinal is exactly n.
     unfold judgePairs at HJ
     simp only [Fintype.card_fin] at HJ
+    rw [terminalArcs_read]
     rw [HR.2.1,HJ.1]
-    simp only [h,Bool.true_and]
-    split <;> simp_all
+    change (Option.map Fraction.read (if Z.dominates g m then some _ else none))=(if Z.fixed D u&&Z.goodFees N&&Z.dominates g m then some (Z.measure g m) else none)
+    rw [h,Bool.true_and]
+    split
+    · simp only [Option.map_some,Option.some.injEq];exact HR.2.2.trans HJ.2
+    · rfl
   · next h=>
     have hfalse : (Z.fixed D u&&Z.goodFees N)=false:=by cases e:(Z.fixed D u&&Z.goodFees N) <;> simp_all
-    simp [hfalse]
+    change none=(if Z.fixed D u&&Z.goodFees N&&Z.dominates g m then some (Z.measure g m) else none)
+    rw [hfalse];rfl
 
 #print axioms terminalExamine_read
 end KiwiLean.R412.BitWork

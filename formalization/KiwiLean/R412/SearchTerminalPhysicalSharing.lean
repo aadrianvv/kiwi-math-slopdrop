@@ -14,15 +14,17 @@ open Routing.Diagram.Search.StaticMeter
 open scoped Classical
 variable {n v f j l M k : ℕ} {E : Type} [Fintype E] [DecidableEq E]
 
+omit [Fintype E] [DecidableEq E] in
 theorem cellCuts_cert (s : FormCells E v f j) (length : E→Fraction×ℕ) (amp longer : Fraction×ℕ)
     (hl : CertifiedTape longer.1) : ∀ i,CertifiedTape ((cellCuts s length amp longer).cost i).1 :=
   fun i=>(terminalCutCost_spec (cellBack s i) (cellFront s i) amp (cellLength s length i) longer hl).1
 
+omit [Fintype E] [DecidableEq E] in
 theorem physicalShield_read (d : Fin n→Fin n→Fraction×ℕ) (C : Fraction)
     (tag forbid aux : Fin n→Bool×ℕ) (x : Fin n)
     (hd : ∀ i j,CertifiedTape (d i j).1) (s : FormCells E v f j)
     (S : Signals (Fin n) E) (Y : Finset (Fin n))
-    (hf : ∀ x,(forbid x).1=true ↔ x∈S.forbidden ((thawForm s).2.2.2 s.g))
+    (hf : ∀ x,(forbid x).1=true ↔ x∈S.forbidden ((thawForm s).2.2.2.1 s.g))
     (ha : ∀ x,(aux x).1=true ↔ x∈Y) :
     (terminalShield d C tag forbid aux x).1 =
       (PanelForms.interpret (thawForm s) (fun x=>(tag x).1)).shield S Y C.read (fun i j=>(d i j).1.read) x := by

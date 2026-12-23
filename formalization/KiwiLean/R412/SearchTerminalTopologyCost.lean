@@ -13,8 +13,8 @@ theorem middlePaid_cost (path : Fin f→List (Fin n)×ℕ) (g : Fin f) (P K : �
     (hp : ∀ i,(path i).1.length≤P) (hk : ∀ i,(path i).2≤K) :
     (middlePaid path g).1.length≤P ∧ (middlePaid path g).2≤middleBill n P K := by
   constructor
-  · have H:=(List.length_dropLast (path g).1.tail)
-    have J:=(List.length_tail (path g).1)
+  · have H : ((path g).1.tail.dropLast).length=(path g).1.tail.length-1:=List.length_dropLast
+    have J : (path g).1.tail.length=(path g).1.length-1:=List.length_tail
     change ((path g).1.tail.dropLast).length≤P
     rw [H,J];have :=hp g;omega
   · change (path g).2+(path g).1.length*(n+1)+2≤_
@@ -98,9 +98,36 @@ theorem terminalFixed_work (D : Diagram (Fin y) (Fin f)) (v : Fin y→Fin n) :
   have E := everyCost (fun g=>everyQ (fun h=>everyQ (disjointCheck path g h) (List.finRange n)) (List.finRange f)) _
     (fun g=>everyCost _ _ (fun h=>everyCost _ _ (disjointCheck_cost path P K hp hk g h)))
   have H := everyCost (coverCheck path v) _ (coverCheck_cost path P K hp hk v)
+  change (everyQ (fun i=>everyQ (vertexInject v i) (List.finRange y)) (List.finRange y)).2≤allBill y (allBill y (4*(n+y+1))) at A
   unfold terminalFixed topologyBill
   dsimp only
   omega
 
+def feeBill (f P K L B N : ℕ) :=
+  allBill f (1+P*(L+4*(B+N+1)+3)+K+3*P+2)
+
+theorem terminalFees_work (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin n→Fin n→ℕ×ℕ)
+    (N B P K L : ℕ) (hp : ∀ i,(path i).1.length≤P) (hk : ∀ i,(path i).2≤K)
+    (hf : ∀ g x y,(fee g x y).1≤B) (hc : ∀ g x y,(fee g x y).2≤L) :
+    (terminalFees path fee N).2≤feeBill f P K L B N := by
+  let c:=L+4*(B+N+1)
+  have H (g : Fin f) (p : Fin n×Fin n) : (feeCheck fee N g p).2≤c := by
+    have H₁:=hf g p.1 p.2
+    have H₂:=hc g p.1 p.2
+    change (fee g p.1 p.2).2+4*((fee g p.1 p.2).1+N+1)≤_
+    unfold c;omega
+  let row (g : Fin f):=let p:=path g
+                        let q:=everyQ (feeCheck fee N g) (Frame.Stored.consecutive p.1)
+                        (q.1,q.2+p.2+3*p.1.length+2)
+  have R (g : Fin f) : (row g).2≤1+P*(c+3)+K+3*P+2 := by
+    have E:=(finiteQ_charge (feeCheck fee N g) (Frame.Stored.consecutive (path g).1) c (fun p _=>H g p)).1
+    have E' := E.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ ((Frame.Stored.consecutive_count _).trans (hp g))) 1)
+    have h₁:=hk g
+    have h₂:=hp g
+    change (everyQ (feeCheck fee N g) (Frame.Stored.consecutive (path g).1)).2+(path g).2+3*(path g).1.length+2≤_
+    omega
+  exact everyCost row _ R
+
+#print axioms terminalFees_work
 #print axioms terminalFixed_work
 end KiwiLean.R412.BitWork

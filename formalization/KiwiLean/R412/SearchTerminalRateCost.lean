@@ -10,12 +10,12 @@ open Routing.Diagram.Search.StaticMeter
 def intTapeBill (B K : ℕ) := K+(1+B*(25*(B+3)+4))+invBill (B+1)+3
 
 theorem intTape_work (p : ℕ×ℕ) (B K : ℕ) (hp : p.1≤B) (hk : p.2≤K) :
-    (intTape p).1.width≤B+2 ∧ (intTape p).2≤intTapeBill B K := by
+    (intTape p).1.width≤B+2 ∧ (intTape p).2≤ intTapeBill B K := by
   let v:=unaryBits p.1
   let q : Fraction:=⟨⟨false,v.1⟩,[true]⟩
   have H:=unaryBits_bounds p.1
   have V:v.1.length≤B+1:=H.1.trans (by omega)
-  have L:q.width≤B+1:=max_le V (by simp)
+  have L:q.width≤B+1:=max_le V (by change 1≤B+1;omega)
   have C:=pack_charge q (B+1) L
   have W:=(pack_window q).trans (Nat.add_le_add_right L 1)
   have U : v.2≤1+B*(25*(B+3)+4) := H.2.trans (Nat.add_le_add_left
@@ -59,19 +59,20 @@ theorem terminalRate_work {n v : ℕ} (src : Fin v→Fin v→ℕ×ℕ) (dst : Fi
     have M : (maxTape p.1 t.1.2).1.width≤W := by
       unfold maxTape;dsimp only;split <;> first | exact hp | exact ht
     have C := leQ_work p.1 t.1.2 hp ht
-    have D := (unaryLE_val a.1 b.1).2.trans (by have := hs y x;omega : _≤2*B+1)
-    have ac:=cs y x
-    have bc:=cd (f x) (f y)
+    have ha : a.1≤B:=hs y x
+    have D := (unaryLE_val a.1 b.1).2.trans (by omega : 2*a.1+1≤2*B+1)
+    have ac : a.2≤K:=cs y x
+    have bc : b.2≤K:=cd (f x) (f y)
     change (leQ p.1 t.1.2).2≤terminalCompareBill W at C
     refine ⟨M,?_⟩
     change a.2+b.2+p.2+t.2+(leQ p.1 t.1.2).2+2+(unaryLE a.1 b.1).2+4*(n+v+1)≤_
     have hc : p.2≤ratioTapeBill B K:=H.2
     have tc : t.2≤2+r.length*rateStepBill n v B K:=ih.2
-    rw [List.length_cons,Nat.succ_mul]
-    change _≤2+(r.length*rateStepBill n v B K+rateStepBill n v B K)
+    rw [List.length_cons,show (r.length+1)*rateStepBill n v B K=r.length*rateStepBill n v B K+rateStepBill n v B K from Nat.succ_mul ..]
     have step : rateStepBill n v B K=2*K+ratioTapeBill B K+terminalCompareBill W+2+(2*B+1)+4*(n+v+1) := rfl
-    nth_rw 2 [step]
-    omega
+    apply le_trans (b:=2+r.length*rateStepBill n v B K+(2*K+ratioTapeBill B K+terminalCompareBill W+2+(2*B+1)+4*(n+v+1)))
+    · omega
+    · rw [←step];omega
 
 #print axioms terminalRate_work
 end KiwiLean.R412.BitWork

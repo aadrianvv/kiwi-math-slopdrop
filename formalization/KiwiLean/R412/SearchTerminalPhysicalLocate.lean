@@ -28,13 +28,9 @@ theorem terminalCandidate_read (Q : CutTape v f j) (z : Fin f→Fraction×ℕ) (
   unfold terminalCandidate
   dsimp only
   simp only [Bool.and_eq_true,Q.owns_read hc z hz,H]
-  split <;> rename_i h
-  · rcases h with ⟨hb,hp⟩
-    rw [ite_eq_left hb,ite_eq_left hp]
-    exact congrArg some P.2
-  · by_cases hb:tag.1=true ∧ Q.mathCuts.owns Q.root Q.leaf Q.focus Q.aa Q.bb (fun i=>(z i).1.read)=true
-    · simp [hb,show ¬((∃ i,(port i).1=true) → _) from fun hp=>h ⟨hb,hp⟩]
-    · simp [hb]
+  by_cases hb : tag.1=true ∧ Q.mathCuts.owns Q.root Q.leaf Q.focus Q.aa Q.bb (fun i=>(z i).1.read)=true
+  · simp [hb,P.2]
+  · simp [hb]
 
 #print axioms terminalCandidate_read
 end KiwiLean.R412.BitWork

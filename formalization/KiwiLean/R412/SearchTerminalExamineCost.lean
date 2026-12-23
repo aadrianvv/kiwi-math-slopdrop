@@ -21,13 +21,16 @@ theorem tollRows_cost (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin n→
     let a:=(consecutive (path g).1).map (fun q=>let c:=fee g q.1 q.2;((q.1,q.2,c.1),c.2+3))
     have Lcap : a.length≤P:=by rw [List.length_map];exact (consecutive_count _).trans (hp g)
     have S : (a.map Prod.snd).sum≤a.length*(L+3) := by
-      apply List.sum_le_card_nsmul
-      intro i hi
-      obtain ⟨q,hq,rfl⟩:=List.mem_map.mp hi
-      obtain ⟨p,hp',hpq⟩:=List.mem_map.mp hq
-      subst q
-      have :=hf g p.1 p.2
-      omega
+      have H : ∀ i∈a.map Prod.snd,i≤L+3 := by
+        intro i hi
+        obtain ⟨q,hq,rfl⟩:=List.mem_map.mp hi
+        obtain ⟨p,_hp',hpq⟩:=List.mem_map.mp hq
+        subst q
+        change (fee g p.1 p.2).2+3≤L+3
+        exact Nat.add_le_add_right (hf g p.1 p.2) 3
+      have H':=List.sum_le_length_nsmul (a.map Prod.snd) (L+3) H
+      change (a.map Prod.snd).sum≤(a.map Prod.snd).length*(L+3) at H'
+      simpa only [List.length_map] using H'
     have B:=S.trans (Nat.mul_le_mul_right _ Lcap)
     have hk':=(hk g);have hp':=(hp g)
     constructor
@@ -35,7 +38,7 @@ theorem tollRows_cost (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin n→
       rw [List.length_append,List.length_map,List.length_cons,Nat.succ_mul]
       have h:=ih.1;omega
     · change (path g).2+(tollRows path fee gs).2+(a.map Prod.snd).sum+3*(path g).1.length+2≤_
-      rw [List.length_cons,Nat.succ_mul]
+      rw [List.length_cons,show (gs.length+1)*(K+P*(L+3)+3*P+2)=gs.length*(K+P*(L+3)+3*P+2)+(K+P*(L+3)+3*P+2) from Nat.succ_mul ..]
       have h:=ih.2;omega
 
 def arcBill (f P K L : ℕ) := 1+f*(K+P*(L+3)+3*P+2)+5*(f*P)+3
@@ -58,8 +61,10 @@ theorem priceCell_bound (es : List (Toll (Fin n))) (N : ℕ) (x y : Fin n) :
 theorem rank_bound (g : Adj (Fin v)) (x y : Fin v) : rank g x y≤v := by
   unfold rank least
   split
-  · next h=>have H:=Finset.mem_filter.mp (Finset.min'_mem _ h)
-    simpa using Nat.le_of_lt_succ (by simpa using H.1)
+  · next h=>
+    have H:=Finset.mem_filter.mp (Finset.min'_mem _ h)
+    have G:=Finset.mem_range.mp H.1
+    exact Nat.le_of_lt_succ (G.trans_le (by rw [Fintype.card_fin]))
   · omega
 
 def rateSourceBill (v : ℕ) := (v+1)*BFSWork.hitUnit v v+(v+1)+1
@@ -94,6 +99,27 @@ theorem physicalRate_work (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin 
   have R:=(terminalRate_work src dst m B K hs hd cs cd ((List.finRange v) ×ˢ (List.finRange v))).2
   simpa only [List.length_product,List.length_finRange] using R
 
+def examineBill (n f y v N B P K L A : ℕ) :=
+  topologyBill n f y P K+feeBill f P K L B N+arcBill f P K L+
+  (2+v*v*rateStepBill n v (max v (n*N)) (max (rateSourceBill v) (rateTargetBill n N A)))+3
+
+theorem terminalExamine_work (path : Fin f→List (Fin n)×ℕ) (fee : Fin f→Fin n→Fin n→ℕ×ℕ)
+    (D : Diagram (Fin y) (Fin f)) (u : Fin y→Fin n) (g : Adj (Fin v)) (m : Fin v→Fin n)
+    (N B P K L : ℕ) (hp : ∀ i,(path i).1.length≤P) (hk : ∀ i,(path i).2≤K)
+    (hf : ∀ g x y,(fee g x y).1≤B) (hc : ∀ g x y,(fee g x y).2≤L) :
+    (terminalExamine path fee D u g m N).2≤examineBill n f y v N B P K L (terminalArcs path fee).1.length := by
+  have F:=terminalFixed_work path P K hp hk D u
+  have G:=terminalFees_work path fee N B P K L hp hk hf hc
+  have A:=(terminalArcs_cost path fee P K L hp hk hc).2
+  have R:=physicalRate_work path fee g m N
+  unfold terminalExamine examineBill
+  dsimp only
+  split
+  · dsimp only
+    omega
+  · omega
+
+#print axioms terminalExamine_work
 #print axioms terminalArcs_cost
 #print axioms physicalRate_work
 end KiwiLean.R412.BitWork
