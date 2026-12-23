@@ -841,8 +841,13 @@ nonnegativity of the truncated drops in every dimension.
 [The nested-box comparison](KiwiLean/R229/Nested.lean) proves inequality (3) of the manuscript,
 `D_C k ≤ D_A (k + n_A - n_C)` for `C ≤ A` coordinatewise, one coordinate at a time.
 
-The unimodality theorem itself, the log-concavity of the truncated drops and the assembly of §4 are not
-formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
+[The log-concavity framework](KiwiLean/R229/LogConcave.lean) sets up the segment sums `F` and their
+shifted form `G`, and proves the summed left-endpoint inequality
+`f (i-1) F f (i+1) (j+1) ≤ f i F f i j` for a nonnegative log-concave `f`, which is one of the two
+ingredients of the manuscript's interval comparison.
+
+The unimodality theorem itself, the full log-concavity of the truncated drops and the assembly of §4 are
+not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
 
 ## S0141: Lassak's simplex-cycle inequality
 

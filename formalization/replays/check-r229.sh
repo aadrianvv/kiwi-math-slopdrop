@@ -4,10 +4,11 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested
+lake build KiwiLean.R229.Basic KiwiLean.R229.Drops KiwiLean.R229.Nested KiwiLean.R229.LogConcave
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Basic.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Drops.lean | tee -a "$log"
 lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/Nested.lean | tee -a "$log"
+lake env lean -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true KiwiLean/R229/LogConcave.lean | tee -a "$log"
 python3 - "$log" <<'PY'
 import re
 import sys
@@ -26,6 +27,8 @@ required = {
     "KiwiLean.R229.D_cons_Icc",
     "KiwiLean.R229.D_nonneg",
     "KiwiLean.R229.D_mono",
+    "KiwiLean.R229.F_le",
+    "KiwiLean.R229.F_mul_left_Icc",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
@@ -33,5 +36,5 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in reports.items():
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion and the nested-box comparison.")
+print("Checked the R229 foundation: box model, rank numbers, symmetry, drop recursion, nested-box comparison and the summed log-concavity lemmas.")
 PY
