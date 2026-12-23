@@ -56,7 +56,16 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
   (`F(i+1,j-1) F(i-1,j+1) ≤ F(i,j)²`) and `F_mul_S2` (`F(i-1,j-1) F(i+1,j+1) ≤ F(i,j)²`), derived
   exactly as in the manuscript from the endpoint decompositions and the summed bounds.
 
-Replay: `bash replays/check-r229.sh` builds the four modules, re-elaborates them with
+`KiwiLean/R229/Drops2.lean` — the induction step of Lemma 3's log-concavity:
+
+- `D_cons_F` writes equation (1) as the interval sum `D_(cons a R) m = F (D R) (lo a R m) m`;
+- **`D_adjacent_cons`**: if the drops of `R` are nonnegative and log-concave, then the adjacent drops of
+  `cons a R` satisfy `D(k-1) D(k+1) ≤ D(k)²` for every `k`. Below the support both sides vanish; in the
+  sliding regime `2k ≥ n_R + 2a` the neighbouring sums are bounded by `F(k-a-1, k-1)` and
+  `F(k-a+1, k+1)` and `F_mul_S2` applies; in the expanding regime `2k ≤ n_R + 2a` they are bounded by
+  `F(i+1,j-1)` and `F(i-1,j+1)` with `i = n_R+a-k`, `j = k`, and `F_mul_S1` applies.
+
+Replay: `bash replays/check-r229.sh` builds the five modules, re-elaborates them with
 `-DwarningAsError=true --error=hasSorry`, and checks that every reported theorem depends only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -69,8 +78,11 @@ The unimodality theorem itself. The remaining obligations are exactly the manusc
    `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`. The manuscript proves both by induction on the
    number of coordinates, the second through the two-case interval-sum comparison
    `F(i+1,j-1)F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1)F(i+1,j+1) ≤ F(i,j)²`. Both interval comparisons are
-   now checked for an abstract nonnegative log-concave `f`; what remains is the induction over the
-   coordinates that runs them along the recursion (1) for `f = D_R`, and the support formula.
+   checked for an abstract nonnegative log-concave `f`, and so is the one-coordinate induction step
+   `D_adjacent_cons`. What remains is the support formula
+   `D_V k > 0 ↔ max{⌈n_V/2⌉, M_V} ≤ k ≤ n_V`, which supplies the absence of internal zeros needed to
+   pass from the adjacent form to the manuscript's form `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` (`x ≤ y`),
+   and then the assembly of §4.
 2. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k`, which rests on the
    log-concavity of item 1.
 3. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,

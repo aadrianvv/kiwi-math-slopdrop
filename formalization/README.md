@@ -846,8 +846,12 @@ shifted form `G`, proves the two summed endpoint inequalities for a nonnegative 
 them derives the **two interval-sum comparisons** of the manuscript's Lemma 3:
 `F(i+1,j-1) F(i-1,j+1) ≤ F(i,j)²` and `F(i-1,j-1) F(i+1,j+1) ≤ F(i,j)²`.
 
-The unimodality theorem itself, the full log-concavity of the truncated drops and the assembly of §4 are
-not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
+[The induction step](KiwiLean/R229/Drops2.lean) proves that the adjacent drops of `cons a R` are
+log-concave whenever the drops of `R` are nonnegative and log-concave, running the two interval
+comparisons along the recursion (1).
+
+The unimodality theorem itself, the support formula of Lemma 3, the passage from the adjacent form to the
+manuscript's log-concavity inequality and the assembly of §4 are not formalized; see [the scope note](R229-SCOPE.md) and the [replay script](replays/check-r229.sh).
 
 ## S0141: Lassak's simplex-cycle inequality
 
