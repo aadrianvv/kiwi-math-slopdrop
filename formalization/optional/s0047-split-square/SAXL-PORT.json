@@ -1,0 +1,346 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "upstream_lean": "4.34.1",
+  "upstream_mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "target_lean": "4.35.0",
+  "target_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "license": "Apache-2.0",
+  "license_source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/LICENSE",
+  "files": [
+    {
+      "path": "OAI/RepresentationTheory/Saxl/BandFactorization.lean",
+      "git_blob": "675998f8a6c9a058cbd7cf4613b4d8bcd36d88fa",
+      "upstream_sha256": "9e12fad0a351df8d534a4b66295a132e23a44d523ec68a599c8636efaae06240",
+      "ported_sha256": "9e12fad0a351df8d534a4b66295a132e23a44d523ec68a599c8636efaae06240",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/BandGlue.lean",
+      "git_blob": "fe9deb262ddac4caf270c9e6f8bf7e3c1464fffb",
+      "upstream_sha256": "8bef7e4f030fb3716b914b770a4f5c7092b70175fe2e7b8f96acae336ae30c25",
+      "ported_sha256": "8bef7e4f030fb3716b914b770a4f5c7092b70175fe2e7b8f96acae336ae30c25",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/BandMatrices.lean",
+      "git_blob": "038d2728613288407235bae91239560ff8861b6a",
+      "upstream_sha256": "1d8bd1142a42a1673d0c34d4ed8f3f79c14cefd02f47f1039bb3b9ff2f9822d3",
+      "ported_sha256": "1d8bd1142a42a1673d0c34d4ed8f3f79c14cefd02f47f1039bb3b9ff2f9822d3",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/BandOrbit.lean",
+      "git_blob": "672705108e083e680f24fc168c4f0d1a3a68ef7c",
+      "upstream_sha256": "633617eb0deb74a34d13cfa9a04539db80860af1cd3f72def5f90a4c72f5bb1e",
+      "ported_sha256": "633617eb0deb74a34d13cfa9a04539db80860af1cd3f72def5f90a4c72f5bb1e",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/BandPairing.lean",
+      "git_blob": "ba6db427b20c33e816dc86b59421c8f99acfa97f",
+      "upstream_sha256": "a1fd365f0b2c57118f9d2b081a778c7d98a1563de3aea82abeca2bf1b0e05552",
+      "ported_sha256": "a1fd365f0b2c57118f9d2b081a778c7d98a1563de3aea82abeca2bf1b0e05552",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/BandSupport.lean",
+      "git_blob": "044a239c9ad4c8fcac5df1df42ea46a3c87e7eef",
+      "upstream_sha256": "b18c54674c2aca30ee4107d22f23f3bd2ec7f7f2ef02e3b18fe4ee2817614851",
+      "ported_sha256": "b18c54674c2aca30ee4107d22f23f3bd2ec7f7f2ef02e3b18fe4ee2817614851",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/Basic.lean",
+      "git_blob": "1eaddacb7d2372ff3ac17bf4b6daaccbf88096d2",
+      "upstream_sha256": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4",
+      "ported_sha256": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/ColumnContraction.lean",
+      "git_blob": "b8769742f136dd3c9c0e12d776a0c2fb6c883e20",
+      "upstream_sha256": "a17f8fa936c971130eb3a163d44a609d3478649a02e7bc3e602651785d4a5b16",
+      "ported_sha256": "a17f8fa936c971130eb3a163d44a609d3478649a02e7bc3e602651785d4a5b16",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/CoordinateSector.lean",
+      "git_blob": "bce1188e5e1d63b68c52f008e01847af129c3e4f",
+      "upstream_sha256": "775ae62f4775816886a393a6ea0b87178561da2b6fbb7dc2b1ad815a4cd8032c",
+      "ported_sha256": "775ae62f4775816886a393a6ea0b87178561da2b6fbb7dc2b1ad815a4cd8032c",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/CyclicSector.lean",
+      "git_blob": "e6cd3ae422ebc362df7c04e99c73f6ae712b842c",
+      "upstream_sha256": "72caca74383818ce1f751fc37a7d372b139b417729e3e346d601b054f46345de",
+      "ported_sha256": "72caca74383818ce1f751fc37a7d372b139b417729e3e346d601b054f46345de",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/CyclicTensor.lean",
+      "git_blob": "033ac7763de0644ee028bde63e0fba856dda079e",
+      "upstream_sha256": "359d889c020a15bf38a5650251d892b1e0cf333eec1bde151e3ffe6b8f28adf3",
+      "ported_sha256": "359d889c020a15bf38a5650251d892b1e0cf333eec1bde151e3ffe6b8f28adf3",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/DominatedQuotient.lean",
+      "git_blob": "2975652113cf93d0210f57b5a1c1d5a29381df76",
+      "upstream_sha256": "03736998bf49afd6280d0b8b44f8ac1c78fc609c1db6973f95e458061ceeeb92",
+      "ported_sha256": "03736998bf49afd6280d0b8b44f8ac1c78fc609c1db6973f95e458061ceeeb92",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/DominatedSupport.lean",
+      "git_blob": "033b43fd7288b298ec9010ed7ce350f8b1e859f9",
+      "upstream_sha256": "62d4aaed14af81b4d49d78f36612b76e75b9d5c5f6b4303c1301ac9f9bc31204",
+      "ported_sha256": "62d4aaed14af81b4d49d78f36612b76e75b9d5c5f6b4303c1301ac9f9bc31204",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/HighProjection.lean",
+      "git_blob": "e6a2be0d14a1a09a6d61650d348e4a3f4161165a",
+      "upstream_sha256": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359",
+      "ported_sha256": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/HorizontalRemoval.lean",
+      "git_blob": "6bd69a6de351a04a5b0f3b14b7a129250622115a",
+      "upstream_sha256": "afda38c3d9144737073f28b11554c17663ddf926301c749a2ccb2e014d51cbf6",
+      "ported_sha256": "afda38c3d9144737073f28b11554c17663ddf926301c749a2ccb2e014d51cbf6",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/Main.lean",
+      "git_blob": "4bbc2f71b96cb4d920f3e5094856ca899dd3419a",
+      "upstream_sha256": "d75823f7a9d4ec4cec8b0f8e445da4012da8508ad31056754210fd52781f61c0",
+      "ported_sha256": "d75823f7a9d4ec4cec8b0f8e445da4012da8508ad31056754210fd52781f61c0",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/Model.lean",
+      "git_blob": "c38e0ae8efdb2006c9cae6553e9c6b92a8f35442",
+      "upstream_sha256": "b612d450e3d2b10d0f12a49915c4319641dc07ccf1a63a27f49a1a33a05def81",
+      "ported_sha256": "5f190d459f5f9079696202342cee23d5d6121013488ef34570293291c6b91e7d",
+      "edits": [
+        [
+          0,
+          1,
+          [
+            "import Mathlib\n"
+          ],
+          [
+            "import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram\n",
+            "import Mathlib.GroupTheory.Perm.Cycle.Type\n",
+            "import Mathlib.GroupTheory.Perm.Sign\n",
+            "import Mathlib.LinearAlgebra.TensorProduct.Matrix\n",
+            "import Mathlib.LinearAlgebra.TensorProduct.Pi\n",
+            "import Mathlib.LinearAlgebra.TensorProduct.Submodule\n",
+            "import Mathlib.RepresentationTheory.Character\n",
+            "import Mathlib.RepresentationTheory.FinGroupCharZero\n",
+            "import Mathlib.RepresentationTheory.Subrepresentation\n",
+            "import Mathlib.Analysis.Complex.Basic\n",
+            "import Mathlib.Tactic\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/PathAlternation.lean",
+      "git_blob": "af710eb78637a09b6eef0b5ca5e594ea4df88afa",
+      "upstream_sha256": "79cf89d5ad9a9b53486b21ca970db5b4b9b2907c553f492e691e115b86ae8550",
+      "ported_sha256": "79cf89d5ad9a9b53486b21ca970db5b4b9b2907c553f492e691e115b86ae8550",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/PathContraction.lean",
+      "git_blob": "37614309595165595aef0b5052ffc6b2f73dc233",
+      "upstream_sha256": "5b9e7d369b9920ea9b711d8e0910035fda824cc9010b3ef3dd483b0db563dda9",
+      "ported_sha256": "5b9e7d369b9920ea9b711d8e0910035fda824cc9010b3ef3dd483b0db563dda9",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/PieriRestriction.lean",
+      "git_blob": "81714bb17ec0986123da039f64a22b48a76a44a2",
+      "upstream_sha256": "a0e331a843fc064ec1201f44dd97fd8f94b3a9818ef7e66e1b19a45391551037",
+      "ported_sha256": "a0e331a843fc064ec1201f44dd97fd8f94b3a9818ef7e66e1b19a45391551037",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/Polytabloid.lean",
+      "git_blob": "046274ac7aee6e92b0b2f97f027360098770ca5a",
+      "upstream_sha256": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31",
+      "ported_sha256": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/PositionSplit.lean",
+      "git_blob": "3a73c035928aa248468a078f3b26ac60194ac293",
+      "upstream_sha256": "10b460f2af9e6c32a23ffc4a086c2de34513f738f2f37c974833105092818b7b",
+      "ported_sha256": "10b460f2af9e6c32a23ffc4a086c2de34513f738f2f37c974833105092818b7b",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/PositionTensor.lean",
+      "git_blob": "d84f2ed99deb15b3f904391802130a97c3473980",
+      "upstream_sha256": "9e2d11819f7671616f45f172c187dba59900358032b0b0c599305b4231e244b4",
+      "ported_sha256": "9e2d11819f7671616f45f172c187dba59900358032b0b0c599305b4231e244b4",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/RepeatedProjection.lean",
+      "git_blob": "61a6204f79bb002f7816ecf61d2d25eb74a8feb0",
+      "upstream_sha256": "1e8ee7c3e7c140a41aeb547949f1a4c8fd9b282b948327df7af91735de8e460a",
+      "ported_sha256": "1e8ee7c3e7c140a41aeb547949f1a4c8fd9b282b948327df7af91735de8e460a",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/ShapeRigidity.lean",
+      "git_blob": "fed68482a671bfb456556c422a922445b80f4617",
+      "upstream_sha256": "89e106b01db2a07caee1f9fc1649abcc2c2671dd8778e94d316775d1f1b09bad",
+      "ported_sha256": "89e106b01db2a07caee1f9fc1649abcc2c2671dd8778e94d316775d1f1b09bad",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/SignEquivalence.lean",
+      "git_blob": "abff57a1bed508a0eafee726913ebb16a18a15a1",
+      "upstream_sha256": "a357d16d801e9b48cfe04a56492dae04e776fea5bd41ed362bec18101395e9ed",
+      "ported_sha256": "478c47dc684a8f4b8ab1e9602dba228b1a84663584d754e3c79064cc186b5210",
+      "edits": [
+        [
+          0,
+          1,
+          [
+            "import OAI.RepresentationTheory.Saxl.BandGlue\n"
+          ],
+          [
+            "import OAI.RepresentationTheory.Saxl.HighProjection\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/SizedStrips.lean",
+      "git_blob": "71607aac525dc084d68f8de6c59fb4a95a1c3e23",
+      "upstream_sha256": "944877c957e85086d46f798f12733b5003af0ef7d400bc83b1781cdda5320d7a",
+      "ported_sha256": "944877c957e85086d46f798f12733b5003af0ef7d400bc83b1781cdda5320d7a",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/SpechtClassification.lean",
+      "git_blob": "856b3cd20de7a4bd33eb08095643fbe7e6d18008",
+      "upstream_sha256": "9dd00e49eca17816562306eb0a03fe3c474bfe2b4303dab0e1e6afa9590cb756",
+      "ported_sha256": "9ad6ea97397bc3ca9128aff0dba3ddacfcb37f39f1b198b7d24afc26a4490121",
+      "edits": [
+        [
+          0,
+          0,
+          [],
+          [
+            "import Mathlib.Analysis.Complex.Polynomial.Basic\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/SpechtDuality.lean",
+      "git_blob": "54c3af8724268c24bf010d6b5ab4c1925de387ca",
+      "upstream_sha256": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f",
+      "ported_sha256": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/SpechtSubmodule.lean",
+      "git_blob": "095960265592a054bddadf8ed13c1b58ab09ce4d",
+      "upstream_sha256": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b",
+      "ported_sha256": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/StaircaseSign.lean",
+      "git_blob": "ffae7a10a68e8ad44c3aa8c90a5790c504b18b1e",
+      "upstream_sha256": "00ae0bf11d70cf7625f1e01e266a5fac7d5b23cca7c4648d30c7fe88600134f1",
+      "ported_sha256": "96db55d677ce22c8e43db2cdd9f668887736991a4c2d3c001c704916e1f1d43e",
+      "edits": [
+        [
+          0,
+          0,
+          [],
+          [
+            "import OAI.RepresentationTheory.Saxl.BandGlue\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/StaircaseTensor.lean",
+      "git_blob": "60d3961e6bf183f70d25425ae0ca1af4d209ba6b",
+      "upstream_sha256": "ab3154e1f2679bb4062176aeb301cff98c0a31a0e4357d31ffb29a9bda4cbb9a",
+      "ported_sha256": "de67241b79875228e573e56b3b4a66271987438b3220834fe4787a2a10714bef",
+      "edits": [
+        [
+          0,
+          0,
+          [],
+          [
+            "import Mathlib.RingTheory.Flat.Basic\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/StripExtension.lean",
+      "git_blob": "7f70f15ea1b3a8560b76de8631d8ec79f3797fdd",
+      "upstream_sha256": "944fb8aac073d8deee58c76f2b41cc6c3caa0be694d44e1dd5eb5fbbce8f08d0",
+      "ported_sha256": "944fb8aac073d8deee58c76f2b41cc6c3caa0be694d44e1dd5eb5fbbce8f08d0",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/StripReduction.lean",
+      "git_blob": "87d2e8b8cce2024db91a3af24459c50e71584a83",
+      "upstream_sha256": "554adbebea7003af936501976ae9b66c5901369cb892045b8230818186e78cbb",
+      "ported_sha256": "554adbebea7003af936501976ae9b66c5901369cb892045b8230818186e78cbb",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/StripSupport.lean",
+      "git_blob": "34aa6bb7dd8937356bf2428ee77de8dd3094f132",
+      "upstream_sha256": "dc37c86bf508f139a9ab8a88d9c39dfe181dda723108768e17d85847fa7c6400",
+      "ported_sha256": "124bf126ad0edce83ee3cf28326883d78b5d3f3ba81859f23b7a3a43c01bd141",
+      "edits": [
+        [
+          0,
+          0,
+          [],
+          [
+            "import OAI.RepresentationTheory.Saxl.BandGlue\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/SupportSeparation.lean",
+      "git_blob": "7722dd50081513b2c5184ff383856bd0f1f3c4ca",
+      "upstream_sha256": "20818125d48e4c96891b8e6163cf1ef5835fe05ade340db6767618353bb18eb6",
+      "ported_sha256": "20818125d48e4c96891b8e6163cf1ef5835fe05ade340db6767618353bb18eb6",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/TableauTransport.lean",
+      "git_blob": "a3df4e36264b03486bf1d9ae838c61dd01d6eb06",
+      "upstream_sha256": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906",
+      "ported_sha256": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906",
+      "edits": []
+    },
+    {
+      "path": "OAI/RepresentationTheory/Saxl/YoungRule.lean",
+      "git_blob": "a152d5b35afcad55e20c65d1bc83d4c47b674eeb",
+      "upstream_sha256": "e90a0ac63458595a3b5719a8e9c9f7eef5e48cd9086e1fb2b7dfe435ddf1b5e9",
+      "ported_sha256": "e90a0ac63458595a3b5719a8e9c9f7eef5e48cd9086e1fb2b7dfe435ddf1b5e9",
+      "edits": []
+    }
+  ]
+}

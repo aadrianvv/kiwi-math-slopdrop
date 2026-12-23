@@ -1,0 +1,254 @@
+{
+  "scope": "S0047 exact universal-from-optimal-exterior clause, split signs through the actual cyclic embedding, polynomial highest-weight multiplication, and actual character formula. Not the all-degree existence theorem.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstream": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "roots": [
+    "KiwiLean.S0047.FlipCharacter",
+    "KiwiLean.S0047.ProjectedSemigroup",
+    "KiwiLean.S0047.SignedSpecht",
+    "KiwiLean.S0047.CyclicFlip",
+    "KiwiLean.S0047.SignTransfer",
+    "KiwiLean.S0047.ExteriorUniversality"
+  ],
+  "modules": [
+    {
+      "module": "KiwiLean.S0047.FlipCharacter",
+      "source_sha256": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7",
+      "object_sha256": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+      "direct": [],
+      "log_sha256": "92f435ae97b9ca1a81c53e7016afe19ee7a91b3a75cf2ff35ba4e0bde79d0d22",
+      "ended_utc": "2026-12-23T02:22:43.322985+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ProjectedSemigroup",
+      "source_sha256": "6306ae1cfb0b8317dcaf9d6e1be8d0311d5dbc622ddef383504fb8a8813a6cf0",
+      "object_sha256": "32039586d0485e88084a2dc7243398fa049682e98e8d4d44a7fb274b3d3b26de",
+      "direct": [],
+      "log_sha256": "c26b1e13cb76dc97d55959eed6a33e2b5bcacdf8c9268b885747c7b1b4c8d40b",
+      "ended_utc": "2026-12-23T02:22:36.705546+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.Model",
+      "source_sha256": "5f190d459f5f9079696202342cee23d5d6121013488ef34570293291c6b91e7d",
+      "object_sha256": "548200c6aa9a7de11f35205d4acd8dee3c5762c9b16ab144cf26834408d7850e",
+      "direct": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:22:08.188205+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.Basic",
+      "source_sha256": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4",
+      "object_sha256": "e6d94f85430be83f5f3a39e2dcf8f9a27ba41a512cbca6ff09cd26f08c79e059",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.Model"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:22:18.650396+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignedSpecht",
+      "source_sha256": "ca138b8df84ceb4279b55ea06c518e4e3af6181537fd2f066742ad1be83df2de",
+      "object_sha256": "c4c5b110d6cd7b86b00dd7a0af3fe14ddd5c626617864bc86e59881aa6011e1a",
+      "direct": [
+        "KiwiLean.S0047.FlipCharacter",
+        "OAI.RepresentationTheory.Saxl.Basic"
+      ],
+      "log_sha256": "1b779b45ec4f34551bf95cc2a5082a269ef9ec25f14339eff4032906203fc6b2",
+      "ended_utc": "2026-12-23T02:26:05.051127+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.Polytabloid",
+      "source_sha256": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31",
+      "object_sha256": "8cb57be45cea3efdae6247926d5377da5c2675291cc461ebc5add1c04ad9e08d",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.Basic"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:22:48.644919+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.SpechtSubmodule",
+      "source_sha256": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b",
+      "object_sha256": "5a0b3108f3e6561572ba674f7f84ce2aa007fd2823c9bce59f52c73a259503a2",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.Polytabloid"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:23:04.088575+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.SpechtDuality",
+      "source_sha256": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f",
+      "object_sha256": "c51f3b1e5f88878c5ab6a04b6652672a71e1239f6da0f8a253d7ca96178d1fc1",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SpechtSubmodule"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:23:10.326584+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.TableauTransport",
+      "source_sha256": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906",
+      "object_sha256": "6437a546173403d0133e5e5d76569fd57d52b2ff05022ba2e306fec2993ce63a",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SpechtDuality"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:23:14.762934+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.StaircaseTensor",
+      "source_sha256": "de67241b79875228e573e56b3b4a66271987438b3220834fe4787a2a10714bef",
+      "object_sha256": "1056a86444bbd53ff5b2e4010067c89f6ee82ef0c2eccf0134184b8e15c96d2f",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.TableauTransport"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:23:49.897661+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.CyclicFlip",
+      "source_sha256": "0c4b62a24fa83b11ab1ef45ffae91d180022ab2dd79f93537509a381f0281768",
+      "object_sha256": "1113367bd3a0a6ddd198a3db54d8686bb6d0b1a75094456b35389d82197dcd8e",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.StaircaseTensor",
+        "KiwiLean.S0047.FlipCharacter"
+      ],
+      "log_sha256": "4c3762122afb8373c680db76c95ccb476709ae6cd2cccae357a8f98c45ea9598",
+      "ended_utc": "2026-12-23T02:25:25.984005+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.HighProjection",
+      "source_sha256": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359",
+      "object_sha256": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.StaircaseTensor"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:23:59.518255+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "OAI.RepresentationTheory.Saxl.SignEquivalence",
+      "source_sha256": "478c47dc684a8f4b8ab1e9602dba228b1a84663584d754e3c79064cc186b5210",
+      "object_sha256": "79888d844ca20cb6facf94ea20682f17ed3bd4a9ed4da8f390a04f50035869bd",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.HighProjection"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ended_utc": "2026-12-23T02:27:16.103820+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.SignTransfer",
+      "source_sha256": "2ed8cc4c52ba97eecc1c99d4896c4e1af334f011736d365df282c69490afef0c",
+      "object_sha256": "01181c98bc85a6a15852d198bd067eb9649cd21a0958edc78565461cd90bc46c",
+      "direct": [
+        "OAI.RepresentationTheory.Saxl.SignEquivalence",
+        "OAI.RepresentationTheory.Saxl.TableauTransport",
+        "KiwiLean.S0047.SignedSpecht"
+      ],
+      "log_sha256": "f04e3770e0d3ecfd576372f08e057c8c361e10b1cccd73949aac3f424596a5a8",
+      "ended_utc": "2026-12-23T02:27:39.579433+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    },
+    {
+      "module": "KiwiLean.S0047.ExteriorUniversality",
+      "source_sha256": "6bcf273eb5cf5ab1eff0b5dc4c14ac4311067ca4fa4e0ab3a8ff00ba67067af9",
+      "object_sha256": "20c7ad00e97ce8cc3c21dc1d81f5e3a6e02d972abd759f8af6493228dfffc40e",
+      "direct": [
+        "KiwiLean.S0047.SignTransfer"
+      ],
+      "log_sha256": "41b7737c5392c091624e98632066f67badb83886cc04e91be5ddf2630d1cd5ba",
+      "ended_utc": "2026-12-23T02:31:59.277275+00:00",
+      "flags": [
+        "-j1",
+        "-DwarningAsError=true",
+        "--error=hasSorry"
+      ]
+    }
+  ],
+  "axiom_traces": [
+    "'KiwiLean.S0047.tensor_flip_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signedSquare_character' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signedSquare_intertwining_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.PolynomialModel.projected_signed_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.PolynomialModel.flip_projection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signedMultiplicity_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.signedMultiplicity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.pairFlip_staircaseWord' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.pairFlip_mem_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.pairFlip_staircaseTensorMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.self_conjugate_square_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.sign_occurs_exactly_once' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KiwiLean.S0047.universal_of_optimal_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
