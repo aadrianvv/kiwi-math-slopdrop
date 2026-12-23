@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRailSite",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRailSite.lean",
+  "source_sha256": "1826b859ed142339f3722d4dfe61e176e827cdaa392c4a8637841ef17eec83da",
+  "object_sha256": "6621edc52e1082a1d4e3e8021b7cc006742019db4bae13d56f272f3960d051fd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRailSite\t1826b859ed142339f3722d4dfe61e176e827cdaa392c4a8637841ef17eec83da\t6621edc52e1082a1d4e3e8021b7cc006742019db4bae13d56f272f3960d051fd\t2.513",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recomputeMark_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recomputeMark_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recomputeMark_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recomputeMark_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

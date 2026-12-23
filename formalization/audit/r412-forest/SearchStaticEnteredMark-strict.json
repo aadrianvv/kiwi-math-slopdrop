@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticEnteredMark",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticEnteredMark.lean",
+  "source_sha256": "e52976999b80508c40bb217a39dcac10a3728842caf8a4c1ee70eeb3a847a574",
+  "object_sha256": "fc63e4ca9eacba04270c7f24f9d2cbcec84bde3f687bcc1c1efccefc82c3768d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticEnteredMark\te52976999b80508c40bb217a39dcac10a3728842caf8a4c1ee70eeb3a847a574\tfc63e4ca9eacba04270c7f24f9d2cbcec84bde3f687bcc1c1efccefc82c3768d\t2.623",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.enteredMark_read",
+      "axioms": []
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.enteredMark_fee",
+      "axioms": []
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.enteredMark_read' does not depend on any axioms\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.enteredMark_fee' does not depend on any axioms\n"
+}

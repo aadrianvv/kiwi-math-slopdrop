@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticNameGrowth",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticNameGrowth.lean",
+  "source_sha256": "13d44308c346f80fb049bacabc2ff9b478929946ad7fd49e5ce1baf4eed54556",
+  "object_sha256": "42b65c1ed5eb8f74d0315ee9165d085227bd265348dcf6e64f23316d3a4cc505",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticNameGrowth\t13d44308c346f80fb049bacabc2ff9b478929946ad7fd49e5ce1baf4eed54556\t42b65c1ed5eb8f74d0315ee9165d085227bd265348dcf6e64f23316d3a4cc505\t4.541",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.localFee_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.localFee_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

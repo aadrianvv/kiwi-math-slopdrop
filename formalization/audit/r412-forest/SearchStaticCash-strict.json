@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticCash",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticCash.lean",
+  "source_sha256": "944208a7376cf96a41848ca447c1dfd3a2f0be40c5048f678f7fac8cc46a4d3a",
+  "object_sha256": "17fa03c5ff33fcfa7c14233b48117cd795d59061745abf668d85e56b45d10918",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticCash\t944208a7376cf96a41848ca447c1dfd3a2f0be40c5048f678f7fac8cc46a4d3a\t17fa03c5ff33fcfa7c14233b48117cd795d59061745abf668d85e56b45d10918\t2.411",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.distanceCash_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rangeCash_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.distanceCash_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rangeCash_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
