@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeUniformOptimizer",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeUniformOptimizer.lean",
+  "source_sha256": "c0a5bbc46273fe5d933802da1c1be9028a4a7b293a7ef4312a33e3338f2bdd7e",
+  "object_sha256": "c697d5af2b3588dd684abbf78a772444e38f8cbbda2977028dea32a6b27e76a6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeUniformOptimizer\tc0a5bbc46273fe5d933802da1c1be9028a4a7b293a7ef4312a33e3338f2bdd7e\tc697d5af2b3588dd684abbf78a772444e38f8cbbda2977028dea32a6b27e76a6\t3.124",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.signed_complete_optimizer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.signed_complete_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

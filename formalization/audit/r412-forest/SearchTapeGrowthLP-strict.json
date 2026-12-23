@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchTapeGrowthLP",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeGrowthLP.lean",
+  "source_sha256": "bccc6c559cd99610248cf6e5c07b97ba05ae97c29823157ebb405b66487e95a7",
+  "object_sha256": "a0fcced68d885f17dd8ebe81b42c50132ff7413dde6ec7ce32efdad1389ae18f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeGrowthLP\tbccc6c559cd99610248cf6e5c07b97ba05ae97c29823157ebb405b66487e95a7\ta0fcced68d885f17dd8ebe81b42c50132ff7413dde6ec7ce32efdad1389ae18f\t3.024",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.FeeBounds.g_oracleBill",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.FeeBounds.g_innerWidth",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.FeeBounds.g_oracleBill' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.BitWork.FeeBounds.g_innerWidth' depends on axioms: [propext, Quot.sound]\n"
+}
