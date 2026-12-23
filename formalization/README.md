@@ -820,6 +820,10 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Matrix-norm infrastructure](S0256-SCOPE.md) proves the Euclidean-column Hadamard inequality, column and real-eigenvalue operator-norm bounds, and norm one for nonempty diagonal sign matrices. The sign-real radius, central determinant lower bound, global Hölder assembly, and sharpness family remain outside the checked scope. Run `./replays/check-s0256.sh` for the strict cold replay and axiom audit.
 
+## S0282: progression-free thin sumsets (partial geometry)
+
+The [inner-product geometry lemmas](S0282-SCOPE.md) prove that a round sphere has no nonconstant three-term AP and derive the exact `2‖h‖² ≤ 4w` step bound for a three-term AP in a norm shell. The randomized construction, integer embedding, asymptotics, and weighted pair-mass limit remain open. Run `./replays/check-s0282.sh` for the strict cold replay and axiom audit.
+
 ## S0512: fixed-prior coherent disagreement (partial dual algebra)
 
 The [dual and optimizer identities](S0512-SCOPE.md) verify the feasibility denominator identity, the complete capped-case square formula, and equality of the dual bound with the three-pair disagreement probability. No general calibration or probability theorem is claimed yet. Run `./replays/check-s0512.sh` for the strict cold replay and axiom audit.
