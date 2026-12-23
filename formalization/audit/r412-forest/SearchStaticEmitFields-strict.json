@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchStaticEmitFields",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticEmitFields.lean",
+  "source_sha256": "4a14b51d3e0c984a34f917f9a65ef6e4045516f6de6587c8fa2232f86508ea8c",
+  "object_sha256": "979436e78922074a4a734322177f129d76e3adc3ec840dfff375a9b7be65065e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticEmitFields\t4a14b51d3e0c984a34f917f9a65ef6e4045516f6de6587c8fa2232f86508ea8c\t979436e78922074a4a734322177f129d76e3adc3ec840dfff375a9b7be65065e\t5.121",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitFields_state",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitFields_hit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.field_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitFields_state' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitFields_hit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.field_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
