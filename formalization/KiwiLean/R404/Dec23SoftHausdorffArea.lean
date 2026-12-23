@@ -26,6 +26,7 @@ theorem nearCollar_zero {e:ℝ}(ep:0<e){C:NonemptyCompacts X}{x:X}
   obtain ⟨t,tlo,d⟩:=mem_thickening_iff.mp h
   change t≤e at tlo
   rw [Real.dist_eq] at d
+  change |infDist x (C:Set X)-t|<e at d
   exact (not_lt_of_ge far) (by linarith only [(abs_lt.mp d).2,tlo])
 
 theorem lipschitz_nearCollar {e:ℝ} (ep:0<e):

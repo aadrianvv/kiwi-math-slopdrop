@@ -1,5 +1,6 @@
 import KiwiLean.R404.Dec23MaximalTerminalReads
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 /-! An everywhere continuous mass-band statistic of finitely many critical

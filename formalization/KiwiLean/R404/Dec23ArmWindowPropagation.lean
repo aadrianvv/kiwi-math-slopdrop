@@ -49,7 +49,9 @@ theorem StripWindow.propagate_origin_arm {p:Icc (0:ℝ) 1} {q:ℝ} {m t L J:ℕ}
   have fA:=finite_boxAround 0 (t+1)
   have fB:=finite_circuitTestBand 0 t
   have fC:=axisRectangle_finite 0 0 L (t/4)
-  have lA:=(reads_fullPlaneArm 0 (t+1)).asColors
+  have lA:ReadsColors (boxAround 0 (t+1)) (fullPlaneArm 0 (t+1)):=by
+    intro ω ν he
+    exact reads_fullPlaneArm 0 (t+1) ω ν (fun _ hz=>he hz)
   have lB:=readsColors_openSurroundingCircuit 0 t
   have lC:=local_reads (local_horizontalRect 0 0 L (t/4))
   have hB:=openSurroundingCircuit_increasing 0 t

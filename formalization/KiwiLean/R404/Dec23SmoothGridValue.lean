@@ -22,7 +22,7 @@ theorem smooth_grid_value {a b:ℝ}(hab:a<b)(ha:0≤a)(M C:ℕ→ℝ)(q:ℕ→�
   let F:=fun j:ℕ=>fun x:ℝ=>J j (projIcc a b hab.le x)
   have val:EqOn f (F 0) (Ioo a b):=by
     intro x h
-    have hh:Icc a b:=⟨x,Ioo_subset_Icc_self h⟩
+    let hh:Icc a b:=⟨x,Ioo_subset_Icc_self h⟩
     have e:projIcc a b hab.le x=hh:=projIcc_of_mem hab.le hh.property
     change f x=J 0 (projIcc a b hab.le x);rw [e]
     exact tendsto_nhds_unique ((value x h).comp ug.tendsto_atTop) (flo.tendsto_at hh)

@@ -18,6 +18,7 @@ def twoAxisCoordinates (i:Fin 2):ℝ×ℝ:=if i=0 then 0 else (2,0)
 
 private theorem twoAxis_injective:Injective twoAxisCoordinates:=by
   intro i j eq
+  have first:=congrArg (fun z:ℝ×ℝ=>z.1) eq
   fin_cases i <;> fin_cases j <;> norm_num [twoAxisCoordinates] at *
 
 theorem integer_axis_pair_event (n:ℕ):
@@ -36,8 +37,10 @@ theorem integer_axis_pair_event (n:ℕ):
     change Walk (openSites ω) (latticeFloorSite (n:ℝ) (twoAxisCoordinates 0)) _
     rw [a]
     fin_cases i
-    · rw [a];exact Walk.refl (show Walk (openSites ω) 0 (2*(n:ℤ),0) from h).1
-    · rw [b];exact h
+    · change Walk (openSites ω) 0 (latticeFloorSite (n:ℝ) (twoAxisCoordinates (0:Fin 2)))
+      rw [a];exact Walk.refl (show Walk (openSites ω) 0 (2*(n:ℤ),0) from h).1
+    · change Walk (openSites ω) 0 (latticeFloorSite (n:ℝ) (twoAxisCoordinates (1:Fin 2)))
+      rw [b];exact h
 
 theorem camia_distance_two_ratio (raw:CamiaPlaneConnectionLaw):
     ∃P:ℝ,0<P ∧ Tendsto (fun n:ℕ=>(siteLaw critical).real (pairAtDistanceTwo n)/((siteLaw critical).real (camiaCircleArm (n:ℝ)))^2) atTop (𝓝 P):=by
@@ -72,7 +75,7 @@ theorem critical_area_unit_from_two_papers {c:ℝ}(cp:0<c)
   refine ⟨c*Real.sqrt (P/Q),mul_pos cp (Real.sqrt_pos.mpr (div_pos pp qp)),(H.mul ratio).congr' ?_⟩
   filter_upwards [H.eventually (eventually_gt_nhds cp)] with n hi
   have nz:a n≠0:=by intro z;change 0<(n:ℝ)^armExponent*a n at hi;rw [z,mul_zero] at hi;exact hi.false
-  change (n:ℝ)^armExponent*a n*(b n/a n)=_
+  change (n:ℝ)^armExponent*a n*(b n/a n)=(n:ℝ)^armExponent*b n
   field_simp [nz]
 
 #print axioms integer_axis_pair_event
