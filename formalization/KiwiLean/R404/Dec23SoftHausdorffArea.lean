@@ -20,8 +20,8 @@ theorem nearCollar_full {e:ℝ}(ep:0<e){C:NonemptyCompacts X}{x y:X}(hy:y∈C)
   thickenedIndicator_one ep _ ((infDist_le_dist_of_mem hy).trans close)
 
 theorem nearCollar_zero {e:ℝ}(ep:0<e){C:NonemptyCompacts X}{x:X}
-    (far:2*e≤infDist x C):nearCollar ep C x=0:=by
-  apply thickenedIndicator_zero
+    (far:2*e≤ infDist x C):nearCollar ep C x=0:=by
+  apply thickenedIndicator_zero ep (Iic e)
   rintro h
   obtain ⟨t,tlo,d⟩:=mem_thickening_iff.mp h
   change t≤e at tlo

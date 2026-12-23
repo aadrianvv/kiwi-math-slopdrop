@@ -52,12 +52,14 @@ theorem lipschitz_fixed_mul (φ:X→ᵇℝ≥0):LipschitzWith (nndist φ 0) (fun
   intro x
   have B:=BoundedContinuousFunction.dist_coe_le_dist (f:=φ) (g:=0) x
   change |(φ x:ℝ)-0|≤dist φ 0 at B
-  rw [sub_zero,abs_of_nonneg (φ x).2] at B
+  rw [sub_zero] at B
+  have cap:((φ x):ℝ)≤dist φ 0:=(le_abs_self _).trans B
   have X:=BoundedContinuousFunction.dist_coe_le_dist (f:=f) (g:=g) x
   calc dist ((φ*f) x) ((φ*g) x)=(φ x:ℝ)*dist (f x) (g x):=by
          change |(φ x:ℝ)*(f x:ℝ)-(φ x:ℝ)*(g x:ℝ)|=(φ x:ℝ)*|(f x:ℝ)-(g x:ℝ)|
-         rw [←mul_sub,abs_mul,abs_of_nonneg (φ x).2]
-       _ ≤ _:=mul_le_mul B X dist_nonneg dist_nonneg
+         rw [←mul_sub,abs_mul]
+         congr 1;exact abs_of_nonneg (show 0≤((φ x):ℝ) from NNReal.coe_nonneg _)
+       _ ≤ _:=mul_le_mul cap X dist_nonneg dist_nonneg
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X]
 
@@ -68,7 +70,9 @@ theorem testAgainst_moving {l:Filter I} {μ:I→FiniteMeasure X} {v:FiniteMeasur
   have zero:Tendsto (fun i=>dist g (f i)) l (𝓝 0):=by
     simpa only [dist_self] using (tendsto_const_nhds (x:=g)).dist hf
   apply squeeze_zero (fun _=>dist_nonneg) (fun i=>(μ i).testAgainstNN_lipschitz.dist_le_mul g (f i))
-  simpa only [mul_zero] using ((NNReal.continuous_coe.continuousAt.tendsto.comp hm.mass).mul zero)
+  have hmass:Tendsto (fun i=>((μ i).mass:ℝ)) l (𝓝 (v.mass:ℝ)):=
+    (NNReal.continuous_coe.tendsto v.mass).comp hm.mass
+  simpa only [mul_zero] using hmass.mul zero
 
 /-- Cell weight `φ`, radial visibility window `ψ`, and the finite
 cluster's total-area weight `θ`. This functional of the *unlabelled*

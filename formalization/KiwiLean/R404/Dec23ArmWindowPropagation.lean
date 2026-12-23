@@ -1,5 +1,6 @@
 import KiwiLean.R404.Dec23OrdinaryStripGeometry
-import KiwiLean.R404.TriangularFreshInwardSearch
+import KiwiLean.R404.TriangularAnnularTrialsHarris
+import KiwiLean.R398.WiredAttachmentGeometry
 /-! An arm lower bound at a small physical fraction extends to a larger
 fixed fraction using literal Harris gluing; monotonicity alone gives the
 opposite inequality and would not suffice. The open annular circuit
@@ -53,7 +54,11 @@ theorem StripWindow.propagate_origin_arm {p:Icc (0:ℝ) 1} {q:ℝ} {m t L J:ℕ}
   have hB:=openSurroundingCircuit_increasing 0 t
   have hC:=upper_increasing (upper_horizontalRect 0 0 L (t/4))
   have AB:=siteLaw_finite_harris p fA fB lA lB hA hB
-  have ABC:=siteLaw_finite_harris p (fA.union fB) fC (lA.inter lB) lC (hA.inter hB) hC
+  have join:ReadsColors (boxAround 0 (t+1)∪circuitTestBand 0 t) (fullPlaneArm 0 (t+1)∩openSurroundingCircuit 0 t):=by
+    intro ω ν he
+    exact and_congr (lA (show Set.EqOn ω ν (boxAround 0 (t+1)) from fun _ h=>he (Or.inl h)))
+      (lB (show Set.EqOn ω ν (circuitTestBand 0 t) from fun _ h=>he (Or.inr h)))
+  have ABC:=siteLaw_finite_harris p (fA.union fB) fC join lC (hA.inter hB) hC
   change _*a^5≤_
   rw [pow_succ,←mul_assoc]
   exact ((mul_le_mul ((mul_le_mul_of_nonneg_left one measureReal_nonneg).trans AB) two ap measureReal_nonneg).trans ABC).trans

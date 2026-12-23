@@ -50,7 +50,9 @@ theorem critical_cartesian_one_arm_gate {o:PhysicalPlane}{B:ℝ} (big:32≤B){z:
     have h (i:Fin 2):((equilateral z) i-(equilateral u) i)^2≤(33*B/32)^2:=by
       simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) (d i) 2
     have E:=plane_dist_sq (equilateral z) (equilateral u)
-    nlinarith only [E,h 0,h 1,mul_self_pos.mpr bp.ne',sq_nonneg (dist (equilateral z) (equilateral u)),dist_nonneg (x:=equilateral z) (y:=equilateral u)]
+    by_contra! lower
+    have high:=pow_le_pow_left₀ (by positivity:0≤7*B/4) lower 2
+    nlinarith only [E,h 0,h 1,high,sq_pos_of_pos bp]
   · intro u _ w uw out
     have notin:¬∀i:Fin 2,|(equilateral w) i-o i|≤B:=out
     obtain ⟨i,far⟩:=not_forall.mp notin

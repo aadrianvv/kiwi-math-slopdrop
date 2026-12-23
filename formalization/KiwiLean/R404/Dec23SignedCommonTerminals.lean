@@ -22,7 +22,7 @@ qualifying predicate may also impose that it misses the exterior rim. -/
 theorem signed_common_terminals {ι:Type*}{frame:Set Site}{p:Icc (0:ℝ) 1}{v:ArmLabels}
     {s t:ℕ}{r:ℝ}(sp:0<s)(st:s≤t)(room:4*(t:ℝ)<r)
     (P:Site→Prop)(large:∀x,P x→pieceSpans (thresholdBoard frame p v) x (2*r))
-    (z:ι→Site)(Q:ι→Set Site)(self:∀i,z i∈Q i)(inside:∀i,Q i⊆boxAround (z i) s)
+    (z:ι→Site)(Q:ι→Set Site)(self:∀i,z i∈Q i)(inside:∀i,Q i⊆boxAround (z i) (s-1))
     (buf:∀i,cellBuffer frame (z i) r)
     (G:ι→Prop)(gate:∀i,(v∈siteArmFlag critical r (z i)→G i) ∧ (G i→v∈siteArmFlag critical (r/2) (z i))):
     (sameLargePiece (thresholdBoard frame p v) P z ∧ ¬((∀i,G i) ∧ onePieceThroughCells (thresholdBoard frame p v) P Q) →
