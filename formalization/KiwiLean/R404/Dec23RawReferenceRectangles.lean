@@ -7,14 +7,6 @@ open Real Set MeasureTheory Filter
 open scoped ENNReal Topology
 namespace KiwiLean.R404.Triangular
 open Pivotal RectPivotal KiwiLean.R398.Arm
-/-- Only exponential decay of the actual subcritical open rectangles or
-supercritical blocking closed rectangles, outside the correlation scale.
-No cluster event or one-arm estimate is included. -/
-def OffCriticalCrossingDecay : Prop :=
-  ∃B c:ℝ,0≤B ∧ 0<c ∧ ∀p:Icc (0:ℝ) 1,(p:ℝ)≠1/2→
-    (∀ s:ℕ,0<s→(siteLaw p).real (openHorizontalCrossing s)≤B*Real.exp (-(c*((s:ℝ)/referenceRadius p)))) ∨
-    (∀ s:ℕ,0<s→(siteLaw p).real (wideClosedCrossing s)≤B*Real.exp (-(c*((s:ℝ)/referenceRadius p))))
-
 theorem JointFisherGeometry.all_reference_arms {a q k U:ℝ} (G:JointFisherGeometry 1 1 a q k U):
     ∃A:ℝ,0≤A ∧ ∀p:Icc (0:ℝ) 1,∀L:ℕ,0<L→((p:ℝ)=1/2 ∨ (L:ℝ)≤referenceRadius p)→
       (siteLaw p).real (fullPlaneArm 0 L)≤A*(L:ℝ)^(-armExponent):=by

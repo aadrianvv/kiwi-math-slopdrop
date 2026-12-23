@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23ReferenceEvents
 import KiwiLean.R404.TriangularSubcriticalLargeTail
 import KiwiLean.R404.TriangularSupercriticalLargeTail
 /-! Genuine finite outer-tail laws at the characteristic scale. These
@@ -7,14 +8,6 @@ noncomputable section
 namespace KiwiLean.R404.Triangular
 open Set Filter MeasureTheory
 open scoped ENNReal Topology
-def referenceRadius (p : Set.Icc (0:ℝ) 1) : ℝ := |(p:ℝ)-1/2|^(-(4/3:ℝ))
-theorem referenceRadius_ge_one (p : Set.Icc (0:ℝ) 1) (hp : (p:ℝ) ≠ 1/2) :
-    1 ≤ referenceRadius p := by
-  have H : 0 < |(p:ℝ)-1/2| := abs_pos.mpr (sub_ne_zero.mpr hp)
-  have J : |(p:ℝ)-1/2| ≤ 1 := abs_le.mpr ⟨by linarith [p.property.1],by linarith [p.property.2]⟩
-  simpa only [referenceRadius,Real.one_rpow] using
-    Real.rpow_le_rpow_of_nonpos H J (by norm_num : -(4/3:ℝ) ≤ 0)
-
 structure FiniteRadiusAt (p : Set.Icc (0:ℝ) 1) (T A B c : ℝ) : Prop where
   arm : ∀ L : ℕ, 0 < L → (L:ℝ) ≤ T →
     (siteLaw p).real {ω | (L : ℝ≥0∞) ≤ clusterRadius ω} ≤ A*(L:ℝ)^(-armExponent)

@@ -48,7 +48,9 @@ theorem camiaWeighted_integral {R:ℝ} (rp:0<R) (K:ℝ) (f:ℝ→ℝ) (hf:Measur
 theorem camiaWeighted_pow {R:ℝ} (rp:0<R) (K:ℝ)(n:ℕ):
     (∫v,v^n ∂(camiaWeightedLaw R K:Measure ℝ))=R^armExponent*∫ω,clippedSiteVolume R K ω^(n+1) ∂siteLaw critical:=by
   rw [camiaWeighted_integral rp K _ (measurable_id.pow_const n)]
-  simp_rw [pow_succ',mul_comm]
+  congr 1
+  apply integral_congr_ae
+  exact ae_of_all _ fun ω=>by rw [pow_succ']
 
 theorem camiaWeighted_range {R:ℝ} (rp:0<R) (K:ℝ):∀ᵐ v ∂(camiaWeightedLaw R K:Measure ℝ),
     v∈Icc 0 (((latticeBox (euclideanCutoffBoxScale K*R)).ncard:ℝ)/R^volumeExponent):=by

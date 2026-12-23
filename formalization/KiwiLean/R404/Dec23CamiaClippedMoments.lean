@@ -37,11 +37,15 @@ private theorem grid_site_box {R:ℝ} (rp:0<R) (K:ℝ) (y:ℝ×ℝ):
     ←div_eq_inv_mul,div_le_iff₀ rp]
 
 private theorem null_box_faces (K:ℝ) (m:ℕ):∀ᵐ y:Fin m→ℝ×ℝ ∂volume,∀i,‖y i‖≠K:=by
-  have H:∀ᵐ z:ℝ×ℝ ∂volume,‖z‖≠K:=by
+  have H:∀ᵐ z:ℝ×ℝ ∂volume,z∈(Metric.sphere 0 K)ᶜ:=by
     rw [ae_iff]
-    simpa only [Metric.mem_sphere,dist_zero_right,not_not,Set.ofPred_mem_eq] using Measure.addHaar_sphere (volume:Measure (ℝ×ℝ)) 0 K
+    simpa only [mem_compl_iff,not_not,Set.ofPred_mem_eq] using Measure.addHaar_sphere (volume:Measure (ℝ×ℝ)) 0 K
+  have B:∀ᵐ z:ℝ×ℝ ∂volume,‖z‖≠K:=by simpa only [Metric.mem_sphere,mem_compl_iff,dist_zero_right] using H
   rw [volume_pi]
-  exact eventually_all.mpr fun i=>(Measure.tendsto_eval_ae_ae (i:=i)).eventually H
+  apply eventually_all.mpr
+  intro i
+  have E:Tendsto (Function.eval i) (ae (Measure.pi (fun _:Fin m=>(volume:Measure (ℝ×ℝ))))) (ae (volume:Measure (ℝ×ℝ))):=Measure.tendsto_eval_ae_ae
+  exact E.eventually B
 
 theorem camia_critical_clipped_moment {c:ℝ} (hc:0<c)
     (lim:Tendsto (fun R:ℝ=>R^armExponent*diskProb R) atTop (𝓝 c)) (raw:CamiaWholePlaneMultipoints)

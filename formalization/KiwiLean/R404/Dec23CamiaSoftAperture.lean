@@ -51,7 +51,7 @@ private theorem probe_integrable (h:ℕ) (u:Config→ℝ) (mu:Measurable u):
 
 theorem volRadius_power_volume {n:ℕ} (p:0<n):(volumeRadius n)^volumeExponent=(n:ℝ):=by
   unfold volumeRadius
-  rw [←Real.rpow_mul (Nat.cast_nonneg _),one_div_mul_cancel (by norm_num [volumeExponent]:volumeExponent≠0),Real.rpow_one]
+  rw [←Real.rpow_mul (Nat.cast_pos.mpr p).le,one_div_mul_cancel (by norm_num [volumeExponent]:volumeExponent≠0),Real.rpow_one]
 
 theorem volRadius_power_arm (n:ℕ):(volumeRadius n)^armExponent=(n:ℝ)^(5/91:ℝ):=by
   unfold volumeRadius
