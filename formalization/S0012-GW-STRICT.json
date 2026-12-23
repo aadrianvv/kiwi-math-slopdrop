@@ -239,6 +239,41 @@
       "object_sha256": "3b1d1c3055dea4d53d03712b4fb3e1c66c7b5cf174e3870cfc9f6362776b5acb",
       "log_sha256": "0b9798aefcccbc3e53aa272f6337be93e3983454c8d9bda98352128b9a654fc4",
       "audit": "'KiwiLean.S0012.level_centered_sq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/InnovationMoments",
+      "source_sha256": "475c8e605f62d743358e17ced3c7710191e711caca921269d56182bfd5d9b5e4",
+      "object_sha256": "c1fd19adc3ed5ad6ed139a9ed4e1b6cbeefc7720b0d10b7325ad5ce4000d5bbf",
+      "log_sha256": "95269949c2584347a03a4ae360d6752407681f6537237bcb027401df8690c70f",
+      "audit": "'KiwiLean.S0012.low_innovation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.high_innovation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationTelescoping",
+      "source_sha256": "7f613d14d9753b0c49396161842131f78a4addea9d3721a8a532c92044fa04c6",
+      "object_sha256": "5d8f6c4a57ea83118ed0f25d907a99ceb59d76810a45bc64ac868ca655af691d",
+      "log_sha256": "41fac2409b17e7f6d23651442701a8d99196340e71edaf16f4f2ab99e24ff2d1",
+      "audit": "'KiwiLean.S0012.limit_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationGenericSmoothing",
+      "source_sha256": "54b5b3f558d74c23b1966a8b985928db54e2989aff4112196ce2b641e98db358",
+      "object_sha256": "ba7de533b87ef66531f9cf48246f49da56a107c6f9d91ef1952c305a2cb05872",
+      "log_sha256": "e652e42da2525903949df7c9a146dc615c051720d64acdf6d54338c4a9e66d3f",
+      "audit": "'KiwiLean.S0012.ae_smoothing_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationConvergence",
+      "source_sha256": "a2b512b0df5de6951fa4c6f6a7879f79378aadf10459cc999805eda3cf78a82a",
+      "object_sha256": "fc9afa10fa9ecc25d14697a65f6294fc12ca4ba8a16237a4243d9d986f59fbfa",
+      "log_sha256": "948a2d53be954c83b75cd5d35b43e612f7215661f98860c161c06564824c40f6",
+      "audit": "'KiwiLean.S0012.popLimit_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PositiveSmoothing",
+      "source_sha256": "8b0072fdaa0b3a256d4b479469b22f01632c0e7c3707cfe301447b3251ba2f6b",
+      "object_sha256": "0376a61efeb3d526b861924cd3c55bb985e01d4149dfc8e7388663ae9af1f4cc",
+      "log_sha256": "a13d0b602e5db612c9740580fa45108a8390c1cdccfddba1e6a0ac74821cf85e",
+      "audit": "'KiwiLean.S0012.ae_strict_pos_of_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
