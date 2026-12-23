@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchStaticCopyLines",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticCopyLines.lean",
+  "source_sha256": "51a5173bdac28ff58a0072e334ead00e0275e094fe10a039df5c701c6995a162",
+  "object_sha256": "b6e64a1d352cfb9354c1a8c6ffd5ddd58063632f9b2d639f598f9b48218b1dcd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticCopyLines\t51a5173bdac28ff58a0072e334ead00e0275e094fe10a039df5c701c6995a162\tb6e64a1d352cfb9354c1a8c6ffd5ddd58063632f9b2d639f598f9b48218b1dcd\t3.696",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rawOccurrences_val",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rawOccurrences_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rawOccurrences_val' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rawOccurrences_work' depends on axioms: [propext, Quot.sound]\n"
+}

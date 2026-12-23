@@ -1,0 +1,35 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRawAdapter",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRawAdapter.lean",
+  "source_sha256": "e36770543a2198add0af4ef51e3896251fab142b30fe3d21e3b4df63dd8745b7",
+  "object_sha256": "bfc1ab92213e535a2d9b41cc7fc3c6f83e511d173814ce6301c55ca79349a6fb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRawAdapter\te36770543a2198add0af4ef51e3896251fab142b30fe3d21e3b4df63dd8745b7\tbfc1ab92213e535a2d9b41cc7fc3c6f83e511d173814ce6301c55ca79349a6fb\t3.553",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_val",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_fits",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_val' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_fits' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_work' depends on axioms: [propext, Quot.sound]\n"
+}
