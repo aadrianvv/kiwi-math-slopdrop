@@ -1,11 +1,8 @@
-# S0002 unrestricted AC positive endpoint: work in progress
+# S0002 unrestricted AC positive endpoint
 
-## Verified
+`PhysicalFourier.actual_positive_endpoint` proves that, for every sufficiently small nonzero ε, **every** true constant-round-speed, absolutely continuous antipodal loop on the ordinary Euclidean 2-sphere has physical induced length at least `2π+(π/12)ε²` for the displayed octahedral radial perturbation. No reference plane, smooth minimizer, finite Fourier restriction, pointwise velocity smallness, or numerical assumption is an input.
 
-In addition to the prior [physical pullback and projection receipt](S0002-ACTUAL-PULLBACK-LOCALIZATION-STRICT.json), the following new modules have passed strict checking: `RoundProjectionEnergy`, `RoundLocalization`, `VelocityLocalization`, `MovingFrameEnergy`, `UniformSpeedJet`, `IntegratedSpeedTaylor`, `AmbientTaylor`, `MovingFrameLinear`, `H1IntegralBound`, `EuclideanCircleJet`, `EuclideanFrame`, `KineticLocalization`, `FirstCoefficientControl`, `LoopObservables`, `AbsorbJetErrors`. [Exact source, object and axiom-log receipts](S0002-TRUE-FRAME-JET-STRICT.json).
-
-In particular the actual constant-round-speed antipodal competitors admit true frame localization in H¹, the physical speed has a uniformly integrated cubic Taylor remainder, and the actual great-circle second coefficient integrates exactly to Q. The separately verified 49-point Laurent certificate gives the universal normal second-variation lower bound.
-
-## Source checkpoints; not asserted strict here
-
-`SpeedComparison`, `ActualBootstrap`, `PhysicalJetEstimate`, `PhysicalCoefficients`, `CoordinateRegularity`, `ActualKinetic`, `CircleWeights`, `ActualForcing`, `IntegratedFrameJets`, `SelectedFrameJets`, `PositiveEndpoint`. These sources connect the physical Taylor expansion, projected forcing, signed normal kinetic form and roughness bootstrap. The complete all-paths girth conclusion is not claimed by this checkpoint. The uniform strong-gauge chain is being checked separately.
+* The [initial pullback and projection receipt](S0002-ACTUAL-PULLBACK-LOCALIZATION-STRICT.json) and [frame and Taylor receipt](S0002-TRUE-FRAME-JET-STRICT.json) record the foundational stages.
+* The [final strict receipt](S0002-POSITIVE-ENDPOINT-STRICT.json) records the source, object and axiom-log digests for the 27 subsequent true-frame, energy, Taylor, forcing, and endpoint modules.
+* `PhysicalFourier.competitive_round_excess` obtains the quadratic roughness bound directly from a physical length cutoff. The local normal coordinate of each competitor is AC and has an L² derivative, so the exact all-frame 49-point certificate applies to it.
+* The normalized-path assertion here is separate from the final path-space girth, strong convexity of the actual norm family, nonellipsoidality, and the equality companion; these have their own integration modules and receipts.

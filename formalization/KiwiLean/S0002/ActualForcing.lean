@@ -1,5 +1,7 @@
 import KiwiLean.S0002.CircleWeights
-import KiwiLean.S0002.ActualKinetic
+import KiwiLean.S0002.CoordinateRegularity
+import KiwiLean.S0002.FirstCoefficientControl
+import KiwiLean.S0002.AmbientLinearField
 
 /-! Uniform integrated first-variation reduction for every genuine competitor.
 Only squared position/velocity displacement and round excess are lost. -/
@@ -7,10 +9,6 @@ namespace KiwiLean.S0002.PhysicalFourier
 noncomputable section
 open Real Set Spectral Pullback MeasureTheory
 open scoped InnerProductSpace Interval
-
-def Triple.lin (T : Triple) (c : RoundSpeedLoop E) (t : ℝ) :=
-  fderiv ℝ fEuclidean (T.ePos t) (c.curve t-T.ePos t)-
-  fderiv ℝ fEuclidean (T.eVel t) (deriv c.curve t-T.eVel t)
 
 theorem projected_first_on_loop : ∃ B : ℝ,0≤B ∧ ∀T : Triple,∀c : RoundSpeedLoop E,
     |(∫ t in (0:ℝ)..period,T.lin c t)-(∫ t in (0:ℝ)..period,T.cCoord c.curve t*forcing T.A t)|≤
@@ -60,6 +58,7 @@ theorem projected_first_on_loop : ∃ B : ℝ,0≤B ∧ ∀T : Triple,∀c : Rou
   have xi : IntervalIntegrable X volume 0 period := ((c.ac.continuousOn.sub
     (show Continuous T.ePos by unfold Triple.ePos orbitPoint; fun_prop).continuousOn).norm.pow 2).intervalIntegrable
   obtain ⟨_,yi⟩ := round_velocity_integrable c T.e T.g T.e_unit T.g_unit T.eg
+  change IntervalIntegrable Y volume 0 period at yi
   have ci : IntervalIntegrable (fun _ : ℝ ↦ δ) volume 0 period := intervalIntegrable_const
   have ji : IntervalIntegrable (fun t ↦ B*(X t+δ+Y t)) volume 0 period := ((xi.add ci).add yi).const_mul B
   have absbd := intervalIntegral.norm_integral_le_of_norm_le (a:=(0:ℝ)) (b:=period) P

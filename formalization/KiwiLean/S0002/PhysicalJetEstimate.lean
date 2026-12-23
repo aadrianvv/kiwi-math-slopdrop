@@ -12,6 +12,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 def physSecond (F : E→ℝ) (p : E×E) : ℝ := twiceSecond F p.1 p.2 ((fderiv ℝ F p.1) p.2)/2
 
+omit [FiniteDimensional ℝ E] in
 private theorem second_smooth (F : E→ℝ) (hF : ContDiff ℝ 2 F) : ContDiff ℝ 1 (physSecond F) := by
   have C : ContDiff ℝ 1 (fderiv ℝ F) := hF.fderiv_right (by decide)
   have D := (C.comp (contDiff_fst (F:=E))).clm_apply (contDiff_snd (F:=E))

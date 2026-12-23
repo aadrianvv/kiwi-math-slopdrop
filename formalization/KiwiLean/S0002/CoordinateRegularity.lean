@@ -14,10 +14,10 @@ theorem Triple.coord_derivatives (T : Triple) (u : ℝ→E) (v : E) (t : ℝ) (h
     deriv (T.aCoord u) t=T.bCoord u t+⟪v-T.eVel t,T.ePos t⟫_ℝ ∧
     deriv (T.bCoord u) t= -T.aCoord u t+⟪v-T.eVel t,T.eVel t⟫_ℝ ∧
     deriv (T.cCoord u) t=⟪v-T.eVel t,T.n⟫_ℝ := by
-  have E := deriv_point T.e T.g t
+  have Ep := deriv_point T.e T.g t
   have G := deriv_velocity T.e T.g t
-  have h := hu.sub E
-  refine ⟨(h.inner ℝ E).deriv,?_,?_⟩
+  have h := hu.sub Ep
+  refine ⟨(h.inner ℝ Ep).deriv,?_,?_⟩
   · have eq : deriv (T.bCoord u) t=⟪u t-T.ePos t,-T.ePos t⟫_ℝ+⟪v-T.eVel t,T.eVel t⟫_ℝ := (h.inner ℝ G).deriv
     rw [eq,inner_neg_right];rfl
   · have eq : deriv (T.cCoord u) t=⟪u t-T.ePos t,(0:E)⟫_ℝ+⟪v-T.eVel t,T.n⟫_ℝ :=
@@ -29,7 +29,7 @@ theorem Triple.coords_ac (T : Triple) (c : RoundSpeedLoop E) :
     AbsolutelyContinuousOnInterval (T.bCoord c.curve) 0 period ∧
     AbsolutelyContinuousOnInterval (T.cCoord c.curve) 0 period := by
   let w (t : ℝ) := c.curve t-T.ePos t
-  have pc : ContDiff ℝ 1 T.ePos := by dsimp [Triple.ePos,orbitPoint];fun_prop
+  have pc : ContDiff ℝ 1 T.ePos := by unfold Triple.ePos orbitPoint;fun_prop
   have wa : AbsolutelyContinuousOnInterval w 0 period := c.ac.sub pc.contDiffOn.absolutelyContinuousOnInterval
   have fix' (n : E) : AbsolutelyContinuousOnInterval (fun t ↦ ⟪w t,n⟫_ℝ) 0 period := by
     have H := (innerSL ℝ n).lipschitzWith.comp_absolutelyContinuousOnInterval wa
@@ -63,14 +63,18 @@ theorem Triple.coords_deriv_L2 (T : Triple) (c : RoundSpeedLoop E) :
     have nz : deriv c.curve t≠0 := by intro h;rw [h,norm_zero] at ht;exact c.pos.ne ht
     obtain ⟨A,B,C⟩ := T.coord_derivatives _ _ t (differentiableAt_of_deriv_ne_zero nz).hasDerivAt
     obtain ⟨ep,gp⟩ := orbit_unit _ _ T.e_unit T.g_unit T.eg t
+    change ‖T.ePos t‖=1 at ep
+    change ‖T.eVel t‖=1 at gp
     have w : ‖c.curve t-T.ePos t‖≤2 := by simpa only [c.unit,ep,one_add_one_eq_two] using norm_sub_le (c.curve t) (T.ePos t)
     have v : ‖deriv c.curve t-T.eVel t‖≤c.speed+1 := by simpa only [ht,gp] using norm_sub_le (deriv c.curve t) (T.eVel t)
     have W (u : E) (h : ‖u‖=1) : |⟪c.curve t-T.ePos t,u⟫_ℝ|≤2 := (abs_real_inner_le_norm ..).trans (by simpa only [h,mul_one] using w)
     have V (u : E) (h : ‖u‖=1) : |⟪deriv c.curve t-T.eVel t,u⟫_ℝ|≤c.speed+1 :=
       (abs_real_inner_le_norm ..).trans (by simpa only [h,mul_one] using v)
+    have wa : |T.aCoord c.curve t|≤2 := W (T.ePos t) ep
+    have wb : |T.bCoord c.curve t|≤2 := W (T.eVel t) gp
     rw [A,B,C]
-    refine ⟨(abs_add_le ..).trans (by linarith only [W _ gp,V _ ep]),?_,by linarith only [V _ T.n_unit]⟩
-    exact (abs_add_le ..).trans (by rw [abs_neg];linarith only [W _ ep,V _ gp])
+    refine ⟨(abs_add_le ..).trans (by linarith only [wb,V (T.ePos t) ep]),?_,by linarith only [V _ T.n_unit]⟩
+    exact (abs_add_le ..).trans (by rw [abs_neg];linarith only [wa,V (T.eVel t) gp])
   refine ⟨MemLp.of_bound (stronglyMeasurable_deriv _).aestronglyMeasurable (c.speed+3) (bounds.mono fun _ h ↦ h.1),
     MemLp.of_bound (stronglyMeasurable_deriv _).aestronglyMeasurable (c.speed+3) (bounds.mono fun _ h ↦ h.2.1),
     MemLp.of_bound (stronglyMeasurable_deriv _).aestronglyMeasurable (c.speed+3) (bounds.mono fun _ h ↦ h.2.2)⟩

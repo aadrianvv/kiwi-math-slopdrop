@@ -14,6 +14,7 @@ theorem Triple.kinetic_energy (T : Triple) (c : RoundSpeedLoop E) :
   let X (t : ℝ) := ‖c.curve t-T.ePos t‖^2
   let Y (t : ℝ) := ‖deriv c.curve t-T.eVel t‖^2
   obtain ⟨_,yi⟩ := round_velocity_integrable c T.e T.g T.e_unit T.g_unit T.eg
+  change IntervalIntegrable Y volume 0 period at yi
   have xi : IntervalIntegrable X volume 0 period := ((c.ac.continuousOn.sub
     (show Continuous T.ePos by unfold Triple.ePos orbitPoint; fun_prop).continuousOn).norm.pow 2).intervalIntegrable
   have eq : (fun t ↦ movingKinetic (T.aCoord c.curve) (T.bCoord c.curve) (T.cCoord c.curve) t)=ᵐ[dμ]
@@ -32,7 +33,7 @@ theorem Triple.kinetic_energy (T : Triple) (c : RoundSpeedLoop E) :
       simpa only [uIoc_of_le (by positivity : 0≤period)] using eq
     _ = _ := by
       rw [intervalIntegral.integral_sub yi xi]
-      change (∫ t in (0:ℝ)..period,‖deriv c.curve t-orbitVelocity T.e T.g t‖^2)-_=_
+      change (∫ t in (0:ℝ)..period,‖deriv c.curve t-orbitVelocity T.e T.g t‖^2)-(∫ t in (0:ℝ)..period,‖c.curve t-orbitPoint T.e T.g t‖^2)=_
       rw [round_velocity_energy c _ _ T.e_unit T.g_unit T.eg];ring
 
 /-- The non-normal kinetic error is uniformly quartic in the displacement,

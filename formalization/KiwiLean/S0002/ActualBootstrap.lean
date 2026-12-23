@@ -57,10 +57,10 @@ theorem competitive_round_excess (F : E→ℝ) (hF : ContDiff ℝ 3 F) :
   let A := 3*(1+2*D+2*period*C)
   let N := 6*B
   have p : 0<period := by positivity
-  have p1 : 1≤period := by dsimp [period];linarith [Real.pi_gt_three]
+  have p1 : 1≤period := by dsimp [period];linarith [Real.two_le_pi]
   refine ⟨2*A+N^2,by dsimp [A,N];positivity,?_⟩
-  have near : ∀ᶠ ε : ℝ in 𝓝 0,|ε|≤1 := (continuous_abs.continuousAt
-    (Iio_mem_nhds (show |(0:ℝ)|<1 by norm_num))).mono fun _ h ↦ le_of_lt h
+  have lt1 : ∀ᶠ ε : ℝ in 𝓝 0,|ε|<1 := continuous_abs.continuousAt (Iio_mem_nhds (show |(0:ℝ)|<1 by norm_num))
+  have near : ∀ᶠ ε : ℝ in 𝓝 0,|ε|≤1 := lt1.mono fun _ h ↦ h.le
   filter_upwards [near,close_competitors F h1] with ε small loc
   intro c hc
   obtain ⟨s2,cl⟩ := loc c hc
@@ -71,10 +71,10 @@ theorem competitive_round_excess (F : E→ℝ) (hF : ContDiff ℝ 3 F) :
   have ss : 1≤s := round_speed_ge_one c
   have sq0 : 0≤δ := by dsimp [δ];nlinarith only [ss,sq_nonneg (s-1)]
   have t := (abs_le.mp (tay ε small c)).1
-  change -(s*period*C*|ε|^3)≤inducedLength F ε c-s*(period+ε*J+ε^2*H) at t
+  change -(s*period*C*|ε|^3)≤ inducedLength F ε c-s*(period+ε*J+ε^2*H) at t
   have j := first c cl
   have h := bd c
-  have eq1 : -(ε*J)≤|ε|*(B*sqrt δ) :=
+  have eq1 : -(ε*J)≤|ε| * (B*sqrt δ) :=
     (neg_le_abs _).trans ((abs_mul ε J).le.trans (mul_le_mul_of_nonneg_left j (abs_nonneg ε)))
   have eq2 : -(ε^2*H)≤ε^2*D :=
     (neg_le_abs _).trans ((show |ε^2*H|=ε^2*|H| by rw [abs_mul,abs_of_nonneg (sq_nonneg _)]).le.trans
@@ -93,7 +93,7 @@ theorem competitive_round_excess (F : E→ℝ) (hF : ContDiff ℝ 3 F) :
     change s^2-1≤3*(s-1)
     nlinarith only [mul_nonneg (sub_nonneg.mpr ss) (sub_nonneg.mpr s2)]
   have div : s-1≤period*(s-1) := le_mul_of_one_le_left (sub_nonneg.mpr ss) p1
-  have raw : δ≤A*ε^2+N*|ε|*sqrt δ := by
+  have raw : δ≤A*ε^2+N*|ε| * sqrt δ := by
     dsimp [A,N]
     linarith only [ex3,div,hc,t,jl,hl,cr]
   have z := sq_nonneg (sqrt δ-N*|ε|)

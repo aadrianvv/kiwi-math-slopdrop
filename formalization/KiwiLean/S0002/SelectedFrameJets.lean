@@ -1,4 +1,6 @@
 import KiwiLean.S0002.IntegratedFrameJets
+import KiwiLean.S0002.ActualForcing
+import KiwiLean.S0002.ActualKinetic
 
 /-! Simultaneous genuine normal kinetic, first and second coefficient bounds
 for a selected true frame. All constants are independent of the competitor. -/
@@ -81,11 +83,10 @@ theorem selected_frame_jets : ∃ A B C : ℝ,0≤A ∧ 0≤B ∧ 0≤C ∧ ∀c
       rw [mul_pow,sq_sqrt d0,show W^2=2*period*E0 from sq_sqrt (by positivity)]
       nlinarith only [ls,mul_le_mul_of_nonneg_left E1 (show 0≤2*period by positivity)]
     apply H.trans
-    rw [mul_assoc];apply mul_le_mul_of_nonneg_left _ c0
+    rw [mul_assoc C (period+W)];apply mul_le_mul_of_nonneg_left _ c0
     change period*(c.speed-1)+_+_≤_
     linarith only [le,mul_le_mul_of_nonneg_left srt p.le]
-  · change T.normalKinetic c≤_
-    change T.normalKinetic c-period*(frameConstant*δ)^2≤period*δ at H'
+  · change T.normalKinetic c-period*(frameConstant*δ)^2≤period*δ at H'
     nlinarith only [H']
 
 #print axioms Triple.physical_action_split

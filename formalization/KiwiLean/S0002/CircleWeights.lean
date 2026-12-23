@@ -19,7 +19,7 @@ theorem Triple.weight_deriv (T : Triple) (t : ℝ) :
   have J := (ls.differentiable (by decide) (T.eVel t)).hasFDerivAt.comp_hasDerivAt t (deriv_velocity T.e T.g t)
   have P := (J.clm_apply (deriv_point T.e T.g t)).neg.deriv
   change deriv T.R t= -((H (T.eVel t) (-(T.ePos t))) (T.ePos t)+L (T.eVel t) (T.eVel t)) at P
-  rw [P,map_neg,ContinuousLinearMap.neg_apply];unfold Triple.V;ring
+  rw [P,map_neg,neg_apply];unfold Triple.V;ring
 
 theorem uniform_projected_weights : ∃ B : ℝ,0≤B ∧ ∀T : Triple,∀t : ℝ,
     |T.U t-T.V t-deriv T.R t|≤B ∧ |T.V t+T.D t|≤B := by

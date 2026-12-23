@@ -1,4 +1,5 @@
-import KiwiLean.S0002.ActualForcing
+import KiwiLean.S0002.AmbientLinearField
+import KiwiLean.S0002.FirstCoefficientControl
 import KiwiLean.S0002.LoopObservables
 import KiwiLean.S0002.PhysicalJetEstimate
 
@@ -64,7 +65,7 @@ theorem integrated_frame_jets : ∃ B C : ℝ,0≤B ∧ 0≤C ∧ ∀T : Triple,
     have H := fb (c.curve t) (deriv c.curve t) (T.ePos t) (T.eVel t) (c.unit t)
       (by rw [ht];linarith only [ss]) (ht.le.trans h2) e g
     rw [ht,abs_of_nonneg ds] at H
-    dsimp only [Triple.lin,Triple.D,J,jet₁,unitPair];convert H using 2 <;> ring
+    dsimp only [Triple.lin,Triple.D,J,jet₁,unitPair];convert H using 2; ring
   have r2 : ∀ᵐ t ∂dμ,|s*H t-V t|≤C*(s-1+X t+Y t) := by
     filter_upwards [c.speed_ae] with t ht
     obtain ⟨e,g⟩ := orbit_unit _ _ T.e_unit T.g_unit T.eg t

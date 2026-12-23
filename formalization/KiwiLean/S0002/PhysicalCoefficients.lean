@@ -67,7 +67,7 @@ theorem Triple.linearTerm_eq (T : Triple) (u : ℝ→E) (v : E) (t : ℝ) (hu : 
   change L (u t-e)-M (v-g)=a t*T.U t+b t*deriv T.D t+c t*T.A t+
     deriv a t*T.R t-(a t+deriv b t)*T.V t-deriv c t*T.S t
   rw [w,dw,dd,AA,SS];simp only [map_add,map_smul,map_neg,smul_eq_mul]
-  change _ = a t*L e+b t*(L g+M e)+c t*L T.n+deriv a t*(-M e)-(a t+deriv b t)*M g-deriv c t*M T.n
+  change _ = a t*L e+b t*(L g- -M e)+c t*L T.n+deriv a t*(-M e)-(a t+deriv b t)*M g-deriv c t*M T.n
   ring
 
 #print axioms Triple.cCoord_anti

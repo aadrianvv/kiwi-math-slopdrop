@@ -64,7 +64,7 @@ theorem round_length_comparison (F : E→ℝ) (hF : ContDiff ℝ 1 F) :
     have denU : denominator d ε≤Real.exp (|D| * |ε|) := by
       apply dU.trans
       rw [abs_mul,mul_comm (abs ε)]
-      calc 1+|d| * |ε| ≤ 1+|D| * |ε| := add_le_add_left (mul_le_mul_of_nonneg_right da (abs_nonneg ε)) 1
+      calc 1+|d| * |ε| ≤ 1+|D| * |ε| := by linarith only [mul_le_mul_of_nonneg_right da (abs_nonneg ε)]
            _ ≤ _ := by linarith only [Real.add_one_le_exp (|D| * |ε|)]
     change Real.exp (-(C*|ε|))≤Real.exp (ε*w)*denominator d ε ∧
       Real.exp (ε*w)*denominator d ε≤Real.exp (C*|ε|)
