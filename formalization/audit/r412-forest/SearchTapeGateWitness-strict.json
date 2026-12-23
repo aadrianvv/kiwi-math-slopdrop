@@ -1,0 +1,21 @@
+{
+  "module": "KiwiLean.R412.SearchTapeGateWitness",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeGateWitness.lean",
+  "source_sha256": "7e4dd9c89dbe688ba5bcdda665c02f91c8e44be38304dcdaac664bd8f644a755",
+  "object_sha256": "cca8017fb9cbaa888425aecea0012efcdd87215a616e23ab7d480a2e1959133e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeGateWitness\t7e4dd9c89dbe688ba5bcdda665c02f91c8e44be38304dcdaac664bd8f644a755\tcca8017fb9cbaa888425aecea0012efcdd87215a616e23ab7d480a2e1959133e\t3.020",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.wordGate_produced",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.wordGate_produced' depends on axioms: [propext, Quot.sound]\n"
+}

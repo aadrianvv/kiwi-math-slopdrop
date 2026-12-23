@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticJointHandoff",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticJointHandoff.lean",
+  "source_sha256": "a6bcdfef01ba092a1a1795b0cf24faaca639333363fe6fdba3fba2709ed15f07",
+  "object_sha256": "0fc1fad9fe196718e652644fdad7563f24e0e9261ead27020b314e7a12620b38",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticJointHandoff\ta6bcdfef01ba092a1a1795b0cf24faaca639333363fe6fdba3fba2709ed15f07\t0fc1fad9fe196718e652644fdad7563f24e0e9261ead27020b314e7a12620b38\t2.821",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_word_contract",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_word_contract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
