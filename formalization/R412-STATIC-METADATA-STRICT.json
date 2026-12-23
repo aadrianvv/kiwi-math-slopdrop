@@ -218,6 +218,20 @@
       "object_sha256": "8be612c674793d277ae0a36ff852e4dd92df412ffbc77c143cfcdaed72c997fe",
       "log_sha256": "bb4eb6fcb9e2d66ced851e954de2c2a9b28c4d4aafa3530bdc9777774706cda3",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.headerCalc_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.headers_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHostObservers",
+      "source_sha256": "1b57f7131a04380e8a3eccb262e240d579ed89042931f88f8bdb37f6963039c0",
+      "object_sha256": "673193ada6f6f79dc9f63e0f7691cbea88e35748b4a61fee1671a2598cae47c3",
+      "log_sha256": "f034afdb45f8970de330706852ea903d2336ccdb3d63b67a968beb355a4fe06e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.tiedRead_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.orderRead_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.localRead_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.part_order_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.localRead_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sparse_query_growth' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHostShelf",
+      "source_sha256": "6898b143adcb421ca849f37331aeb9b49af56611c3171c52030306edcd5bbd41",
+      "object_sha256": "e26d018ac0964044ff97aecf969e6a5033a2ef911d784d55279bf663f122d5b0",
+      "log_sha256": "021d6db668136b83ed34d75c543705552020b38f7d8a7ffb864abc906b0b6b3c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fetchTile_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fetchTile_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
