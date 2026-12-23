@@ -232,3 +232,35 @@ the trace signs and the affinity of y_{u,ζ} on random samples in floating point
 Problem: F. A. Valentine, *Minimal sets of visibility*, Proc. AMS 4 (1953) 917–921, and V. Klee (1960). Status in the literature: G. Hansen, I. Herburt,
 H. Martini, M. Moszyńska, *Starshaped sets*, Aequationes Math. 94 (2020), say of Valentine's planar result: "The analogous problems for closed sets or higher
 dimensional analogues are posed as open questions." Tools used: separation of convex sets, Zorn's lemma, Sierpiński's theorem (the last two only in Section 6).
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found **no gap; no repair is needed**
+([report](../kleek13-review/REPORT.md)). Theorem 1 and Theorem 2 are each marked correct. This is not human peer
+review.
+
+1. **Caveat on the reading (not an error).** Klee (retyped edition, printed p. 37) defines "minimal" as minimal
+   within the family U_x of convex sets of visibility containing x, and the theorem answers K13 in that reading. If
+   "x lies in a unique minimal set" meant minimal among *all* convex sets of visibility, this X would not be a
+   counterexample: in that reading the minimal sets are exactly the V_s, and they do not cover X. Klee's last
+   sentence rules that reading out, but a 2020 survey describes Valentine's paper with "minimal (with respect to
+   inclusion) sets of visibility", and Valentine's own definition (1953) could not be read. So the claim is "K13 as
+   stated by Klee", not "Valentine's question" without qualification.
+2. **Points checked.** The visibility criterion (the third coordinate of a segment differs from the product by
+   λ(1−λ)(β′−β)(s′−s)); X is compact in dimension 3 + 18 + 6 = 27; V_s sees all of X and lies in every convex set of
+   visibility of its fibre (Lemma 2); the least element of U_x is conv({x} ∪ V_s), not V_s, as the text says, and
+   U_x is nonempty for every x, including points over the boundary; "no point of visibility" follows from Sections
+   1–3 alone.
+3. **Most delicate step, Proposition 4 (Sections 4.4–4.5): sound.** All cases of the limit argument are covered, the
+   dimension count 2 + 3 = 5 < 6 holds, and the null-set argument needs no measurable choice. Everything rests on the
+   equality cases of Lemmas 1 and 2, which the referee rederived.
+4. **The referee's checks.** Exact rational arithmetic on 400 random configurations (identities and Lemma 1): all
+   pass. Adversarial minima of deficit/distance²: 0.046 (Lemma 1), 0.0019 (Lemma 2). V_s sees 20,000 random points
+   with defect below 10⁻¹⁵. Floating-point searches for configurations defeating (4.b) and for cross-fibre sets of
+   visibility found none; the second search was incomplete (four of six cases). The coordinating session reran the
+   exact checks.
+5. **Optional edits (not carried out):** state the caveat of item 1; in 4.4 say that β_*|_P = A(s_*) holds by
+   continuity; in Theorem 2 say X ≠ ∅ (its proof uses Sierpiński's theorem, not Baire category).
+6. **Priority.** No earlier solution was found (web, arXiv, OpenAlex including works citing Valentine, Crossref,
+   Zenodo); the 2020 survey says the higher-dimensional analogues "are posed as open questions". Not checked:
+   Valentine 1953 (the publisher's page refused automated access), zbMATH, any lowering of 27.

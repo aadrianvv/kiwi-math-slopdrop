@@ -1,0 +1,4 @@
+Lemma 1: adversarial min of deficit/dist^2 = 0.04594 (must be > 0)
+Lemma 2: adversarial min of deficit/|beta-y|^2 = 0.00195 (must be > 0)
+Lemma 3(i): worst visibility defect from V_s = 8.5e-16
+DONE

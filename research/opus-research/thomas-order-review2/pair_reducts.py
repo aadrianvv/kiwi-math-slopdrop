@@ -54,17 +54,22 @@ else:
         for g in base:
             gens.append((("product",f,g),lambda f=f,g=g:(lambda p:(base[f](p[0]),base[g](p[1])))))
             gens.append((("swap",f,g),lambda f=f,g=g:(lambda p:(base[g](p[1]),base[f](p[0])))))
-G1=[Fr(x) for x in (-2,-1,1,2,3)]; sam=[]
-def pt(small):
-    while 1:
-        if small: a,b=rnd.choice(G1),rnd.choice(G1)
-        else: a,b=Fr(rnd.randint(-4*n,4*n),2)+Fr(1,4),Fr(rnd.randint(-4*n,4*n),2)+Fr(1,4)
-        if J and rnd.random()<.3 and small: b=a+rnd.choice((Fr(1,2),one,Fr(2),Fr(3)))
-        if a<b or not J: return a,b
-for i in range(S):
+# sampling: a few base values and a few fibre values from a grid with 4 points in every gap of the special values 0,1,2
+V=[Fr(x) for x in (-9,-5,-3,-1)]+[Fr(k,5) for k in (1,2,3,4)]+[one]*4+[Fr(k,5) for k in (6,7,8,9)]+[Fr(2)]*4+[Fr(x) for x in (3,5,9,14)]
+Vp=[v for v in V if v>0]; sam=[]
+while len(sam)<S:
+    A=[rnd.choice(V) for _ in range(rnd.randint(1,n))]; B=[rnd.choice(Vp if J else V) for _ in range(rnd.randint(1,n))]
     s=set()
-    while len(s)<n: s.add(pt(i%2))
-    s=list(s); rnd.shuffle(s); sam.append(s)
+    for _ in range(4*n):
+        a=rnd.choice(A)
+        if not J: s.add((a,rnd.choice(B)))
+        else:
+            b=a+rnd.choice(B) if rnd.random()<.5 else rnd.choice(A+B); s.add((a,b)) if a<b else None
+        if len(s)==n: break
+    if len(s)==n:
+        s=list(s); rnd.shuffle(s)
+        if rnd.random()<.5: s=[mir(p) for p in s]
+        sam.append(s)
 perms=list(itertools.permutations(range(n))); ap=lambda t:[tuple(t[i] for i in p) for p in perms]
 # renormalised permuted types: ranks do not depend on the order of the tuple, so permuting is enough
 types=set(); st=[typ(s) for s in sam]
@@ -104,3 +109,12 @@ while fr:
         if b not in al: al.add(b); fr.append(z)
     if len(al)>4000: print("more than 4000"); break
 print(f"{case}: arity {n}, {N} types seen, {len(gens)} maps, {len(P)} systems in the pool, {len(al)} systems after joins")
+# classification by the preserved equivalence relations: same first coordinate (R), same second coordinate (C)
+from collections import Counter
+pq=list(itertools.combinations(range(n),2))
+R_=[frozenset(q for q in pq if t[q[0]][0]==t[q[1]][0]) for t in types]; C_=[frozenset(q for q in pq if t[q[0]][1]==t[q[1]][1]) for t in types]
+def cls(x):
+    r=all(R_[i]==R_[j] for i,j in enumerate(x)); c=all(C_[i]==C_[j] for i,j in enumerate(x))
+    if r or c: return "R and C" if r and c else ("R only" if r else "C only")
+    return "{R,C}" if all({R_[i],C_[i]}=={R_[j],C_[j]} for i,j in enumerate(x)) else "neither"
+print("   ",dict(Counter(cls(np.frombuffer(b,dtype=np.int32)) for b in al)))

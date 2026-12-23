@@ -58,7 +58,7 @@ Opened: the retyped edition, K13, printed p. 37 (PDF p. 41). Verbatim:
 ## 5. Section 4: every convex set of visibility W lies in one fibre
 
 * **4.1** βσ = 0 on T; polarising with (0,δ) gives δ|_P = 0, so β|_P = A(s) with A affine on Q. (4.a) is a quadratic identity valid near 0, hence everywhere. OK.
-* **4.2** For s' ∈ (H∩B)∖Q every β' ∈ E_{s'} would satisfy det-type equations for "β'|_P − A(s') is not injective", a proper algebraic set as d ≤ 3 < 6. E_{s'} has interior:
+* **4.2** For s' ∈ (H∩B)∖Q every β' ∈ E_{s'} would make β'|_P − A(s') non-injective, which confines β' to a proper algebraic set as d ≤ 3 < 6. E_{s'} has interior:
   a normal v would satisfy v w_u(s') = 0 for all u, and the w_u(s') span S because w_n·n = ρ_n > 0. So Q = H∩B. OK.
 * **4.3 (d = 3)** Trace formula rederived and checked exactly; tr₁ < 0 on E_{±e₁}, tr₁ > 0 on E_{±e₂} (bound ∓159/400), against A(e₁)+A(−e₁) = A(e₂)+A(−e₂). E_{±e_i} is the hull
   of generators over ±e_i because ±e_i is an extreme point of B. OK.
@@ -89,7 +89,9 @@ one F_V, and every point of V then sees X. Correct. (It is a Sierpiński argumen
 
 * Another convex set of visibility across fibres. `search_4b.py` optimises (P, s₀, A) so that every sampled admissible u satisfies (4.b). The best values stay positive:
   0.043 (d=1), 0.021 (d=2, rank 2), 0.012 (d=2, rank 1), for |s₀| ≤ 0.9. Local search, not a proof.
-* `transversal.py` takes the largest W over a chord or disc with A constant and looks for a point of W seeing given test points. Results: see section 9.
+* `transversal.py` takes the largest W over a chord or disc with A constant and looks for a point of W seeing given test points.
+  In the four cases that finished, some test point stays at a positive distance from being seen, at every s on a coarse grid (sampled lower bounds, so only
+  evidence). Two d=2 cases with random A did not finish. In the control runs (points visible by construction) the iteration stops at about 1e-3, not at 0.
 * A point in no convex set of visibility, or two minimal members of one U_x: excluded by section 6 above.
 
 ## 9. Scripts (run with python, numpy, scipy)
@@ -100,9 +102,10 @@ one F_V, and every point of V then sees X. Correct. (It is a Sierpiński argumen
 | `adversarial.py` | Lemmas 1, 2 (optimised), Lemma 3(i) on 20000 random points | 0.04594; 0.00195; defect 8.5e-16 |
 | `search_4b.py` | attack on (4.b) | 0.04312; 0.02092; 0.01183 |
 | `fibre_vs_V.py` | E₀ ≠ cl V₀ | separated |
-| `transversal.py` | attack on Proposition 4 | TRANSVERSAL_RESULT |
+| `transversal.py` | attack on Proposition 4 | lower bounds 0.035, 0.247, 0.163 (d=1) and 0.043 (d=2, A=0); stopped by its 850 s limit before the two d=2 cases with random A |
 
-The first three rows were also run as one file at first; that run hit its time limit in the (4.b) part, which was then rewritten as `search_4b.py`.
+The first version of `adversarial.py` also contained a (4.b) search and hit its time limit there; that part was rewritten as `search_4b.py`, and both files were then run to the end.
+Run `transversal.py` with a limit above 15 minutes to get its last two cases.
 The author's `verify.py` was rerun from a copy: `ALL CHECKS PASSED`. The exact script tests identities at random rational points; the proofs are the hand derivations.
 
 ## 10. Priority search

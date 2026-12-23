@@ -234,3 +234,41 @@ Outputs are in the `.txt` files. Run each with a Python that has numpy and scipy
 * The idea to bifurcate from the ball at an isolated Legendre resonance and to correct by a Newton iteration on analytic strips is that of T. de Groot and L. Price, [*Analytic symmetric floating bodies*](https://hexagonmath.org/2610.00629v1) (AI-assisted preprint, unrefereed). We took from it: the parametrisation of the meridian by chords of constant parameter difference, the passage from Z_l(cos x) to e^{ikx}, the diagonal reduction by inverting T_a−T_{−a}, and the Neumann series against the diagonal. No statement of that paper is used as a black box. Different here: an odd resonance; the even target function E; the kernel of Lemma 4; the freezing of κ instead of excluding parameters during the iteration; Lemmas 2, 7, 8.
 * J. Haddad's a posteriori scheme for the Barker–Larman problem in dimension 4 ([arXiv:2612.32525](https://arxiv.org/abs/2612.32525)) is related but not used.
 * The lead (resonance of degree 3 at t=√(3/5)) is from the scouting list `scout5/TARGETS.md` in this repository.
+
+## Remarks added after the first review
+
+An independent AI referee rederived the arithmetic in full and the identities and estimates of Sections 2–7 by hand,
+and found **no gap** ([report](../ryz19-review/REPORT.md)): Theorem 2 correct; Theorem 1 "correct as far as I can
+determine". This is one reader's check of a small-divisor proof, not a formal verification and not human peer review.
+A second referee on the analytic core was started afterwards.
+
+1. **Repairs (one line each; not carried out in the text above).**
+   - *Lemma 9, the Claim.* The direction ζ_y is a fixed vector, whereas Lemma 7 uses the displacement ψ_yN_τ along
+     the path; at γ_τ the fixed vector has normal component ψ_y + τψ₁ + O(τ²), which gives an extra term τC_hψ₁. Its
+     degree-L coefficient is Z_L(h)[ψ₁]_L = 0 by (R1), so the Claim holds; this sentence should be added.
+   - *Lemma 2(ii).* q depends on the truncation M: fix one M ≥ max(j, 4) when q(ρ_j) and q(D) are compared mod 9.
+     Also q(ρ_j) ≠ 0 is needed only for j ≠ 1.
+2. **Weakest step.** The stability statement (St) and the "admissibility" paragraph of Section 3 assert uniform
+   constants and strip losses for a finite chain of operations without listing it. The referee went through the
+   chain and believes the statement, but it is a sketch: an expert should read it and Proposition 2 before any
+   announcement.
+3. **Points pressed.** The remainder of the linearised operator is O(εk⁻²) (the referee's quadrature: k²‖𝓡‖/η
+   bounded for degrees up to 320, n = 3 and 5; without the q̂ correction it grows like k). The formula for Dκ and
+   the critical coefficient −hZ₃′(h) match independent numerics. b₀ is fixed once: every iterate inverts the same
+   diagonal 𝒟(κ*), and κ(γ) − κ* is a component of F. The measure argument and the Newton exponents are correct,
+   and P does not depend on N. Even degrees are needed in Theorem 2 because E has only three free modes.
+4. **Numerics by the referee** (80-bit floating point; evidence only). n = 3: max|A(h) − A(−h)| falls to 5·10⁻¹⁸ at
+   ε = 0.01 and 2·10⁻¹⁶ at ε = 0.02, with no plateau; n = 5: about 10⁻¹⁵ at ε = 0.01 and 0.03. The odd part of the
+   radial function is about ε. **The author's n = 3, ε = 0.03 example above is poor evidence** (its residual stalls
+   near 2·10⁻¹⁰) and should be replaced by ε = 0.01; at ε = 0.1 the iteration does not converge, which does not
+   conflict with a theorem for small ε. The coordinating session reran the referee's exact arithmetic check and its
+   ε = 0.02 computation.
+5. **An addition.** K_ε and −K_ε are different and A_{−K,ξ}(t) = A_{K,ξ}(−t), so the pair also answers negatively
+   the two-body uniqueness problem (Problem 1.1 of arXiv:2610.10229) in these dimensions. The one-body problem
+   (constant sections imply a ball) is untouched.
+6. **Priority.** No earlier answer to Question 19 was found. Unresolved: a deleted Zenodo record
+   (10.5281/zenodo.24800429, "A simple three-dimensional counterexample to the section-distance question"), removed
+   by the repository; its content is unknown.
+7. **Not checked:** explicit constants or any explicit admissible ε; a numerical solution of the full system with
+   a and κ both prescribed; the original Baker–Wüstholz paper; the preprint the method is adapted from (so the credit
+   statement is unverified); zbMATH; Makai–Martini–Ódor.
