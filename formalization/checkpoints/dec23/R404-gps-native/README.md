@@ -205,6 +205,9 @@ unmarked weighted intensity and vanishing activation rate.
 `GPSPlane.weak_skeleton_slice` gives moving physical one-time weak laws
 along a common rational skeleton limit at every almost-sure continuity
 time, without imposing a Skorokhod topology on the full path space.
+`GPSPlane.physical_subsequential_process` gives one deterministic subsequence for the whole physical rational process and its associated càdlàg state process. All sequences of times approaching any real outside a *single deterministic countable exceptional set* induce weak convergence along this subsequence. It is not a uniqueness or whole-sequence claim and it is not Skorokhod trajectory convergence.
+`GPSPlane.native_state_from_crossings` now matches the verbatim original weak-state signature via the exact native quad encoding and cofinal clock: only positive joint physical crossing probabilities on a dense family are its additional inputs (signature receipt, not a duplicate cold replay).
+`GPSMarks.physical_split_field` disintegrates the actual physical product of triangular site uniforms into its entire critical coloring and an independent uniform mark field; `process_from_split` reconstructs *all signed evaluation times at once*, including the deterministic threshold ties. `physical_spaceTime_poisson` proves a nonasymptotic annealed first-activation Laplace estimate for arbitrary nonlocal critical cutoffs and time-dependent tests on each site. Sites do not acquire independent activations in each time bin. Its absolute error is at most twice the largest activation probability, independent of the number of sites and the mass. `GPSBump.scaled_measure_laplace` transfers an independently changing coefficient under weak convergence of unmarked random finite measures, with no moment requirement.
 
 ## Replay inventory
 
@@ -219,12 +222,15 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSConditionalMarks`
+- `KiwiLean.R404.Dec23GPSContinuityTimes`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
 - `KiwiLean.R404.Dec23GPSFinitePatterns`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
+- `KiwiLean.R404.Dec23GPSFoldedClocks`
 - `KiwiLean.R404.Dec23GPSFourRays`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
+- `KiwiLean.R404.Dec23GPSIndependentPhysicalClocks`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
@@ -235,6 +241,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSPhysicalPivotalLaplace`
 - `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
 - `KiwiLean.R404.Dec23GPSPhysicalSkeleton`
+- `KiwiLean.R404.Dec23GPSPhysicalSpaceTime`
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
 - `KiwiLean.R404.Dec23GPSPositivePatterns`
@@ -245,6 +252,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSQuadParameters`
 - `KiwiLean.R404.Dec23GPSQuadPredecessors`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
+- `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
+- `KiwiLean.R404.Dec23GPSSpaceTimePoisson`
 - `KiwiLean.R404.Dec23GPSUniformClock`
 - `KiwiLean.R404.Dec23GPSUniformMarks`
 - `KiwiLean.R404.Dec23GPSUniformPoisson`
