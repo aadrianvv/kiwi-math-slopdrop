@@ -1541,6 +1541,34 @@
       "object_sha256": "0c4cf98ed40381bd2eb2415048490151d7c578006a49034352b3677dd2490102",
       "log_sha256": "6a65288a8bd16ed581619f87388a345cd181cf7d67de82fa919f1cba3d719cdd",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollCodeView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLPProjection",
+      "source_sha256": "8232f8fefe7c6789d1f5073f77c073f7df460dba39694a7cc9eac629c7f6783a",
+      "object_sha256": "c3d24539448ba81b89201024aeb054b208efef157131490c4ded0dc7655a493a",
+      "log_sha256": "39082ac6e577f715d97bc213f09b632c20c8bfcaf6cde2b3fd0e5a5d99783bd9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_problem_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_order_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_bits_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLPFactsCore",
+      "source_sha256": "daf1ce6b8138383f94edb5fa6e8f37abd5dac538c10fe214cc496ca6137f902a",
+      "object_sha256": "fe1b38daa28ef287afdaecb801120c5df2a8e883e76eb884770245674daeeec3",
+      "log_sha256": "369b993ceb69addc6d0ce42daa23182aa35661a5a4f734f97a4c9d8e0f7dd3be",
+      "audit": "'KiwiLean.R412.BitWork.OriginalLPFacts.from_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.original_view_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalLPFacts",
+      "source_sha256": "26b3336d5c9bbc773328bbdb9c93e17d94b8e48eae5880b59a3dbd1c920addcb",
+      "object_sha256": "bb8771207969c9bbb519b09879064e5219ab65f5c0f9373f5cf8bc358a38b7f4",
+      "log_sha256": "c468cb143dd60a1f094df6fb7915ec3e4ed9388216c119f24dbd1bb670cde1e3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLPFacts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalLPView",
+      "source_sha256": "283ae38d4863d4cbe9117495d77c982bbf7ea49016ddbd184fb7946fc3c12417",
+      "object_sha256": "c12af1d2d95c3c48c0baed29510938c2f645b77cd4866168db3d5c72daf59b7d",
+      "log_sha256": "a85969b75fa9f1c0502f9a478429112d9c373e5766dbe46694abf619ece3f3ef",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLPView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
