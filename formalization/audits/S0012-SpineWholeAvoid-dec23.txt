@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 d0057d4e10f6612077ea69be9ed8d3129ac1500c3bea2f6c83790cdb6e8e8b50
+object SHA256 74f565cedfd8fec7784e518c83a57b7172bc03fcf6c147879f15864ef0fbf751
+'KiwiLean.S0012.offsetCount_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.whole_avoid_union' depends on axioms: [propext, Classical.choice, Quot.sound]

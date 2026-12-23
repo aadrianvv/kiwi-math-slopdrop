@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 3a7f4911b6027c7673db3e4c32582af6c2e555a38e291d7182051a494b5aa54a
+object SHA256 9a9b4cfd670eadf4b28ea7163d72c4445b5a0d7c8ccd727d7bade39ffb967d53
+'KiwiLean.S0012.dimension_drop_of_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]

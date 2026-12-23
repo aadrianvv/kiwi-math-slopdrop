@@ -1,0 +1,10 @@
+Strict exit 0.
+source SHA256 3dbce4a826735d2525054bd8f942bce7df1257f8ec37d51b6bc387f289703f4a
+object SHA256 b4cc721e9e2c23a48922224fa02a6d23c912d8d7d3f97fd615af377b6a94a7c7
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'KiwiLean.S0012.ae_smallW_cover_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
