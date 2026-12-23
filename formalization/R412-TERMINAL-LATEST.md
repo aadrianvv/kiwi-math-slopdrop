@@ -1,11 +1,12 @@
-# R412 terminal measurement checkpoint (2026-12-23 09:18 UTC)
+# R412 terminal measurement checkpoint (2026-12-23 09:26 UTC)
 
-Partial, no ranked completion badge. Exact native Lean source/object SHA-256 and elapsed seconds from strict replay. Actual chart candidate returned-word width and gate work; actual fixed arithmetic constants, variable numeric header depth, explicit formula and bit-work bound. The remaining typed carrier/display/raw solver joins are work in progress.
+Partial, no ranked completion badge. Exact native Lean source/object SHA-256 and elapsed seconds from strict replay. Includes exact original carrier display/order/render/verification invariance and actual sealed chart dictionary bound + exact width-scale work. Physical raw input and final all-field join still pending.
 
 | Module | Source | Object | Seconds |
 |---|---|---|---|
-| SearchTerminalChartCandidateCost | 5431f5f191de3c389909cae35c420cf55de3cfda655a4217e413c5184e5cc2a0 | f62ee11efb63c887e15c04b11b0429b7e8d2ea2037b8ed7fd698326bac93d711 | 3.286 |
-| SearchTerminalConstantCost | ffeeaaf1c288417490e25b5d15b79e08f8743b7969e8e4c29d5a2f2d6f0a53c9 | 7bcfe60dd96786d9cbafd1baa24a0c2c2c5540236e0e2d774f263a54b4a54a9f | 3.129 |
-| SearchTerminalConstantExpressions | 0a293dc25c87e3f39b314ac1d5059c93e9917d46628ad27e9811dbd8ac5f02c3 | 3217395f6525c99d67294ca596c492f19e2802fa26bc66e1e523291203d16f41 | 8.125 |
-| SearchTerminalSizeCost | 4c1c57c547b80a705e5709e7211eb565dee13659b106ca8d50d7fe3d87525d41 | 61475134ced48c3e3b8b5fff11827a51e9d9453e1e4d1726c78f977554605641 | 3.136 |
-| SearchTerminalConstantBudget | 1d487b95ed32b93674e5cefb01bb183275e45d250c7e70a6cf5d3fef5821ff3f | 5b45d8a1c26c84da5d71bb940f0db602b704346488f6925c78231ec3a0dcb727 | 3.142 |
+| SearchTerminalCarrierDisplay | a2eaa01bfbf4da85962dea0e86c7acd34ee3707cdcd653f6f7adda4aac539d2f | bb765165598f728ebd9c0e785bdd038a478ca6734d656e9653ad73b7f8a4b382 | 6.161 |
+| SearchTerminalCarrierLane | 2db09e705857756febb8e711f5a99835e051ab2bac190f5b3095b1b0957a2147 | fdf884bb075b56b03e7d60aa703164fda8a7837b8a9ef1be1094a8930e995c4c | 2.988 |
+| SearchTerminalCarrierRender | 8acd94f496637a7d3b3d3835386a2a7fa7bdb5b9b7e0e00b232391e676f02d22 | dcdfdfb5cc53fcef14faae972dead5593efb9ef9839cdd8633b436fa86570bc9 | 2.343 |
+| SearchTerminalCarrierEnd | dc40c379dab722c343fe3298e9c3b83b26b9bca2f0f16cc63274525acedf7a53 | 24f75005bf21a4eec833fdd4a4c03ab5e53e9bf19f0c8c3ae4a7c17ba340617b | 3.227 |
+| SearchTerminalFrozenChartCharges | 49a201917c6040f2dc6f47a9cbde3b69d46cb3829242e3aac2dc38f4573e23db | a2ec205ffc818be59f1fddc9b373d196aab55ee0d72aa92a192d07d295432c08 | 4.125 |
+| SearchTerminalOrderScaleCost | f6c44860038ccb1b1df00308f760701af563735a2131ba854bcdad979c68111e | 75a54b45f6a16e30feec330bd738091a7bc3d0a3d53681e4bb62bc91524bd363 | 5.038 |
