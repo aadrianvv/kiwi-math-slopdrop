@@ -23,29 +23,26 @@ noncomputable section
 
 variable {d : ℕ}
 
-/-- **Lassak's simplex-cycle inequality.** Let `K = {x | N x ≤ 1}` be the unit ball of
-a gauge `N` on `ℝ^d` (`0 ∈ int K`, positive homogeneity), and let `M` be any upper bound
-for the `d`-volumes of the simplices contained in `K`. For the cyclically ordered vertices
-`v` of any nondegenerate `d`-simplex with normed cyclic edge lengths `ℓ i = N (v_{i+1} - v_i)`,
-`(∑ i, ℓ i)^d ≥ (d+1)^{d+1} vol(S)/M`, equivalently
-`∑ i, ℓ i ≥ (d+1)^{(d+1)/d} (vol(S)/M)^{1/d}`. -/
-theorem lassak_simplex_cycle
+/-- **Lassak's simplex-cycle inequality.** For a convex body `K = {x | N x ≤ 1}` with
+gauge `N` in `ℝ^d` and any upper bound `M` for the `d`-volumes of its simplices, the normed
+cyclic edge lengths of any nondegenerate `d`-simplex `S` satisfy
+`(d+1)^(d+1) vol(S)/M ≤ (∑ i, ℓ i)^d`. -/
+theorem lassak_simplex_cycle_pos
     (hd : 0 < d)
     (N : Pt d → ℝ)
     (_hN0 : N 0 = 0)
-    (hNpos : ∀ x, x ≠ 0 → 0 < N x)
+    (_hNpos : ∀ x, x ≠ 0 → 0 < N x)
     (hNsmul : ∀ (t : ℝ), 0 ≤ t → ∀ x, N (t • x) = t * N x)
     (_hNconv : Convex ℝ {x : Pt d | N x ≤ 1})
     (v : Fin (d+1) → Pt d)
-    (hnd : (Matrix.of fun (r : Fin d) (c : Fin d) => v (Fin.succ c) r - v 0 r).det ≠ 0)
+    (hpos : ∀ i, 0 < N (edgeOf v i))
     (M : ℝ) (hMpos : 0 < M)
     (hM : ∀ w : Fin (d+1) → Pt d, (∀ i, N (w i) ≤ 1) → simplexVolume w ≤ M) :
     ((d:ℝ)+1) ^ (d+1) * simplexVolume v / M ≤ (∑ i, N (edgeOf v i)) ^ d := by
   classical
   set ℓ : Fin (d+1) → ℝ := fun i => N (edgeOf v i) with hℓdef
   set u : Fin (d+1) → Pt d := fun i => (ℓ i)⁻¹ • edgeOf v i with hudef
-  have hℓ : ∀ i, 0 < ℓ i := fun i =>
-    hNpos _ (edgeOf_ne_zero hd v hnd i)
+  have hℓ : ∀ i, 0 < ℓ i := hpos
   have huK : ∀ i, N (u i) ≤ 1 := by
     intro i
     have h1 : N (u i) = 1 := by
@@ -116,6 +113,21 @@ theorem lassak_simplex_cycle
     _ = (∑ i, ℓ i) ^ d := by field_simp
 
 
+theorem lassak_simplex_cycle
+    (hd : 0 < d)
+    (N : Pt d → ℝ)
+    (_hN0 : N 0 = 0)
+    (hNpos : ∀ x, x ≠ 0 → 0 < N x)
+    (hNsmul : ∀ (t : ℝ), 0 ≤ t → ∀ x, N (t • x) = t * N x)
+    (_hNconv : Convex ℝ {x : Pt d | N x ≤ 1})
+    (v : Fin (d+1) → Pt d)
+    (hnd : (Matrix.of fun (r : Fin d) (c : Fin d) => v (Fin.succ c) r - v 0 r).det ≠ 0)
+    (M : ℝ) (hMpos : 0 < M)
+    (hM : ∀ w : Fin (d+1) → Pt d, (∀ i, N (w i) ≤ 1) → simplexVolume w ≤ M) :
+    ((d:ℝ)+1) ^ (d+1) * simplexVolume v / M ≤ (∑ i, N (edgeOf v i)) ^ d :=
+  lassak_simplex_cycle_pos hd N _hN0 hNpos hNsmul _hNconv v
+    (fun i => hNpos _ (edgeOf_ne_zero hd v hnd i)) M hMpos hM
+
 /-- The ranked root form of Lassak's simplex-cycle inequality:
 `∑ i, ℓ i ≥ (d+1)^{(d+1)/d} (vol(S)/M)^{1/d}`. -/
 theorem lassak_simplex_cycle_rpow
@@ -175,3 +187,7 @@ theorem triangle_perimeter_ge_three_sqrt_three
 
 end
 end KiwiLean.S0141
+
+#print axioms KiwiLean.S0141.lassak_simplex_cycle
+#print axioms KiwiLean.S0141.lassak_simplex_cycle_rpow
+#print axioms KiwiLean.S0141.triangle_perimeter_ge_three_sqrt_three

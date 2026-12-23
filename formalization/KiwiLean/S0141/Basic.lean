@@ -29,7 +29,7 @@ def edgeVolume (e : Fin (d+1) → Pt d) : ℝ :=
 def simplexVolume (v : Fin (d+1) → Pt d) : ℝ :=
   |(Matrix.of fun (r : Fin d) (c : Fin d) => v (Fin.succ c) r - v 0 r).det| /
     (d.factorial : ℝ)
-def edgeOf (v : Fin (d+1) → Pt d) (i : Fin (d+1)) : Pt d :=
+def edgeOf {α : Type*} [Sub α] (v : Fin (d+1) → α) (i : Fin (d+1)) : α :=
   v (finRotate (d+1) i) - v i
 
 theorem sum_edgeOf (v : Fin (d+1) → Pt d) : ∑ i, edgeOf v i = 0 := by
@@ -85,3 +85,6 @@ lemma edgeOf_ne_zero (hd : 0 < d) (v : Fin (d+1) → Pt d)
 
 end
 end KiwiLean.S0141
+
+#print axioms KiwiLean.S0141.edgeOf_ne_zero
+#print axioms KiwiLean.S0141.sum_edgeOf

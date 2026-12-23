@@ -250,3 +250,7 @@ theorem simplexVolume_eq_edgeVolume (v : Fin (d+1) → Pt d) :
 
 end
 end KiwiLean.S0141
+
+#print axioms KiwiLean.S0141.simplexVolume_normalized
+#print axioms KiwiLean.S0141.simplexVolume_eq_edgeVolume
+#print axioms KiwiLean.S0141.edgeOf_ne_zero
