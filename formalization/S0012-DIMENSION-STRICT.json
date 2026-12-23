@@ -1,5 +1,5 @@
 {
-  "status": "partial; exact ray metric and true Hausdorff cover/lower-mass bridge, not full theorem",
+  "status": "partial; exact ray metric and true Hausdorff cover/lower-mass bridge, deterministic last step of strict drop. Not full GW theorem.",
   "modules": [
     {
       "path": "KiwiLean/S0012/BoundaryMetric.lean",
@@ -18,6 +18,24 @@
       "source_sha256": "8e6e7fb7d8a83687a354751fc005f3bb0f41485b2b0196281fbff144f6675b11",
       "object_sha256": "6fba0250e11d7b49b218c2edb2dfe1579c6937c807404719601fb9b7fc5892e5",
       "axiom_audit": "'KiwiLean.S0012.raySet_exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.mass_distribution_on_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_dim_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/DimensionLocal.lean",
+      "source_sha256": "27f9f63e629873353a3e166971717dd6abec9959c5597c07a251105e7d9da978",
+      "object_sha256": "dea842853cb5650930826858803bf05595fead3c0d9813f0ba911129e856ea3a",
+      "axiom_audit": "'KiwiLean.S0012.measurable_mass_sublevel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.eventual_mass_dim_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/AffinityFinite.lean",
+      "source_sha256": "fe4a7efc418d671763484ec94e58dad93654cec9a8fb7c881944d0a9818fe776",
+      "object_sha256": "195d2352072c1374b89ed1314ccc8ae9916debbfb8aeef05ddee647ee7176c1d",
+      "axiom_audit": "'KiwiLean.S0012.lowMass_le_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "KiwiLean/S0012/DimensionAffinity.lean",
+      "source_sha256": "d23ad7a8ba46aca8c8caac051a34a310bb15d2f4f7fbd86bfb7854041acc4161",
+      "object_sha256": "d0cf756e80a2bdc6215b43a2db124d6938e73dae9c9fb2f52f2d58cdc34a3696",
+      "axiom_audit": "'KiwiLean.S0012.lowMass_le_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_cover_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.full_mass_dim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ]
 }
