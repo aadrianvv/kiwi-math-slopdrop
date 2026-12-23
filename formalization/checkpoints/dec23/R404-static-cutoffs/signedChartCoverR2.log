@@ -1,0 +1,5 @@
+'KiwiLean.R404.SquareDuality.Banks.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.SquareDuality.closed_color_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.SquareDuality.closed_square_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.SquareDuality.chart_closed_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.SquareDuality.transverse_paths' depends on axioms: [propext, Classical.choice, Quot.sound]

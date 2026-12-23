@@ -1,0 +1,10 @@
+'KiwiLean.R404.Triangular.GPSPlane.measurable_snapshotCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.snapshot_full_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.snapshot_one_time_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.snapshot_joint_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.signed_joint_limit_of_fixed_cutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.fixed_cutoffs_give_signed_marginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
