@@ -32,10 +32,10 @@ def quadTopology : ShortcutQuadTopology State where
 
 def nativeEncoding : ShortcutCompactQuadStateEncoding quadTopology where
   encode R w := if h : 0 < R then encode R h w else encode 1 zero_lt_one w
-  measurable R rp := by simpa only [dif_pos rp] using (continuous_encode R rp).measurable
+  measurable R rp := by simpa only [dite_eq_left rp] using (continuous_encode R rp).measurable
   realizes R rp w := by
     intro q
-    simp only [dif_pos rp]
+    simp only [dite_eq_left rp]
     exact (encode_exact R rp w (fromNative q)).trans (crossed_exact q (openEquilateralTiles R w))
 
 #print axioms geom_exact

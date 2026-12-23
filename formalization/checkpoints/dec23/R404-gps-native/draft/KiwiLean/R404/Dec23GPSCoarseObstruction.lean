@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec23GPSCofinalTrajectory
+import KiwiLean.R404.Dec23GPSNativeEncoding
 import KiwiLean.R404.TriangularGPSWeakTrajectory
 import KiwiLean.R404.TriangularClockSquare
 
@@ -60,8 +61,38 @@ theorem shortcutColorProbe_compact_iff (R : ℝ) (hR : 0 < R) (z : Site) (ω : C
     have ub := shortcutColorProbe_rectangle_subset_ball R hR z hu'.1
     obtain ⟨y,hy,ht⟩ := mem_iUnion₂.mp hu'.2
     by_contra H
-    apply not_mem_other_equilateralVoronoiTile_of_probe_ball hR (fun e => H (e.symm ▸ hy)) ub ht
-  · exact fun col => ((shortcutColorProbe_crossed_iff R hR z ω).2 col).crossedByCompact
+    have hzy : z ≠ y := by
+      intro eq
+      subst y
+      exact H hy
+    exact not_mem_other_equilateralVoronoiTile_of_probe_ball hR hzy ub ht
+  · intro col
+    let Q := shortcutColorProbe R hR z
+    let q := GPSPlane.fromNative Q
+    have coe : (GPSQuad.rectK q : Set PhysicalPlane) =
+        Set.range (fun p : GPSQuad.Horiz × GPSQuad.Vert => GPSQuad.pt q p.1 p.2) := by
+      simp only [GPSQuad.rectK,TopologicalSpace.Compacts.coe_map,TopologicalSpace.Compacts.coe_top,Set.image_univ]
+    have cont : Continuous (fun p : GPSQuad.Horiz × GPSQuad.Vert => GPSQuad.pt q p.1 p.2) :=
+      GPSQuad.continuous_pt.comp (continuous_const.prodMk
+        ((continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)))
+    have eqR : (GPSQuad.rectK q : Set PhysicalPlane) = Q.rectangle := GPSQuad.coe_rectK q
+    refine ⟨Q.rectangle,eqR ▸ (GPSQuad.rectK q).isCompact,?_,?_,?_,?_⟩
+    · have : PreconnectedSpace GPSQuad.Horiz := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
+      have : PreconnectedSpace GPSQuad.Vert := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
+      rw [← eqR,coe]; exact isPreconnected_range cont
+    · intro u hu
+      exact ⟨hu,mem_iUnion₂.mpr ⟨z,col,half_mesh_closedBall_subset_equilateralVoronoiTile hR z
+        (Metric.ball_subset_closedBall (shortcutColorProbe_rectangle_subset_ball R hR z hu))⟩⟩
+    · refine ⟨Q.chart.symm (Q.left,0),?_,?_⟩
+      · change Q.left ≤ (Q.chart (Q.chart.symm _)).1 ∧ _ ∧ _
+        simp [Q.left_lt_right.le,Q.width_pos.le]
+      · change (Q.chart (Q.chart.symm (Q.left,0))).1 = Q.left ∧ |(Q.chart (Q.chart.symm (Q.left,0))).2| ≤ Q.halfWidth
+        simp [Q.width_pos.le]
+    · refine ⟨Q.chart.symm (Q.right,0),?_,?_⟩
+      · change Q.left ≤ (Q.chart (Q.chart.symm _)).1 ∧ _ ∧ _
+        simp [Q.left_lt_right.le,Q.width_pos.le]
+      · change (Q.chart (Q.chart.symm (Q.right,0))).1 = Q.right ∧ |(Q.chart (Q.chart.symm (Q.right,0))).2| ≤ Q.halfWidth
+        simp [Q.width_pos.le]
 
 theorem ShortcutCompactQuadStateEncoding.probe_mass {S : Type*}
     [PseudoMetricSpace S] [MeasurableSpace S] [OpensMeasurableSpace S]

@@ -136,6 +136,37 @@ actual continuous encoding of infinite Boolean configurations and have
 their exact compact crossing set as state. The planar specialization uses
 the original Euclidean triangular Voronoi formula, including closed edges.
 
+The physical specialization, including the calibrated law on actual
+càdlàg paths, is now verified in the unchanged shared source tree.
+The entire adapter proofs `GPSPlane.nativeEncoding` and
+`GPSCofinalTrajectoryInput.to_weakStateLimit` also pass against a
+separate replay of the exact incumbent definitions. The latter is not
+a fresh recompile of all incidental conformal dependencies in the
+original import graph.
+
+The obsolete all-mesh contract is now explicitly refuted in the isolated
+canonical-name replay, not merely diagnosed informally: the literal 1/10
+square clock is zero, the compact-crossing microscopic probe has marginal
+exactly its bias for every faithful encoding, and the original trajectory
+hypothesis would identify the 1/4 and the 3/4 marginals. The cofinal
+replacement checked above restores the actual asymptotic role.
+
+A distinct native result proves that finitely many strictly guarded quad
+pairs, drawn from an arbitrary fixed dense family, detect all pairs of
+states outside any prescribed open neighborhood of the diagonal. Thus a
+finite set of literal measurable crossing bits controls the metric even
+when their individual indicators are not continuous. A finite-pattern
+probability law suffices to construct the weak limit through finite-valued
+deterministic approximations.
+
+The full two-time law on the whole countable lattice is now identified:
+the joint initial critical field and the positive-time configuration in the
+original marked coupling have the same law as the initial site field and
+its coordinatewise union with a wholly independent Bernoulli activation
+field of bias 1-exp(-rT). Consequently nonlocal pivotal eligibility
+measurable with respect to the whole critical configuration can be used
+without conditioning on a single null configuration.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -146,15 +177,20 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSCalibration`
 - `KiwiLean.R404.Dec23GPSClosedCrossings`
 - `KiwiLean.R404.Dec23GPSCofinalCutoffs`
+- `KiwiLean.R404.Dec23GPSConditionalMarks`
 - `KiwiLean.R404.Dec23GPSContinuumStrip`
+- `KiwiLean.R404.Dec23GPSFinitePatterns`
+- `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFourRays`
 - `KiwiLean.R404.Dec23GPSHereditaryMetric`
 - `KiwiLean.R404.Dec23GPSHereditaryState`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSPhysicalQuadEncoding`
 - `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
+- `KiwiLean.R404.Dec23GPSProductLayers`
 - `KiwiLean.R404.Dec23GPSQuadColoredState`
 - `KiwiLean.R404.Dec23GPSQuadComparison`
 - `KiwiLean.R404.Dec23GPSQuadParameters`

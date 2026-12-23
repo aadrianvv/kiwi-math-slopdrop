@@ -79,6 +79,19 @@
       "axiom_output": "'KiwiLean.R404.Triangular.GPSMarks.signedLogTime_rawBias' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSMarks.approaching_neBot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSMarks.exists_physical_state_laws' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
     },
     {
+      "source": "7024da7c8ba2a9babd92995030a9da5bc8745187cb69e68f5b5ec11a2554b945",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSActivatedClocks": "6d58bff754e194a4076279961ffa853793a6bd92e5cff1382e27f17b6b69d809",
+        "KiwiLean.R404.Dec23GPSProductLayers": "e42ad5715aed3d4132477d9aa1277d37d47ff4a429568677847beb9c1ec5c2ad"
+      },
+      "object": "42c9dac284e61b868d0c0dc4c687224a1911349c49c56c0cbddd6d3e3ac36bc1",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSConditionalMarks",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSMarks.joint_critical_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSMarks.physical_joint_critical_step' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
       "source": "12529cde5918da0fb5ae274a55c8e210af1fa37150d8bc29dfe01c37776e0546",
       "dependencies": {},
       "object": "32eec5cccacac0ff685e5916c5aced0f4e595e52e243c25d27d0768ed04533f1",
@@ -87,6 +100,30 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "module": "KiwiLean.R404.Dec23GPSContinuumStrip",
       "axiom_output": "'KiwiLean.R404.GPSContinuum.clopen_separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSContinuum.strip_component' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "f9a3bdd098fb7fcba63a8ede0b51838844f43d3c175f9732669734e4f146586a",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSLimitFromCutoffs": "9b62cd490d932670066a717dfb58fe83baf547e90933b7854ba53ab4192698bb"
+      },
+      "object": "441f2c3dd207fa203053e86b9b7976af823ae48fef29791478da195e05b73466",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSFinitePatterns",
+      "axiom_output": "'KiwiLean.R404.GPSCutoff.weak_law_of_finite_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "0fd74865b20862f2b58d216c9a38acca55d403d9122339274c48238713a04291",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSHereditaryMetric": "6d8d5436f0cfbafc9cdefcbfb954696be191a136adf20eb957252069bfb2e752"
+      },
+      "object": "3eb0bd933f64ef71a0af82a9a833f9fb3940fa0c588f91acf8118dbd359756ee",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSFiniteQuadGuards",
+      "axiom_output": "'KiwiLean.R404.GPSHereditary.finite_guard_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSHereditary.finite_reads_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "source": "71566c9d180f1f3edeabfb5c419dfdd6c4b60b05f8b3896eaa8384c5cbd426cd",
@@ -158,6 +195,20 @@
       "axiom_output": "'KiwiLean.R404.CofinalJ1.GPSCofinalTrajectoryInput.to_weakStateLimit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
     },
     {
+      "source": "c554c8f97abf6dcf7c7560cd234b9684856ecdc6a7044e50cba086bdebef85dc",
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSQuadTiling": "a55148a17ba49d904e9e98ee2ee779c9687553bcd195e745a73f95c17d88ee65",
+        "KiwiLean.R404.Dec23GPSMarkedPathLaw": "6eaa1de109ca02432dc8121f00f677aa25aa77d2789d16231a8d5d9dab6c0c14",
+        "KiwiLean.R404.TriangularEuclideanDisk": "b45a6f41b0ecc6ac9cfb981bbad1195471e068536856e5463bbe38ee56c15cc0"
+      },
+      "object": "e6cbf6ef89486a4d97649b97724341845d92dcb394cf29db7d3bee5b09746985",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSPhysicalQuadEncoding",
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSPlane.exact_local_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.encode_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.physical_encoded_marked_path_slice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
       "source": "7e11dd2be563b827b980316d997d1a7a82f8a51b7c494a9fbd456c8655eb895e",
       "dependencies": {
         "KiwiLean.R404.Dec23GPSPoissonCutoff": "44fc84f7cb1d5300ae1fe18bd41eee9178d1e3154d0a800d2ee035ac7a092e80"
@@ -178,6 +229,16 @@
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "module": "KiwiLean.R404.Dec23GPSPoissonCutoff",
       "axiom_output": "'KiwiLean.R404.GPSPoisson.log_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSPoisson.tendsto_laplace_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "180cc4dc596e734865c0aabfe6e36937de7ff2770e45a76b4f200ff4d6a7d620",
+      "dependencies": {},
+      "object": "e42ad5715aed3d4132477d9aa1277d37d47ff4a429568677847beb9c1ec5c2ad",
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "module": "KiwiLean.R404.Dec23GPSProductLayers",
+      "axiom_output": "'KiwiLean.R404.GPSLayers.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSLayers.zip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
     {
       "source": "399b11d87cf945186fb2ff31aca310c6a0bd777b46227908d9b2dd3195daa5f1",
@@ -340,6 +401,73 @@
       "elapsed": 3.321033256004739,
       "axiom_output": "'KiwiLean.R404.Triangular.Clock.fourArm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.Clock.fourArm_eventually_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.Clock.fourArm_small_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "strict_in": "private canonical-name clock dependency split"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23GPSNativeSignature",
+      "source": "3019bfc0796bf7f40910132efcf28307ba795b1cb0cbae127a8dae6988d8a350",
+      "deps": {
+        "KiwiLean.R404.Dec23GPSPhysicalQuadEncoding": "e6cbf6ef89486a4d97649b97724341845d92dcb394cf29db7d3bee5b09746985",
+        "KiwiLean.R404.Dec23GPSCofinalCutoffs": "c3070203d9c29dd82e6f447f8715c783d6f5e3e350e27c02a0c37d4cc5c7b299"
+      },
+      "object": "ca5150f6222e5ede98d1a3b8a0eb8b99e8258a366480ed6d681b8f1e271d5f9c",
+      "strict": true,
+      "elapsed": 3.492996008004411,
+      "axiom_output": "",
+      "strict_in": "verbatim incumbent interface signature split"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23GPSNativeEncoding",
+      "source": "043019c81f77ad78840255b8e5b48ddfe7644e9c15c3a1d05ec7d187bde30afa",
+      "deps": {
+        "KiwiLean.R404.Dec23GPSPhysicalQuadEncoding": "e6cbf6ef89486a4d97649b97724341845d92dcb394cf29db7d3bee5b09746985",
+        "KiwiLean.R404.Dec23GPSNativeSignature": "ca5150f6222e5ede98d1a3b8a0eb8b99e8258a366480ed6d681b8f1e271d5f9c"
+      },
+      "object": "7f19d70b760e388c88171d0fa54c6a687c984972f8497814172492bc636e1dde",
+      "strict": true,
+      "elapsed": 3.603347937001672,
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSPlane.geom_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.quadTopology' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.nativeEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "strict_in": "verbatim incumbent interface signature split"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23GPSCofinalTrajectory",
+      "source": "67f885ffc26b3c54d3807ac98cef92f9a1b5d42f9fa39767dbcbd4680ed241c2",
+      "deps": {
+        "KiwiLean.R404.Dec23GPSMovingTime": "d422932f3c67b6b51c31e812495b120e42dff8ad457249022fcc567a8bf6dc9c",
+        "KiwiLean.R404.Dec23GPSCalibration": "17de0cf896ed04d5858166db6a8981a267d380e5125a483f0ba69643fa705e1f",
+        "KiwiLean.R404.Dec23GPSNativeSignature": "ca5150f6222e5ede98d1a3b8a0eb8b99e8258a366480ed6d681b8f1e271d5f9c"
+      },
+      "object": "439c735469931a5119aac0b724568ab309e6839ffd45ad1344b96cb2e383bbf8",
+      "strict": true,
+      "elapsed": 3.9388871120027034,
+      "axiom_output": "'KiwiLean.R404.Triangular.GPSCofinalTrajectoryInput.to_weakStateLimit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.physical_mark_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.gpsFourArmClock_eventually_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "strict_in": "verbatim incumbent interface signature split"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23GPSProbeSignature",
+      "source": "8d32dabb47b43770bd7a9880602ecf6f3554d049484c590d322af1bd4ef5dfb5",
+      "deps": {
+        "KiwiLean.R404.Dec23GPSNativeSignature": "ca5150f6222e5ede98d1a3b8a0eb8b99e8258a366480ed6d681b8f1e271d5f9c",
+        "KiwiLean.R404.Dec23GPSPositiveClock": "0f68f694862ff452985e9c95bb6eaf7cbba8a0e27d5549798c5809474e030a38"
+      },
+      "object": "2dbcbfda066a01cf3bf2a202872ab2e669a6f815e6cfa617d2ee25e2bfdea533",
+      "strict": true,
+      "elapsed": 5.17631825600256,
+      "axiom_output": "",
+      "strict_in": "verbatim incumbent interface signature split"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23GPSCoarseObstruction",
+      "source": "df055c1b71bd0bf878cc373162be6a7638e0a29f5c9161c297422048fd4464db",
+      "deps": {
+        "KiwiLean.R404.Dec23GPSCofinalTrajectory": "439c735469931a5119aac0b724568ab309e6839ffd45ad1344b96cb2e383bbf8",
+        "KiwiLean.R404.Dec23GPSNativeEncoding": "7f19d70b760e388c88171d0fa54c6a687c984972f8497814172492bc636e1dde",
+        "KiwiLean.R404.Dec23GPSProbeSignature": "2dbcbfda066a01cf3bf2a202872ab2e669a6f815e6cfa617d2ee25e2bfdea533"
+      },
+      "object": "b5a8dc7ef48c7f7b701129f2b39d50b58c4bfa5d4552dfa0fc800d281581ed9a",
+      "strict": true,
+      "elapsed": 5.39349502499681,
+      "axiom_output": "'KiwiLean.R404.Triangular.all_mesh_forces_bias_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.Clock.fourArm_zero_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.ShortcutCompactQuadStateEncoding.probe_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.no_all_mesh_GPS_input' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "strict_in": "verbatim incumbent interface signature split"
     }
   ],
   "refactor_identity": {

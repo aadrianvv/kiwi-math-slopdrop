@@ -1,0 +1,48 @@
+[
+  {
+    "source": "KiwiLean/R404/TriangularGPSWeakTrajectory.lean",
+    "sourceSHA": "e060aefeb1730390649e0df446431459226c9e1968c6b9441f7bf1336c35849f",
+    "bytesFrom": 533,
+    "length": 58,
+    "sha": "39b499f5d134dacc611f5985f8a24960f8f58b2a41d4f23c303c03813b093e64",
+    "header": "abbrev GPSClockWindow (\u03c4 : \u211d) := Set.Icc (\u03c4-1) (\u03c4+1)"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularGPSWeakTrajectory.lean",
+    "sourceSHA": "e060aefeb1730390649e0df446431459226c9e1968c6b9441f7bf1336c35849f",
+    "bytesFrom": 2808,
+    "length": 1511,
+    "sha": "76e5ba75119d9de100e0d196d8df0cf633114956e0be0d3c5db1fd2a800ba1f5",
+    "header": "structure GPSWeakTrajectoryInput {State Traj : Type*}"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularEuclideanArmConditioning.lean",
+    "sourceSHA": "29b357d5dea5a9a16c1349dae1b3293803c04c50de2c7b46382ef59f69ddb5a0",
+    "bytesFrom": 549,
+    "length": 545,
+    "sha": "88c16a3635c7b817d2c38945ccf2ff72f80ddf07c3aaac94da1c041394938450",
+    "header": "theorem equilateral_sub_eq (x y : Site) : equilateral (x-y) = equilateral x - equilateral y := by"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutVoronoiPaths.lean",
+    "sourceSHA": "688ae7935ae65379b80857cbc8ca202239e9de77fde728fb48ddc08b6a59432a",
+    "bytesFrom": 1021,
+    "length": 1601,
+    "sha": "f376133b735f424ed35e589224cf334e4061fe461b62a481b66cecafce19aa61",
+    "header": "theorem euclideanRadius_ge_one_of_ne_zero {x : Site} (hx : x \u2260 0) : 1 \u2264 euclideanRadius x := by"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutQuadDecoder.lean",
+    "sourceSHA": "6f8d7e467d86303c004deca0246a6a957dc5c439593e05556c1206367adfb69b",
+    "bytesFrom": 461,
+    "length": 2443,
+    "sha": "29bbba4698a2fbaa5bf42654bef69a13c7921f068bb6881c1aa9e59a7d350790",
+    "header": "def shortcutCartesianChart (c : PhysicalPlane) : PhysicalPlane \u2243\u209c \u211d \u00d7 \u211d where"
+  },
+  {
+    "adapter": "Dec23GPSCoarseObstruction",
+    "original": "b66646439e099ff34ca5008ce7a2061b25b4d7729ad69356118a70fca5a5cd14",
+    "splitSource": "df055c1b71bd0bf878cc373162be6a7638e0a29f5c9161c297422048fd4464db",
+    "identicalEntireNonimportBody": "10a4f934e24c278e598b379d8fa2d4daa3471f631c60b673f5e97ac30bfeebf8"
+  }
+]

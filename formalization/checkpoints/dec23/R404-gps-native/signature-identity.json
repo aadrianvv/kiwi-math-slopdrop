@@ -89,9 +89,9 @@
   },
   {
     "adapter": "Dec23GPSNativeEncoding",
-    "original": "6e49df87bd9b0e88ae2a82182bd578627ab36d60a7507ad295d0daa7ca4680e4",
-    "splitSource": "d1c9f6a47261acf2e580d9c62772218fa3de1ae27059de9c6240c10daeb5442d",
-    "identicalEntireNonimportBody": "610607b3ef6a494bbd1f0a0b0592a9436de92140b39744ecd7b7b09e2e905b13"
+    "original": "814f644dd6a11b988cb51561b4e9abf22c5f405121d9324ecc4436d48f94abbf",
+    "splitSource": "043019c81f77ad78840255b8e5b48ddfe7644e9c15c3a1d05ec7d187bde30afa",
+    "identicalEntireNonimportBody": "7ca574ed05a0f6d9155d899cd17e4e3373ff97e8e616c7f1a98e6e913fc95c62"
   },
   {
     "adapter": "Dec23GPSCofinalTrajectory",
