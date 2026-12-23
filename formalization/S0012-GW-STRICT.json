@@ -316,6 +316,34 @@
       "object_sha256": "c8965c020f3dfe052499efc331e267e44bed4b8ef3c1fab98f9554c2ebf31d18",
       "log_sha256": "be244943db9b42775ebb4dc0429ae59309d98e0c87ed834cb775b046d8b1bbb4",
       "audit": "'KiwiLean.S0012.limitUniform_cone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.descendant_generation_proportion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/PopulationChildren",
+      "source_sha256": "6b4b921d07ffd2a6c477e63ff75603a48dc3e75342a050733c074b6dc94f8c6e",
+      "object_sha256": "b620020aef4723e48d965e0549c39febc28fe1a085b7b0ddcbfb45a6888bc1c7",
+      "log_sha256": "2b27b59688dd4debbb6eed953841ef0be811726078d571d65820604045c8f46e",
+      "audit": "'KiwiLean.S0012.gather_all_population_limits' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/NormalizedUniform",
+      "source_sha256": "dd37f9926a972d7cda53a60b6c2eab9768e8b4b0a31686138a6a3a500428f3cc",
+      "object_sha256": "221800f5e3cc23cc58b79851ae3d73a79938512a82976457709b5a61e552e1e1",
+      "log_sha256": "e51c6d5d7d50f5ba4184ab7a623848483c55e66232ea9e96b2199bfe9d6efbf3",
+      "audit": "'KiwiLean.S0012.normalized_population_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.actual_uniform_cones' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.heavy_population_law' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/FlowConsistency",
+      "source_sha256": "a1a85a008e109c018680b0f9b53fc5a75aec041cb43ccfa3453151ab48142e4c",
+      "object_sha256": "ad6ccc60aa1040c8559696c4bf0e5dbaee1d2f236366847fa4fc0f6c8b3dae62",
+      "log_sha256": "f0a8de180c8c19d9ce9bc02a8d7a5d76fd93aa8f432fa88058eba8d3af8d7241",
+      "audit": "'KiwiLean.S0012.choiceFlow_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/ConeBorel",
+      "source_sha256": "233bb9b58d89eb88c10a755057e42c7c233994e3e7b140bcab9bd135f8355031",
+      "object_sha256": "a25912115103c9ac9f1eab22695c866e558eee8fd7b15c0e01bb6f9e2248a65e",
+      "log_sha256": "b59661d4ea01938e2efa48c56cde5df5ceff6536400a32e791d14d05c726debb",
+      "audit": "'KiwiLean.S0012.measurable_flow_of_cones' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.measure_ext_cones' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
