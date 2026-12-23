@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 75d2cd61fd14de22cf15057958cd6c7962a8966c71effdae5ba9c02bce96a136
+object SHA256 b0f2eec48de2d603502ab180705302e985cd0680e734e39370cd6326e26a9f4d
+'KiwiLean.S0012.forest_side_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.reverse_side_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.reverse_spine_product' depends on axioms: [propext, Classical.choice, Quot.sound]
