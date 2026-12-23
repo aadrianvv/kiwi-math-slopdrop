@@ -1,34 +1,38 @@
 # R200 formalization scope
 
-Status: 🟡 verified two-sided bound for an explicit IID permutation law when `n = p³`, not yet a closure for every `n` or for the infimum over all laws.
+Status: ✅ full ranked closure for every `n ≥ 1`, with absolute constant `C = 272`.
 
-## Checked statements
+## Final ranked statement
 
-The development reuses `KiwiLean.R209.commonOrderLength`, the largest subset on which two orders agree. For the injective lexicographic keys used here, this is the usual longest-common-subsequence length. `uniformAvg` is expectation under the uniform law on a nonempty finite type; product-type lemmas prove independence and Fubini for these finite averages.
+`KiwiLean/R200/Minimum.lean` proves:
 
-`KiwiLean/R200/OrderMean.lean` proves the uniform-order tail bound from the exact forbidden-permutation count and establishes `uniformOrderMean_le : uniformOrderMean reference ≤ 8 * √p` for every `p` and reference order. The proof uses a layer-cake sum, the threshold `⌈4√p⌉`, the existing exponential tail estimate, and a checked geometric-series bound. The constant 8 is intentionally weaker than the manuscript’s 7 because R200 claims only an absolute constant.
-
-`FieldMean.lean` transfers this bound to every reference in `ZMod p ≃ Fin p`. `Draw.lean` defines a draw as an independent uniform index, primary order, and shared innermost order. It reuses the exact R209 same-index product formula and distinct-index `<4p` bound, then proves `uniformDrawLCS_le ≤ 68p`, `uniformDrawPairLCS_le ≤ 68p`, and the same upper bound under every fixed-subset embedding.
-
-### Lower bound for every finite law
-
-`Ending.lean` defines agreeing subsets ending at a letter and proves that the ending LCS is at least one, at most the full LCS, and strictly increases when both orders move from `a` to `b`. `LowerBound.lean` uses orientation pigeonhole to prove that the three ending lengths are injective and derives the exact inequality
-
-```text
-card_le_commonOrderLength_product : p ≤ L₁₂ * L₁₃ * L₂₃.
+```lean
+theorem minimumExpectedLCS_bounds {n : ℕ} (hn : 1 ≤ n) :
+    (n : ℝ) ^ (1 / 3 : ℝ) ≤ minimumExpectedLCS n ∧
+      minimumExpectedLCS n ≤ 272 * (n : ℝ) ^ (1 / 3 : ℝ)
 ```
 
-`Probability.lean` defines an arbitrary finite law by nonnegative weights summing to one, with explicit pair and triple IID expectations. Weighted AM–GM and the three marginal identities prove `cubeRoot_card_le_pairExpectation`: for **every** finite law on `S_p`, its pair expectation is at least `p^(1/3)`.
+The definitions are the literal finite-probability formulation of the ranked row:
 
-### Actual permutation law for `n = p³`
+- `Order n` is `Equiv.Perm (Fin n)`.
+- `wordLCS σ τ` is `commonOrderLength σ.symm τ.symm`. The inverse permutation assigns each letter its position in the word `σ`, so this is the usual LCS of the two permutation words, using the repository’s verified `commonOrderLength` semantics for injective order keys.
+- `FinLaw (Order n)` consists of all nonnegative real weights on permutations summing to one, hence all probability laws on the finite symmetric group.
+- `pairExpectation μ f` is `∑ σ, ∑ τ, μ.weight σ * μ.weight τ * f σ τ`, exactly expectation for two independent draws from the same law.
+- `minimumExpectedLCS n` is the real `sInf` of the range of these pair expectations over **all** `FinLaw (Order n)`, exactly the ranked infimum `F(n)`.
 
-`Rank.lean` constructs an order-preserving rank with `Finset.orderIsoOfFin` and turns any injective key into a genuine permutation equivalence on `Fin (card α)`, preserving `commonOrderLength` exactly. `Pushforward.lean` defines map and product laws and proves expectation and pair-expectation preservation.
+The upper constant is explicit but not claimed optimal, as permitted by the ranked statement. The `n = 1` case is included.
 
-`PermutationLaw.lean` pushes the uniform draw law through this permutation construction. `pairExpectation_drawLaw_bounds` proves, for the actual resulting law on `S_n` with `n = p³`,
+## Proof architecture
 
-```text
-n^(1/3) ≤ E[LCS] ∧ E[LCS] ≤ 68 * n^(1/3).
-```
+`OrderMean.lean` proves a uniform-order mean bound `≤ 8√p` for every `p` using the exact forbidden-permutation count, a layer-cake sum, and a geometric tail. `Draw.lean` reuses R209’s exact same-index product and distinct-index `<4p` formulas to bound independent field draws by `68p`.
+
+`Ending.lean` and `LowerBound.lean` prove the exact three-permutation inequality `p ≤ L₁₂L₁₃L₂₃` using ending-LCS subsets and orientation pigeonhole. `Probability.lean` defines arbitrary finite laws and proves the `p^(1/3)` lower bound for every law using weighted AM–GM and all three IID marginal identities.
+
+`Rank.lean` constructs order-preserving permutation ranks with `Finset.orderIsoOfFin`. `Pushforward.lean` defines map and product laws and proves expectation preservation. `PermutationLaw.lean` obtains the two-sided bound for an actual law when `n = p³`.
+
+`Restricted.lean` constructs an actual law on `S_n` for every embedding `Fin n ↪ Letter (ZMod p)`, with lower bound `n^(1/3)` and upper bound `68p`. `Prime.lean` uses Bertrand’s postulate with `m = max 2 ⌈n^(1/3)⌉` to obtain `n ≤ p³` and `p ≤ 4n^(1/3)`, giving the absolute constant `272`; it also handles `n = 1` separately.
+
+Finally, `Minimum.lean` transfers between rank keys and literal words by inversion and proves the two `sInf` bounds for every `n ≥ 1`.
 
 ## Reproducible verification
 
@@ -38,8 +42,8 @@ From `formalization` run:
 ./replays/check-r200.sh
 ```
 
-The script checks all source hashes, recompiles every reused R209 dependency and all ten R200 modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints the main axiom reports.
+The script builds the pinned Bertrand dependency, checks all source hashes, recompiles all 20 local R209/R200 modules from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints the main axiom reports. Every report, including `minimumExpectedLCS_bounds`, contains only `propext`, `Classical.choice`, and `Quot.sound`. There are no `sorry`, `admit`, custom axioms, or `native_decide` proofs in the development.
 
 ## Outstanding ranked scope
 
-Arbitrary `n` still requires selecting a suitable prime, restricting to a fixed `n`-letter subset, and packaging that restricted pushforward as a law on `S_n` with the real `C*n^(1/3)` estimate. The ranked infimum `F(n)` over all probability laws has not yet been defined and bounded; the separate `n = 1` convention also remains. Thus the explicit prime-cube law and the general finite-law lower bound are verified, but the complete ranked statement is not yet marked closed.
+None. The complete ranked order statement and its claimed `n ≥ 1` scope are proved. No optimal constant or stronger support-maximum assertion is claimed.

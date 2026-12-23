@@ -46,6 +46,21 @@ theorem tripleExpectation_mono {α : Type*} [Fintype α] (μ : FinLaw α)
   exact mul_le_mul_of_nonneg_left (h a b c)
     (mul_nonneg (mul_nonneg (μ.nonneg a) (μ.nonneg b)) (μ.nonneg c))
 
+theorem pairExpectation_const {α : Type*} [Fintype α] (μ : FinLaw α) (c : ℝ) :
+    pairExpectation μ (fun _ _ => c) = c := by
+  unfold pairExpectation
+  simp_rw [← Finset.sum_mul]
+  simp [← Finset.mul_sum, μ.sum_eq_one]
+
+theorem pairExpectation_nonneg {α : Type*} [Fintype α] (μ : FinLaw α) {f : α → α → ℝ}
+    (hf : ∀ a b, 0 ≤ f a b) : 0 ≤ pairExpectation μ f := by
+  unfold pairExpectation
+  apply Finset.sum_nonneg
+  intro a _
+  apply Finset.sum_nonneg
+  intro b _
+  exact mul_nonneg (mul_nonneg (μ.nonneg a) (μ.nonneg b)) (hf a b)
+
 theorem tripleExpectation_const {α : Type*} [Fintype α] (μ : FinLaw α) (c : ℝ) :
     tripleExpectation μ (fun _ _ _ => c) = c := by
   unfold tripleExpectation

@@ -1,4 +1,4 @@
-import KiwiLean.R200.PermutationLaw
+import KiwiLean.R200.Minimum
 
 #print axioms KiwiLean.R200.uniformAvg_product_left
 #print axioms KiwiLean.R200.uniformAvg_ite_fst
@@ -19,3 +19,9 @@ import KiwiLean.R200.PermutationLaw
 #print axioms KiwiLean.R200.le_pairExpectation_drawLaw
 #print axioms KiwiLean.R200.pairExpectation_drawLaw_le
 #print axioms KiwiLean.R200.pairExpectation_drawLaw_bounds
+#print axioms KiwiLean.R200.pairExpectation_restrictedLaw_bounds
+#print axioms KiwiLean.R200.exists_prime_cube_ge
+#print axioms KiwiLean.R200.exists_law_bounds
+#print axioms KiwiLean.R200.minimumExpectedLCS_lower
+#print axioms KiwiLean.R200.minimumExpectedLCS_upper
+#print axioms KiwiLean.R200.minimumExpectedLCS_bounds
