@@ -6,7 +6,7 @@ import KiwiLean.R404.TriangularRectPivotalSum
 actual first failing square, the Nolin below-length comparison for 4-
 and 6-words supplies four-power on the entire parameter segment.
 The already-native one-arm induction at r = L/2 upgrades this to the
-three-/four-arm rectangle Russo estimate, ruling out first failure
+three- and four-arm rectangle Russo estimate, ruling out first failure
 through a fixed small multiple of the physical scale. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Nolin
