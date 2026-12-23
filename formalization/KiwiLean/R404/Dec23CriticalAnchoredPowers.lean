@@ -91,13 +91,18 @@ theorem critical_anchor_initialization {D:ℝ→Set Site}{B:ℝ}(disks:DiskMasks
     mul_le_mul_of_nonneg_right (small.trans upper) (anchorWeight_pos Q).le
   change phaseCost critical Q.whites Q.center Q.inner Q.outer≤_
   rcases Q.kind with tw|fo
-  · by_cases s:Q.inner≤3
-    · have bound:=h Q.center Q.inner Q.outer Q.pos s Q.ordered
-      simpa only [anchorWeight,phaseExponent,tw,ite_eq_left rfl,ite_eq_left s] using bound.trans (by simpa only [anchorWeight,phaseExponent,tw,ite_eq_left rfl,ite_eq_left s] using factor H ((le_max_left _ _).trans (le_max_right _ _)))
-    · have bound:=c Q.center Q.inner Q.outer Q.pos Q.ordered
-      simpa only [anchorWeight,phaseExponent,tw,ite_eq_left rfl,ite_eq_right s] using bound.trans (by simpa only [anchorWeight,phaseExponent,tw,ite_eq_left rfl,ite_eq_right s] using factor C (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)))
-  · have bound:=e Q.center Q.inner Q.outer Q.pos Q.ordered
-    simpa only [anchorWeight,phaseExponent,fo,ite_eq_right (by decide:(4:ℕ)≠2)] using bound.trans (by simpa only [anchorWeight,phaseExponent,fo,ite_eq_right (by decide:(4:ℕ)≠2)] using factor E (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)))
+  · rw [tw]
+    by_cases small:Q.inner≤3
+    · have wh:anchorWeight Q=((Q.inner:ℝ)/Q.outer)^(5/4:ℝ):=by simp [anchorWeight,phaseExponent,tw,small]
+      calc _≤H*anchorWeight Q:=by rw [wh];exact h Q.center Q.inner Q.outer Q.pos small Q.ordered
+           _≤_:=factor H ((le_max_left _ _).trans (le_max_right _ _))
+    · have wh:anchorWeight Q=((Q.inner:ℝ)/Q.outer)^(1:ℝ):=by simp [anchorWeight,phaseExponent,tw,small]
+      calc _≤C*anchorWeight Q:=by rw [wh];exact c Q.center Q.inner Q.outer Q.pos Q.ordered
+           _≤_:=factor C (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _))
+  · rw [fo]
+    have wh:anchorWeight Q=((Q.inner:ℝ)/Q.outer)^(5/2:ℝ):=by simp [anchorWeight,phaseExponent,fo]
+    calc _≤E*anchorWeight Q:=by rw [wh];exact e Q.center Q.inner Q.outer Q.pos Q.ordered
+         _≤_:=factor E (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _))
 
 #print axioms fixed_disk_to_small_box
 #print axioms critical_anchor_initialization
