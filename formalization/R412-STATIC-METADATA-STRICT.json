@@ -1359,6 +1359,27 @@
       "object_sha256": "e9ae15998ee48f46bbda648292de1b532fc63d20c946aa103b4d5fa34bd9b513",
       "log_sha256": "7f5153063c3df511fcc9e1e0c3d9b724d088e500ffc812d73d3e3297bf638861",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCodeAttempt",
+      "source_sha256": "d662f39e8a51c38bb7f72d36b6e3a3d8beb37ed8b2da3da3fe89c9b52fe775e6",
+      "object_sha256": "bb5214068cdf5fe992021d82d5eb55c7d9d53d318a5ded80bad829dc69ef8068",
+      "log_sha256": "5824cae33f8a7b94bae55a777a491099fccd90317bd5522e03d6bd057e04e904",
+      "audit": "'KiwiLean.R412.BitWork.namedAttempt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataReplayAtCode",
+      "source_sha256": "6abbdc8b35143c31394dd9cee29db6eb6e00c1f1d4004fda5cab1c01a34bc7d2",
+      "object_sha256": "494ff3463ffddafa7d52d2263a3c7a6bcc53ae705279a415591d57367e93f5a0",
+      "log_sha256": "2027fa6e0557e19e6f7f6026f6922477595b34cd8125547da4a7ba7babff387d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.replayAtCode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAttemptPublic",
+      "source_sha256": "a40678bc9fa9a13aaf1042d4f9e7eddde7543c838233d222503c0056687f9002",
+      "object_sha256": "c909f74f358e347b03affdc2e66acd36ddf1e35c9717074c2f18a7a06349d994",
+      "log_sha256": "fc09664044519f09ad249c9d648ea665f32bf4a8f4682623c95a47951dcf2fb5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.try_expected_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
