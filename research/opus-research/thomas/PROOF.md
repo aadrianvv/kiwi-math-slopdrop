@@ -264,3 +264,49 @@ finite test of the statement of Theorem B, which found no failure. Its remarks, 
   the closedness argument for Y in 4.1 should be expanded as in the report.
 - Not checked by the referee: the full texts of Lachlan 1984 and 1987, Cherlin–Harrington–Lachlan 1985, Cherlin–Lachlan
   1986 and Hrushovski 1989, which were used as later papers quote them.
+
+## Remarks added after the second review
+
+A second independent AI referee, working slowly and writing its verdict on every section before opening the first
+report or the remarks above, found **no error in Sections 0–6** ([report](../thomas-review2/REPORT.md)). This is not
+human peer review; both referees are AI systems and may share blind spots.
+
+**Verdicts.** Theorem B: correct; elementary and complete once the identity quoted in 2.1 is proved (the first referee
+gives a correct short proof). Theorem A′: correct modulo textbook facts (classification of strictly minimal sets, finite
+rank, one-basedness); it does not need Lachlan's theorem, because counting orbits on n-tuples (exp(O(n log n)) against
+exp(cn²)) shows directly that strictly minimal sets are pure, and this passes to reducts. **Theorem A: correct,
+conditional on one cited theorem** — Lachlan's result that stable finitely homogeneous structures are interpretable in
+(ℚ;<) — whose statement the referee could confirm only in secondary sources.
+
+**Steps the referee expected to fail, and why they hold.** In §1 one compactness argument excludes infinite chains and
+infinite antichains together, so no chain condition is missing. In Lemma 4.3 and the case K_i ≤ H of 5.2, N* does not
+depend on i, and the quotients used do kill the image of G_(s̄). The proof never assumes that a reduct is finitely
+homogeneous. Theorem 5.2 of arXiv:2512.21278 was read with its proof and its hypotheses match the use; the two
+questions of arXiv:1810.05657, §10, are answered as posed.
+
+**Repairs of exposition (none changes the argument).**
+1. Prove ⟨G_(A), G_(B)⟩ = G_(A∩B) in 2.1.
+2. In 4.1, get closedness of Y by applying 3.1(b) to S′ ∪ T and then stabilising S′ pointwise.
+3. In §4, say why a single map from part of S onto M exists, and which π is kept when an orbit repeats.
+4. Say why (ℚ;<,e) is interpretable without parameters.
+5. In 3.5(b), justify that there are finitely many types over acl(z).
+6. In 3.3, say that the independent conjugate is chosen inside 𝒩.
+7. Add the orbit-counting argument, and the two-line proof that stable and finitely homogeneous implies ω-stable (both
+   are in the referee's report).
+
+**Correction to the earlier remarks.** Theorem 5.2 of arXiv:2512.21278 does not assume ω-stability throughout: its items
+(3) and (4) assume only "stable" or "NSOP", plus interpretability in (ℚ;<).
+
+**Tests (the referee's own code; evidence, not proof).** The factorisation in Theorem B passes with explicit order
+embeddings and fibre groups S₂, S₃, S₄. Counts of closed invariant subgroups stop growing as the support of the
+generators grows: 12 for Aut(ℚ,<) with S₃^ℚ and 5 and 4 for Sym(ℕ) with F₂ and F₃ on pairs (all equal to hand counts),
+8 and 48 for Aut(ℚ,<) with F₂ and S₃ on pairs. Upper bounds for reduct counts match hand counts for the covers
+ℕ × {0,1} (4 and 6) and the equivalence relation (2). No counterexample inside the hypotheses; the F₂-space with a
+named vector fails exactly at purity.
+
+**Priority.** No earlier proof of the stable case was found; P. Cameron (arXiv, February 2026) and D. Evans (Oberwolfach
+Report 58/2025) still treat the general conjecture as open. For abelian fibres Theorem B is close to known
+finite-length results for (ℕ;=) and (ℚ;<), which should be cited (see arXiv:2605.21681). **Novelty is not
+established:** the referee could not read Lachlan's 1984 and 1987 papers or survey, Cherlin–Harrington–Lachlan 1985,
+Cherlin–Lachlan 1986, Macpherson 1991, Hrushovski 1989, the Cherlin–Hrushovski book, or Bodor's thesis. Someone with
+access should check the survey and the thesis before any novelty claim.
