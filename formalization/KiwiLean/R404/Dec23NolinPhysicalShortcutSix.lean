@@ -1,4 +1,6 @@
-import KiwiLean.R404.Dec23NolinGuardedWindows
+import KiwiLean.R404.TriangularShortcutAnnularTests
+import KiwiLean.R398.ArmDomain
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-! Change a genuine, same-scale physical six-arm bound to the
 small-fraction-of-a-compact-window form required by the shortcut
 limit. There is no characteristic-length product in this implication. -/
@@ -6,6 +8,7 @@ noncomputable section
 open Real Set Filter Relation Function MeasureTheory ProbabilityTheory
 open scoped ENNReal Classical Topology
 namespace KiwiLean.R404.Triangular.Nolin
+open KiwiLean.R398.Arm
 private theorem fraction_for_six {e Λ : ℝ} (ep : 0<e) (Λn : 0≤Λ) :
     ∃ d : ℝ, 0<d ∧ d≤1 ∧ Λ*d^(3/4:ℝ)≤e := by
   have lp : 0<Λ+1 := by linarith
