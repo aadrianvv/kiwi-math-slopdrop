@@ -846,7 +846,7 @@ The [inner-product geometry and no-carry embedding modules](S0282-SCOPE.md) prov
 
 ## S0512: fixed-prior coherent disagreement (partial dual algebra and finite law)
 
-The [dual identities and explicit finite law](S0512-SCOPE.md) verify the capped-case algebra and construct the eight-atom, three-forecast-pair law with nonnegative masses, total mass one, exact prior `p_l`, both forecast calibrations, disagreement probability `p_l/h`, and equality with the dual bound. The general calibrated inequality, all regimes and endpoints, mixing constructions, and exact fixed-prior supremum remain open. Run `./replays/check-s0512.sh` for the strict two-module cold replay and axiom audit.
+The [dual identities, explicit finite law, and general expectation API](S0512-SCOPE.md) verify the capped-case algebra and construct the eight-atom, three-forecast-pair law with nonnegative masses, total mass one, exact prior `p_l`, both forecast calibrations, disagreement probability `p_l/h`, and equality with the dual bound. Fiberwise calibration now proves vanishing of both correction expectations and the general dual expectation bound from an explicit pointwise inequality. The pointwise inequality itself, all regimes and endpoints, mixing constructions, and exact fixed-prior supremum remain open. Run `./replays/check-s0512.sh` for the strict three-module cold replay and eighteen allowed-axiom reports.
 
 ## S0605: jointly ergodic planar matching obstruction (✅ full closure)
 

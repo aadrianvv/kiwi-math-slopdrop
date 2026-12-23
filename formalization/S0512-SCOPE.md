@@ -20,6 +20,8 @@ Under the stated positivity and denominator hypotheses, the module proves every 
 
 `finite_law_dual_eq` identifies this disagreement probability with the dual upper bound, and `finite_law_spec` packages nonnegativity, total mass, prior, both calibrations, disagreement, and dual equality into one checked theorem.
 
+`KiwiLean/S0512/General.lean` now provides the general finite-law expectation API. `PointCalibrated` uses fiberwise product-form calibration at every real forecast value, and `pointCalibrated_of_product` converts the equivalent indicator-sum form. `correction_eq_zero` proves that every calibrated correction expectation `(B-X)f(X)` vanishes by grouping atoms into forecast fibers, without dividing by zero-probability events. `expectation_dual_bound` proves the dual expectation inequality from nonnegative masses, total mass one, calibration of both forecasts, and an explicit pointwise dual inequality. This is the general expectation argument required by manuscript equation (3); the pointwise inequality itself is still a separate obligation.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -28,8 +30,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean` and `FiniteLaw.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints thirteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, and `General.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints eighteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The general calibrated dual pointwise inequality and its expectation argument, all nonlinear/affine/flat regimes and endpoints, mixing constructions for the flat and affine portions, both directions of every fixed-prior formula, and the exact supremum `F_d(p)` remain unformalized. The finite law is an attaining construction for the three-pair nonlinear case, not a proof of the complete ranked theorem.
+The general calibrated dual pointwise inequality, all nonlinear/affine/flat regimes and endpoints, mixing constructions for the flat and affine portions, both directions of every fixed-prior formula, and the exact supremum `F_d(p)` remain unformalized. The finite law is an attaining construction for the three-pair nonlinear case, and the general module supplies its expectation bound once the pointwise inequality is supplied; neither is a proof of the complete ranked theorem.
