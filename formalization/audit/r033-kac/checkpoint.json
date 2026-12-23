@@ -1,0 +1,45 @@
+{
+  "result": "partial, not the persistence prefactor",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.HyperbolicGram",
+      "git_blob": "8ed31705caa6e0c1c44fc4a3c6ec2e12dfd857f7",
+      "source": "c07e747bd39cebfcf768cec030d919814e16ff1b07e2cbf3d108b6c38c296233",
+      "dependencies": {},
+      "object": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.finite_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.finite_gram_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.IIDCovariance",
+      "git_blob": "352013731216d5aed7d28d810ed75622e68c8418",
+      "source": "9e7886312429e7ab17fc8187f2a4fa35fd8f782b41dbf1273695c6d0674bc4c3",
+      "dependencies": {
+        "KiwiLean.R033.HyperbolicGram": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6"
+      },
+      "object": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.observe_kac' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_covariance_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianReadout",
+      "git_blob": "fbd19a1eb610641e7b2225cdf91020b2f9266d21",
+      "source": "ef9c1f3db090b1cf5c731db7e145e39a3c2c4332565e5ab0b76b8dd5f71fe72f",
+      "dependencies": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "object": "0dd0561d302ebc15a1e534eb71b72fd41e4727658737cd9f05323976c421629a",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.finite_gaussian_kac' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
