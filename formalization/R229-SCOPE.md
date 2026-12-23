@@ -78,10 +78,31 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 - **`D_lc`**: the truncated drops satisfy `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`, in every
   dimension, combining `D_adjacent_cons` with `D_pos_iff` and `lc_of_adjacent`.
 
-Replay: `bash replays/check-r229.sh` builds the seven modules.  Independently of Lean,
+`KiwiLean/R229/Assembly.lean` — the inputs of the §4 assembly:
+
+- `box_inter`: `box A ∩ box B = box (A ⊓ B)` for the coordinatewise minimum, hence the degree-`k`
+  slices intersect in the degree-`k` slice of the box of the minimum;
+- **`hrank_eq`, equation (5) of the manuscript for `r = 2`**: the rank numbers of the union of the
+  two boxes satisfy `h_k = rank A k + rank B k - rank (A ⊓ B) k`, by inclusion–exclusion;
+- `p_gain_upper` and `p_gain_lower`, the two halves of the successive differences of the rank numbers:
+  `p_V k - p_V (k+1) = D_V k` above the middle degree and `p_V (k+1) - p_V k = D_V (n_V - k - 1)` below it;
+- the §4 shape of the sum `S k = p_A k + p_B k` of two rank-number sequences of a common degree `e`,
+  in unrolled form: `S_step_lower` and `S_step_upper` (the steps of `S` are the summed drops
+  `D_A + D_B` at the reflected, respectively the original, degree), `D_add_pos` (a sum of two drops is
+  positive iff one of them is), `D_lower_pos_iff` and `D_upper_pos_iff` (which read the support of a drop
+  off the box), and the resulting **`S_strict_lower`, `S_strict_upper`, `S_flat_upper`**: `S` gains
+  strictly below the middle degree exactly when one maximal monomial is dominated by the reflected
+  degree, and above the middle degree it drops strictly, respectively is constant, exactly when one,
+  respectively neither, of the maximal monomials is dominated by the degree.  This is the manuscript's
+  "`S` increases strictly for `0 ≤ k < T`, stays constant for `T ≤ k < b` and decreases strictly for
+  `b ≤ k < e`", with `T = e - b` and `b` the smallest degree dominating a maximal monomial.
+
+Replay: `bash replays/check-r229.sh` builds the eight modules.  Independently of Lean,
 `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes: equation (1),
-`D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, `F_mul_S1` and `F_mul_S2` hold numerically for the box model of
-the manuscript's §2, so none of the formalized statements is vacuous or mis-stated., re-elaborates them with
+`D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, `F_mul_S1`, `F_mul_S2`, `box_inter`, equation (5),
+`p_gain_upper`, `p_gain_lower`, `S_step_lower`, `S_step_upper`, `S_strict_lower`, `S_strict_upper` and
+`S_flat_upper` hold numerically for the box model of the manuscript's §2, so none of the formalized
+statements is vacuous or mis-stated., re-elaborates them with
 `-DwarningAsError=true --error=hasSorry`, and checks that every reported theorem depends only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -101,7 +122,10 @@ The unimodality theorem itself. The remaining obligations are exactly the manusc
    the chain from adjacent indices to all `k < ℓ` (which uses `D_pos_iff` to avoid division by zero),
    and the iteration over the coordinates of `C ≤ A` via `D_mono`.
 2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
-   then flat, then strictly decreasing, including the odd middle-degree case analysis. Not formalized.
+   then flat, then strictly decreasing, including the odd middle-degree case analysis.  The shape of
+   `S` itself (its strict-increase, constant and strict-decrease ranges) is checked in
+   `Assembly.lean`; what is missing is the comparison of the `p_C` term against the gains of `S`, which
+   uses (4) in the upper half, and the odd middle-degree case analysis at the single central step.
 
 Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and
 inequality (3) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.

@@ -65,9 +65,54 @@ for _ in range(600):
             if i <= j and Fsum(f, i - 1, j - 1) * Fsum(f, i + 1, j + 1) > Fsum(f, i, j) ** 2:
                 note("F_mul_S2", W, None, (i, j))
 
+# the §4 assembly inputs: equation (5), the gain formulas and the shape of S
+for _ in range(300):
+    r = random.randint(0, 3)
+    A = [random.randint(0, 4) for _ in range(r)]
+    B = [random.randint(0, 4) for _ in range(r)]
+    A.append(random.randint(0, 4))
+    B.append(random.randint(0, 4))
+    e = nint(A)
+    if e != nint(B):
+        continue
+    # intersection of boxes  [box_inter]
+    C = [min(x, y) for x, y in zip(A, B)]
+    inter = set(box(A)) & set(box(B))
+    if inter != set(box(C)):
+        note("box_inter", A, None, B)
+    for k in range(0, e + 1):
+        # additive completion (5)  [hrank_eq]
+        h = sum(1 for v in set(box(A)) | set(box(B)) if sum(v) == k)
+        if h != p(A, k) + p(B, k) - p(C, k):
+            note("hrank_eq", A, None, (B, k))
+        # the S-steps  [S_step_lower, S_step_upper, p_gain_upper, p_gain_lower]
+        if 2 * k + 1 >= nint(C) and p(C, k) - p(C, k + 1) != D(C, k):
+            note("p_gain_upper", C, None, k)
+        if 2 * k + 2 <= nint(C) and p(C, k + 1) - p(C, k) != D(C, nint(C) - k - 1):
+            note("p_gain_lower", C, None, k)
+        if 2 * k + 2 <= e:
+            gain = (p(A, k + 1) + p(B, k + 1)) - (p(A, k) + p(B, k))
+            rhs = D(A, e - k - 1) + D(B, e - k - 1)
+            if gain != rhs:
+                note("S_step_lower", A, None, (B, k))
+            strict = gain > 0
+            dom = all(x <= e - k - 1 for x in A) or all(x <= e - k - 1 for x in B)
+            if strict != dom:
+                note("S_strict_lower", A, None, (B, k))
+        if 2 * k >= e and k <= e:
+            drop = (p(A, k) + p(B, k)) - (p(A, k + 1) + p(B, k + 1))
+            if drop != D(A, k) + D(B, k):
+                note("S_step_upper", A, None, (B, k))
+            strict = drop > 0
+            dom = all(x <= k for x in A) or all(x <= k for x in B)
+            if strict != dom:
+                note("S_strict_upper", A, None, (B, k))
+            if (drop == 0) != (not dom):
+                note("S_flat_upper", A, None, (B, k))
+
 print(f"boxes tested: {trials}")
 if bad:
     for k, v in bad.items():
         print("FAIL", k, len(v), v[:3])
 else:
-    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2")
+    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas and the S-steps")
