@@ -8,6 +8,27 @@
       "object_sha256": "2858431f4d94ab5dd89061ce50d1be80d3693229c89e72c0ad6f50d59ee917c5",
       "log_sha256": "f65ccb91ae77ae9515ce44138a5d57313fdf2724c6dda1dc2bcc056921c31d29",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.substitute_template' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.templateRoutes_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFraction",
+      "source_sha256": "8a21af7b28dc713c13d7ba9e31dc151bd1f5031ba55f498892e6775b2882a664",
+      "object_sha256": "443d6634bb5f10c36fea302ce79d09c76fdadc0117ae98bb9968f68ed0d14b50",
+      "log_sha256": "2fda97f6c8e85834b77bf244abff649f6cd207a43faba54de447f2c0d6184499",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.naturalWire_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.reciprocalWire_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.halfWire_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.halfWire_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataColumnNames",
+      "source_sha256": "40d3e3b7bcf6d51145cc037a6665a75ea8c1089e772bf1a3205c33e00202d24f",
+      "object_sha256": "9b0edd58725e2a5965d0be4ad44fb1b1685201edf90c6b55ad9f6e9aee89f70a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChartScan",
+      "source_sha256": "99aa767bfd09db17023e360ea839ae94eb479181693bae762b3a051df42ded7d",
+      "object_sha256": "bf3f2e9119b6156f61c3fdc4df3bd479c369e1dea2e0fdc8452c1b15e90234e7",
+      "log_sha256": "1f20724910ee756b980ed8081bffad2240e935658ed683fbde17966f7dff44fb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_trigger_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
