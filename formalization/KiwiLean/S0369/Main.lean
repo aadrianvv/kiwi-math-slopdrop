@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fin.SuccPred
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Tactic
 
@@ -100,9 +101,169 @@ theorem card_maxPairs {n q : ℕ} (A : Finset (Fin n → Fin q)) (I : Finset (Fi
 def X {n q : ℕ} (a : Fin n → Fin q) : ℕ :=
   (Finset.univ.filter (fun i => (a i).val = q - 1)).card
 
+theorem removeNth_fiber_inj {m q : ℕ} (i : Fin (m + 1)) (c : Fin q) :
+    ∀ a ∈ Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c),
+      ∀ a' ∈ Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c),
+      i.removeNth a = i.removeNth a' → a = a' := by
+  intro a ha a' ha' h
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ha'
+  rw [← Fin.insertNth_self_removeNth i a, ← Fin.insertNth_self_removeNth i a', ha, ha', h]
+
+theorem removeNth_fiber_image {m q : ℕ} (i : Fin (m + 1)) (c : Fin q) :
+    (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c)).image (Fin.removeNth i)
+      = Finset.univ := by
+  refine Finset.eq_univ_of_forall (fun f => ?_)
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨Fin.insertNth (α := fun _ => Fin q) i c f, by simp, by simp⟩
+
+/-- A two-coordinate fibre of the box has `q ^ (m - 1)` points. -/
+theorem card_fiber2 {m q : ℕ} (hm : 1 ≤ m) (i j : Fin (m + 1)) (hij : j ≠ i) (c c' : Fin q) :
+    (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c ∧ a j = c')).card = q ^ (m - 1) := by
+  obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq hij
+  have hmap : (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c ∧ a j = c')).image
+        (Fin.removeNth i)
+      = Finset.univ.filter (fun f : Fin m → Fin q => f k = c') := by
+    ext f
+    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨a, ⟨ha1, ha2⟩, rfl⟩
+      show a (i.succAbove k) = c'
+      rw [hk]
+      exact ha2
+    · intro hf
+      refine ⟨Fin.insertNth (α := fun _ => Fin q) i c f, ⟨by simp, ?_⟩, by simp⟩
+      rw [← hk]
+      simpa using hf
+  have hinj : ∀ a ∈ Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c ∧ a j = c'),
+      ∀ a' ∈ Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = c ∧ a j = c'),
+      i.removeNth a = i.removeNth a' → a = a' := by
+    intro a ha a' ha' h
+    exact removeNth_fiber_inj i c a (by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
+      exact ha.1) a' (by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha' ⊢
+      exact ha'.1) h
+  rw [← Finset.card_image_of_injOn hinj, hmap]
+  obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+  rw [card_fiber, Nat.add_sub_cancel]
+
+
+theorem card_max_fiber {m q : ℕ} (hq : 2 ≤ q) (i : Fin (m + 1)) :
+    (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => (a i).val = q - 1)).card = q ^ m := by
+  have hcongr : (Finset.univ.filter (fun a : Fin (m + 1) → Fin q => (a i).val = q - 1))
+      = Finset.univ.filter (fun a : Fin (m + 1) → Fin q => a i = ⟨q - 1, by omega⟩) := by
+    ext a
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro h; exact Fin.ext h
+    · intro h; rw [h]
+  rw [hcongr, card_fiber]
+
+theorem card_max_fiber2 {m q : ℕ} (hq : 2 ≤ q) (hm : 1 ≤ m) (i j : Fin (m + 1)) (hij : j ≠ i) :
+    (Finset.univ.filter (fun a : Fin (m + 1) → Fin q =>
+      (a i).val = q - 1 ∧ (a j).val = q - 1)).card = q ^ (m - 1) := by
+  have hcongr : (Finset.univ.filter (fun a : Fin (m + 1) → Fin q =>
+        (a i).val = q - 1 ∧ (a j).val = q - 1))
+      = Finset.univ.filter (fun a : Fin (m + 1) → Fin q =>
+        a i = ⟨q - 1, by omega⟩ ∧ a j = ⟨q - 1, by omega⟩) := by
+    ext a
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨Fin.ext h1, Fin.ext h2⟩
+    · rintro ⟨h1, h2⟩; exact ⟨by rw [h1], by rw [h2]⟩
+  rw [hcongr, card_fiber2 hm i j hij]
+
+/-- First moment of the number of maximal digits over the digit box. -/
+theorem sum_X (m q : ℕ) (hq : 2 ≤ q) :
+    ∑ a : Fin (m + 1) → Fin q, X a = (m + 1) * q ^ m := by
+  have h : ∀ a : Fin (m + 1) → Fin q, X a
+      = ∑ i : Fin (m + 1), (if (a i).val = q - 1 then (1 : ℕ) else 0) := by
+    intro a
+    rw [X, Finset.card_filter]
+  rw [Finset.sum_congr rfl (fun a _ => h a), Finset.sum_comm]
+  have h2 : ∀ i : Fin (m + 1),
+      (∑ a : Fin (m + 1) → Fin q, (if (a i).val = q - 1 then (1 : ℕ) else 0)) = q ^ m := by
+    intro i
+    rw [← Finset.card_filter]
+    exact card_max_fiber hq i
+  rw [Finset.sum_congr rfl (fun i _ => h2 i), Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, smul_eq_mul]
+
+/-- Second moment of the number of maximal digits over the digit box. -/
+theorem sum_X_sq (m q : ℕ) (hq : 2 ≤ q) (hm : 1 ≤ m) :
+    ∑ a : Fin (m + 1) → Fin q, X a * X a
+      = (m + 1) * q ^ m + (m + 1) * m * q ^ (m - 1) := by
+  classical
+  obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  have hf : ∀ a : Fin (m' + 1 + 1) → Fin q, X a
+      = ∑ i : Fin (m' + 1 + 1), (if (a i).val = q - 1 then (1 : ℕ) else 0) := by
+    intro a
+    rw [X, Finset.card_filter]
+  have hinner : ∀ i j : Fin (m' + 1 + 1),
+      (∑ a : Fin (m' + 1 + 1) → Fin q,
+        (if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0))
+        = if i = j then q ^ (m' + 1) else q ^ m' := by
+    intro i j
+    by_cases hij : i = j
+    · rw [if_pos hij, ← Finset.card_filter]
+      have hset : (Finset.univ.filter (fun a : Fin (m' + 1 + 1) → Fin q =>
+            ((a i).val = q - 1 ∧ (a j).val = q - 1)))
+          = Finset.univ.filter (fun a : Fin (m' + 1 + 1) → Fin q => (a i).val = q - 1) := by
+        ext a
+        rw [Finset.mem_filter, Finset.mem_filter, hij]
+        tauto
+      rw [hset, card_max_fiber hq i]
+    · rw [if_neg hij, ← Finset.card_filter]
+      exact card_max_fiber2 hq (by omega) i j (Ne.symm hij)
+  have h : ∀ a : Fin (m' + 1 + 1) → Fin q, X a * X a
+      = ∑ i, ∑ j, (if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0) := by
+    intro a
+    rw [hf a, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+    by_cases h1 : (a i).val = q - 1 <;> by_cases h2 : (a j).val = q - 1 <;> simp [h1, h2]
+  have h3 : ∀ (g : (Fin (m' + 1 + 1) → Fin q) → Fin (m' + 1 + 1) → Fin (m' + 1 + 1) → ℕ),
+      (∑ a, ∑ i, ∑ j, g a i j) = ∑ i, ∑ j, ∑ a, g a i j := by
+    intro g
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun a _ => h a)]
+  rw [h3 (fun a i j => if ((a i).val = q - 1 ∧ (a j).val = q - 1) then (1 : ℕ) else 0)]
+  rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => hinner i j))]
+  have hrow : ∀ i : Fin (m' + 1 + 1),
+      (∑ j : Fin (m' + 1 + 1), (if i = j then q ^ (m' + 1) else q ^ m'))
+        = q ^ (m' + 1) + (m' + 1) * q ^ m' := by
+    intro i
+    have hp : q ^ m' ≤ q ^ (m' + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+    have hstep : ∀ j : Fin (m' + 1 + 1),
+        (if i = j then q ^ (m' + 1) else q ^ m')
+          = q ^ m' + (if i = j then (q ^ (m' + 1) - q ^ m') else 0) := by
+      intro j
+      by_cases h : i = j
+      · rw [if_pos h, if_pos h]
+        exact (Nat.add_sub_cancel' hp).symm
+      · simp [h]
+    rw [Finset.sum_congr rfl (fun j _ => hstep j), Finset.sum_add_distrib, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, Finset.sum_ite_eq, if_pos (Finset.mem_univ i)]
+    simp only [smul_eq_mul]
+    have hqpow : q ^ (m' + 1) = q * q ^ m' := by rw [pow_succ, Nat.mul_comm]
+    have hexp : (m' + 1 + 1) * q ^ m' + (q * q ^ m' - q ^ m') = q * q ^ m' + (m' + 1) * q ^ m' := by
+      have h1 : q * q ^ m' - q ^ m' = (q - 1) * q ^ m' := by
+        rw [Nat.sub_mul, Nat.one_mul]
+      rw [h1, ← Nat.add_mul]
+      have h2 : (m' + 1 + 1) + (q - 1) = q + (m' + 1) := by omega
+      rw [h2, Nat.add_mul]
+    rw [hqpow, hexp]
+  rw [Finset.sum_congr rfl (fun i _ => hrow i), Finset.sum_add_distrib, Finset.sum_const,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, smul_eq_mul]
+  have : ((m' + 1 + 1) * q ^ (m' + 1) + (m' + 1 + 1) * ((m' + 1) * q ^ m'))
+      = (m' + 1 + 1) * q ^ (m' + 1) + (m' + 1 + 1) * (m' + 1) * q ^ m' := by
+    ring
+  rw [this]
+
 end KiwiLean.S0369
 
-#print axioms KiwiLean.S0369.card_box
-#print axioms KiwiLean.S0369.card_fiber
-#print axioms KiwiLean.S0369.addE_inj_core
-#print axioms KiwiLean.S0369.card_maxPairs
+#print axioms KiwiLean.S0369.card_fiber2
+#print axioms KiwiLean.S0369.sum_X
+#print axioms KiwiLean.S0369.sum_X_sq
