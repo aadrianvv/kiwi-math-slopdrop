@@ -491,6 +491,20 @@
       "object_sha256": "a6c787696fc9f7f937439f12aa57b9a3dc4b579e50bded954d180693d52151e2",
       "log_sha256": "7f203d5dec37af2df312ee9e65029779399330894a8a484f1e018e058563c623",
       "audit": "'KiwiLean.S0012.successProb_ge_relative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.actual_star_failure' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/EntropySummation",
+      "source_sha256": "58b2e0ea4c0a283d563384b15009403cc2a9a4450b576806de643c379aa7533b",
+      "object_sha256": "8eeb84d84b25e45038f9fc51d66994e567f56f7b179ba8104b4a0d30744c0d0f",
+      "log_sha256": "00b625d8c30cfd29d0aa48ce4aeaaabaeaa0b71bdea146013547f392a811be33",
+      "audit": "'KiwiLean.S0012.log_minimum_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.summable_star_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.shifted_entropy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/S0012/RealSplitKernels",
+      "source_sha256": "83e48a7eae65e7547715cedb17d0b3db911e82712a93a0503ebd33cb988f99c2",
+      "object_sha256": "99bb3cd3e9aed4dd77de1e59b0b34faf34e5fff902f94fd8196534d3c908e54d",
+      "log_sha256": "c00af994ed61924df36a559eeafb24295fa39940a6690e21ef84ab3e6fd9ec84",
+      "audit": "'KiwiLean.S0012.Schedule.star_transition_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.Schedule.ordinary_transition_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0012.cleanThrough_on_ball' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   ]
 }
