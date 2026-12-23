@@ -151,3 +151,36 @@ Question: Nagy–Schütt–Werner, after S. G. Bobkov, *Convex bodies and norms 
 ## Numerical checks (illustration only)
 
 `python3 verify.py` (numpy, scipy; about 90 s, floating point) checks: (A) Φ≥0 at 2·10⁶ random points; (B) βJ=∫Φdm+boundary term for a non-even a and β=2.1, 2.5, 2.9; (C) nonnegativity of the optimal bound (5), integrated, for 7500 random piecewise-linear a with β between 2.02 and 3.5; (D) q+q″ ≥ 0 for quantile functions computed directly from halfplane masses of (1+N)^{−β}, for N with a square, a 1:5 rectangle and a hexagon as unit ball, β=2.05, 2.3, 2.7 and δ=.45, .25, .05, .001, without using any formula of the proof; (E) a negative control: with a nonconvex star-shaped N the same code finds q+q″<0. Output is in `verify.out`.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no mathematical gap**
+([report](../nsw7-review/REPORT.md)). This is not human peer review. The coordinating session had also rederived
+Steps 1–5 by hand before the referee reported, and found no error.
+
+1. **Repairs to the wording (none affects the argument; not carried out in the text above).**
+   - *δ = 1/2.* The survey's class K^d requires non-empty interior, so P_[1/2] = {0} is degenerate. For δ = 1/2 we
+     use, as the survey's Theorem 30 does, the degenerate body {0}. For δ < 1/2 the body has 0 in its interior.
+   - *Borell at s = −∞.* Read literally, the survey's density display gives only quasi-concavity at s = −∞. Cite
+     Borell directly: a −∞-concave probability measure on ℝ^d not carried by a hyperplane is absolutely continuous
+     with density g^{−d}, g convex on an open convex set. (Given absolute continuity, the report gives a short proof
+     of the density statement by comparing small balls of equal mass.)
+   - *Where β > 2 is used.* After smoothing, the integrals and the boundary term need only β > 3/2. β > 2 enters in
+     exactly two places: the domination by (1 + |x|)^{−β} in Step 2(b), and θ = 1/(β − 1) < 1 in Step 5.
+2. **Sharpness of the method.** The lower bound for Φ in Step 5 is its exact minimum over κ; it is ≥ 0 for β ≥ 2 and
+   negative for β < 2, so the argument covers exactly the planar convex measures.
+3. **Why s = −1 was a barrier (the referee's inference, not checked in Bobkov's paper).** The natural older tool, a
+   Ball/Bobkov-type function with p = 2, needs β ≥ 3, i.e. s ≥ −1; the referee's search found it non-convex at
+   β = 2.1, 2.5, 2.9 and found no failure at 3.0 or 3.3. The proof above never uses that function.
+4. **The referee's numerics (floating point; support, not proof).** A convexity test on quantiles computed from
+   half-plane masses, 81 cases with β from 2.05 to 2.8 and δ from 0.49 down to 10⁻⁴: worst value −9.5·10⁻¹²
+   (rounding level). An adversarial search over polygonal gauges for β from 2.001 to 3.5: no violation; all 21
+   minimisers are ≥ 0 when recomputed with 30-digit arithmetic. A non-symmetric triangle control fails clearly
+   (−1.87), as it should. The corner β = 2.02, δ = 10⁻⁴ overflows double precision and has no numerical check. The
+   coordinating session reran the referee's third script (formula (3) against half-plane masses, the bound of
+   Step 4 and the identity of Step 5 on smooth examples).
+5. **Weakest point.** Steps 4–5 (the pairing of the two half-chords and Φ ≥ 0): nothing wrong was found, but all
+   the novelty is there and a specialist should read those two pages before any announcement.
+6. **Priority is not established.** Bobkov's 2010 paper was not reachable (HTTP 503); its Section 6 should be read
+   before any novelty claim. Nagy's 2025 review *Halfspace depth* was not read in full. Works citing the survey (64)
+   and Bobkov's paper (46) were screened by title only.
