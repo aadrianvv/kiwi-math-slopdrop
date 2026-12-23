@@ -45,17 +45,18 @@ theorem deskRun_bins_exact (i : (Fin n⊕Fin z)≃Fin t)
     (hk : CertifiedTape K.1) (hext : extras.1=true↔extra=Q.aux.card)
     (hJ : J.name=PanelForms.selector bscr (fun x=>(tag x).1))
     (hport : J.port=fun i x=>(port i x).1) (hDist : J.d=fun x y=>(dist x y).1) :
+    let F:=Frame.render J.edges J.piece J.src J.dst J.closed J.d J.size
+      (fun e=>(Lane.ofDisplay (A.display J.port J.name J.picks) rows
+        (10*b.1.read^2*A.report.S.amp*(ampScale Δ.1.read M)) e (J.left e) (J.right e) (J.closed e)).greedy J.d)
     (scriptRun i desk (panelTable bscr) w tag len score amp longer d width point active label mass
       b Δ K N extra extras paint forbid aux index draw grid port rows J.picks J.left J.right J.closed
       J.edges J.piece J.src J.dst dist J.size D u g mt).1.map
       (Option.map (fun p=>(p.1,p.2.read))) =
       (if extra=Q.aux.card ∧ Q.permit l M k=true then
         if Q.crowded A.colors A.grid then none else
-          some (let F:=Frame.render J.edges J.piece J.src J.dst J.closed J.d J.size
-            (fun e=>(Lane.ofDisplay (A.display J.port J.name J.picks) rows
-              (10*b.1.read^2*A.report.S.amp*(ampScale Δ.1.read M)) e (J.left e) (J.right e) (J.closed e)).greedy J.d)
-            (F.verify D u g mt n).map (fun q=>(F,q)))
+          some ((F.verify D u g mt n).map (fun q=>(F,q)))
        else some none) := by
+  dsimp only
   have H:=deskGuard_bins_exact scr w desk ok tag len score amp longer d width point active label mass
     b Δ K extra paint forbid aux index draw grid A W anchor Q hQS hQD hQW hL hd hw hm hP hY hT hg hdraw hS hD hn hr rMass ha hp hz hC hB hlim hk
   let check:=scriptGuard desk w tag len score amp longer d width point active label mass

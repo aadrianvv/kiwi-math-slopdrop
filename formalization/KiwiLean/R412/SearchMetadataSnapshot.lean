@@ -5,7 +5,8 @@ import KiwiLean.R412.SearchMetadataLabelDeck
 import KiwiLean.R412.SearchMetadataScale
 import KiwiLean.R412.SearchMetadataDrawing
 import KiwiLean.R412.SearchStaticPayloadBank
-import KiwiLean.R412.SearchStaticCountRails
+import KiwiLean.R412.SearchStaticNameCounts
+import KiwiLean.R412.SearchStaticCash
 /-! One immutable source-specific render/clock image. It is constructed
 from the actual graph table, raw candidate, tag record and emitted forest
 before y, any trial tape, or any adaptive clock iteration. All row-specific

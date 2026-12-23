@@ -16,10 +16,11 @@ def paidIndices (b:FinBook A) (k:ℕ):List b.Id×ℕ:=
   (cast (congrArg (fun j=>List (Fin j)) (wireLength_eq b.data).1) v.1,n.2+v.2*(k+1)+4)
 def indexFee (t k:ℕ):=(3*t+1)+8*(t+1)^2*(k+1)+4
 theorem paidIndices_spec (b:FinBook A) (k:ℕ):
-    (paidIndices b k).1=List.finRange b.data.length ∧ (paidIndices b k).2≤indexFee b.data.length k:=by
+    (paidIndices b k).1=List.finRange b.data.length ∧ (paidIndices b k).2≤ indexFee b.data.length k:=by
   let n:=wireLength b.data;have N:=wireLength_eq b.data
   refine ⟨?_,?_⟩
-  · change cast _ (physicalRange n.1).1=_;rw [physicalRange_val];exact cast_finRange _
+  · change cast (congrArg (fun j=>List (Fin j)) N.1) (physicalRange n.1).1=List.finRange b.data.length
+    rw [physicalRange_val]; exact cast_finRange N.1
   · change n.2+(physicalRange n.1).2*(k+1)+4≤_
     rw [show n.2=3*b.data.length+1 from N.2,show n.1=b.data.length from N.1]
     exact Nat.add_le_add_right (Nat.add_le_add_left (Nat.mul_le_mul_right _ (physicalRange_cost _)) _) 4
@@ -34,9 +35,10 @@ theorem fillIndices_length (b:FinBook A) (k:ℕ) (f:b.Id→B×ℕ):
     (fillIndices b k f).1.length=b.data.length:=by
   simp only [fillIndices,wholeList_val,List.length_map,(paidIndices_spec ..).1,List.length_finRange]
 theorem fillIndices_work (b:FinBook A) (k:ℕ) (f:b.Id→B×ℕ) (c:ℕ) (H:∀i,(f i).2≤c):
-    (fillIndices b k f).2≤indexFee b.data.length k+(1+b.data.length*(c+4))+5:=by
+    (fillIndices b k f).2≤ indexFee b.data.length k+(1+b.data.length*(c+4))+5:=by
   have B:=wholeList_work f (paidIndices b k).1 c (fun i _=>H i)
-  rw [(paidIndices_spec ..).1,List.length_finRange] at B
+  have L:(paidIndices b k).1.length=b.data.length:=by rw [(paidIndices_spec ..).1,List.length_finRange]
+  rw [L] at B
   exact Nat.add_le_add_right (Nat.add_le_add (paidIndices_spec b k).2 B) 5
 def repeatCell (b:FinBook (Fin a×Fin q)) (desk:List (Fin a×Option (B×FormBox E))) (k:ℕ) (i:b.Id):=
   let r:=b.fetch k i;let t:=storedForm desk k r.1.1;(t.1,r.2+t.2+k+3)

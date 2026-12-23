@@ -4,6 +4,7 @@ set_option synthInstance.maxSize 3072
 set_option maxHeartbeats 95000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
 open Adaptive Spread Stretch.Cone.Run ForestMeter
+attribute [local irreducible] rowAxis Shape.rowSteps Shape.ruledAt Shape.siteAt buildAxisRows
 variable {h n:ℕ}
 theorem actual_site_at_rank (rows:Cells n) (o:Fin n) (z:SerialCell h (Fin n)) (t:TagTable z.2.key n)
     (base:z.2.key.Palette) (k:ℕ) (e:z.2.key.Cells) (j:Fin ((rowAxis rows o z t base e).1.1+1)):
