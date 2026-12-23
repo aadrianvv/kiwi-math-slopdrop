@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Smoothness of the displayed 18-term octahedral perturbation, its genuine normal derivative and compatibility with ring homomorphisms. Not the unrestricted girth theorem or the polynomial positivity certificate.",
+  "modules": {
+    "PerturbationPolynomial": {
+      "source_sha256": "e6bbd1f5e0f62482f7eec819d27a7775b0292ca5781318ec2d872fa3fdca0615",
+      "object_sha256": "44e717cd39c430db3300a049e21c326813971aff15e0ddb3780abb286ca9ecd3",
+      "log_sha256": "257fd4b70d119c1c8e57a01c92fdeae89b07f82706ed5ce83299753d35878d2c",
+      "object_utc": "2026-12-23T02:00:35.240479+00:00",
+      "axiom_reports": [
+        "'KiwiLean.S0002.Perturbation.map_aIn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0002.Perturbation.actual_normal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}
