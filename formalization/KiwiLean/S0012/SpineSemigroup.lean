@@ -66,6 +66,7 @@ theorem spine_real_semigroup (ν : Measure ℕ) [IsProbabilityMeasure ν]
     change w (below T v)*(generationTestReal (below T v) k (fun V=>w V*g V)/generationTestReal (below T v) k w)=_
     rw [q.2]
     field_simp [hm.ne',q.1.ne']
+    rfl
   rw [e]
   field_simp [hm.ne',hwpos.ne']
   <;> ring

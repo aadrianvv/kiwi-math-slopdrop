@@ -27,11 +27,11 @@ theorem ae_every_legal_descendant (A : Set Tree) (hA : MeasurableSet A)
   intro n v hv
   by_contra hn
   have H : f (below T v)≤generationTest T n f :=
-    Finset.single_le_sum (f:=fun i=>f (below T i)) (fun _ _=>zero_le _) hv
+    Finset.single_le_sum (f:=fun i=>f (below T i)) (fun _ _=>bot_le) hv
   rw [ht n] at H
   have E : f (below T v)=1 := by simp [f,hn]
   rw [E] at H
-  exact one_ne_zero (le_antisymm H (zero_le _))
+  exact one_ne_zero (le_antisymm H (bot_le))
 
 #print axioms ae_every_legal_descendant
 end

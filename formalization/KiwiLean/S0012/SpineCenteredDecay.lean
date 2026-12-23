@@ -25,7 +25,7 @@ theorem bounded_centered_spine_energy
     (hwp : ∀ᵐ T ∂gw ν,0<w T)
     (m : ℝ) (hm : 1<m)
     (hSum : ∀ n,∀ᵐ T ∂gw ν,generationTestReal T n w=m^n*w T) :
-    ∃ C : ℝ≥0∞, C≠∞ ∧ ∀ (R : ℝ) (hR : 0≤R) (g : Tree→ℝ) (hg : Measurable g),
+    ∃ C : ℝ≥0∞, C≠∞ ∧ ∀ (R : ℝ) (_hR : 0≤R) (g : Tree→ℝ) (_hg : Measurable g),
       (∀ T,R<w T→g T=0) →
       MemLp g 2 (spineLaw ν (fun U=>ENNReal.ofReal (w U))) →
       (∫ T,w T*g T ∂gw ν=0) →
@@ -51,9 +51,11 @@ theorem bounded_centered_spine_energy
     (spine_energy_withDensity ν w g hw hg hWp).symm
   have hVar : ∫⁻ T,ENNReal.ofReal ((w T*g T)^2) ∂gw ν≤V := by
     unfold V
-    rw [←hB,←lintegral_const_mul _ (hw.mul (hg.pow_const 2)).ennreal_ofReal]
+    have hf : Measurable (fun T=>ENNReal.ofReal (w T*(g T)^2)) := (hw.mul (hg.pow_const 2)).ennreal_ofReal
+    rw [←hB,←lintegral_const_mul _ hf]
     apply lintegral_mono
     intro T
+    change ENNReal.ofReal ((w T*g T)^2)≤ENNReal.ofReal R*ENNReal.ofReal (w T*(g T)^2)
     rw [←ENNReal.ofReal_mul hR]
     apply ENNReal.ofReal_le_ofReal
     by_cases h : R<w T
@@ -73,9 +75,10 @@ theorem bounded_centered_spine_energy
   have H := spine_centered_transfer ν w g hw hg m (zero_lt_one.trans hm) n hwp (hSum n)
     (ENNReal.ofReal (β⁻¹+C₀)*(V+B)) (fun A _=>HB A)
   refine H.trans_eq ?_
-  unfold V
-  rw [add_mul,one_mul]
-  ac_rfl
+  have E : V+B=(ENNReal.ofReal R+1)*B := by unfold V; rw [add_mul,one_mul]
+  rw [E]
+  change ENNReal.ofReal ((m^n)⁻¹)*(ENNReal.ofReal (β⁻¹+C₀)*((ENNReal.ofReal R+1)*B))=_
+  rw [←mul_assoc,←mul_assoc]
 
 #print axioms spine_energy_withDensity
 #print axioms bounded_centered_spine_energy

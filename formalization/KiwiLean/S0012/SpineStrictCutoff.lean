@@ -15,10 +15,10 @@ theorem actual_strict_cutoff (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
     (hwp : ∀ᵐ T ∂gw ν,0<w T) (hI : Integrable w (gw ν)) (hEW : ∫ T,w T ∂gw ν=1)
     (m : ℝ) (hm : 1<m) (hmean : offspringMean ν=ENNReal.ofReal m)
     (hSum : ∀ n,∀ᵐ T ∂gw ν,generationTestReal T n w=m^n*w T)
-    (D : Set Tree) (hD : MeasurableSet D) (R : ℝ) (hR : 0≤R) (hBound : ∀ T∈D,w T≤R)
-    (q : ℝ≥0∞) (hq : q<1) (hsmall : spineLaw ν (fun U=>ENNReal.ofReal (w U)) D≤q) :
+    (q : ℝ≥0∞) (hq : q<1) :
     let Q:=spineLaw ν (fun U=>ENNReal.ofReal (w U))
-    ∃ n : ℕ, 0<n ∧ ∃ ρ : ℝ, 0≤ρ ∧ ρ<1 ∧ ∀ f : Tree→ℝ, Measurable f→MemLp f 2 Q→
+    ∃ ρ : ℝ, 0≤ρ ∧ ρ<1 ∧ ∀ (D : Set Tree), MeasurableSet D→∀ R : ℝ, 0≤R→(∀ T∈D,w T≤R)→Q D≤q→
+      ∃ n : ℕ, 0<n ∧ ∀ f : Tree→ℝ, Measurable f→MemLp f 2 Q→
       MemLp (spineAverageReal w (D.indicator f) n) 2 Q ∧
         lpNorm (spineAverageReal w (D.indicator f) n) 2 Q≤ρ*lpNorm f 2 Q := by
   dsimp only
@@ -43,15 +43,17 @@ theorem actual_strict_cutoff (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
     exact Real.sqrt_lt_sqrt ENNReal.toReal_nonneg hqRH
   let ε := (1-B*J)/(2*(1+B*J))
   have hε : 0<ε := div_pos (sub_pos.mpr hBJ) (by positivity)
-  let L:=max R (K:ℝ)
-  obtain ⟨n,hn,hN⟩:=bounded_centered_spine_norm ν w hw hWp hwp m hm hSum L ε (hR.trans (le_max_left _ _)) hε
   let ρ := B*J+ε*(1+B*J)
   have hρ : 0≤ρ := by dsimp [ρ]; positivity
   have hρ' : ρ<1 := by
     have Hpos : 0<1+B*J := by positivity
     have E : ε*(1+B*J)=(1-B*J)/2 := by unfold ε; field_simp [Hpos.ne']
     dsimp [ρ]; rw [E]; linarith
-  refine ⟨n,hn,ρ,hρ,hρ',?_⟩
+  refine ⟨ρ,hρ,hρ',?_⟩
+  intro D hD R hR hBound hsmall
+  let L:=max R (K:ℝ)
+  obtain ⟨n,hn,hN⟩:=bounded_centered_spine_norm ν w hw hWp hwp m hm hSum L ε (hR.trans (le_max_left _ _)) hε
+  refine ⟨n,hn,?_⟩
   intro f hf hfLp
   let g:=D.indicator f
   let c:=∫ T,g T ∂Q
@@ -75,7 +77,7 @@ theorem actual_strict_cutoff (w : Tree→ℝ) (hw : Measurable w) (hWp : ∀ T,0
   have hgB : lpNorm g 2 Q≤lpNorm f 2 Q := by
     rw [←toReal_eLpNorm,←toReal_eLpNorm]
     exact (ENNReal.toReal_le_toReal hgLp.eLpNorm_ne_top hfLp.eLpNorm_ne_top).mpr (eLpNorm_indicator_le f hD.nullMeasurableSet)
-  have hc : |c|≤B*lpNorm f 2 Q :=
+  have hc : |c| ≤ B*lpNorm f 2 Q :=
     (real_L2_cutoff_mean Q D hD f hfLp).trans (mul_le_mul_of_nonneg_right
       (Real.sqrt_le_sqrt ((ENNReal.toReal_le_toReal (measure_ne_top _ _) (ne_top_of_lt hq)).mpr hsmall)) lpNorm_nonneg)
   exact ⟨hgContr.1,spine_real_rankone_norm Q w g h n c (lpNorm f 2 Q) J B ε hJ.le hε.le hgLp hLp hzDecay.1 hgB hhNorm.le hc hhContr.2 hzDecay.2⟩
