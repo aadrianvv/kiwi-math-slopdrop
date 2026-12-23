@@ -1,0 +1,53 @@
+{
+  "module": "KiwiLean.R412.SearchForestAugmentedTables",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestAugmentedTables.lean",
+  "source_sha256": "42d93b53226d11b989fda2fe9f3e58a4506e9b115f47df1b70ef63acd4cddc69",
+  "object_sha256": "9abd8bef8bda64ddba561135af0d2ecf535a8925cb9589e187b05082ebf9c511",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestAugmentedTables\t42d93b53226d11b989fda2fe9f3e58a4506e9b115f47df1b70ef63acd4cddc69\t9abd8bef8bda64ddba561135af0d2ecf535a8925cb9589e187b05082ebf9c511\t4.978",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.every_emitted_peg_word",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.existing_owner_record",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.hairProbe_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.recordedPegs_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_scanned_prepared_rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.every_emitted_peg_word' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.existing_owner_record' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.hairProbe_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.recordedPegs_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_scanned_prepared_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}
