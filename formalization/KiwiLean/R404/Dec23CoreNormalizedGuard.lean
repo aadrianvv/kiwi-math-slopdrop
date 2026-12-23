@@ -19,9 +19,9 @@ theorem normalized_guard_price (p:Set.Icc (0:ℝ) 1)(o:Site){n:ℕ}(np:0<n){R β
   let d:=volumeExponent
   let t:ℝ:=n
   let i:ℝ:=I.card
-  have tp:0<t:=by exact_mod_cast np
-  have cp:(t/20)^2≤i:=reservoirCore_card_lower _ _
-  have ip:0<i:=(sq_pos_of_pos (div_pos tp (by norm_num))).trans_le cp
+  have tp:0<t:=Nat.cast_pos.mpr np
+  have cp:(t/20)^2≤ i:=reservoirCore_card_lower _ _
+  have ip:0< i:=(sq_pos_of_pos (div_pos tp (by norm_num))).trans_le cp
   have kp:0≤R^(-volumeExponent):=Real.rpow_nonneg rp.le _
   have price:=(true_guard_second_moment p o np kp K0 arms B sep).2
   have pwr:0≤2*d-2:=by norm_num [d,volumeExponent]
@@ -42,7 +42,7 @@ theorem normalized_guard_price (p:Set.Icc (0:ℝ) 1)(o:Site){n:ℕ}(np:0<n){R β
        _≤coreSecondConstant K*400*β^(2*d-2):=mul_le_mul
           (mul_le_mul_of_nonneg_left unit (coreSecondConstant_pos K).le)
           (Real.rpow_le_rpow (div_pos tp rp).le mag pwr)
-          (Real.rpow_nonneg (div_pos tp rp).le _) (by positivity [coreSecondConstant_pos K])
+          (Real.rpow_nonneg (div_pos tp rp).le _) (mul_nonneg (coreSecondConstant_pos K).le (by norm_num))
        _=_:=by ring
 
 #print axioms normalized_guard_price

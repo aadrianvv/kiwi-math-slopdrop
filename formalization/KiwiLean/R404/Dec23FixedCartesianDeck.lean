@@ -17,7 +17,7 @@ def deckIndex (m:ℕ)(R h:ℝ)(z:Site):CartesianDeck m:=fun i=>
 def deckCenter {m:ℕ}(h:ℝ)(v:CartesianDeck m):PhysicalPlane:=
   cartesianTileCenter h (fun i=>(v i:ℤ))
 
-theorem deckIndex_uncut {R h A:ℝ}(hp:0<h)(A0:0≤A){m:ℕ}(size:A/(2*h)+1≤(m:ℝ))
+theorem deckIndex_uncut {R h A:ℝ}(hp:0<h)(_A0:0≤A){m:ℕ}(size:A/(2*h)+1≤(m:ℝ))
     {z:Site}(inside:‖scaledEquilateral R z‖≤A):
     ∀i:Fin 2,(deckIndex m R h z i:ℤ)=scaledAddress R h z i:=by
   intro i

@@ -90,6 +90,15 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.Dec23ActualClockCropPrice",
+      "path": "formalization/KiwiLean/R404/Dec23ActualClockCropPrice.lean",
+      "source": "c2d213fc5a7887e6ab37fc579e8c35e8f202107409c0f33f6b272d5bbc54e5cc",
+      "git_blob": "0a47cdd0859ddb15d5b383e1ce31c25bae5cd436",
+      "artifact": "9cc402150c351d56fc54190b341e487aa94956cfdccef5fd828948b3009889ac",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.clip_code_at_every_bias' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.Dec23ActualGPSAreaUnit",
       "path": "formalization/KiwiLean/R404/Dec23ActualGPSAreaUnit.lean",
       "source": "b777b9a67ad93b731f324eceb26bd1c87ca3c91fbc022986095079137f1d6ece",
@@ -312,6 +321,15 @@
       "git_blob": "6f415a8ee02a0cc63c84475bc8112d8d60baf529",
       "artifact": "6a346a8adb30d9628e619733bb5650a69466f34871758de19af2e707d08259fb",
       "audit": "'KiwiLean.R404.Triangular.fixed_small_radius_shell' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23BuildOrdinaryDeck",
+      "path": "formalization/KiwiLean/R404/Dec23BuildOrdinaryDeck.lean",
+      "source": "439e367e07980b5940f2f21c914be1761fba3b22838adb4068f2fc2b8de6d4af",
+      "git_blob": "82a17330388d31cafc1ae01f590260959dd1bead",
+      "artifact": "58bb62557542d6ee4943bcb51262ad30acb7d3a48528d5bdf0ba6f81d334320f",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.build_ordinary_site_deck' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
       "exit": 0
     },
     {
@@ -591,6 +609,15 @@
       "git_blob": "03778ace86c7294dc4e163a804d690abad90514c",
       "artifact": "e2d291c05cb730f132ff4ee26c41f75efa5aff2171b1e6b440efcf10da22c021",
       "audit": "'KiwiLean.R404.Triangular.ArmMenger.real_pivot_in_one_defect_field' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.ArmMenger.two_pairs_force_local_arms_with_one_defect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23CoreNormalizedGuard",
+      "path": "formalization/KiwiLean/R404/Dec23CoreNormalizedGuard.lean",
+      "source": "8fd3c908aae808981d3db020cfcd0449916c1e0946f909366c2a5810a2f364f2",
+      "git_blob": "86a8c36d5a47f880fa5cfc8da0a687b28391633f",
+      "artifact": "c58f3750dd427def3c584265532969debcc030c35022953f038af3910415106a",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.normalized_guard_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "exit": 0
     },
     {
@@ -1035,6 +1062,15 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.Dec23FixedCartesianDeck",
+      "path": "formalization/KiwiLean/R404/Dec23FixedCartesianDeck.lean",
+      "source": "1b7b12b76ace95f33e6189e68b901a3597da6de18546ce19a86c6cc0ac524593",
+      "git_blob": "27598620d18c39e40d2d2eaec512831505d57b0f",
+      "artifact": "487c3275d9e2132863a832a675cd1e890ba025dd21f6041843a3ac736bbc4c4c",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.deckIndex_uncut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.finite_deck_in_axial_frame' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.Dec23FixedCellArmGate",
       "path": "formalization/KiwiLean/R404/Dec23FixedCellArmGate.lean",
       "source": "41a94fa1d617da7e144741f58a96eb75aaee7495bc508d0017d7135a48dd0aad",
@@ -1392,6 +1428,15 @@
       "git_blob": "c886b6c3fa47d811e4da2a967ef5fe3c54958f2b",
       "artifact": "646239c0b0c75aaf8fc81439825751dfaf7c3d0c82135a2ac2ec083195da5c66",
       "audit": "'KiwiLean.R404.Triangular.HeavyRim.true_majority_heavy_ring' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23HeavyRimScales",
+      "path": "formalization/KiwiLean/R404/Dec23HeavyRimScales.lean",
+      "source": "66ad2cc6a83f92c5f5efadb0508d233636aade9446179807b882cc1189ebee54",
+      "git_blob": "ac6f0794ede66d4af778c98fee8a68028beafb94",
+      "artifact": "2b36fc2206eef413984aa348ed7ee43b69fdf748864bebb281e611e9fd602540",
+      "audit": "'KiwiLean.R404.Triangular.HeavyRim.macroscopic_crop_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "exit": 0
     },
     {
@@ -1809,6 +1854,15 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.Dec23NormalizedShortCosts",
+      "path": "formalization/KiwiLean/R404/Dec23NormalizedShortCosts.lean",
+      "source": "7243ac2d7fa5005992c5ddc65e386e9d0144548b95e0e265d4b362f049b07e7e",
+      "git_blob": "2a14ec8d5722e95bd80c0eda185cb4a300fdecc6",
+      "artifact": "6121cbca0c046c7d68675baa16abf640e370c4344d101a12eb79747096b59914",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.both_short_costs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.Dec23OneReservoirTail",
       "path": "formalization/KiwiLean/R404/Dec23OneReservoirTail.lean",
       "source": "aa65a5519e4be927537ad47c6e750dbc3b7db44a77926578652d20e4d86dba8a",
@@ -2022,6 +2076,15 @@
       "git_blob": "d620ed6e34f43e150c56e6ef4f546b7eb49bc3d8",
       "artifact": "06fb3f4c7d445150e54b61e3b75f0ec3f112165993e4c5c7d6ddb76cae9b3359",
       "audit": "'KiwiLean.R404.Triangular.RecordCross.actual_exterior_from_disk_four_nolin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23PhysicalNormalizedSparse",
+      "path": "formalization/KiwiLean/R404/Dec23PhysicalNormalizedSparse.lean",
+      "source": "52297e50a761cc417578b5a3229114b826f0d05a7f995bd4e26fc4e904ce85bc",
+      "git_blob": "59fb5466acd81a8cb720696afabc857cb2c71dee",
+      "artifact": "870f8ef27e309a3b6af863b7f2ac2a78c2d1cc46896635bd599eb5bb92c47e5c",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.normalized_finite_deck_mean' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
       "exit": 0
     },
     {
@@ -2565,6 +2628,15 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.Dec23SimpleSafeWindow",
+      "path": "formalization/KiwiLean/R404/Dec23SimpleSafeWindow.lean",
+      "source": "8d31d32b84a5ecc8069f07061bec18ed8d6a9dc01f8987aee938c03782db4be9",
+      "git_blob": "1c3edfaabda1c1463d3a7fc9f08ba348dfdc8fc2",
+      "artifact": "90b3e8e2215cb03193f9172a45603f69ecad6fe39d3de3d33cd307fb76165580",
+      "audit": "'KiwiLean.R404.Triangular.near_window_bias_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.closedShortcutCircuit_quarter_subset_RSW' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.Dec23SimultaneousAnnularWindow",
       "path": "formalization/KiwiLean/R404/Dec23SimultaneousAnnularWindow.lean",
       "source": "a0ed75da4c8d993b3ba0566c0995c3c852aeb42cd22ee33561056ac8bdef8334",
@@ -2646,6 +2718,33 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.Dec23SparseApertureOrder",
+      "path": "formalization/KiwiLean/R404/Dec23SparseApertureOrder.lean",
+      "source": "5f3307c51a3148322065512e980a8b7f895436c9c9b573a5cfdf2c3a13ff7fa7",
+      "git_blob": "426296bc0e2e38960b0ba5de0b6c37b19d082a30",
+      "artifact": "1e1f705c857bd3704ddc12af074a78e139ba54fa1001232830a8cdb019700473",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.nested_real_apertures' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23SparseBillAlgebra",
+      "path": "formalization/KiwiLean/R404/Dec23SparseBillAlgebra.lean",
+      "source": "1d08106935f2e228bb5da0ae564350c9120b9c3beffae6834b51f2554fb69a58",
+      "git_blob": "8e7bae0e43c85f40e1fbcf366ead503592c011a0",
+      "artifact": "8f9d084bd22aee59abd39ee6c393fa868bd0961f4f27ea2095e66c88f488487c",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.normalize_sparse_five_prices' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23SparseLatticeScales",
+      "path": "formalization/KiwiLean/R404/Dec23SparseLatticeScales.lean",
+      "source": "0279d99b18e5c3ff3e9f843d9a952b813478910ab9ff1ff262738141a9257496",
+      "git_blob": "0394164c3fee9569ac38aed4c2db7d9f249ba995",
+      "artifact": "195158ad853e52a1a62216984d460f93a620c2053954196967e50b6ed6bb893f",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.in_real_root_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.full_crop_fits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.actual_collar_choices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.actual_outer_core_ratio' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.Dec23SparsePairMeasurable",
       "path": "formalization/KiwiLean/R404/Dec23SparsePairMeasurable.lean",
       "source": "54576959f4ba21aa52ed36b4ee07c08c5bf0834320324898b5bac826cf78a1ef",
@@ -2661,6 +2760,15 @@
       "git_blob": "d2765fb6d1c00b77351811643cf0319ee273036c",
       "artifact": "ab8f5adfe6d80658315a94cbd47e158d1e8aad0aab54efefff56d79aa6977eba",
       "audit": "'KiwiLean.R404.Triangular.RecordCross.continuous_deckDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.sparse_read_is_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.Dec23SparsePhysicalDeck",
+      "path": "formalization/KiwiLean/R404/Dec23SparsePhysicalDeck.lean",
+      "source": "170211f8cd4208d711fdc4e9245dab858d0a221bf6dc206a7a0bc02a7a5a3a2b",
+      "git_blob": "758e8f5eba34adbf5a35137acbff6097493cd562",
+      "artifact": "47994eccf7a083cb908344e399300e0ff0191fc56b7977bbd60bbb7bad62fc2e",
+      "audit": "'KiwiLean.R404.Triangular.RecordCross.remote_radius_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RecordCross.sparse_uses_only_regular_pairs' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
       "exit": 0
     },
     {
@@ -3078,6 +3186,15 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.TriangularEuclideanShortcut",
+      "path": "formalization/KiwiLean/R404/TriangularEuclideanShortcut.lean",
+      "source": "6272d7c02dfbb03617351ce16a61087db2fd5501f6aa4115cb908b6d3a8477fb",
+      "git_blob": "9462d177dc7778703c4726d19a58129d792c0bf4",
+      "artifact": "1485487f68bf9d07a1e1a54bef8dba805189d71cdfa732b1e239a42557e5d017",
+      "audit": "'KiwiLean.R404.Triangular.euclideanBadShortcut_subset_discrete' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.measureReal_euclideanBadShortcut_power' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.TriangularMultipointCircuitError",
       "path": "formalization/KiwiLean/R404/TriangularMultipointCircuitError.lean",
       "source": "4c6322ff0e7bd4f265c79ef357638f27fdd215acee3746cab30d91311dc59d76",
@@ -3093,6 +3210,15 @@
       "git_blob": "ec87c76fb5aa9176ef4cacfac96b67e2eaab3726",
       "artifact": "2a2152832c736dfa0d85be097ea64e723ea16c41dfc4a7aa2b51f057846cc7f5",
       "audit": "'KiwiLean.R404.Triangular.disjointArmNormalizer_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.scaledCutoffMass_eq_conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.disjointArmNormalizer_approx' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "KiwiLean.R404.TriangularOrdinaryBK",
+      "path": "formalization/KiwiLean/R404/TriangularOrdinaryBK.lean",
+      "source": "15bd0923d096b98a3588443bfd59bb2f46bbd1fbc4fac669a0e0a18a1938fa0e",
+      "git_blob": "fd098c94abc04eb4a5b317e00143e3abfbcf8aef",
+      "artifact": "d4230e1a70bcef01834aa3ee4dbd7d028ac087117c6ecb323cc0dbd93e43498b",
+      "audit": "'KiwiLean.R404.Triangular.Walk.first_boundary_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.shortcutOpenCrossingBK' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.horizontalCrossingBK' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.ShortcutUnitPublishedInputs.of_blocking_six' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.FisherPublishedInputs.of_arm_shield_blocker_strip' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
       "exit": 0
     },
     {
@@ -3168,6 +3294,15 @@
       "exit": 0
     },
     {
+      "module": "KiwiLean.R404.TriangularShortcutSegmentCount",
+      "path": "formalization/KiwiLean/R404/TriangularShortcutSegmentCount.lean",
+      "source": "09bfbdb39b7a975ed08f813e986a65e5e3a3049e63259644f876d9115b7f2389",
+      "git_blob": "087c2bd238fdbd5855abdac7ccbc9892d39a5c66",
+      "artifact": "ae244659c6acafbf77d068148934d98354a1743b35c0a2f094055ba45d3ed9a5",
+      "audit": "'KiwiLean.R404.Triangular.manyWideOpenSegments_subset_grid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.measureReal_manyWideOpenSegments_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit": 0
+    },
+    {
       "module": "KiwiLean.R404.WeightedMomentExponential",
       "path": "formalization/KiwiLean/R404/WeightedMomentExponential.lean",
       "source": "68eec84847c57286dd09e2bc1ca182f5c410b5bb28003da01fd650aece908584",
@@ -3197,16 +3332,34 @@
       "git_blob": "fe8a2e3b410296a6a09078d398115ad20b9117b0"
     },
     {
+      "module": "KiwiLean.R404.Dec23ActualTwoGraphLaws",
+      "path": "formalization/KiwiLean/R404/Dec23ActualTwoGraphLaws.lean",
+      "source": "5ceff7abce48abc0519c89c987ff056cab9da14f0bb25c2947caf293f7ae5aac",
+      "git_blob": "238c1f5a0ef208c1afeaf2e34aaec11c5f533cdc"
+    },
+    {
       "module": "KiwiLean.R404.Dec23AreaApertureIndex",
       "path": "formalization/KiwiLean/R404/Dec23AreaApertureIndex.lean",
       "source": "f4c9ccdcb80d93461e87a3d669cdd66aa8d2ca9b38a82ccd1687d644a52feb40",
       "git_blob": "b5106b47ad29a825333c21d582712fb0afadd033"
     },
     {
+      "module": "KiwiLean.R404.Dec23AreaAtomTests",
+      "path": "formalization/KiwiLean/R404/Dec23AreaAtomTests.lean",
+      "source": "9ff716c0a79eade63cf050b20b17e168cd16e0bb35ff9b49b05dc630c2b49ae6",
+      "git_blob": "032ac7ba2fb0eb97e5f459d018ba07300e8fd89a"
+    },
+    {
       "module": "KiwiLean.R404.Dec23AreaContinuityLevels",
       "path": "formalization/KiwiLean/R404/Dec23AreaContinuityLevels.lean",
       "source": "9197b776fa40e8a9995ea795edd775428d513442a7313e43ca949e98626d224e",
       "git_blob": "56d6eab91998656656d07ca2cdbb7b6935c28769"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23AreaPointChart",
+      "path": "formalization/KiwiLean/R404/Dec23AreaPointChart.lean",
+      "source": "51f05781156bcc946b7df5f33bcea9c74b5568fe23a20a206ce02dd648ce6220",
+      "git_blob": "b5fe4b5c818af4735e8d8cefeff9700f1a93b280"
     },
     {
       "module": "KiwiLean.R404.Dec23AreaScaleChange",
@@ -3235,14 +3388,14 @@
     {
       "module": "KiwiLean.R404.Dec23CamiaAxialChart",
       "path": "formalization/KiwiLean/R404/Dec23CamiaAxialChart.lean",
-      "source": "723bda97858b5ed2fce0c9c488f2080cfc320d77219a5ab5ce2d235dfb78b147",
-      "git_blob": "c43119574cab7f2a107ffffc35c4ebec0c8b5bd2"
+      "source": "1949f2fdc79d639a79e4b52a7b34641fa4dae59e11e15286f56734d9b2fbfa56",
+      "git_blob": "9fcfda26dd4dc3b2bf0a030631c8cf44d7d8fd4f"
     },
     {
       "module": "KiwiLean.R404.Dec23CamiaCountingMeasure",
       "path": "formalization/KiwiLean/R404/Dec23CamiaCountingMeasure.lean",
-      "source": "f233ebabcc9dd5a5921d54ab89bffb11bd885b826c829f9b3cdd411906236d5b",
-      "git_blob": "258c9a3dd5c8d292301edf7bc1af8fb53ce12b7b"
+      "source": "0abc71352813dadc57dbd0b0f8c9a9cacbef38eb80027aee62aef92c3cce95c7",
+      "git_blob": "dab83b25681594fe95d04b5ede316e62c428e549"
     },
     {
       "module": "KiwiLean.R404.Dec23CamiaProbeLimitReduction",
@@ -3291,12 +3444,6 @@
       "path": "formalization/KiwiLean/R404/Dec23ContinuousVolumeExcisions.lean",
       "source": "00fa81876e234c3fb180a04a58b8e8cc8081be56723b60650a9122e9c0c15af4",
       "git_blob": "b69964319723f3120ff51fbe5ba02e8b2386ef8a"
-    },
-    {
-      "module": "KiwiLean.R404.Dec23CoreNormalizedGuard",
-      "path": "formalization/KiwiLean/R404/Dec23CoreNormalizedGuard.lean",
-      "source": "cefa246f8d929f865ec0f887c93a12187219166250f9dbfcb824077847bb1e91",
-      "git_blob": "f80673d3be5681ed98fbb47ad1c33b1e2b373d33"
     },
     {
       "module": "KiwiLean.R404.Dec23CriticalBandTest",
@@ -3365,12 +3512,6 @@
       "git_blob": "8085b9b58cfe0c44961ec9a278e59ec432058758"
     },
     {
-      "module": "KiwiLean.R404.Dec23FixedCartesianDeck",
-      "path": "formalization/KiwiLean/R404/Dec23FixedCartesianDeck.lean",
-      "source": "b6660be11394282aa22f30b04ec9460158d0532ec1b1fbce3941322655587ed9",
-      "git_blob": "5fa4bfef99ef16d8aac399ae80b3545233c26c87"
-    },
-    {
       "module": "KiwiLean.R404.Dec23FixedCircuitTrials",
       "path": "formalization/KiwiLean/R404/Dec23FixedCircuitTrials.lean",
       "source": "dad8555fc51fd297bd52d8e30ae8d7021b8fc50caec6f78120a7cc5d84df5b6e",
@@ -3383,10 +3524,22 @@
       "git_blob": "43b60de4bcffdfdb6e715a44dba413f82a37cc58"
     },
     {
+      "module": "KiwiLean.R404.Dec23FixedGPSAreaCells",
+      "path": "formalization/KiwiLean/R404/Dec23FixedGPSAreaCells.lean",
+      "source": "6bd5f475f52348a189305ac9d54c6a5c7b5dfc23c8c92fb2d311132b71bcee86",
+      "git_blob": "471a9fa636e21c7314a154dd0a843748203d2740"
+    },
+    {
       "module": "KiwiLean.R404.Dec23FixedQuadFromAccessibleArc",
       "path": "formalization/KiwiLean/R404/Dec23FixedQuadFromAccessibleArc.lean",
       "source": "bbf540f4d75d543696e318d34145a9aac7e86a6c9d70d89cb2b85ede1bbca61c",
       "git_blob": "451864f1840804b3cfb00341f7f283042a520b44"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23FixedSignedDataset",
+      "path": "formalization/KiwiLean/R404/Dec23FixedSignedDataset.lean",
+      "source": "365624acbf9e16ccbaa00b61e6c8500a449ae42957c22f9911220a49bbeb3050",
+      "git_blob": "ace8f22035e934606b2253f840a6fa26849723ca"
     },
     {
       "module": "KiwiLean.R404.Dec23FlexibleCofinalMass",
@@ -3479,6 +3632,12 @@
       "git_blob": "d367c49b5b41fbcacf503591d5084816ae234964"
     },
     {
+      "module": "KiwiLean.R404.Dec23MeshStencilPricing",
+      "path": "formalization/KiwiLean/R404/Dec23MeshStencilPricing.lean",
+      "source": "03b469176d34079e84eef13d3cddb57436b810b20f6ceaa66951fd5d969bcba5",
+      "git_blob": "9980be10998fc5fea7de2df6d7b5f0d411efb068"
+    },
+    {
       "module": "KiwiLean.R404.Dec23MovingAreaSections",
       "path": "formalization/KiwiLean/R404/Dec23MovingAreaSections.lean",
       "source": "357bad32153878781c3706985e3849aa4cb9f2a926eabbc50bced395d7b226cf",
@@ -3551,12 +3710,6 @@
       "git_blob": "1a90010956cd4ce000cfc256e9d79b8d0fb5858b"
     },
     {
-      "module": "KiwiLean.R404.Dec23NormalizedShortCosts",
-      "path": "formalization/KiwiLean/R404/Dec23NormalizedShortCosts.lean",
-      "source": "580d15932dd5a0a04c4b6136cc75cf66c1323717dbfc65e8bb6df16f3398d9f5",
-      "git_blob": "6abcc60750921b3f34e743fa702f37678ae27c97"
-    },
-    {
       "module": "KiwiLean.R404.Dec23OpenBiasInterval",
       "path": "formalization/KiwiLean/R404/Dec23OpenBiasInterval.lean",
       "source": "1bde9f3abc39a568cc5ef3e5138253e7d016089a7b74fcdbdd9eed2e13bdc879",
@@ -3611,6 +3764,12 @@
       "git_blob": "9ce32593d9191739f3587e44e4be3c700726506d"
     },
     {
+      "module": "KiwiLean.R404.Dec23PhysicalAreaTent",
+      "path": "formalization/KiwiLean/R404/Dec23PhysicalAreaTent.lean",
+      "source": "b7e9caf7a25dfdd049e64f23559305d1563bdea75931c5ba11ce0d0f848df4d3",
+      "git_blob": "532f2977d5c58ddf5a9a2797818c2d9b1a1c9992"
+    },
+    {
       "module": "KiwiLean.R404.Dec23PhysicalEnsembleLaw",
       "path": "formalization/KiwiLean/R404/Dec23PhysicalEnsembleLaw.lean",
       "source": "a127e06f33f279d21acbc16c427a58a094435bbd53fc88a4f4b2d2f6cae1b3bd",
@@ -3623,6 +3782,12 @@
       "git_blob": "38d97be45ffb348c82d81ad6153b0273f39dcb59"
     },
     {
+      "module": "KiwiLean.R404.Dec23PhysicalOldCircleRead",
+      "path": "formalization/KiwiLean/R404/Dec23PhysicalOldCircleRead.lean",
+      "source": "c72a0a0746583acab933cc61155e3fdc91017e4fbc718dbad7e8c692a5208c80",
+      "git_blob": "c67f9abdce257e13d4649b512b966659a34093ba"
+    },
+    {
       "module": "KiwiLean.R404.Dec23PositiveFromPhysicalPriors",
       "path": "formalization/KiwiLean/R404/Dec23PositiveFromPhysicalPriors.lean",
       "source": "61712ef9bc8a3e91204c5f706be6cb844fd4c4491cb0ab901f8513de5b8a862a",
@@ -3633,6 +3798,12 @@
       "path": "formalization/KiwiLean/R404/Dec23PositiveGeometry.lean",
       "source": "1fa133e4bb87afc7ff57b0b0a5beeb65fe18de42239340234addd26e66b50da2",
       "git_blob": "7e8bb4fbec2ce63cc133cfcc13c95f9bc3edd37d"
+    },
+    {
+      "module": "KiwiLean.R404.Dec23RawAreaAtoms",
+      "path": "formalization/KiwiLean/R404/Dec23RawAreaAtoms.lean",
+      "source": "a2e320cd07eed29d1e99ffb36b789dc3bbdc5289d34686e48e0cd75ec5b9af5b",
+      "git_blob": "88d40c59abc4d56b64f43e8b0692fbae1e8a9538"
     },
     {
       "module": "KiwiLean.R404.Dec23RawReferenceRectangles",
@@ -3669,18 +3840,6 @@
       "path": "formalization/KiwiLean/R404/Dec23SignedSoftOccupation.lean",
       "source": "04d696433e87941d90e409773d3254ad68eb2f55a831d13030b21b2322a087a8",
       "git_blob": "ebaece03ec3e813e5df14e4add18edcf354bc2eb"
-    },
-    {
-      "module": "KiwiLean.R404.Dec23SimpleSafeWindow",
-      "path": "formalization/KiwiLean/R404/Dec23SimpleSafeWindow.lean",
-      "source": "8d31d32b84a5ecc8069f07061bec18ed8d6a9dc01f8987aee938c03782db4be9",
-      "git_blob": "1c3edfaabda1c1463d3a7fc9f08ba348dfdc8fc2"
-    },
-    {
-      "module": "KiwiLean.R404.Dec23SparseBillAlgebra",
-      "path": "formalization/KiwiLean/R404/Dec23SparseBillAlgebra.lean",
-      "source": "af47a068de92f7dc391871628f70517a58bab040239fd06a744177c10a5f464a",
-      "git_blob": "7d5250009d5c9ed3ed58eb8d1614e3520f7d1bea"
     },
     {
       "module": "KiwiLean.R404.Dec23SpatialKernelMean",
@@ -3803,12 +3962,6 @@
       "git_blob": "7e5b4c11bf32230ea24802fcf1c72ef34335d068"
     },
     {
-      "module": "KiwiLean.R404.TriangularEuclideanShortcut",
-      "path": "formalization/KiwiLean/R404/TriangularEuclideanShortcut.lean",
-      "source": "6272d7c02dfbb03617351ce16a61087db2fd5501f6aa4115cb908b6d3a8477fb",
-      "git_blob": "9462d177dc7778703c4726d19a58129d792c0bf4"
-    },
-    {
       "module": "KiwiLean.R404.TriangularFixedCircuitInterior",
       "path": "formalization/KiwiLean/R404/TriangularFixedCircuitInterior.lean",
       "source": "9de84559b61dd8ea53cfc71abbfd98d1a1f2c8f5943ca5af0e928390e6deebeb",
@@ -3861,12 +4014,6 @@
       "path": "formalization/KiwiLean/R404/TriangularForcedCircuit.lean",
       "source": "a67fc6b0dcd78d879c5584ee4d485efcb28212f34b0d0c389585653ae7d2b85b",
       "git_blob": "316aa2565edad11a1ec04aa5dda4211de0da6dc7"
-    },
-    {
-      "module": "KiwiLean.R404.TriangularOrdinaryBK",
-      "path": "formalization/KiwiLean/R404/TriangularOrdinaryBK.lean",
-      "source": "15bd0923d096b98a3588443bfd59bb2f46bbd1fbc4fac669a0e0a18a1938fa0e",
-      "git_blob": "fd098c94abc04eb4a5b317e00143e3abfbcf8aef"
     },
     {
       "module": "KiwiLean.R404.TriangularOrdinaryRecordRow",
@@ -3983,12 +4130,6 @@
       "git_blob": "b7a27e388a28066b25a133e0bc7da99b5b879bc1"
     },
     {
-      "module": "KiwiLean.R404.TriangularShortcutSegmentCount",
-      "path": "formalization/KiwiLean/R404/TriangularShortcutSegmentCount.lean",
-      "source": "09bfbdb39b7a975ed08f813e986a65e5e3a3049e63259644f876d9115b7f2389",
-      "git_blob": "087c2bd238fdbd5855abdac7ccbc9892d39a5c66"
-    },
-    {
       "module": "KiwiLean.R404.TriangularWindowDyadic",
       "path": "formalization/KiwiLean/R404/TriangularWindowDyadic.lean",
       "source": "318646a7a3e10ed822c2228741f19e14cf4b279db37546c841ca18fc07247d71",
@@ -4051,7 +4192,7 @@
   ],
   "scope_document": {
     "path": "formalization/checkpoints/dec23/R404-critical-mass-scope.md",
-    "source": "c2672eea4e358c71cefba07eda8659e9a8e77813a58cfa44bcb90a6bec7df6a2",
-    "git_blob": "9e1bfadde0e4654f33a4bec67059f93a81c0ab6d"
+    "source": "d02bbb6c32d5b9d62797b68bbb368a5d111942b9c2345998cd922a29a26a0b60",
+    "git_blob": "b44945557d22be99a544b6539d2072f564e1915a"
   }
 }

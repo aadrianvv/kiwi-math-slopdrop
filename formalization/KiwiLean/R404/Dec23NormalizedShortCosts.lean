@@ -19,7 +19,7 @@ theorem both_short_costs (I W:Finset Site)(p:Set.Icc (0:ℝ) 1)(m n:ℕ){K b c R
   calc _ ≤ (R^2/(I.card:ℝ))*(((I.card:ℝ)/R^2*(armPairConstant K*8)*b^(2-2*armExponent))+
              ((I.card:ℝ)/R^2*(armPairConstant K*8)*c^(2-2*armExponent))):=
            mul_le_mul_of_nonneg_left (add_le_add A B) (div_nonneg (sq_nonneg _) ip.le)
-       _ = _ :=by field_simp [rp.ne',ip.ne'];ring
+       _ = _ :=by field_simp [rp.ne',ip.ne']
 
 #print axioms both_short_costs
 end KiwiLean.R404.Triangular.RecordCross

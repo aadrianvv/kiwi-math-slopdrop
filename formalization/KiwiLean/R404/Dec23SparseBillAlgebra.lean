@@ -8,12 +8,12 @@ namespace KiwiLean.R404.Triangular.RecordCross
 open Real
 
 theorem normalize_sparse_five_prices {R i w X Y bad EI EW T S L e crop guard near:ℝ}
-    (rp:0<R)(ip:0<i)(lp:0≤L)
+    (rp:0<R)(ip:0< i)(lp:0≤L)
     (raw:|R^(-volumeExponent)*i*X-Y|≤
         R^(-volumeExponent)*(i*bad)+R^(-volumeExponent)*EI+2*T+
         (L*R^(-volumeExponent)/4)*EW+L*(R^(-volumeExponent))^2*S)
     (price:R^armExponent*bad≤crop)
-    (root:R^(-volumeExponent)*EI≤i/R^2*e)(outer:R^(-volumeExponent)*EW≤w/R^2*e)
+    (root:R^(-volumeExponent)*EI≤ i/R^2*e)(outer:R^(-volumeExponent)*EW≤w/R^2*e)
     (coarse:R^2/i*T≤guard)(pairs:R^2/i*((R^(-volumeExponent))^2*S)≤near):
     |R^armExponent*X-(R^2/i)*Y|≤crop+e+2*guard+(L/4)*(w/i)*e+L*near:=by
   have sc:(R^2/i)*(R^(-volumeExponent)*i)=R^armExponent:=by
@@ -38,7 +38,7 @@ theorem normalize_sparse_five_prices {R i w X Y bad EI EW T S L e crop guard nea
          apply (mul_le_mul_of_nonneg_left raw pos).trans
          have E:=add_le_add (add_le_add (add_le_add (add_le_add X₀ pI)
            (mul_le_mul_of_nonneg_left coarse (by norm_num:(0:ℝ)≤2)))
-           (mul_le_mul_of_nonneg_left pW (div_nonneg lp (by norm_num)))) (mul_le_mul_of_nonneg_left pairs lp)
+           (mul_le_mul_of_nonneg_left pW (div_nonneg lp (by norm_num:(0:ℝ)≤4)))) (mul_le_mul_of_nonneg_left pairs lp)
          linarith only [E]
 
 #print axioms normalize_sparse_five_prices
