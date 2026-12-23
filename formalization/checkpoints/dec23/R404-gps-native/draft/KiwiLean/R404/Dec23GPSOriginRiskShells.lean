@@ -1,4 +1,7 @@
-import KiwiLean.R404.Dec23GPSMarkedDyadic
+import KiwiLean.R404.Dec23GPSDyadicWeights
+import KiwiLean.R404.Dec23GPSDyadicCount
+import KiwiLean.R404.Dec23GPSCenteredRiskCore
+import KiwiLean.R404.Dec23GPSFiniteRecurrence
 
 /-! The other half of the discrete GPS perturbation estimate (8.5).
 Only sites inside the *smaller*, initially failed importance box are

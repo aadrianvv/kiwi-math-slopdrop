@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec23GPSIndependentAnnuli
-import KiwiLean.R404.Dec23GPSWildcardAnnulus
+import KiwiLean.R404.Dec23GPSWildcardCore
 
 /-! Read sets, exact activation-bit intensity and finite annuli, shared by the marked four-arm recurrence and the ordinary five-arm collar price. -/
 noncomputable section

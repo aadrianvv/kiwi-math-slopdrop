@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23GPSWildcardAnnulus
+import KiwiLean.R404.Dec23GPSWildcardCore
 import KiwiLean.R404.Dec23GPSSecondPivot
 import KiwiLean.R404.Dec23GPSUnstablePivot
 

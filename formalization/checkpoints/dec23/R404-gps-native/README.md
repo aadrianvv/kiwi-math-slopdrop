@@ -352,6 +352,10 @@ The exact physical `single_vs_painted_disk` compares the original one-hex toggle
 
 The earlier local-core-split slice-hash list specifically describes the immutable b5618579b6578d41354f5a58ca41ac3469330788 stage. Its ArmSeparation wrapper was subsequently refined by separating the finite cyclic order and the actual planar exterior winding; exact *current* source and dependency hashes of individual compiled units are in strict.json. The two shell-fee declarations were also separated verbatim to keep the arithmetic module off an expensive geometric import path.
 
+## Fixed-pattern local-patch route (in progress)
+
+Every actual negative switch can split the old open component. The proposed fixed-grid proof deletes the fired squares and reconstructs physical walks through overlapping local critical pieces, with whole macroscopic overlap children as edges (not set contacts). The CCK 7.1/8.2 external results concern only simply connected domains. A small rectangular patch meets at most one separated larger hole; the residual is star-shaped whenever nonempty. Parent identities use the mass of a macroscopic critical child, with the wrong parent charged to actual two-component BK crowding at all its sites and Fatou removing small collars. No multiply connected CCK theorem, ranked trajectory convergence, or numerical green badge is assumed. The literal receipt inventory distinguishes finished stages from staged proofs.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
@@ -390,6 +394,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSCoreRisk`
 - `KiwiLean.R404.Dec23GPSCriticalStability`
 - `KiwiLean.R404.Dec23GPSCycleFork`
+- `KiwiLean.R404.Dec23GPSDyadicCount`
+- `KiwiLean.R404.Dec23GPSDyadicWeights`
 - `KiwiLean.R404.Dec23GPSDyadicZones`
 - `KiwiLean.R404.Dec23GPSEmpiricalClock`
 - `KiwiLean.R404.Dec23GPSExteriorReplacement`
@@ -399,6 +405,8 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSFinitePoissonCloud`
 - `KiwiLean.R404.Dec23GPSFiniteQuadGuards`
 - `KiwiLean.R404.Dec23GPSFiniteReadCore`
+- `KiwiLean.R404.Dec23GPSFiniteReadFrontier`
+- `KiwiLean.R404.Dec23GPSFiniteRecurrence`
 - `KiwiLean.R404.Dec23GPSFoldedClocks`
 - `KiwiLean.R404.Dec23GPSFourAnnularChannels`
 - `KiwiLean.R404.Dec23GPSFourFanGeometry`
@@ -412,6 +420,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSInitialPrice`
 - `KiwiLean.R404.Dec23GPSJointClockReadout`
 - `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
+- `KiwiLean.R404.Dec23GPSLocalActivation`
 - `KiwiLean.R404.Dec23GPSLocalArmExposure`
 - `KiwiLean.R404.Dec23GPSLocalBump`
 - `KiwiLean.R404.Dec23GPSLocalCollar`
@@ -420,6 +429,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSLocalImportant`
 - `KiwiLean.R404.Dec23GPSLocalPivotArms`
 - `KiwiLean.R404.Dec23GPSLocalSignedWindow`
+- `KiwiLean.R404.Dec23GPSLocalSurgery`
 - `KiwiLean.R404.Dec23GPSLocalTileCount`
 - `KiwiLean.R404.Dec23GPSLocalTileFacts`
 - `KiwiLean.R404.Dec23GPSLocalTilePath`
@@ -430,10 +440,14 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSMonotoneChains`
 - `KiwiLean.R404.Dec23GPSMovingSkeleton`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSMultiSwitch`
 - `KiwiLean.R404.Dec23GPSMultiTimeClocks`
 - `KiwiLean.R404.Dec23GPSNetworkSyntax`
 - `KiwiLean.R404.Dec23GPSObservedPoissonCloud`
+- `KiwiLean.R404.Dec23GPSOccupiedHexBags`
 - `KiwiLean.R404.Dec23GPSOwnBitCore`
+- `KiwiLean.R404.Dec23GPSOwnerStability`
+- `KiwiLean.R404.Dec23GPSPhysicalClockArms`
 - `KiwiLean.R404.Dec23GPSPhysicalClusterBag`
 - `KiwiLean.R404.Dec23GPSPhysicalCox`
 - `KiwiLean.R404.Dec23GPSPhysicalCutoffError`
@@ -459,6 +473,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSQuadLawFromCrossings`
 - `KiwiLean.R404.Dec23GPSQuadParameters`
 - `KiwiLean.R404.Dec23GPSQuadPredecessors`
+- `KiwiLean.R404.Dec23GPSQuadRusso`
 - `KiwiLean.R404.Dec23GPSQuadTiling`
 - `KiwiLean.R404.Dec23GPSReferenceSigns`
 - `KiwiLean.R404.Dec23GPSScaledMeasureLaplace`
@@ -477,7 +492,7 @@ Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `st
 - `KiwiLean.R404.Dec23GPSUnstablePivot`
 - `KiwiLean.R404.Dec23GPSUnstablePivotCost`
 - `KiwiLean.R404.Dec23GPSWildcardAnnulus`
-- `KiwiLean.R404.Dec23GPSWindowMetric`
+- `KiwiLean.R404.Dec23GPSWildcardCore`
 
 The fully literal incumbent signature extraction and exact adapter bodies are separately saved under `formalization/optional/r404-gps-signature-replay`, with byte offsets and SHA-256 values in `signature-identity.json`. These draft adapter sources count as checked only when accompanied by an explicit matching signature receipt.
 

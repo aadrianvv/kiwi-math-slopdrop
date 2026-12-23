@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23GPSMacroRadius
 import KiwiLean.R404.Dec23GPSCoreRisk
 
 /-! A supremum over *both* time directions in the actual compact-quad
@@ -16,7 +17,6 @@ private theorem almost_mono {r s : ℝ} (h : r≤s) {V : Set Plane} {Q : Quad Pl
   exact ⟨K,C,N,U.trans (inter_subset_inter (thickening_mono h _) Subset.rfl),
     ⟨a,ak,thickening_mono h _ al⟩,b,bk,thickening_mono h _ br⟩
 
-def macroRadius (r R : ℝ) : ℕ := ⌊r*R/16⌋₊
 
 theorem macro_room {r R : ℝ} (rp : 0<R) (span : 64≤r*R) :
     2≤macroRadius r R ∧ r*R/32≤(macroRadius r R:ℝ) ∧

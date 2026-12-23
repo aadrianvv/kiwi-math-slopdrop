@@ -15,7 +15,7 @@ variable [MetricSpace Z] [SecondCountableTopology Z] [MeasurableSpace Z] [BorelS
 def selected (E:∀n:ℕ,Set (X×Draws n Z)) (x:X):Set (Cloud Z) :=
   {c | (x,(Finset.range c.1).restrict c.2)∈E c.1}
 
-omit [SecondCountableTopology X] [Nonempty Z] in
+omit [MetricSpace X] [BorelSpace X] [MetricSpace Z] [SecondCountableTopology Z] [BorelSpace Z] [SecondCountableTopology X] [Nonempty Z] in
 theorem selected_meas (E:∀n:ℕ,Set (X×Draws n Z)) (m:∀n,MeasurableSet (E n)) (x:X):
     MeasurableSet (selected E x):=by
   let f (c:Cloud Z):Bool:=decide (c∈selected E x)
@@ -32,11 +32,11 @@ theorem selected_meas (E:∀n:ℕ,Set (X×Draws n Z)) (m:∀n,MeasurableSet (E n
 def rowProb (E:∀n:ℕ,Set (X×Draws n Z)) (p:X×FiniteMeasure Z) (n:ℕ):ℝ:=
   (rowLaw n p:Measure (X×Draws n Z)).real (E n)
 
-omit [SecondCountableTopology X] [BorelSpace X] [SecondCountableTopology Z] [BorelSpace Z] in
+omit [MetricSpace X] [MetricSpace Z] [SecondCountableTopology X] [BorelSpace X] [SecondCountableTopology Z] [BorelSpace Z] in
 theorem row_unit (E:∀n:ℕ,Set (X×Draws n Z)) (p:X×FiniteMeasure Z) (n:ℕ) : rowProb E p n∈Icc (0:ℝ) 1 :=
   ⟨measureReal_nonneg,measureReal_le_one⟩
 
-omit [SecondCountableTopology X] in
+omit [MetricSpace X] [BorelSpace X] [BorelSpace Z] [SecondCountableTopology X] in
 theorem selected_series (E:∀n:ℕ,Set (X×Draws n Z)) (m:∀n,MeasurableSet (E n)) (p:X×FiniteMeasure Z):
     (actualCloud p.2).real (selected E p.1)=∑'n:ℕ,weight (p.2.mass:ℝ) n*rowProb E p n :=by
   let μ:=p.2

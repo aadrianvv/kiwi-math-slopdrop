@@ -40,7 +40,7 @@ theorem fifth_at_marked_sites (S : Finset Site) (p q : Bias) {h r t : ℕ} (h1 :
     have five:twoReads J (Prod.fst ⁻¹' fiveZone r t):=fun _ _ x _=>five_reads x
     unfold E;rw [three_zone_price p q (finite_singleton _) i (finite_band _ _ _) a b c (read_firing _) four five,site_firing]
     have m (W:Set Config): μ.real (Prod.fst ⁻¹' W)=(siteLaw p).real W:=by
-      change μ.real (W ×ˢ univ)=_;rw [measureReal_prod_prod,probReal_univ,mul_one]
+      rw [←Set.prod_univ];rw [measureReal_prod_prod,probReal_univ,mul_one]
     rw [m,m]
   refine ((measureReal_mono (μ:=μ) incl).trans (measureReal_iUnion_fintype_le _)).trans_eq ?_
   simp only [shift,dp,Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]

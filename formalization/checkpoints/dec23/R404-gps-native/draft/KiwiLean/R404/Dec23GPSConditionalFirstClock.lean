@@ -49,12 +49,13 @@ theorem conditional_signed_clock (S:Finset Site) {z:S→Z} (inject:Injective z)
     rw [←Measure.map_prod_map P P AF AF,←Measure.map_prod_map V V FF FF,law]
   let b:=fun j=>activatedBias (a:ℝ) (τ j) a.property (τ j).property.1
   have same (j:J):activatedBias r (T*(τ j:ℝ)) hr (mul_nonneg hT.le (τ j).property.1)=b j:=by
-    apply Subtype.ext;change 1-Real.exp (-_)=1-Real.exp (-_)
-    simp only [b,activatedBias,a,mul_assoc]
+    apply Subtype.ext
+    change 1-Real.exp (-(r*(T*(τ j:ℝ))))=1-Real.exp (-((r*T)*(τ j:ℝ)))
+    rw [mul_assoc]
   have no:∀ᵐ u ∂clockPairLaw,∀ij:S×J,u.2 ij.1.val≠b ij.2:=by
     apply ae_all_iff.mpr;intro ij
     have H:MeasurePreserving (fun u:ClockPair=>u.2 ij.1.val) clockPairLaw (volume:Measure Bias):=
-      (measurePreserving_eval_infinitePi (fun _:Site=>(volume:Measure Bias)) ij.1.val).comp (measurePreserving_snd markLaw markLaw)
+      (measurePreserving_eval_infinitePi (fun _:Site=>(volume:Measure Bias)) ij.1.val).comp measurePreserving_snd
     exact H.quasiMeasurePreserving.tendsto_ae.eventually (volume.ae_ne (b ij.2))
   have agree:fixedSigned S r T hr w τ =ᵐ[clockPairLaw] (R ∘ Prod.map F F ∘ Prod.map S.restrict S.restrict):=by
     filter_upwards [no] with u hu;funext ij
@@ -64,12 +65,14 @@ theorem conditional_signed_clock (S:Finset Site) {z:S→Z} (inject:Injective z)
       by_cases h:u.2 ij.1.val≤b ij.2
       · simp [h,show ¬b ij.2≤u.2 ij.1.val from fun back=>hu ij (le_antisymm h back)]
       · simp [h,(lt_of_not_ge h).le]
-    change (twoStep r hr (w,u) _ _,twoStep r hr (w,u) _ _)=_
-    simp only [twoStep,dif_neg pos.not_gt,dif_pos neg,neg_neg,same,Function.comp_apply,Prod.map_apply,R,render,F,allAt,turned,realFlag,
-      Finset.restrict,threshold,b] at bool ⊢
-    rw [bool]
+    change (twoStep r hr (w,u) (T*(τ ij.2:ℝ)) ij.1.val,twoStep r hr (w,u) (-(T*(τ ij.2:ℝ))) ij.1.val)=
+      (w ij.1.val || threshold (b ij.2) (u.1 ij.1.val),w ij.1.val && !threshold (b ij.2) (u.2 ij.1.val))
+    simp only [twoStep,dite_eq_right pos.not_gt,dite_eq_left neg,neg_neg,same,threshold,bool]
+
   change clockPairLaw.map (fixedSigned S r T hr w τ)=(P.prod P).map (R ∘ Prod.map A A)
-  rw [Measure.map_congr agree,←Measure.map_map (RR.comp PP) two.measurable,two.map_eq,←Measure.map_map RR PP,
+  rw [Measure.map_congr agree]
+  change (markLaw.prod markLaw).map ((R ∘ Prod.map F F) ∘ Prod.map S.restrict S.restrict) = _
+  rw [←Measure.map_map (RR.comp PP) two.measurable,two.map_eq,←Measure.map_map RR PP,
     ←pair,Measure.map_map RR AA]
 
 #print axioms conditional_signed_clock
