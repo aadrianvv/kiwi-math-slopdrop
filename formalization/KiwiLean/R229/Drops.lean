@@ -194,4 +194,140 @@ theorem isum_rdrop (V : Fin r → ℕ) (i : ℤ) : ∀ len : ℕ,
     push_cast
     ring_nf
 
+/-- Telescoping consecutive differences. -/
+theorem telescope (F : ℤ → ℤ) (a : ℕ) (k : ℤ) :
+    (∑ j ∈ Finset.range (a + 1), (F (k - (j : ℤ)) - F (k - (j : ℤ) + 1)))
+      = F (k - (a : ℤ)) - F (k + 1) := by
+  induction a with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih]
+    have hstep : k - ((n + 1 : ℕ) : ℤ) + 1 = k - ((n : ℕ) : ℤ) := by push_cast; ring
+    rw [hstep]
+    ring
+
+/-- The rank numbers convolve with a chain, so the right drops add up. -/
+theorem rdrop_cons_eq (a : ℕ) (R : Fin r → ℕ) (k : ℤ) :
+    rdrop (Fin.cons a R) k = p R (k - (a : ℤ)) - p R (k + 1) := by
+  rw [rdrop_cons]
+  exact telescope (p R) a k
+
+/-- In the upper half the truncated drop of `cons a R` is a telescoped rank difference. -/
+theorem D_cons_high (a : ℕ) (R : Fin r → ℕ) {k : ℤ} (hk : 2 * k ≥ nint (Fin.cons a R)) :
+    D (Fin.cons a R) k = p R (k - (a : ℤ)) - p R (k + 1) := by
+  rw [D_eq_rdrop hk, rdrop_cons_eq]
+
+/-- The lower limit `max (k - a) (n_V - k)` of the drop recursion. -/
+def lo (a : ℕ) (R : Fin r → ℕ) (k : ℤ) : ℤ :=
+  max (k - (a : ℤ)) (nint (Fin.cons a R) - k)
+
+theorem lo_le (a : ℕ) (R : Fin r → ℕ) (k : ℤ) (hk : 2 * k ≥ nint (Fin.cons a R)) :
+    lo a R k ≤ k := by
+  refine max_le ?_ ?_
+  · have : (0 : ℤ) ≤ (a : ℤ) := by positivity
+    omega
+  · omega
+
+theorem lo_ge_half (a : ℕ) (R : Fin r → ℕ) (k : ℤ) (_hk : 2 * k ≥ nint (Fin.cons a R)) :
+    2 * lo a R k ≥ nint R := by
+  rcases le_total (k - (a : ℤ)) (nint (Fin.cons a R) - k) with h | h
+  · have hl : lo a R k = nint (Fin.cons a R) - k := max_eq_right h
+    have h2 : 2 * k ≤ nint (Fin.cons a R) + (a : ℤ) := by omega
+    rw [nint_cons] at h2
+    rw [hl, nint_cons]
+    omega
+  · have hl : lo a R k = k - (a : ℤ) := max_eq_left h
+    have h2 : nint (Fin.cons a R) + (a : ℤ) ≤ 2 * k := by omega
+    rw [nint_cons] at h2
+    rw [hl]
+    omega
+
+theorem p_lo (a : ℕ) (R : Fin r → ℕ) (k : ℤ) : p R (lo a R k) = p R (k - (a : ℤ)) := by
+  rcases le_total (k - (a : ℤ)) (nint (Fin.cons a R) - k) with h | h
+  · have hl : lo a R k = nint (Fin.cons a R) - k := max_eq_right h
+    rw [hl, nint_cons, p_symm R]
+    congr 1
+    ring
+  · have hl : lo a R k = k - (a : ℤ) := max_eq_left h
+    rw [hl]
+
+/-- **The drop recursion.**  The truncated drops of `cons a R` are the truncated drops of `R` summed
+over the interval `[max (k - a) (n_V - k), k]`. -/
+theorem D_cons (a : ℕ) (R : Fin r → ℕ) (k : ℤ) :
+    D (Fin.cons a R) k
+      = ∑ m ∈ Finset.range ((k - lo a R k + 1).toNat), D R (lo a R k + (m : ℤ)) := by
+  by_cases hk : 2 * k ≥ nint (Fin.cons a R)
+  · have hlo : lo a R k ≤ k := lo_le a R k hk
+    have hnonneg : (0 : ℤ) ≤ k - lo a R k + 1 := by omega
+    have hlen : lo a R k + (((k - lo a R k + 1).toNat : ℕ) : ℤ) = k + 1 := by
+      rw [Int.toNat_of_nonneg hnonneg]
+      ring
+    have hhalf : 2 * lo a R k ≥ nint R := lo_ge_half a R k hk
+    have hD : ∀ m ∈ Finset.range ((k - lo a R k + 1).toNat),
+        D R (lo a R k + (m : ℤ)) = rdrop R (lo a R k + (m : ℤ)) := by
+      intro m hm
+      refine D_eq_rdrop ?_
+      have hm' : (0 : ℤ) ≤ (m : ℤ) := by positivity
+      omega
+    calc D (Fin.cons a R) k = p R (k - (a : ℤ)) - p R (k + 1) := D_cons_high a R hk
+      _ = p R (lo a R k) - p R (lo a R k + (((k - lo a R k + 1).toNat : ℕ) : ℤ)) := by
+            rw [hlen, p_lo]
+      _ = ∑ m ∈ Finset.range ((k - lo a R k + 1).toNat), rdrop R (lo a R k + (m : ℤ)) :=
+            (isum_rdrop R (lo a R k) _).symm
+      _ = ∑ m ∈ Finset.range ((k - lo a R k + 1).toNat), D R (lo a R k + (m : ℤ)) :=
+            Finset.sum_congr rfl (fun m hm => (hD m hm).symm)
+  · have hzero : D (Fin.cons a R) k = 0 := D_nonpos_below hk
+    have hneg : k - lo a R k + 1 ≤ 0 := by
+      have h1 : nint (Fin.cons a R) - k ≤ lo a R k := le_max_right _ _
+      omega
+    have hempty : (k - lo a R k + 1).toNat = 0 := by omega
+    rw [hzero, hempty]
+    simp
+
+/-- An integer interval is the range of a shift map. -/
+theorem Icc_eq_image_range {l k : ℤ} (h : l ≤ k) :
+    Finset.Icc l k = (Finset.range ((k - l + 1).toNat)).image (fun m : ℕ => l + (m : ℤ)) := by
+  have hn : (((k - l + 1).toNat : ℕ) : ℤ) = k - l + 1 := Int.toNat_of_nonneg (by omega)
+  ext s
+  simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hs : (((s - l).toNat : ℕ) : ℤ) = s - l := Int.toNat_of_nonneg (by omega)
+    exact ⟨(s - l).toNat, by omega, by omega⟩
+  · rintro ⟨m, hm, rfl⟩
+    constructor <;> omega
+
+/-- Summing over an integer interval is summing over a range. -/
+theorem sum_Icc_range {M : Type*} [AddCommMonoid M] (f : ℤ → M) {l k : ℤ} (h : l ≤ k) :
+    (∑ s ∈ Finset.Icc l k, f s) = ∑ m ∈ Finset.range ((k - l + 1).toNat), f (l + (m : ℤ)) := by
+  rw [Icc_eq_image_range h, Finset.sum_image]
+  intro x _ y _ hxy
+  exact_mod_cast (add_left_cancel hxy : ((x : ℤ)) = ((y : ℤ)))
+
+/-- **The drop recursion in interval form.** -/
+theorem D_cons_Icc (a : ℕ) (R : Fin r → ℕ) (k : ℤ) :
+    D (Fin.cons a R) k = ∑ s ∈ Finset.Icc (lo a R k) k, D R s := by
+  rcases lt_or_ge k (lo a R k) with h | h
+  · have hempty : Finset.Icc (lo a R k) k = ∅ := Finset.Icc_eq_empty_of_lt h
+    have hlt : 2 * k < nint (Fin.cons a R) := by
+      rcases le_total (k - (a : ℤ)) (nint (Fin.cons a R) - k) with h2 | h2
+      · have hlo : lo a R k = nint (Fin.cons a R) - k := max_eq_right h2
+        omega
+      · have hlo : lo a R k = k - (a : ℤ) := max_eq_left h2
+        have : (0 : ℤ) ≤ (a : ℤ) := by positivity
+        omega
+    rw [hempty, Finset.sum_empty, D_nonpos_below (by omega)]
+  · rw [D_cons, sum_Icc_range _ h]
+
+/-! ### Axiom audit -/
+
+#print axioms KiwiLean.R229.p_cons
+#print axioms KiwiLean.R229.p_symm
+#print axioms KiwiLean.R229.rdrop_cons
+#print axioms KiwiLean.R229.rdrop_cons_eq
+#print axioms KiwiLean.R229.isum_rdrop
+#print axioms KiwiLean.R229.D_cons_high
+#print axioms KiwiLean.R229.D_cons
+#print axioms KiwiLean.R229.D_cons_Icc
+
 end KiwiLean.R229
