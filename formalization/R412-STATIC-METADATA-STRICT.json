@@ -855,6 +855,111 @@
       "object_sha256": "9abeefd17500513b73e2709de2b5a785997452b4a6ab2de7d9cc9667df440d0e",
       "log_sha256": "d15f4c79f124909ee44ce7f9dd638a02cb6474b70c98ec8b879d3301e32d69e0",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalGateReads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisRows",
+      "source_sha256": "f69c7ca652e8ced5c2323dc75d2471a9cae2ef6a6198a98b00972f6cb966f78e",
+      "object_sha256": "bf6d5e08df5a1e0629b0173415ddffa5a6d9f265e9af647f95ed84363e89b4b3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBlueprint",
+      "source_sha256": "d173d805c4ae5ef84fd161f6eb6b7fa09dc23ab04ed39a4656a22668098d89e9",
+      "object_sha256": "21cebec71c58686bb293bffe39f138ef691f4fbcb51348676084995623c3bbeb",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardExtrema",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "cb6242cb1742177959f7f612f9934a288b36fd0d82a9f2c8ce4248a5b112a640",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardFee",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "c81ad6b18edd7a13802c74b90d197eea921e84d855e44c26418d1a1ef77c26ea",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardGrowth",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "46c113b573a081c51d19041c44ebd1d689d3ae589206f39ba5989a33d4d9559e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardLevels",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "fe8981bb9935726a1dc9b008774155e3d59712ccd824a596404c25206fa165f3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardRun",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "f933049c15500631847a49ef14347c30a3440ec6e80a41401f1d7e4674494556",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLabelPorts",
+      "source_sha256": "7fd20b83f3ccf0f203f9add454f4b0f3a91412e83f52474397f1aa020f35c30c",
+      "object_sha256": "54b39ce15c3abc2994c2a0f05e9572a6ed01a6cb0d3f2a2bded8dcd0a0504e75",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLocalParts",
+      "source_sha256": "2afc562ccf4da1f89c8eb79bb61a5f786d9c6bec8135b189a4ae4694f1cf9105",
+      "object_sha256": "d920a3bbc1a008b6fb17e305ad3617ec769e837d4cd77b351465539bdc6ff9ab",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataMasks",
+      "source_sha256": "a3b7dd4b82c5e6a4aa7d0f8ba1d1a7efd0cc76af7775ba26a1f46c287eb543ee",
+      "object_sha256": "13b9b1a4b8d6e89a027fc20aaa3b2b8aacbf0d79f8dbc9dc6583618f374c0827",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPhysicalRails",
+      "source_sha256": "8c8f506625a5c0d87b2c18916cc60106e51e7436d9bd8ddafb46f0e4164b0148",
+      "object_sha256": "9c5540c15eeb08ad8a58b3c572e6af633900f4c3701cec26002fe8496895ed57",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRowBank",
+      "source_sha256": "7fd20b83f3ccf0f203f9add454f4b0f3a91412e83f52474397f1aa020f35c30c",
+      "object_sha256": "a98b3e67ddee6d0e918159c33322bb2c81f1ca0e0db82bcccc4d0212db4a6e6b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataScriptTable",
+      "source_sha256": "d173d805c4ae5ef84fd161f6eb6b7fa09dc23ab04ed39a4656a22668098d89e9",
+      "object_sha256": "f9362438a7f54e89341fe3acc8099e28fee1446e7f7156e3c31d10e1478b028f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotRoute",
+      "source_sha256": "c15bded56ba2135e779c740d31ed3ae5bc53800d62a30bcdf55321b82d47d677",
+      "object_sha256": "8b56b44f0931bbca27550af93729e29b1ecd065527ce5fb3ae27ccedfb180796",
+      "log_sha256": "ca58fef4efe653ef3e000547bfe16538c8f265e1e4522f24b619beb377da0f81",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_board' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClockBoardRead",
+      "source_sha256": "7d66da93c162150345c1d109245b81a2bc4fbd25061e832df67dca7190793ab4",
+      "object_sha256": "3671416d865d6eb6751a83831fd7a803e1ce11677fa45d5283a35d6a30a0760b",
+      "log_sha256": "fcfd54c448f36976d038c1067bf3d18c9d80d2ce8d26bd35f256b468f7483123",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.liveBoard_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     }
   ]
 }
