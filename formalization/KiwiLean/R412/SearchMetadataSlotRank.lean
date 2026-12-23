@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 3072
 set_option maxHeartbeats 320000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
-open BitWork Perturbation Perturbation.Exact Bump.Exact
+open BitWork Adaptive Perturbation Perturbation.Exact Bump.Exact
 variable {X E:Type} [DecidableEq X] [DecidableEq E] {l M N R T t m w:ℕ}
   (xs:FinBook X) (es:FinBook E) (sb:FinBook (Slots X E l M))
 def slotIndex:sb.Id≃Slots xs.Id es.Id l M:=sb.equiv.trans (Carrier.slot xs.equiv.symm es.equiv.symm)
@@ -52,7 +52,7 @@ theorem readSlotDraw_value (k:ℕ) (u:RawSupply X E M N m l w T t) (tail:Word) (
     value (readSlotDraw sb ex ee k w sh i).1=(grid (slotIndex xs es sb i)).val := by
   dsimp only
   have B:=(sheetWords_read xs.data es.data xs.total es.total ex ee Ex Ee u tail).2.2 (sb.equiv i)
-  unfold readSlotDraw;rw [(sb.fetch_spec ..).1,B]
+  unfold readSlotDraw;dsimp only;rw [(sb.fetch_spec ..).1,B]
   change value (List.ofFn (u.2.2 (sb.equiv i)))=
     (fieldEquiv w (u.2.2 ((Carrier.slot xs.equiv.symm es.equiv.symm).symm
       (Carrier.slot xs.equiv.symm es.equiv.symm (sb.equiv i))))).val

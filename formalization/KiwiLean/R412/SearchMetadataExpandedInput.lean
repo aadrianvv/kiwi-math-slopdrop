@@ -5,6 +5,7 @@ import KiwiLean.R412.SearchMetadataDeskPayload
 usable directly by the pointwise terminal checker. Blueprint data still
 uses the unexpanded original form order. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 550000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
@@ -18,6 +19,10 @@ theorem repeated_agrees (s:PanelForms.Script B (Fin e) v e' l cap) (q:ℕ)
     (P:∀i,(storedForm desk w i).1=some ((s.2 i).1,sealForm (s.2 i).2)):
     DeskAgrees (repeatScript s q b) w (repeatTable b desk w).1 := by
   refine ⟨fun i=>(repeatTable_read b desk w i).trans (P _),(repeatTable_length b desk w).le⟩
+private theorem panelLength {T U : Type} {v e j cap : ℕ} (p : PanelForms.Script T U v e j cap) :
+    (panelTable p).length=p.1.val := by
+  simp only [panelTable,rows1,List.length_map,Finset.length_toList,Finset.card_univ,Fintype.card_fin]
+
 namespace Snapshot
 variable {h n:ℕ} {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} {b:Shape h}
   {p:Placement H b} {scr:b.Script} {I C:Type} (s:Snapshot b I C p scr n)
@@ -43,7 +48,7 @@ theorem testDesk_pay (matchDesk:s.panel=panelTable scr) (q:ℕ): (s.testDesk D q
   have F:f.2≤writeCost s.width b.scriptCap (cellCost s.width (Fintype.card b.Cells) D.es.data.length+4+2*s.width+5):=by
     change (writePanel _ _ s.panel).2≤_;rw [matchDesk];exact writePanel_fee D.es scr s.width
   have L:f.1.length=scr.1.val:=by
-    rw [P];simp only [panelTable,rows1,List.length_map,Finset.length_toList,Finset.card_univ,Fintype.card_fin];rfl
+    exact (congrArg List.length P).trans (panelLength (rebaseScript D.es scr))
   have T:=pairBook_spec scr.1.val q s.width
   have U:=repeatTable_fee t.1 f.1 s.width
   rw [L,show t.1.data.length=scr.1.val*q from T.2.1] at U

@@ -37,6 +37,7 @@ theorem splitName_read (n z:ℕ) (i:Fin (n+z)):
   · apply finSumFinEquiv.injective
     rw [Equiv.apply_symm_apply]
     unfold splitName
+    dsimp only
     split
     · apply Fin.ext
       change n+(unarySub i.val n).1=i.val
@@ -44,6 +45,7 @@ theorem splitName_read (n z:ℕ) (i:Fin (n+z)):
       rename_i e; rw [H] at e; exact Nat.add_sub_of_le (of_decide_eq_true e)
     · rfl
   · unfold splitName
+    dsimp only
     have A:=(unaryLE_val n i.val).2;have B:=(unarySub_val i.val n).2;have C:=i.isLt
     split <;> dsimp only <;> omega
 #print axioms fuseName_read

@@ -33,6 +33,8 @@ theorem snapshot_board [Nonempty z.2.key.Cells] :
       Shape.PreparedRow.actualBoardReader (b:=b) (D:=z.1.val) (xs:=List.finRange n) o f r k := by
     change b.boardDeckRead (b.boardDeck o b.boardBook f r (unaryMul 20000 d.1).1 k (cached).points.1).1 k=_
     rw [K,C];rfl
+  change Models (w.rawBoard b.standardWords (Route.candidates b.RawRays)) (b.boardDeckRead (IMG).board k) ∧
+    Fits (b.boardDeckRead (IMG).board k) (Shape.boardShelf h) ((3*(IMG).points.length^2+1)*(2*k+3)+4)
   rw [eq,J]
   exact ⟨w.boardReader_models o f r k tag (savedRad_exact rows o z t base w tag k) List.mem_finRange,
     Shape.PreparedRow.boardReader_fits (D:=z.1.val) o f r k List.mem_finRange⟩

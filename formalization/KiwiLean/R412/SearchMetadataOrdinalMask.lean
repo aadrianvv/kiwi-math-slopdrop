@@ -5,6 +5,7 @@ import KiwiLean.R412.SearchMetadataBoundedAny
 the actual printed form row (preserving duplicates), not a fresh shape
 enumeration. All source/ghost identifications go through stored names. -/
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 550000
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot
@@ -51,7 +52,7 @@ theorem chartWire_fees (e:D.es.Id) (x:D.xs.Id):
     Nat.add_le_add_right (pegRead_work (s.tagBase,0) v.1 s.tags) 2
   exact ⟨Nat.add_le_add_right (Nat.add_le_add U.2 (Nat.mul_le_mul_right _ P)) 4,
     Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add U.2 R.2) (flagRead_fee s.guards.frozen s.width (r.1,v.1))) 4,
-    Nat.add_le_add_right (Nat.add_le_add U.2 (anyQ_work _ _ (fun _=>le_rfl) _)) 3⟩
+    Nat.add_le_add_right (Nat.add_le_add U.2 (ForestMeter.anyQ_work (fun u=>(decide (v.1=u),s.width+3)) (s.width+3) (fun _=>le_rfl) s.guards.aux)) 3⟩
 #print axioms ordinalTag_exact
 #print axioms ordinalForbidden_exact
 #print axioms ordinalAux_exact

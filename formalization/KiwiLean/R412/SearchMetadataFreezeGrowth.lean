@@ -5,6 +5,7 @@ polynomials. These are bounds on the actual emitted values and visits. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 650000
+set_option maxRecDepth 4096
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase
 open Adaptive Markers Stretch.Cone.Run Stretch Spread ForestMeter SparseMeter BitWork
@@ -42,11 +43,12 @@ theorem growsLabelBuild : Grow (fun a:PriceCase h k=>a.buildLabels.2) := by
     let cross:=1+u*((4*v+1)+2*v+4)
     exact ((1+u*(c+d+4))+(1+u*(c+d+3+4))+(cross*(d+1)+(1+u*v*(c+d+3+4))+4)+5).bound
   exact Q.mono (fun a=>a.labelBill_real)
+attribute [local irreducible] unaryMul in
 theorem growsThreshold : Grow (fun a:PriceCase h k=>a.buildingThreshold.1) ∧ Grow (fun a:PriceCase h k=>a.buildingThreshold.2) := by
   have I:Grow (fun a:PriceCase h k=>a.buildingDD.1):=growInput.mono (fun a=>a.trueCap.step)
-  have L:Grow (fun a:PriceCase h k=>20000*a.buildingDD.1):=by unfold Grow;meter_poly
-  have P:Grow (fun a:PriceCase h k=>1+a.buildingDD.1*(2*20000+4)):=by unfold Grow;meter_poly
-  exact ⟨L.mono (fun a=>(unaryMul_val 20000 a.buildingDD.1).1.le),P.mono (fun a=>(unaryMul_val ..).2.le)⟩
+  have L:Grow (fun a:PriceCase h k=>20000*a.buildingDD.1):=(VisitGrowth.const 20000).mul I
+  have P:Grow (fun a:PriceCase h k=>1+a.buildingDD.1*(2*20000+4)):=(VisitGrowth.const 1).add (I.mul (VisitGrowth.const (2*20000+4)))
+  exact ⟨L.mono (fun a=>(unaryMul_val 20000 a.buildingDD.1).1.le),P.mono (fun a=>(unaryMul_val 20000 a.buildingDD.1).2.le)⟩
 theorem growsFrozenChart : Grow (fun a:PriceCase h k=>a.frozenGuard.2) ∧ Grow (fun a:PriceCase h k=>a.frozenBoard.2) := by
   have A:=(@growsRails h k).1;have R:=(@growsRails h k).2.1
   have E:Grow (fun a:PriceCase h k=>a.cache.edges.1.length):=growGround.2.2.1.mono fun _=>Nat.le_add_right ..

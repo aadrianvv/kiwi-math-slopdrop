@@ -1,5 +1,7 @@
 import KiwiLean.R412.SearchMetadataBucketInputs
-import KiwiLean.R412.SearchMetadataSnapshotBudget
+import KiwiLean.R412.SearchMetadataImageCase
+import KiwiLean.R412.SearchMetadataFreezeCase
+import KiwiLean.R412.SearchStaticWordBudgets
 /-! Genuine common bit width for every scalar kept by the snapshot,
 including the changing scale access, plus the cost of copying its
 actual fraction tape. -/

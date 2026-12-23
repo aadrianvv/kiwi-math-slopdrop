@@ -1,3 +1,4 @@
+import KiwiLean.R412.SearchMetadataImageCase
 import KiwiLean.R412.SearchMetadataFreezeGrowth
 import KiwiLean.R412.SearchMetadataSnapshotValues
 import KiwiLean.R412.SearchStaticWordBudgets
@@ -32,7 +33,6 @@ theorem growsImage : Grow (fun a:PriceCase h k=>a.snapshotAllowance) := by
   have W:=@all_word_work h k;have D:=@growFullDesk h k;have F:Grow (fun a:PriceCase h k=>a.denSeeds.1.K.length):=growSeeds.mono (fun _=>by omega)
   have E:=@growExtras h k;simp only [Grow,snapshotAllowance];meter_poly
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
-abbrev currentImage:=snapshot a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits
 theorem image_priced : (a.currentImage p scr).2≤a.snapshotAllowance := by
   have T:=snapshot_labels a.rows a.o a.z a.w a.t a.base a.colour a.d a.caps p scr a.hits a.G a.graph a.conn a.two a.trees
   have U:a.buildLabels.1.active=a.p.labels:=T.1.trans a.truePorts.labels.symm

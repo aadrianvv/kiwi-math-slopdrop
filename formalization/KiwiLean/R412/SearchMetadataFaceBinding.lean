@@ -1,4 +1,5 @@
 import KiwiLean.R412.SearchMetadataFacePort
+import KiwiLean.R412.SearchMetadataNamedImage
 import KiwiLean.R412.SearchMetadataNumericFits
 import KiwiLean.R412.SearchMetadataSnapshotBoard
 /-! Correctness of the public, graph-free FacePage at the actual

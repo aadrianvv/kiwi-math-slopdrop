@@ -19,7 +19,7 @@ set_option quotPrecheck false
 local notation "IMG" => (snapshot rows o z w t base tag k cap p scr hits).1
 local notation "q" => readNameCounts rows o z w t base tag
 local notation "cached" => w.groundCache q k cap
-/-- Literal source tree, canonical metric/plan and allocation data. No
+/- Literal source tree, canonical metric/plan and allocation data. No
 successful LP point or random sample is needed. -/
 variable (G:SimpleGraph (Fin n)) (hg:Represents (edgeVal (rowEdge rows)) G) (hc:G.Connected) (hn:2≤n)
     (F:hits=rowExpected (edgeVal (rowEdge rows)) (List.finRange n) o z)
@@ -40,9 +40,11 @@ theorem snapshot_core_lists [Nonempty z.2.key.Cells] :
   have P:=(snapshot_columns rows o z w t base tag k cap p scr hits).1
   have A:=snapshot_aux_list rows o z w t base tag k cap p scr hits
   have AF:(IMG).guards.aux=(b.points (List.finRange n)).filter (fun x=>x.isRight):=
-    A.trans (congrArg (fun q:List (b.Points (X:=Fin n))=>q.filter (fun x=>x.isRight)) P)
+    A.trans (congrArg (fun v:List (b.Points (X:=Fin n))=>v.filter (fun x=>x.isRight)) P)
   refine ⟨P.symm,rfl,physicalRange_val _,Fintype.card_fin _,rfl,?_,?_⟩
-  · rw [AF];rfl
+  · rw [AF]
+    exact congrArg (fun t:b.Points (X:=Fin n)→Bool=>((b.points (List.finRange n)).filter t).toFinset)
+      (show (fun x:b.Points (X:=Fin n)=>x.isRight)=Shape.PreparedRow.extra from funext (fun x=>by cases x <;>rfl))
   · rw [AF];exact (points_unique b _ (List.nodup_finRange n)).filter _
 include hg hc hn F in
 theorem snapshot_plan_reads [Nonempty z.2.key.Cells] (xs:FinBook (z.2.key.Points (X:=Fin n)))

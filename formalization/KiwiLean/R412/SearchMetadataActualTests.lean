@@ -1,5 +1,6 @@
 import KiwiLean.R412.SearchMetadataExpandedInput
 import KiwiLean.R412.SearchMetadataOrdinalActual
+import KiwiLean.R412.SearchMetadataSnapshotFilter
 /-! Full-cardinality chart-test rows and the separate unexpanded
 blueprint name array. All labels, source vertices and global edges use
 the actual stored list equivalences; no arbitrary Fin equivalence. -/

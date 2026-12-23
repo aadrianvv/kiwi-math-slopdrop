@@ -1,5 +1,6 @@
-import KiwiLean.R412.SearchMetadataHeaders
-import KiwiLean.R412.SearchMetadataSnapshotBudget
+import KiwiLean.R412.SearchMetadataHeaderValues
+import KiwiLean.R412.SearchMetadataImageCase
+import KiwiLean.R412.SearchMetadataReadHeader
 /-! Bind the header machine to the *actual* point and complete label list
 in the once-per-record preflight. The supported-label sublist may be very
 different, and is not used in the encoded width. -/
@@ -8,29 +9,29 @@ set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 650000
 noncomputable section
 namespace KiwiLean.R412.Routing.Diagram.Search.StaticMeter
-open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork
-variable {X I:Type}
-def readHeaders (h i D:ℕ) (xs:List X) (all:List I): Headers×ℕ :=
-  let m:=wireLength xs;let l:=wireLength all;let v:=headers h i m.1 D l.1
-  (v.1,m.2+l.2+v.2+4)
+open Adaptive Markers Stretch.Cone.Run Stretch Spread BitWork ForestMeter
 namespace PriceCase
 variable {h k:ℕ} (a:PriceCase h k)
-abbrev preflightHead:=readHeaders h a.z.2.key.level.val a.z.1.val a.cache.points.1 a.cache.labels.1
 theorem completeLabelCount : a.cache.labels.1.length=Fintype.card a.w.Label := by
   let L:=a.w.labelList a.z.2.key.standardWords
   have E:a.cache.labels.1=L:=a.cache.label_eq.trans (List.nodup_dedup _).dedup
   rw [E]
   exact listing_size L (a.w.label_cover List.mem_finRange) (List.nodup_dedup _)
 variable {V E:Type} [Fintype V] [Fintype E] {H:Diagram V E} (p:Placement H a.z.2.key) (scr:a.z.2.key.Script)
+omit [Fintype V] [Fintype E] in
 theorem preflightHead_actual [Nonempty a.z.2.key.Cells] :
     let C:=a.w.toCode p scr a.o List.mem_finRange;let u:=a.preflightHead.1
     u.j=C.j ∧ u.l=C.l ∧ u.w=C.w ∧ u.N=C.N ∧ u.bits=C.bits := by
   let b:=a.z.2.key;let n:=Shape.PreparedRow.count (b:=b) (X:=Fin a.n)
-  have Z:=headerCalc_val h b.level.val (lit (A:=Unit) n) (lit a.z.1.val) (lit (Fintype.card a.w.Label)) ()
-  change let v:=(headers h b.level.val (wireLength a.cache.points.1).1 a.z.1.val (wireLength a.cache.labels.1).1).1
-         v.j=_ ∧ v.l=_ ∧ v.w=_ ∧ v.N=_ ∧ v.bits=_
-  rw [(wireLength_eq _).1,(wireLength_eq _).1,a.completeLabelCount,show a.cache.points.1.length=n from a.size_m]
-  simpa only [Shape.PreparedRow.rawWidth,Shape.PreparedRow.TreeId,Fintype.card_fin] using Z
+  let s:=headerValues h b.level.val n a.z.1.val (Fintype.card a.w.Label)
+  have read:a.preflightHead.1=s:=by
+    change (headers h b.level.val (wireLength a.cache.points.1).1 a.z.1.val (wireLength a.cache.labels.1).1).1=_
+    rw [(wireLength_eq _).1,(wireLength_eq _).1,a.completeLabelCount,show a.cache.points.1.length=n from a.size_m]
+    exact headers_values .. 
+  have C:=a.w.rawHeader_values p scr a.o List.mem_finRange
+  exact ⟨(congrArg Headers.j read).trans C.1,(congrArg Headers.l read).trans C.2.1,
+    (congrArg Headers.w read).trans C.2.2.1,(congrArg Headers.N read).trans C.2.2.2.1,
+    (congrArg Headers.bits read).trans C.2.2.2.2⟩
 theorem allHeaderGrowth (h:ℕ) : ∃j,∀ (b:Shape h) m D L,let u:=headers h b.level.val m D L
     u.1.j+u.1.l+u.1.w+u.1.N+u.1.bits+u.2≤(m+D+L+2)^j := by
   classical

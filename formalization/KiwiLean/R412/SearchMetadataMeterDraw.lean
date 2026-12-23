@@ -23,7 +23,10 @@ and both non-wall references to the same numerical slot. -/
 theorem slotMeterDraw_pays (k:ℕ) (draw:sb.Id→Word×ℕ) (j:sb.Id):
     (draw j).2+(xs.data.map fun _=>(slotOut xs es sb k j).2).sum+
       (slotOut xs es sb k j).2+(slotOut xs es sb k j).2≤(slotMeterDraw xs es sb k draw j).2 := by
-  simp only [slotMeterDraw,List.map_const',List.sum_replicate,nsmul_eq_mul,Nat.add_mul]
+  simp only [slotMeterDraw,List.map_const',List.sum_replicate,nsmul_eq_mul]
+  let c:=(slotOut xs es sb k j).2
+  change (draw j).2+xs.data.length*c+c+c≤(draw j).2+(xs.data.length+2)*c+3
+  rw [Nat.add_mul]
   omega
 #print axioms slotMeterDraw_fee
 #print axioms slotMeterDraw_pays
