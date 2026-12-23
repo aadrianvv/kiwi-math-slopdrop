@@ -141,6 +141,27 @@
       "object_sha256": "ff3fdf491cb7679bddd9d331fbfb8d0d5bd76689d301a96393acacf4863fd726",
       "log_sha256": "16a7374464f94dfce26d440cd319b180851b627305c3d159518ff2721d3cbd7c",
       "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.boardReader_models' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.boardReader_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoundedAny",
+      "source_sha256": "06e85b6aba34c39eec439184fb656ae12b3e7146a952ad2fdf4ae66df2396a52",
+      "object_sha256": "c5c3430767ac744b7b39bf9f31ccc593c33a09e27c318386ff8f7574b37f6e3d",
+      "log_sha256": "a8f381025966d6b1479136eaa109550ff8dfe0fca6df6646a1198a16cc878a7e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.anyQ_mem_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.separated_true' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.separated_fee' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClamp",
+      "source_sha256": "16d834ec9945bd256b265e9b2399e806eddd54ebea647edf260702cbb94c69d7",
+      "object_sha256": "7a17d240f5f72766ad0241ca16c06e09b794939e1c3e884b3f0536d04f9b4cea",
+      "log_sha256": "1a36bce2807de16e39c754b7e6a500b768e8aad440bf5fdca851d82dd0d34421",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.clamp_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFlags",
+      "source_sha256": "d74f4010f1c5322a26100c47b7aa0ba31681134cf33c4c1d839b1884bbd401c0",
+      "object_sha256": "e6fd95307148a4758cb37d123ba34a2650178a2b7c88e9de3c3f09b23f2e2495",
+      "log_sha256": "6cee4909a19f6c8b91f45658ac087b63cae67f98bcd35136bf484d3b3ffb11fd",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.flagList_val' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairFlag_read' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairFlag_fee' depends on axioms: [propext, Quot.sound]"
     }
   ]
 }
