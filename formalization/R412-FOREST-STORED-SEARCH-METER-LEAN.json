@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Constructive (computable) first, universal, existential and subset selection scans on the ordered complete vertex listing; callback-aware visit bounds. Component not a full forest claim.",
+  "module": "KiwiLean.R412.SearchForestProbes",
+  "strict_command": "lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/SearchForestProbes.olean KiwiLean/R412/SearchForestProbes.lean",
+  "source_sha256": "eae75b38d7a4c6a616eed2bd37958df8216edfe62fecef6d67744b9d12bcffc5",
+  "object_sha256": "749f58f6846e6fc2aff6523973357a446e85ef5e36bdeed4bb4c279ad328b717",
+  "log_sha256": "257c38ce528303b360faf0462e20c63dad5945e2a64d06b09f2a5f72914537ef",
+  "checked_declarations": [
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.firstQ_work",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.allQ_iff",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.anyQ_iff",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_value",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_work"
+  ],
+  "receipt": "START=2026-12-23T04:27:44Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\neae75b38d7a4c6a616eed2bd37958df8216edfe62fecef6d67744b9d12bcffc5  KiwiLean/R412/SearchForestProbes.lean\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.firstQ_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.allQ_iff' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.anyQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_work' depends on axioms: [propext, Classical.choice, Quot.sound]\nreal 2.78\nuser 2.22\nsys 0.55\nEXIT=0\nEND=2026-12-23T04:27:47Z\neae75b38d7a4c6a616eed2bd37958df8216edfe62fecef6d67744b9d12bcffc5  KiwiLean/R412/SearchForestProbes.lean\n749f58f6846e6fc2aff6523973357a446e85ef5e36bdeed4bb4c279ad328b717  .lake/build/lib/lean/KiwiLean/R412/SearchForestProbes.olean\n"
+}

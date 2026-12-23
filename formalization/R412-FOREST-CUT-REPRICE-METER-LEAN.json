@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Algorithmic preprocessing primitives for recursive output-tree probes, actual edge prices and boundary/volume radius scans; no whole-runtime claim.",
+  "module": "KiwiLean.R412.SearchForestRoundsCharge",
+  "strict_command": "lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/SearchForestRoundsCharge.olean KiwiLean/R412/SearchForestRoundsCharge.lean",
+  "source_sha256": "a612a873e942d5bdc4e178ff7f42fe053ad33053b263bc15e6cfbe62db2fbddc",
+  "object_sha256": "7337d35a531f36a497336d7d3e3cc81b43ebe14aa13ae1d45fe8714ec5d55cba",
+  "log_sha256": "64eece8ee8e515cde95335d79c4fb00593577bd4de90142b4e5f66421d1606b5",
+  "checked_declarations": [
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.inspect_work",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.treeDistance_value",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.reprice_value",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.reprice_work",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.cheapScan_value",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sparseScan_value",
+    "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sparseScan_work"
+  ],
+  "receipt": "START=2026-12-23T04:25:25Z\nFLAGS=-j1 -DwarningAsError=true --error=hasSorry\na612a873e942d5bdc4e178ff7f42fe053ad33053b263bc15e6cfbe62db2fbddc  KiwiLean/R412/SearchForestRoundsCharge.lean\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.inspect_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.treeDistance_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.reprice_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.reprice_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.cheapScan_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sparseScan_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.sparseScan_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nreal 4.61\nuser 3.86\nsys 0.72\nEXIT=0\nEND=2026-12-23T04:25:29Z\na612a873e942d5bdc4e178ff7f42fe053ad33053b263bc15e6cfbe62db2fbddc  KiwiLean/R412/SearchForestRoundsCharge.lean\n7337d35a531f36a497336d7d3e3cc81b43ebe14aa13ae1d45fe8714ec5d55cba  .lake/build/lib/lean/KiwiLean/R412/SearchForestRoundsCharge.olean\n"
+}
