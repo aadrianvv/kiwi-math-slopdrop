@@ -1,0 +1,4 @@
+Strict exit 0. Shared GW dependency.
+source SHA256 7f613d14d9753b0c49396161842131f78a4addea9d3721a8a532c92044fa04c6
+object SHA256 5d8f6c4a57ea83118ed0f25d907a99ceb59d76810a45bc64ac868ca655af691d
+'KiwiLean.S0012.limit_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]

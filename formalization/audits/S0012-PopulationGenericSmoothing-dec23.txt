@@ -1,0 +1,4 @@
+Strict exit 0. Shared GW dependency.
+source SHA256 54b5b3f558d74c23b1966a8b985928db54e2989aff4112196ce2b641e98db358
+object SHA256 ba7de533b87ef66531f9cf48246f49da56a107c6f9d91ef1952c305a2cb05872
+'KiwiLean.S0012.ae_smoothing_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
