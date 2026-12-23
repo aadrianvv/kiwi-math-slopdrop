@@ -859,3 +859,7 @@ The [exact two-state module](S0580-SCOPE.md) reuses S0001’s uniformization and
 ## S0410: ternary pure-O interval counterexample (partial)
 
 [Both endpoints, exhaustive midpoint exclusion, and the arbitrary-field level/Hilbert companion](S0410-SCOPE.md) are verified. The midpoint certificate covers all 341,055 ordered quartets in 231 kernel-checked chunks. The companion proves type four, complementary top-multiplication injectivity, and every midpoint Hilbert rank over any field. The exact codimension-one interval property is also proved. The general codimension-two interval theorem required for “first failing codimension exactly three” remains outside the checked scope, so this is not a full ranked closure. Run `S0410_JOBS=2 ./replays/check-s0410.sh` for the strict cold replay.
+
+## S0696: dense graphs with cyclic neighborhoods (normal-move unique sums)
+
+The [permutation-vector unique-sum module](S0696-SCOPE.md) proves the normal adjacent-value swap case for actual permutation vectors. Equal permutation norms give squared difference two; parity restricts the difference to the two swap coordinates, and orthogonality forces opposite signs. Consequently `p+q = b+c` implies `(p,q) = (b,c)` or `(c,b)`. The Gray cycle, skipped three-cycle case, flag-surface construction, connected sums, and all quantitative asymptotics remain open. Run `./replays/check-s0696.sh` for the strict cold replay and eight allowed-axiom reports.
