@@ -1,0 +1,50 @@
+{
+  "module": "KiwiLean.R007.CausalRealization",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CausalRealization.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.StandardPulse": "31f51d70c32fe374b530ef387059556176bf21aadcabad95cc5ef475c6a942d9",
+    "KiwiLean.P4a.CausalMarkov": "defe4f1000985bdf82e3b982d5ee63ade2125341bf7d50d2961f60de9cf731f5"
+  },
+  "source_sha256": "9bcf446954d977072903ebcbb397c74b96d592bf890b9bd768e0dc13b771ab80",
+  "object_sha256": "b8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CausalRealization\t9bcf446954d977072903ebcbb397c74b96d592bf890b9bd768e0dc13b771ab80\tb8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89\t5.675",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hidden_corr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hidden_position",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cut_state",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_markov_state",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.hidden_corr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.hidden_position' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.cut_state' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.actual_markov_state' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
