@@ -86,17 +86,48 @@ provider has been identified in the checked sources. The remaining gap is
 a substantial foundational formalization, not a one-line application or an
 estimate of a few recompilations.
 
+## Cutoff and integral developments
+
+The conditional independent Bernoulli marking uses an actual product measure
+and its Laplace integral, not a transfer axiom. Under convergence in law of
+the **unmarked weighted intensity alone**, the Poisson formula survives
+averaging over arbitrary random pivotal environments: the pointwise error
+is bounded by twice the site-mark probability, uniformly over cardinalities
+and spatial test weights. No independence of the pivotal environment from
+the critical configuration, no coupling of environments across meshes, and
+no uniform expected-number-of-sites bound is required. The initial-white
+finite activation-pattern identity is separately proved for the original
+uniform marks. Joint macroscopic convergence of the unmarked pivotal measures
+and the critical quad state is not obtained by this calculation.
+
+There is also a native alternative to assuming full GPS path convergence.
+For each time and error tolerance, assume that a fixed-cutoff encoded law
+converges and that the full finite mesh state is coupled to it with a
+uniform tail bound. Native Levy-Prokhorov compactness then *constructs* a
+continuum weak state law along the joint fine-mesh / prescribed-time
+filter. The filter is proved nontrivial at **every real time** by explicit
+inverse-bias sequences. Convergence holds for every diverging positive
+real mesh sequence and every independently chosen interior bias sequence
+approaching that time. The required geometric finite-cutoff convergence
+and probability estimate are still open, not renamed as checked results.
+
 ## Replay inventory
 
 Direct strict source at the normal `formalization/KiwiLean/R404/` paths. See `strict.json` for hashes of all exact source and dependency objects plus the compiler axiom traces.
 
+- `KiwiLean.R404.Dec23GPSActivatedClocks`
+- `KiwiLean.R404.Dec23GPSAnnealedPivotal`
 - `KiwiLean.R404.Dec23GPSCadlagMarks`
 - `KiwiLean.R404.Dec23GPSCalibration`
+- `KiwiLean.R404.Dec23GPSCofinalCutoffs`
 - `KiwiLean.R404.Dec23GPSFourRays`
+- `KiwiLean.R404.Dec23GPSLimitFromCutoffs`
 - `KiwiLean.R404.Dec23GPSMarkedPathLaw`
 - `KiwiLean.R404.Dec23GPSMovingTime`
+- `KiwiLean.R404.Dec23GPSPivotalThinning`
 - `KiwiLean.R404.Dec23GPSPoissonCutoff`
 - `KiwiLean.R404.Dec23GPSUniformClock`
 - `KiwiLean.R404.Dec23GPSUniformMarks`
+- `KiwiLean.R404.Dec23GPSUniformPoisson`
 
 The optional variant is in `formalization/optional/r404-gps-clock-refactor`. The two clock modules have unchanged entire nonimport bodies. Five variant modules passed; the accompanying three modified legacy reexports (PeelGauge, PeelConvex, TriangularCylinderHarris) describe a proposed coherent import refactor and are NOT counted as freshly replayed. Three full-rank-facing / obstruction files in `draft/` are explicit, not marked verified. No `sorry` or custom axiom has been used to check any claim in the receipt. No completed R404 badge is asserted.
