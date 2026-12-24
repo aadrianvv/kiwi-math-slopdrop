@@ -113,27 +113,23 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
   "`S` increases strictly for `0 ≤ k < T`, stays constant for `T ≤ k < b` and decreases strictly for
   `b ≤ k < e`", with `T = e - b` and `b` the smallest degree dominating a maximal monomial.
 
-Replay: `bash replays/check-r229.sh` checks source hashes and builds all nine modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 66 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes: equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, `F_mul_S1`, `F_mul_S2`, `box_inter`, equation (5), `p_gain_upper`, `p_gain_lower`, `S_step_lower`, `S_step_upper`, `S_strict_lower`, `S_strict_upper` and `S_flat_upper` hold numerically for the box model of the manuscript's §2, so none of the formalized statements is vacuous or mis-stated. The strict replay passed all nine modules, all 66 reports, and all 600 numerical cross-checks.
+`KiwiLean/R229/Chain.lean` — **Lemma 4, inequality (4), complete for arbitrary nested boxes**:
+
+- `boxDiff` measures the total coordinate difference, and `boxDiff_update_lt` proves that increasing one deficient coordinate strictly decreases it.
+- `D_pos_of_nested_of_product_pos` proves that if `C ≤ B ≤ A`, `k ≤ ℓ`, and `D_C ℓ · D_A k > 0`, then both intermediate drops `D_B k` and `D_B ℓ` are positive. The proof reads all three support intervals from `D_pos_iff` and uses `nint_mono`.
+- `D_ratio_chain` composes two adjacent ratio inequalities and cancels the positive intermediate drop without division.
+- `D_ratio_nested_aux` inducts on the remaining coordinate difference, applying `D_ratio_step` at one coordinate and the induction hypothesis to the updated box. The zero-product case is trivial by nonnegativity.
+- **`D_ratio_nested`** concludes `D_C ℓ · D_A k ≤ D_C k · D_A ℓ` for every `C ≤ A` coordinatewise and every `k ≤ ℓ`. Thus Lemma 4(4) is now complete, not merely available for one-coordinate steps.
+
+Replay: `bash replays/check-r229.sh` checks source hashes and builds all ten modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 71 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all ten modules, all 71 reports, and all 600 numerical cross-checks.
 
 ## Not claimed
 
-The unimodality theorem itself. The remaining obligations are exactly the manuscript's:
+The unimodality theorem itself and the ranked sharp-threshold companion remain open.
 
-1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, i.e.
-   `D_C k · D_A ℓ ≥ D_C ℓ · D_A k` for `k < ℓ` and `C ≤ A`. For a single-coordinate step
-   `C = (R, a)`, `A = (R, a+1)` inequality (4) is **complete** (`D_ratio_cons`, `D_ratio_pair`), in all
-   three regimes and at all degrees, and the one-coordinate step is available at an arbitrary coordinate
-   (`D_ratio_step`, via the permutation symmetry `D_perm`). What remains is the chaining of these steps
-   through the intermediate boxes `C = V_0 ≤ … ≤ V_s = A` of a general `C ≤ A`: it is a purely algebraic
-   composition, and `D_pos_iff` provides the positivity of every intermediate drop at the two indices as
-   soon as `D_C ℓ · D_A k > 0` (the case `D_C ℓ · D_A k = 0` is trivial).
-2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
-   then flat, then strictly decreasing, including the odd middle-degree case analysis.  The shape of
-   `S` itself (its strict-increase, constant and strict-decrease ranges) is checked in
-   `Assembly.lean`; what is missing is the comparison of the `p_C` term against the gains of `S`, which
-   uses (4) in the upper half, and the odd middle-degree case analysis at the single central step.
+1. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing, then flat, then strictly decreasing, including the odd middle-degree case analysis. The shape of `S` itself is checked in `Assembly.lean`; the comparison of the `p_C` term against the gains of `S` and the central-step case analysis remain unformalized. General inequality (4) is now available through `D_ratio_nested`.
+2. **Sharpness of the type threshold**: the ranked row also includes an explicit nonunimodal type-three example. That companion is not formalized in the imported development.
 
-Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and
-inequality (3) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.
+Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and both inequalities (3) and (4) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.
 
 No `sorry`, `admit` or added axiom appears in the checked files.

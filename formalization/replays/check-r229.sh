@@ -16,7 +16,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/r229-source.sha256
 mkdir -p "$cold/KiwiLean/R229"
-for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio; do
+for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain; do
   lean -j1 -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true \
     -o "$cold/KiwiLean/R229/$f.olean" "KiwiLean/R229/$f.lean" | tee -a "$log"
 done
@@ -33,7 +33,7 @@ required = {
     "KiwiLean.R229.F_mul_S2", "KiwiLean.R229.F_mul_shift", "KiwiLean.R229.F_mul_left2",
     "KiwiLean.R229.D_adjacent_cons", "KiwiLean.R229.D_ratio_cons",
     "KiwiLean.R229.D_pos_iff", "KiwiLean.R229.D_lc", "KiwiLean.R229.D_ratio_pair",
-    "KiwiLean.R229.D_perm", "KiwiLean.R229.D_ratio_step", "KiwiLean.R229.box_inter",
+    "KiwiLean.R229.D_perm", "KiwiLean.R229.D_ratio_step", "KiwiLean.R229.D_ratio_nested", "KiwiLean.R229.box_inter",
     "KiwiLean.R229.hrank_eq", "KiwiLean.R229.p_gain_upper", "KiwiLean.R229.p_gain_lower",
     "KiwiLean.R229.S_strict_lower", "KiwiLean.R229.S_strict_upper",
     "KiwiLean.R229.S_flat_upper",
