@@ -13,6 +13,8 @@ import KiwiLean.S0282.Shell
 import KiwiLean.S0282.Sums
 import KiwiLean.S0282.Mass
 import KiwiLean.S0282.Construction
+import KiwiLean.S0282.Cardinality
+import KiwiLean.S0282.IntegerMass
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -126,3 +128,21 @@ import KiwiLean.S0282.Construction
 #print axioms KiwiLean.S0282.inBox_two_smul_of_mem_sphere
 #print axioms KiwiLean.S0282.constant_of_embeddedCell_threeAP
 #print axioms KiwiLean.S0282.exists_finiteShellConstruction
+#print axioms KiwiLean.S0282.embeddedCell_card_of_inBox
+#print axioms KiwiLean.S0282.embeddedCell_card_sphere
+#print axioms KiwiLean.S0282.sumSet_subset_box
+#print axioms KiwiLean.S0282.embeddedCell_add_eq_embeddedSumSet
+#print axioms KiwiLean.S0282.card_embeddedCell_add_le
+#print axioms KiwiLean.S0282.card_embeddedCell_add_sphere_le
+#print axioms KiwiLean.S0282.embeddedShellSums_subset_embeddedCell_add
+#print axioms KiwiLean.S0282.integerWeightedMass_eq_card_filter
+#print axioms KiwiLean.S0282.embeddedCell_card_lower_bound
+#print axioms KiwiLean.S0282.embeddedCell_pos_of_lower_bound
+#print axioms KiwiLean.S0282.finiteShellConstruction_cardinality
+#print axioms KiwiLean.S0282.inBox_of_mem_shellSums
+#print axioms KiwiLean.S0282.embedded_sum_mem_embeddedShellSums_iff
+#print axioms KiwiLean.S0282.integerWeightedMass_embeddedShellSums_eq
+#print axioms KiwiLean.S0282.integerWeightedMass_le_card_sq
+#print axioms KiwiLean.S0282.integerWeightedMass_div_card_sq_le_one
+#print axioms KiwiLean.S0282.integerWeightedMass_finiteShellConstruction
+#print axioms KiwiLean.S0282.finiteShellConstruction_mass_bounds
