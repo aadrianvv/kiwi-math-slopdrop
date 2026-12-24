@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checked advances after the initial Dot snapshot. Pass one or more result IDs
-# for a smaller replay. With no arguments all four groups are checked.
+# for a smaller replay. With no arguments all five groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R404 R419 R411 R418; fi
+if [[ $# == 0 ]]; then set -- R404 R419 R411 R418 R407; fi
 modules=()
 for result in "$@"; do
   case "$result" in
@@ -70,6 +70,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{JetSplice,JetSpliceBounds,FrozenInterval,FrozenComparison})
       modules+=(KiwiLean.R411.{CollarProduct,CollarGain,CollarCapped,CollarSum,PolynomialBarrier,BarrierIteration,CollarTerms})
       modules+=(KiwiLean.R411.{CollarCone,CollarPairs,CollarSigns})
+      modules+=(KiwiLean.R411.{CollarVariation,CollarTaylor,CollarPolynomial,CollarSplit,CollarAlternant})
+      modules+=(KiwiLean.R411.{WeakVariation,ContactSpacing,AlternantReduction})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -100,6 +102,9 @@ for result in "$@"; do
       modules+=(KiwiLean.R418.{OrdinaryRadiiLabelled,OrdinaryRadiusSetEndpoint,ReducedPointPairCameron,NativeHereditaryPartitions,FirstOrderNativeCameron,FactorOrbitGrowth})
       modules+=(KiwiLean.R418.{GenericTransportSwaps,StronglyMinimalDisintegrated,StronglyMinimalTransport,GenericCorrespondenceGrid,StronglyMinimalCircuits,StronglyMinimalCanonical})
       modules+=(KiwiLean.R418.{CounterexampleResidual,CameronLimits})
+      ;;
+    R407)
+      modules+=(KiwiLean.P25a.{JointOrbits,Residual,Classes,GuardActions,SupportedGluing})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

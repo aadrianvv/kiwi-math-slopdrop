@@ -63,7 +63,7 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 
 ### Rank 16 supplies the rank 7 one-arm normalization
 
-The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, critical paper limits and the GPS trajectory law. This replay is separate from the four-group script.
+The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, critical paper limits and the GPS trajectory law. This replay is separate from the five-group script.
 
 ### Characteristic two, nodal comparison and local pivotal estimates
 
@@ -81,6 +81,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [BlockExterior](../../KiwiLean/R404/BlockExterior.lean) bounds the sum of exterior arm probabilities from below. [ExteriorPrice](../../KiwiLean/R404/ExteriorPrice.lean) connects these arms to a pivotal site. [GateFromCriticalArms](../../KiwiLean/R404/GateFromCriticalArms.lean) uses the resulting derivative bound to prove the gate comparison up to first failure, removing a hypothesis from the joint theorem.
 * **41.** [FrozenComparison](../../KiwiLean/R411/FrozenComparison.lean) and [CollarTerms](../../KiwiLean/R411/CollarTerms.lean) control the effect of replacing an initial interval by its Taylor polynomial. [CollarPairs](../../KiwiLean/R411/CollarPairs.lean) reduces the remaining small-neighborhood argument in the large-order range to a condition on values of pairs of functions.
+
+### Supported actions and alternation
+
+* **28 · Monadic NIP and exponential orbit growth.** [JointOrbits](../../KiwiLean/P25a/JointOrbits.lean) gives the back-and-forth argument for joint orbits on a subset. [SupportedGluing](../../KiwiLean/P25a/SupportedGluing.lean) proves the gluing and complement results of §3 using the R418 orbit machinery. Replay this group with `R407`.
+* **41.** [ContactSpacing](../../KiwiLean/R411/ContactSpacing.lean) and [AlternantReduction](../../KiwiLean/R411/AlternantReduction.lean) reduce the remaining endpoint neighborhood in the large-order range to existence of an alternating function whose highest jet is constant on the initial interval. Existence remains open.
 
 ## Initial snapshot replay
 
