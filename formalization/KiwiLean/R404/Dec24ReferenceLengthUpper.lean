@@ -9,7 +9,7 @@ namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set MeasureTheory Clock
 def PublishedUpperProduct (ε η G:ℝ)(free:Bool):Prop :=
   ∀ p:Bias, (p:ℝ)≠1/2→|(p:ℝ)-1/2|≤η→
-    |(p:ℝ)-1/2|*(nolinLength ε p:ℝ)^2*
+    |(p:ℝ)-1/2| *(nolinLength ε p:ℝ)^2*
       (siteLaw KiwiLean.R398.Arm.critical).real (fourOriginWord free (nolinLength ε p))≤G
 
 theorem reference_length_upper {ε η G d:ℝ}{free:Bool}(dp:0<d)(Gp:0<G)

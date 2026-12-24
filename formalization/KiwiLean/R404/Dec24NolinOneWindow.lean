@@ -1,6 +1,6 @@
-import KiwiLean.R404.Dec24LiteralNolinOneArm
+import KiwiLean.R404.Dec24NolinColoredLower
+import KiwiLean.R404.Dec24NolinColoredUpper
 import KiwiLean.R404.Dec24NolinLengthExpansion
-import KiwiLean.R404.Dec24CriticalBoxArms
 /-! All colored root-cluster one-arm powers to a prescribed physical
 radius A, uniformly over homogeneous near-critical bias paths. The only
 near-critical arm comparison is Nolin's (6.1) on its actual single
@@ -23,48 +23,7 @@ theorem one_word_to_colored {p:Bias}{a B k K:ℝ}{n:ℕ}
        a*(siteLaw KiwiLean.R398.Arm.critical).real (oneMarker m) ≤ (siteLaw p).real (oneMarker m) ∧
        (siteLaw p).real (oneMarker m) ≤ B*(siteLaw KiwiLean.R398.Arm.critical).real (oneMarker m)) :
       BoxPowers p ((1/4)*a*k*2^(-armExponent)) (max 1 (B*2*K*((1/2:ℝ)^(-armExponent)))) n := by
-  let pc:=KiwiLean.R398.Arm.critical
-  have E:0<armExponent:=by norm_num [armExponent]
-  have np:0<(n:ℝ):=by exact_mod_cast npos
-  have n1:(1:ℝ)≤n:=by exact_mod_cast (show 1≤n by omega)
-  constructor
-  · have near: a*(siteLaw pc).real (fullPlaneArm 0 (n+1)) ≤ (siteLaw p).real (oneMarker (n+1)) :=
-      (mul_le_mul_of_nonneg_left (measureReal_mono (colored_in_marker (by omega))) ap.le).trans
-         (cmp _ (by omega) le_rfl).1
-    have low: (1/4:ℝ)*(a*(k*((n+1:ℕ):ℝ)^(-armExponent))) ≤ (siteLaw p).real (fullPlaneArm 0 n) :=
-      (mul_le_mul pq ((mul_le_mul_of_nonneg_left (crit _ (by omega)).1 ap.le).trans near)
-         (by positivity) p.2.1).trans (origin_factor _)
-    have pow: 2^(-armExponent)*(n:ℝ)^(-armExponent) ≤ ((n+1:ℕ):ℝ)^(-armExponent) := by
-      rw [←Real.mul_rpow (by norm_num:0≤(2:ℝ)) np.le]
-      apply Real.rpow_le_rpow_of_nonpos (by positivity)
-      · push_cast;linarith
-      · exact neg_nonpos.mpr E.le
-    nlinarith only [low,mul_le_mul_of_nonneg_left pow (show 0≤(1/4:ℝ)*a*k by positivity)]
-  · by_cases ns:n=1
-    · subst n
-      simp only [Nat.cast_one,Real.one_rpow,mul_one]
-      exact (measureReal_le_one (μ:=siteLaw p)).trans (le_max_left _ _)
-    have h2:2≤n:=by omega
-    let m:=n-1
-    have mh:0<m:=by dsimp [m];omega
-    have successor:m+1=n:=by dsimp [m];omega
-    have center:(1/2:ℝ)*(siteLaw pc).real (oneMarker n)≤(siteLaw pc).real (fullPlaneArm 0 m):=by
-      have hh:=origin_factor (p:=pc) m
-      rwa [successor] at hh
-    have upper:(siteLaw p).real (fullPlaneArm 0 n)≤ B*(2*(K*(m:ℝ)^(-armExponent))) := by
-      have lo: (siteLaw pc).real (oneMarker n) ≤ 2*((siteLaw pc).real (fullPlaneArm 0 m)):=by linarith only [center]
-      exact ((measureReal_mono (colored_in_marker (by omega))).trans (cmp n h2 (by omega)).2).trans
-        (mul_le_mul_of_nonneg_left (lo.trans (mul_le_mul_of_nonneg_left (crit m mh).2 (by norm_num))) Bp.le)
-    have denom:(1/2:ℝ)*n≤m:=by
-      have z:(m:ℝ)+1=n:=by exact_mod_cast successor
-      have two:(2:ℝ)≤n:=by exact_mod_cast h2
-      linarith only [z,two]
-    have pow:(m:ℝ)^(-armExponent)≤(1/2:ℝ)^(-armExponent)*(n:ℝ)^(-armExponent):=by
-      rw [←Real.mul_rpow (by norm_num:0≤(1/2:ℝ)) np.le]
-      exact Real.rpow_le_rpow_of_nonpos (by positivity) denom (neg_nonpos.mpr E.le)
-    have hh: (siteLaw p).real (fullPlaneArm 0 n) ≤ (B*2*K*((1/2:ℝ)^(-armExponent)))*(n:ℝ)^(-armExponent):=by
-      nlinarith only [upper,mul_le_mul_of_nonneg_left pow (show 0≤B*2*K by positivity)]
-    exact hh.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg np.le _))
+  exact ⟨colored_word_lower pq ap kp npos crit cmp, colored_word_upper Bp Kp npos crit cmp⟩
 
 theorem common_colored_powers {ε q g η Λ c d A:ℝ} (P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(a0:0<A)(lp:0<Λ)(dp:0<d)

@@ -35,7 +35,7 @@ theorem shortcut_grid_estimates (θ δ η:ℝ) (th:0<θ) (θsmall:θ≤1/96) (δ
       have id:(R*δ)/(R*η)=δ/η:=by field_simp [rp.ne',ηp.ne']
       rw [id] at cmp
       calc
-        _ = (16/θ)*(δ/η) := by field_simp [th.ne',ηp.ne'] <;> ring
+        _ = (16/θ)*(δ/η) := by field_simp [th.ne',ηp.ne']
         _ ≤ _ := mul_le_mul_of_nonneg_left cmp kp.le
 #print axioms shortcut_grid_estimates
 end KiwiLean.R404.Triangular.OrdinaryArms

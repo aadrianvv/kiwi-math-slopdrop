@@ -19,19 +19,19 @@ theorem diagonal_uniform {I B:Type*} {F:Filter I} (b₀:B) {Cond Test:I→B→Pr
   have admissible:∀ᶠ i in F,Cond i (p i):=by
     filter_upwards [base] with i ok
     by_cases h:Bads i
-    · simpa only [p,dif_pos h] using h.choose_spec.1
-    · simpa only [p,dif_neg h] using ok
+    · simpa only [p,dite_eq_left h] using h.choose_spec.1
+    · simpa only [p,dite_eq_right h] using ok
   filter_upwards [paths p admissible] with i hi b hb
   by_contra ht
   have h:Bads i:=⟨b,hb,ht⟩
-  exact h.choose_spec.2 (by simpa only [p,dif_pos h] using hi)
+  exact h.choose_spec.2 (by simpa only [p,dite_eq_left h] using hi)
 
 /-- A fixed integer threshold for *all* biases within the stated scaled window. -/
 theorem unit_bias_uniform {Test:ℝ→Bias→Prop}
     (paths:∀ p:ℝ→Bias,(∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤1*R^(-(3/4:ℝ))) →
        ∀ᶠ R:ℝ in atTop,Test R (p R)) :
     ∃ lmin:ℕ,0<lmin ∧ ∀ l:ℕ,lmin≤l→∀ p:Bias,
-        |(p:ℝ)-1/2|*(l:ℝ)^(3/4:ℝ)≤1→Test l p := by
+        |(p:ℝ)-1/2| *(l:ℝ)^(3/4:ℝ)≤1→Test l p := by
   let Cond:=fun (R:ℝ)(p:Bias)=>|(p:ℝ)-1/2|≤1*R^(-(3/4:ℝ))
   have base:∀ᶠ R:ℝ in atTop,Cond R KiwiLean.R398.Arm.critical := by
     filter_upwards [eventually_gt_atTop (0:ℝ)] with R rp

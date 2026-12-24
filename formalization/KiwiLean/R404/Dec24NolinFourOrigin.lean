@@ -19,7 +19,9 @@ theorem four_word_to_envelope (free:Bool) (n:ℕ): fourOriginWord free n ⊆ fou
   let A:Threads ω (axialRim n) := ⟨dir,ord,first,V,ds,fun i z hz=>⟨(col i z hz).1,(col i z hz).2.2⟩,
     fun i=>⟨last i,⟨out i,(tr i).2.1,(tr i).2.2⟩,(tr i).1⟩⟩
   refine ⟨A, fun i=>⟨out i,last i,(tr i).2.2,(tr i).2.1,?_⟩⟩
-  exact (tr i).1.mono fun z hz=>⟨hz,(col i z hz).2.1⟩
+  apply (tr i).1.mono
+  intro z hz
+  exact ⟨hz,(col i z hz).2.1⟩
 
 theorem envelope_to_free_four (n:ℕ): fourEnvelope n ⊆ fourOriginWord true n := by
   classical
@@ -34,9 +36,9 @@ theorem envelope_to_free_four (n:ℕ): fourEnvelope n ⊆ fourOriginWord true n 
 theorem free_four_exact (n:ℕ): fourOriginWord true n=fourEnvelope n :=
   Subset.antisymm (four_word_to_envelope true n) (envelope_to_free_four n)
 
-theorem product_word_to_envelope (free:Bool) {p:Bias}{n:ℕ}{g:ℝ}
-    (h:g ≤ |(p:ℝ)-1/2|*(n:ℝ)^2*(siteLaw KiwiLean.R398.Arm.critical).real (fourOriginWord free n)) :
-    g ≤ |(p:ℝ)-1/2|*(n:ℝ)^2*axialFour n :=
+theorem product_word_to_envelope (free:Bool) {p:Set.Icc (0:ℝ) 1}{n:ℕ}{g:ℝ}
+    (h:g ≤ |(p:ℝ)-1/2| *(n:ℝ)^2*(siteLaw KiwiLean.R398.Arm.critical).real (fourOriginWord free n)) :
+    g ≤ |(p:ℝ)-1/2| *(n:ℝ)^2*axialFour n :=
   h.trans (mul_le_mul_of_nonneg_left (measureReal_mono (four_word_to_envelope free n)) (by positivity))
 #print axioms free_four_exact
 #print axioms product_word_to_envelope

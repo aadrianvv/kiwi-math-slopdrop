@@ -13,7 +13,7 @@ theorem canonical_uniform_windows {ε q g η c d:ℝ} (P:PublishedStrips ε q g 
     (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ∃ (lmin J:ℕ)(w b K:ℝ),20≤lmin ∧ 100≤J ∧ 0<w ∧ 0<b ∧ 0<K ∧ q≤1 ∧
-      ∀ l:ℕ,lmin≤l→∀ p:Bias, |(p:ℝ)-1/2|*(l:ℝ)^(3/4:ℝ)≤1 →
+      ∀ l:ℕ,lmin≤l→∀ p:Bias, |(p:ℝ)-1/2| *(l:ℝ)^(3/4:ℝ)≤1 →
         (1/4:ℝ)≤p ∧ (1/4:ℝ)≤1-(p:ℝ) ∧ 1≤⌊w*l⌋₊ ∧ 22*l≤J*⌊w*l⌋₊ ∧
         StripWindow p q ⌊w*l⌋₊ ∧ StripWindow (unitInterval.symm p) q ⌊w*l⌋₊ ∧
         ∀ (y:Site)(n:ℕ),0<n→n≤3*l→ b*(n:ℝ)^(-armExponent) ≤ (siteLaw p).real (fullPlaneArm y n) ∧
@@ -39,7 +39,7 @@ theorem canonical_uniform_windows {ε q g η c d:ℝ} (P:PublishedStrips ε q g 
   obtain ⟨l₀,_,each⟩:=unit_bias_uniform (Test:=Test) good
   have qbound:q≤1:=by
     let l:=max 20 l₀
-    have pc: |(KiwiLean.R398.Arm.critical:ℝ)-1/2|*(l:ℝ)^(3/4:ℝ)≤1:=by change |(1/2:ℝ)-1/2|*(l:ℝ)^(3/4:ℝ)≤1;norm_num
+    have pc: |(KiwiLean.R398.Arm.critical:ℝ)-1/2| *(l:ℝ)^(3/4:ℝ)≤1:=by change |(1/2:ℝ)-1/2| *(l:ℝ)^(3/4:ℝ)≤1;norm_num
     obtain ⟨_,_,m,_,W,_⟩:=each l (le_max_right _ _) _ pc
     exact (W.lower 1 (by decide) m).trans measureReal_le_one
   refine ⟨max 20 l₀,J,w,b,K,le_max_left _ _,jl,wp,bp,Kp,qbound,?_⟩
