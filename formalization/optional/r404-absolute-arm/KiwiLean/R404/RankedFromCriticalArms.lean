@@ -1,11 +1,11 @@
 import KiwiLean.R404.ShapeFromCriticalArms
-import KiwiLean.R404.GateCriticalLower
+import KiwiLean.R404.GateFromCriticalArms
 import KiwiLean.R404.Dec24R398AbsoluteDisk
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
-Both applications use the same printed law, same critical limits and
-same signed derivative comparison. The one-arm prefactor and power saving are
+Both applications use the same printed law and critical limits. The
+gate comparison is derived using first-failure and block estimates. The one-arm prefactor and power saving are
 provided by the existing rank-16 proof on the same site space.
 -/
 noncomputable section
@@ -17,10 +17,9 @@ variable {Z T:Type*} [MetricSpace Z] [MeasurableSpace Z] [BorelSpace Z]
     [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
 
 theorem ranked_from_critical_arms :
-    ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧
-    ∀ {ε c : ℝ} {h : Z ≃ₜ Bound}, 0 < ε → ε ≤ e → 0 < c →
+    ∀ {c : ℝ} {h : Z ≃ₜ Bound}, 0 < c →
     Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
-    ArmMenger.CriticalPaperLimits ArmMenger.centerDisk → Nolin.Gates.SignedComparison ε →
+    ArmMenger.CriticalPaperLimits ArmMenger.centerDisk →
     Published98 h (fun n => Clock.weight (Clock.diskExit n)) T →
     (∃ (cV : ℝ) (F : ℕ → ℝ → ℝ), 0 < cV ∧ CriticalCumulativeLimit cV ∧
       (∀ c, CriticalCumulativeLimit c → c = cV) ∧
@@ -41,11 +40,20 @@ theorem ranked_from_critical_arms :
   obtain ⟨d,η,hd,hη,disk⟩ := proved_disk_one_arm
   obtain ⟨e,ep,eh,scalar⟩ := nearCritical_profile_from_critical_arms (Z := Z) (T := T)
   obtain ⟨b,bp,_,shape⟩ := shape_companion_from_critical_arms (Z := Z) (T := T)
-  refine ⟨min e b,lt_min ep bp,(min_le_left e b).trans_lt eh,?_⟩
-  intro ε c h hp le hc sharp paper cap path
-  have gate := Nolin.Gates.gate_of_signed_comparison ArmMenger.centerDisk_masks paper hc sharp cap
-  exact ⟨scalar hp (le.trans (min_le_left _ _)) hc hd sharp hη disk paper gate path,
-    shape hp (le.trans (min_le_right _ _)) hc hd sharp hη disk paper gate path⟩
+  intro c h hc sharp paper path
+  let ε := min e b
+  have hp : 0 < ε := lt_min ep bp
+  have le : ε ≤ e := min_le_left _ _
+  have law := disk.limit hη
+  have one : ∀ᶠ u : ℝ in atTop, d/2 ≤ u^armExponent * KiwiLean.R398.Arm.diskProb u ∧
+      u^armExponent * KiwiLean.R398.Arm.diskProb u ≤ d+1 :=
+    ((law.eventually_const_lt (half_lt_self hd)).and (law.eventually_lt_const
+      (lt_add_one d))).mono fun _ a => ⟨a.1.le,a.2.le⟩
+  obtain ⟨_,_,env⟩ := Pivotal.critical_envelope_from_two_sided_order (half_pos hd) one
+  have gate := Nolin.Gates.gate_from_critical_arms ArmMenger.centerDisk_masks paper hc sharp env hp
+    (le.trans_lt eh)
+  exact ⟨scalar hp le hc hd sharp hη disk paper gate path,
+    shape hp (min_le_right _ _) hc hd sharp hη disk paper gate path⟩
 
 #print axioms ranked_from_critical_arms
 end KiwiLean.R404.Triangular.Shape

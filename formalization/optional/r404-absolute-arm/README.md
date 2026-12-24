@@ -2,12 +2,13 @@
 
 The [joint theorem](KiwiLean/R404/RankedFromCriticalArms.lean) uses the [rank-16 proof](../r398/README.md) to supply a positive one-arm prefactor and power saving on the same triangular-lattice product space for both the cluster-size and shape conclusions. Both optional adapters and the two rank-16 bridge modules passed strict compilation and kernel replay.
 
-The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes four mathematical inputs, in addition to the parameter and positivity conditions.
+The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes three mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.
 2. `ArmMenger.CriticalPaperLimits` for the fixed four-arm and moving four- and six-arm disk estimates.
-3. `Nolin.Gates.SignedComparison` at one admissible threshold. The [critical lower bound](../../KiwiLean/R404/GateCriticalLower.lean) starts the comparison.
-4. `DiskThreshold.Published98` for the GPS trajectory law.
+3. `DiskThreshold.Published98` for the GPS trajectory law.
+
+The [gate lower bound](../../KiwiLean/R404/GateFromCriticalArms.lean) now follows from the critical hypotheses and the one-arm estimate. Block resampling supplies a lower bound for the square crossing derivative, which extends the small-bias bound up to the first failed square.
 
 The [older adapter](KiwiLean/R404/Dec24RankedWithProvedOneArm.lean) retains its original, longer hypothesis list. It is outside this replay.
 

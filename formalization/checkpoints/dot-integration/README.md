@@ -63,7 +63,7 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 
 ### Rank 16 supplies the rank 7 one-arm normalization
 
-The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The four remaining inputs are the sharp critical four-arm law, critical paper limits, signed gate comparison and the GPS trajectory law. This replay is separate from the three-group script.
+The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, critical paper limits and the GPS trajectory law. This replay is separate from the four-group script.
 
 ### Characteristic two, nodal comparison and local pivotal estimates
 
@@ -76,6 +76,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [GateLocalLower](../../KiwiLean/R404/GateLocalLower.lean) proves the prescribed four-arm lower bound at small scaled bias from the critical inputs. [BlockSquare](../../KiwiLean/R404/BlockSquare.lean) gives a positive sum for any cover of the central half-square, and [BlockUniform](../../KiwiLean/R404/BlockUniform.lean) controls a pivotal block by a cover of a larger one. The local bound on scaled bias for this comparison uses the block size, independent of the ambient square.
 * **34.** [LiftSpanning](../../KiwiLean/P26a/LiftSpanning.lean) and [PrimitiveCoefficients](../../KiwiLean/P26a/PrimitiveCoefficients.lean) give the rank and coefficient arguments for lifting from characteristic two.
 * **41.** [KarlinReduction](../../KiwiLean/R411/KarlinReduction.lean) derives the actual endpoint supremum and attainment for k ≥ 38, n−k ≥ 26 and either n ≥ 256 or both indices ≥ 50, assuming the small-neighborhood estimate for all lengths at least two.
+
+### Gate comparison and endpoint splines
+
+* **7.** [BlockExterior](../../KiwiLean/R404/BlockExterior.lean) bounds the sum of exterior arm probabilities from below. [ExteriorPrice](../../KiwiLean/R404/ExteriorPrice.lean) connects these arms to a pivotal site. [GateFromCriticalArms](../../KiwiLean/R404/GateFromCriticalArms.lean) uses the resulting derivative bound to prove the gate comparison up to first failure, removing a hypothesis from the joint theorem.
+* **41.** [FrozenComparison](../../KiwiLean/R411/FrozenComparison.lean) and [CollarTerms](../../KiwiLean/R411/CollarTerms.lean) control the effect of replacing an initial interval by its Taylor polynomial. [CollarPairs](../../KiwiLean/R411/CollarPairs.lean) reduces the remaining small-neighborhood argument in the large-order range to a condition on values of pairs of functions.
 
 ## Initial snapshot replay
 

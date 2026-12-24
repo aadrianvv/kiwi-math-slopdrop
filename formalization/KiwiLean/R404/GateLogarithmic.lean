@@ -16,12 +16,15 @@ def ReciprocalGate (ε : ℝ) : Prop :=
     a ≤ (siteLaw p).real (cross r (4*r) (4*r)) * (r:ℝ)^(5/4:ℝ) *
       (1 + (1/2-(p:ℝ)) * (r:ℝ)^(3/4:ℝ))
 
-private theorem sum_bound {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) (low : ReciprocalGate ε) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ s : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, 0 < (p:ℝ) → (p:ℝ) < 1/2 →
+def ReciprocalSquare (ε : ℝ) : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ᶠ s : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, 0 < (p:ℝ) → (p:ℝ) < 1/2 →
       NoEarlier ε p (4*s+1) →
       let : Fintype (axisRectangle 0 0 (4*s) (4*s)) := (axisRectangle_finite 0 0 (4*s) (4*s)).fintype
       c * (s:ℝ)^(3/4:ℝ) ≤ (1 + (1/2-(p:ℝ)) * (s:ℝ)^(3/4:ℝ)) *
-        ∑ i : axisRectangle 0 0 (4*s) (4*s), rectPivotalProbability p (4*s) (4*s) i.val := by
+        ∑ i : axisRectangle 0 0 (4*s) (4*s), rectPivotalProbability p (4*s) (4*s) i.val
+
+private theorem sum_bound {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) (low : ReciprocalGate ε) :
+    ReciprocalSquare ε := by
   obtain ⟨a,ap,law⟩ := low
   obtain ⟨R,ready⟩ := eventually_atTop.mp law
   obtain ⟨b,bp,extend⟩ := landed_from_one_cross ep eh
@@ -59,10 +62,10 @@ private theorem sum_bound {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) (low : Recipr
     _ = (1+δ*(s:ℝ)^(3/4:ℝ)) * ((s:ℝ)^2*(m*b)) := by rw [← identity]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left pay (by positivity)
 
-theorem subcritical_guard_bound {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) (low : ReciprocalGate ε) :
+theorem guard_of_square {ε : ℝ} (low : ReciprocalSquare ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 →
       NoEarlier ε p (4*s+1) → (1/2-(p:ℝ)) * (s:ℝ)^(3/4:ℝ) ≤ C := by
-  obtain ⟨c,cp,sum⟩ := sum_bound ep eh low
+  obtain ⟨c,cp,sum⟩ := low
   refine ⟨Real.exp (1/c),Real.exp_pos _,?_⟩
   filter_upwards [sum,eventually_gt_atTop 0] with s h sp p pc guard
   let A := (s:ℝ)^(3/4:ℝ)
@@ -83,6 +86,11 @@ theorem subcritical_guard_bound {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) (low : 
   have cap := (Real.log_le_iff_le_exp (one_pos.trans_le Y1)).mp
     ((le_div_iff₀ cp).mpr (le_of_mul_le_mul_right bound Ap))
   exact (le_add_of_nonneg_left zero_le_one).trans cap
+
+theorem subcritical_guard_bound {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) (low : ReciprocalGate ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 →
+      NoEarlier ε p (4*s+1) → (1/2-(p:ℝ)) * (s:ℝ)^(3/4:ℝ) ≤ C := by
+  exact guard_of_square (sum_bound ep eh low)
 
 theorem lower_of_reciprocal {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2)
     (low : ReciprocalGate ε) : GateLower ε := by

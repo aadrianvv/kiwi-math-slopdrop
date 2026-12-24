@@ -11,7 +11,7 @@ namespace KiwiLean.R404.Triangular.Nolin.Gates
 open Set MeasureTheory Filter KiwiLean.R398.Arm RectPivotal
 open OrdinaryArms.RectangleBlock
 
-private theorem rail_lower {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) :
+theorem rail_lower {ε : ℝ} (ep : 0 < ε) (eh : ε < 1/2) :
     ∃ b : ℝ, 0 < b ∧ ∀ (p : Icc (0:ℝ) 1) (r : ℕ), 0 < r →
       ε ≤ (siteLaw p).real (horizontalRect 0 0 (2*r) (2*r)) →
       b ≤ (siteLaw p).real (rail r) := by

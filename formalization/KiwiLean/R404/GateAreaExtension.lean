@@ -37,7 +37,7 @@ theorem late_guard_near {ε : ℝ} (ep : 0 < ε) {η : ℝ} (ηp : 0 < η) :
     ((local_horizontalRect _ _ _ _).measurableSet (axisRectangle_finite _ _ _ _))
     (upper_increasing (upper_horizontalRect 0 0 r r))).trans fail.le⟩
 
-private theorem last_small_scale {T r : ℕ} (Tp : 0 < T) {δ b : ℝ} (dp : 0 < δ)
+theorem last_small_scale {T r : ℕ} (Tp : 0 < T) {δ b : ℝ} (dp : 0 < δ)
     (start : δ * (T:ℝ)^(3/4:ℝ) ≤ b) (stop : b < δ * (r:ℝ)^(3/4:ℝ)) :
     ∃ t : ℕ, T ≤ t ∧ t ≤ r ∧ δ * (t:ℝ)^(3/4:ℝ) ≤ b ∧
       b ≤ (2:ℝ)^(3/4:ℝ) * (δ * (t:ℝ)^(3/4:ℝ)) := by

@@ -69,7 +69,7 @@ theorem cross_exchange (p : Icc (0:ℝ) 1) (r a b : ℕ) :
     (exchange ω ∈ pair r b ∧ exchange (exchange ω) ∈ pair r a)
   rw [rev,and_comm]
 
-private theorem clip_spoke {r d : ℕ} {ω : Config} {h : ℤ} (pos : 1 ≤ h) (le : h ≤ d)
+theorem clip_spoke {r d : ℕ} {ω : Config} {h : ℤ} (pos : 1 ≤ h) (le : h ≤ d)
     (arm : ω ∈ spoke r d) :
     ∃ u v : Site, adjacent 0 u ∧ v.1 = h ∧ Walk ((openSites ω ∩ track r h) \ {0}) u v := by
   obtain ⟨u,v,adj,ve,start,path⟩ := arm

@@ -30,6 +30,10 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{BlockVariation,BlockComparison,BlockShortcut,BlockBoard})
       modules+=(KiwiLean.R404.{GateLocalClear,GateLocalLower})
       modules+=(KiwiLean.R404.{BlockSquare,BlockDetour,BlockCircuit,BlockUniform})
+      modules+=(KiwiLean.R404.{BlockGrid,BlockMesh,BlockGrowth,ExteriorArms,BlockCut,BlockExterior})
+      modules+=(KiwiLean.R404.{GateLongLower,ExteriorPatch,ExteriorSelection,ExteriorOrder,ExteriorCurves})
+      modules+=(KiwiLean.R404.{ExteriorRoute,ExteriorMesh,ExteriorPivot,ExteriorHarris,ExteriorPrice})
+      modules+=(KiwiLean.R404.{GateGuard,GateScaleResponse,GateFromCriticalArms})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -63,6 +67,9 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{IntervalNormalization,StationaryInterval})
       modules+=(KiwiLean.R411.{NodalAlternation,NodalDouble,NodalPerturbation,NodalExtrema,NodalComparison})
       modules+=(KiwiLean.R411.{StationaryReduction,IntervalDilation,KarlinReduction})
+      modules+=(KiwiLean.R411.{JetSplice,JetSpliceBounds,FrozenInterval,FrozenComparison})
+      modules+=(KiwiLean.R411.{CollarProduct,CollarGain,CollarCapped,CollarSum,PolynomialBarrier,BarrierIteration,CollarTerms})
+      modules+=(KiwiLean.R411.{CollarCone,CollarPairs,CollarSigns})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})

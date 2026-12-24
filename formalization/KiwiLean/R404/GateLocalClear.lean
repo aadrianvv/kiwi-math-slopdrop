@@ -43,7 +43,7 @@ private theorem inner_cap {D : ℝ → Set Site} {B M H : ℝ}
       (by norm_num) scale) Kp.le)) (by positivity)).trans_eq
   rw [mul_assoc,mul_assoc,← Real.rpow_add pos,neg_add_cancel,Real.rpow_zero,mul_one]
 
-private theorem mesh_four {D : ℝ → Set Site} {B M H : ℝ}
+theorem mesh_four {D : ℝ → Set Site} {B M H : ℝ}
     (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
     (env : CriticalEnvelope M H) :
     ∃ K : ℝ, 0 < K ∧ ∀ n : ℕ, 64 ≤ n → ∃ b : ℝ, 0 < b ∧ ∀ r s : ℕ, 4 ≤ s → s*n ≤ r →
