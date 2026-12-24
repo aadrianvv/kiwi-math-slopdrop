@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.RawPacketBudget",
+  "scope": "The two actual compact interval boundary exports have a strictly positive simultaneous replacement event, uniformly in the interval.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawPacketBudget.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawPacketEnvelope": "b67644de196d856f8606ba7e9f5eae564cb37c89e3b63d0428f3b2991863e0f1",
+    "KiwiLean.R007.WhiteResidualCap": "b7a7148b0b592699d607b564534b129c1b2144ddd06b81a84c78618a4af2022a",
+    "KiwiLean.P4a.IsonormalLaw": "635ce62ed61a10c8bba342516edde6aa89cf3ffce4cf2f24ee6430f1bd350f48"
+  },
+  "source_sha256": "2cda40911783892f288842326774c810d7507eb24e27c319b562299e14a0aa07",
+  "object_sha256": "a44fdbfebcec5b3e3bcf4fb9af485fbb1c3b1282bffb2586c7f3e54cca9c359d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawPacketBudget\t2cda40911783892f288842326774c810d7507eb24e27c319b562299e14a0aa07\ta44fdbfebcec5b3e3bcf4fb9af485fbb1c3b1282bffb2586c7f3e54cca9c359d\t5.084",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_replacement_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

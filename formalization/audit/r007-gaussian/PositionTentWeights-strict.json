@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R007.PositionTentWeights",
+  "scope": "Normalized actual three-position noise cells interpolate on neighboring nodes with an explicit uniform deficit. Both exterior exponential modes cancel exactly.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PositionTentWeights.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.LocalNoiseTent": "83048315d921a091a0a2b81d59bd900e06317842efc78ef3c3318d5783b46f93",
+    "KiwiLean.R007.CuspTentPartition": "beb4493daf51237f9f58e93592e1b2f79943b4ce7a4e3063c71cf38a439bdc9c"
+  },
+  "source_sha256": "d0501602ab9981c6f1996c6c6b868bf324bc93495f114197b0a0e30417a99c05",
+  "object_sha256": "2e31e8ce2f646fedc44f59981c00753232bd4495b338833cefe628d1433b5a55",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PositionTentWeights\td0501602ab9981c6f1996c6c6b868bf324bc93495f114197b0a0e30417a99c05\t2e31e8ce2f646fedc44f59981c00753232bd4495b338833cefe628d1433b5a55\t4.485",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.normalized_cell_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.adjacent_cell_interpolates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.exterior_cell_invisible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

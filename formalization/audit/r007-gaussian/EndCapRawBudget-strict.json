@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.EndCapRawBudget",
+  "scope": "Both true Gaussian endcap exports are bounded simultaneously with probability at least three quarters; no independence assumption.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapRawBudget.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawPacketBudget": "a44fdbfebcec5b3e3bcf4fb9af485fbb1c3b1282bffb2586c7f3e54cca9c359d"
+  },
+  "source_sha256": "1817e2cd05d787b0c06f19adac08637dddf86bbd62733eeb8acd3b9e6b58b48a",
+  "object_sha256": "ec2e0cad0816fa1f7d0bc42153a1ef6bc31ea03da6ed7a672f6c9fa4a8888f05",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapRawBudget\t1817e2cd05d787b0c06f19adac08637dddf86bbd62733eeb8acd3b9e6b58b48a\tec2e0cad0816fa1f7d0bc42153a1ef6bc31ea03da6ed7a672f6c9fa4a8888f05\t4.030",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.two_export_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
