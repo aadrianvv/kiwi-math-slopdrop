@@ -33,7 +33,10 @@ theorem equal_rectangle {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω
     ∀ e : Bool, J' (if e then rightPin T else leftPin 0) w ∈ Icc a b) =
     ((leftRead (Z 0 w) ∈ Icc a b ∧ rightRead (Z T w) ∈ Icc a b) ∧
       ∀ q, J' ((hidden 0).load (0+grid T q)) w ≤ 0)
-  simp only [zero_add,Bool.forall_bool,ite_false,ite_true,L,R]
-  tauto
+  simp only [zero_add,Bool.forall_bool]
+  change ((∀ q, J' ((hidden 0).load (grid T q)) w ≤ 0) ∧
+      J' (leftPin 0) w ∈ Icc a b ∧ J' (rightPin T) w ∈ Icc a b) = _
+  rw [L,R]
+  exact propext and_comm
 #print axioms equal_rectangle
 end KiwiLean.R007.Gaussian
