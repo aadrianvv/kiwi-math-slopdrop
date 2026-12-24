@@ -268,6 +268,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [GridTransfer](../../KiwiLean/R411/GridTransfer.lean) and [KarlinBelow](../../KiwiLean/R411/KarlinBelow.lean) handle every cap up to the Chebyshev threshold. Above it [HighDominance](../../KiwiLean/R411/HighDominance.lean) compares the verified interval bounds to the endpoint witnesses. [Karlin](../../KiwiLean/R411/Karlin.lean) combines the ranges, and [IntervalJets](../../KiwiLean/R411/IntervalJets.lean) transfers the conclusion to derivatives within the closed interval.
 
+### A critical-lattice criterion for the near-critical profile
+
+* **7.** [CutoffLimit](../../KiwiLean/R404/CutoffLimit.lean) reduces the negative-tilt limit to fixed cutoffs. [CutoffClose](../../KiwiLean/R404/CutoffClose.lean) bounds the probability of nearby retained activations, and [CutoffFrames](../../KiwiLean/R404/CutoffFrames.lean) expresses the separated terms by tests on the critical field. The [joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now follows from the [critical comparisons](../../KiwiLean/R404/CutoffSnapshot.lean) for arbitrarily small cutoffs. Those comparisons remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

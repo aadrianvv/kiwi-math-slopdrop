@@ -66,6 +66,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PivotalSelect,PivotalNet,PivotalBox,PivotalRimWalk,PivotalInterlace,PivotalOrder})
       modules+=(KiwiLean.R404.{PivotalRanks,PivotalSentinels,PivotalLines,PivotalLanded,PivotalDiskStep,PivotalDiskOrder})
       modules+=(KiwiLean.R404.{SnapshotJumps,SnapshotPadding,SnapshotTests})
+      modules+=(KiwiLean.R404.{Dec23GPSOriginScaleLimit,Dec23GPSPhysicalOmittedPrice,CutoffDyadic,CutoffNeutral,CutoffRisk,CutoffBias,CutoffLimit})
+      modules+=(KiwiLean.R404.{CutoffPairPrice,CutoffCollisions,CutoffClose,CutoffResponse,CutoffAtoms,CutoffCritical,CutoffFrames,CutoffSnapshot})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do

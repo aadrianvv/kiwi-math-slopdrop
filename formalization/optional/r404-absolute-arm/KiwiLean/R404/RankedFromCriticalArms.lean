@@ -6,6 +6,7 @@ import KiwiLean.R404.VariableArmWindow
 import KiwiLean.R404.Dec24R398AbsoluteDisk
 import KiwiLean.R404.PivotalDiskOrder
 import KiwiLean.R404.SnapshotTests
+import KiwiLean.R404.CutoffSnapshot
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -121,6 +122,15 @@ theorem ranked_from_finite_tests
   obtain ⟨_,lim⟩ := (Snapshot.snapshot_iff (-1)).mpr tests
   exact ranked_from_one_limit lim
 
+/-- An alternative criterion involving only the critical site law.
+The cutoff is taken arbitrarily small after the mesh limit. -/
+theorem ranked_from_critical_tests
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.CriticalTests e) :
+    JointConclusion := by
+  obtain ⟨c,U,hc,_,bounds⟩ := proved_disk_four_arms
+  obtain ⟨v,hv⟩ := Cutoff.snapshot_of_critical hc (powerOrder_of_bounds bounds) input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -147,6 +157,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_snapshot
 #print axioms ranked_from_one_limit
 #print axioms ranked_from_finite_tests
+#print axioms ranked_from_critical_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor
