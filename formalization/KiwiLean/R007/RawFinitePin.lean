@@ -1,5 +1,5 @@
 import KiwiLean.R007.AbstractMarkPinGap
-import KiwiLean.R007.WhiteCutSupport
+import KiwiLean.R007.RawPinFactors
 /-! Arbitrary measurable marks of the whole RAW interior sheet, not merely of
 the position process, factor independently of the two artificial exterior pins.
 The resulting additive pin error is uniform over all such marks. -/
@@ -16,26 +16,8 @@ theorem raw_pin_factor {ι : Type} (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0
     {F : Set (ι → ℝ)} (mF : MeasurableSet F) :
     let M := (fun w i => J (u i) w) ⁻¹' F
     P.real ((M ∩ finiteGrid J T d) ∩ whiteBox J T a b) =
-      P.real (M ∩ finiteGrid J T d) * P.real (whiteBox J T a b) := by
-  let v : ι ⊕ ℚ → Driving := Sum.elim u (fun q => interior T (grid T q))
-  have ortho (i : ι ⊕ ℚ) (j : Bool) : ⟪v i,exterior T j⟫=0 := by
-    cases i with
-    | inr i => exact interior_exterior _ _ _
-    | inl i =>
-      cases j with
-      | false => exact disjoint_sheet_inner (hu i) (restricted_support _ measurableSet_Iic 0)
-          (Set.disjoint_left.mpr fun _ x y => x.1.not_ge y)
-      | true => exact disjoint_sheet_inner (hu i) (restricted_support _ measurableSet_Ioi T) Ioc_disjoint_Ioi_same
-  let V := {z : (ι ⊕ ℚ)→ℝ | (fun i => z (.inl i)) ∈ F ∧ ∀ q : ℚ, z (.inr q) ≤ d*boxWall T (grid T q)}
-  let W := {y : Bool → ℝ | ∀ i, y i ∈ Icc a b}
-  have mV : MeasurableSet V := by
-    refine (mF.preimage (Measurable.of_eval (fun i => measurable_pi_apply (.inl i)))).inter ?_
-    simp only [ofPred_forall];exact MeasurableSet.iInter fun i => measurableSet_le (measurable_pi_apply _) measurable_const
-  have mW : MeasurableSet W := by
-    simp only [W,ofPred_forall];exact MeasurableSet.iInter fun j => (measurable_pi_apply j) measurableSet_Icc
-  have H := congrArg ENNReal.toReal ((eval_indep law v (exterior T) ortho).measure_inter_preimage_eq_mul V W mV mW)
-  rw [ENNReal.toReal_mul] at H
-  exact H
+      P.real (M ∩ finiteGrid J T d) * P.real (whiteBox J T a b) :=
+  raw_soft_pin_factor law T a b (grid T) (fun q => d*boxWall T (grid T q)) u hu mF
 
 theorem raw_pin_cost {ι : Type} (law : ∀ z, HasLaw ⇑(J z) (gaussianReal 0 (‖z‖₊^2)) P)
     {T ε : ℝ} (ht : 0≤T) (e : 0≤ε) (p : 0<P.real (whiteBox J T 0 ε))

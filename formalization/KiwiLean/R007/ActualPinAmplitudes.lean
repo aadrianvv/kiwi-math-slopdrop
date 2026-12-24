@@ -33,8 +33,8 @@ theorem actual_pin_amplitudes {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     have lb := mul_le_mul_of_nonneg_left L (exp_pos (θ*t)).le
     have ub := mul_le_mul_of_nonneg_left U (exp_pos (θ*t)).le
     refine ⟨(le_div_iff₀ (independentPinMass_pos h)).mpr ?_, (div_le_iff₀ (independentPinMass_pos h)).mpr ?_⟩
-    · simpa only [a,mul_assoc] using lb
-    · simpa only [a,mul_assoc] using ub
+    · simpa only [a,mul_assoc,pinMass,finiteGrid,boxWall,pinWall] using lb
+    · simpa only [a,mul_assoc,pinMass,finiteGrid,boxWall,pinWall] using ub
   obtain ⟨C,pos,mon,h,pl⟩ := all_pin_prefactors (a:=a) (F:=pinMass P J) (B:=B)
     (fun _ => exp_pos _) (pinMass_mono J) P₁ sa R
   obtain ⟨conc,cont⟩ := pin_amplitude_continuous pos pl

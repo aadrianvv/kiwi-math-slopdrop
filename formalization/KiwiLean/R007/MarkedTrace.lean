@@ -39,7 +39,7 @@ theorem marked_past_price (hm : MarkovState Z P) (hs : StationaryState Z P)
     · simp [B,U,hw]
     · simp [B,U,hw]
   obtain ⟨k,hk,h⟩ := hm.future hs hz q hq hF
-  let O : Iic (0:ℝ) := ⟨0,le_rfl⟩
+  let O : Iic (0:ℝ) := ⟨0,by simp⟩
   have vpast : Measurable (fun z : Prior S => v (z O)) := vmeas.comp (measurable_pi_apply _)
   have last := h s _ vpast
   simp only [prior,O,add_zero] at last
