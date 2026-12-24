@@ -182,7 +182,7 @@ The following entries have a different primary field.
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](../../review/reports/r407.md#5-prior-work) | 03C | 20B | assigned |
+| **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | 🟡 | [✓](../../review/reports/r407.md#5-prior-work) | 03C | 20B | assigned |
 | **51.** | [Auerbach’s projectively equivalent sections problem](../../results/discrete-geometry-and-tilings/s0011-auerbach-projective-sections/PROOF.md) | S0011 | ⬜ | [✓](../../review/reports/s0011.md#5-prior-work) | 52A20 | 51A 57R 22E | assigned |
 | **66.** | [Reznick's planar mediated-set H/M dichotomy](../../results/discrete-geometry-and-tilings/s0025-reznick-planar-mediated-sets/PROOF.md) | S0025 | ⬜ | [✓](../../review/reports/s0025.md#5-prior-work) | 52C05 | 12D15 90C22 | assigned |
 | **79.** | [Every irreducible SFT is flow equivalent to a renewal SFT](../../results/posets-and-topology/s0031-johansen-renewal-sft-flow-equivalence/PROOF.md) | S0031 | ⬜ | [✓](../../review/reports/s0031.md#5-prior-work) | 37B | 20K | assigned |

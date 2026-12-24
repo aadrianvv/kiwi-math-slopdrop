@@ -76,14 +76,23 @@ theorem Merge.conj (h : Merge G F E D X) (cl : Closed G) (hg : g ∈ G) :
 /-- A child can move its tuple by the parent's residual while fixing
 the other side pointwise. -/
 def Independent (G : GroupOn α) (F E : Finset α) (X : Set α) : Prop :=
-  ∀ {V W : Finset α}, (↑V : Set α) ⊆ X → (↑W : Set α) ⊆ X → Transport G E V W →
-    ∃ g ∈ residual (guard G F), g • V = W ∧ ∀ a ∉ X, g a = a
+  ∀ (V : Finset α) (g : Equiv.Perm α), g ∈ residual (guard G E) →
+    (∀ a ∈ V, a ∈ X) → (∀ a ∈ V, g a ∈ X) →
+    ∃ f ∈ residual (guard G F), (∀ a ∈ V, f a = g a) ∧ ∀ a ∉ X, f a = a
+
+theorem Independent.unordered (h : Independent G F E X)
+    (v : (↑V : Set α) ⊆ X) (w : (↑W : Set α) ⊆ X) (m : Transport G E V W) :
+    ∃ g ∈ residual (guard G F), g • V = W ∧ ∀ a ∉ X, g a = a := by
+  obtain ⟨g,hg,rfl⟩ := m
+  obtain ⟨f,hf,d,fix⟩ := h V g hg (fun _ ha => v ha)
+    (fun a ha => w (mem_smul_finset.mpr ⟨a,ha,rfl⟩))
+  exact ⟨f,hf,by rw [smul_finset_def,smul_finset_def]; exact Finset.image_congr d,fix⟩
 
 theorem Independent.merge (l : Independent G F E X) (r : Independent G F D Xᶜ) :
     Merge G F E D X := by
   intro V V' W W' v v' w w' a b
-  obtain ⟨g,hg,e,fixg⟩ := l v v' a
-  obtain ⟨f,hf,d,fixf⟩ := r w w' b
+  obtain ⟨g,hg,e,fixg⟩ := l.unordered v v' a
+  obtain ⟨f,hf,d,fixf⟩ := r.unordered w w' b
   have eq {T : Finset α} {g : Equiv.Perm α} (h : ∀ a ∈ T, g a = a) : g • T = T := by
     rw [smul_finset_def]
     exact (Finset.image_congr (g := id) h).trans image_id
@@ -92,18 +101,18 @@ theorem Independent.merge (l : Independent G F E X) (r : Independent G F D Xᶜ)
   exact ⟨f*g,Subgroup.mul_mem _ hf hg,by rw [mul_smul,smul_finset_union,e,l',
     smul_finset_union,r',d]⟩
 
+omit [DecidableEq α] in
 theorem Independent.of_tuple (cl : Closed G) (keep : ∀ a ∈ F, a ∈ X → a ∈ E)
     (h : ∀ (T : Finset α) (x y : T → X), Moves (residual (guard G E)) x y →
       Moves (residual (support (guard G E) X)) x y) : Independent G F E X := by
-  rintro V _ hv hw ⟨g,hg,rfl⟩
-  let x (i : V) : X := ⟨i,hv i.property⟩
-  let y (i : V) : X := ⟨g i,hw (mem_smul_finset.mpr ⟨i,i.property,rfl⟩)⟩
+  intro V g hg hv hw
+  let x (i : V) : X := ⟨i,hv i i.property⟩
+  let y (i : V) : X := ⟨g i,hw i i.property⟩
   obtain ⟨f,hf,d⟩ := h V x y ⟨g,hg,fun _ => rfl⟩
-  exact ⟨f,supported_le_guard cl keep hf,by
-    rw [smul_finset_def,smul_finset_def]
-    exact Finset.image_congr (fun i hi => d ⟨i,hi⟩),
+  exact ⟨f,supported_le_guard cl keep hf,fun i hi => d ⟨i,hi⟩,
     (residual_le ((cl.fix _).fix _) hf).2⟩
 
+omit [DecidableEq α] in
 theorem Supported.independent [Countable α] (h : Supported G X) (cl : Closed G)
     (s : Stable (guard G E) X) (keep : ∀ a ∈ F, a ∈ X → a ∈ E) :
     Independent G F E X :=

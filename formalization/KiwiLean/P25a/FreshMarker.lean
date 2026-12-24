@@ -77,7 +77,7 @@ theorem exterior (ha : Fresh G A E a) (o : Supported G (fibre G A a)ᶜ)
     ⟨ha,fun i => (x i).property⟩ ⟨ha,fun i => (y i).property⟩
   exact ⟨g,hg,e⟩
 
-theorem independent [DecidableEq α] {F : Finset α} (ha : Fresh G A E a)
+theorem independent {F : Finset α} (ha : Fresh G A E a)
     (o : Supported G (fibre G A a)ᶜ) (keep : ∀ t ∈ F, t ∉ fibre G A a → t ∈ E) :
     Independent G F E (fibre G A a)ᶜ :=
   Independent.of_tuple p.closed keep (fun _ _ _ => p.exterior ha o)

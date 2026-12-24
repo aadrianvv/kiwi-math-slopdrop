@@ -11,7 +11,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | | **Tier 1. Signature results** (6) | | | |
 | **2.** | [The Abraham–Bonnet–Kubiś conjecture: every WQO is σ-BQO](../../results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md) | R190 | ✅ | [✓](../../review/reports/r190.md#5-prior-work) |
 | **21.** | [The Ahlswede–Cai–Zhang constant union conjecture and equality cases](../../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/PROOF.md) | R011 | ✅ | [✓](../../review/reports/r011.md#5-prior-work) |
-| **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ⬜ | [✓](../../review/reports/r407.md#5-prior-work) |
+| **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | 🟡 | [✓](../../review/reports/r407.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
 | **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ✅ | [✓](../../review/reports/r418.md#5-prior-work) |
 | **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |

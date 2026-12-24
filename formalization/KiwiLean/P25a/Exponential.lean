@@ -71,7 +71,7 @@ def CanCut (G : GroupOn α) (m : ℕ) (W : Finset α) : Prop :=
   ∃ (X : Set α) (A B : Finset α), Stable (guard G A) X ∧ A.card ≤ m ∧ B.card ≤ m ∧
     (side W X).Nonempty ∧ (side W Xᶜ).Nonempty ∧
     (side W X ∪ A).card < W.card ∧ (side W Xᶜ ∪ B).card < W.card ∧
-    ∀ F : Finset α, Merge G F (side F X ∪ A) (side F Xᶜ ∪ B) X
+    ∀ F : Finset α, Independent G F (side F X ∪ A) X ∧ Independent G F (side F Xᶜ ∪ B) Xᶜ
 
 theorem splits_of_cuts (h : ∀ W : Finset α, b ≤ W.card → CanCut G m W) :
     Splits G (b+m) := by

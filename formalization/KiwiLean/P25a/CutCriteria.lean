@@ -29,7 +29,7 @@ theorem balanced_cut (cl : Closed G) (o : Oligo G Set.univ)
   · exact lt_of_le_of_lt (card_union_le ..) (by omega)
   · exact lt_of_le_of_lt (card_union_le ..) (by omega)
   intro F
-  exact Independent.merge (b.independent cl (enlarged_stable s _)
+  exact And.intro (b.independent cl (enlarged_stable s _)
     (fun _ ht hx => mem_union_left _ (mem_side.mpr ⟨ht,hx⟩)))
     (d.independent cl (enlarged_stable s.compl _)
       (fun _ ht hx => mem_union_left _ (mem_side.mpr ⟨ht,hx⟩)))
@@ -88,8 +88,9 @@ theorem row_cut (H : RowLaws G) (cl : Closed G) (o : Oligo G Set.univ)
   let p : Frame G A E := ⟨H,row,cl,S,size,sa,subset_union_right⟩
   have fresh : Fresh G A E a := ⟨aa,fun _ h => (mem_union.mp h).elim
     (fun k => (mem_side.mp k).2) (fun k => (inside _ k).2.2)⟩
-  change Merge G F (side F (fibre G A a) ∪ insert a S) E (fibre G A a)
-  exact Independent.merge (supp.independent cl (enlarged_stable named _)
+  change Independent G F (side F (fibre G A a) ∪ insert a S) (fibre G A a) ∧
+    Independent G F E (fibre G A a)ᶜ
+  exact And.intro (supp.independent cl (enlarged_stable named _)
     (fun _ ht hx => mem_union_left _ (mem_side.mpr ⟨ht,hx⟩)))
     (p.independent fresh ext (fun _ ht hx => mem_union_left _ (mem_side.mpr ⟨ht,hx⟩)))
 

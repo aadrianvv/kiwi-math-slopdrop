@@ -170,6 +170,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [FiveArea](../../KiwiLean/R404/FiveArea.lean) gives five-arm area decay from the sharp critical four-arm disk law. The [joint theorem](../../optional/r404-absolute-arm/README.md) now uses the six-arm exponent 33/16. Both the scalar and shape conclusions follow from the sharp four-arm disk law and a spatial scaling input. The separate six-arm test is discharged using the checked one-arm result. [VariableArmPrice](../../KiwiLean/R404/VariableArmPrice.lean) bounds pivotal probabilities for nonuniform site biases.
 
+### Exponential orbit growth and the quantitative gap
+
+* **28.** [MonadicNIP](../../KiwiLean/P25a/MonadicNIP.lean) proves that monadic NIP implies exponential upper growth for countably infinite structures with oligomorphic automorphism group, including languages with function symbols. [PairGap](../../KiwiLean/P25a/PairGap.lean) and [GridScale](../../KiwiLean/P25a/GridScale.lean) prove the eventual lower bound (c n / (log n)²)ⁿ from pair coding. The implication from failure of monadic NIP to the large-growth case is still open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

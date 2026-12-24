@@ -143,6 +143,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{TupleLaws,TupleIntervals,ColumnTests,ColumnLemma,BadPalette,UniformPalette})
       modules+=(KiwiLean.P25a.{SequenceCriteria,RowExchange,RowCriteria})
       modules+=(KiwiLean.P25a.{PairCoding,WindowCoding,TupleSwitches,PairedSwitches})
+      modules+=(KiwiLean.P25a.{LateMarkers,MarkerCoding,CodingCriteria,OrbitTypes,TypeTransport,FormulaCoding,MonadicNIP})
+      modules+=(KiwiLean.P25a.{GridScale,PairGap,GuardedRegions})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

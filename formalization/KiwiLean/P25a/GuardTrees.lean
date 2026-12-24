@@ -17,7 +17,8 @@ def Splits (G : GroupOn α) (k : ℕ) : Prop :=
     ∃ (E D : Finset α) (X : Set α) (U W : Finset α),
       V = U ∪ W ∧ (↑U : Set α) ⊆ X ∧ (↑W : Set α) ⊆ Xᶜ ∧
       E.card ≤ k ∧ D.card ≤ k ∧ (W.card = 0 → E.card < F.card) ∧
-      (U.card = 0 → D.card < F.card) ∧ Stable (guard G E) X ∧ Merge G F E D X
+      (U.card = 0 → D.card < F.card) ∧ Stable (guard G E) X ∧
+      Independent G F E X ∧ Independent G F D Xᶜ
 
 namespace Palette
 
@@ -86,7 +87,8 @@ theorem describe (cl : Closed G) (split : Splits G k) (F V : Finset α) (hf : F.
   have same : g • p.atGuard F = p.atGuard F := by
     rw [smul_finset_def]
     exact (image_congr (g := id) gg.2).trans image_id
-  have j : Merge G (g • p.atGuard F) (g • E) (g • D) (g • X) := join.conj cl gg.1
+  have j : Merge G (g • p.atGuard F) (g • E) (g • D) (g • X) :=
+    Merge.conj (join.1.merge join.2) cl gg.1
   rw [same] at j
   have wr := move_inside w g
   rw [Set.smul_set_compl] at wr
