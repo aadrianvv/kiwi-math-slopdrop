@@ -6,6 +6,7 @@ import KiwiLean.S0689.Quotient
 import KiwiLean.S0689.Generators
 import KiwiLean.S0689.FactorialCyclic
 import KiwiLean.S0689.PartialSums
+import KiwiLean.S0689.Greedy
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -97,3 +98,8 @@ import KiwiLean.S0689.PartialSums
 #print axioms KiwiLean.S0689.Weighted.one_add_le_of_strictMono_int
 #print axioms KiwiLean.S0689.Weighted.tendsto_cast_of_strictMono_int
 #print axioms KiwiLean.S0689.Weighted.tendsto_partialSum_div
+#print axioms KiwiLean.S0689.Weighted.cast_intPartialSum
+#print axioms KiwiLean.S0689.Weighted.eventually_isGreedyCutoff
+#print axioms KiwiLean.S0689.Weighted.exists_isGreedyCutoff
+#print axioms KiwiLean.S0689.Weighted.abs_sub_greedyRound_le
+#print axioms KiwiLean.S0689.Weighted.abs_sub_greedyRound_mul_le

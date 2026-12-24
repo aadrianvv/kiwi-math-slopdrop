@@ -120,6 +120,55 @@ theorem tendsto_partialSum_div
     _ < ε / 2 + ε / 2 := add_lt_add hhead (htail'.trans_lt htailSmall)
     _ = ε := by ring
 
+def intPartialSum (p : ℕ → ℤ) (k : ℕ → ℤ) (n : ℕ) : ℤ :=
+  ∑ i ∈ range n, k i * p i
+
+theorem cast_intPartialSum (p : ℕ → ℤ) (k : ℕ → ℤ) (n : ℕ) :
+    (intPartialSum p k n : ℝ) = partialSum p k n := by
+  unfold intPartialSum partialSum
+  push_cast
+  rfl
+
+def IsGreedyCutoff (p : ℕ → ℤ) (A : PositiveWeights) (k : ℕ → ℤ) (ε : ℝ) (n : ℕ) : Prop :=
+  |(intPartialSum p k n : ℝ)| < (p n : ℝ) / 8 ∧ tailNorm A k n < ε
+
+theorem eventually_isGreedyCutoff
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ} {k : ℕ → ℤ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (hk : SummableWeighted A k) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in atTop, IsGreedyCutoff p A k ε n := by
+  have hppos : ∀ j, 0 < p j := by
+    intro j
+    have h := hp.monotone (Nat.zero_le j)
+    rw [hp0] at h
+    omega
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp
+    (tendsto_partialSum_div hp0 hp hM hratio hk) (1 / 8) (by norm_num)
+  obtain ⟨K, hK⟩ := Metric.tendsto_atTop.mp (tendsto_tailNorm A k) ε hε
+  refine eventually_atTop.mpr ⟨max N K, fun n hn ↦ ?_⟩
+  have hNn : N ≤ n := (le_max_left _ _).trans hn
+  have hKn : K ≤ n := (le_max_right _ _).trans hn
+  have hpn : 0 < (p n : ℝ) := by exact_mod_cast hppos n
+  have hhead := hN n hNn
+  rw [Real.dist_eq, sub_zero, abs_div, abs_of_pos hpn] at hhead
+  have hpartial : |(intPartialSum p k n : ℝ)| < (p n : ℝ) / 8 := by
+    rw [cast_intPartialSum]
+    have h := (div_lt_iff₀ hpn).mp hhead
+    nlinarith
+  have htail : tailNorm A k n < ε := by
+    have h := hK n hKn
+    rwa [Real.dist_eq, sub_zero, abs_of_nonneg (tailNorm_nonneg A k n)] at h
+  exact ⟨hpartial, htail⟩
+
+theorem exists_isGreedyCutoff
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ} {k : ℕ → ℤ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (hk : SummableWeighted A k) {ε : ℝ} (hε : 0 < ε) :
+    ∃ n : ℕ, IsGreedyCutoff p A k ε n := by
+  exact (eventually_isGreedyCutoff hp0 hp hM hratio hk hε).exists
+
 end
 
 end KiwiLean.S0689.Weighted

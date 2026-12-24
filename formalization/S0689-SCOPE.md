@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, completeness of the closed relation quotient, exact quotient norm/distances, density of the canonical integer image, dense cyclic generators arbitrarily close to zero, and the partial-sum ratio limit used by the greedy section, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, completeness of the closed relation quotient, exact quotient norm/distances, density of the canonical integer image, dense cyclic generators arbitrarily close to zero, the partial-sum ratio limit, exact greedy cutoffs, and balanced-rounding estimates used by the greedy section, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -87,19 +87,21 @@ Thus consecutive factorial generators are coprime, `pairCoeff n` represents `1` 
 |∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ)| / (p n : ℝ) ≤ M * tailNorm A k J.
 ```
 
-Strict monotonicity and `p 0 = 1` imply `n+1 ≤ p n`, hence `(p n : ℝ) → ∞`. For the final limit, choose `J` with `M * tailNorm A k J < ε/2`; the fixed head divided by `p n` tends to zero, so it is eventually below `ε/2`. Splitting `partialSum` at `J` and applying the triangle inequality proves `tendsto_partialSum_div : Tendsto (fun n => partialSum p k n / (p n : ℝ)) atTop (𝓝 0)` for every `SummableWeighted A k`. This is the analytic prerequisite for the stable greedy expansion; the expansion itself, total separation, small inductive dimension, and Gleason partition remain open.
+Strict monotonicity and `p 0 = 1` imply `n+1 ≤ p n`, hence `(p n : ℝ) → ∞`. For the final limit, choose `J` with `M * tailNorm A k J < ε/2`; the fixed head divided by `p n` tends to zero, so it is eventually below `ε/2`. Splitting `partialSum` at `J` and applying the triangle inequality proves `tendsto_partialSum_div : Tendsto (fun n => partialSum p k n / (p n : ℝ)) atTop (𝓝 0)` for every `SummableWeighted A k`. This is the analytic prerequisite for the stable greedy expansion. The module also defines `intPartialSum` with its exact real cast and the predicate `IsGreedyCutoff p A k ε n`, meaning `|(intPartialSum p k n : ℝ)| < (p n : ℝ) / 8` and `tailNorm A k n < ε`. Combining the partial-sum ratio limit with `tendsto_tailNorm` proves `eventually_isGreedyCutoff` and hence `exists_isGreedyCutoff` for every positive `ε`.
+
+`KiwiLean/S0689/Greedy.lean` defines balanced rounding by `greedyRound x = ⌊x + 1/2⌋`. Floor bounds prove `abs_sub_greedyRound_le : |x - greedyRound x| ≤ 1/2`; clearing the positive denominator then gives `abs_sub_greedyRound_mul_le : |x - greedyRound (x/p) * p| ≤ p/2`. These are the exact cutoff and one-step rounding interfaces for the expansion. The expansion itself, total separation, small inductive dimension, and Gleason partition remain open.
 
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient KiwiLean.S0689.Generators KiwiLean.S0689.FactorialCyclic KiwiLean.S0689.PartialSums
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient KiwiLean.S0689.Generators KiwiLean.S0689.FactorialCyclic KiwiLean.S0689.PartialSums KiwiLean.S0689.Greedy
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all nine modules, the audit, and the replay script, compiles all nine modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 90 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all ten modules, the audit, and the replay script, compiles all ten modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 95 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The quotient norm and distances are exactly identified with the integer representation infimum, and the canonical integer image is dense. Dense cyclic generators arbitrarily close to zero are now proved in general from finite tail Bézout representations and for the explicit factorial family. The partial-sum ratio limit required by the greedy section is now proved. The stable greedy section itself, total separation, small inductive dimension exactly one, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The quotient norm and distances are exactly identified with the integer representation infimum, and the canonical integer image is dense. Dense cyclic generators arbitrarily close to zero are now proved in general from finite tail Bézout representations and for the explicit factorial family. The partial-sum ratio limit, exact greedy cutoffs, and balanced-rounding estimates required by the greedy section are now proved. The stable greedy section itself, total separation, small inductive dimension exactly one, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.

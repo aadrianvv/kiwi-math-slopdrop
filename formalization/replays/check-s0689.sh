@@ -34,6 +34,8 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/PartialSums.olean" KiwiLean/S0689/PartialSums.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0689/Greedy.olean" KiwiLean/S0689/Greedy.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Generators.olean" KiwiLean/S0689/Generators.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/FactorialCyclic.olean" KiwiLean/S0689/FactorialCyclic.lean
