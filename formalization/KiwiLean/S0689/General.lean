@@ -224,6 +224,110 @@ theorem zero_lt_norm_one {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ}
   exact (lt_min (ha 0) (by positivity)).trans_le
     (lowerBound_le_norm_one hp0 hp ha hM hratio)
 
+theorem weightedSum_add (p : ℕ → ℤ) (c d : ℕ →₀ ℤ) :
+    weightedSum p (c + d) = weightedSum p c + weightedSum p d := by
+  unfold weightedSum
+  rw [Finsupp.sum_add_index' (fun i ↦ by simp) (fun i a b ↦ by simp [add_mul])]
+
+theorem weightedSum_neg (p : ℕ → ℤ) (c : ℕ →₀ ℤ) :
+    weightedSum p (-c) = -weightedSum p c := by
+  rw [show -c = 0 - c by simp, weightedSum_sub]
+  rw [show weightedSum p 0 = 0 by simp [weightedSum], zero_sub]
+
+theorem representationCost_neg (a : ℕ → ℝ) (c : ℕ →₀ ℤ) :
+    representationCost a (-c) = representationCost a c := by
+  unfold representationCost
+  rw [Finsupp.sum_neg_index (fun i ↦ by simp)]
+  apply Finsupp.sum_congr
+  intro i _
+  rw [abs_neg]
+
+theorem representationCost_add_le {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i)
+    (c d : ℕ →₀ ℤ) :
+    representationCost a (c + d) ≤ representationCost a c + representationCost a d := by
+  classical
+  let s : Finset ℕ := c.support ∪ d.support
+  have hcs : c.support ⊆ s := Finset.subset_union_left
+  have hds : d.support ⊆ s := Finset.subset_union_right
+  have hadds : (c + d).support ⊆ s := Finsupp.support_add
+  have hcostc : representationCost a c = ∑ i ∈ s, a i * |(c i : ℝ)| := by
+    rw [representationCost_eq_sum_real]
+    apply Finset.sum_subset hcs
+    intro i _ hi
+    simp [Finsupp.notMem_support_iff.mp hi]
+  have hcostd : representationCost a d = ∑ i ∈ s, a i * |(d i : ℝ)| := by
+    rw [representationCost_eq_sum_real]
+    apply Finset.sum_subset hds
+    intro i _ hi
+    simp [Finsupp.notMem_support_iff.mp hi]
+  have hcostadd : representationCost a (c + d) = ∑ i ∈ s, a i * |((c + d) i : ℝ)| := by
+    rw [representationCost_eq_sum_real]
+    apply Finset.sum_subset hadds
+    intro i _ hi
+    simp [Finsupp.notMem_support_iff.mp hi]
+  rw [hcostadd, hcostc, hcostd]
+  calc
+    ∑ i ∈ s, a i * |((c + d) i : ℝ)| ≤
+        ∑ i ∈ s, (a i * |(c i : ℝ)| + a i * |(d i : ℝ)|) := by
+      apply Finset.sum_le_sum
+      intro i _
+      calc
+        a i * |((c + d) i : ℝ)| = a i * |(c i : ℝ) + (d i : ℝ)| := by
+          rw [Finsupp.add_apply]
+          push_cast
+          rfl
+        _ ≤ a i * (|(c i : ℝ)| + |(d i : ℝ)|) :=
+          mul_le_mul_of_nonneg_left (abs_add_le _ _) (ha i)
+        _ = a i * |(c i : ℝ)| + a i * |(d i : ℝ)| := by ring
+    _ = (∑ i ∈ s, a i * |(c i : ℝ)|) + ∑ i ∈ s, a i * |(d i : ℝ)| :=
+      Finset.sum_add_distrib
+
+theorem norm_zero {p : ℕ → ℤ} {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i)
+    (hp0 : p 0 = 1) : norm p a 0 = 0 := by
+  apply le_antisymm
+  · simpa [representationCost] using norm_le_of_weightedSum (p := p) (a := a) ha
+      (x := 0) (c := 0) (by simp [weightedSum])
+  · exact norm_nonneg ha hp0 0
+
+theorem norm_neg {p : ℕ → ℤ} {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i)
+    (hp0 : p 0 = 1) (x : ℤ) : norm p a (-x) = norm p a x := by
+  have hforward (z : ℤ) : norm p a (-z) ≤ norm p a z := by
+    apply le_csInf
+    · exact ⟨representationCost a (Finsupp.single 0 z), Finsupp.single 0 z,
+        weightedSum_single_zero hp0 z, rfl⟩
+    · rintro r ⟨c, hc, rfl⟩
+      rw [← representationCost_neg a c]
+      apply norm_le_of_weightedSum ha
+      rw [weightedSum_neg, hc]
+  apply le_antisymm (hforward x)
+  simpa using hforward (-x)
+
+theorem norm_add_le {p : ℕ → ℤ} {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i)
+    (hp0 : p 0 = 1) (x y : ℤ) :
+    norm p a (x + y) ≤ norm p a x + norm p a y := by
+  have hfull (c d : ℕ →₀ ℤ) (hc : weightedSum p c = x) (hd : weightedSum p d = y) :
+      norm p a (x + y) ≤ representationCost a c + representationCost a d := by
+    apply (norm_le_of_weightedSum ha (c := c + d) ?_).trans (representationCost_add_le ha c d)
+    rw [weightedSum_add, hc, hd]
+  have hleft (d : ℕ →₀ ℤ) (hd : weightedSum p d = y) :
+      norm p a (x + y) ≤ norm p a x + representationCost a d := by
+    have hbound : norm p a (x + y) - representationCost a d ≤ norm p a x := by
+      apply le_csInf
+      · exact ⟨representationCost a (Finsupp.single 0 x), Finsupp.single 0 x,
+          weightedSum_single_zero hp0 x, rfl⟩
+      · rintro r ⟨c, hc, rfl⟩
+        have h := hfull c d hc hd
+        linarith
+    linarith
+  have hbound : norm p a (x + y) - norm p a x ≤ norm p a y := by
+    apply le_csInf
+    · exact ⟨representationCost a (Finsupp.single 0 y), Finsupp.single 0 y,
+        weightedSum_single_zero hp0 y, rfl⟩
+    · rintro r ⟨d, hd, rfl⟩
+      have h := hleft d hd
+      linarith
+  linarith
+
 theorem one_div_M_le_representationCost_of_weightedSum_zero
     {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ} {c : ℕ →₀ ℤ}
     (hp0 : p 0 = 1) (hp : StrictMono p) (ha : ∀ j, 0 < a j) (hM : 0 < M)

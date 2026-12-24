@@ -22,3 +22,10 @@ import KiwiLean.S0689.General
 #print axioms KiwiLean.S0689.General.one_div_M_le_representationCost_of_weightedSum_zero
 #print axioms KiwiLean.S0689.General.weightedSum_sub
 #print axioms KiwiLean.S0689.General.one_div_M_le_representationCost_sub_of_relations
+#print axioms KiwiLean.S0689.General.weightedSum_add
+#print axioms KiwiLean.S0689.General.weightedSum_neg
+#print axioms KiwiLean.S0689.General.representationCost_neg
+#print axioms KiwiLean.S0689.General.representationCost_add_le
+#print axioms KiwiLean.S0689.General.norm_zero
+#print axioms KiwiLean.S0689.General.norm_neg
+#print axioms KiwiLean.S0689.General.norm_add_le
