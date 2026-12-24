@@ -125,16 +125,22 @@ For total separation, `continuous_seq_coord` proves each integer coordinate cont
 
 The coordinate-plus-norm map `coordNorm A x = (x.val, weightedNorm A x.val)` is proved continuous and inducing. For the reverse neighborhood inclusion, a finite coordinate cylinder and a sufficiently small norm ball control both tail norms through the exact head-sum/tail-norm decomposition; their sum bounds the weighted distance. Thus `isInducing_coordNorm` transfers the product bound to `HasSmallInductiveDimensionLE (Seq A) 1`. Subtype and homeomorph transfers give the same bound for the fixed range and relation quotient, packaged as `smallInductiveDimension_le_one_relations_quotient`. The reverse bound ruling out dimension zero and the final Gleason partition remain open.
 
+### Boundary pairs and the clopen/Cauchy obstruction
+
+`KiwiLean/S0689/LowerDimension.lean` defines natural-number coordinate steps and proves their exact distances. Boundedness forces a first exit from any set containing the initial point; minimality keeps the preceding point inside. When weights tend to zero, `exists_boundary_pair_dist_lt_of_bounded` therefore gives inside/outside pairs with arbitrarily small distance. This is only the first step of the reverse dimension argument: bounded sets need not be totally bounded because mass can escape to late coordinates, so the manuscript’s fresh-coordinate limiting construction is still required.
+
+For the partition argument, `not_cauchySeq_of_isClopen_separation` proves in any complete metric space that two Cauchy sequences lying on opposite sides of a clopen set cannot have mutual distance tending to zero. Both limits exist, mutual distance forces them to agree, and closedness of the clopen set and its complement gives a contradiction. Constructing the explicit integer partition and translating Gleason’s three-series statement into these Cauchy hypotheses remain open.
+
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient KiwiLean.S0689.Generators KiwiLean.S0689.FactorialCyclic KiwiLean.S0689.PartialSums KiwiLean.S0689.Greedy KiwiLean.S0689.Recovery KiwiLean.S0689.Section KiwiLean.S0689.FixedPoint KiwiLean.S0689.Dimension
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient KiwiLean.S0689.Generators KiwiLean.S0689.FactorialCyclic KiwiLean.S0689.PartialSums KiwiLean.S0689.Greedy KiwiLean.S0689.Recovery KiwiLean.S0689.Section KiwiLean.S0689.FixedPoint KiwiLean.S0689.Dimension KiwiLean.S0689.LowerDimension
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all fourteen modules, the audit, and the replay script, compiles all fourteen modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 163 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all fifteen modules, the audit, and the replay script, compiles all fifteen modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 169 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 

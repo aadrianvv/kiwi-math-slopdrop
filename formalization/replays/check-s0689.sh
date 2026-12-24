@@ -47,6 +47,8 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Dimension.olean" KiwiLean/S0689/Dimension.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0689/LowerDimension.olean" KiwiLean/S0689/LowerDimension.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Generators.olean" KiwiLean/S0689/Generators.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/FactorialCyclic.olean" KiwiLean/S0689/FactorialCyclic.lean
