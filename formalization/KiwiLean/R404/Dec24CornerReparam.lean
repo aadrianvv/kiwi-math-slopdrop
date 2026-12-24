@@ -53,7 +53,7 @@ theorem frame_preimage (h : StdSquare ≃ₜ StdSquare) {p : StdSquare} (hp : h 
   change coordinate s (h p) = horizontalEnd b at edge
   cases b
   · let nf : C(StdSquare,ℂ) := ⟨fun z=>-f z,f.continuous.neg⟩
-    apply max_only_on_frame nf ((neg_injective (G:=ℂ)).comp inj)
+    apply max_only_on_frame nf ((neg_injective : Function.Injective (fun w:ℂ=>-w)).comp inj)
     intro z;change -((coordinate s (h z)):ℝ) ≤ -((coordinate s (h p)):ℝ)
     rw [edge];exact neg_le_neg (coordinate s (h z)).2.1
   · apply max_only_on_frame f inj

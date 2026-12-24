@@ -13,7 +13,7 @@ private theorem disc_interior {z : StdSquare} (inside : z∉frame) :
     ∃ (e : C(UnitDisk,StdSquare)), Function.Injective e ∧ e discZero = z := by
   have int : 0 < (z.1:ℝ) ∧ (z.1:ℝ)<1 ∧ 0 < (z.2:ℝ) ∧ (z.2:ℝ)<1 := by
     change ¬(_ = 0 ∨ _ = 1 ∨ _ = 0 ∨ _ = 1) at inside
-    push_neg at inside
+    simp only [not_or] at inside
     exact ⟨lt_of_le_of_ne z.1.2.1 inside.1.symm,lt_of_le_of_ne z.1.2.2 inside.2.1,
       lt_of_le_of_ne z.2.2.1 inside.2.2.1.symm,lt_of_le_of_ne z.2.2.2 inside.2.2.2⟩
   let δ := min (min (z.1:ℝ) (1-(z.1:ℝ))) (min (z.2:ℝ) (1-(z.2:ℝ)))
@@ -63,22 +63,23 @@ private theorem height_injective {X : Type*} [TopologicalSpace X] (q : Quad X) (
   apply q.chart.injective
   exact Prod.ext (congrArg Complex.im eq) (congrArg Complex.re eq)
 
-theorem slab_controlled_by_frame {X : Type*} [TopologicalSpace X] (q : Quad X) (F : EmbeddedTest X)
-    (bound : ∀ t∈frame, |(q.chart (F.val t)).2| < q.halfWidth) :
-    ∀ z : StdSquare, |(q.chart (F.val z)).2| < q.halfWidth := by
-  let f := heightMap q F
-  have inj := height_injective q F
+theorem abs_re_controlled_by_frame (f:C(StdSquare,ℂ)) (inj:Function.Injective f) {r : ℝ}
+    (bound : ∀ t∈frame, |(f t).re| < r) : ∀ z, |(f z).re| < r := by
   obtain ⟨a,ma,up⟩ := max_on_frame f inj
   let nf : C(StdSquare,ℂ) := ⟨fun z=>-f z,f.continuous.neg⟩
-  have ni : Function.Injective nf := (neg_injective (G:=ℂ)).comp inj
+  have ni : Function.Injective nf := (neg_injective : Function.Injective (fun w:ℂ=>-w)).comp inj
   obtain ⟨b,mb,down⟩ := max_on_frame nf ni
   intro z
   apply abs_lt.mpr
   · have H : -(f z).re ≤ -(f b).re := by simpa only [nf,ContinuousMap.coe_mk,Complex.neg_re] using down z
-    have L : -q.halfWidth < (f b).re := (abs_lt.mp (bound b mb)).1
-    change -q.halfWidth < (f z).re
+    have L := (abs_lt.mp (bound b mb)).1
     linarith
   · exact (up z).trans_lt (abs_lt.mp (bound a ma)).2
+
+theorem slab_controlled_by_frame {X : Type*} [TopologicalSpace X] (q : Quad X) (F : EmbeddedTest X)
+    (bound : ∀ t∈frame, |(q.chart (F.val t)).2| < q.halfWidth) :
+    ∀ z : StdSquare, |(q.chart (F.val z)).2| < q.halfWidth :=
+  abs_re_controlled_by_frame (heightMap q F) (height_injective q F) bound
 #print axioms max_on_frame
 #print axioms slab_controlled_by_frame
 end KiwiLean.R404.GPSBoundary
