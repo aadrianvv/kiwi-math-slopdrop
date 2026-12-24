@@ -1,5 +1,5 @@
 import KiwiLean.R404.TriangularAnnularCandidateTranslation
-import KiwiLean.R404.Dec23PhysicalTranslatedLaw
+import KiwiLean.R404.TriangularFixedCircuitTranslatedLaw
 
 /-! Any actual selected reservoir from §8 has the same wired mass law
 as the strict interior count of its origin-centered candidate from §7. -/
