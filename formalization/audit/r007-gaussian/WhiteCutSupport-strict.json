@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.WhiteCutSupport",
+  "scope": "Actual cap geometry and orthogonal white cuts.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteCutSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteResidualCap": "b7a7148b0b592699d607b564534b129c1b2144ddd06b81a84c78618a4af2022a"
+  },
+  "source_sha256": "d46b306dac9460096282285f230a8922adfcb7258ff667af8a0968b9be88527b",
+  "object_sha256": "1d6d110b9db3b315c03b8b17786a6f13b4a593d41e56ad1b18bb0352be88a5c2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteCutSupport\td46b306dac9460096282285f230a8922adfcb7258ff667af8a0968b9be88527b\t1d6d110b9db3b315c03b8b17786a6f13b4a593d41e56ad1b18bb0352be88a5c2\t3.834",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.past_residual_middle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.future_residual_middle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

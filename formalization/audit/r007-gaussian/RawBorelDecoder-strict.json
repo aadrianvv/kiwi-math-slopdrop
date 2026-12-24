@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.RawBorelDecoder",
+  "scope": "Every L2 limit of measurable record functions has one Borel decoder, transferable across equal joint laws.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawBorelDecoder.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "26f7679b018290d58f399b353dbd3da35d20b0033ccc351fb49f6a2d565463f0",
+  "object_sha256": "07edc6e8975f1bc4dec82af3c12c4bb8dcdb3b61a73af721ee68a19afd6300fd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawBorelDecoder\t26f7679b018290d58f399b353dbd3da35d20b0033ccc351fb49f6a2d565463f0\t07edc6e8975f1bc4dec82af3c12c4bb8dcdb3b61a73af721ee68a19afd6300fd\t3.029",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.raw_borel_decoder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.transfer_raw_decoder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

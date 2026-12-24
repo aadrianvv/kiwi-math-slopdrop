@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.DeletedUnitPrice",
+  "scope": "Removing one group of tests under positive Gaussian association has a relative, not additive, cost.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/DeletedUnitPrice.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CountableAssociation": "d5938c057feb018e071e5162f236632e79ba06e24915ae738a6e0664fd2bc552"
+  },
+  "source_sha256": "6cafafebf6d03175683defd569d080a6da02a87d58b8c11f6860962a4dd0506a",
+  "object_sha256": "c4a43c82c7c3379690ecf90efbd3a5de45cd4c2c9afae5e82d99c037bdf0548e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.DeletedUnitPrice\t6cafafebf6d03175683defd569d080a6da02a87d58b8c11f6860962a4dd0506a\tc4a43c82c7c3379690ecf90efbd3a5de45cd4c2c9afae5e82d99c037bdf0548e\t2.821",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.delete_block_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R007.WhiteResidualCap",
+  "scope": "The raw-sheet residual is orthogonal to its exported boundary coordinate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteResidualCap.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteCutFlux": "e7b19f702379a30d109e78272ec59054e8fd46136112fb4f3031670b5d65c52c",
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6"
+  },
+  "source_sha256": "3ff2c9220af19404c613cbb042bd5512e377a533cfd5527daaa7b28c8330382c",
+  "object_sha256": "b7a7148b0b592699d607b564534b129c1b2144ddd06b81a84c78618a4af2022a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteResidualCap\t3ff2c9220af19404c613cbb042bd5512e377a533cfd5527daaa7b28c8330382c\tb7a7148b0b592699d607b564534b129c1b2144ddd06b81a84c78618a4af2022a\t4.179",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.past_flux_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.residual_past_transmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.residual_future_transmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

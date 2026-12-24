@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.MarkedWhiteCutLaw",
+  "scope": "Joint Gaussian disintegration for arbitrary cap raw marks, both exports and the central path.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedWhiteCutLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteCutSupport": "1d6d110b9db3b315c03b8b17786a6f13b4a593d41e56ad1b18bb0352be88a5c2",
+    "KiwiLean.R007.WhiteSheetProduct": "1645a829a15f5d59583a4d05ef477ff4beea59fe734e955989e9a614b394bafa"
+  },
+  "source_sha256": "6dcb52d2dfe491a36c4d9b06222c19b6109d4e7cb83b418efeffdf3e939abeb6",
+  "object_sha256": "2a27add993160a7051f0907d4b0e61573458562bedac856f4d50686f4d47015c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedWhiteCutLaw\t6dcb52d2dfe491a36c4d9b06222c19b6109d4e7cb83b418efeffdf3e939abeb6\t2a27add993160a7051f0907d4b0e61573458562bedac856f4d50686f4d47015c\t3.830",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_white_cut_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

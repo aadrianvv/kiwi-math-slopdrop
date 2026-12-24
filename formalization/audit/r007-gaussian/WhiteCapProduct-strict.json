@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.WhiteCapProduct",
+  "scope": "Genuine product integration for cap marks.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteCapProduct.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "e244e561c63325da6a138dc615e75ae0a5433776b1fd6fdea82cf115f15cf281",
+  "object_sha256": "347088a1ae8dd10033ccad61cd5605fe8fafd8a2d070e83e0a99ca66e7eeec65",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteCapProduct\te244e561c63325da6a138dc615e75ae0a5433776b1fd6fdea82cf115f15cf281\t347088a1ae8dd10033ccad61cd5605fe8fafd8a2d070e83e0a99ca66e7eeec65\t2.149",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.private_cap_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

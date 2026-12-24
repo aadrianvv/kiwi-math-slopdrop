@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PrivateCapWeight",
+  "scope": "Arbitrary raw finite cap mark induces a bounded measurable state weight.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PrivateCapWeight.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WeightedReference": "952b254bc156315a8715f190fa7c65b3b54bafe6356aede7cbde624dcb5e360c"
+  },
+  "source_sha256": "ed1a33dc7b6720122c747f40598678ece28346e445437f392053feabe54eb003",
+  "object_sha256": "2553c1b83de8fbce931046916d005f054afb2bcda7dceb71cf5f5126833b17df",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PrivateCapWeight\ted1a33dc7b6720122c747f40598678ece28346e445437f392053feabe54eb003\t2553c1b83de8fbce931046916d005f054afb2bcda7dceb71cf5f5126833b17df\t3.021",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.privateCap_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

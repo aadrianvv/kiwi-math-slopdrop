@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.WeightedReferenceAudit",
+  "scope": "Independent standard-axiom replay of the actual causal weighted state limit.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WeightedReferenceAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WeightedReference": "952b254bc156315a8715f190fa7c65b3b54bafe6356aede7cbde624dcb5e360c"
+  },
+  "source_sha256": "fcd33cab9e87d314732cd3860bd17c4c3b570c904e9566f8c691d928e2c85377",
+  "object_sha256": "d85762eabc5d05afdc0338a048d3507fe27c4f0ed08e5b45a04b09f61a0c83b0",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WeightedReferenceAudit\tfcd33cab9e87d314732cd3860bd17c4c3b570c904e9566f8c691d928e2c85377\td85762eabc5d05afdc0338a048d3507fe27c4f0ed08e5b45a04b09f61a0c83b0\t3.024",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.weighted_reference_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

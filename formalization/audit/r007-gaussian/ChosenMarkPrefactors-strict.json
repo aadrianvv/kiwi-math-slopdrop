@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.ChosenMarkPrefactors",
+  "scope": "Actual same-rate causal weighted/marked prefactor; separate direct transitive audit.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ChosenMarkPrefactors.lean",
+  "source_sha256": "ab1daf66fd2c92b3477c69c15671cbe84834beb3c6a2514deff8cf6e5e5c2360",
+  "object_sha256": "b14b63ecc502d24d1f239e38af0d7998163850891926952df2479da31bf9a921",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkPerronTransfer": "d69a6058c1d55dabf780ee30d18db9b31ac3cf9372c85b7f137dc893764c3ba7",
+    "KiwiLean.R007.KilledReferenceFlow": "32f9812ffd759bbd8d1fa22e2505e2999060f2f96f46cce037fdeab721977f80"
+  },
+  "receipt_line": "KiwiLean.R007.ChosenMarkPrefactors\tab1daf66fd2c92b3477c69c15671cbe84834beb3c6a2514deff8cf6e5e5c2360\tb14b63ecc502d24d1f239e38af0d7998163850891926952df2479da31bf9a921\t4.169",
+  "axiom_audit_module": "KiwiLean.R007.ChosenMarkAudit",
+  "axiom_audit_object_sha256": "f71608e225e515aca0d8a0c078e84fc30671cdc70e086ab2c57c9af9c59f492d",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.chosen_mark_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

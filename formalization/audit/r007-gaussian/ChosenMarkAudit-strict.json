@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ChosenMarkAudit",
+  "scope": "Independent standard-axiom audit of the chosen-rate path mark theorem.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ChosenMarkAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ChosenMarkPrefactors": "b14b63ecc502d24d1f239e38af0d7998163850891926952df2479da31bf9a921"
+  },
+  "source_sha256": "71eca7fc7a71b0385842fcd11f4b171353914ab0d2a8805d51c3bbb919275e1b",
+  "object_sha256": "f71608e225e515aca0d8a0c078e84fc30671cdc70e086ab2c57c9af9c59f492d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ChosenMarkAudit\t71eca7fc7a71b0385842fcd11f4b171353914ab0d2a8805d51c3bbb919275e1b\tf71608e225e515aca0d8a0c078e84fc30671cdc70e086ab2c57c9af9c59f492d\t2.727",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.chosen_mark_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
