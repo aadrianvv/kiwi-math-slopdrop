@@ -35,12 +35,17 @@ theorem RectArmPower.fartherThree_bound {p : Set.Icc (0:ℝ) 1} {L w h s t : ℕ
   · simpa only [fartherThree,ite_eq_left near] using H.three x s t hs hst ht
   · simpa only [fartherThree,ite_eq_right near] using H.threeFlip x s t hs hst ht
 
-theorem RectArmPower.pivotal_pointwise {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
+def rectMajorant (w h : ℕ) (K : ℝ) (x : Site) : ℝ :=
+  rectPivotalLocalConstant K*(1+(nearestDepth w h x:ℝ))^(-(15/16:ℝ)) *
+    (1+(fartherDepth w h x:ℝ))^(-(5/16:ℝ))
+
+/-- A local witness for the pointwise upper bound. Its restricted support
+allows the same estimate in conjunction with distant pivotal tests. -/
+theorem RectArmPower.local_pivotal_bound {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
     (H : RectArmPower p (max w h) K) (hw : 0<w) (hh : 0<h)
     (aspectW : w≤803*h) (aspectH : h≤803*w) {x : Site} (hx : x∈axisRectangle 0 0 w h) :
-    rectPivotalProbability p w h x≤
-      rectPivotalLocalConstant K*(1+(nearestDepth w h x:ℝ))^(-(15/16:ℝ)) *
-        (1+(fartherDepth w h x:ℝ))^(-(5/16:ℝ)) := by
+    ∃ G : Set Config, {ω | pivotalRect w h x ω} ⊆ G ∧
+      ReadsSites (boxAround x ((max w h + 1)/4)) G ∧ (siteLaw p).real G ≤ rectMajorant w h K x := by
   let A := nearestDepth w h x+1
   let B := fartherDepth w h x+1
   let k := A/4
@@ -86,10 +91,15 @@ theorem RectArmPower.pivotal_pointwise {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : 
       · rw [show F={ω | fartherThree w h x s t ω} by simp only [F,ite_eq_left large]]
         exact pivotal_three_far hw hh piv s2 large (htFar large) htW htH
       · simp [F,large]
-  have prod : rectPivotalProbability p w h x≤(siteLaw p).real E*(siteLaw p).real F :=
-    (measureReal_mono (μ:=siteLaw p) sub (measure_ne_top _ _)).trans_eq
+  refine ⟨E ∩ F, sub, ?_, ?_⟩
+  · intro ω ν he
+    exact and_congr (Eread ω ν (fun z hz => he z ((show latticeDist x z ≤ k from hz).trans (by
+      dsimp [k]; omega)))) (Fread ω ν (fun z hz => he z ((show latticeDist x z ≤ t from hz.1).trans
+        (by dsimp [t]; omega))))
+  unfold rectMajorant
+  have prod : (siteLaw p).real (E ∩ F) ≤ (siteLaw p).real E*(siteLaw p).real F :=
       (measureReal_inter_of_reads p (finite_boxAround x k) ((finite_boxAround x t).subset inter_subset_left)
-        off Eread Fread)
+        off Eread Fread).le
   have EA : (siteLaw p).real E≤K*((8:ℝ)^(5/4:ℝ)*(A:ℝ)^(-(5/4:ℝ))) := by
     by_cases large : 4≤A
     · rw [show E={ω | FourBox ω x k} by simp only [E,ite_eq_left large]]
@@ -149,6 +159,16 @@ theorem RectArmPower.pivotal_pointwise {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : 
       ring
     _ = _ := by rw [exponent,forms.1,forms.2]
 
+theorem RectArmPower.pivotal_pointwise {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
+    (H : RectArmPower p (max w h) K) (hw : 0<w) (hh : 0<h)
+    (aspectW : w≤803*h) (aspectH : h≤803*w) {x : Site} (hx : x∈axisRectangle 0 0 w h) :
+    rectPivotalProbability p w h x≤
+      rectPivotalLocalConstant K*(1+(nearestDepth w h x:ℝ))^(-(15/16:ℝ)) *
+        (1+(fartherDepth w h x:ℝ))^(-(5/16:ℝ)) := by
+  obtain ⟨G,sub,_,price⟩ := H.local_pivotal_bound hw hh aspectW aspectH hx
+  exact (measureReal_mono sub).trans price
+
+#print axioms RectArmPower.local_pivotal_bound
 #print axioms RectArmPower.pivotal_pointwise
 
 end

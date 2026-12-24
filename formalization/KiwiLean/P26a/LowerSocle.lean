@@ -26,7 +26,7 @@ open MvPolynomial Canonical RigidityMatrix
 
 universe u
 
-variable {V F : Type*} [DecidableEq V] [Fintype V] [Field F] [CharZero F]
+variable {V F : Type*} [DecidableEq V] [Fintype V] [Field F] [HomologyField F]
     {Δ : Complex V} {d k : ℕ} {θ : Fin d → V → F} {p : MvPolynomial V F}
 
 theorem no_socle (h : Complex.HomologySphere d Δ) (piv : Pivots Δ θ)

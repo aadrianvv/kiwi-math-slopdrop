@@ -59,6 +59,12 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 
 The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The four remaining inputs are the sharp critical four-arm law, critical paper limits, signed gate comparison and the GPS trajectory law. This replay is separate from the three-group script.
 
+### Characteristic two, nodal comparison and local pivotal estimates
+
+* **34.** [ModTwoAnisotropy](../../KiwiLean/P26a/ModTwoAnisotropy.lean) proves anisotropy in characteristic two via the Cartier operator. The star cochain argument now works over both characteristics. Transport to characteristic zero is still required.
+* **41.** [NodalComparison](../../KiwiLean/R411/NodalComparison.lean) proves the nodal estimate for every k below n using alternation, perturbation and a double zero.
+* **7.** [GateCentralLower](../../KiwiLean/R404/GateCentralLower.lean) proves a lower bound for alternating arms in a small physical window using the two-site pivotal estimate. [BlockBoard](../../KiwiLean/R404/BlockBoard.lean) bounds the total probability of pivotal blocks from below using two events that force opposite outcomes and have disjoint supports outside the cover.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

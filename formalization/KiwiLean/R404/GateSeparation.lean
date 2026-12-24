@@ -51,10 +51,10 @@ private theorem inner_reads (r : ℕ) (rp : 4 ≤ r) :
   exact_mod_cast (show (siteRadius z:ℝ) ≤ 3*(r:ℝ) by
     linarith only [u,v,latticeRadius_le_twice_euclidean z])
 
-private theorem clear_bound (r s : ℕ) (rp : 4 ≤ r) (L : Finset Site)
+theorem clear_bound (p : Icc (0:ℝ) 1) (r s : ℕ) (rp : 4 ≤ r) (L : Finset Site)
     (far : ∀ z ∈ L, 6*r ≤ latticeDist 0 z) :
-    Clock.weight (Clock.diskExit (40*(r:ℝ))) ≤ (siteLaw critical).real (clear r s L)
-      + Clock.weight (Clock.diskExit r) * ∑ z ∈ L, phaseCost critical 2 z s r := by
+    (siteLaw p).real (Clock.alternating (Clock.diskExit (40*(r:ℝ)))) ≤ (siteLaw p).real (clear r s L)
+      + (siteLaw p).real (Clock.alternating (Clock.diskExit r)) * ∑ z ∈ L, phaseCost p 2 z s r := by
   let U := Clock.alternating (Clock.diskExit r)
   let E := fun z => U ∩ phaseEvent 2 z s r
   have inc : Clock.alternating (Clock.diskExit (40*(r:ℝ))) ⊆
@@ -66,14 +66,14 @@ private theorem clear_bound (r s : ℕ) (rp : 4 ≤ r) (L : Finset Site)
         (fun x (hx : 40*(r:ℝ) ≤ euclideanRadius x) => show (r:ℝ) ≤ euclideanRadius x by
           linarith [Nat.cast_nonneg (α:=ℝ) r]) arms,hit⟩)
     exact Or.inl ⟨arms,h⟩
-  apply (measureReal_mono inc (measure_ne_top (siteLaw critical) _)).trans
+  apply (measureReal_mono inc (measure_ne_top (siteLaw p) _)).trans
   apply (measureReal_union_le _ _).trans
   apply add_le_add le_rfl
   apply (measureReal_biUnion_finset_le L E).trans_eq
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro z hz
-  exact measureReal_inter_of_reads critical (finite_boxAround 0 (3*r))
+  exact measureReal_inter_of_reads p (finite_boxAround 0 (3*r))
     ((finite_boxAround z r).subset inter_subset_left)
     ((box_disjoint' (by have := far z hz; omega : 3*r+r < latticeDist 0 z)).mono_right
       inter_subset_left) (inner_reads r rp) (shell_reads 2 z s r)
@@ -125,8 +125,9 @@ theorem critical_clear {D : ℝ → Set Site} {B d : ℝ}
     Finset.sum_nonneg fun _ _ => measureReal_nonneg
   have combined := mul_le_mul upper.le pay sum0 (by positivity)
   rw [← mul_assoc] at combined
-  have cut := mul_le_mul_of_nonneg_right (clear_bound r s big L far)
+  have cut := mul_le_mul_of_nonneg_right (clear_bound critical r s big L far)
     (Real.rpow_nonneg rp.le (5/4:ℝ))
+  unfold Clock.weight at lower combined
   linarith only [combined,lower,scale,cut]
 
 #print axioms critical_four_on_cut

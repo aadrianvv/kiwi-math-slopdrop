@@ -53,7 +53,7 @@ theorem regular_empty_of {θ : Fin n → V → F} (h : Δ.Regular n θ) :
     simp only [reduced_empty]
     exact ⟨ih h.1,h.2⟩
 
-variable [CharZero F] {θ : Fin n → V → F}
+variable [HomologyField F] {θ : Fin n → V → F}
 
 /-- Regularity holds for the whole sphere and for every star, in
 every dimension. -/

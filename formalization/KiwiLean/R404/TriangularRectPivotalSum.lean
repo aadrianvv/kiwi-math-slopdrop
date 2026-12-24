@@ -67,11 +67,9 @@ theorem rectRussoConstant_pos {K : ℝ} (hk : 0<K) : 0<rectRussoConstant K := by
   unfold rectRussoConstant rectPivotalLocalConstant
   positivity
 
-theorem RectArmPower.pivotal_sum {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
-    (H : RectArmPower p (max w h) K) (hw : 0<w) (hh : 0<h)
-    (aspectW : w≤803*h) (aspectH : h≤803*w) :
+theorem rectMajorant_sum (w h : ℕ) (K : ℝ) :
     let : Fintype (axisRectangle 0 0 w h) := (axisRectangle_finite 0 0 w h).fintype
-    (∑ i : axisRectangle 0 0 w h, rectPivotalProbability p w h i.val) ≤
+    (∑ i : axisRectangle 0 0 w h, rectMajorant w h K i.val) ≤
       rectRussoConstant K * (((max w h:ℕ):ℝ) + 1)^(3/4:ℝ) := by
   let : Fintype (axisRectangle 0 0 w h) := (axisRectangle_finite 0 0 w h).fintype
   let X : Finset ℤ := Finset.Icc 0 (w:ℤ)
@@ -83,7 +81,6 @@ theorem RectArmPower.pivotal_sum {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
   let b := fun u : ℤ => (lineDepth w u)^(-(5/16:ℝ))
   let c := fun v : ℤ => (lineDepth h v)^(-(15/16:ℝ))
   let d := fun v : ℤ => (lineDepth h v)^(-(5/16:ℝ))
-  have K0 : 0≤K := zero_le_one.trans H.constant
   have C0 : 0≤C := by unfold C rectPivotalLocalConstant;positivity
   have H_B (x : Site) : x∈B ↔ x∈axisRectangle 0 0 w h := by
     simp only [B,X,Y,Finset.mem_product,Finset.mem_Icc,axisRectangle,Set.mem_prod,Set.mem_Icc,zero_add]
@@ -92,25 +89,27 @@ theorem RectArmPower.pivotal_sum {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
   have bb (u : ℤ) : 0≤b u := Real.rpow_nonneg (lo _ _) _
   have cc (v : ℤ) : 0≤c v := Real.rpow_nonneg (lo _ _) _
   have dd (v : ℤ) : 0≤d v := Real.rpow_nonneg (lo _ _) _
-  have pt (x : Site) (hx : x∈B) :
-      rectPivotalProbability p w h x≤C*(a x.1*d x.2+b x.1*c x.2) := by
-    have htest := H.pivotal_pointwise hw hh aspectW aspectH ((H_B _).mp hx)
+  have pt (x : Site) (_hx : x∈B) :
+      rectMajorant w h K x≤C*(a x.1*d x.2+b x.1*c x.2) := by
+    unfold rectMajorant
     by_cases small : horizontalDepth w x≤verticalDepth h x
-    · rw [nearestDepth,fartherDepth,min_eq_left small,max_eq_right small] at htest
-      have hh : rectPivotalProbability p w h x≤C*(a x.1*d x.2) := by
-        simpa only [C,a,d,lineDepth,horizontalDepth,verticalDepth,leftDepth,rightDepth,bottomDepth,
-          topDepth,mul_assoc] using htest
-      exact hh.trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (mul_nonneg (bb _) (cc _))) C0)
+    · rw [nearestDepth,fartherDepth,min_eq_left small,max_eq_right small]
+      apply le_trans (b := C*(a x.1*d x.2))
+      ·
+        simp only [C,a,d,lineDepth,horizontalDepth,verticalDepth,leftDepth,rightDepth,bottomDepth,
+          topDepth,mul_assoc,le_refl]
+      exact (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (mul_nonneg (bb _) (cc _))) C0)
     · have hsmall := le_of_not_ge small
-      rw [nearestDepth,fartherDepth,min_eq_right hsmall,max_eq_left hsmall] at htest
-      have hh : rectPivotalProbability p w h x≤C*(b x.1*c x.2) := by
+      rw [nearestDepth,fartherDepth,min_eq_right hsmall,max_eq_left hsmall]
+      apply le_trans (b := C*(b x.1*c x.2))
+      ·
         rw [mul_comm (b x.1) (c x.2)]
-        simpa only [C,b,c,lineDepth,horizontalDepth,verticalDepth,leftDepth,rightDepth,bottomDepth,
-          topDepth,mul_assoc] using htest
-      exact hh.trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (mul_nonneg (aa _) (dd _))) C0)
-  change (∑ i : axisRectangle 0 0 w h, rectPivotalProbability p w h i.val)≤
+        simp only [C,b,c,lineDepth,horizontalDepth,verticalDepth,leftDepth,rightDepth,bottomDepth,
+          topDepth,mul_assoc,le_refl]
+      exact (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (mul_nonneg (aa _) (dd _))) C0)
+  change (∑ i : axisRectangle 0 0 w h, rectMajorant w h K i.val)≤
     rectRussoConstant K*L^(3/4:ℝ)
-  rw [← Finset.sum_subtype B H_B (rectPivotalProbability p w h)]
+  rw [← Finset.sum_subtype B H_B (rectMajorant w h K)]
   have bound (n : ℕ) (le : n≤max w h) {e : ℝ} (e0 : 0≤e) (e1 : e<1) :
       (∑ u∈Finset.Icc (0:ℤ) (n:ℤ), (lineDepth n u)^(-e))≤4*dyadicCountConstant e 1*L^(1-e) := by
     have norm : (n:ℝ)+1≤L := by unfold L;exact_mod_cast (show n+1≤max w h+1 by omega)
@@ -146,6 +145,16 @@ theorem RectArmPower.pivotal_sum {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
     _ = C*(2*(4*dyadicCountConstant (15/16) 1)*(4*dyadicCountConstant (5/16) 1))*(L^(1/16:ℝ)*L^(11/16:ℝ)) := by ring
     _ = _ := by rw [eq];rfl
 
+theorem RectArmPower.pivotal_sum {p : Set.Icc (0:ℝ) 1} {w h : ℕ} {K : ℝ}
+    (H : RectArmPower p (max w h) K) (hw : 0<w) (hh : 0<h)
+    (aspectW : w≤803*h) (aspectH : h≤803*w) :
+    let : Fintype (axisRectangle 0 0 w h) := (axisRectangle_finite 0 0 w h).fintype
+    (∑ i : axisRectangle 0 0 w h, rectPivotalProbability p w h i.val) ≤
+      rectRussoConstant K * (((max w h:ℕ):ℝ) + 1)^(3/4:ℝ) := by
+  let : Fintype (axisRectangle 0 0 w h) := (axisRectangle_finite 0 0 w h).fintype
+  exact (Finset.sum_le_sum (fun i _ =>
+    H.pivotal_pointwise hw hh aspectW aspectH i.property)).trans (rectMajorant_sum w h K)
+
 theorem rect_crossing_probability_difference {w h : ℕ} (hw : 0<w) (hh : 0<h)
     (aspectW : w≤803*h) (aspectH : h≤803*w) (u v : Set.Icc (0:ℝ) 1) {K : ℝ}
     (hyp : ∀ p : Set.Icc (0:ℝ) 1,
@@ -171,6 +180,7 @@ theorem rect_crossing_probability_difference {w h : ℕ} (hw : 0<w) (hh : 0<h)
   · rw [abs_sub_comm ((siteLaw v).real (horizontalRect 0 0 w h)), abs_sub_comm (v:ℝ)]
     exact proofFor v u hr (by simpa only [min_eq_right hr.le,max_eq_left hr.le] using hyp)
 
+#print axioms rectMajorant_sum
 #print axioms RectArmPower.pivotal_sum
 #print axioms rect_crossing_probability_difference
 

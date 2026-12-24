@@ -20,7 +20,7 @@ namespace KiwiLean.P26a.FaceRing.Stars
 
 open MvPolynomial Chains Module Matrix
 
-variable {V F : Type*} [DecidableEq V] [Fintype V] [Field F] [CharZero F]
+variable {V F : Type*} [DecidableEq V] [Fintype V] [Field F] [HomologyField F]
     {Δ : Complex V} {d k n : ℕ} {o : V → ℕ}
 
 @[expose] def NonBoundary (o : V → ℕ) (θ : Fin n → V → F) (c : Cochain Δ F (k+1)) : Prop :=

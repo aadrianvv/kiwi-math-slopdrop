@@ -36,7 +36,7 @@ theorem coefficient (c : Cochain Δ F k) (s : Face Δ (k+1)) (a : V →₀ ℕ) 
   intro t _
   rw [← map_intCast (C : F →+* MvPolynomial V F), coeff_C_mul]
 
-variable [CharZero F]
+variable [HomologyField F]
 
 private theorem solve (inj : Function.Injective o) (h : Δ.SphereHomology d)
     (a : V →₀ ℕ) (ha : k+1 < d ∨ a ≠ 0) (x : Face Δ (k+1) → F)

@@ -38,7 +38,7 @@ theorem delta_first (o : V → ℕ) (c : Cochain Δ F 0) (s : Face Δ 0) (t : Fa
     exact (ne (Face.ext ((empty_face r).trans (empty_face s).symm))).elim
   · simp
 
-variable [CharZero F]
+variable [HomologyField F]
 
 theorem reduced_zero_exact (inj : Function.Injective o) (h : Δ.SphereHomology d) (hd : 0 < d)
     (reg : LocalRegular Δ θ) (bound : Range d 0 n m)

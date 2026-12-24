@@ -25,6 +25,9 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{GateAllArms,GateTransport,GateRouting})
       modules+=(KiwiLean.R404.{GateRoutingPrice,GateRoutingLower,GateRim,GateAlternation,GatePorts})
       modules+=(KiwiLean.R404.{GateMeshCurves,GateRimMetric,GateFanCurves,GateCriticalLower})
+      modules+=(KiwiLean.R404.{TriangularRectPivotalUpper,TriangularRectPivotalSum,GateJointPivot,GateJointEstimate,GateJointAperture})
+      modules+=(KiwiLean.R404.{GateCentralLower,GateShellDrift})
+      modules+=(KiwiLean.R404.{BlockVariation,BlockComparison,BlockShortcut,BlockBoard})
       ;;
     R419|P26a)
       modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
@@ -42,6 +45,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P26a.{StarParameters,ReducedExact,GlobalRegular,ApexVariable,LinkSubstitution})
       modules+=(KiwiLean.P26a.{LinkIdeal,LinkReduction,ParameterPivots,Regularity,TopClass,FacetMonomial})
       modules+=(KiwiLean.P26a.{SocleLink,LowerSocle})
+      modules+=(KiwiLean.P26a.{Cartier,CartierIdeal,CartierDirections,CartierRows,ModTwoAnisotropy})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -67,6 +71,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{NodalRolle,NodeFactorization,ChebyshevZeros,ChebyshevNodes,NodalValues})
       modules+=(KiwiLean.R411.{NodalPolynomial,NodalAgreements,NodalVariation,TailCoefficient,NodalInterpolation,StationaryNodal})
       modules+=(KiwiLean.R411.{IntervalNormalization,StationaryInterval})
+      modules+=(KiwiLean.R411.{NodalAlternation,NodalDouble,NodalPerturbation,NodalExtrema,NodalComparison})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

@@ -108,7 +108,7 @@ theorem lift_cocycle {θ : Fin (n+1) → V → F}
     · rw [sub_sub_cancel]
       exact fun _ => multiple _
 
-variable [CharZero F]
+variable [HomologyField F]
 
 theorem reduced_exact (inj : Function.Injective o) (h : Δ.SphereHomology d)
     (reg : LocalRegular Δ θ) (bound : Range d (k+1) n m)

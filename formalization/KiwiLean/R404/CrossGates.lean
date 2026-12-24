@@ -119,19 +119,17 @@ private theorem to_side {r d n : ℕ} (x : Site) (swap turn : Bool) (c : Bool)
     exact hz.2 ((orientSite_involutive swap turn).injective (zero.trans (orientSite_zero _ _).symm))
   exact walk.add_left x (fun _ hz => hz)
 
-theorem cross_lands {r s : ℕ} (_rp : 0 < r) (rs : r ≤ s) (reach : 3*s ≤ 34*r)
-    {x : Site} (central : x ∈ centralBoard s) :
-    shiftConfig x ⁻¹' cross r (34*r) (34*r) ⊆ landedSides (4*s) x := by
+theorem cross_lands_at {r s a : ℕ} (rp : 0 < r) (rs : r ≤ s) (reach : 3*s ≤ a)
+    {x : Site} (xlo : (s:ℤ) ≤ x.1) (xhi : x.1 ≤ 2*(s:ℤ))
+    (ylo : (s:ℤ) ≤ x.2) (yhi : x.2 ≤ 2*(s:ℤ)) :
+    shiftConfig x ⁻¹' cross r a a ⊆ landedSides (4*s) x := by
   intro ω h
-  obtain ⟨hx,hy⟩ := Finset.mem_product.mp central
-  obtain ⟨xlo,xhi⟩ := Finset.mem_Icc.mp hx
-  obtain ⟨ylo,yhi⟩ := Finset.mem_Icc.mp hy
   have site : x ∈ axisRectangle 0 0 (4*s) (4*s) := by
     simp only [axisRectangle,mem_prod,mem_Icc]; omega
-  have L : orientConfig false true (shiftConfig x ω) ∈ spoke r (34*r) := h.1.2
-  have R : shiftConfig x ω ∈ spoke r (34*r) := h.1.1
-  have B : orientConfig false true (exchange (shiftConfig x ω)) ∈ spoke r (34*r) := h.2.2
-  have T : exchange (shiftConfig x ω) ∈ spoke r (34*r) := h.2.1
+  have L : orientConfig false true (shiftConfig x ω) ∈ spoke r a := h.1.2
+  have R : shiftConfig x ω ∈ spoke r a := h.1.1
+  have B : orientConfig false true (exchange (shiftConfig x ω)) ∈ spoke r a := h.2.2
+  have T : exchange (shiftConfig x ω) ∈ spoke r a := h.2.1
   obtain ⟨l,hl,left⟩ := to_side (n:=4*s) (ω:=ω) x false true true (h:=x.1)
     (by omega) (by omega) L (by
       rintro z ⟨a,b,c,d⟩; simp only [axisRectangle,mem_prod,mem_Icc]; simp [orientSite]; omega) (fun _ ht => ht)
@@ -148,6 +146,14 @@ theorem cross_lands {r s : ℕ} (_rp : 0 < r) (rs : r ≤ s) (reach : 3*s ≤ 34
     (fun _ ht => by simpa [orientConfig,exchange,flipColors,orientSite,shiftConfig] using ht)
   exact ⟨site,_,_,_,_,by simp [orientSite,hl],by simp [orientSite,hr],
     by simp [orientSite,hb],by simp [orientSite,ht],left,right,down,up⟩
+
+theorem cross_lands {r s : ℕ} (rp : 0 < r) (rs : r ≤ s) (reach : 3*s ≤ 34*r)
+    {x : Site} (central : x ∈ centralBoard s) :
+    shiftConfig x ⁻¹' cross r (34*r) (34*r) ⊆ landedSides (4*s) x := by
+  obtain ⟨hx,hy⟩ := Finset.mem_product.mp central
+  obtain ⟨xlo,xhi⟩ := Finset.mem_Icc.mp hx
+  obtain ⟨ylo,yhi⟩ := Finset.mem_Icc.mp hy
+  exact cross_lands_at rp rs reach xlo (by omega) ylo (by omega)
 
 #print axioms cross_exchange
 #print axioms cross_lands

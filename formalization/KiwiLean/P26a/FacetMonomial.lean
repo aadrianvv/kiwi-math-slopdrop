@@ -45,7 +45,7 @@ theorem facet_spans (h : Complex.HomologySphere d Δ) (piv : Pivots Δ θ)
   rw [map_sub,map_smul,mon,map_prod,sub_eq_zero]
   exact hc.symm
 
-variable [CharZero F]
+variable [HomologyField F]
 
 theorem facet_nonzero (h : Complex.HomologySphere d Δ) (piv : Pivots Δ θ)
     (hd : 0 < d) (face : Δ.face s) (card : s.card = d) : mon F s ∉ Δ.reduced θ := by

@@ -70,7 +70,7 @@ theorem membership_link (piv : Pivots Δ θ) :
   have eq := elimination Δ v ∅ θ (piv.nonzero v) p
   simpa only [join, Finset.image_empty, show insert v (∅ : Finset V) = {v} by simp, reduced_empty] using eq
 
-variable [CharZero F]
+variable [HomologyField F]
 
 theorem detect_link_top (h : Complex.HomologySphere (d+1) Δ) (piv : Pivots Δ θ)
     (hp : p.IsHomogeneous d) (zero : X v * p ∈ Δ.reduced θ) : p ∈ reduced Δ {v} θ := by

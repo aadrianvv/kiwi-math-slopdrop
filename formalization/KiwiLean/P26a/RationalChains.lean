@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Field.ZMod
 public section
 
 /-!
-# Exactness over characteristic-zero fields
+# Exactness over fields of characteristic zero or two
 
 Each signed incidence matrix over the integers has rank at least as
 large in characteristic zero as it has modulo two. In lower degrees,
@@ -17,14 +17,23 @@ for both neighboring ranks. In particular the top cycle persists.
 
 set_option autoImplicit false
 
-namespace KiwiLean.P26a.FaceRing.Chains
+namespace KiwiLean.P26a.FaceRing
+
+/-- Fields over which the mod-two sphere hypothesis gives exactness. -/
+class HomologyField (F : Type*) [Field F] : Prop where
+  characteristic : CharZero F ∨ CharP F 2
+
+instance (F : Type*) [Field F] [CharZero F] : HomologyField F :=
+  ⟨Or.inl inferInstance⟩
+
+namespace Chains
 
 open Matrix Module
 
 variable {V : Type*} [DecidableEq V] [Fintype V] {Δ : Complex V} {k d : ℕ}
-    (o : V → ℕ) (F : Type*) [Field F] [CharZero F]
+    (o : V → ℕ) (F : Type*) [Field F] [HomologyField F]
 
-omit [CharZero F] in
+omit [HomologyField F] in
 theorem matrix_sq (inj : Function.Injective o) (Δ : Complex V) (k : ℕ) :
     matrix o F Δ k * matrix o F Δ (k+1) = 0 := by
   rw [matrix, matrix, ← Matrix.map_mul, boundary_sq o inj]
@@ -32,9 +41,17 @@ theorem matrix_sq (inj : Function.Injective o) (Δ : Complex V) (k : ℕ) :
   simp
 
 private theorem rank_le (Δ : Complex V) (k : ℕ) :
-    (matrix o (ZMod 2) Δ k).rank ≤ (matrix o F Δ k).rank :=
-  RankTransfer.rank_le (boundary o Δ k) (Int.castRingHom (ZMod 2)) (Int.castRingHom F)
-    (Int.cast_injective (α := F))
+    (matrix o (ZMod 2) Δ k).rank ≤ (matrix o F Δ k).rank := by
+  rcases HomologyField.characteristic (F := F) with z | t
+  · exact RankTransfer.rank_le (boundary o Δ k) (Int.castRingHom (ZMod 2))
+      (Int.castRingHom F) (Int.cast_injective (α := F))
+  · let f := ZMod.castHom (dvd_refl 2) F
+    have e : (matrix o (ZMod 2) Δ k).map f = matrix o F Δ k := by
+      ext i j
+      simp [matrix]
+    have le := RankTransfer.rank_le (matrix o (ZMod 2) Δ k) (RingHom.id _) f f.injective
+    rwa [e, show (matrix o (ZMod 2) Δ k).map (RingHom.id _) = matrix o (ZMod 2) Δ k
+      from rfl] at le
 
 private theorem ranks {I J H K : Type*} [Fintype I] [Fintype J] [Fintype H] [Field K]
     (M : Matrix I J K) (N : Matrix J H K) (sq : M * N = 0) :
@@ -84,7 +101,7 @@ theorem top_rank (inj : Function.Injective o) (h : Δ.SphereHomology (k+1)) :
   rw [finrank_fintype_fun_eq_card] at eq
   exact (Nat.lt_add_of_pos_right pos).trans_eq eq
 
-/-- Characteristic-zero reduced cohomology vanishes below the top. -/
+/-- Reduced cohomology vanishes below the top. -/
 theorem cochain_exact (inj : Function.Injective o) (h : Δ.SphereHomology d) (hk : k+1 < d) :
     (matrix o F Δ (k+1))ᵀ.mulVecLin.ker = (matrix o F Δ k)ᵀ.mulVecLin.range := by
   symm
@@ -101,4 +118,6 @@ theorem cochain_exact (inj : Function.Injective o) (h : Δ.SphereHomology d) (hk
 #print axioms top_rank
 #print axioms cochain_exact
 
-end KiwiLean.P26a.FaceRing.Chains
+end Chains
+
+end KiwiLean.P26a.FaceRing

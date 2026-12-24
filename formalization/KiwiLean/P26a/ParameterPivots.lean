@@ -77,7 +77,11 @@ theorem Pivots.link (h : Pivots Δ θ) (v : V) : Pivots (Δ.link v) (remaining �
       _ = _ := by
         rw [sub,neg_mul_neg,← mul_assoc,div_mul_cancel₀ _ (h.nonzero v)]
 
-theorem parameter_pivots (dim : ∀ s, Δ.face s → s.card ≤ 5) : Pivots Δ (parameters V) := by
+@[expose] noncomputable def generic (F V : Type*) [Field F] :
+    Fin 5 → V → FractionRing (MvPolynomial (Fin 5 × V) F) :=
+  fun i v => algebraMap (MvPolynomial (Fin 5 × V) F) _ (X (i,v))
+
+theorem generic_pivots (F : Type*) [Field F] (dim : ∀ s, Δ.face s → s.card ≤ 5) : Pivots Δ (generic F V) := by
   classical
   intro s face y
   let f : ↥s ≃ Fin s.card := Fintype.equivFinOfCardEq (Fintype.card_coe _)
@@ -85,11 +89,11 @@ theorem parameter_pivots (dim : ∀ s, Δ.face s → s.card ≤ 5) : Pivots Δ (
   let e : ↥s ↪ Fin 5 :=
     ⟨fun z => ⟨5-s.card + (f z).val,by have := (f z).isLt; omega⟩,
       fun a b h => f.injective (Fin.ext (Nat.add_left_cancel (congrArg Fin.val h)))⟩
-  let A := MvPolynomial (Fin 5 × V) ℚ
+  let A := MvPolynomial (Fin 5 × V) F
   let M : Matrix ↥s ↥s A := Matrix.of fun z w => X (e w,z.val)
-  let p : Fin 5 × V → ℚ := fun x =>
+  let p : Fin 5 × V → F := fun x =>
     if h : x.2 ∈ s then (if e ⟨x.2,h⟩ = x.1 then 1 else 0) else 0
-  let g := algebraMap A (ParameterField V)
+  let g := algebraMap A (FractionRing A)
   have pivot : M.map (MvPolynomial.eval p) = 1 := by
     ext z w
     simp [M,p,z.property,Matrix.one_apply]
@@ -117,6 +121,9 @@ theorem parameter_pivots (dim : ∀ s, Δ.face s → s.card ≤ 5) : Pivots Δ (
       rw [van i out,mul_zero]), Finset.sum_image e.injective.injOn]
     simp only [c,e.injective.extend_apply]
     exact congrFun ha ⟨z,hz⟩
+
+theorem parameter_pivots (dim : ∀ s, Δ.face s → s.card ≤ 5) : Pivots Δ (parameters V) :=
+  generic_pivots ℚ dim
 
 #print axioms Pivots.link
 #print axioms parameter_pivots
