@@ -53,21 +53,25 @@ theorem uncut_walk (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, hex
   exact ⟨i,j,(Walk.mono sc (walk_spoke (by omega) i)).trans
     ((Walk.mono rc mid).trans (Walk.mono vc (w j)))⟩
 
-def link (u v : ↥disk) := adjacent u.val v.val
-def ends (x : Fin 4 → Site) : Set ↥disk := {q | q.val ∈ Set.range x}
+section
+variable {D : Set Site}
 
-theorem four_tracks (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, hexRad (x i) = 12) :
-    Packs 4 link (ends start) (ends x) := by
+def trackLink (u v : ↥D) := adjacent u.val v.val
+def trackEnds (D : Set Site) (x : Fin 4 → Site) : Set ↥D := {q | q.val ∈ Set.range x}
+
+theorem tracks_of_uncut (x : Fin 4 → Site) (fin : D.Finite)
+    (survive : ∀ Z : Finset Site, Z.card < 4 → ∃ i j, Walk (D \ (Z : Set Site)) (start i) (x j)) :
+    Packs 4 trackLink (trackEnds D start) (trackEnds D x) := by
   classical
-  let : Fintype ↥disk := disk_finite.fintype
+  let : Fintype ↥D := fin.fintype
   apply packs_of_survives
   intro Z hZ
-  obtain ⟨i,j,w⟩ := uncut_walk x inj radius (Z.image Subtype.val)
+  obtain ⟨i,j,w⟩ := survive (Z.image Subtype.val)
     (Finset.card_image_le.trans_lt hZ)
   obtain ⟨n,u,ini,fin,step,zone⟩ := w.exists_path
   let idx (j : ℕ) : Fin (n+1) := ⟨min j n,by omega⟩
-  let v (j : ℕ) : ↥disk := ⟨u (idx j),(zone _).1⟩
-  let P : Track link (ends start) (ends x) := {
+  let v (j : ℕ) : ↥D := ⟨u (idx j),(zone _).1⟩
+  let P : Track trackLink (trackEnds D start) (trackEnds D x) := {
     len := n
     site := v
     first := ⟨i,by change start i = u (idx 0); rwa [show idx 0 = 0 by ext; simp [idx],eq_comm]⟩
@@ -83,5 +87,14 @@ theorem four_tracks (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, he
   refine ⟨P,Set.disjoint_left.mpr ?_⟩
   rintro _ ⟨l,_,rfl⟩ h
   exact (zone (idx l)).2 (Finset.mem_image.mpr ⟨_,h,rfl⟩)
+
+end
+
+abbrev link (u v : ↥disk) := trackLink u v
+abbrev ends := trackEnds disk
+
+theorem four_tracks (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, hexRad (x i) = 12) :
+    Packs 4 link (ends start) (ends x) := by
+  exact tracks_of_uncut x disk_finite (uncut_walk x inj radius)
 
 end KiwiLean.R404.Triangular.Switch.Wire

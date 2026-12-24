@@ -38,7 +38,7 @@ theorem critical_four_on_cut {D : ℝ → Set Site} {B : ℝ}
 def clear (r s : ℕ) (L : Finset Site) : Set Config :=
   Clock.alternating (Clock.diskExit (40*(r:ℝ))) \ (⋃ z ∈ L, phaseEvent 2 z s r)
 
-private theorem inner_reads (r : ℕ) (rp : 4 ≤ r) :
+theorem inner_reads (r : ℕ) (rp : 4 ≤ r) :
     ReadsSites (boxAround 0 (3*r)) (Clock.alternating (Clock.diskExit r)) := by
   intro ω ν h
   apply Clock.reads_alternating (Nat.cast_nonneg r) (fun _ hz => hz)

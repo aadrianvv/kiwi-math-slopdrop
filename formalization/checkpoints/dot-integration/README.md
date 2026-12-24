@@ -115,6 +115,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [HalfPrice](../../KiwiLean/R404/HalfPrice.lean) bounds a mixed pair of arms starting from a short boundary interval. [CutEvents](../../KiwiLean/R404/CutEvents.lean) localizes the possible collisions to a band. [VariableHarris](../../KiwiLean/R404/VariableHarris.lean) proves the opposite-monotonicity inequality for independent site colours with arbitrary site probabilities.
 * **28.** [GrowthFromPatches](../../KiwiLean/P25a/GrowthFromPatches.lean) reduces exponential orbit growth to the stated sequence and patch conditions, including a separate conclusion when no carriers are present.
 
+### Routing from the sharp disk law
+
+* **7.** [GateSharp](../../KiwiLean/R404/GateSharp.lean) uses the single-site sharp asymptotic to bound the probability of four prescribed gates from below. [SquareWires](../../KiwiLean/R404/SquareWires.lean) connects four separated patches to prescribed neighbours. [ExteriorToggle](../../KiwiLean/R404/ExteriorToggle.lean) allows colour switching with a fixed interior.
+* **28.** [FrameTheorem](../../KiwiLean/P25a/FrameTheorem.lean) proves the uniform framing theorem, including the case of one exceptional index.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

@@ -5,9 +5,10 @@ namespace KiwiLean.R404.Triangular.Switch
 open Set Function VertexMenger
 open Wire
 
-private theorem read_tracks (x : Fin 4 → Site) (pack : Packs 4 link (ends start) (ends x)) :
+theorem read_tracks {D : Set Site} (x : Fin 4 → Site)
+    (pack : Packs 4 trackLink (trackEnds D start) (trackEnds D x)) :
     ∃ (V : Fin 4 → Set Site) (a b : Equiv.Perm (Fin 4)),
-      Pairwise (fun i j => Disjoint (V i) (V j)) ∧ (∀ i, V i ⊆ disk) ∧
+      Pairwise (fun i j => Disjoint (V i) (V j)) ∧ (∀ i, V i ⊆ D) ∧
         ∀ i, Walk (V i) (start (a i)) (x (b i)) := by
   obtain ⟨P,dis⟩ := pack
   let V (i : Fin 4) : Set Site := Subtype.val '' (P i).used

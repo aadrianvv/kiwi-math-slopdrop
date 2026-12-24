@@ -43,6 +43,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{HalfArm,HalfCap,HalfAnchor,HalfCount,HalfExpectation,HalfPrice,HalfDefect})
       modules+=(KiwiLean.R404.{CutPrefixes,CutCollision,CutEvents})
       modules+=(KiwiLean.R404.{VariableLaw,VariableHarris})
+      modules+=(KiwiLean.R404.{SquareAccess,SquareCut,SquareWires,ExteriorToggle})
+      modules+=(KiwiLean.R404.{CutPrice,CutSeparation,GateSharp})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -121,6 +123,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{FreshTransport,MarkerClasses,FreshMarker,CutCriteria,PatchUnion})
       modules+=(KiwiLean.P25a.{DenseEM,SeparatedRows,CellPalette,RetainedRows,CarrierFamilies,OrderedCuts})
       modules+=(KiwiLean.P25a.{GrowthFromPatches,OrderTests,FourPointExclusion,UniformOrder,MutualRows})
+      modules+=(KiwiLean.P25a.{FramePlacement,FrameBreak,FrameTheorem})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

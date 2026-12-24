@@ -72,11 +72,11 @@ theorem selection (p : Icc (0:ℝ) 1) {R W m D N : ℕ} (dp : 1 ≤ D) (big : 3*
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast card) measureReal_nonneg
 
-theorem critical_lower_of_routing {d : ℝ}
-    (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+theorem critical_lower_of_spacing
+    (spacing : ∃ C : ℕ, 32 ≤ C ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ R : ℕ in atTop,
+      a ≤ (siteLaw critical).real (spaced R (R/C)) * (R:ℝ)^(5/4:ℝ))
     (paths : routingProblem) : CriticalLower := by
-  obtain ⟨C,Cp,a,ap,law⟩ := critical_spaced prices dp sharp
+  obtain ⟨C,Cp,a,ap,law⟩ := spacing
   obtain ⟨M,N,cm,route⟩ := paths C Cp
   obtain ⟨k,kp,cost⟩ := uniform_route_price N
   obtain ⟨T,fromT⟩ := eventually_atTop.mp (law.and route)
@@ -102,6 +102,12 @@ theorem critical_lower_of_routing {d : ℝ}
       mul_le_mul pay (Real.rpow_le_rpow (Nat.cast_nonneg _) (Nat.cast_le.mpr hw)
         (by norm_num)) (by positivity) (mul_nonneg fp.le measureReal_nonneg)
     _ = _ := by ring
+
+theorem critical_lower_of_routing {d : ℝ}
+    (prices : CriticalPrices)
+    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (paths : routingProblem) : CriticalLower :=
+  critical_lower_of_spacing (critical_spaced prices dp sharp) paths
 
 #print axioms critical_lower_of_routing
 end KiwiLean.R404.Triangular.Nolin.Gates
