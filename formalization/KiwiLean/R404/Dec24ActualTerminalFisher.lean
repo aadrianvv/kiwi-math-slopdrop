@@ -18,7 +18,7 @@ theorem terminalShell_mass_le_of_originArm {s : ℕ} {p : Set.Icc (0 : ℝ) 1}
       K * ((4*s : ℕ) : ℝ)^(-armExponent) := by
   refine (measureReal_mono ?_).trans h
   rintro ω ⟨hω,_⟩
-  simpa only [mem_ofPred_eq,ENNReal.ofReal_natCast] using hω
+  simpa only [mem_ofPred_eq,ENNReal.ofReal_natCast] using hω.1
 
 theorem exists_actual_triangular_terminalFourier_FISHER3 {t₀ : ℕ} (ht₀ : 20 ≤ t₀)
     {K k cShield c₀ c₁ c₂ c₃ ε : ℝ}

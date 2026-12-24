@@ -1,0 +1,6 @@
+'KiwiLean.R404.Triangular.exists_actual_triangular_terminalFourier_FISHER3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.exists_actual_triangular_terminal_diff_from_published' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
