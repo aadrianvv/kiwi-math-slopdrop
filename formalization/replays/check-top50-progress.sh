@@ -127,6 +127,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{DenseEM,SeparatedRows,CellPalette,RetainedRows,CarrierFamilies,OrderedCuts})
       modules+=(KiwiLean.P25a.{GrowthFromPatches,OrderTests,FourPointExclusion,UniformOrder,MutualRows})
       modules+=(KiwiLean.P25a.{FramePlacement,FrameBreak,FrameTheorem})
+      modules+=(KiwiLean.P25a.{BandTests,ShortCuts,ShiftData,LocalRows,PairedRows,PairedExtraction,LimitPairs})
+      modules+=(KiwiLean.P25a.{SharedPatch,UniformCuts})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

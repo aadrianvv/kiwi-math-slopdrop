@@ -128,6 +128,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinAllCaps](../../KiwiLean/R411/KarlinAllCaps.lean) extends the endpoint identity to every τ ≥ 0 throughout both [large-order ranges](../../R411-SCOPE.md). For n ≥ 256 this leaves the first two and last three derivative orders open.
 
+### Uniform cut arity
+
+* **28.** [UniformCuts](../../KiwiLean/P25a/UniformCuts.lean) bounds the number of entries required to witness a cut. [LimitPairs](../../KiwiLean/P25a/LimitPairs.lean) constructs the limiting pair from finite shifts, and [SharedPatch](../../KiwiLean/P25a/SharedPatch.lean) provides the common frame.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

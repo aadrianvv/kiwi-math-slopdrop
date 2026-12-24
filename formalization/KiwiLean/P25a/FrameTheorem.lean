@@ -36,10 +36,14 @@ private theorem moved_break {L : ℚ ↪ α} (g : G) {z : α}
     exact ⟨z,h,rfl⟩
   exact fun good => m ∅ (good.mono (Set.subset_univ _))
 
-theorem SequenceLaws.frame (H : SequenceLaws G) (order : ∀ I, Carrier G I → Test G I n) :
-    Framing G (n+4) := by
+theorem SequenceLaws.shared (H : SequenceLaws G) (order : ∀ I, Carrier G I → Test G I n)
+    {I J : ℚ ↪ α} (seq : Carrier G I) (src : Carrier G J)
+    (d : ℚ ↪o ℚ) (p q p' q' : Fin (n+4) ↪o ℚ)
+    (sep0 : ∀ i j, p i < q j) (lo : ∀ i t, p' i < d t) (hi : ∀ i t, d t < q' i)
+    (g : Equiv.Perm α) (hg : g ∈ G)
+    (gp : ∀ i, g (J (p' i)) = I (p i)) (gq : ∀ i, g (J (q' i)) = I (q i))
+    (y : α) (hy : y ∈ PersistentPatch G (J ∘ d)) : g y ∈ PersistentPatch G I := by
   classical
-  intro I seq d p q lo hi g hg gp gq y hy
   by_contra outside
   obtain ⟨e,good⟩ := one_exception (H.cut seq) outside
   obtain ⟨r,s,rin,sin,rs⟩ := bands e
@@ -49,9 +53,13 @@ theorem SequenceLaws.frame (H : SequenceLaws G) (order : ∀ I, Carrier G I → 
   let Q := (Fin.castSuccOrderEmb (n := n+2)).trans (t.trans q)
   let a := p (l 0)
   let b := q (t (Fin.last (n+2)))
-  have lp (i : Fin (n+2)) (z) : P i < d z := lo _ _
-  have hq (i : Fin (n+2)) (z) : d z < Q i := hi _ _
-  have sep (i j) : P i < Q j := (lp i 0).trans (hq j 0)
+  let P' := (Fin.succOrderEmb (n+2)).trans (l.trans p')
+  let Q' := (Fin.castSuccOrderEmb (n := n+2)).trans (t.trans q')
+  let a' := p' (l 0)
+  let b' := q' (t (Fin.last (n+2)))
+  have lp (i : Fin (n+2)) (z) : P' i < d z := lo _ _
+  have hq (i : Fin (n+2)) (z) : d z < Q' i := hi _ _
+  have sep (i j) : P i < Q j := sep0 _ _
   have pin (i : Fin (n+2)) : some (P i) ≠ e := hl i.succ
   have qin (i : Fin (n+2)) : some (Q i) ≠ e := ht i.castSucc
   have left (i : Fin (n+2)) : a < P i ∧ a < Q i := by
@@ -65,32 +73,37 @@ theorem SequenceLaws.frame (H : SequenceLaws G) (order : ∀ I, Carrier G I → 
   obtain ⟨v,vy,va,vp,vq⟩ := transport_band good P Q a sep pin qin (hl _) s (r 0)
     sin (rin 0) (Or.inl ⟨left,fun j => rs 0 j⟩)
   let f : G := ⟨g,hg⟩
-  have gl (w : G) (i : Fin (n+2)) : (w*f).val (I (P i)) = w.val (I (P i)) :=
+  have gl (w : G) (i : Fin (n+2)) : (w*f).val (J (P' i)) = w.val (I (P i)) :=
     congrArg w.val (gp _)
-  have gr (w : G) (i : Fin (n+2)) : (w*f).val (I (Q i)) = w.val (I (Q i)) :=
+  have gr (w : G) (i : Fin (n+2)) : (w*f).val (J (Q' i)) = w.val (I (Q i)) :=
     congrArg w.val (gq _)
-  have bl := moved_break (L := d.toEmbedding.trans I) (u*f) hy
-  have br := moved_break (L := d.toEmbedding.trans I) (v*f) hy
+  have bl := moved_break (L := d.toEmbedding.trans J) (u*f) hy
+  have br := moved_break (L := d.toEmbedding.trans J) (v*f) hy
   change ¬OrbitIndiscernibleOn G _ Set.univ {u.val (g y)} at bl
   change ¬OrbitIndiscernibleOn G _ Set.univ {v.val (g y)} at br
   rw [uy] at bl
   rw [vy] at br
-  apply H.cross (seq.subrow r) (seq.subrow s) ((seq.shift (u*f)).subrow d)
-    ((seq.shift (v*f)).subrow d) _ _ _ _ 0 0 _ _ bl br
+  apply H.cross (seq.subrow r) (seq.subrow s) ((src.shift (u*f)).subrow d)
+    ((src.shift (v*f)).subrow d) _ _ _ _ 0 0 _ _ bl br
   · exact fun z => over_one seq (d := r) (t := s z) (Or.inl (fun i => rs i z))
   · exact fun z => over_one seq (d := s) (t := r z) (Or.inr (fun j => rs z j))
-  · exact subrow_break order seq P Q d r lp hq (u*f)
+  · exact subrow_break order src P' Q' d r lp hq P Q sep (u*f)
       (fun i => (gl u i).trans (up i)) (fun i => (gr u i).trans (uq i))
-  · exact subrow_break order seq P Q d s lp hq (v*f)
+  · exact subrow_break order src P' Q' d s lp hq P Q sep (v*f)
       (fun i => (gl v i).trans (vp i)) (fun i => (gr v i).trans (vq i))
-  · have eq : (u*f).val (I b) = I (s 0) := (congrArg u.val (gq _)).trans ub
+  · have eq : (u*f).val (J b') = I (s 0) := (congrArg u.val (gq _)).trans ub
     change OrbitIndiscernibleOn G _ Set.univ {I (s 0)}
     rw [← eq]
-    exact over_one (seq.shift (u*f)) (d := d) (t := b) (Or.inl (fun _ => hi _ _))
-  · have eq : (v*f).val (I a) = I (r 0) := (congrArg v.val (gp _)).trans va
+    exact over_one (src.shift (u*f)) (d := d) (t := b') (Or.inl (fun _ => hi _ _))
+  · have eq : (v*f).val (J a') = I (r 0) := (congrArg v.val (gp _)).trans va
     change OrbitIndiscernibleOn G _ Set.univ {I (r 0)}
     rw [← eq]
-    exact over_one (seq.shift (v*f)) (d := d) (t := a) (Or.inr (fun _ => lo _ _))
+    exact over_one (src.shift (v*f)) (d := d) (t := a') (Or.inr (fun _ => lo _ _))
+
+theorem SequenceLaws.frame (H : SequenceLaws G) (order : ∀ I, Carrier G I → Test G I n) :
+    Framing G (n+4) := by
+  intro I seq d p q lo hi g hg gp gq y hy
+  exact H.shared order seq seq d p q p q (fun i j => (lo i 0).trans (hi j 0)) lo hi g hg gp gq y hy
 
 theorem growth_of_uniform_patches [Infinite α] [Countable α] [DecidableEq α]
     (cl : Closed G) (o : ∀ n, Finite (TupleOrbits G α n))
