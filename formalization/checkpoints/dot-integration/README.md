@@ -229,6 +229,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **41.** [KarlinThird](../../KiwiLean/R411/KarlinThird.lean) covers k = n−3 for n ≥ 18 and all caps. [ThirdData](../../KiwiLean/R411/ThirdData.lean) checks the finite comparisons directly in the kernel. The remaining range has 4,574 pairs.
 * **48.** [NodeFiniteness](../../KiwiLean/P25b/NodeFiniteness.lean) gives finite representatives up to changes of child coordinates for the simple operations. [StageCount](../../KiwiLean/P25b/StageCount.lean) proves the counter recurrence and preservation under projection. [StageTag](../../KiwiLean/P25b/StageTag.lean) constructs the finite priorities and exact counters used for decoding.
 
+### Uniform representations from monadic NIP and two landing paths
+
+* **48.** [Initial](../../KiwiLean/P25b/Initial.lean) obtains faithful normalized representations and a uniform forward split from the monadic NIP and oligomorphy hypotheses. [HistoryTree](../../KiwiLean/P25b/HistoryTree.lean) decorates every node with finite sets of earlier products. [HistoryRepeat](../../KiwiLean/P25b/HistoryRepeat.lean) selects three contexts with identical boundary records and the same idempotent product. This makes the check for repeating a context local. The duplication, termination and assembly of a labelled embedding are still needed.
+* **7.** [PivotalTwins](../../KiwiLean/R404/PivotalTwins.lean) builds separated lattice paths from opposite neighbours of the centre. [PivotalLanding](../../KiwiLean/R404/PivotalLanding.lean) controls their boundary contacts. These are geometric steps towards the bounded-radius estimate.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
