@@ -880,7 +880,7 @@ The [ambient development](S0141-SCOPE.md) proves `lassak_simplex_cycle_ambient` 
 
 ## R229: type-two pure O-sequences (partial)
 
-The [ten-module R229 development](R229-SCOPE.md) verifies the box model, rank-number symmetry, drop recursion, nonnegativity, nested-box comparison, Lemma 3 support and log-concavity, and **general nested-box ratio comparison** through `D_ratio_nested`, as well as the §4 assembly inputs. The final h-sign/odd-middle-degree assembly and type-three sharpness companion remain open; unimodality is not claimed. Run `./replays/check-r229.sh` for the strict ten-module cold replay, 71 allowed-axiom reports, and 600 numerical statement cross-checks.
+The [eleven-module R229 development](R229-SCOPE.md) verifies the box model, rank-number symmetry, drop recursion, nonnegativity, nested-box comparison, Lemma 3 support and log-concavity, and **general nested-box ratio comparison** through `D_ratio_nested`, as well as the §4 assembly inputs. `Sign.lean` now proves the lower-half strict-gain argument and upper-half residual monotonicity for the actual two-box integer rank sequence. The central plateau/odd-middle-degree assembly and type-three sharpness companion remain open; unimodality is not claimed. Run `./replays/check-r229.sh` for the strict eleven-module cold replay, 77 allowed-axiom reports, and 600 numerical statement cross-checks.
 
 ## R513: degree-sequence hole in dimension ten (✅ full ranked closure)
 

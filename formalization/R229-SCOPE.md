@@ -121,13 +121,21 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 - `D_ratio_nested_aux` inducts on the remaining coordinate difference, applying `D_ratio_step` at one coordinate and the induction hypothesis to the updated box. The zero-product case is trivial by nonnegativity.
 - **`D_ratio_nested`** concludes `D_C ℓ · D_A k ≤ D_C k · D_A ℓ` for every `C ≤ A` coordinatewise and every `k ≤ ℓ`. Thus Lemma 4(4) is now complete, not merely available for one-coordinate steps.
 
-Replay: `bash replays/check-r229.sh` checks source hashes and builds all ten modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 71 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all ten modules, all 71 reports, and all 600 numerical cross-checks.
+`KiwiLean/R229/Sign.lean` — the lower and upper sign steps for the actual two-box sequence:
+
+- `cap`, `hseq`, `dropSum`, and `upperResidual` define the coordinatewise minimum, the integer rank sequence `p_A + p_B - p_(A⊓B)`, the summed upper drops, and their residual after subtracting the minimum-box drop.
+- `p_step_le_of_not_lower` rules out a rank gain outside the lower half, including the odd central step by symmetry.
+- **`hseq_strict_lower`** proves the manuscript's lower-range argument: if the summed rank numbers gain strictly, then the union rank sequence gains strictly. When the minimum box also gains, `D_mono` bounds its gain by each summand's gain at the shifted reflected degree.
+- **`hseq_upper_step`** identifies the upper successive difference of `hseq` exactly with `upperResidual`.
+- **`D_ratio_dropSum`** adds the two instances of `D_ratio_nested`; **`upperResidual_nonneg_of_nonneg`** and **`upperResidual_pos_of_pos`** cancel a positive summed drop to propagate nonnegativity and strict positivity of the residual to every later degree.
+
+Replay: `bash replays/check-r229.sh` checks source hashes and builds all eleven modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 77 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all eleven modules, all 77 reports, and all 600 numerical cross-checks.
 
 ## Not claimed
 
 The unimodality theorem itself and the ranked sharp-threshold companion remain open.
 
-1. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing, then flat, then strictly decreasing, including the odd middle-degree case analysis. The shape of `S` itself is checked in `Assembly.lean`; the comparison of the `p_C` term against the gains of `S` and the central-step case analysis remain unformalized. General inequality (4) is now available through `D_ratio_nested`.
+1. **The central assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing, then flat, then strictly decreasing, including the odd middle-degree case analysis. The shape of `S` is checked in `Assembly.lean`; `Sign.lean` now checks the lower-range strict gain and propagation of the upper residual sign. The central plateau, unique-largest-coordinate cases, odd middle-degree step, and final joining of the three ranges remain unformalized. General inequality (4) is available through `D_ratio_nested`.
 2. **Sharpness of the type threshold**: the ranked row also includes an explicit nonunimodal type-three example. That companion is not formalized in the imported development.
 
 Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and both inequalities (3) and (4) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.

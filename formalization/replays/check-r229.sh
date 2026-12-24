@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-export PATH="$HOME/.elan/bin:$PATH"
+root="$(git rev-parse --show-toplevel)"
+export PATH="$root/.toolchain/lean-4.35.0-linux/bin:$HOME/.elan/bin:$PATH"
 lake build Mathlib.Data.Finset.Pi Mathlib.Data.Fintype.Card \
   Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Tactic
 log="$(mktemp)"
@@ -16,7 +17,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/r229-source.sha256
 mkdir -p "$cold/KiwiLean/R229"
-for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain; do
+for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain Sign; do
   lean -j1 -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true \
     -o "$cold/KiwiLean/R229/$f.olean" "KiwiLean/R229/$f.lean" | tee -a "$log"
 done
@@ -36,7 +37,10 @@ required = {
     "KiwiLean.R229.D_perm", "KiwiLean.R229.D_ratio_step", "KiwiLean.R229.D_ratio_nested", "KiwiLean.R229.box_inter",
     "KiwiLean.R229.hrank_eq", "KiwiLean.R229.p_gain_upper", "KiwiLean.R229.p_gain_lower",
     "KiwiLean.R229.S_strict_lower", "KiwiLean.R229.S_strict_upper",
-    "KiwiLean.R229.S_flat_upper",
+    "KiwiLean.R229.S_flat_upper", "KiwiLean.R229.p_step_le_of_not_lower",
+    "KiwiLean.R229.hseq_strict_lower", "KiwiLean.R229.hseq_upper_step",
+    "KiwiLean.R229.D_ratio_dropSum", "KiwiLean.R229.upperResidual_nonneg_of_nonneg",
+    "KiwiLean.R229.upperResidual_pos_of_pos",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
