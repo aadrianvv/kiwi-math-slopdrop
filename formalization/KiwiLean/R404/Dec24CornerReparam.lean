@@ -99,18 +99,20 @@ private theorem image_one_face {A : Type*} [TopologicalSpace A] [PreconnectedSpa
     ext x;constructor
     · intro out
       obtain ⟨j,hj⟩ := (mem_frame_iff_face _).mp (bound x)
-      exact mem_iUnion.mpr ⟨⟨j,fun eq=>out (eq ▸ hj)⟩,hj⟩
+      exact mem_iUnion.mpr ⟨⟨j,fun eq=>out (show f x∈face i from eq ▸ hj)⟩,hj⟩
     · intro w inside
       obtain ⟨j,hj⟩ := mem_iUnion.mp w
       exact notCorner x (corner_of_two_faces j.2 hj inside)
   have both : IsClopen U := ⟨cls,isClosed_compl_iff.mp (E ▸ isClosed_iUnion_of_finite (fun j=>(face_closed j.val).preimage f.continuous))⟩
-  exact ⟨i,fun x=>(both.eq_univ ⟨a,hi⟩).symm ▸ Set.mem_univ x⟩
+  refine ⟨i,fun x=>?_⟩
+  change x∈U
+  rw [both.eq_univ ⟨a,hi⟩];exact mem_univ x
 
 theorem fixed_corner_maps_left_or_right (h : StdSquare ≃ₜ StdSquare) (fixed : ∀ a b,h (corner a b)=corner a b)
     (b : Bool) : MapsTo h (markSide b) (markSide b) := by
   let A := Ioo (0:ℝ) 1
-  letI : PreconnectedSpace A := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
-  letI : Nonempty A := ⟨⟨1/2,by constructor <;> norm_num⟩⟩
+  let : PreconnectedSpace A := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
+  let : Nonempty A := ⟨⟨1/2,by constructor <;> norm_num⟩⟩
   let path : ℝ → StdSquare := fun x=>h (horizontalEnd b,projIcc 0 1 zero_le_one x)
   have cp : Continuous path := h.continuous.comp (continuous_const.prodMk (continuous_projIcc))
   let p : C(A,StdSquare) := ⟨path ∘ Subtype.val,cp.comp continuous_subtype_val⟩

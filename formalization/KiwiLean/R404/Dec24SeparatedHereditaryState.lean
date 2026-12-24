@@ -41,7 +41,11 @@ def separatedStateHomeomorph (op : IsOpen {p:X×X|r p.1 p.2}) : State r ≃ₜ S
       rw [E];exact isOpen_miss _
     · have E : projectQuotient op ⁻¹' hit A = hit (mk ⁻¹' A) := by
         ext s
-        exact ⟨fun ⟨_,h,⟨x,hx,rfl⟩⟩=>⟨x,h,hx⟩,fun ⟨x,h,hx⟩=>⟨mk x,h,mem_image_of_mem _ hx⟩⟩
+        constructor
+        · rintro ⟨q,h,⟨x,hx,e⟩⟩
+          exact ⟨x,e.symm ▸ h,hx⟩
+        · rintro ⟨x,h,hx⟩
+          exact ⟨mk x,h,mem_image_of_mem _ hx⟩
       rw [E];exact isOpen_hit (oa.preimage continuous_mk)
   continuous_invFun := by
     apply continuous_generateFrom_iff.mpr
@@ -49,7 +53,11 @@ def separatedStateHomeomorph (op : IsOpen {p:X×X|r p.1 p.2}) : State r ≃ₜ S
     · exact isOpen_miss (r:=quotientOrder r op) (mk q)
     · have E : liftQuotient op ⁻¹' hit A = hit (mk '' A) := by
         ext s
-        exact ⟨fun ⟨x,h,c⟩=>⟨mk x,mem_image_of_mem _ h,c⟩,fun ⟨_,⟨x,h,rfl⟩,c⟩=>⟨x,h,c⟩⟩
+        constructor
+        · rintro ⟨x,h,c⟩
+          exact ⟨mk x,mem_image_of_mem _ h,c⟩
+        · rintro ⟨q,⟨x,h,e⟩,c⟩
+          exact ⟨x,h,e.symm ▸ c⟩
       rw [E];exact isOpen_hit (isOpenMap_mk A oa)
 #print axioms separatedStateHomeomorph
 end KiwiLean.R404.GPSHereditary

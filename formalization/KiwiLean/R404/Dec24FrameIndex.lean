@@ -30,7 +30,7 @@ theorem ant_ne (p:Frame) : opposite p.val ≠ p.val := by
   change 1-(p.val.2:ℝ)=p.val.2 at y
   rcases p.2 with m|m|m|m <;> linarith
 
-def bend (t : I) : Frame := ⟨(⟨min (2*(t:ℝ)) 1,le_min (by positivity) zero_le_one,min_le_right _ _⟩,
+def bend (t : I) : Frame := ⟨(⟨min (2*(t:ℝ)) 1,le_min (mul_nonneg (by norm_num) t.2.1) zero_le_one,min_le_right _ _⟩,
   ⟨max (2*(t:ℝ)-1) 0,le_max_right _ _,max_le (by linarith only [t.2.2]) zero_le_one⟩),by
     rcases le_total (2*(t:ℝ)) 1 with h|h
     · exact Or.inr (Or.inr (Or.inl (max_eq_right (sub_nonpos.mpr h))))
@@ -107,7 +107,7 @@ theorem inside_no_log (f:C(StdSquare,ℂ))(inj:Function.Injective f) (x:StdSquar
     have e := inj (sub_eq_zero.mp z)
     by_cases c:(p.1:ℝ)=1
     · have eq : p.1=1 := Subtype.ext c
-      exact ant_ne p.2 (by simpa only [eq,lerp_o] using e)
+      exact ant_ne p.2 (by simpa only [eq,lerp_o,ant] using e)
     · exact (lerp_interior _ _ hx (lt_of_le_of_ne p.1.2.2 c)) (e.symm ▸ p.2.2)
   have a : HasLog (fun u=>H (0,u)) := by simpa only [H,ContinuousMap.coe_mk,lerp_z] using start
   apply odd_no_log (fun u=>H (1,u)) (fun u=>nz (1,u)) _ (log_transport H nz a)

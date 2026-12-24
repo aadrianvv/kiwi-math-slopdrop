@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec24GPSLiteralBoundaryMetric
+import KiwiLean.R404.Dec24BoundaryMetricSource
 import KiwiLean.R404.Dec24BoundaryFiniteReads
 import KiwiLean.R404.Dec24JointPhysicalGraphLaw
 import KiwiLean.R404.Dec23RealSignedStatesFromIntegerDisk
