@@ -46,12 +46,13 @@ theorem induced_twoConnected {W : Set Site} (hW : W.Finite) (hcard : 3 ≤ W.nca
     rw [point_injective.injOn.ncard_image]
     exact hcard
   have conn : (induced W).Connected := by
-    obtain ⟨a,ha,b,hb,c,hc',_,_,_⟩ := h3
+    have h3' := h3
+    obtain ⟨a,ha,b,hb,c,hc',_,_,_⟩ := h3'
     refine ⟨⟨a,ha⟩,?_⟩
     rintro u ⟨x,hx,rfl⟩ v ⟨y,hy,rfl⟩
     obtain ⟨w,⟨q,hq,rfl⟩,nqx,nqy⟩ := h3.exists_ne_ne (point x) (point y)
     exact induced_reaches_of_latticeWalk ((hc q x ⟨hx,fun h => nqx (congrArg point h).symm⟩
-      y ⟨hy,fun h => nqy (congrArg point h).symm⟩).mono diff_subset)
+      y ⟨hy,fun h => nqy (congrArg point h).symm⟩).mono sdiff_subset)
   refine ⟨h3,conn,?_⟩
   rintro z ⟨q,hq,rfl⟩
   let G := (induced W).deleteVerts {point q}
@@ -65,7 +66,7 @@ theorem induced_twoConnected {W : Set Site} (hW : W.Finite) (hcard : 3 ≤ W.nca
   obtain ⟨w,⟨a,ha,rfl⟩,hn,_⟩ := h3.exists_ne_ne (point q) (point q)
   refine ⟨⟨point a,toV a ⟨ha,fun h => hn (congrArg point h)⟩⟩,?_⟩
   intro u hu v hv
-  rw [show G = (induced W).deleteVerts {point q} from rfl,vertexSet_deleteVerts] at hu hv
+  rw [vertexSet_deleteVerts] at hu hv
   obtain ⟨⟨x,hx,rfl⟩,hxu⟩ := hu
   obtain ⟨⟨y,hy,rfl⟩,hyv⟩ := hv
   exact reaches_of_latticeWalk toV toE (hc q x ⟨hx,fun h => hxu (congrArg point h)⟩ y ⟨hy,fun h => hyv (congrArg point h)⟩)

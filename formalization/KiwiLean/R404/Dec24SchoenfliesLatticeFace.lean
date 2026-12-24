@@ -62,7 +62,7 @@ private theorem connectedComponentIn_eq_pathComponentIn_open {U : Set Plane} (hu
   let C := pathComponentIn U a
   have hC : IsOpen C := hu.pathComponentIn a
   have hD : IsOpen (U \ C) := by
-    have E : U \ C = ⋃ z : U \ C, pathComponentIn U z.val := by
+    have E : U \ C = ⋃ z : {z : Plane // z ∈ U \ C}, pathComponentIn U z.val := by
       ext y
       constructor
       · intro hy
@@ -83,12 +83,12 @@ private theorem connectedComponentIn_eq_pathComponentIn_open {U : Set Plane} (hu
       · exact Or.inl hyC
       · exact Or.inr ⟨hU,hyC⟩
     · exact ⟨a,mem_connectedComponentIn ha,mem_pathComponentIn_self ha⟩
-  exact H.antisymm ((isPathConnected_pathComponentIn ha).isPreconnected.subset_connectedComponentIn
+  exact H.antisymm ((IsPathConnected.isConnected (isPathConnected_pathComponentIn ha)).isPreconnected.subset_connectedComponentIn
     (mem_pathComponentIn_self ha) pathComponentIn_subset)
 
 theorem simpleOuterFaceBoundary_native : SimpleOuterFaceBoundary := by
   intro W z r hW hBox hcard hc
-  letI : (induced W).Finite := induced_finite hW
+  let : (induced W).Finite := induced_finite hW
   have two := induced_twoConnected hW hcard hc
   have G := Graph.face_cycles' (draw_isDrawing W) (fun e _ => edgeArc_polygonal e) two
   have hp := pointSet_eq_preimage two
@@ -115,7 +115,7 @@ theorem simpleOuterFaceBoundary_native : SimpleOuterFaceBoundary := by
   refine ⟨C,hCW,?_⟩
   have f := congrArg (fun S : Set DPlane => chart '' S) cyc.frontier_eq
   rw [chart.image_frontier,faceImage,←hC,Set.image_image] at f
-  simp only [Homeomorph.apply_symm_apply,Set.image_id',Function.comp_def] at f
+  simp only [Homeomorph.apply_symm_apply,Set.image_id'] at f
   exact f.symm
 
 #print axioms simpleOuterFaceBoundary_native

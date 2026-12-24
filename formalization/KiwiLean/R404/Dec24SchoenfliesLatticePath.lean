@@ -17,7 +17,7 @@ theorem path_vertices {W : Set Site} {u v : DPlane} {D : List Edge}
   induction h with
   | nil hx =>
     obtain ⟨a,ha,rfl⟩ := hx
-    refine ⟨fun _ => a,fun _ _ _ => Subsingleton.elim _ _,rfl,rfl,?_,?_⟩
+    refine ⟨fun _ => a,fun i j _ => Fin.ext (by have hi : i.val < 1 := i.isLt; have hj : j.val < 1 := j.isLt; omega),rfl,rfl,?_,?_⟩
     · intro i; exact Graph.mem_walkVertices_self
     · intro i; exact Fin.elim0 i
   | @cons u w v e D hl hD fresh ih =>
