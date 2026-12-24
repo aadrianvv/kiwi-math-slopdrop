@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.PinRectangles",
+  "scope": "For the actual OU realization all normalized white pin rectangles have strictly positive limiting coefficients.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinRectangles.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinRectangleComparison": "ffa8ae3b425f6216a7e166d2337157e55f7ae23b13b1524d897b60fbf9f05341",
+    "KiwiLean.R007.CausalRectangle": "ab098d72384650b0dde2180ba68966f81d789b36d3d76059a2593cb6adc270b1"
+  },
+  "source_sha256": "84f131491f26e781f5244a0f0bed48d76de9f9ecc8d16402168803ac394ef559",
+  "object_sha256": "ce0972f617f1f60f41e554f69b612571ae6dde927022cd581eda17f1a8d43cf9",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinRectangles\t84f131491f26e781f5244a0f0bed48d76de9f9ecc8d16402168803ac394ef559\tce0972f617f1f60f41e554f69b612571ae6dde927022cd581eda17f1a8d43cf9\t3.224",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_box_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_rectangle_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
