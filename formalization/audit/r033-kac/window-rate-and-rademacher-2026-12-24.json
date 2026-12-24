@@ -1,0 +1,36 @@
+{
+  "base": "2f41a6f7ef36976e519de52d968eb3467d8c0bb9",
+  "scope": "Actual finite-window deletion at the stationary b+epsilon rate; iid fair even monomials with independent arbitrary background control continuum near-minima by 1/sqrt(m+1). Not conditional on rare survival and not the full ranked theorem.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.WindowExcisionRate",
+      "sha256": "85a74c8ffc9ded45e47561b51f52db9c77055c462ac6c92b59bc98bf5acbddea",
+      "strict_native_exit": 0,
+      "olean_sha256": "37457f5c9a87f9193464d22e2751bcc5e63927bc71a29c60a222e2ccbdd59283",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechRate": "20262d78b2d6f0c3d95924bd25128f40e2c418c316b44be98282894285e58004",
+        "KiwiLean.R033.WindowExcision": "ad90282b6be4eeb899e9b34ea757ef7797882fbd00605b1653747fd1bd552bdc",
+        "KiwiLean.P4b.PersistenceRate": "1a50508fd05431a5250784ce2db6e15f058ffaeab7617ba59fbfa1378cf773c9"
+      },
+      "axioms_output": "'KiwiLean.R033.kac_window_excision_rate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.RademacherSmallEnd",
+      "sha256": "a1f2c4a9898aec8ee1b1fc3348b7d92cf14704519e179fdf94114731bcd06ae6",
+      "strict_native_exit": 0,
+      "olean_sha256": "503b1ec3b3f366c1c0266987c91bc12b78e6756387aa73f8796e53a96b7c8c27",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SmallEndBits": "41c6e0544e05ee987fdfe50fbfaf28a295a888eca9465aaab74b33a70b175c54"
+      },
+      "axioms_output": "'KiwiLean.R033.actual_rademacher_small_end' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.random_background_small_end' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
