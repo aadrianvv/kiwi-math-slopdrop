@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.PinUnitSupport",
+  "scope": "There is a single p>0 valid for every finite white-noise window [0,T], every unit subinterval and every countable monitor therein. The true field simultaneously stays below minus one with probability at least p.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinUnitSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.UnitPinnedBox": "9b31697dec1ebdec12bd1bd982d60031785f1de692859c7ce7343a4e168b6494",
+    "KiwiLean.R007.UnitPatchDominance": "a0bb6df6633114e26c7887752aa0ba3a673c9a03e4b138207889accc55a84249",
+    "KiwiLean.R007.JointGramLaw": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+  },
+  "source_sha256": "85dabd45179fb8edc898fa17ecf7b4ec1b5d9d48f4b68524182023146dd7aa99",
+  "object_sha256": "66e85aabd40f37f3252ad9e70d37c416e343d0fb21ca2513c201f18abb55dcce",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinUnitSupport\t85dabd45179fb8edc898fa17ecf7b4ec1b5d9d48f4b68524182023146dd7aa99\t66e85aabd40f37f3252ad9e70d37c416e343d0fb21ca2513c201f18abb55dcce\t4.617",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.uniform_unit_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

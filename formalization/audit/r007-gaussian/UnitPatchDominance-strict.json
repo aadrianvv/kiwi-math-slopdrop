@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.UnitPatchDominance",
+  "scope": "All points on every moving countable unit grid inherit the true negative pinned-box lower probability.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UnitPatchDominance.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PatchPreservesNegative": "80f1f66ba80f52eec9cabea562fbf712b06c8f4d537ffce660b83afb82af7d30",
+    "KiwiLean.R007.UnitGridTransport": "481d3462055aa6adadab16adc37a5d7e909628ae597830a3d131b10b1ce718ad"
+  },
+  "source_sha256": "ee9db059c330217136a076314c09e4a3fd08b74f00bd372720fa8abc9dc05a00",
+  "object_sha256": "a0bb6df6633114e26c7887752aa0ba3a673c9a03e4b138207889accc55a84249",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UnitPatchDominance\tee9db059c330217136a076314c09e4a3fd08b74f00bd372720fa8abc9dc05a00\ta0bb6df6633114e26c7887752aa0ba3a673c9a03e4b138207889accc55a84249\t3.319",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pinned_patch_minimum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
