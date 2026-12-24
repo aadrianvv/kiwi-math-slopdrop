@@ -58,6 +58,68 @@ lemma length_erase (w : Word K) [NeZero K] :
   · simp [erase, h]
     rfl
 
+def last (w : Word K) (h : w.length ≠ 0) : Bool :=
+  w.2 ⟨w.length - 1, by
+    change w.length - 1 < w.length
+    omega⟩
+
+lemma erase_append (w : Word K) [NeZero K] (b : Bool) (h : w.length + 1 < K) :
+    (w.append b h).erase = w := by
+  rcases w with ⟨⟨n, hn⟩, f⟩
+  change Fin n → Bool at f
+  simp [erase, append, length]
+  funext i
+  convert @Fin.snoc_castSucc n (fun _ => Bool) b f i using 1
+  congr 1
+
+lemma append_erase_last (w : Word K) [NeZero K] (hw : w.length ≠ 0)
+    (h : w.erase.length + 1 < K) :
+    w.erase.append (w.last hw) h = w := by
+  rcases w with ⟨⟨n, hn⟩, f⟩
+  cases n with
+  | zero => exact (hw rfl).elim
+  | succ n =>
+      change Fin (n + 1) → Bool at f
+      simp [erase, append, last, length]
+      convert Fin.snoc_init_self f using 1
+      congr 1
+
+lemma last_append (w : Word K) [NeZero K] (b : Bool) (h : w.length + 1 < K)
+    (hl : (w.append b h).length ≠ 0) : (w.append b h).last hl = b := by
+  rcases w with ⟨⟨n, hn⟩, f⟩
+  change Fin n → Bool at f
+  simp [last, append, length]
+  convert @Fin.snoc_last n (fun _ => Bool) b f using 1
+  congr 1
+
+lemma append_injective {w₁ w₂ : Word K} [NeZero K] {b₁ b₂ : Bool}
+    {h₁ : w₁.length + 1 < K} {h₂ : w₂.length + 1 < K}
+    (h : w₁.append b₁ h₁ = w₂.append b₂ h₂) : w₁ = w₂ ∧ b₁ = b₂ := by
+  constructor
+  · have he := congrArg (fun z : Word K => z.erase) h
+    simpa only [erase_append] using he
+  · have hl₁ := last_append w₁ b₁ h₁ (by simp)
+    have hl₂ := last_append w₂ b₂ h₂ (by simp)
+    simp only [h] at hl₁
+    exact hl₁.symm.trans hl₂
+
+lemma append_false_ne_true (w : Word K) [NeZero K]
+    {h₁ h₂ : w.length + 1 < K} : w.append false h₁ ≠ w.append true h₂ := by
+  intro h
+  have hb := (append_injective h).2
+  simp at hb
+
+lemma append_ne_erase (w : Word K) [NeZero K] (b : Bool) (h : w.length + 1 < K) :
+    w.append b h ≠ w.erase := by
+  intro heq
+  have hl := congrArg Word.length heq
+  rw [length_append, length_erase] at hl
+  by_cases hw : w.length = 0
+  · simp [hw] at hl
+  · simp [hw] at hl
+    have := w.length_lt
+    omega
+
 lemma append?_eq_some_iff {w w' : Word K} {b : Bool} :
     w.append? b = some w' ↔ ∃ h : w.length + 1 < K, w' = w.append b h := by
   by_cases h : w.length + 1 < K
@@ -71,6 +133,17 @@ def countdownPred {T : ℕ} (t : Fin T) (h : 0 < t.1) : Fin T :=
 
 @[simp] lemma countdownPred_val {T : ℕ} (t : Fin T) (h : 0 < t.1) :
     (countdownPred t h).1 = t.1 - 1 := rfl
+
+def countdownSucc {T : ℕ} (t : Fin T) (h : t.1 + 1 < T) : Fin T :=
+  ⟨t.1 + 1, h⟩
+
+@[simp] lemma countdownSucc_val {T : ℕ} (t : Fin T) (h : t.1 + 1 < T) :
+    (countdownSucc t h).1 = t.1 + 1 := rfl
+
+lemma countdownPred_countdownSucc {T : ℕ} (t : Fin T) (h : t.1 + 1 < T)
+    (hpos : 0 < (countdownSucc t h).1) : countdownPred (countdownSucc t h) hpos = t := by
+  apply Fin.ext
+  simp [countdownPred, countdownSucc]
 
 def stateLabel {T K : ℕ} (s : State T K) : ℕ :=
   match s with

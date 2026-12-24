@@ -21,7 +21,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0333-source.sha256
 mkdir -p "$cold/KiwiLean/S0333"
-for module in Rank Chain Flow; do
+for module in Rank Chain Flow Routing; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0333/$module.olean" "KiwiLean/S0333/$module.lean"
 done

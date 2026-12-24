@@ -1,6 +1,6 @@
 # S0333 formalization scope
 
-Status: 🟡 verified explicit finite-chain semantics, algebraic excursion estimate, and a generic conservative-flow raw-cut bound; no explicit append-flow, absorption, or asymptotic closure is claimed.
+Status: 🟡 verified explicit finite-chain semantics, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; absorption lower bounds and asymptotic families remain open.
 
 ## Checked statements
 
@@ -38,7 +38,21 @@ Thus unit net supply at every vertex of `A` gives `card A = outwardWeight f A - 
 card A ≤ c * raw outward transition weight,   and   card A / c ≤ raw outward transition weight (c > 0).
 ```
 
-This is a generic algebraic cut theorem, not yet the manuscript's explicit append-only flow. It isolates the exact nonnegativity, unit-supply, and edge-capacity obligations required for the later construction.
+This generic theorem isolates the nonnegativity, unit-supply, and edge-capacity obligations used by the explicit construction.
+
+### Explicit append-only flow and the complete cut bound
+
+`KiwiLean/S0333/Routing.lean` defines the total auxiliary weight `auxVertexFlow T K t w` through a word state by recursion on `T − t`. It proves `0 ≤ auxVertexFlow ≤ 2` and the exact recurrence `V = 1 + incoming`. New dependent-word lemmas prove `erase (append w b) = w`, reconstruction of a nonempty word from its erased prefix and last bit, and injectivity of append. Countdown-successor lemmas identify the unique parent layer.
+
+The edge function `routingFlow` sends layer-one and leaf flow directly to the sink and splits ordinary append flow equally between the false and true children. `sum_routingFlow_source` proves outgoing total `V`; `sum_routingFlow_target` proves that incoming flow is exactly the single parent contribution `V(parent)/2` when a parent exists and zero otherwise. Their difference is one at every nonsink state, proving `routingFlow_unitSupply`. The capacity theorem `routingFlow_le_capacity` proves `routingFlow i j ≤ (2/p) * stepMass p i j` in every branch.
+
+Consequently `rawOutwardWeight_lower` proves, for every `A` omitting the sink,
+
+```text
+(A.card : ℝ) * (p / 2) ≤ outwardWeight (stepMass p) A.
+```
+
+`cutRatio` implements the literal raw-cut ratio and `cutKappa` its supremum over all nonempty sink-omitting subsets. `cutRatio_le_two_div` and `cutKappa_le_two_div` prove `κ ≤ 2/p`; `cutKappa_le_six` specializes this to `κ ≤ 6` at `p = 1/3`. This completes the cut half of the ranked counterexample, but says nothing yet about expected absorption time.
 
 ## Reproducible verification
 
@@ -48,8 +62,8 @@ From `formalization` run:
 ./replays/check-s0333.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `Chain.lean`, and `Flow.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 19 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
+The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `Chain.lean`, `Flow.lean`, and `Routing.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 33 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
 
 ## Outstanding ranked scope
 
-The explicit auxiliary append-only flow through every vertex and its verification of the generic theorem's nonnegativity, unit-supply, and capacity hypotheses remain unformalized, so the raw outward-weight bound for every cut omitting the sink is not yet instantiated. The actual gambler’s-ruin hitting probability and strong Markov excursion argument, expected absorption lower bounds, `κ ≤ 6` with the `Ω(√n)` family, and the general `Ω(n^η)` family for every `η < 1` also remain unformalized. The checked state/kernel semantics and label decrease are not claimed as an absorption closure.
+The actual gambler’s-ruin hitting probability and strong Markov excursion argument, expected absorption lower bounds, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.

@@ -1,6 +1,7 @@
 import KiwiLean.S0333.Rank
 import KiwiLean.S0333.Chain
 import KiwiLean.S0333.Flow
+import KiwiLean.S0333.Routing
 
 #print axioms KiwiLean.S0333.rankExcursionSuccess_eq_geometric
 #print axioms KiwiLean.S0333.rankExcursionSuccess_le
@@ -21,3 +22,17 @@ import KiwiLean.S0333.Flow
 #print axioms KiwiLean.S0333.outwardWeight_le_of_capacity
 #print axioms KiwiLean.S0333.card_le_mul_rawOutwardWeight
 #print axioms KiwiLean.S0333.div_card_le_rawOutwardWeight
+#print axioms KiwiLean.S0333.Word.erase_append
+#print axioms KiwiLean.S0333.Word.append_erase_last
+#print axioms KiwiLean.S0333.Word.append_injective
+#print axioms KiwiLean.S0333.auxVertexFlow_le_two
+#print axioms KiwiLean.S0333.auxVertexFlow_eq
+#print axioms KiwiLean.S0333.routingFlow_nonneg
+#print axioms KiwiLean.S0333.sum_routingFlow_source
+#print axioms KiwiLean.S0333.routingFlow_le_capacity
+#print axioms KiwiLean.S0333.sum_routingFlow_target
+#print axioms KiwiLean.S0333.routingFlow_unitSupply
+#print axioms KiwiLean.S0333.rawOutwardWeight_lower
+#print axioms KiwiLean.S0333.cutRatio_le_two_div
+#print axioms KiwiLean.S0333.cutKappa_le_two_div
+#print axioms KiwiLean.S0333.cutKappa_le_six
