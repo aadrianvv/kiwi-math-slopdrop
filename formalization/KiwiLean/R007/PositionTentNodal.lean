@@ -26,7 +26,7 @@ theorem nodal_bracket {h r:ℝ} (hh:0<h) (hr:0≤r) (rh:r≤h)
       · have ll:k+2≤j:=by omega
         have L:(k:ℝ)+2≤(j:ℝ):=by exact_mod_cast ll
         have H:=mul_le_mul_of_nonneg_right L hh.le
-        exact (by linarith :h≤-((k:ℝ)*h+r-(j:ℝ)*h)).trans (neg_abs_le _)
+        exact (by linarith :h≤-((k:ℝ)*h+r-(j:ℝ)*h)).trans (by simpa only [abs_neg] using le_abs_self (-((k:ℝ)*h+r-(j:ℝ)*h)))
     change cellWeight h _/_*_ =0
     rw [cell_weight_support dist,zero_div,zero_mul]
   have subA:s⊆s∪B:=Finset.subset_union_left
@@ -37,9 +37,11 @@ theorem nodal_bracket {h r:ℝ} (hh:0<h) (hr:0≤r) (rh:r≤h)
   change (∑i∈s,z i)=_
   rw [e1,←e2]
   have hkk:k≠k+1:=by omega
-  simp only [B,Finset.sum_insert (by simpa only [Finset.mem_singleton] using hkk),
-    Finset.sum_singleton,z,Int.cast_add,Int.cast_one,
-    show (k:ℝ)*h+r-(k:ℝ)*h=r by ring,
+  have nm:k∉({k+1}:Finset ℤ):=by simpa only [Finset.mem_singleton] using hkk
+  change (∑i∈insert k ({k+1}:Finset ℤ),z i)=_
+  rw [Finset.sum_insert nm,Finset.sum_singleton]
+  dsimp only [z]
+  rw [Int.cast_add,Int.cast_one,show (k:ℝ)*h+r-(k:ℝ)*h=r by ring,
     show (k:ℝ)*h+r-((k:ℝ)+1)*h=r-h by ring]
 
 /-- Every finite nodal interpolant of compact sampled data enjoys the

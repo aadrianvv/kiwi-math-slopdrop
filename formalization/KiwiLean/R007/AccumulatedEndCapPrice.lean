@@ -15,13 +15,12 @@ theorem outside_endcap_price {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsPr
     (∀ i,t i∈Icc 0 T) → (∀ i,0≤k i) →
     P.real {w|∀ i:{i//¬⌊endDepth T (t i)⌋₊<n},J (interior T (t i)) w≤
       k i+D*exp (-η*endDepth T (t i))} ≤ B*(1+D)^α*P.real {w|∀ i,J (interior T (t i)) w≤k i} := by
-  obtain ⟨p,hp,p1,E⟩:=finite_end_cap_deletion law
+  obtain ⟨p,hp,_,E⟩:=finite_end_cap_deletion law
   obtain ⟨B,α,bp,ap,G⟩:=finite_soft_polynomial law pos
   refine ⟨(p^n)⁻¹*B,α,mul_pos (inv_pos.mpr (pow_pos hp _)) bp,ap,?_⟩
   intro T D hT hD ι _ t k ht hk
   let f:=fun i=>k i+D*exp (-η*endDepth T (t i))
   have ek(i):0≤f i:=add_nonneg (hk i) (mul_nonneg hD (exp_pos _).le)
   exact (E hT t f ht ek n).trans ((mul_le_mul_of_nonneg_left (G hT hD t k ht hk)
-    (inv_nonneg.mpr (pow_nonneg hp.le _))).trans_eq (by ring))
-#print axioms outside_endcap_price
+    (inv_nonneg.mpr (pow_nonneg hp.le _))).trans_eq (by simp only [mul_assoc]))
 end KiwiLean.R007.Gaussian

@@ -10,7 +10,9 @@ namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Moving
 open scoped ENNReal
 
-def leftWindowTime (L : ℝ) (q : ℚ) : Iic (0:ℝ) := ⟨grid L q-L,sub_nonpos.mpr (min_le_left _ _)⟩
+def leftWindowTime (L : ℝ) (q : ℚ) : Iic (0:ℝ) := ⟨grid L q-L,by
+  change min L (max 0 (q:ℝ))-L≤0
+  exact sub_nonpos.mpr (min_le_left _ _)⟩
 
 def leftSoftCap (L : ℝ) (hL : 0≤L) (D η e : ℝ) : Set (Prior State) :=
   {z | leftRead (z ⟨-L,neg_nonpos.mpr hL⟩)∈Icc 0 e ∧

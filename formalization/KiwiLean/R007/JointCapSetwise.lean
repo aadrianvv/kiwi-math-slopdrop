@@ -1,5 +1,6 @@
 import KiwiLean.R007.MarkedPinLimit
 import KiwiLean.R007.MovingEventStability
+import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.Continuity
 /-! Rectangle limits suffice for arbitrary joint endpoint tests only when
@@ -8,13 +9,13 @@ uniform absolute continuity. This theorem carries out that extension. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
-open Set ProbabilityTheory MeasureTheory Filter Real Function
+open Set MeasureTheory Filter Real Function
 open scoped ENNReal Topology symmDiff
 
 private theorem prefix_real_limit {X:Type*} [MeasurableSpace X] (μ:Measure X) [IsFiniteMeasure μ]
     (f:ℕ→Set X):Tendsto (fun n:ℕ=>μ.real (⋃j∈Finset.range (n+1),f j)) atTop (𝓝 (μ.real (⋃j,f j))) := by
   have P: Tendsto (fun n:ℕ=>μ (accumulate f n)) atTop (𝓝 (μ (⋃j,f j))):=tendsto_measure_iUnion_accumulate
-  simpa only [accumulate_def,Finset.mem_range,Nat.lt_succ_iff] using
+  simpa only [measureReal_def,Function.comp_def,accumulate_def,Finset.mem_range,Nat.lt_succ_iff] using
     (ENNReal.tendsto_toReal (measure_ne_top μ _)).comp P
 
 private theorem finite_rectangle_union_limit {X:Type*} [MeasurableSpace X] (Q:ℝ→Measure X)
@@ -56,7 +57,8 @@ theorem joint_cap_setwise {X Y:Type*} [MeasurableSpace X] [MeasurableSpace Y]
     ∀ E, MeasurableSet E → Tendsto (fun t=>(Q t).real E) atTop (𝓝 (V.real E)) := by
   have all:Tendsto (fun t=>(Q t).real univ) atTop (𝓝 (V.real univ)):=by
     simpa only [univ_prod_univ] using rect univ univ .univ .univ
-  apply MeasurableSpace.induction_on_inter generateFrom_prod.symm isPiSystem_prod
+  refine MeasurableSpace.induction_on_inter (C:=fun E _=>Tendsto (fun t=>(Q t).real E) atTop (𝓝 (V.real E)))
+    generateFrom_prod.symm isPiSystem_prod ?_ ?_ ?_ ?_
   · simp
   · rintro _ ⟨a,ha,b,hb,rfl⟩;exact rect a b ha hb
   · intro s hs lim;simp_rw [measureReal_compl hs];exact all.sub lim

@@ -24,8 +24,7 @@ theorem chosen_perron_rectangles {Ω : Type} [MeasurableSpace Ω] {P : Measure �
       ∀ {A B : Set State}, MeasurableSet A → MeasurableSet B → 0 < ν A → 0 < ν B →
       ∃ c : ℝ, 0 < c ∧ Tendsto (fun t => exp (θ*t) *
         (P.restrict (window Z readout (grid t) 0)).real (((Z 0) ⁻¹' A) ∩ ((Z t) ⁻¹' B))) atTop (𝓝 c) := by
-  intro Z ν T K θ δ C f g h hk hl
-  intro A B ma mb ha hb
+  intro Z ν T K θ δ C f g h hk hl A B ma mb ha hb
   let a := endpointIndicator ν ma
   let b := endpointIndicator ν mb
   have hfa : 0 < ⟪a,f⟫ := by

@@ -29,7 +29,7 @@ theorem finite_cell_load {h t T:ℝ} (hh:0≤h) (lo:0≤t-h) (hi:t+h≤T) :
   · have far:h≤|x-t|:=by
       rcases not_and_or.mp hx with l|u
       · have ll:x≤0:=le_of_not_gt l
-        exact (by linarith :h≤-(x-t)).trans (neg_abs_le _)
+        exact (by linarith :h≤-(x-t)).trans (by simpa only [abs_neg] using le_abs_self (-(x-t)))
       · have uu:T<x:=lt_of_not_ge u
         exact (by linarith :h≤x-t).trans (le_abs_self _)
     simp only [Set.indicator_of_notMem hx,mul_zero,sub_zero,cell_weight_support far]
