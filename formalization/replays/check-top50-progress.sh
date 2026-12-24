@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checked advances after the initial Dot snapshot. Pass one or more result IDs
-# for a smaller replay. With no arguments all six groups are checked.
+# for a smaller replay. With no arguments all seven groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R404 R419 R411 R418 R407 R408; fi
+if [[ $# == 0 ]]; then set -- R404 R419 R411 R418 R407 R408 S0005; fi
 modules=()
 for result in "$@"; do
   case "$result" in
@@ -121,6 +121,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{ThirdData,ThirdNumeric,ThirdNear,ThirdCenters,ThirdOuter,KarlinThird})
       modules+=(KiwiLean.R411.{RootSamples,ThirdPerturbation,ThirdSmallData,ThirdSmallTest,ThirdSmallHigh,QuarticComparison,KarlinThirdAll,KarlinTerminal})
       modules+=(KiwiLean.R411.{PhaseSamples,RationalJets,RationalStationary,RationalWindows,WindowData,WindowSound,WindowComparison,TinyTest,KarlinSixteen})
+      modules+=(KiwiLean.R411.{HighScores,ScoreFraction,ScoreSine,ScoreTest,ScoreSound,ScoreRows})
+      modules+=(KiwiLean.R411.{ScoreData17,ScoreData40,ScoreData55,ScoreData67,ScoreData77,ScoreData85,ScoreData93,ScoreWitness})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -188,6 +190,10 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{Strip,StripRules,StageReserve,TrimStrip,LocalCopy})
       modules+=(KiwiLean.P25b.{Slice,Semantics,Corridor,Document,ReadPicture,LabelledAge})
       modules+=(KiwiLean.P25b.{SampleStrip,StretchBound,LongStrip,StageBest,Capping,Ranked})
+      ;;
+    S0005)
+      modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})
+      modules+=(KiwiLean.S0005.{Determination,Radial,CompactDecoder,PlaneLaw,Occupation})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

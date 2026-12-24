@@ -252,6 +252,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **41.** [KarlinSixteen](../../KiwiLean/R411/KarlinSixteen.lean) proves both endpoint conclusions for every dimension through sixteen, every admissible order and every cap. This leaves 4,482 pairs for the unrestricted cap statement.
 * **7.** [PivotalDiskLower](../../KiwiLean/R404/PivotalDiskLower.lean) transfers the marked estimate to the actual disk four-arm weight. Given domain charts, the weight times R to the power 5/4 is eventually bounded below by a positive constant.
 
+### A Borel inverse for planar occupation and exact endpoint witnesses
+
+* **25.** [PlaneLaw](../../KiwiLean/S0005/PlaneLaw.lean) gives one Borel decoder on the union of all compactly supported planar laws. [Occupation](../../KiwiLean/S0005/Occupation.lean) recovers the planar occupation measure when the even radial moments and integer angular frequencies are recoverable. [PairAverage](../../KiwiLean/S0005/PairAverage.lean) gives a sufficient criterion for the latter step. The Brownian calculation is still required.
+* **41.** [ScoreWitness](../../KiwiLean/R411/ScoreWitness.lean) proves the tabulated derivative lower bounds for every remaining pair using integer-checked rational enclosures for the two endpoint tests.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
