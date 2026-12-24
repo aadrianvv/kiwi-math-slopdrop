@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Checked advances after the initial Dot snapshot. Pass one or more result IDs
+# for a smaller replay. With no arguments all three groups are checked.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ $# == 0 ]]; then set -- R404 R419 R411; fi
+modules=()
+for result in "$@"; do
+  case "$result" in
+    R404)
+      modules+=(KiwiLean.R404.{RSWIncrement,StrictBoardLines,InnerBoardGluing,FiniteRSWEquivalence,NarrowStep,ThreeProjection})
+      ;;
+    R419|P26a)
+      modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
+      ;;
+    R411)
+      modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
+      modules+=(KiwiLean.R411.{FourKnotData,FourKnotEnvelope,FourKnotWitness,EndpointDilation})
+      modules+=(KiwiLean.R411.{HalfLineEstimate,KernelTransform,HigherModes,KernelAddition})
+      modules+=(KiwiLean.R411.{KernelMoments,KernelRoots,KernelExistence,KernelDerivatives})
+      modules+=(KiwiLean.R411.{KernelEnergy,FilterEnergy,ResolventFilter,FirstTest})
+      modules+=(KiwiLean.R411.{FirstTestRatio,FirstEndpoint,FirstTestTheorem})
+      ;;
+    *) echo "Unknown result $result" >&2; exit 2 ;;
+  esac
+done
+lake build "${modules[@]}"
+lake env bash -euc '
+  for mod in "$@"; do
+    lean -j1 -DwarningAsError=true --error=hasSorry "${mod//./\/}.lean"
+  done
+  leanchecker --verbose "$@"
+' replay "${modules[@]}"

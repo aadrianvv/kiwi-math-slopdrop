@@ -39,7 +39,7 @@ private theorem expFamily_integrable {r : Fin n → ℂ} (hr : ∀ i, (r i).re <
   intro i _
   exact ((integrableOn_exp_mul_complex_Ioi (hr i) 0).const_mul (c i * r i ^ j)).re
 
-private theorem expFamily_decay {r : Fin n → ℂ} (hr : ∀ i, (r i).re < 0)
+theorem expFamily_decay {r : Fin n → ℂ} (hr : ∀ i, (r i).re < 0)
     (c : Fin n → ℂ) (j : ℕ) :
     Tendsto (expFamily r c j) atTop (𝓝 0) := by
   have ht (i : Fin n) : Tendsto (fun x : ℝ => Complex.exp (r i * x)) atTop (𝓝 0) := by
@@ -53,7 +53,7 @@ private theorem expFamily_decay {r : Fin n → ℂ} (hr : ∀ i, (r i).re < 0)
     (f := fun i (x : ℝ) => (c i * r i ^ j * Complex.exp (r i * x)).re)
     (a := fun _ => 0) Finset.univ (fun i _ => he i)
 
-private theorem expFamily_ode {r : Fin n → ℂ} (hr : ∀ i, complexDenom n (r i) = 0)
+theorem expFamily_ode {r : Fin n → ℂ} (hr : ∀ i, complexDenom n (r i) = 0)
     (c : Fin n → ℂ) (x : ℝ) :
     (∑ j ∈ Finset.range (n+1), coeff n j * expFamily r c j x) = 0 := by
   simp only [expFamily, Finset.mul_sum]

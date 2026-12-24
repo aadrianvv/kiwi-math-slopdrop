@@ -2,7 +2,15 @@
 
 The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The ranking and verification badges are unchanged. The results below are intermediate theorems.
 
-## Focused replay
+## Advances since integration
+
+Run `bash formalization/replays/check-top50-progress.sh` from the repository root to reproduce these checks. The [script](../../replays/check-top50-progress.sh) also accepts individual IDs such as `R411`. It builds the selected modules, treats warnings and admitted proofs as errors during re-elaboration, and replays the selected declarations with the kernel.
+
+* **7 · Stauffer percolation.** [NarrowStep](../../KiwiLean/R404/NarrowStep.lean) reduces the finite Bernoulli RSW statement to one fixed-threshold estimate for the minority colour. [ThreeProjection](../../KiwiLean/R404/ThreeProjection.lean) proves a deterministic two-scale excursion dichotomy for the three coordinate projections. The probability estimate and its application to the ranked statement remain open.
+* **34 · Higher rigidity.** [BasedPencil](../../KiwiLean/P26a/BasedPencil.lean) constructs the pencil in coordinates. [Prolongation](../../KiwiLean/P26a/Prolongation.lean) derives the prolongation identities from low-degree relations and pairings. Realizing the inputs for the ranked simplicial complexes remains open.
+* **41 · Karlin.** [FirstTestTheorem](../../KiwiLean/R411/FirstTestTheorem.lean) proves (17) by exhibiting a smooth admissible function for every 1 ≤ k ≤ n−2. For the single filter X, the [energy identity](../../KiwiLean/R411/FilterEnergy.lean) gives E′ = −X² − (X⁽ⁿ⁾)². The second filter satisfies F′ = z(F−X). Completing squares controls both required norms. The [four-knot construction](../../R411-FOUR-KNOT.md) separately covers all 55 indicated low-order pairs. The second test and the remaining comparisons are still needed.
+
+## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
 
