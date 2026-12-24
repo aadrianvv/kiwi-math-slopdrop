@@ -1,6 +1,6 @@
 import KiwiLean.R404.TriangularOrdinaryRecordRow
 import KiwiLean.R404.TriangularReservoirRecordMarkov
-import KiwiLean.R404.Dec23ReservoirMarginals
+import KiwiLean.R404.Dec24ReservoirMarginalCore
 
 /-! Audit (18) against the actual record marginals, and build the exact
 §9 row from that score, ordinary tails, and finite-law characteristic
