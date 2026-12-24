@@ -48,3 +48,11 @@ All three lists are repetition-free. Matching a nonzero entry of the first list 
 
 Summing the incidence vectors in the table gives $2b$. Each row meets
 $\{3,6,8,9,10\}$ in an even number of indices, whereas the corresponding coordinate sum in $b$ is $13$. This rules out the required subset. For $d>10$ append zero coordinates: every realizing edge would have to avoid all new vertices. $\square$
+
+## Formalization
+
+The Lean 4 development in `formalization/KiwiLean/R513/` is a **full closure of the ranked ten-vertex statement**. [`KiwiLean.R513.r513_ranked_closure`](../../../formalization/KiwiLean/R513/Closure.lean) exhibits the integer vector `(162,171,126,102,228,58,211,266,129,196)` in the actual `convexHull` of all nonempty-edge simple-hypergraph degree sequences and proves that no such hypergraph realizes it.
+
+[`Basic.lean`](../../../formalization/KiwiLean/R513/Basic.lean) kernel-checks the finite coefficient, weight, zero-edge, and parity certificates. The common weight `7089` forces every positive-weight edge and excludes every negative-weight edge; the nine explicit zero-weight edges and five-coordinate parity then give the contradiction. [`Closure.lean`](../../../formalization/KiwiLean/R513/Closure.lean) converts the integer coefficient certificate into genuine convex-hull membership using mathlib's product convex-hull theorem and the linear edge-incidence image.
+
+Exact scope and the strict two-module, 12-report replay are recorded in [`formalization/R513-SCOPE.md`](../../../formalization/R513-SCOPE.md) and [`formalization/replays/check-r513.sh`](../../../formalization/replays/check-r513.sh). The badge covers the ranked dimension-ten statement; the appendix extension to higher dimensions and minimality of ten are not claimed as formalized here.
