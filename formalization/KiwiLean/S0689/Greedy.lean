@@ -191,6 +191,25 @@ theorem greedyUpTo_succ_eq_single_add_of_remainder {p : ℕ → ℤ} {m R : ℤ}
     ring
   rw [hround, hrem]
 
+def GreedyRecovery (p : ℕ → ℤ) (m : ℤ) (c : ℕ →₀ ℤ) : ℕ → Prop
+  | 0 => c = Finsupp.single 0 m
+  | n + 1 => ∃ k R : ℤ, ∃ d : ℕ →₀ ℤ,
+      m = k * p (n + 1) + R ∧ |(R : ℝ)| < (p (n + 1) : ℝ) / 2 ∧
+      c = Finsupp.single (n + 1) k + d ∧ GreedyRecovery p R d n
+
+theorem greedyUpTo_eq_of_greedyRecovery {p : ℕ → ℤ} {m : ℤ} {c : ℕ →₀ ℤ} {n : ℕ}
+    (h : GreedyRecovery p m c n) : greedyUpTo p m n = c := by
+  induction n generalizing m c with
+  | zero =>
+      rw [greedyUpTo]
+      exact h.symm
+  | succ n ih =>
+      rcases h with ⟨k, R, d, hm, hR, rfl, hrec⟩
+      have hp : 0 < (p (n + 1) : ℝ) := by
+        have hnonneg := abs_nonneg (R : ℝ)
+        linarith
+      rw [greedyUpTo_succ_eq_single_add_of_remainder hp hm hR, ih hrec]
+
 end
 
 end KiwiLean.S0689.Weighted
