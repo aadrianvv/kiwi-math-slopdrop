@@ -10,11 +10,11 @@ its characteristic window is requested. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Filter MeasureTheory Clock RectPivotal
-open scoped ENNReal Topology
+open scoped ENNReal NNReal Topology
 /-- The probability does not depend on the center, path, intermediate
 lattice scale, or its mesh. `A` can exceed the near-critical window:
 only the narrow strips used in the gluing must fit inside that window. -/
-theorem uniform_circuit_from_height {d A q:ℝ}(dp:0<d) (A0:0<A)(qp:0<q) :
+theorem uniform_circuit_from_height {d A q:ℝ}(dp:0<d) (_A0:0<A)(qp:0<q) :
     ∃ Q:ℝ,0<Q ∧ ∀ (p:ℝ→Bias),
     (∀ᶠ R:ℝ in atTop,∀ n:ℕ,1≤n→(n:ℝ)≤d*R →
       q≤(siteLaw (p R)).real (horizontalRect 0 0 (803*n) n)) →

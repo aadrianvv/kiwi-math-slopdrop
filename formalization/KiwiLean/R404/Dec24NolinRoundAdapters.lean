@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec24SortedAxialPaths
-import KiwiLean.R404.Dec24RoundSixWindow
+import KiwiLean.R404.Dec24PublishedRoundLaw
 import KiwiLean.R404.Dec24LengthCalibration
 /-! Derive the near-critical mixed six-arm bound in real Euclidean disks
 from (i) the CRITICAL Camia–Newman bound (11) and (ii) exactly the

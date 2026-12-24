@@ -30,9 +30,8 @@ theorem critical_box_powers {c:ℝ}(cp:0<c)
   have sand:=box_arm_sandwich critical hn
   rw [←origin_fullPlaneArm_eq_radius hn] at sand
   have mono {u v:ℝ}(le:u≤v):diskProb v≤diskProb u:=by
-    apply measureReal_mono (μ:=siteLaw critical)
+    refine measureReal_mono (μ:=siteLaw critical) ?_ (measure_ne_top _ _)
     rintro ω ⟨t,op,far⟩; exact ⟨t,op,le.trans far⟩
-    exact measure_ne_top _ _
   constructor
   · have lower: c/2<(D*n)^armExponent*diskProb (D*n):=(tail (D*n) ((le_max_left _ _).trans (le_mul_of_one_le_right dp.le n1))).1
     have est: c/2*(D*(n:ℝ))^(-armExponent) ≤ diskProb (D*n):=by
