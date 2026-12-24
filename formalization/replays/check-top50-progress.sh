@@ -208,6 +208,11 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{Determination,Radial,CompactDecoder,PlaneLaw,Occupation})
       modules+=(KiwiLean.S0005.{ModeMoments,ModeNorms,ModeBounds,ModeDecay,ModeL2,ModeRecovery})
       modules+=(KiwiLean.S0005.{Scaling,ModeMeasurable,PlanarMoments,RawMoments,HeatStein,HeatGradient,HeatLaplacian,HeatGrowth})
+      modules+=(KiwiLean.S0005.{StoppedPath,Transition,PathLaw,Rescaled,BrownianScale})
+      modules+=(KiwiLean.S0005.{HeatRay,HeatLines,HeatVariation,HeatMode,HeatBound,HeatPair,Compensated})
+      modules+=(KiwiLean.S0005.{ModeJet,ModeCompensation,ModeDerivation,Variation,VariationPath,ScaledTest,RawGenerator})
+      modules+=(KiwiLean.S0005.{Angular,Trace,Ranked,Uniform})
+      modules+=(KiwiLean.S0005.{EvenPairs,EvenRecovery,FoldLaw,FoldDecoder,ScalarAngle,ScalarPlane})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

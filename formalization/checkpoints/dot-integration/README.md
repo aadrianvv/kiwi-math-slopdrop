@@ -272,6 +272,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [CutoffLimit](../../KiwiLean/R404/CutoffLimit.lean) reduces the negative-tilt limit to fixed cutoffs. [CutoffClose](../../KiwiLean/R404/CutoffClose.lean) bounds the probability of nearby retained activations, and [CutoffFrames](../../KiwiLean/R404/CutoffFrames.lean) expresses the separated terms by tests on the critical field. The [joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now follows from the [critical comparisons](../../KiwiLean/R404/CutoffSnapshot.lean) for arbitrarily small cutoffs. Those comparisons remain open.
 
+### Planar Brownian recovery from angular occupation
+
+* **25.** [Uniform](../../KiwiLean/S0005/Uniform.lean) gives one Borel decoder for the full spatial occupation measure and another for the compact trace, proving the planar reconstruction and refuting the original trace non-recovery conjecture. [ScalarPlane](../../KiwiLean/S0005/ScalarPlane.lean) recovers the first coordinate and the absolute value of the second as a joint occupation measure from one angular coordinate. The [scope note](../../S0005-SCOPE.md) records the remaining endpoint and general scalar claims.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

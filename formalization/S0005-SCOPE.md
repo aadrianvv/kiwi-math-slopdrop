@@ -1,0 +1,74 @@
+# S0005 · Planar Brownian recovery from angular occupation
+
+## Checked statements
+
+[Uniform](KiwiLean/S0005/Uniform.lean) proves the main recovery assertion of
+[the planar manuscript](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/PROOF.md)
+and recovers the compact trace. The same Borel decoder works on every Brownian
+probability space in a given universe.
+
+* `uniform_recovery` takes the probability measure of directions on the
+  unit circle to the full spatial occupation measure on the complex plane.
+  The output agrees almost surely with the pushforward of Lebesgue measure
+  on [0, 1] by the path. Both spaces of measures have the weak topology.
+* `uniform_trace` takes the same input to the image of the entire closed
+  time interval as a nonempty compact set with its Vietoris Borel structure.
+  This refutes Conjecture 1.3 of Pemantle, Peres, Pitman and Yor (2001).
+* [Brownian.recover_axis](KiwiLean/S0005/ScalarPlane.lean) takes just the
+  occupation law of the real coordinate of the unit direction. It recovers
+  the joint occupation law of (Re W, |Im W|). This is the coordinate version
+  of the [scalar companion](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/pemantle-peres-pitman-yor-scalar-angular-occupation.md)
+  in the plane with the first axis fixed.
+
+The row remains **partial**. The implication from full occupation to
+the terminal point, cited in the manuscript from the source’s cut-point
+argument, has not been formalized. The scalar statement for arbitrary
+dimension and direction also remains open in Lean. No claim concerns
+chronological order.
+
+## Hypotheses
+
+[Brownian](KiwiLean/S0005/Scaling.lean) assumes joint measurability, almost
+sure continuous paths on [0, 1], start at zero, and increments independent
+of the stopped past with the law of a pair of independent standard normals
+scaled by the square root of the elapsed time. The probability space is
+arbitrary. The proof uses no extra hypothesis about angular regularity,
+weighted local times, or observability. [Angular](KiwiLean/S0005/Angular.lean)
+sets the direction at zero to 1 and proves that the path spends zero
+Lebesgue time there almost surely.
+
+## Method
+
+The Lean proof uses Fourier modes instead of angular local times. Mode
+(p,k) represents the time integral of r^(2p) exp(ikθ). The observed
+Fourier coefficients supply the modes at p = 0.
+
+1. [HeatMode](KiwiLean/S0005/HeatMode.lean) proves a Gaussian heat identity.
+   [Compensated](KiwiLean/S0005/Compensated.lean) uses independent increments
+   to pass to conditional tests, and [RawGenerator](KiwiLean/S0005/RawGenerator.lean)
+   derives the moment recurrences for the path.
+2. [ModeRecovery](KiwiLean/S0005/ModeRecovery.lean) pairs large frequencies
+   of opposite signs whose sum is k. Their product recovers the next radial
+   level after averaging. [PairAverage](KiwiLean/S0005/PairAverage.lean)
+   uses decay of inner products in L² and an almost surely converging
+   subsequence to construct a Borel function.
+3. [PlaneLaw](KiwiLean/S0005/PlaneLaw.lean) inverts mixed moments on a
+   countable union of compact families. [Ranked](KiwiLean/S0005/Ranked.lean)
+   gives the spatial result and composes it with the [support map](KiwiLean/S0005/Trace.lean).
+   [PathLaw](KiwiLean/S0005/PathLaw.lean) allows the decoders to be shared
+   across different Brownian laws.
+4. For scalar data, [EvenRecovery](KiwiLean/S0005/EvenRecovery.lean) pairs
+   sums of conjugate frequencies. The extra terms escape to high frequencies
+   and vanish after normalization. [FoldDecoder](KiwiLean/S0005/FoldDecoder.lean)
+   recovers the reflection-symmetric law and projects it to (x, |y|).
+
+## Replay
+
+From the repository root, with the pinned Lean and Mathlib versions, run
+
+```bash
+bash formalization/replays/check-top50-progress.sh S0005
+```
+
+The ranked and scalar theorems report only `propext`, `Classical.choice`
+and `Quot.sound`.
