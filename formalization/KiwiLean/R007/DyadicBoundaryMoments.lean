@@ -41,11 +41,11 @@ theorem normalized_boundary_moment (ν:ℕ→Measure ℝ)[∀i,IsProbabilityMeas
   have K0:0<K:=zero_lt_one.trans_le K1
   have s0:0<K^47:=pow_pos K0 _
   have K48:0<K^48:=pow_pos K0 _
-  have C(i:ℕ)(ih:i∈range m):moment (Q i) 2≤V/K^48:=by
+  have low_moment (i:ℕ) (ih:i∈range m):moment (Q i) 2≤V/K^48:=by
     rw [show Q i=scaledLaw (ν i) (K^47) from rfl,scaled_moment _ _ s0]
     apply (div_le_div_of_nonneg_right (var i ih) (sq_nonneg _)).trans_eq
-    field_simp [K0.ne'] <;> ring
-  have E(i:ℕ)(ih:i∈range m):moment (Q i) p≤B/K^48:=by
+    field_simp [K0.ne']
+  have high_moment (i:ℕ) (ih:i∈range m):moment (Q i) p≤B/K^48:=by
     rw [show Q i=scaledLaw (ν i) (K^47) from rfl,scaled_moment _ _ s0]
     apply (div_le_div_iff₀ (pow_pos s0 _) K48).mpr
     calc moment (ν i) p*K^48≤(B*K^(24*p))*K^48:=mul_le_mul_of_nonneg_right (high i ih) K48.le
@@ -57,7 +57,7 @@ theorem normalized_boundary_moment (ν:ℕ→Measure ℝ)[∀i,IsProbabilityMeas
   apply R.trans;apply Real.exp_le_exp.mpr
   rw [mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
-  have J:=sum_le_sum (s:=range t) (fun i hi=>add_le_add (C i ((range_mono tm) hi)) (E i ((range_mono tm) hi)))
+  have J:=sum_le_sum (s:=range t) (fun i hi=>add_le_add (low_moment i ((range_mono tm) hi)) (high_moment i ((range_mono tm) hi)))
   rw [sum_const,card_range,nsmul_eq_mul] at J
   have N:0≤(V+B)/K^48:=div_nonneg (add_nonneg V0 B0) K48.le
   rw [←add_div] at J

@@ -37,7 +37,8 @@ theorem dequantized_pointwise (M:ℕ→ℝ) (P:∀n,0<M n) (large:Tendsto M atTo
     exact div_le_div_of_nonneg_right (abs_le.mpr ⟨by linarith only [h2],by linarith only [h1]⟩) (sp n).le
   apply (durfee_local_gaussian M P large d D).congr'
   filter_upwards [ok] with n hn
-  change _=((Ici (0:ℝ)).indicator _) (x+b*s n)
+  change s n*(sideLaw (expTilt (M n) (P n))).real {d n}=
+    (Ici (0:ℝ)).indicator (fun z:ℝ=>s n*(sideLaw (expTilt (M n) (P n))).real {⌊z*s n⌋₊}) (x+b*s n)
   rw [Set.indicator_of_mem hn]
 
 theorem normalized_density_L1 {Ω:Type*} [MeasurableSpace Ω] {μ:Measure Ω} (F:ℕ→Ω→ℝ) (g:Ω→ℝ)
@@ -47,7 +48,7 @@ theorem normalized_density_L1 {Ω:Type*} [MeasurableSpace Ω] {μ:Measure Ω} (F
   let h:=fun n x=>min (F n x) (g x)
   have H (n:ℕ):∀x,‖h n x‖≤g x:=fun x=>by
     rw [Real.norm_of_nonneg (le_min (F0 n x) (G0 x))];exact min_le_right _ _
-  have M(n:ℕ):AEStronglyMeasurable (h n) μ:=(FI n).aestronglyMeasurable.min GI.aestronglyMeasurable
+  have M(n:ℕ):AEStronglyMeasurable (h n) μ:=((FI n).aemeasurable.min GI.aemeasurable).aestronglyMeasurable
   have I(n:ℕ):Integrable (h n) μ:=GI.mono' (M n) (ae_of_all _ (H n))
   have C:Tendsto (fun n=>∫x,h n x ∂μ) atTop (𝓝 (∫x,g x ∂μ)):=by
     apply tendsto_integral_filter_of_dominated_convergence g
@@ -63,7 +64,9 @@ theorem normalized_density_L1 {Ω:Type*} [MeasurableSpace Ω] {μ:Measure Ω} (F
     dsimp only [h];rcases le_total (F n x) (g x) with l|l
     · rw [min_eq_left l,abs_of_nonpos (sub_nonpos.mpr l)];ring
     · rw [min_eq_right l,abs_of_nonneg (sub_nonneg.mpr l)];ring
-  simp_rw [E];rw [integral_sub ((FI n).add GI) ((I n).const_mul 2),integral_add (FI n) GI,integral_const_mul,FC n,GC]
+  have ia:Integrable (fun x=>F n x+g x) μ:=(FI n).add GI
+  have ih:Integrable (fun x=>2*h n x) μ:=(I n).const_mul 2
+  simp_rw [E];rw [integral_sub ia ih,integral_add (FI n) GI,integral_const_mul,FC n,GC]
   ring
 
 theorem actual_durfee_L1 (M:ℕ→ℝ) (P:∀n,0<M n) (large:Tendsto M atTop atTop):

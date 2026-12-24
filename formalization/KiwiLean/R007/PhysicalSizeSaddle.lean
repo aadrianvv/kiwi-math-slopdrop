@@ -26,14 +26,16 @@ theorem continuum_area_derivative : HasDerivAt continuumArea (4*b) b:=by
     · exact continuousAt_id.div (Real.continuous_exp.continuousAt.sub continuousAt_const) (by rw [D];norm_num)
     · filter_upwards [eventually_ne_nhds B.ne'] with x hx
       simp only [areaIntegrand,ite_eq_right hx]
-  have F:Measurable areaIntegrand:=by unfold areaIntegrand;fun_prop
+  have F:Measurable areaIntegrand:=by
+    exact Measurable.ite (measurableSet_singleton (0:ℝ)) measurable_const
+      (measurable_id.div (Real.continuous_exp.measurable.sub measurable_const))
   have ant:AntitoneOn areaIntegrand (uIcc 0 b):=by
     rw [Set.uIcc_of_le B.le]
     exact areaIntegrand_anti.mono (fun _ hx=>hx.1)
   have I:=intervalIntegral.integral_hasDerivAt_right ant.intervalIntegrable F.stronglyMeasurable.stronglyMeasurableAtFilter C
   have K:=((hasDerivAt_id b).pow 2).add (I.const_mul 2)
   have X:areaIntegrand b=b:=by simp only [areaIntegrand,ite_eq_right B.ne',D];ring
-  convert K using 1 <;> simp [continuumArea,X] <;> ring
+  convert K using 1 <;> first | rfl | (rw [X];norm_num;ring)
 
 def areaSecant:ℝ→ℝ:=Function.update (fun x:ℝ=>(continuumArea x-continuumArea b)/(x-b)) b (4*b)
 theorem secant_smear (x:ℝ):continuumArea x-continuumArea b=(x-b)*areaSecant x:=by
@@ -61,7 +63,7 @@ theorem physical_saddle_shift (M:ℕ→ℝ)(P:∀n,0<M n)(large:Tendsto M atTop 
     apply J.congr';filter_upwards with n
     change b+v n/s n=x n;linarith only [X n]
   have A:Tendsto (fun n=>areaSecant (x n)) atTop (𝓝 (4*b)):=by
-    simpa only [areaSecant,Function.update_self] using continuum_area_derivative.continuousAt_div.tendsto.comp xt
+    simpa only [areaSecant,Function.update_self,Function.comp_def] using continuum_area_derivative.continuousAt_div.tendsto.comp xt
   let E n:=((M n)^2*continuumArea (x n)-targetArea (M n) (d n))/(M n*s n)
   have E0:Tendsto E atTop (𝓝 0):=by
     have D:Tendsto (fun n=>(2:ℝ)/s n) atTop (𝓝 0):=tendsto_const_nhds.div_atTop st
@@ -80,8 +82,9 @@ theorem physical_saddle_shift (M:ℕ→ℝ)(P:∀n,0<M n)(large:Tendsto M atTop 
   have Q:(s n)^2=M n:=Real.sq_sqrt (P n).le
   have W:(M n)^2*(continuumArea (x n)-continuumArea b)=
       (M n*s n)*(areaSecant (x n)*v n):=by
-    rw [S,←Q];field_simp [(s0 n).ne'];ring
-  dsimp only [E]
+    rw [S,←Q];field_simp [(s0 n).ne']
+  change ((M n)^2*continuumArea (x n)-targetArea (M n) (d n))/(M n*s n)-areaSecant (x n)*v n=
+    ((M n)^2*continuumArea b-targetArea (M n) (d n))/(M n*s n)
   field_simp [(P n).ne',(s0 n).ne']
   linarith only [W]
 
@@ -100,7 +103,7 @@ theorem temperature_large:Tendsto temperature atTop atTop:=by
 
 theorem actual_integer_saddle (d:ℕ→ℕ) {u:ℝ}
     (H:Tendsto (fun n=>loc (temperature n) (d n)) atTop (𝓝 u)):
-    Tendsto (fun n=>((n:ℝ)-targetArea (temperature n) (d n))/(temperature n*sqrt (temperature n)))
+    Tendsto (fun n:ℕ=>((n:ℝ)-targetArea (temperature n) (d n))/(temperature n*sqrt (temperature n)))
       atTop (𝓝 (-(4*b)*u)):=by
   apply (physical_saddle_shift temperature temperature_pos temperature_large d H).congr'
   filter_upwards [eventually_ge_atTop 1] with n hn;rw [temperature_size n hn]

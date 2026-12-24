@@ -19,9 +19,10 @@ def rowResidual {l:ℕ} (h:ℕ→ℝ) (hp:∀j,0<h j) (g:ℕ) (z:CellRow l):ℝ:
     (fun i=>h (rowOffset l g i)) z.1.2 - rawNormalTotal z.2
 theorem rowResidual_meas {l:ℕ} (h:ℕ→ℝ) (hp:∀j,0<h j) (g:ℕ):
     Measurable (@rowResidual l h hp g):=by
-  unfold rowResidual
-  exact ((measurable_of_countable _).comp (measurable_snd.comp measurable_fst)).sub
-    ((Finset.measurable_fun_sum _ (fun j _=>measurable_pi_apply j)).comp measurable_snd)
+  have a:Measurable (centeredStatistic (fun i:Fin l=>expSuccess (h (rowOffset l g i)) (hp _))
+      (fun i=>h (rowOffset l g i))):=measurable_of_countable _
+  have b:Measurable (@rawNormalTotal l):=by unfold rawNormalTotal;fun_prop
+  exact (a.comp (measurable_snd.comp measurable_fst)).sub (b.comp measurable_snd)
 
 theorem true_flat_block_coupling (h:ℕ→ℝ) (hp:∀j,0<h j) (m l K:ℕ) (kp:0<K)
     (size:K^48≤l) (cap:∀i:Fin (m*l),h i.val≤1):
@@ -31,6 +32,10 @@ theorem true_flat_block_coupling (h:ℕ→ℝ) (hp:∀j,0<h j) (m l K:ℕ) (kp:0
       iIndepFun (fun (g:Fin m) (w:Fin m→CellRow l)=>w g) P ∧
       MeasurePreserving originalPath P (blockLaw (fun i:Fin (m*l)=>p i.val)) ∧
       MeasurePreserving normalPath P (normalCells v (m*l)) ∧
+      (∀g:Fin m, MeasurePreserving (fun w:Fin m→CellRow l=>(w g).1.2) P
+           (blockLaw (fun i:Fin l=>p (rowOffset l g.val i.val))) ∧
+         MeasurePreserving (fun w:Fin m→CellRow l=>(w g).2) P
+           (normalCells (fun i=>v (rowOffset l g.val i)) l)) ∧
       ∀g:Fin m, (∫w,(rowResidual h hp g.val (w g))^2 ∂P) ≤
         chunkVariance (fun j=>h (rowOffset l g.val j)) (fun _=>hp _) l * transportConstant/(K:ℝ)^2:=by
   intro p v
@@ -39,7 +44,7 @@ theorem true_flat_block_coupling (h:ℕ→ℝ) (hp:∀j,0<h j) (m l K:ℕ) (kp:0
     cap (finProdFinEquiv (g,⟨j,mem_range.mp hj⟩))
   have C:=fun g:Fin m=>true_cell_vector_coupling (hg g) (fun _=>hp _) l K kp size (cut g)
   choose Q qP qX qG qB using C
-  letI (g:Fin m):IsProbabilityMeasure (Q g):=qP g
+  let (g:Fin m):IsProbabilityMeasure (Q g):=qP g
   let P:=Measure.pi Q
   let Y:=fun (g:Fin m) (w:Fin m→CellRow l)=>w g
   have I:iIndepFun Y P:=iIndepFun_pi (μ:=Q) (X:=fun _ z=>z) (fun _=>measurable_id.aemeasurable)
@@ -48,11 +53,12 @@ theorem true_flat_block_coupling (h:ℕ→ℝ) (hp:∀j,0<h j) (m l K:ℕ) (kp:0
   let G:=fun (_:Fin m) (z:CellRow l)=>z.2
   have raw:=actual_blocks_flatten Q Y law I F (fun i:Fin (m*l)=>geometricMeasure (p i.val)) qX
   have normals:=actual_blocks_flatten Q Y law I G (fun i:Fin (m*l)=>gaussianReal 0 (v i.val)) qG
-  refine ⟨P,inferInstance,I,raw.measurePreserving ?_,normals.measurePreserving ?_,?_⟩
+  refine ⟨P,inferInstance,I,raw.measurePreserving ?_,normals.measurePreserving ?_,?_ ,?_⟩
   · exact Measurable.of_eval (fun j:Fin (m*l)=>(measurable_pi_apply j.modNat).comp
       (measurable_snd.comp (measurable_fst.comp (measurable_pi_apply j.divNat))))
   · exact Measurable.of_eval (fun j:Fin (m*l)=>(measurable_pi_apply j.modNat).comp
       (measurable_snd.comp (measurable_pi_apply j.divNat)))
+  · exact fun g=>⟨(qX g).comp (measurePreserving_eval Q g),(qG g).comp (measurePreserving_eval Q g)⟩
   · intro g
     have H: (∫w,(rowResidual h hp g.val (w g))^2 ∂P)=∫z:CellRow l,(rowResidual h hp g.val z)^2 ∂Q g:=
       (law g).integral_comp (f:=fun z:CellRow l=>(rowResidual h hp g.val z)^2)

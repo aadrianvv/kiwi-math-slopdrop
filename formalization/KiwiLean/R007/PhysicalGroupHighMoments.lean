@@ -51,11 +51,13 @@ theorem true_centered_chunk_prices {Ω:Type*} [MeasurableSpace Ω] {Q:Measure Ω
   have Yi:Integrable (fun w=>|Y w|^k) Q:=by
     simp_rw [yID];exact (YLaw.integrable_comp E.1).const_mul _
   have B:(∫w,|Y w|^k ∂Q)≤s^k*prefixMomentConstant k:=by
-    simp_rw [yID];rw [integral_const_mul,YLaw.integral_comp (f:=fun z:ℝ=>|z|^k) mk.aestronglyMeasurable]
+    have eq:(∫a,|Tn (X a)|^k ∂Q)=moment (geometricChunk p (fun j=>h j/s) d) k:=
+      YLaw.integral_comp (f:=fun z:ℝ=>|z|^k) mk.aestronglyMeasurable
+    simp_rw [yID];rw [integral_const_mul,eq]
     apply mul_le_mul_of_nonneg_left _ (pow_nonneg sp.le k)
     exact (le_add_of_nonneg_left zero_le_one).trans E.2
   have nk:MemLp (fun z:ℝ=>z) (k:ℕ) (gaussianReal 0 V):=memLp_id_gaussianReal' k (by simp)
-  have Gi:Integrable (fun w=>|N w|^k) Q:=Gm.integrable_comp (by simpa only [Real.norm_eq_abs] using nk.integrable_norm_pow')
+  have Gi:Integrable (fun w=>|N w|^k) Q:=Gm.integrable_comp (f:=fun z:ℝ=>|z|^k) (by simpa only [Real.norm_eq_abs] using nk.integrable_norm_pow')
   have Vs:(V:ℝ)≤(d:ℝ)*(exp 1)^2:=by
     simpa [V,v,p,chunkVariance] using (chunk_variance_bounds h hp d cap).2
   have sd:sqrt (V:ℝ)≤s*exp 1:=by
@@ -64,10 +66,13 @@ theorem true_centered_chunk_prices {Ω:Type*} [MeasurableSpace Ω] {Q:Measure Ω
     exact Vs
   have NM:0≤normalMoment k:=integral_nonneg (fun _=>by positivity)
   have A:(∫w,|N w|^k ∂Q)≤s^k*((exp 1)^k*normalMoment k):=by
-    rw [Gm.integral_comp (f:=fun z:ℝ=>|z|^k) mk.aestronglyMeasurable,gaussian_moment_scale]
+    have eq:(∫w,|N w|^k ∂Q)=∫x,|x|^k ∂gaussianReal 0 V:=
+      Gm.integral_comp (f:=fun z:ℝ=>|z|^k) mk.aestronglyMeasurable
+    rw [eq,gaussian_moment_scale]
     exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Real.sqrt_nonneg _) sd k) NM).trans_eq (by ring)
-  have md:Measurable D:=((measurable_of_countable _).comp HX.measurable).sub
-    ((Finset.measurable_fun_sum _ (fun j _=>measurable_pi_apply j)).comp HG.measurable)
+  have mt:Measurable T:=measurable_of_countable _
+  have mn:Measurable (@rawNormalTotal d):=by unfold rawNormalTotal;fun_prop
+  have md:Measurable D:=(mt.comp HX.measurable).sub (mn.comp HG.measurable)
   have Z:∀w,|D w|^k≤2^k*(|Y w|^k+|N w|^k):=fun w=>by
     change |Y w-N w|^k≤_
     simpa only [sub_eq_add_neg,abs_neg] using abs_add_upper (Y w) (-N w) k
