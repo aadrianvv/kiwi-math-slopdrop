@@ -1,15 +1,15 @@
 # R411 · Karlin’s endpoint conjecture for large n
 
-[KarlinAllCaps](KiwiLean/R411/KarlinAllCaps.lean) proves the endpoint identity
+[KarlinEdges](KiwiLean/R411/KarlinEdges.lean) proves the endpoint identity
 in the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
 for real functions and every finite cap τ ≥ 0 whenever either condition holds.
 
-* n ≥ 256 and 3 ≤ k ≤ n−4.
+* n ≥ 256 and 1 ≤ k ≤ n−4.
 * k ≥ 50 and n−k ≥ 50.
 
-The theorem `KiwiLean.R411.karlin_all_caps` proves that the supremum at 1 is
+The theorem `KiwiLean.R411.karlin_through_n_minus_four` proves that the supremum at 1 is
 the greatest of the pointwise suprema on [−1, 1] and that the value at
-−1 is the same. In particular every k from 3 to 252 is covered for n = 256.
+−1 is the same. In particular every k from 1 to 252 is covered for n = 256.
 
 ## Statement audit
 
@@ -25,7 +25,11 @@ polynomial and a scaled degree n Chebyshev polynomial. The
 [interpolation bound](KiwiLean/R411/CapInterpolation.lean) keeps track
 of the reduced cap.
 
-For k ≤ 37 the [low-order comparison](KiwiLean/R411/KarlinLow.lean)
+For k = 1 or 2 the [stationary bound](KiwiLean/R411/EdgeStationary.lean)
+uses a [shifted comparison](KiwiLean/R411/ShiftedSlope.lean) for the first
+derivative and a [central estimate](KiwiLean/R411/EdgeCentral.lean) for both.
+
+For 3 ≤ k ≤ 37 the [low-order comparison](KiwiLean/R411/KarlinLow.lean)
 uses a bound obtained by dilation to a nearby Chebyshev node.
 
 For k ≥ 38 the [stationary comparison](KiwiLean/R411/StationaryReduction.lean)
@@ -36,8 +40,8 @@ with a supporting functional. [SaturatedPieces](KiwiLean/R411/SaturatedPieces.le
 and [KarlinHigh](KiwiLean/R411/KarlinHigh.lean) establish the required
 alternation and finish the comparison.
 
-This is partial coverage. For n ≥ 256 the five missing orders are
-1, 2, n−3, n−2 and n−1. For n < 256 only the second range above is covered
+This is partial coverage. For n ≥ 256 the three missing orders are
+n−3, n−2 and n−1. For n < 256 only the second range above is covered
 by this theorem. The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -48,9 +52,9 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinAllCaps
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinAllCaps.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinAllCaps
+lake build KiwiLean.R411.KarlinEdges
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinEdges.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinEdges
 ```
 
 The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.

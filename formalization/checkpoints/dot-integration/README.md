@@ -126,11 +126,15 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 ### All nonnegative caps in Karlin’s theorem
 
-* **41.** [KarlinAllCaps](../../KiwiLean/R411/KarlinAllCaps.lean) extends the endpoint identity to every τ ≥ 0 throughout both [large-order ranges](../../R411-SCOPE.md). For n ≥ 256 this leaves the first two and last three derivative orders open.
+* **41.** [KarlinAllCaps](../../KiwiLean/R411/KarlinAllCaps.lean) extends the endpoint identity to every τ ≥ 0 throughout both [large-order ranges](../../R411-SCOPE.md).
 
 ### Uniform cut arity
 
 * **28.** [UniformCuts](../../KiwiLean/P25a/UniformCuts.lean) bounds the number of entries required to witness a cut. [LimitPairs](../../KiwiLean/P25a/LimitPairs.lean) constructs the limiting pair from finite shifts, and [SharedPatch](../../KiwiLean/P25a/SharedPatch.lean) provides the common frame.
+
+### First and second derivatives
+
+* **41.** [KarlinEdges](../../KiwiLean/R411/KarlinEdges.lean) covers 1 ≤ k ≤ n−4 for every n ≥ 256 and every nonnegative cap. The three highest orders and part of the finite range remain open.
 
 ## Initial snapshot replay
 
