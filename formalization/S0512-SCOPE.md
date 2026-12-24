@@ -1,6 +1,6 @@
 # S0512 formalization scope
 
-Status: 🟡 complete finite-law ranked closure, including the literal fixed-prior supremum and every attaining regime; extension to the manuscript’s general probability spaces remains open.
+Status: ✅ full ranked closure on arbitrary probability spaces, including the literal fixed-prior supremum, every attaining regime, both endpoints, and universe-polymorphic finite-law embeddings.
 
 ## Checked statements
 
@@ -42,6 +42,14 @@ Under the stated positivity and denominator hypotheses, the module proves every 
 
 `KiwiLean/S0512/Endpoints.lean` proves both endpoint formulas on finite laws. At `d = 1`, positive-mass forecast-zero atoms force `B = 0` and forecast-one atoms force `B = 1`, so every unit-gap atom has mass zero; `disagreement_one_eq_zero` proves the upper bound and `oneFiniteLaw` supplies constant-forecast attaining laws. At `d = 1/2`, the special dual with `a = 2`, `c = 0`, and `q(x) = -1_{x ≥ 1/2}` proves disagreement at most `2π`; reflection strengthens this to `2 min(π,1-π)`. `halfBaseFiniteLaw` and `halfFiniteLaw` attain `2p` for every `0 ≤ p ≤ 1/2` by mixing `(B,B,1/2)` with the zero law.
 
+`KiwiLean/S0512/Measure.lean` defines calibration by the equivalent bounded-measurable-test expectation equations on an arbitrary probability measure. It proves the general correction theorem without assuming integrability of the unbounded multiplier `f(x) = q(x)/x`: positive and negative parts are truncated, bounded-test calibration identifies each truncated outcome integral with a forecast integral, the bound on `|x f(x)|` on `[0,1]` gives a uniform estimate, `lintegral_iSup` proves integrability of the limit, and monotone convergence proves that the full correction has expectation zero. `probabilityDisagreement_le_of_calibrated` then integrates every pointwise dual inequality by linearity of the Bochner integral.
+
+`KiwiLean/S0512/GeneralDual.lean` proves measurability of the explicit dual and the global estimate `|x forecastF(x)| ≤ 1` on the parameter domain. It derives the almost-everywhere nonzero-forecast support condition from calibration against the indicator of `{X=0}`, rather than incorrectly asserting it at null-set points. `calibrated_dual_expectation_bound_measure` proves manuscript equation (3) on an arbitrary probability space.
+
+`KiwiLean/S0512/GeneralRegimes.lean` packages arbitrary binary-outcome, `[0,1]`-forecast calibrated triples and proves reflection, the nonlinear and affine upper bounds, the independent flat bound, the `d = 1/2` bound, and the `d = 1` endpoint. The unit-gap endpoint uses calibration at forecast zero and reflected calibration at forecast one to show that the disagreement indicator vanishes almost everywhere.
+
+`KiwiLean/S0512/GeneralSupremum.lean` defines `measureDisagreementValues` and `measureFixedPriorSup` as the literal real `sSup` over arbitrary probability triples in every universe. Measurable-equivalence maps preserve calibration, prior, and disagreement. Every verified `FiniteAttainingLaw` is converted to a genuine `PMF` using `ENNReal.ofReal`; `PMF.integral_eq_sum` and the finite correction theorem prove exact prior, bounded-test calibration, and disagreement identities. `ULift` maps embed these attaining laws in every universe. Seven regime suprema and `s0512_general_ranked_closure` prove the complete ranked formula: `F_{1/2}(p) = 2p`, `F_1(p) = 0`, and the exact nested nonlinear/affine/flat formula for every `1/2 < d < 1` and `0 ≤ p ≤ 1/2`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -50,8 +58,8 @@ From `formalization` run:
 ./replays/check-s0512.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Dual.lean`, `FiniteLaw.lean`, `General.lean`, `DualPointwise.lean`, `DualExpectation.lean`, `Regimes.lean`, `Mixing.lean`, `Law.lean`, `Reflect.lean`, `Construction.lean`, `Threshold.lean`, `Endpoints.lean`, `Unconstrained.lean`, and `Supremum.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 142 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, and compiles all 18 modules—`Dual`, `FiniteLaw`, `General`, `DualPointwise`, `DualExpectation`, `Regimes`, `Mixing`, `Law`, `Reflect`, `Construction`, `Threshold`, `Endpoints`, `Unconstrained`, `Supremum`, `Measure`, `GeneralDual`, `GeneralRegimes`, and `GeneralSupremum`—from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. The final cold replay passed with zero warnings and 178 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`, including `integrable_calibrationCorrection_of_calibrated`, `calibrated_dual_expectation_bound_measure`, `FiniteAttainingLaw.toMeasureAttainingLaw`, and `s0512_general_ranked_closure`.
 
-## Outstanding ranked scope
+## Ranked scope
 
-The complete finite-law ranked statement is now proved, including the literal supremum and finite attaining distributions in every regime. The only remaining ranked-scope obligation is extension from arbitrary finite laws to the manuscript’s general probability spaces; no ✅ full closure is claimed while that extension is unformalized.
+No ranked obligation remains. The general probability-space statement, literal supremum, all attaining regimes, both endpoints, and reproducible verification are complete; this is a ✅ full closure of S0512.

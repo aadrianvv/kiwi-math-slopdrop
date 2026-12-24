@@ -11,6 +11,10 @@ import KiwiLean.S0512.Threshold
 import KiwiLean.S0512.Endpoints
 import KiwiLean.S0512.Unconstrained
 import KiwiLean.S0512.Supremum
+import KiwiLean.S0512.Measure
+import KiwiLean.S0512.GeneralDual
+import KiwiLean.S0512.GeneralRegimes
+import KiwiLean.S0512.GeneralSupremum
 
 #print axioms KiwiLean.S0512.one_sub_dualC_mul_denom
 #print axioms KiwiLean.S0512.capped_dual_identity
@@ -154,3 +158,39 @@ import KiwiLean.S0512.Supremum
 #print axioms KiwiLean.S0512.finiteFixedPriorSup_half
 #print axioms KiwiLean.S0512.finiteFixedPriorSup_one
 #print axioms KiwiLean.S0512.s0512_finite_ranked_closure
+#print axioms KiwiLean.S0512.integrable_posParts_of_calibrated
+#print axioms KiwiLean.S0512.integrable_calibrationCorrection_of_calibrated
+#print axioms KiwiLean.S0512.probabilityDisagreement_le_of_calibrated
+#print axioms KiwiLean.S0512.abs_mul_forecastF_le_one
+#print axioms KiwiLean.S0512.ae_ne_zero_of_calibrated_of_eq_one
+#print axioms KiwiLean.S0512.calibrated_dual_expectation_bound_measure
+#print axioms KiwiLean.S0512.MeasureTriple.boundedTestCalibrated_reflect
+#print axioms KiwiLean.S0512.MeasureTriple.reflect
+#print axioms KiwiLean.S0512.calibrated_nonlinear_upper_of_feasible_measure
+#print axioms KiwiLean.S0512.calibrated_affine_upper_measure
+#print axioms KiwiLean.S0512.calibrated_nonlinear_upper_of_min_of_feasible_measure
+#print axioms KiwiLean.S0512.calibrated_affine_upper_of_min_measure
+#print axioms KiwiLean.S0512.calibrated_unconstrained_upper_measure
+#print axioms KiwiLean.S0512.calibrated_half_upper_measure
+#print axioms KiwiLean.S0512.calibrated_half_upper_min_measure
+#print axioms KiwiLean.S0512.probabilityDisagreement_one_eq_zero_measure
+#print axioms KiwiLean.S0512.MeasureTriple.map
+#print axioms KiwiLean.S0512.MeasureTriple.prior_map
+#print axioms KiwiLean.S0512.MeasureTriple.disagreement_map
+#print axioms KiwiLean.S0512.MeasureAttainingLaw.map
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.pmf
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.toMeasureTriple
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.prior_toMeasureTriple
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.disagreement_toMeasureTriple
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.toMeasureAttainingLawBase
+#print axioms KiwiLean.S0512.FiniteAttainingLaw.toMeasureAttainingLaw
+#print axioms KiwiLean.S0512.mem_measureDisagreementValues_self
+#print axioms KiwiLean.S0512.mem_measureDisagreementValues_reflect
+#print axioms KiwiLean.S0512.measureFixedPriorSup_nonlinear_of_two_thirds
+#print axioms KiwiLean.S0512.measureFixedPriorSup_flat_of_two_thirds
+#print axioms KiwiLean.S0512.measureFixedPriorSup_nonlinear_of_le_threshold
+#print axioms KiwiLean.S0512.measureFixedPriorSup_affine
+#print axioms KiwiLean.S0512.measureFixedPriorSup_flat_of_le_two_thirds
+#print axioms KiwiLean.S0512.measureFixedPriorSup_half
+#print axioms KiwiLean.S0512.measureFixedPriorSup_one
+#print axioms KiwiLean.S0512.s0512_general_ranked_closure

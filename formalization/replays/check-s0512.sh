@@ -6,7 +6,11 @@ lake build Mathlib.Basic.Real.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring
   Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset \
   Mathlib.Tactic.NormNum Mathlib.Tactic.Linarith Mathlib.Tactic.FinCases \
   Mathlib.Analysis.Real.Sqrt Mathlib.Data.Fintype.BigOperators \
-  Mathlib.Tactic.LinearCombination
+  Mathlib.Tactic.LinearCombination Mathlib.Tactic.FunProp \
+  Mathlib.MeasureTheory.Integral.DominatedConvergence \
+  Mathlib.MeasureTheory.Integral.Lebesgue.Add \
+  Mathlib.Probability.ProbabilityMassFunction.Integrals \
+  Mathlib.Basic.ENNReal.BigOperators
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -18,7 +22,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0512-source.sha256
 mkdir -p "$cold/KiwiLean/S0512"
-for module in Dual FiniteLaw General DualPointwise DualExpectation Regimes Mixing Law Reflect Construction Threshold Endpoints Unconstrained Supremum; do
+for module in Dual FiniteLaw General DualPointwise DualExpectation Regimes Mixing Law Reflect Construction Threshold Endpoints Unconstrained Supremum Measure GeneralDual GeneralRegimes GeneralSupremum; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0512/$module.olean" "KiwiLean/S0512/$module.lean"
 done
