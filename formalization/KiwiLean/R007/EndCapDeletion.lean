@@ -1,5 +1,4 @@
-import KiwiLean.R007.AccumulatedShellSupport
-import KiwiLean.R007.DeletedUnitPrice
+import KiwiLean.R007.ShellDeletionCore
 import KiwiLean.R007.ShellSupport
 /-! Removing both complete end caps of any fixed logarithmic size from an
 actual surviving Gaussian window costs a uniform finite multiplicative
@@ -22,15 +21,7 @@ theorem finite_end_cap_deletion {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω
   refine ⟨p,hp,p1,?_⟩
   intro T hT ι _ t k ht hk n
   let j := fun i=>⌊endDepth T (t i)⌋₊
-  let X := fun s=>⇑(J (interior T s))
-  have floor (m : ℕ) : p≤P.real {w|∀ i : {i // j i=m},X (t i) w≤k i} := by
-    have B := H hT (fun i : {i // j i=m}=>t i) m (fun i=>ht i) (fun i=>i.property)
-    exact B.trans (measureReal_mono (fun w h i=>(h i).trans ((by norm_num : (-1:ℝ)≤0).trans (hk i)))
-      (measure_ne_top P _))
-  have all := accumulated_shell_floor (eval_process law (interior T)) (fun _=>eval_meas J _)
-    (fun _=>eval_mean law _) (finite_covariance_nonnegative law T) t j k hp.le floor n
-  exact delete_block_price (eval_process law (interior T)) (fun _=>eval_meas J _)
-    (fun _=>eval_mean law _) (finite_covariance_nonnegative law T) t k (fun i=>j i<n)
-    (pow_pos hp _) all
-#print axioms finite_end_cap_deletion
+  exact shell_deletion_core (eval_process law (interior T)) (fun _=>eval_meas J _)
+    (fun _=>eval_mean law _) (finite_covariance_nonnegative law T) t j k hk hp
+    (fun m=>H hT (fun i:{i//j i=m}=>t i) m (fun i=>ht i) (fun i=>i.property)) n
 end KiwiLean.R007.Gaussian
