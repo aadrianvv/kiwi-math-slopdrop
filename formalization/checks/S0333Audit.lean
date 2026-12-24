@@ -6,6 +6,7 @@ import KiwiLean.S0333.FinPath
 import KiwiLean.S0333.RankChain
 import KiwiLean.S0333.Projection
 import KiwiLean.S0333.Family
+import KiwiLean.S0333.Closure
 
 #print axioms KiwiLean.S0333.rankExcursionSuccess_eq_geometric
 #print axioms KiwiLean.S0333.rankExcursionSuccess_le
@@ -118,3 +119,32 @@ import KiwiLean.S0333.Family
 #print axioms KiwiLean.S0333.halfN_le_card
 #print axioms KiwiLean.S0333.exists_large_half_family
 #print axioms KiwiLean.S0333.s0333_one_third_counterexample_family
+#print axioms KiwiLean.S0333.generalR_two_le
+#print axioms KiwiLean.S0333.generalP_pos
+#print axioms KiwiLean.S0333.generalP_le_one
+#print axioms KiwiLean.S0333.general_one_sub_P_pos
+#print axioms KiwiLean.S0333.generalRho_eq
+#print axioms KiwiLean.S0333.generalN_mul_rho_pow
+#print axioms KiwiLean.S0333.general_expectation
+#print axioms KiwiLean.S0333.general_card_le
+#print axioms KiwiLean.S0333.rpow_two_mul_pow
+#print axioms KiwiLean.S0333.general_exponent_le
+#print axioms KiwiLean.S0333.general_card_rpow_le
+#print axioms KiwiLean.S0333.s0333_general_counterexample_family
+#print axioms KiwiLean.S0333.exists_general_exponent
+#print axioms KiwiLean.S0333.generalN_le_card
+#print axioms KiwiLean.S0333.exists_large_general_family
+#print axioms KiwiLean.S0333.s0333_every_eta_family
+#print axioms KiwiLean.S0333.expectedAbsorption
+#print axioms KiwiLean.S0333.maxExpectedAbsorption
+#print axioms KiwiLean.S0333.expectedAbsorption_le_max
+#print axioms KiwiLean.S0333.hits_expectedAbsorption
+#print axioms KiwiLean.S0333.s0333_one_third_max_family
+#print axioms KiwiLean.S0333.s0333_general_max_family
+#print axioms KiwiLean.S0333.s0333_ranked_closure
+#print axioms KiwiLean.S0333.layerZero
+#print axioms KiwiLean.S0333.expectedAbsorption_layerZero
+#print axioms KiwiLean.S0333.one_le_maxExpectedAbsorption
+#print axioms KiwiLean.S0333.s0333_ranked_closure_all_eta
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_eq_zero_of_self
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_nonneg

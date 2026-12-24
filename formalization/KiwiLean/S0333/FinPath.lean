@@ -378,6 +378,22 @@ lemma expectedHitAge_succ_eq [Fintype V] {P : V → V → ℝ}
           Finset.sum_sub_distrib, hP1 x]
         ring
 
+lemma expectedHitAge_eq_zero_of_self [Fintype V] {P : V → V → ℝ}
+    (hP1 : ∀ x, ∑ y, P x y = 1) (A : V → Prop) [DecidablePred A]
+    (x : V) (hA : A x) (n : ℕ) : expectedHitAge P A x n = 0 := by
+  cases n with
+  | zero => exact expectedHitAge_zero P A x
+  | succ n => rw [expectedHitAge_succ hP1, ite_eq_left hA]
+
+lemma expectedHitAge_nonneg [Fintype V] {P : V → V → ℝ}
+    (hP0 : ∀ x y, 0 ≤ P x y) (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ) :
+    0 ≤ expectedHitAge P A x n := by
+  classical
+  unfold expectedHitAge
+  apply Finset.sum_nonneg
+  intro xs _
+  exact mul_nonneg (mass_nonneg hP0 xs) (Nat.cast_nonneg _)
+
 lemma expectedHitAge_lower [Fintype V] {P : V → V → ℝ}
     (hP0 : ∀ x y, 0 ≤ P x y) (hP1 : ∀ x, ∑ y, P x y = 1)
     (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ) :
