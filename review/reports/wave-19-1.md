@@ -90,6 +90,8 @@ Equivariant Ehrhart Theory" to "Clarke et al."; corrected to Elia–Kim–Supina
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave19_1Closure.lean` packages the complete denominator membership iff, least denominator in ordinary and regular modes, and unbounded exponent-gap statement. `formalization/replays/check-wave19-1.sh` now rebuilds all eight local modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 21 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE19-1-SCOPE.md`.
+
 Proof is computation-free. Bundled `checks/replay_regular_simplex_product.py` re-run from the
 clean worktree: stdout sha256 `2c6ed123…5e0`, identical to the recorded value, <0.5 s. I added
 `checks/independent_abelian_effectiveness.py` (stdlib; independent code path, cyclic and

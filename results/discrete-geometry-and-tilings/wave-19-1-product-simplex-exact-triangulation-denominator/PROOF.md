@@ -1,7 +1,7 @@
 > **ID:** `Wave 19.1` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2023
 > **Target / Source:** [Stapledon, arXiv:2311.17273, Q3.10](https://arxiv.org/abs/2311.17273)
-> **Verification Status:** ✅ Lean checks the ranked triangulation-denominator theorem, including ordinary and regular existence, and the unbounded exponent gap. The abelian Ehrhart-effectiveness companion below is a written proof only. [Lean scope](../../../formalization/SCOPES.md) · [replay](../../../formalization/replays/check-wave19-1.sh).
+> **Verification Status:** ✅ `KiwiLean.Wave19_1.wave19_1_ranked_closure` proves the exact ordinary and regular triangulation-denominator characterization and the unbounded exponent gap. The strict eight-module cold replay passed with 21 allowed-axiom reports. The abelian Ehrhart-effectiveness companion below is a written proof only. [Lean scope](../../../formalization/WAVE19-1-SCOPE.md) · [replay](../../../formalization/replays/check-wave19-1.sh).
 > **Scope & Prior-Work Credit:** Negative answer to the first clause of Q3.10 (invariant triangulation with vertices in the $`1/\exp(G)`$ lattice) via products of two regular simplices, where the exact denominator is $`|H|`$; the second clause (effectiveness of $`h^*_N`$ at the exponent) is not refuted — it is proved for this family when $`H`$ is abelian. Builds on Stapledon's Thm. 1.5, Cor. 1.6 and Def. 2.24.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-19-1.md)

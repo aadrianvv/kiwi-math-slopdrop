@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 19.1 | ✅ Full ranked closure: exact ordinary/regular invariant triangulation denominator `|H|` for every finite group, plus unbounded denominator/exponent ratio. | [`wave19_1_ranked_closure`](KiwiLean/Wave19_1Closure.lean); [scope and strict eight-module replay](WAVE19-1-SCOPE.md), 21 allowed-axiom reports |
 | Wave 2.5 | ✅ Full ranked closure: the actual clique-blowup graphs for every `k ≥ 5`, `m ≥ 2` are connected with exact degree/diameter and strictly violate the normalized curvature bound. | [`wave2_5_ranked_closure`](KiwiLean/Wave2_5Closure.lean); [scope and strict five-module replay](WAVE2-5-SCOPE.md), 33 allowed-axiom reports |
 | Wave 36.5 | ✅ Full ranked closure: exact permutohedron distortion for every `N ≥ 2`, universal minimality, attainment, and optimal-map uniqueness up to similarity. | [`wave36_5_ranked_closure`](KiwiLean/Wave36_5Closure.lean); [scope and strict thirteen-module replay](WAVE36-5-SCOPE.md), 66 allowed-axiom reports |
 | Wave 54.6 | ✅ Full ranked closure: both exposed-red greedy conjectures in score-difference and own-reward forms, plus the arbitrary-type weighted value/loss bounds. | [`wave54_6_ranked_closure`](KiwiLean/Wave54_6Closure.lean); [scope and strict two-module replay](WAVE54-6-SCOPE.md), 10 allowed-axiom reports |
@@ -697,19 +698,16 @@ depth and generalized stacks are not claimed.
 [proof packet](../partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md).
 
 **Full negative answer to the triangulation clause of Stapledon Q3.10 (Wave 19.1).**
-[`stapledon_exponent_two_counterexample`](KiwiLean/Wave19_1.lean) rules out
-an invariant half-lattice triangulation of the product of two regular Klein
-simplices, using mathlib's geometric simplicial complexes over the reals.
-Lean proves the stronger necessary divisibility by the regular action's
-size in each equal factor. The proof uses a smallest face containing the
-fixed barycenter and the affine dependence of a nondegenerate rectangle.
-[`Wave19_1Lifting`](KiwiLean/Wave19_1Lifting.lean) checks regular sufficiency,
-including the supporting planes and projected lower faces.
-[`Wave19_1Exact`](KiwiLean/Wave19_1Exact.lean) proves that the least
-denominator is |H| and that its ratio to the exponent can be arbitrarily
-large even at exponent two. The separate abelian effectiveness companion
-is not formalized. [Replay](replays/check-wave19-1.sh) or see the
-[proof packet](../results/discrete-geometry-and-tilings/wave-19-1-product-simplex-exact-triangulation-denominator/PROOF.md).
+[`wave19_1_ranked_closure`](KiwiLean/Wave19_1Closure.lean) proves, for every
+finite group `H` in both ordinary and regular modes and every positive `N`,
+that `N` belongs to the actual geometric-complex predicate iff `|H|` divides
+`N`, and that `|H|` is the least such denominator. The predicate includes the product-simplex space, both
+independent actions, affine-lattice coordinates, finite faces, and genuine
+regularity by a lifting height function. It also proves an unbounded
+denominator/exponent ratio at exponent two. Run
+`./replays/check-wave19-1.sh`; the strict eight-module cold replay has 21
+allowed-axiom reports. The separate abelian effectiveness companion is
+outside the ranked claim. See [the full scope](WAVE19-1-SCOPE.md).
 
 **Unconditional pole locations for consecutive avoidance (Wave 5.6).**
 [`FullPole`](KiwiLean/Wave5_6Continuation/FullPole.lean) checks the
