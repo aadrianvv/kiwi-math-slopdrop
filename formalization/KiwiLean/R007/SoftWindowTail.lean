@@ -55,7 +55,7 @@ theorem finite_soft_tail {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsPr
         apply Finset.sum_congr rfl
         intro m _
         by_cases z : L≤m <;> simp [e,z]
-      _ ≤ _ := filt ▸ clipped_geometric_tail hD qpos.le small L n
+      _ ≤ _ := by rw [filt]; exact clipped_geometric_tail hD qpos.le small L n
   apply (measureReal_mono (s₂:={w | ∀ i, J (interior T (t i)) w ≤ v i + if j i<n then e (j i) else 0}) ?_ (measure_ne_top P _)).trans
   · refine S.trans (mul_le_mul_of_nonneg_right ?_ ENNReal.toReal_nonneg)
     apply exp_le_exp.mpr

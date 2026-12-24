@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
-open scoped ENNReal
+open scoped NNReal ENNReal
 def independentPinMass (a b : ℝ) : ℝ := ((gaussianReal 0 (1/2)).real (Icc a b))^2
 theorem independentPinMass_pos {a b : ℝ} (h : a < b) : 0 < independentPinMass a b := by
   let : (gaussianReal 0 (1/2)).IsOpenPosMeasure :=

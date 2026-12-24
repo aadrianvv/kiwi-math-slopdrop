@@ -1,5 +1,6 @@
 import KiwiLean.R007.SoftBlockBand
 import KiwiLean.R007.SoftEndpointPrice
+import KiwiLean.P4a.MovingKernel
 /-! Uniform comparison in operator norm for the two actual block transitions,
 with an arbitrary nonconstant barrier (not merely a scalar pin). -/
 set_option autoImplicit false

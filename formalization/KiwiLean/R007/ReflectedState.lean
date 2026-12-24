@@ -16,8 +16,9 @@ theorem reflected_grid_law {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   let x := fun k => a k • (hidden (i k)).load (t k)
   let y := fun k => a k • (parity (i k) • (hidden (i k)).load (c-t k))
   have H := joint_gram_law law law x y (fun j k => by
-    simpa only [x,y,real_inner_smul_left,real_inner_smul_right] using
-      congrArg (fun z : ℝ => a j*(a k*z)) (reflected_gram c (t k) (t j) (i j) (i k)))
+    simp only [x,y,real_inner_smul_left,real_inner_smul_right]
+    rw [reflected_gram c (t k) (t j) (i j) (i k)]
+    ring)
   let A : Set (ι → ℝ) := {y | ∀ k, y k≤b k}
   have ma : MeasurableSet A := by
     simp only [A,ofPred_forall];exact MeasurableSet.iInter fun k => measurableSet_le (measurable_pi_apply k) measurable_const

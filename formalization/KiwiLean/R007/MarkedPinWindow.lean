@@ -36,7 +36,7 @@ theorem marked_pin_factor
 theorem marked_set_gap {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
     {A B M : Set X} (ab : A ⊆ B) (ma : MeasurableSet A) (mm : MeasurableSet M) :
     μ.real (M ∩ B) - μ.real (M ∩ A) ≤ μ.real B - μ.real A := by
-  rw [←measureReal_sdiff (inter_subset_inter_left M ab) (mm.inter ma),←measureReal_sdiff ab ma]
+  rw [←measureReal_sdiff (inter_subset_inter_right M ab) (mm.inter ma),←measureReal_sdiff ab ma]
   apply measureReal_mono
   rintro x ⟨h,h'⟩
   exact ⟨h.2,fun hx => h' ⟨h.1,hx⟩⟩
