@@ -52,17 +52,21 @@ conditional tails, or gyration profiles is assumed as a hypothesis.
 
 The endpoint passed strict native Lean with only the three standard
 axioms `propext`, `Classical.choice`, and `Quot.sound`.
-The [combined native audit](ranked-scope-audit.tsv) binds 1,004/1,004 local
+The [combined native audit](ranked-scope-audit.tsv) binds 1,007/1,007 local
 source and compiled object identities to their exact direct dependency
 objects (997 modules in the aggregate endpoint, plus supplements).
 Its SHA-256 is
-`d27ab450eea3519400adb5050423fab06da5812bfcf9e26635f532b4c9bd7da2`.
+`e65fd2a494a882cb8ac5e17f1fec72046422efa78af589d476ccd4e9cf25a37d`.
 The auxiliary checked theorems include the actual equilateral-coordinate
 finite pair-squared gyration identity, random centered-measure law
 convergence, and simultaneous relative mean and RMS equivalents uniformly
 on each compact moving-bias window. The literal exact-size conditioning
 law uses positive atom witnesses; the scalar LLT gives eventual positivity
-for the original cofinal sequences, so any finite initial prefix is irrelevant.
+for the original cofinal sequences. The checked `raw_eventually_positive`,
+`raw_common_weak_limit` and `natural_profile_on_raw_inputs` theorems
+remove all finite-prefix positivity premises from the original moving inputs.
+The joint physical pair `Dec24ShapePhysicalCenteredPair.lean` checks the
+actual barycenter and translated random measure weak convergence together.
 After restoring the optional port and building the exact transitive imports,
 replay the endpoint using `lake env lean -DwarningAsError=true --error=hasSorry KiwiLean/R404/Dec24RankedScopeFromPrinted.lean`
 from the formalization directory. The dedicated theorem prints its axiom
