@@ -47,11 +47,12 @@ theorem cover_boxTests (χ:X≃ₜℝ×ℝ) (F : BoundaryTest X) : ∃ n:ℕ,F�
   rintro _ ⟨z,rfl⟩
   have h := (bound _ (mem_range_self (f:=fun a=>χ (F.raw.val a)) z)).trans_lt hn
   change max ‖(χ (F.raw.val z)).1‖ ‖(χ (F.raw.val z)).2‖ < (n:ℝ) at h
+  change |(χ (F.raw.val z)).1| < (n:ℝ) ∧ |(χ (F.raw.val z)).2| < (n:ℝ)
   simpa only [Real.norm_eq_abs,max_lt_iff] using h
 
 theorem full_boundary_metric_from_windows (χ:X≃ₜℝ×ℝ) (R:BoundaryTest X→BoundaryTest X→Prop)
-    [∀ n:ℕ,MetrizableSpace (State (windowRelation R (boxTests χ (n:ℝ))))] :
-    MetrizableSpace (State R) :=
+    [∀ n:ℕ,MetrizableSpace (GPSHereditary.State (windowRelation R (boxTests χ (n:ℝ))))] :
+    MetrizableSpace (GPSHereditary.State R) :=
   metrizable_from_countably_many_windows (fun n=>boxTests_open χ (n:ℝ)) (cover_boxTests χ)
 #print axioms full_boundary_metric_from_windows
 end KiwiLean.R404.GPSBoundary

@@ -45,9 +45,9 @@ def SourceSnapshots.two (S : SourceSnapshots) (i : ℕ) (u : Config×Config) : B
 theorem SourceSnapshots.measurable_two (S : SourceSnapshots) (i : ℕ) : Measurable (S.two i) :=
   ((S.measurable _).comp measurable_fst).prodMk ((S.measurable _).comp measurable_snd)
 theorem SourceSnapshots.synchronized (S:SourceSnapshots)(r:ℝ)(w:Config) :
-    (S.encode ⌊r⌋₊ w,encode (integerRadius r) (integerRadius_pos r) w) ∈
+    (S.encode ⌊r⌋₊ w,GPSPlane.encode (integerRadius r) (integerRadius_pos r) w) ∈
       GPSBoundary.sideMatched boundOrder GPSBoundary.BoundaryTest.raw :=
-  ⟨_,S.physical ⌊r⌋₊ w,fun q=>encode_exact _ _ _ q⟩
+  ⟨_,S.physical ⌊r⌋₊ w,fun q=>encode_exact _ (integerRadius_pos r) w q⟩
 variable [MetrizableSpace Bound]
 local instance boundaryPairMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound
 local instance boundaryNativeSecondCountable : SecondCountableTopology State :=

@@ -34,7 +34,8 @@ theorem fullEncode_dilate (c:Factor){R:ℝ}(rp:0<R)(w:Config) :
   · intro h
     exact ⟨_,h,smul_inv_smul₀ c.2.ne' z⟩
   · rintro ⟨x,h,rfl⟩
-    simpa only [scaleHomeo,Homeomorph.smulOfNeZero_apply,inv_smul_smul₀ c.2.ne'] using h
+    change c.val⁻¹ • (c.val • x)∈tiles (tile (c.val*R)) w
+    rwa [inv_smul_smul₀ c.2.ne']
 def mixedEncode (R:ℝ)(rp:0<R) (w:Config×Config) : Bound×State := (fullEncode R rp w.1,encode R rp w.2)
 theorem continuous_mixedEncode (R:ℝ)(rp:0<R):Continuous (mixedEncode R rp) :=
   ((continuous_fullEncode _ _).comp continuous_fst).prodMk ((continuous_encode _ _).comp continuous_snd)

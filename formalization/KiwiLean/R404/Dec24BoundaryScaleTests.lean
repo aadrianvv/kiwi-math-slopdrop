@@ -38,16 +38,16 @@ theorem scale_test_cont (c:Factor) : Continuous (changeAmbient (scaleHomeo c)) :
   rintro G ⟨h,hh⟩
   apply read (changeAmbient (scaleHomeo c) G)
   refine ⟨h,fun z hz=>?_⟩
-  change dist (c.val • _) (c.val • _) < r
+  change dist (c.val • F.raw.val z) (c.val • G.raw.val (h.homeo z)) < r
   rw [dist_eq_norm,←smul_sub,norm_smul,Real.norm_eq_abs,abs_of_pos c.2,←dist_eq_norm,mul_comm]
   exact (lt_div_iff₀ c.2).mp (hh z hz)
 def scaleTests (c:Factor) : BoundaryTest Plane ≃ₜ BoundaryTest Plane where
   toFun := changeAmbient (scaleHomeo c)
   invFun := changeAmbient (scaleHomeo (invFactor c))
   left_inv F := by
-    ext z;change c.val⁻¹ • c.val • _ = _;rw [inv_smul_smul₀ c.2.ne']
+    apply ext_test; intro z;change c.val⁻¹ • c.val • (F.raw.val z) = F.raw.val z;rw [inv_smul_smul₀ c.2.ne']
   right_inv F := by
-    ext z;change c.val • c.val⁻¹ • _ = _;rw [smul_inv_smul₀ c.2.ne']
+    apply ext_test; intro z;change c.val • c.val⁻¹ • (F.raw.val z) = F.raw.val z;rw [smul_inv_smul₀ c.2.ne']
   continuous_toFun := scale_test_cont _
   continuous_invFun := scale_test_cont _
 theorem orbit_test_cont (F:BoundaryTest Plane) : Continuous (fun c=>scaleTests c F) :=
@@ -72,11 +72,11 @@ theorem strict_changeAmbient {F G:BoundaryTest Plane} (c:Factor)
     (h:(F,G)∈interior {p:BoundaryTest Plane×BoundaryTest Plane|embeddedOrder p.1.raw p.2.raw}) :
     (scaleTests c F,scaleTests c G)∈interior {p:BoundaryTest Plane×BoundaryTest Plane|embeddedOrder p.1.raw p.2.raw} := by
   let v := (scaleTests c).prodCongr (scaleTests c)
-  apply interior_maximal (s := v '' interior {p:BoundaryTest Plane×BoundaryTest Plane|embeddedOrder p.1.raw p.2.raw})
-  · rintro p ⟨q,hq,rfl⟩
+  let A := {p:BoundaryTest Plane×BoundaryTest Plane|embeddedOrder p.1.raw p.2.raw}
+  have sub : v '' interior A ⊆ A := by
+    rintro p ⟨q,hq,rfl⟩
     exact order_changeAmbient c (interior_subset hq)
-  · exact v.isOpenMap _ isOpen_interior
-  · exact mem_image_of_mem _ h
+  exact interior_maximal sub (v.isOpenMap _ isOpen_interior) (mem_image_of_mem _ h)
 #print axioms strict_changeAmbient
 #print axioms orbit_test_cont
 end KiwiLean.R404.GPSBoundary

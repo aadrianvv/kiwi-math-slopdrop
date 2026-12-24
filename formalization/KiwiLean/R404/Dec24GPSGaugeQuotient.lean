@@ -18,7 +18,8 @@ theorem within_symm {F G:BoundaryTest X}{r:ℝ}(h:within F G r) : within G F r :
 theorem gauge_nonneg (F G:BoundaryTest X) : 0 ≤ gauge F G := by
   apply le_ciInf
   intro h;obtain ⟨z,_,e⟩ := (errors_max F G h).1
-  exact e ▸ dist_nonneg
+  change 0 ≤ sSup (errors F G h)
+  rw [←e];exact dist_nonneg
 
 theorem mk_eq_iff_gauge_zero (F G:BoundaryTest X) : mk F=mk G ↔ gauge F G=0 := by
   rw [mk_eq_mk,inseparable_iff_forall_isOpen]

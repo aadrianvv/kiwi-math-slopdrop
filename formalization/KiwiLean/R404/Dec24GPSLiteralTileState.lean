@@ -21,11 +21,11 @@ theorem mappedCrossed_iff [T2Space Y] [CompactSpace Y] {g:X→Y} (hg:IsEmbedding
     ((K:Set Y) ∩ g '' range (fun t:Horiz=>F.raw.val (horizontalEnd false,t))).Nonempty ∧
     ((K:Set Y) ∩ g '' range (fun t:Horiz=>F.raw.val (horizontalEnd true,t))).Nonempty) ↔ _
   constructor
-  · rintro ⟨K,kc,kv,kr,⟨a,ak,ax,afx,rfl⟩,b,bk,bx,blx,rfl⟩
+  · rintro ⟨K,kc,kv,kr,⟨a,ak,ax,afx,ea⟩,b,bk,bx,blx,eb⟩
     have inran : (K:Set Y) ⊆ range g := kr.trans (Set.image_subset_range _ _)
     have E : g '' (g ⁻¹' (K:Set Y)) = K := image_preimage_eq_of_subset inran
     refine ⟨g ⁻¹' (K:Set Y),hg.isInducing.isCompact_preimage' K.isCompact inran,
-      hg.isInducing.isPreconnected_image.mp (by simpa only [E] using kc),?_,⟨ax,ak,afx⟩,bx,bk,blx⟩
+      hg.isInducing.isPreconnected_image.mp (by rw [E];exact kc),?_,⟨ax,(show g ax∈K from ea.symm ▸ ak),afx⟩,bx,(show g bx∈K from eb.symm ▸ bk),blx⟩
     intro x hx
     refine ⟨?_,kv hx⟩
     obtain ⟨y,hy,e⟩ := kr hx
@@ -44,7 +44,8 @@ theorem closed_boundary_coloring [LocallyCompactSpace X] (χ:X≃ᵢℂ) {V:Set 
   have eq : g ⁻¹' W = V := (eg.closure_eq_preimage_closure_image V).symm.trans v.closure_eq
   have E : {F:BoundaryTest X|GPSQuad.embeddedCrossed V F.raw}=mappedBoundaryTest eg.continuous ⁻¹' {p|GPSClosedCrossing.crossed W p} := by
     ext F
-    exact eq ▸ (mappedCrossed_iff eg W F).symm
+    have h:=(mappedCrossed_iff eg W F).symm
+    rw [eq] at h;exact h
   rw [E]
   exact (GPSClosedCrossing.closed_crossed isClosed_closure).preimage (continuous_mappedBoundaryTest χ _)
 #print axioms closed_boundary_coloring

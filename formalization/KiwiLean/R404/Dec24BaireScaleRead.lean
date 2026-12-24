@@ -34,7 +34,7 @@ theorem identify (e:P) (a:P→X→X) (mul:P→P→P)
   have wopen:IsOpen W:=isOpen_lt continuous_const ((point _).dist (point _))
   have we:e∈W:=by
     change δ < dist (a e x) (a e y)
-    rw [unit,unit]; linarith only [pos]
+    rw [unit,unit]; exact half_lt_self (dist_pos.mpr (Ne.symm ne))
   obtain ⟨g,hg,big⟩:=(dense_iUnion_interior_of_closed closed allC).exists_mem_open wopen ⟨e,we⟩
   obtain ⟨N,hN⟩:=mem_iUnion.mp hg
   have ev:= (translate g).eventually (isOpen_interior.mem_nhds hN)
@@ -44,7 +44,9 @@ theorem identify (e:P) (a:P→X→X) (mul:P→P→P)
     rwa [←act]
   have estimate:dist (a g y) (a g x)≤δ:=le_of_tendsto
     ((((spatial g).tendsto _).comp aty).dist (((point x).tendsto _).comp (translate g))) bd
-  exact big.not_ge (by rwa [dist_comm])
+  change δ < dist (a g x) (a g y) at big
+  rw [dist_comm (a g x) (a g y)] at big
+  exact big.not_ge estimate
 
 theorem at_unit [CompactSpace X] (e:P) (a:P→X→X) (mul:P→P→P)
     (unit:∀s,a e s=s) (act:∀g h s,a (mul g h) s=a g (a h s))

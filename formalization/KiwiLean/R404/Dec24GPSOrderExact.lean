@@ -30,7 +30,7 @@ theorem order_iff_each_crossing_contains (F G:BoundaryTest X) :
     obtain ⟨A,a,ak⟩ := h K w
     exact (colored_iff_exists _ _).mpr ⟨A,a,ak.trans col⟩
 
-theorem within_refl (F:BoundaryTest X){r:ℝ}(p:0<r) : within F F r := ⟨identityReparam,fun _ _=>by simpa using p⟩
+theorem within_refl (F:BoundaryTest X){r:ℝ}(p:0<r) : within F F r := ⟨identityReparam,fun z _=>by change dist (F.raw.val z) (F.raw.val z)<r;simpa using p⟩
 theorem within_comp {F G H:BoundaryTest X}{r s:ℝ}(fg:within F G r)(gh:within G H s) : within F H (r+s) := by
   obtain ⟨a,ah⟩ := fg;obtain ⟨b,bh⟩ := gh
   let c := a.homeo.trans b.homeo
@@ -45,6 +45,7 @@ theorem isOpen_within (F:BoundaryTest X) (r:ℝ) : IsOpen {G:BoundaryTest X|with
   refine ⟨r-s,sub_pos.mpr sr,?_⟩
   intro H hh
   have add : s+(r-s)=r := by ring
+  change within F H r
   simpa only [add] using within_comp ((within_iff_gauge_lt _ _ _).mpr hs) hh
 
 theorem strict_iff_all_nearby_crossings (F G:BoundaryTest X) :
@@ -59,7 +60,7 @@ theorem strict_iff_all_nearby_crossings (F G:BoundaryTest X) :
     obtain ⟨b,bp,closG⟩ := (isOpen_iff_GPS_gauge P).mp pp G g
     refine ⟨min a b,lt_min ap bp,fun A B ha hb=>?_⟩
     apply (order_iff_each_crossing_contains A B).mp
-    exact sub ⟨uo (closF A (ha.trans_le (min_le_left _ _))),vp (closG B (hb.trans_le (min_le_right _ _)))⟩
+    exact sub (show (A,B) ∈ U ×ˢ V from ⟨uo (closF A (ha.trans_le (min_le_left _ _))),vp (closG B (hb.trans_le (min_le_right _ _)))⟩)
   · rintro ⟨r,p,near⟩
     apply mem_interior_iff_mem_nhds.mpr
     apply Filter.mem_of_superset ((isOpen_within F r).prod (isOpen_within G r) |>.mem_nhds (Set.mk_mem_prod (within_refl _ p) (within_refl _ p)))

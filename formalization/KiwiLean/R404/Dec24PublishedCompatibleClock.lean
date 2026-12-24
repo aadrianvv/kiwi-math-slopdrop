@@ -26,14 +26,11 @@ structure PublishedBoundaryPath (h:Z ≃ₜ Bound) (S:SourceSnapshots) (a:ℕ→
     ∀ x:ℕ→T,Tendsto x atTop (𝓝 y) → ∃ clocks:ℕ→CofinalJ1.GPSClockWindow t ≃ CofinalJ1.GPSClockWindow t,
     ∀ ε>0,∀ᶠ n in atTop,∀ s,dist (clocks n s) s<ε ∧ dist (eval (x n) (clocks n s).val) (eval y s.val)<ε
 
-theorem real_pair_from_published_metric (h:Z≃ₜBound) (S:SourceSnapshots) {U:ℝ→Set Site} {C d:ℝ}
-    (P:PublishedBoundaryPath h S (fun n=>Clock.weight (U n)) T) (ds:Clock.DiskInput U C d) (t:ℝ) :
-    ∃ m:ProbabilityMeasure (State×State),∀(R:ℕ→ℝ)(rp:∀i,0<R i), Tendsto R atTop atTop →
-      Tendsto (fun i=>pairOfStates (R i) (rp i) critical (nearCriticalProbability t (R i))) atTop (𝓝 m) := by
-  letI : MetrizableSpace Bound := h.symm.isEmbedding.metrizableSpace
-  letI : MetricSpace Bound := metrizableSpaceMetric Bound
-  letI : CompactSpace Z := h.symm.compactSpace
-  let J : BoundaryIntegerPathPrior S (fun n=>Clock.weight (U n)) T := {
+def PublishedBoundaryPath.toPrior [MetrizableSpace Bound] (h:Z≃ₜBound)
+    (S:SourceSnapshots) (a:ℕ→ℝ) (P:PublishedBoundaryPath h S a T) : BoundaryIntegerPathPrior S a T := by
+  let : MetricSpace Bound := metrizableSpaceMetric Bound
+  let : CompactSpace Z := h.symm.compactSpace
+  exact {
     eval := fun x t=> h (P.eval x t)
     eval_measurable := fun s=> h.continuous.measurable.comp (P.eval_measurable s)
     sample := P.sample
@@ -48,6 +45,13 @@ theorem real_pair_from_published_metric (h:Z≃ₜBound) (S:SourceSnapshots) {U:
         ((h.comp_continuousAt_iff (P.eval y) _).mp right) x cx
       exact ⟨clock,ObservationClock.transfer h.continuous (fun n (w:CofinalJ1.GPSClockWindow s)=>P.eval (x n) w.val)
         (fun w=> P.eval y w.val) (fun n=> clock n) good⟩ }
-  exact critical_signed_pair_from_GPS_boundary_integer_path_at_disk_mask J ds t
+
+theorem real_pair_from_published_metric (h:Z≃ₜBound) (S:SourceSnapshots) {U:ℝ→Set Site} {C d:ℝ}
+    (P:PublishedBoundaryPath h S (fun n=>Clock.weight (U n)) T) (ds:Clock.DiskInput U C d) (t:ℝ) :
+    ∃ m:ProbabilityMeasure (State×State),∀(R:ℕ→ℝ)(rp:∀i,0<R i), Tendsto R atTop atTop →
+      Tendsto (fun i=>pairOfStates (R i) (rp i) critical (nearCriticalProbability t (R i))) atTop (𝓝 m) := by
+  let : MetrizableSpace Bound := h.symm.isEmbedding.metrizableSpace
+  let : MetricSpace Bound := metrizableSpaceMetric Bound
+  exact critical_signed_pair_from_GPS_boundary_integer_path_at_disk_mask (P.toPrior h S _) ds t
 #print axioms real_pair_from_published_metric
 end KiwiLean.R404.Triangular.DiskThreshold
