@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.EndpointRectanglePair",
+  "scope": "Actual killed joint endpoint law integrated against two measurable stationary rectangles, without treating deleted endpoints as independent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndpointRectanglePair.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndpointIndicator": "3e9b49878ef594d1dfda16f1ca402f1f19ce114117966fe2586f6826542abff7",
+    "KiwiLean.P4a.KernelPair": "7a043f9d2ce122c1369ddfbc3aea6092b72f16182695cd54bcdc78839707f5e6"
+  },
+  "source_sha256": "3fef04d3864b167d83ae239df41004f8fe14bffa1eb337c79d4fe33a6cdb6180",
+  "object_sha256": "dbc92ce339dbc47986e4f24fae43507bf3c84b7bb238282a9fd72c6f0467b0e4",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndpointRectanglePair\t3fef04d3864b167d83ae239df41004f8fe14bffa1eb337c79d4fe33a6cdb6180\tdbc92ce339dbc47986e4f24fae43507bf3c84b7bb238282a9fd72c6f0467b0e4\t3.133",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.endpointRectangle_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
