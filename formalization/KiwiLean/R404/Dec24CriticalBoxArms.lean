@@ -1,7 +1,7 @@
 import KiwiLean.R404.Dec23EuclideanMaxRadius
 import KiwiLean.R404.TriangularArmTranslation
 import KiwiLean.R398.DiskNormalize
-/-! Sharp DGLZ one-arm critical normalization, used only in its weaker form:
+/-! R398's sharp planar one-arm critical normalization, used only in its weaker form:
 uniform two-sided bounds for the true all-black axial root cluster. This is
 not an assertion that the disk and axial-rhombus limiting constants agree. -/
 noncomputable section

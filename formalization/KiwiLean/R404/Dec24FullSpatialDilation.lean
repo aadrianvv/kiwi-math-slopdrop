@@ -11,8 +11,17 @@ open Set Filter Topology TopologicalSpace MeasureTheory GPSPlane GPSBoundary GPS
 open scoped ENNReal
 def dilateBound (c:Factor)(s:Bound):Bound := push (r:=boundOrder) (scaleTests c) (fun h=>strict_changeAmbient (invFactor c) h) s
 theorem continuous_dilateBound_fixed (c:Factor):Continuous (dilateBound c) := by
-  unfold dilateBound
-  apply fixed_push_continuous
+  apply continuous_generateFrom_iff.mpr
+  rintro U (⟨q,rfl⟩|⟨O,op,rfl⟩)
+  · exact isOpen_miss (r:=boundOrder) ((scaleTests c).symm q)
+  · have eq:dilateBound c ⁻¹' hit O= hit (r:=boundOrder) (scaleTests c ⁻¹' O) := by
+      ext s
+      constructor
+      · rintro ⟨q,qo,cq⟩
+        exact ⟨(scaleTests c).symm q,by simpa only [mem_preimage,Homeomorph.apply_symm_apply],cq⟩
+      · rintro ⟨q,qo,cq⟩
+        exact ⟨scaleTests c q,qo,by change (scaleTests c).symm (scaleTests c q)∈s.crossed; rwa [Homeomorph.symm_apply_apply]⟩
+    rw [eq]; exact isOpen_hit (op.preimage (scaleTests c).continuous)
 theorem continuous_dilateBound_orbit (s:Bound):Continuous (fun c=>dilateBound c s) :=
   orbit_push_continuous (r:=boundOrder) scaleTests (fun c {_ _} h=>strict_changeAmbient (invFactor c) h) orbit_test_cont inv_orbit_test_cont s
 theorem one_dilateBound (s:Bound) : dilateBound ⟨1,zero_lt_one⟩ s=s := by

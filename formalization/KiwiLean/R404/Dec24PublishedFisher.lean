@@ -1,7 +1,7 @@
 import KiwiLean.R404.Dec24FisherGeometryWindows
 import KiwiLean.R404.Dec24NolinOneWindow
 /-! Ordinary Nolin 2008 (3.4), (6.1), (7.13), Remark 36 and genuine
-critical one/four-arm DGLZ normalizations jointly give all native FISHER
+critical one-arm (Kiwi R398) and four-arm (DGLZ) normalizations give all native FISHER
 premises, including microscopic radii and both colours. The statement
 is deliberately unfolded so the ordinary supplier does not import the
 independent Fourier, topology, or terminal-difference proof. -/
@@ -33,15 +33,15 @@ theorem published_uniform_fisher {ε q g η Λ c d:ℝ} (P:PublishedStrips ε q 
   obtain ⟨lo,hi⟩:=abs_lt.mp bi
   refine ⟨by linarith,by linarith,?_⟩
   intro s hs sR
-  apply fisher_from_two_strips op sh m1 jl _ hs
-  · intro n hn hi
-    exact ar n hn (by rw [one_mul];exact (Nat.cast_le.mpr hi).trans sR)
-  · have wr:2≤w*R:=by have z:=(div_le_iff₀ wp).mp big;linarith only [z]
+  have range:22*s≤J*⌊w*R⌋₊:=by
+    have wr:2≤w*R:=by have z:=(div_le_iff₀ wp).mp big;linarith only [z]
     have rp:0<R:=(div_pos (by norm_num) wp).trans_le big
     have mid:w*R/2≤(⌊w*R⌋₊:ℝ):=by have z:=Nat.lt_floor_add_one (w*R);linarith only [z,wr]
     have jR:=mul_le_mul_of_nonneg_right jw rp.le
     have jmid:=mul_le_mul_of_nonneg_left mid (Nat.cast_nonneg J)
     push_cast at sR
     exact_mod_cast (show 22*(s:ℝ)≤(J:ℝ)*(⌊w*R⌋₊:ℝ) by nlinarith only [sR,jR,jmid])
+  exact fisher_from_two_strips op sh m1 jl range hs (fun n hn hi=>ar n hn (by
+    rw [one_mul];exact (Nat.cast_le.mpr hi).trans sR))
 #print axioms published_uniform_fisher
 end KiwiLean.R404.Triangular.OrdinaryArms
