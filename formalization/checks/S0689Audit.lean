@@ -9,6 +9,7 @@ import KiwiLean.S0689.PartialSums
 import KiwiLean.S0689.Greedy
 import KiwiLean.S0689.Recovery
 import KiwiLean.S0689.Section
+import KiwiLean.S0689.FixedPoint
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -135,3 +136,10 @@ import KiwiLean.S0689.Section
 #print axioms KiwiLean.S0689.Weighted.canonicalGreedySection_eq_of_sub_mem_relations
 #print axioms KiwiLean.S0689.Weighted.continuousAt_canonicalGreedySection_sub
 #print axioms KiwiLean.S0689.Weighted.continuous_canonicalGreedySection
+#print axioms KiwiLean.S0689.Weighted.greedyMap_idempotent
+#print axioms KiwiLean.S0689.Weighted.isClopen_range_greedyMap
+#print axioms KiwiLean.S0689.Weighted.continuous_greedyRangeLift
+#print axioms KiwiLean.S0689.Weighted.greedyRangeQuotientHomeomorph
+#print axioms KiwiLean.S0689.Weighted.continuous_seq_coord
+#print axioms KiwiLean.S0689.Weighted.totallySeparatedSpace_seq
+#print axioms KiwiLean.S0689.Weighted.totallySeparatedSpace_relations_quotient
