@@ -98,6 +98,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{ShiftedPerturbation,ShiftedSlope,EdgeCentral,EdgeStationary,KarlinEdges})
       modules+=(KiwiLean.R411.{TerminalSpline,TerminalSplice,TerminalJets,TerminalInterior,TerminalLow,KarlinPenultimate})
       modules+=(KiwiLean.R411.{SecondSplice,TerminalTaylor,QuadraticMean,SecondInterior,SecondWitness,KarlinSecondLast})
+      modules+=(KiwiLean.R411.{TerminalTrapezoid,ThirdBarrier,ThirdInterior,ThirdWitness,KarlinAllOrders})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})

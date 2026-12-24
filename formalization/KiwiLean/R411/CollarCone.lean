@@ -53,18 +53,20 @@ theorem derivative_add' (p q : ℝ[X]) (k : ℕ) :
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply',ih,map_add]
 
-theorem Cone.control (hk : 38 ≤ k) (hr : 4 ≤ n-k)
-    (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hd : d ∈ Set.Ioc 0 (distance n k))
-    (hc : Cone n (adjustedWidth n k d) p) :
+def ControlsTerms (n k : ℕ) (b d : ℝ) :=
+  ∀ {m : ℕ} {z : ℕ → ℝ}, Capped n b m z →
+    |(derivative^[k] (term m z)).eval d| ≤ |(derivative^[k] (term m z)).eval 0|
+
+theorem Cone.control_of_terms (hb : 0 < b) (ht : ControlsTerms n k b d)
+    (hc : Cone n b p) :
     |(derivative^[k] p).eval d| ≤ (-1:ℝ)^k * (derivative^[k] p).eval 0 := by
   induction hc with
   | zero => simp
   | @basis m z hc =>
-    have hb := hd.1.trans (adjusted_bounds (by omega) (by omega) hd).1
     have hz (i : ℕ) (hi : i < m) := (le_min hb.le (grid_nonneg _)).trans (hc.2 i hi)
     rw [iterate_derivative_smul,eval_smul,eval_smul,smul_eq_mul,smul_eq_mul,abs_mul,
       abs_pow,abs_neg,abs_one,one_pow,one_mul,←term_zero hz k]
-    exact term_bound hk hr range hd hc
+    exact ht hc
   | add hp hq ih ih' =>
     rw [derivative_add',eval_add,eval_add,mul_add]
     exact (abs_add_le _ _).trans (add_le_add ih ih')
@@ -72,6 +74,13 @@ theorem Cone.control (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     rw [iterate_derivative_smul,eval_smul,eval_smul,smul_eq_mul,smul_eq_mul,abs_mul,
       abs_of_nonneg hc,mul_left_comm ((-1:ℝ)^k)]
     exact mul_le_mul_of_nonneg_left ih hc
+
+theorem Cone.control (hk : 38 ≤ k) (hr : 4 ≤ n-k)
+    (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hd : d ∈ Set.Ioc 0 (distance n k))
+    (hc : Cone n (adjustedWidth n k d) p) :
+    |(derivative^[k] p).eval d| ≤ (-1:ℝ)^k * (derivative^[k] p).eval 0 := by
+  have hb := hd.1.trans (adjusted_bounds (by omega) (by omega) hd).1
+  exact hc.control_of_terms hb (fun h => term_bound hk hr range hd h)
 
 #print axioms Cone.control
 end KiwiLean.R411.Collar

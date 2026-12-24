@@ -162,6 +162,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [FiveCurves](../../KiwiLean/R404/FiveCurves.lean) interpolates five ordered contacts across a square annulus. [FiveMaintain](../../KiwiLean/R404/FiveMaintain.lean) protects the exterior arms and central spokes under two rounds of monotone resampling. [FiveTwin](../../KiwiLean/R404/FiveTwin.lean) retains disjoint continuations from a single pivotal. [VariableRusso](../../KiwiLean/R404/VariableRusso.lean) proves the finite difference form of the Margulis–Russo formula with position-dependent probabilities outside the varying sites.
 
+### All derivative orders for large n
+
+* **41.** [KarlinAllOrders](../../KiwiLean/R411/KarlinAllOrders.lean) combines the new n−3 barrier and interior estimate with the earlier results. Every order 1 ≤ k < n and every cap τ ≥ 0 are covered for n ≥ 256. Below 256 the theorem still requires k and n−k both at least 50.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

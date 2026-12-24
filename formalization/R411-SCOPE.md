@@ -1,15 +1,16 @@
 # R411 · Karlin’s endpoint conjecture for large n
 
-[KarlinEdges](KiwiLean/R411/KarlinEdges.lean) proves the endpoint identity
+[KarlinAllOrders](KiwiLean/R411/KarlinAllOrders.lean) proves the endpoint identity
 in the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
 for real functions and every finite cap τ ≥ 0 whenever either condition holds.
 
-* n ≥ 256 and 1 ≤ k ≤ n−4.
+* n ≥ 256 and 1 ≤ k < n.
 * k ≥ 50 and n−k ≥ 50.
 
-The theorem `KiwiLean.R411.karlin_through_n_minus_four` proves that the supremum at 1 is
+The theorem `KiwiLean.R411.karlin_all_orders` proves that the supremum at 1 is
 the greatest of the pointwise suprema on [−1, 1] and that the value at
-−1 is the same. In particular every k from 1 to 252 is covered for n = 256.
+−1 is the same. [KarlinEdges](KiwiLean/R411/KarlinEdges.lean) covers the
+orders through n−4 in the stated ranges.
 
 [KarlinPenultimate](KiwiLean/R411/KarlinPenultimate.lean) proves both endpoint
 identities for k = n−1, n ≥ 256 and every nonnegative cap. It uses a
@@ -49,8 +50,14 @@ with a supporting functional. [SaturatedPieces](KiwiLean/R411/SaturatedPieces.le
 and [KarlinHigh](KiwiLean/R411/KarlinHigh.lean) establish the required
 alternation and finish the comparison.
 
-This is partial coverage. For n ≥ 256 only k = n−3 remains open. For n < 256 only the second range above is covered
-by this theorem. The written proof uses a separate
+At order n−3, [the trapezoid estimate](KiwiLean/R411/TerminalTrapezoid.lean)
+controls the [interior](KiwiLean/R411/ThirdInterior.lean), while a
+[refined barrier](KiwiLean/R411/ThirdBarrier.lean) handles points near
+the endpoint. [KarlinAllOrders](KiwiLean/R411/KarlinAllOrders.lean)
+combines both regimes and all orders.
+
+This is partial coverage. For n < 256 only the second range above is
+covered by this theorem. The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
 
@@ -60,13 +67,11 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate KiwiLean.R411.KarlinSecondLast
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinEdges.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinPenultimate.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinSecondLast.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate KiwiLean.R411.KarlinSecondLast
+lake build KiwiLean.R411.KarlinAllOrders
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinAllOrders.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders
 ```
 
-Both theorems report only `propext`, `Classical.choice` and `Quot.sound`.
+The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.
 The [progress replay](replays/check-top50-progress.sh) accepts `R411` for
 a wider check of the Karlin development.
