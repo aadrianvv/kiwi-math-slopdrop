@@ -299,6 +299,112 @@ lemma hitProb_state_le_rank {T K : ℕ} [NeZero K] {p : ℝ}
           sum_stepMass_stateRank p t w ht
             (fun l => hitProb (rankStep p) (fun k => k = rankZero K) l n)
 
+def topLayer {T : ℕ} (hT : 0 < T) : Fin T := ⟨T - 1, by omega⟩
+
+@[simp] lemma topLayer_val {T : ℕ} (hT : 0 < T) : (topLayer hT).val = T - 1 := rfl
+
+def topRoot {T K : ℕ} [NeZero K] (hT : 0 < T) : State T K :=
+  some ⟨topLayer hT, Word.empty K⟩
+
+lemma stateRank_topRoot {T K : ℕ} [NeZero K] (hT : 0 < T) :
+    stateRank (topRoot hT) = rankTop K := by
+  exact stateRank_empty (topLayer hT)
+
+lemma hitProb_topRoot_le_rankTop {T K : ℕ} [NeZero K] {p : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hT : 0 < T) (w : Word K) (n : ℕ)
+    (hn : n < T) :
+    hitProb (stepMass p) (fun s => s = none)
+        (some ⟨topLayer hT, w⟩) n ≤
+      hitProb (rankStep p) (fun k => k = rankZero K)
+        (stateRank (some ⟨topLayer hT, w⟩)) n := by
+  apply hitProb_state_le_rank hp0 hp1
+  simp only [topLayer_val]
+  omega
+
+lemma hitProb_topRoot_le_mul_power {T K : ℕ} [NeZero K] {p ρ : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hqne : 1 - p ≠ 0)
+    (hρ : ρ = p / (1 - p)) (hρ0 : 0 ≤ ρ) (hK : 0 < K)
+    (hT : 0 < T) (n : ℕ) (hn : n < T) :
+    hitProb (stepMass p) (fun s => s = none) (topRoot (K := K) hT) n ≤
+      (n : ℝ) * ρ ^ (K - 1) := by
+  have hcompare := hitProb_state_le_rank hp0 hp1 (topLayer hT) (Word.empty K) n (by
+    simp only [topLayer_val]
+    omega)
+  rw [stateRank_empty] at hcompare
+  exact hcompare.trans (hitProb_rankTop_le_mul_power hK hp0 hp1 hqne hρ hρ0 n)
+
+lemma expectedHitAge_topRoot_succ_lower {K : ℕ} [NeZero K] {p ρ : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hqne : 1 - p ≠ 0)
+    (hρ : ρ = p / (1 - p)) (hρ0 : 0 ≤ ρ) (hK : 0 < K) (n : ℕ)
+    (hn : (n : ℝ) * ρ ^ (K - 1) ≤ 1 / 4) :
+    3 * ((n + 1 : ℕ) : ℝ) / 4 ≤
+      expectedHitAge (stepMass p) (fun s => s = none)
+        (topRoot (T := n + 1) (K := K) (by omega)) (n + 1) := by
+  classical
+  let x : State (n + 1) K := topRoot (by omega)
+  change 3 * ((n + 1 : ℕ) : ℝ) / 4 ≤
+    expectedHitAge (stepMass p) (fun s => s = none) x (n + 1)
+  have hP0 : ∀ s s' : State (n + 1) K, 0 ≤ stepMass p s s' :=
+    stepMass_nonneg hp0 hp1
+  have hhit0 := hitProb_topRoot_le_mul_power (T := n + 1) (K := K)
+    hp0 hp1 hqne hρ hρ0 hK (by omega) n (by omega)
+  have hhit : hitProb (stepMass p) (fun s => s = none) x n ≤ 1 / 4 :=
+    hhit0.trans hn
+  have hlower := expectedHitAge_lower hP0 (stepMass_total p)
+    (fun s : State (n + 1) K => s = none) x n
+  have hid := expectedHitAge_succ_eq (stepMass_total p)
+    (fun s : State (n + 1) K => s = none) x n
+  calc
+    3 * ((n + 1 : ℕ) : ℝ) / 4 = ((n + 1 : ℕ) : ℝ) * (1 - 1 / 4) := by ring
+    _ ≤ ((n + 1 : ℕ) : ℝ) * (1 - hitProb (stepMass p) (fun s => s = none) x n) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      linarith
+    _ = (n : ℝ) * (1 - hitProb (stepMass p) (fun s => s = none) x n) +
+        (1 - hitProb (stepMass p) (fun s => s = none) x n) := by push_cast; ring
+    _ ≤ expectedHitAge (stepMass p) (fun s => s = none) x n +
+        (1 - hitProb (stepMass p) (fun s => s = none) x n) :=
+      add_le_add hlower le_rfl
+    _ = expectedHitAge (stepMass p) (fun s => s = none) x (n + 1) := by
+      rw [hid]
+      ring
+
+lemma stateLabel_eq_zero_iff {T K : ℕ} (s : State T K) :
+    stateLabel s = 0 ↔ s = none := by
+  cases s <;> simp [stateLabel]
+
+lemma stateLabel_topRoot {T K : ℕ} [NeZero K] (hT : 0 < T) :
+    stateLabel (topRoot (K := K) hT) = T := by
+  simp [topRoot, stateLabel]
+  omega
+
+lemma hits_of_mass_pos_of_stateLabel_le {T K : ℕ} [NeZero K] {p : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) {n : ℕ} {s : State T K}
+    (xs : FinPath (State T K) s n) (hmass : 0 < mass (stepMass p) xs)
+    (hlabel : stateLabel s ≤ n) : Hits (fun s => s = none) xs := by
+  classical
+  induction xs with
+  | nil x =>
+      have hx : stateLabel x = 0 := by omega
+      exact (stateLabel_eq_zero_iff x).mp hx
+  | cons x y xs ih =>
+      have hP : 0 < stepMass p x y :=
+        pos_of_mul_pos_left hmass (mass_nonneg (stepMass_nonneg hp0 hp1) xs)
+      have htail : 0 < mass (stepMass p) xs :=
+        pos_of_mul_pos_right hmass (stepMass_nonneg hp0 hp1 x y)
+      by_cases hx : x = none
+      · exact Or.inl hx
+      · apply Or.inr
+        apply ih htail
+        have hlt := stateLabel_lt_of_stepMass_pos hP hx
+        omega
+
+lemma hits_topRoot_of_mass_pos {T K : ℕ} [NeZero K] {p : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hT : 0 < T)
+    (xs : FinPath (State T K) (topRoot (K := K) hT) T)
+    (hmass : 0 < mass (stepMass p) xs) : Hits (fun s => s = none) xs := by
+  apply hits_of_mass_pos_of_stateLabel_le hp0 hp1 xs hmass
+  rw [stateLabel_topRoot]
+
 end
 
 end KiwiLean.S0333

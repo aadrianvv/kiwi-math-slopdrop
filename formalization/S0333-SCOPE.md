@@ -1,6 +1,6 @@
 # S0333 formalization scope
 
-Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract excursion, hitting, and capped-age expectation bounds and the actual pre-countdown hitting comparison are proved; actual absorption lower bounds and asymptotic families remain open.
+Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract and actual pre-countdown hitting bounds and the actual top-root absorption-expectation lower bound are proved; explicit asymptotic families remain open.
 
 ## Checked statements
 
@@ -68,7 +68,9 @@ Consequently `rawOutwardWeight_lower` proves, for every `A` omitting the sink,
 
 `KiwiLean/S0333/Projection.lean` defines `stateRank`, sending the sink to rank zero and a word state to `K - |w|`. It proves the exact append/erase rank formulas and the weighted projection identity `sum_stepMass_stateRank`: at every non-forced layer, the actual transition sum of any rank-dependent function equals the abstract `rankStep` sum. Leaf, empty-word, and interior cases are all included. An exact successor-layer theorem identifies every positive-mass nonsink transition with the countdown predecessor.
 
-`hitProb_state_le_rank` then proves by horizon induction that the actual sink-hitting probability is at most the abstract rank-zero hitting probability whenever `n < t.val + 1`. Zero-mass successors are discharged trivially and positive-mass successors use the exact layer formula. This is a direct dynamic-programming comparison, not an asserted pathwise coupling. It applies only before the forced layer-zero transition; the actual top-root expectation bound and asymptotic families remain open.
+`hitProb_state_le_rank` then proves by horizon induction that the actual sink-hitting probability is at most the abstract rank-zero hitting probability whenever `n < t.val + 1`. Zero-mass successors are discharged trivially and positive-mass successors use the exact layer formula. This is a direct dynamic-programming comparison, not an asserted pathwise coupling. It applies only before the forced layer-zero transition.
+
+`topRoot` packages the manuscript’s initial state `(T, ∅)`. `hitProb_topRoot_le_mul_power` specializes the comparison and abstract top bound to `Hₙ ≤ nρ^(K-1)` for `n < T`. The generic capped-age identity `expectedHitAge_succ_eq` proves `Eₙ₊₁ = Eₙ + 1 - Hₙ`. Combined with the earlier expectation lower bound, `expectedHitAge_topRoot_succ_lower` proves the actual top-root bound `3(n+1)/4 ≤ E[age]` whenever `nρ^(K-1) ≤ 1/4`. Finally, `hits_topRoot_of_mass_pos` proves that every positive-mass length-`T` path from the top root hits the sink, so this is the genuine absorption expectation on every nonzero-probability path, not merely a capped surrogate. Explicit parameter choices and the `Ω(√n)` and `Ω(n^η)` asymptotic families remain open.
 
 ## Reproducible verification
 
@@ -78,8 +80,8 @@ From `formalization` run:
 ./replays/check-s0333.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, `RankChain.lean`, and `Projection.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 91 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
+The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, `RankChain.lean`, and `Projection.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 105 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
 
 ## Outstanding ranked scope
 
-The top-root actual expected absorption lower bound and its asymptotic packaging, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.
+The explicit parameter choices and asymptotic packaging of the actual absorption lower bound, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.

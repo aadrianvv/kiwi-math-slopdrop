@@ -322,6 +322,62 @@ def expectedHitAge [Fintype V] (P : V → V → ℝ) (A : V → Prop) [Decidable
     (x : V) (n : ℕ) : ℝ :=
   ∑ xs : FinPath V x n, mass P xs * (firstHitAge A xs : ℝ)
 
+lemma expectedHitAge_zero [Fintype V] (P : V → V → ℝ) (A : V → Prop)
+    [DecidablePred A] (x : V) : expectedHitAge P A x 0 = 0 := by
+  classical
+  unfold expectedHitAge
+  rw [Fintype.sum_unique]
+  change mass P (.nil x) * (firstHitAge A (.nil x) : ℝ) = 0
+  simp
+
+lemma expectedHitAge_succ [Fintype V] {P : V → V → ℝ}
+    (hP1 : ∀ x, ∑ y, P x y = 1) (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ) :
+    expectedHitAge P A x (n + 1) =
+      if A x then 0 else 1 + ∑ y, P x y * expectedHitAge P A y n := by
+  classical
+  unfold expectedHitAge
+  rw [← Equiv.sum_comp (consEquiv x n)
+    (fun path => mass P path * (firstHitAge A path : ℝ)), Fintype.sum_sigma]
+  simp only [consEquiv, Equiv.coe_fn_mk, mass_cons, firstHitAge_cons]
+  by_cases hA : A x
+  · simp [hA]
+  · rw [ite_eq_right hA]
+    simp only [hA, ↓reduceIte, Nat.cast_add, Nat.cast_one, mul_add, mul_one,
+      Finset.sum_add_distrib]
+    simp_rw [mul_assoc, ← Finset.mul_sum]
+    simp_rw [sum_mass hP1]
+    simp only [mul_one, hP1 x]
+    ring
+
+lemma expectedHitAge_succ_eq [Fintype V] {P : V → V → ℝ}
+    (hP1 : ∀ x, ∑ y, P x y = 1) (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ) :
+    expectedHitAge P A x (n + 1) =
+      expectedHitAge P A x n + 1 - hitProb P A x n := by
+  classical
+  induction n generalizing x with
+  | zero =>
+      by_cases hA : A x
+      · rw [expectedHitAge_succ hP1, ite_eq_left hA]
+        simp [expectedHitAge_zero, hitProb_zero, hA]
+      · rw [expectedHitAge_succ hP1, ite_eq_right hA]
+        simp [expectedHitAge_zero, hitProb_zero, hA]
+  | succ n ih =>
+      by_cases hA : A x
+      · have hE (m : ℕ) : expectedHitAge P A x m = 0 := by
+          cases m with
+          | zero => exact expectedHitAge_zero P A x
+          | succ m => rw [expectedHitAge_succ hP1, ite_eq_left hA]
+        rw [hE, hE, hitProb_eq_one hP1 A x hA]
+        ring
+      · conv_lhs => rw [expectedHitAge_succ hP1, ite_eq_right hA]
+        conv_rhs =>
+          rw [expectedHitAge_succ hP1, ite_eq_right hA,
+            hitProb_succ hP1, ite_eq_right hA]
+        simp_rw [ih]
+        simp only [mul_add, mul_sub, mul_one, Finset.sum_add_distrib,
+          Finset.sum_sub_distrib, hP1 x]
+        ring
+
 lemma expectedHitAge_lower [Fintype V] {P : V → V → ℝ}
     (hP0 : ∀ x y, 0 ≤ P x y) (hP1 : ∀ x, ∑ y, P x y = 1)
     (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ) :

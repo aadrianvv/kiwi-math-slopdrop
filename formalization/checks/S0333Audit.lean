@@ -97,3 +97,17 @@ import KiwiLean.S0333.Projection
 #print axioms KiwiLean.S0333.stateLabel_eq_pred_of_stepMass_pos
 #print axioms KiwiLean.S0333.hitProb_state_le_rank
 #print axioms KiwiLean.S0333.stateRank_none
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_zero
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_succ
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_succ_eq
+#print axioms KiwiLean.S0333.topLayer
+#print axioms KiwiLean.S0333.topLayer_val
+#print axioms KiwiLean.S0333.topRoot
+#print axioms KiwiLean.S0333.stateRank_topRoot
+#print axioms KiwiLean.S0333.hitProb_topRoot_le_rankTop
+#print axioms KiwiLean.S0333.hitProb_topRoot_le_mul_power
+#print axioms KiwiLean.S0333.expectedHitAge_topRoot_succ_lower
+#print axioms KiwiLean.S0333.stateLabel_eq_zero_iff
+#print axioms KiwiLean.S0333.stateLabel_topRoot
+#print axioms KiwiLean.S0333.hits_of_mass_pos_of_stateLabel_le
+#print axioms KiwiLean.S0333.hits_topRoot_of_mass_pos
