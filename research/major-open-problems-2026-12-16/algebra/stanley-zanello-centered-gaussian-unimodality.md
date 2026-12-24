@@ -14,7 +14,7 @@ has nonnegative unimodal coefficients if and only if \(s\ne1\). It is symmetric 
 
 ## 1. A uniform, centered estimate
 
-Put \(D_{h,w}(j)=[q^j](1-q)G_{h,w}(q)\), taking negative-index coefficients to be zero. For \(h\ge2\) put \(P_h(u)=[q^u]\prod_{i=2}^h(1-q^i)^{-1}\); also \(P_1(u)=[q^u]1\). Let \(x_+=\max(x,0)\), and let \(\rho_h\) be the density of the sum of \(h\) independent uniform variables on \([0,1]\). For \(h\ge4\), define
+Put \(D_{h,w}(j)=[q^j] (1-q)G_{h,w}(q)\), taking negative-index coefficients to be zero. For \(h\ge2\) put \(P_h(u)=[q^u]\prod_{i=2}^h(1-q^i)^{-1}\); also \(P_1(u)=[q^u]1\). Let \(x_+=\max(x,0)\), and let \(\rho_h\) be the density of the sum of \(h\) independent uniform variables on \([0,1]\). For \(h\ge4\), define
 \[
 W=w+\frac{h+1}{2},\qquad \beta_h=\frac{(h-1)(h+2)}4,\qquad
 e_h=\max(h-4,\lfloor h/2\rfloor-1).
@@ -34,7 +34,7 @@ In the denominator series defining \(P_h\), put \(t=1-q\) and expand its pole at
 \prod_{i=2}^h(1-q^i)^{-1}=\frac{t^{-(h-1)}}{h!}
  \left(1+\frac{h(h-1)}4t+O_h(t^2)\right).
 \]
-Indeed \(1-q^i=it[1-(i-1)t/2+O_i(t^2)]\). Every other pole is at a root of unity and has order at most \(\lfloor h/2\rfloor\). Partial fractions, including \([q^u](1-q/\zeta)^{-a}=\zeta^{-u}\binom{u+a-1}{a-1}\), give for integers \(u\ge0\)
+Indeed \(1-q^i=it[1-(i-1)t/2+O_i(t^2)]\). Every other pole is at a root of unity and has order at most \(\lfloor h/2\rfloor\). Partial fractions, including \([q^u] (1-q/\zeta)^{-a}=\zeta^{-u}\binom{u+a-1}{a-1}\), give for integers \(u\ge0\)
 \[
 P_h(u)=\frac1{h!}\left[\binom{u+h-2}{h-2}+
  \frac{h(h-1)}4\binom{u+h-3}{h-3}\right]

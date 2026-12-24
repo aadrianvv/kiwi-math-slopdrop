@@ -59,10 +59,10 @@ Thus $K=1$ on $t\le0$ and $K=0$ on $t\ge l=\max\operatorname{supp}\mu$. The posi
 
 There is no open interval of zeros of $K$ before $l$. Otherwise, since $K^{(n)}=(-1)^n\mu$ distributionally, there is no measure on that interval. The part of $\mu$ to its right has all moments through degree $n-1$ zero, by the polynomial formula for $K$ on the interval. Deleting that part keeps the required moments, leaves $K$ unchanged to the left and zeroes it to the right, strictly decreasing the norm sum in (4), a contradiction.
 
-In fact $K$ has only finitely many zeros before $l$. Within any interval on which $\mu$ has one sign, $n+1$ distinct zeros would imply that $\mu$ vanishes strictly between the first and last: the divided difference on the zeros of order $n$ integrates against $\mu$ a kernel of one strict sign in the open span and zero outside it. This is the elementary positivity of the divided difference of $(y-t)_+^{n-1}$ in $t$ up to sign. For instance the usual kernel $[x_0,\ldots,x_n](x-y)_+^{n-1}$ for ordered nodes is positive inside by the recursion expressing it as
+In fact $K$ has only finitely many zeros before $l$. Within any interval on which $\mu$ has one sign, $n+1$ distinct zeros would imply that $\mu$ vanishes strictly between the first and last: the divided difference on the zeros of order $n$ integrates against $\mu$ a kernel of one strict sign in the open span and zero outside it. This is the elementary positivity of the divided difference of $(y-t)_+^{n-1}$ in $t$ up to sign. For instance the usual kernel $[x_0,\ldots,x_n] (x-y)_+^{n-1}$ for ordered nodes is positive inside by the recursion expressing it as
 $$
- \frac{y-x_0}{x_n-x_0}[x_0,\ldots,x_{n-1}](x-y)_+^{n-2}
- +\frac{x_n-y}{x_n-x_0}[x_1,\ldots,x_n](x-y)_+^{n-2}.
+ \frac{y-x_0}{x_n-x_0}[x_0,\ldots,x_{n-1}] (x-y)_+^{n-2}
+ +\frac{x_n-y}{x_n-x_0}[x_1,\ldots,x_n] (x-y)_+^{n-2}.
 $$
 Start with the triangular kernel at $n=2$ and use continuity; the reversed power gives the same assertion up to sign since their signed difference is a polynomial of degree $n-1$. The absence of measure would make $K$ a polynomial on the span and hence identically zero there. Partitioning at the finitely many sign gaps proves finiteness.
 

@@ -20,7 +20,7 @@ The density \(f_m\) is symmetric, positive in the interior, and strictly increas
 \]
 On \(0<x\le a\) this is positive (use the value zero before the support). On \(a+1\le x\le b\), if that interval exists, it is negative. In the intermediate interval \(a<x<\min(a+1,b)\), the first term is strictly decreasing and the second nondecreasing. Their difference really passes through zero: positive at \(a\), negative at \(a+1\) if \(a+1\le b\), and negative at \(b\) otherwise. For \(b\le x\le m/2\) the first term is nonpositive and the second positive. Thus there is exactly one left crossing for \(m\ge4\), and it is strictly before \((m-1)/2\). In particular \(\lambda_n<(n+1)/2\) for every \(n\ge2\).
 
-The standardized signed coefficient \(d^{-(n-1)}[z^{\lfloor yd\rfloor}](1-z^d)^{n+2}/(1-z)^n\) converges uniformly on bounded intervals to
+The standardized signed coefficient \(d^{-(n-1)}[z^{\lfloor yd\rfloor}] (1-z^d)^{n+2}/(1-z)^n\) converges uniformly on bounded intervals to
 \[
  \frac{P_n(y)}{(n-1)!},\qquad
  P_n(y)=\sum_{j=0}^{n+2}(-1)^j\binom{n+2}{j}(y-j)_+^{n-1}

@@ -1,6 +1,6 @@
 # An actual balanced pair after a fork: independent head components
 
-This is a strict, width-free case of the equality question. It does not settle the general equality conjecture. The input is a structural condition on the continuation, not a width cut or an upper bound on the number of potential competing minima. For the collective first-hit gap with no independence assumption see the [companion fork note](balance-equality-fork.md).
+This is a strict, width-free case of the equality question. It does not settle the general equality conjecture. The input is a structural condition on the continuation, not a width cut or an upper bound on the number of potential competing minima. For the collective first-hit gap with no independence assumption see the [companion fork note](balance/balance-equality-fork.md).
 
 Let a finite poset begin with three elements $x,y,z$ inducing $x\prec z$ and $y$ isolated. On the other elements suppose
 \[

@@ -63,7 +63,7 @@ There are \(O(m)\) nonzero exceptional triples, as fixing a self-conjugate chara
 
 Fix a coloring satisfying (1)–(2). Work in the real vector space of real even functions \(T\) on \(G\) with \(T(0)=0\). Every such \(T\) has the unique expansion
 \[
-T(g)=\sum_{\chi\ne1}[-\widehat T(\chi)](1-\chi(g)).
+T(g)=\sum_{\chi\ne1}[-\widehat T(\chi)] (1-\chi(g)).
 \]
 Write \(T_A,T_B\) for the restricted sums over the two color classes, so \(T_A+T_B=T\). Let \(F_A,F_B\) be the ordinary Fourier projections onto those classes (zero constant coefficient), and write \(\bar T=\mathbb E_gT(g)\), \(c(T)=m\mathbb E_g[L(g)T(g)]\). Then
 \[

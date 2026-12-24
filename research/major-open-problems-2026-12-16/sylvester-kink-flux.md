@@ -4,7 +4,7 @@ This is a variational identity, **not** a proof of the triangle minimum. It bypa
 
 Let $K$ be a planar convex body of area $A>0$ and let $f$ be continuous on its $x$-projection. Put $K_t=\{(x,y+t f(x)):(x,y)\in K\}$; assume these are convex for $t$ in an open interval. Write $p_n(t)$ for the probability that all $n$ iid uniform points of $K_t$ are vertices of their convex hull. The map transporting the sample from $K$ to $K_t$ preserves area.
 
-For an edge $e$ with endpoints having abscissae $a<c$, put $L=c-a$, $D_e(x)=[f(a),f(c)](x)-f(x)$ for $a<x<c$, where brackets denote linear interpolation. Define $w_e=2\int_a^c D_e(x)\,dx$. Give a lower convex hull edge sign $\sigma_e=+1$ and an upper edge sign $-1$. On a convex-position sample let $H=\sum_e\sigma_e w_e$. On a two-point sample take both oriented copies, so $H=0$.
+For an edge $e$ with endpoints having abscissae $a<c$, put $L=c-a$, $D_e(x)=[f(a),f(c)] (x)-f(x)$ for $a<x<c$, where brackets denote linear interpolation. Define $w_e=2\int_a^c D_e(x)\,dx$. Give a lower convex hull edge sign $\sigma_e=+1$ and an upper edge sign $-1$. On a convex-position sample let $H=\sum_e\sigma_e w_e$. On a two-point sample take both oriented copies, so $H=0$.
 
 Write $\mathbb E_{k,t}^\star Z=\mathbb E[\mathbf 1_{\rm all\ convex} Z]$ on $k$ points sampled from $K_t$ (not divided by the probability of convex position). For all $n\ge4$,
 \[

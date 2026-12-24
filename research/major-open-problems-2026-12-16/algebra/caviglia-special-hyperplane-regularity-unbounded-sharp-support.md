@@ -30,7 +30,7 @@ The squarefree ideal is the intersection of its facet primes. The linear form be
 \]
 since the only face covered by the central but no peripheral facet is the full face \(X\). Also \(I_m:(x_1\cdots x_m)=(w_1,\ldots,w_m)\). Applying multiplication by \(x_1\cdots x_m\), one has
 \[
- 0\longrightarrow k[x_1,\ldots,x_m](-m)
+ 0\longrightarrow k[x_1,\ldots,x_m] (-m)
        \longrightarrow S_m/I_m
        \longrightarrow S_m/(I_m+(x_1\cdots x_m))
        \longrightarrow0 .

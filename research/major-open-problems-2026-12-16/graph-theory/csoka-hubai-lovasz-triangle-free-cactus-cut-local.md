@@ -14,6 +14,6 @@ Follow the unique path in the block–cut-vertex tree between a,b. For each bloc
 
 The remaining case is a forest of stars. A single even star or an even number of isolated edges is nonnegative. Otherwise one star has at least two edges and contributes at most D in modulus, and another nontrivial component contributes at most \(4\|U\|_\square\) by isolating an edge and integrating its two endpoint variables first. All remaining components contribute at most one. Hence the same coefficient bound as in the main paper is valid for arbitrary triangle-free cacti:
 \[
- M_F(U)-1\ge\left[1-2^{|E(F)|}\left(\sigma+4\|U\|_\square\right)\right](D+C).
+ M_F(U)-1\ge\left[1-2^{|E(F)|}\left(\sigma+4\|U\|_\square\right)\right] (D+C).
 \]
 Again the positive terms D and C exist because F contains a C4. This proves the stated cut-local result, not a classification for general cacti with triangles.

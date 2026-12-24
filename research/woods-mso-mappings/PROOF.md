@@ -174,7 +174,7 @@ $$
 $$
 where $\ell$ is the Taylor index. For large $n$ its coefficient follows by differentiating
 $$
- [w^n](1-w)^{-\xi}=\frac{\Gamma(n+\xi)}{\Gamma(n+1)}\,\frac1{\Gamma(\xi)}.
+ [w^n] (1-w)^{-\xi}=\frac{\Gamma(n+\xi)}{\Gamma(n+1)}\,\frac1{\Gamma(\xi)}.
 $$
 Use the analytic reciprocal gamma, including at nonpositive integers. The gamma ratio has the usual Stirling expansion beginning with $n^{\xi-1}$, locally uniform in $\xi$, hence differentiable to each fixed order by Cauchy's formula. Taylor remainders can be taken $O(|1-w|^D)$ for arbitrarily large positive $D$ by taking extra terms to absorb logarithms. The standard indented-contour bound gives $O(n^{-D-1})$ for their coefficients: take the inner arc $|1-w|=1/n$, two outward rays $w=1+r e^{\pm i\psi}$ for a fixed admissible $0<\psi<\pi/2$, and close on a larger circle. The arc contributes $O(n^{-D-1})$, and on the rays integrate $O(r^D e^{-c n r})$; the distant part is exponentially small. This applies to the remainder after subtracting the finite singular terms from the original function, which is analytic on the indented disk. It proves (9) and the all-orders assertion after division by (8)'s coefficients: powers lie on a common rational lattice, and each required precision takes only finitely many terms.
 

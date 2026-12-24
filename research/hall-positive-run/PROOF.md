@@ -84,7 +84,7 @@ nonpositive at the indicated upper endpoint.
 Truncate just before that term: $D=m-2+l$, $V=\sum_{j=0}^D v_jz^j$, now setting $v_j=0$ for $j>D$. Then $QV$ has nonnegative coefficients. They equal $u_j$ for $j<m$, vanish for $m\le j\le D$, are the negative of the discarded term at $D+1$, and equal $v_D$ at $D+2$. Furthermore
 $$
  [z^j]\big(\Theta(QV)+b(\Theta Q)V\big)
- = j[z^j](QV)-2b(c v_{j-1}-v_{j-2})\ge0. \tag{6}
+ = j[z^j] (QV)-2b(c v_{j-1}-v_{j-2})\ge0. \tag{6}
 $$
 There is equality for $j<m$ by (5). From $m$ through $D+1$ use the propagated inequality, and for $D+2$ the last parenthesis is $-v_D$.
 

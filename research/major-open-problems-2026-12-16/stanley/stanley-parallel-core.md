@@ -37,7 +37,7 @@ The remaining terms together cost at most \(m\rho^2/(1-\rho)\) for \(\rho=j/(m-j
 
 For any independent \(A\subseteq E(M)\setminus U\), put \(q=r-|A|\) and \(P_A=(M/A)|U\), of rank \(q\) because \(U\) spans. Write \(F_i\) for its number of independent \(i\)-sets, and set
 \[
- G_{A,i}=[z^i](1-z)^{r+1}\sum_{h=0}^q F_h(z/(1-z))^h
+ G_{A,i}=[z^i] (1-z)^{r+1}\sum_{h=0}^q F_h(z/(1-z))^h
  =\sum_{h=0}^i(-1)^{i-h}\binom{r+1-h}{i-h}F_h,\quad 0\le i\le q.
  \tag{3}
 \]

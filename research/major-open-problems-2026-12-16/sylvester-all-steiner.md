@@ -59,9 +59,9 @@ Hold the widths fixed and vary the midpoint profile to $t c$ for $-1\le t\le1$. 
 \[
              R=[-w_0/2,w_0/2]\times[-w_f/2,w_f/2].
 \]
-Write $[a,b](x)$ for affine interpolation of the values $a,b$ at $x_0,x_f$. Our interior ceilings after subtraction of the line are
+Write $[a,b] (x)$ for affine interpolation of the values $a,b$ at $x_0,x_f$. Our interior ceilings after subtraction of the line are
 \[
- U_i=w_i/2+t\big(c_i-[c_0,c_f](x_i)\big)-[\alpha,\beta](x_i),
+ U_i=w_i/2+t\big(c_i-[c_0,c_f] (x_i)\big)-[\alpha,\beta] (x_i),
                   \qquad V_i=w_i-U_i.                              \tag{5}
 \]
 By (4) the nonnegative function $F^{1/m}$ is jointly concave in $(t,\alpha,\beta)$. Therefore its $m$-th power integrated over $R$ has a concave $1/(m+2)$ power: apply ordinary Brunn–Minkowski to the sets of $(\alpha,\beta,z)\in R\times\mathbb R^m$ with $\|z\|\le F^{1/m}$. Concavity ensures the requisite inclusion of their Minkowski interpolations. The volume is a fixed ball-volume factor times the integral. The integrals are even in $t$, by replacing $(\alpha,\beta)$ with $(-\alpha,-\beta)$ and interchanging $U,V$. Consequently they are maximal at $t=0$.
@@ -70,10 +70,10 @@ Dividing by the fixed factors $w_0 w_f\prod_{i\in I}w_i$ gives the Steiner compa
 
 ## 4. Strictness by clustering the interior abscissae
 
-Suppose $c$ is not affine in the projection interior. Choose $x_0<s<x_f$ there with $\delta=c(s)-[c_0,c_f](s)\ne0$. Let
+Suppose $c$ is not affine in the projection interior. Choose $x_0<s<x_f$ there with $\delta=c(s)-[c_0,c_f] (s)\ne0$. Let
 $x_i=s+\varepsilon z_i$ for $i\in I$, with fixed strictly increasing $z_i$ and $\varepsilon\downarrow0$. At these positions the two ceilings in (5) converge to common respective values
 \[
- U_*=w(s)/2+t\delta-[\alpha,\beta](s),\qquad V_*=w(s)-U_*.
+ U_*=w(s)/2+t\delta-[\alpha,\beta] (s),\qquad V_*=w(s)-U_*.
 \]
 
 For a nonempty $S=\{i_1<\cdots<i_k\}$, let $G_S$ be the matrix on $S$ with entries

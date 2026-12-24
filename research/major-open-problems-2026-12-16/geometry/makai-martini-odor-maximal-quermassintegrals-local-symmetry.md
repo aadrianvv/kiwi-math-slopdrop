@@ -25,12 +25,12 @@ Fix $u$, write $V=\mathbb S^{d-1}\cap u^\perp$, and denote by $J(r_V)$ the intri
 \]
 This is the Gauss diffeomorphism in radial variables. For $c=x\cdot n(x)>0$, differentiating the envelope at fixed $n$ gives
 \[
- D_r h[f](n)=c f(x),\qquad
- D_r^2h[f,g](n)=
+ D_r h[f] (n)=c f(x),\qquad
+ D_r^2h[f,g] (n)=
     \left\langle \nabla_x\big(f(x)(x\cdot n)\big),
     M^{-1}\nabla_x\big(g(x)(x\cdot n)\big)\right\rangle,                   \tag{2}
 \]
-where in the gradients $n$ is held fixed and $M=-\nabla_x^2(r_V(x)(x\cdot n))$ at the maximizer. The matrix $M$ is positive definite on $T_xV$ by positive curvature, and near the sphere it is uniformly positive. To see the second formula, differentiate the vanishing $x$-gradient of the envelope objective in direction $g$; it gives the maximizing-point variation $M^{-1}\nabla_x(g(x)(x\cdot n))$. Then differentiate $D_rh[f]$. The first spherical normal-variable derivative of $D_rh[f](n)$ uses only $f,\nabla_V f$ and the derivative of the inverse Gauss map, hence coefficients depending on the second jet of $r_V$.
+where in the gradients $n$ is held fixed and $M=-\nabla_x^2(r_V(x)(x\cdot n))$ at the maximizer. The matrix $M$ is positive definite on $T_xV$ by positive curvature, and near the sphere it is uniformly positive. To see the second formula, differentiate the vanishing $x$-gradient of the envelope objective in direction $g$; it gives the maximizing-point variation $M^{-1}\nabla_x(g(x)(x\cdot n))$. Then differentiate $D_rh[f]$. The first spherical normal-variable derivative of $D_rh[f] (n)$ uses only $f,\nabla_V f$ and the derivative of the inverse Gauss map, hence coefficients depending on the second jet of $r_V$.
 
 For completeness, the support-coordinate variations of $W_\ell$ can be described by the mixed area density. Put $j=k-1-\ell$ and $A=\nabla_n^2h+h I$ on $T_nV$. In the standard normalization $W_\ell=V(K[k-\ell],B[\ell])$, its first differential in support direction $b$ is a fixed positive constant times $\int_V b\,\sigma_j(A)\,dn$: this is the mixed-volume first variation with $j$ copies of $A$ and $\ell$ identity matrices in the area measure. For $j=0$ the weight is constant. When $j\ge1$, the second variation in support directions $a,b$ is that same positive constant times
 \[
@@ -60,7 +60,7 @@ For the radial function $r_t$ of the section after translation back by $tu$, dir
 For small $|t|$ this equation solves uniquely near $\psi=0$, uniformly in $(u,x)$, since $r>0$. It describes the radial boundary in the translated slice (which contains the sliced origin for small $t$). Hence $\partial_t r_t|_0=q_r(u,x)=\nabla r(x)\cdot u/r(x)$. Consequently
 \[
  H_\ell(r)(u)=DJ(r_V)[q_r],\quad
- D H_\ell(r)[f](u)=D^2J(r_V)[f,q_r]
+ D H_\ell(r)[f] (u)=D^2J(r_V)[f,q_r]
               +DJ(r_V)\!\left[\frac{\nabla f\cdot u}{r}
                                -\frac{f\,\nabla r\cdot u}{r^2}\right].  \tag{5}
 \]

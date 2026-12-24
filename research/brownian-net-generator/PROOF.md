@@ -15,7 +15,7 @@ On $E_c$ run the branching-coalescing point set $X$ of [Sun–Swart, Theorem 1.1
 
 For $k\ge1$ put $W_k=\{x\in\mathbb R^k:x_1<\cdots<x_k\}$. For $a\in\{0,1\}$ let $I_a(x)$ be the interval set with indicator $a$ to the left of $x_1$, switching membership at each $x_i$. Include all finite endpoints, and include a spatial infinity exactly when the corresponding tail is selected. For $E_c$ allow all $k,a$; for $E_f$ allow just $k$ even and $a=0$ (bounded intervals). Also allow $k=0$ with the same rule: $W_0$ is a singleton of mass one, and $I_0=\varnothing$, $I_1=\overline{\mathbb R}$. For an integrable real weight $\varphi$ define
 $$
-          F_{k,a}[\varphi](K)=
+          F_{k,a}[\varphi] (K)=
                \int_{W_k}\varphi(x)
                      \mathbf1_{\{K\cap I_a(x)=\varnothing\}}\,dx .
                                                                     \tag{1}

@@ -258,8 +258,8 @@ For three-component vectors abbreviate $[i,j]=i^T M j$. Expanding $X=(I+T)Y+Z_*$
 $$
 \begin{aligned}
  &2[f,(U,W,J)^T]+2[t_*,(V,J,K)^T]\\
- &\quad-[f,f](\gamma+\gamma^2-W)
-       -[t_*,t_*](\delta+\delta^2-K)+2[f,t_*]J
+ &\quad-[f,f] (\gamma+\gamma^2-W)
+       -[t_*,t_*] (\delta+\delta^2-K)+2[f,t_*]J
        -\tfrac{25}{18}\ell\|Z_*N\|^2 .
 \end{aligned}                                                     \tag{12}
 $$

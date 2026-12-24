@@ -31,7 +31,7 @@ This gives the relative statement without any assumed flatness of an incidence s
 
 On an open neighborhood of each base prime, choose homogeneous lifts \(v_{d,\ell}\) of bases of the finitely many nonzero \(M_d\). Over \(U[t_1,\dots,t_k]\), \(\deg t_j=j\) and \(t_j\) acts as \(p_j\). The graded homomorphism
 \[
- \bigoplus_{d,\ell} U[t_1,\dots,t_k](-d)\longrightarrow S,\qquad 1_{d,\ell}\longmapsto v_{d,\ell}
+ \bigoplus_{d,\ell} U[t_1,\dots,t_k] (-d)\longrightarrow S,\qquad 1_{d,\ell}\longmapsto v_{d,\ell}
 \]
 on that neighborhood is surjective degree by degree: take the class modulo \((p_1,\dots,p_k)\), then use induction on the degree of each remainder coefficient. Both sides have the same rank in each degree, by the displayed Hilbert series times \(\prod_j(1-q^j)^{-1}\). Each graded map is therefore an isomorphism between finite free modules of equal rank. Since the module rank \(k!\) is positive, the polynomial-ring action is faithful. This proves precisely the finite locally free algebra and base injection claimed. Base-changing \(U\to R\) retains the finite locally free module of positive rank and the polynomial ring, hence the faithful action and the result for arbitrary \(R\).
 

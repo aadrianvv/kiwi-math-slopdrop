@@ -50,7 +50,7 @@ $$
 $$
 For $j\le k-1$ one has $2^j f_j=2^N\binom Nj$. For each fixed $i\le k-1$,
 $$
- s_i=2^N[t^i](1-t)^{D-1-N}=2^N\binom{N-D+i}{i}.
+ s_i=2^N[t^i] (1-t)^{D-1-N}=2^N\binom{N-D+i}{i}.
 $$
 The recursion immediately gives the stated asymptotics up to $k$; in particular $g^c_1=2^N-2^D$.
 

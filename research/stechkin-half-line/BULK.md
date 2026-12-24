@@ -247,14 +247,14 @@ Indeed the expression inside the absolute value is a convex combination, with we
 
 Use the decaying exponential sums $G,H$ of (M15). For a real integrable weight $w$ supported in $[0,\infty)$, continuous and zero at zero, define on $t\ge0$
 $$
- f[w](t)=(-1)^{n+1}\sqrt n\int w(y)H(t+y)\,dy,\qquad
- g[w](t)=\sqrt n\int w(y)G(t+y)\,dy .
+ f[w] (t)=(-1)^{n+1}\sqrt n\int w(y)H(t+y)\,dy,\qquad
+ g[w] (t)=\sqrt n\int w(y)G(t+y)\,dy .
 $$
 Then $f[w]^{(n)}=g[w]$. For the weights below $\widehat w$ is integrable, so, exactly as in (M19),
 $$
  \begin{aligned}
- g[w](t)&=\frac{\sqrt n}{2\pi}\int e^{ivt}\frac{\widehat w(-v)}{p(iv)}\,dv,\\
- f[w](t)&=(-1)^{n+1}\frac{\sqrt n}{2\pi}\int e^{ivt}\frac{(iv)^n\widehat w(-v)}{p(iv)}\,dv .
+ g[w] (t)&=\frac{\sqrt n}{2\pi}\int e^{ivt}\frac{\widehat w(-v)}{p(iv)}\,dv,\\
+ f[w] (t)&=(-1)^{n+1}\frac{\sqrt n}{2\pi}\int e^{ivt}\frac{(iv)^n\widehat w(-v)}{p(iv)}\,dv .
  \end{aligned}
  \tag{17}
 $$

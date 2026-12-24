@@ -6,7 +6,7 @@ We use the old binary cyclicity theorem [Iarrobino, Memoirs AMS 107 (1994), no. 
 
 ## 1. Binary rows are consecutive groups of nested intervals
 
-Work over \(P=k[x,y]\). Write \([u,v](i)=1\) for \(u\le i\le v\) and \(0\) otherwise. A nonzero cyclic self-dual \(Q(a)\), generated in degree \(s\), is \(P/J\) shifted by \(s\), with \(P/J\) graded Artinian Gorenstein: its graded dual is cyclic, equivalently its socle is one-dimensional. Hence \(J\) is a homogeneous complete intersection with degrees \(\alpha\le\beta\), allowing \(\alpha=1\). If the common socle degree of the decomposition is \(j\), the Hilbert row is the usual two-factor trapezoid, or equivalently
+Work over \(P=k[x,y]\). Write \([u,v] (i)=1\) for \(u\le i\le v\) and \(0\) otherwise. A nonzero cyclic self-dual \(Q(a)\), generated in degree \(s\), is \(P/J\) shifted by \(s\), with \(P/J\) graded Artinian Gorenstein: its graded dual is cyclic, equivalently its socle is one-dimensional. Hence \(J\) is a homogeneous complete intersection with degrees \(\alpha\le\beta\), allowing \(\alpha=1\). If the common socle degree of the decomposition is \(j\), the Hilbert row is the usual two-factor trapezoid, or equivalently
 \[
       H(a)=\sum_{b=0}^{\alpha-1}[s+b,\,j-a-s-b].
 \]

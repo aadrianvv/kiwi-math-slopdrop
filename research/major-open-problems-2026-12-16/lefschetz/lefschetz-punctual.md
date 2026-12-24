@@ -23,7 +23,7 @@ For j=1,2 let p=7−2j. The symmetric socle pairing in degree j for the p-th pow
 Take the Laurent family L_λ=X+2λ^(-1)Y+Cλ^(−k)Z, C=1 if k=2 and C=3 if k=3. Multiply entry (a,b) by λ^{9−a−b}, a product of independent row and column factors. By substitution t→λt the resulting entry is
     [t⁹] ω(λt) (λ^(−a)P_a(λt)) (λ^(−b)P_b(λt)) (1+2t+Cλ^(−k)f(λt))^p.
 This is regular at λ=0, where it becomes ω(0) times
-    M_{ab}=[t^{9−a−b}](1+2t+Ct^k)^p.
+    M_{ab}=[t^{9−a−b}] (1+2t+Ct^k)^p.
 Thus invertibility of M proves that the determinant before scaling is not the zero polynomial in L. This varies the tested linear form and scales bases for a fixed Φ, not the converse inference from a nearby good Φ.
 
 Here are the integer determinants det M; a negative coefficient index denotes zero.

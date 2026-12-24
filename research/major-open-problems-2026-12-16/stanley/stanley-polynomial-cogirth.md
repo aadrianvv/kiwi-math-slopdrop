@@ -7,7 +7,7 @@ Research note, 16 December 2026. A partial theorem for unrestricted rank, not a 
 Write \(M\) for a finite rank-\(r\) matroid, \(r\ge2\), deleting its loops, with \(n\) elements, cogirth \(c\) (minimum cocircuit size), \(f_i\) independent \(i\)-sets and
 \[
  H(z)=\sum_{i=0}^r f_i z^i(1-z)^{r-i},\qquad
- h_i=[z^i]H(z),\qquad g_i=[z^i](1-z)H(z).
+ h_i=[z^i]H(z),\qquad g_i=[z^i] (1-z)H(z).
 \]
 
 **Theorem.** If \(c\ge (2r)^{256}\), then \(g_0,\ldots,g_r\) is an O-sequence. In particular \(h(M)\) is a pure O-sequence. There is no simplicity or representability hypothesis.

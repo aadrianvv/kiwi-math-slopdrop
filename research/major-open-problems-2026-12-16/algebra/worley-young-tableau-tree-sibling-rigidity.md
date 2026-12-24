@@ -43,7 +43,7 @@ Transpose takes \(P_k\) to \((-1)^{k-1}P_k\); equivalently \(P_k\) is the sum ov
              \text{terms of weight at most }k-2 .
  \tag{3}
 \]
-For precision, let \(l_i=\lambda_i+L-i\) for \(L\ge\ell(\lambda)\). The Frobenius formula is \(X_k=-k^{-1}[z^{-1}](z)_{\downarrow k}\prod_i (z-l_i-k)/(z-l_i)\) (see [Lassalle (2007), Theorem 1, \(r=0\)](https://arxiv.org/abs/0707.2732), after shifting the variable). At the vacuum \(l_i=L-i\) the product including the falling factorial telescopes to \((z-L)_{\downarrow k}\). Set \(w=z-L+1/2\) and then \(t=w-k/2\). The remaining ratio has logarithm
+For precision, let \(l_i=\lambda_i+L-i\) for \(L\ge\ell(\lambda)\). The Frobenius formula is \(X_k=-k^{-1}[z^{-1}] (z)_{\downarrow k}\prod_i (z-l_i-k)/(z-l_i)\) (see [Lassalle (2007), Theorem 1, \(r=0\)](https://arxiv.org/abs/0707.2732), after shifting the variable). At the vacuum \(l_i=L-i\) the product including the falling factorial telescopes to \((z-L)_{\downarrow k}\). Set \(w=z-L+1/2\) and then \(t=w-k/2\). The remaining ratio has logarithm
 \[
  -\sum_{j\ge1}\frac{P_j}{j}\big[(t-k/2)^{-j}-(t+k/2)^{-j}\big]
  =-\sum_{j\ge1}k P_j t^{-j-1}+\sum_{j\ge1}P_j O(t^{-j-3}).

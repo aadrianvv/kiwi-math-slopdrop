@@ -27,7 +27,7 @@ When \(\alpha_n=0\) the first root is exactly zero. There is no lower bound on t
 The Pochhammer sum defining \(B_n^\alpha\), with \((\alpha-t+k)_{n-k}=\Gamma(n+\alpha-t)/\Gamma(\alpha-t+k)\), gives for \(n\) large on compact sets
 \[
  B_n^\alpha(t)=\frac{\Gamma(n+\alpha-t)}{\Gamma(n+1)}
- [z^n](1-z)^{-\alpha-t}
+ [z^n] (1-z)^{-\alpha-t}
        \frac{{}_2F_1(\omega t,\omega^2t;\alpha-t;z)}{\Gamma(\alpha-t)} .
 \]
 The ratio in the coefficient is the regularized hypergeometric function; the identity initially holds away from gamma singularities and continues analytically. Gauss's connection at \(z=1\) writes the function inside the coefficient as a sum of two terms, with respective exponents \(-\alpha-t\) and \(-t\) in \(1-z\). Their leading amplitudes are

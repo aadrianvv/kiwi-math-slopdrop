@@ -52,8 +52,8 @@ Dividing by $u_N$ gives $E A=O(\sqrt N\log N)$.
 
 **Second moment.** The diagonal terms of $F^2$ sum to $N$. Marking two distinct positions gives
 $$ u_N(E F^2-N)
- = 8 [z^N](1-z)^{-3/2}V(z)^2 .$$
-Indeed the three gaps between and around the two branches contribute $U^3$, with two choices of side at each mark and a factor two for the cross term. Put $v_m=\sqrt m\,w_m$ and $t_k=[z^k](1-z)^{-3/2}=(2k+1)4^{-k}\binom{2k}{k}\sim 2\sqrt{k/\pi}$. Then
+ = 8 [z^N] (1-z)^{-3/2}V(z)^2 .$$
+Indeed the three gaps between and around the two branches contribute $U^3$, with two choices of side at each mark and a factor two for the cross term. Put $v_m=\sqrt m\,w_m$ and $t_k=[z^k] (1-z)^{-3/2}=(2k+1)4^{-k}\binom{2k}{k}\sim 2\sqrt{k/\pi}$. Then
 $$ \sum_{j+k\le N}v_jv_k t_{N-j-k}
     \sim t_N\left(\frac{\log N}{4\sqrt\pi}\right)^2 .$$
 The upper bound follows from monotonicity of $t_k$ and (2); for a matching lower bound restrict $j,k\le\delta N$ for fixed $0<\delta<1/2$, use $t_{\lfloor(1-2\delta)N\rfloor}$ and then let $\delta\downarrow0$. Thus

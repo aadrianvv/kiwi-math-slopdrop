@@ -12,7 +12,7 @@ The count in **the first clause** is
 \[
  \boxed{\displaystyle
  2^{a(a+1)/2}\left|\det_{0\le r,s<d}
-                  [\zeta^{r-s}](1-\zeta)H_a(\zeta)\right| .}       \tag{1}
+                  [\zeta^{r-s}] (1-\zeta)H_a(\zeta)\right| .}       \tag{1}
 \]
 The notation inside the determinant means its \((r,s)\)-entry and the empty determinant is \(1\). Interchange \(a,b\) when necessary. In particular for \(b=a+2\) this reduces to the explicit Catalan transform
 \[
@@ -34,7 +34,7 @@ and explicitly put
    \sum_{k\in K_\sigma}
      \frac{(-1)^k z^k}{\prod_{l\in K_\sigma\setminus\{k\}}(k-l)},\quad
  Q_\sigma(z)=\frac{A_\sigma(z)}{(1+z)^n},\quad
- p_{\sigma,j}=[z^j](1+z)^{n-1}Q_\sigma(z).
+ p_{\sigma,j}=[z^j] (1+z)^{n-1}Q_\sigma(z).
 \]
 Here \(Q_\sigma\) is a polynomial, as proved below. Write \(r_j=1\) for \(j<n\) and \(r_j=-1\) for \(j\ge n\). The answer is
 \[

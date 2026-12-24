@@ -51,7 +51,7 @@ Consequently \(G-F''=C\) and \(G'+F'=C\), primes denoting \(\phi\)-derivatives. 
 \]
 The \(s\)-derivative of \(A[f_\varepsilon]\) on this band is uniformly positive for small \(\varepsilon\), and its signs at the two ends are opposite. Its unique zero for each \(\phi\) therefore satisfies \(s_\varepsilon(\phi)=-\varepsilon C/6+O(\varepsilon^2)\) uniformly. Along that zero set,
 \[
-    B[f_\varepsilon](s_\varepsilon(\phi),\phi)
+    B[f_\varepsilon] (s_\varepsilon(\phi),\phi)
        =\frac{\varepsilon^2C^2}{3}
           -\frac{\varepsilon^2(C^2-1/2)}3+O(\varepsilon^3)
        =\frac{\varepsilon^2}{6}+O(\varepsilon^3)>0 .

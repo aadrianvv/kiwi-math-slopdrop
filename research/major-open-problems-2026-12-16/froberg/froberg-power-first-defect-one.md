@@ -56,7 +56,7 @@ Indeed \(v^{\mathsf T}Jv=a w^{a-1}\). At \(u=0\) the \(M\) hyperplanes through z
 
 Up to a common nonzero sign, the contribution of the \(u^a\) determinant term in (2) is
 \[
- [w^{a-1}](1-w)^{-\alpha}\int_0^1 y^{a-1}(R-y)^N\,dy,
+ [w^{a-1}] (1-w)^{-\alpha}\int_0^1 y^{a-1}(R-y)^N\,dy,
  \qquad y=1-A,\quad \alpha=(n+1)(s+1)-(n-2)M.
 \]
 Replacing the integration upper bound 1 by \(R\) changes the answer by \(O(w^{N+1})=O(w^d)\): on the extra interval substitute \(y=R+u'(1-R)\), giving an exact factor \((1-R)^{N+1}\). Since \(d\ge a\), the error disappears in the extracted coefficient. The completed beta integral is a constant times \(R^{N+a}\). But

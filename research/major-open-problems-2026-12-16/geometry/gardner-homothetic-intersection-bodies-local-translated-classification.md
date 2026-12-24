@@ -45,7 +45,7 @@ A solution of the original homothety must be centrally symmetric about a point \
 
 For a \(C^2\)-small radial graph, put \(N_r(x)=(r(x)x-\nabla_{\!S}r(x))/\sqrt{r^2+|\nabla_{\!S}r|^2}\). For a direction \(h\) of variation of the radius, differentiate the translated point in its fixed direction \(u=\Phi_{r,v}(x)\), and take its inner product with \(N_r(x)\), which kills the tangential motion of \(x\). This gives the exact directional derivative
 \[
-D(T_v r)[h](u)
+D(T_v r)[h] (u)
  = b_{r,v}(u)\,h(\Psi_{r,v}(u)),\qquad
  b_{r,v}(u)=\frac{x\cdot N_r(x)}{u\cdot N_r(x)},\quad x=\Psi_{r,v}(u)=\Phi_{r,v}^{-1}(u).
 \tag{3}

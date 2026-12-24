@@ -47,7 +47,7 @@ For the norm, choose a fixed \(v_0\) on a simple negative cycle. In the embedded
 For the exact net signed flux use \(L^\sigma h_R=0\) inside \(B_R\), so \(L^0h_R=r\) there with
 \[
              r(x)=2\sum_{y:\sigma_{xy}=-1}q_{xy}h_R(y)
-                         -[(L-L^0)h_R](x).
+                         -[(L-L^0)h_R] (x).
 \]
 Here \(L\) is the unsigned modified generator, \(L^0\) the bare one. The support of \(r\) is in \(D\), every entry is \(O(1/\log R)\), and \(\sum r=\lambda_R\) because \(L-L^0\) has zero column sums. The bare killed Green identity gives \(1-h_R=G^0_{B_R}r\). For all fixed \(x,y\in D\),
 \[

@@ -49,7 +49,7 @@ For \(v>0\), solve (1) from \(F(0,v)=v\), setting \(a_0(u)=b_0u h(u)\) with \(h\
 \]
 We want \(F_u(v,v)=F_v(v,v)\), so impose \(h=\mathcal K[h]\) where
 \[
- \mathcal K[h](v)=\frac{B(0,v)}{b_0v}
+ \mathcal K[h] (v)=\frac{B(0,v)}{b_0v}
   \exp\left[\int_0^v\frac{B_u(u,F(u,v))}{B(u,F(u,v))}\,du\right].     \tag{4}
 \]
 Indeed along the ODE path, the logarithmic derivative of \(B\) is \((B_u+B_F F_u)/B\). Thus (4) equals \(B(v,F(v,v))F_v(v,v)/(b_0v)\), which is the claimed matching condition. The cancellation in (4) is important: for pointwise ordered \(h\)'s their initial-value solutions are ordered by scalar ODE comparison, and then the right side is ordered by the increasing \(B_u/B\). This is a monotone map, not an assumed implicit-function continuation of a singular equation.

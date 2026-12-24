@@ -20,7 +20,7 @@ The coefficient asymptotics have an important antecedent: [Stanley–Zanello, *S
 
 Put
 \[
-A_{k,m}(j)=[q^j](1-q)G_{k,m}(q),\qquad
+A_{k,m}(j)=[q^j] (1-q)G_{k,m}(q),\qquad
 P_k(j)=[q^j]\prod_{\ell=2}^k(1-q^\ell)^{-1},
 \]
 with negative-index coefficients zero. For \(k\ge4\) put

@@ -66,7 +66,7 @@ Its circle Fourier coefficients are \((2\pi N)^{-1}\widehat f(k/N)\); therefore 
 We claim that \(h_N\) are uniformly bounded and, for every fixed real \(x\),
 \[
  h_N(x/N)\longrightarrow h(x)
-   :=\big[H_{\mathbb R}(f\circ g_\beta^{-1})\big](g_\beta(x)), \tag{6}
+   :=\big[H_{\mathbb R}(f\circ g_\beta^{-1})\big] (g_\beta(x)), \tag{6}
 \]
 where \(H_{\mathbb R}F(w)=\pi^{-1}\operatorname{pv}\int_{\mathbb R}F(v)/(w-v)\,dv\). Here and below \(h_N\) is periodic in its argument. We give the localization details to account for the singular coordinate change. Take a smooth cutoff in \(\theta\) near zero contained in the chart of (5). The cutoff part of \(f_N(q(\theta))\) has \(L^1(d\theta)\) norm \(O(N^{-\beta})\), by (5) or substitution \(s=q(\theta)\) and the bound \(|d\theta/ds|\le C|s|^{\beta-1}\). Outside the cutoff the periodic argument \(q(\theta)\) stays a fixed distance from \(0\), and every derivative of \(f_N(s)\) there is \(O(N^{-M})\) for every \(M\). Thus the remainder has global \(C^\eta\) norm \(O(N^{-M})\) for some \(\eta>0\), using the global Hölder property of \(q\), and its circle Hilbert transform is uniformly negligible (subtract its value in the singular integral).
 

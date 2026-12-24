@@ -52,6 +52,6 @@ For the uniform finite-exponent upper bound, no uniformity of a curve Hilbert-po
 is the multinomial constant \(\binom{D}{a,a,b,B}\) times \(F_{b,B}\), with no other contribution by isolation. Extract this scalar coefficient by polynomial interpolation at \(ND+1\) distinct rational parameters, uniformly in \(b,B\). Each resulting power is defined over \(\mathbb Q\), so
 \[
  \operatorname{rk}_{\mathbb Q}(F_{b,B})\le ND+1
- \le [s(b+1)+s^2+s+1](B+b+2a)+1.
+ \le [s(b+1)+s^2+s+1] (B+b+2a)+1.
 \]
 Divide by \(s(b+1)(B+1)\) to obtain the uniform upper estimate (1).

@@ -4,7 +4,7 @@
 
 Companion proof draft, 17 December 2026. This extends the [fixed-upper-height theorem](stanley-zanello-centered-gaussian-unimodality.md); it does not prove the unrestricted equal-area conjecture with the lower height allowed to grow.
 
-Write \(G_{h,w}(q)={h+w\brack h}_q\), \(G_{0,w}=1\), and \(D_{h,w}(j)=[q^j](1-q)G_{h,w}\), with negative coefficients indexed as zero.
+Write \(G_{h,w}(q)={h+w\brack h}_q\), \(G_{0,w}=1\), and \(D_{h,w}(j)=[q^j] (1-q)G_{h,w}\), with negative coefficients indexed as zero.
 
 **Theorem.** For each fixed nonnegative integer \(r\), there is an area threshold \(A_0(r)\) such that for all integers \(k,n\) with \(\min(k,n)\ge5\), \(\min(k,n)>r\), and \(kn\ge A_0(r)\), and every nonnegative integer \(l\) with \(rl\le kn\) and \(rl\equiv kn\pmod2\), the symmetric polynomial
 \[

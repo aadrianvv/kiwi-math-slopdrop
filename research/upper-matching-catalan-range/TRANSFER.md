@@ -78,7 +78,7 @@ We prove the following general fact. Let $P,Q$ be polynomials with positive cons
 \]
 Then $[z^k]P<[z^k]Q$ for an absolute choice of $C_A$ depending only on $A$. More precisely, when $D_0\le2\log V$,
 \[
- \frac{[z^k](Q-P)}{[z^k]Q}
+ \frac{[z^k] (Q-P)}{[z^k]Q}
   =(1-e^{-D_0})\left(1+O_A\!\left(\frac{\log^2(2+n)}{\sqrt V}\right)\right).
  \tag{4}
 \]

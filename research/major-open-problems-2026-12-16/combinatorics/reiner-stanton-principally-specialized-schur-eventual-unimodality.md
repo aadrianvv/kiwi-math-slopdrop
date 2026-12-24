@@ -50,7 +50,7 @@ As in the ordinary Gaussian case their coefficient terms are exactly matched in 
 \]
 At \(j<0\) the positive part in (2) is bounded, so the extension to such indices is harmless.
 
-Let \(A_{\lambda,a}(j)=[q^j](1-q)F_{\lambda,a}(q)\). Write \(g_k\) for the density of a sum of \(k\) independent uniforms on \([0,1]\). Uniformly on the left half \(0\le j\le ka/2-\beta_\lambda\),
+Let \(A_{\lambda,a}(j)=[q^j] (1-q)F_{\lambda,a}(q)\). Write \(g_k\) for the density of a sum of \(k\) independent uniforms on \([0,1]\). Uniformly on the left half \(0\le j\le ka/2-\beta_\lambda\),
 \[
 A_{\lambda,a}(j)=
    \frac{M_\lambda^{k-2}}{\prod_x h(x)}\,

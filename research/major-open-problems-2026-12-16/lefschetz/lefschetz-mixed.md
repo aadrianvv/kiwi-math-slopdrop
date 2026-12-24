@@ -12,7 +12,7 @@ For n=9 a putative order eight gives two independent cubics by multiplication wi
 ### Determinant bookkeeping
 
 Put L=X+bλ^(−1)Y+cλ^(−k)Z, usually (b,c)=(2,1) for k=2 and (2,3) for k=3. As before rescale entry ab by λ^{n−1−a−b} (here a,b as indices only). The local summand M_λ is then regular at zero, with limit
-    ω(0) M,   M_{uv}=[t^{n−1−u−v}](1+bt+ct^k)^3,   u,v∈B.
+    ω(0) M,   M_{uv}=[t^{n−1−u−v}] (1+bt+ct^k)^3,   u,v∈B.
 Write U_a=P_a|_{D'}, and U for the matrix with columns U_a. The residual summand is
     R_λ=λ^{n−1} diag(λ^{−a}) Uᵀ C_λ U diag(λ^{−a}),
 where C_λ is the Frobenius pairing φ'(L³·) in fixed coordinates on D'. In det(M_λ+R_λ), the term of rank zero (using no R factors) has order ≥0. The rank-one sum is the contraction of R with the cofactors of M_λ. If the entries of C_λ have poles at most D₀ and A is the largest a with U_a≠0, this sum has order ≥n−1−2A−D₀, with equality if the (A,A) term has exactly that order and det M[B minus A]≠0. This follows because every other pair of nonzero columns has smaller sum. Here and below brackets with an index set designate a principal submatrix.

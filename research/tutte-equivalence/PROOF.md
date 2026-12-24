@@ -152,7 +152,7 @@ count edge subsets. With $M$ an upper bound on the two edge counts and $D=2^{M+1
 Setting $v=-1$ gives the chromatic polynomial by (1), and the multiplier in (8) remains nonzero. To count connected spanning subgraphs take $[q]Z_G(q,v)$. The multiplier there is nonzero since
 
 $$
-[q](q)_{14}=-13!,\qquad A(0,v)=3v,\qquad F(0,v)=v^6.
+[q] (q)_{14}=-13!,\qquad A(0,v)=3v,\qquad F(0,v)=v^6.
 $$
 
 In particular it stays nonzero at $v=1$. Equality of the all-terminal reliability polynomials is equivalent, for equal edge counts, to equality of these connected-subgraph enumerators: the reliability polynomial is $(1-p)^{|E|}[q]Z_G(q,p/(1-p))$. For membership with unequal edge counts, pad the smaller ground set by unconstrained dummy edge choices to a common size $M$. The coefficients in the basis $p^i(1-p)^{M-i}$ count successful subsets of size $i$ ignoring the dummies, and are again encoded by a single witness count. Chromatic equality belongs to the class by evaluating at $2^{M+2}$: inclusion-exclusion bounds the absolute values of the difference coefficients by $2^{M+1}$, so a nonzero difference cannot vanish there, by reducing modulo the base after removing the lowest power. The evaluation counts ordinary colorings with polynomially many color bits. $\square$

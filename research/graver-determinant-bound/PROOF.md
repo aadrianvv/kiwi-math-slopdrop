@@ -141,6 +141,6 @@ Decompose $h$ into nonnegative primitive circuits of the retained system **befor
 
 The positive integer determinant parameter can halve at most $\lfloor\log_2\Delta\rfloor$ times. Consequently ranks never exceed $d$, as used above, and a final stage must end with zero mass. At the initial stage the optimal mass is $\|g\|_1$. In a stage starting at $D$ the total decrease is bounded by
 $$
-\big[L(KL+d+1)K+24L^4\big](d+1)D ,
+\big[L(KL+d+1)K+24L^4\big] (d+1)D ,
 $$
 using (3). Summing over the stages costs at most $2\Delta$ in place of $D$. Since $K=128L^5$ and $d+1\le L$, the result is below $2^{20} L^{13}\Delta$. This proves (1). $\square$

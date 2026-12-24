@@ -29,7 +29,7 @@ satisfies \(C_P(\Omega)\asymp_{d,p,\gamma} r_\gamma(\Omega)^2\), interpreting in
 Use zero extensions for compactly supported smooth functions on \(\Omega\). For \(\lambda>0\) the full-space heat resolvent identity is
 \[
  u(t)=\int_0^\infty e^{-\lambda s}e^{s\Delta_x}
-              \big[(P+\lambda)u\big](t-s)\,ds .
+              \big[(P+\lambda)u\big] (t-s)\,ds .
 \]
 It follows by integrating the derivative of \(e^{-\lambda s}e^{s\Delta_x}u(t-s)\); the terminal term vanishes for compactly supported time data. Since the spatial gradient of the heat kernel has \(L^1(dx)\)-norm \(C_d s^{-1/2}\), Minkowski and Young for all \(1\le p\le\infty\) give
 \[

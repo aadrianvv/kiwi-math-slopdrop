@@ -54,7 +54,7 @@ To see existence as well as the inequality, the candidate shift on the right is 
 \[
  s_a'=R s_0',\qquad
  s_a''=R s_0''+
-   [R L(s_0)-R^2 L(s_a)](s_0')^2.
+   [R L(s_0)-R^2 L(s_a)] (s_0')^2.
 \tag{7}
 \]
 The bracket has magnitude at most \(C\varepsilon\,n\delta\): the term from \(R-1\) uses \(|L|\le C n\delta\), while the difference \(L(s_0)-L(s_a)\) is \(O(\varepsilon/\delta)\), smaller by \(n\delta^2\ge1\). Consequently the additive error in (7) is at most \(C\varepsilon \gamma J\,\delta w\). With the choices after (5), \(s_a'\) lies between \(7\delta w\) and \(13\delta w\), and \(s_a''\) between \(-5\delta w\) and \(-3\delta w\), uniformly in \(U\) and \(a\).

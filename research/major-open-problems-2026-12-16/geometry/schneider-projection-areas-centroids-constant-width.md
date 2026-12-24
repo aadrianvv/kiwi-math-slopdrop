@@ -80,8 +80,8 @@ by Funk–Hecke (the ratio is the normalized Gegenbauer polynomial evaluated at 
 
 In the projection plane \(u^\perp\), the support is \(h\) restricted to its equator. With \(v\cdot u=0\), set \(P=I-uu^\top-vv^\top\), the projector onto the equatorial tangent space, and extend \(Q_h(v)\) by zero in the radial direction. The projected supporting point is \(y=h(v)v+P\nabla_Sh(v)\), and its projected surface-area density is \(J_h(u,v)=\sigma_{d-2}(P Q_h(v)P)\), the elementary symmetric polynomial of degree \(d-2\). If a \(C^2\) support varies with velocity \(f\), the first variations of area and first moment are
 \[
- D A_h[f](u)=\int_{v\cdot u=0} f(v)J_h(u,v)\,dv,\qquad
- D M_h[f](u)=\int_{v\cdot u=0} f(v)y(u,v)J_h(u,v)\,dv. \tag{6}
+ D A_h[f] (u)=\int_{v\cdot u=0} f(v)J_h(u,v)\,dv,\qquad
+ D M_h[f] (u)=\int_{v\cdot u=0} f(v)y(u,v)J_h(u,v)\,dv. \tag{6}
 \]
 These are the boundary normal-velocity formulas on the projection: the Gauss-map parametrization gives normal velocity \(f(v)\) and Jacobian \(J_h\). They hold in a \(C^2\) neighborhood of the ball with positive curvature, by smooth approximation there if necessary.
 

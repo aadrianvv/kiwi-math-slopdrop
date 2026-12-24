@@ -35,8 +35,8 @@ Optional base-field detail: the earlier binary pencil descends over \(K\) itself
 
 For any algebra supplied by §1, let \(M\) be the graded inverse module spanned by the binary \(p_a\) and all their contractions, and \(B_0=K[\partial_y,\partial_u]/\operatorname{Ann}(M)\). This is a binary Artinian level algebra of socle degree \(e-1\) and type \(t\), because the minimal generators of the inverse module are the independent forms all in degree \(e-1\). A binary level quotient has a minimal graded resolution
 \[
-  0\longrightarrow K[\partial_y,\partial_u](-e-1)^{t}
-   \longrightarrow \bigoplus_{a=0}^{t} K[\partial_y,\partial_u](-d_a)
+  0\longrightarrow K[\partial_y,\partial_u] (-e-1)^{t}
+   \longrightarrow \bigoplus_{a=0}^{t} K[\partial_y,\partial_u] (-d_a)
    \longrightarrow K[\partial_y,\partial_u]\longrightarrow B_0\longrightarrow0 .
 \]
 The left shifts are precisely the socle degrees plus two, by the top Koszul homology, and the number of generators is \(t+1\) by the rank equation. The Hilbert numerator has a double zero at \(1\), giving \(\sum d_a=t(e+1)\). Every \(d_a\le e\) since all elements of degree \(e\) lie in the ideal, and \(d_a\ge1\). Thus \(g_a=e+1-d_a\) are positive integers summing to \(e+1\). In degree \(e-l\) with \(l\ge1\) the deficiency of the binary level Hilbert function from \(e-l+1\) is \(\sum_a(g_a-l)_+\), since the top syzygies have not yet started. For any \(1\le l\le m\le D\), \(J_lF=M_{e-l}\) and the quotient by this output space has dimension \(l+1\), giving (2). Under the earlier normal form \(\max g_a\le i<m\). Conversely the deficiency first vanishes at \(l=j_*\); every earlier map then has source \(<e+2\) and no generic kernel by the one-row bound, while the plateau has the failures computed in §1. Duality handles later degrees. This also proves the full equality classification in even socle degree: absent an early noninjective map, all maps through the middle are injective and their duals surjective, so WLP holds; if an early map is noninjective the source cost forces \(h_i=e+2\).

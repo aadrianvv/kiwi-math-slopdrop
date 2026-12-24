@@ -46,7 +46,7 @@ If \(F\) is symmetric, its coefficient at every rearrangement of \(\lambda\) in 
 
 Fix a weight \(n\). Prove equality of pairings of two words differing by an adjacent swap \(p_a^*p_b^*\leftrightarrow p_b^*p_a^*\) by downward induction on \(b=\max(a,b)\), with equal sizes trivial. Suppose there are \(s\) parts of size \(m=a+b>b\) outside the marked pair. By the induction hypothesis these letters may be moved next to the pair without changing either pairing; leave the order of all other parts unchanged. Write \(u,v\) for the contexts after removing all \(m\)'s. Apply \(D_{a,b}\) to \(u(p_m^*)^{s+1}v\). This gives
 \[
- \sum_{j=0}^s u(p_m^*)^j[p_a^*,p_b^*](p_m^*)^{s-j}v.
+ \sum_{j=0}^s u(p_m^*)^j[p_a^*,p_b^*] (p_m^*)^{s-j}v.
 \]
 After sliding the surviving \(m\)'s to one fixed side of the bracket in each term, all the pairings agree by the higher-weight swaps. Their sum is zero, so each is zero in characteristic zero. This proves the desired adjacent swap. Since adjacent swaps generate arbitrary rearrangements, the coordinates of \(F\) in the type-I basis are constant on rearrangement classes. By the symmetric power-sum refinement, \(F\) is symmetric. The argument is degreewise; for weight \(n\) only the pairs \(a+b\le n\) are needed.
 

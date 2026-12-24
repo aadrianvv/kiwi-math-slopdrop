@@ -8,11 +8,11 @@
 
 Scale time by the arrival rate, so \(\lambda=1\) and write \(\rho=\mathbb EB\in(0,1)\) for the scaled service mean. Write \(G(u)=\mathbb E e^{-uB}\). Departures have intensity 1. For example a busy-cycle service tree has expected total customer count \(1/(1-\rho)\), since each service receives conditional Poisson offspring of mean its service length and future service marks are fresh. The expected busy length is \(\rho/(1-\rho)\) by summing the service means with the predictable event that a given service is reached. The preceding idle time has mean one. This proves the intensity by cycle occupation, including when the stationary number has infinite mean.
 
-One can exclude a possible atom at zero before using the simple-process notation. If \(\Pr(B=0)>0\), choose \(b>0\) with \(\Pr(B\ge b)>0\). A cycle has a positive chance that its initial service lasts at least \(b\), an arrival occurs during the first \(b\) time units, and the first waiting customer then has zero service. The initial and that second departure occur simultaneously; assign in each such cycle one such pair at its departure time. These designated pairs have strictly positive stationary intensity, by the finite mean cycle length. Consequently \(\mathbb E[D(0,t](D(0,t]-1)]\ge c t\) for all \(t>0\), contradicting the required value \(t^2\) for sufficiently small \(t\). Thus assume \(B>0\) almost surely.
+One can exclude a possible atom at zero before using the simple-process notation. If \(\Pr(B=0)>0\), choose \(b>0\) with \(\Pr(B\ge b)>0\). A cycle has a positive chance that its initial service lasts at least \(b\), an arrival occurs during the first \(b\) time units, and the first waiting customer then has zero service. The initial and that second departure occur simultaneously; assign in each such cycle one such pair at its departure time. These designated pairs have strictly positive stationary intensity, by the finite mean cycle length. Consequently \(\mathbb E[D(0,t] (D(0,t]-1)]\ge c t\) for all \(t>0\), contradicting the required value \(t^2\) for sufficiently small \(t\). Thus assume \(B>0\) almost surely.
 
 The departure-Palm law means observation immediately after a typical departure. Let \(\Pi(z)\) be its probability generating function for the number of customers left behind, and let \(U(s)=\mathbb E^0_D\sum_{j\ge1}e^{-sT_j}\) for subsequent departure epochs \(T_j\) relative to that departure at zero. The elementary factorial-count formula is
 \[
- \mathbb E[D(0,t](D(0,t]-1)]
+ \mathbb E[D(0,t] (D(0,t]-1)]
    =2\int_{(0,t]}(t-r)\,M(dr),
  \qquad M(dr)=\mathbb E_D^0\sum_{j\ge1}\mathbf1_{\{T_j\in dr\}} .
 \]

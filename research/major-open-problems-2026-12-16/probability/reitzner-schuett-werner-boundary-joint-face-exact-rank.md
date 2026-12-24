@@ -12,7 +12,7 @@ Let \(\Delta\) triangulate \(\partial P_n\) by starring an extra vertex in each 
 \]
 Indeed each coned \(j-1\)-face gives a new \(j\)-face, and precisely the \(F\) original supported facets are removed.
 
-For a polynomial \(A\) in the \(f\)-convention of boundary dimension \(r-1\), put \(H_r[A](x)=(1-x)^rA(x/(1-x))\). In differences of two realizations on the regular event, denote the changes in \(H_d[f_\Delta]\), \(H_{d-1}[W]\), \(H_d[f]\) by \(U,V,Z\), respectively. Then
+For a polynomial \(A\) in the \(f\)-convention of boundary dimension \(r-1\), put \(H_r[A] (x)=(1-x)^rA(x/(1-x))\). In differences of two realizations on the regular event, denote the changes in \(H_d[f_\Delta]\), \(H_{d-1}[W]\), \(H_d[f]\) by \(U,V,Z\), respectively. Then
 \[
  Z=U-xV,\qquad
  U(x)=x^dU(1/x),\quad V(x)=x^{d-1}V(1/x),\quad

@@ -13,7 +13,7 @@ Use the usual generalized face-fan polynomials $h_P,g_F$, with the face fan cons
 where the sum includes the empty face of dimension $-1$, with $g_\varnothing=1$. All terms are counted individually, including nested nonsimplex faces; there is no disjoint-penalty assumption. At $t=2$ every power of $t-1$ equals one and the number of summands is $s(P)$ (replace the whole body by the empty face). The recursion and antipodal trace therefore give
 \[
  s(P)=h_P(2)-\sum_{F\subsetneq P}(g_F(2)-1),\qquad
- \Delta_i=[t^i](h_P-(1+t)^d)=2\dim IH_i(P)^-\ge0 ,
+ \Delta_i=[t^i] (h_P-(1+t)^d)=2\dim IH_i(P)^-\ge0 ,
 \]
 where proper faces include the empty face with $g=1$, the superscript is the negative eigenspace of central inversion, and $\Delta_i=\Delta_{d-i}$, $\Delta_1=f_0(P)-2d=2r$. See [A'Campo-Neuen, Proposition 4.1 and Theorem 4.2](https://arxiv.org/pdf/math/0301303#page=9), replacing her degree 2 by 1. The cost terms vanish on simplices. For all faces, $g_i(F)$ are nonnegative integers, vanish beyond half the face dimension, obey the upper bound $g_i(F)\le\binom{f_0(F)-\dim F+i-2}{i}$ for $i\ge1$ in range, and once zero remain zero. See [Braden, Theorems 1.2–1.4, including Kalai's no-resurrection theorem](https://arxiv.org/pdf/math/0511488#page=5); these hold for real polytopes, not just rational ones.
 

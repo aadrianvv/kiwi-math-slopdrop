@@ -45,7 +45,7 @@ For the remaining inequality choose any support pair with \(t>0\), use coordinat
 
 The secant slope \(q=(f(b)-f(a))/(b-a)\) lies between those derivatives. The convex function \(f(s)-qs\) attains its global minimum on the horizontal projection at some \(s_0\in[a,b]\): the subdifferential brackets \(q\) there, including either endpoint. Consequently the line parallel to the chord from \((a,-f(a))\) to \((b,-f(b))\) and touching \((s_0,-f(s_0))\) supports \(K\). Both chord endpoints have the same perpendicular depth below it, at most
 \[
- [f'_-(b)-f'_+(a)](b-a)\le d/J^2\le\varepsilon.
+ [f'_-(b)-f'_+(a)] (b-a)\le d/J^2\le\varepsilon.
 \]
 Indeed the vertical gap is this difference of \(f(s)-qs\), and the perpendicular gap is no greater. This chord has length at least \(t/(2J)\). Since \(J^2\le4(1+d/\varepsilon)\), this gives \(W_K(\varepsilon)^2\ge \varepsilon t^2/[16(\varepsilon+d)]\). Taking the maximum proves (2). In particular \(W_K(\varepsilon)^2\ge \varepsilon D/128\).
 

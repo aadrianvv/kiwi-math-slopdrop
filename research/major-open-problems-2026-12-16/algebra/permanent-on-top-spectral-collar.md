@@ -10,7 +10,7 @@ Write Π(A) as the right/left regular convolution over the symmetric group, with
 
 Use unoriented polymers: a transposition e has operator activity X_e=q_e U_e and scalar activity b_e=q_e, where q_e=W_e². An unoriented simple cycle c of length m≥3 has X_c=w_c U_c+conj(w_c)U_c^*, with scalar b_c=2 Re(w_c), and write q_c=|w_c|=∏_{e∈c}W_e. Choose s_e=q_e and s_c=2q_c respectively. X_c is Hermitian with norm at most s_c and |b_c|≤s_c. Zero-weight polymers can be discarded. For a vertex set U let H_U(t), 0≤t≤1, be the hard-core partition operator summing products over vertex-disjoint families of polymers inside U, using activity
 `T_c(t)=(1−t)b_c I+t X_c.`
-Then H_[n](0)=per(A)I, H_[n](1)=Π(A). The derivative is the exact identity
+Then H_[n] (0)=per(A)I, H_[n] (1)=Π(A). The derivative is the exact identity
 `−H_U'(t)=Σ_{c⊆U} (b_c I−X_c) H_{U\V(c)}(t),`
 because the differentiated polymer is disjoint from all others in that term. Every product displayed in this identity is of commuting Hermitian factors.
 

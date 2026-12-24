@@ -210,7 +210,7 @@ $$
 $$
 Then the ratio
 $$
-       \frac{[x^{I_1}z^{I_2}y^{I_3}](1+x)^U(1+z)^V N_0^g}
+       \frac{[x^{I_1}z^{I_2}y^{I_3}] (1+x)^U(1+z)^V N_0^g}
             {[x^{I_1}z^{I_2}y^{I_3}]L_0^n}
 $$
 is a polynomial in $D$ of degree exactly $v$, with leading coefficient

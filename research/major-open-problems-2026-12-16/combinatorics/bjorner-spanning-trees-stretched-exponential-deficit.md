@@ -21,7 +21,7 @@ Write \(m=N\pi=\operatorname{rank}K>0\) for the deterministic set size. Take any
 By a union bound \(\mathbb P(\mathcal X\cap F=\varnothing)\ge1-l\pi\). The kernel conditioned on exclusion is
 \[
  K^- = K[C_F,C_F]+D_-,\qquad
- D_-=K[C_F,F](I-K[F,F])^{-1}K[F,C_F].
+ D_-=K[C_F,F] (I-K[F,F])^{-1}K[F,C_F].
 \]
 This follows by applying the Schur inclusion formula to the complementary DPP with kernel \(I-K\) and taking complements again (the complementary inclusion identity follows immediately from inclusion–exclusion). The matrix \(I-K[F,F]\) is invertible because \(\|K[F,F]\|\le l\pi<1/2\) for small \(\pi\). The kernel \(K^-\) is a positive contraction by the Schur complement of \(I-K\), and it is a projection because its induced set has constant size \(m\), so \(\operatorname{tr}(K^--(K^-)^2)=0\). Positivity and the original diagonal give \(|K_{ij}|\le\pi\), hence
 \[
@@ -29,7 +29,7 @@ This follows by applying the Schur inclusion formula to the complementary DPP wi
  \operatorname{tr}D_-=l\pi,\qquad
  \|\operatorname{diag}D_-\|_2\le\sqrt2\,l\pi^{3/2}.
 \]
-For the trace, use \(K[F,C_F]K[C_F,F]=K[F,F](I-K[F,F])\); the last bound follows by multiplying the maximum diagonal by the trace.
+For the trace, use \(K[F,C_F]K[C_F,F]=K[F,F] (I-K[F,F])\); the last bound follows by multiplying the maximum diagonal by the trace.
 
 The conditional variance of \(\sum_{C_F} u_i1_{\{i\in\mathcal X\}}\) is at least \(c\pi\sigma_F^2/2\). To see this, extend \(u\) by zero on \(F\) and compare the original and exclusion variance formulas. Write \(W=\operatorname{diag}(u)\), \(K_0=K[C_F,C_F]\), and \(d_0=\operatorname{tr}(W^2D_-)\). The two new mixed traces and the new square trace in \(\operatorname{tr}(W(K_0+D_-)W(K_0+D_-))\) are each nonnegative and at most \(d_0\), by positivity and \(K_0,D_-\le I\). The first variance trace increases by \(d_0\), so the loss is at most \(2d_0\le4l\pi^2\sigma_F^2=o(\pi\sigma_F^2)\) uniformly up to \(L\). The fourth-cumulant bound of the baseline for \(K^-\), whose diagonal is at most \(2\pi\), gives centered fourth moment \(O(\pi\sigma_F^4)\) (its proof only needs this diagonal upper bound). Consequently the exclusion-conditional centered positive-part expectation is at least \(b\pi\sigma_F\) for some \(b>0\) depending only on \(c\), by \(L^1,L^2,L^4\) interpolation.
 

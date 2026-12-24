@@ -19,7 +19,7 @@ The domain consists of degree-$i$ polynomials which change sign under $x_v\leftr
 \[
  \begin{split}
  s(P)&=H(2)-\sum_{F\in\mathcal F}(g_F(2)-1),\\
- \Delta_i&=[t^i](H(t)-(1+t)^d)\ \ge 2R_i\qquad(1\le i\le m),\\
+ \Delta_i&=[t^i] (H(t)-(1+t)^d)\ \ge 2R_i\qquad(1\le i\le m),\\
  \Delta_i&\ge0\quad\text{for all }i,\quad
  \Delta_1=f_0(P)-2d,\quad \dim (D_F)_i=g_i(F)\ \ (0\le i\le m).
  \end{split}

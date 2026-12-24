@@ -40,11 +40,11 @@ The polynomial extension sets in §4 are the hyperbolic-primitive sets studied b
 
 Let \(T\in\mathcal B_n\). For real \(x_i\), set \(p(z)=\prod_{i=1}^n(z-x_i)\). The roots of \(Tp\) have the same sum and, by convexity of the square under majorization, at least the same sum of squares. Thus
 \[
- [z^{n-2}](Tp-p)\le0 .
+ [z^{n-2}] (Tp-p)\le0 .
 \]
 The expression on the left is multi-affine in \(x_1,\ldots,x_n\). A real affine function on the whole real line bounded above is constant; freezing all but one variable at a time gives
 \[
- [z^{n-2}](Tp-p)=-c\quad(c\ge0)
+ [z^{n-2}] (Tp-p)=-c\quad(c\ge0)
  \qquad\text{for every }p\in\mathcal H_n.
  \tag{2}
 \]

@@ -133,8 +133,8 @@ Indeed the two summed expectations before division by $u_N$ are coefficients of 
 Write $q_j=E[g(T)\mathbf1_{\{|T|=j\}}]$ and $Q(z)=\sum q_j z^j$. The $q_j$ form a probability law. For every fixed $\delta>0$,
 $$ \sum_{j>\delta N} q_j\le\sqrt{v_g\Pr(|T|>\delta N)}=o(1). \tag{9}$$
 Counting ordered pairs of distinct marked branches in $F^2$ gives the lower bound
-$$ u_N\mathbb E F^2\ \ge\ 2[z^N](1-z)^{-3/2} Q(z)^2 .$$
-For $t_j=[z^j](1-z)^{-3/2}\sim 2\sqrt{j/\pi}$, restrict both branch sizes to at most $\delta N$, use (9) and the minimum $t_{\lfloor(1-2\delta)N\rfloor}$, then let $\delta\downarrow0$. This gives $\liminf_N \mathbb E F^2/N\ge4$.
+$$ u_N\mathbb E F^2\ \ge\ 2[z^N] (1-z)^{-3/2} Q(z)^2 .$$
+For $t_j=[z^j] (1-z)^{-3/2}\sim 2\sqrt{j/\pi}$, restrict both branch sizes to at most $\delta N$, use (9) and the minimum $t_{\lfloor(1-2\delta)N\rfloor}$, then let $\delta\downarrow0$. This gives $\liminf_N \mathbb E F^2/N\ge4$.
 
 We bound the fixed-position means sharply enough to leave strictly positive within-position variance. With $b=N-a$ and $h_{p q}=[x^p y^q]H^2$ (zero for negative indices), one marked branch gives
 $$ \frac{\mathbb E_a F}{\sqrt N}

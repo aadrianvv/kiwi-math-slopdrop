@@ -211,7 +211,7 @@ Along the unit-speed shortest arc \(\gamma\) from \(u\) to \(v\) of length \(\be
 \[
  \phi(v)-v\cdot X_\phi(u)
    =\int_0^\beta\sin(\beta-a)
-       [\nabla_S^2\phi(\dot\gamma,\dot\gamma)+\phi](\gamma(a))\,da. \tag{13}
+       [\nabla_S^2\phi(\dot\gamma,\dot\gamma)+\phi] (\gamma(a))\,da. \tag{13}
 \]
 Applying this with \(u,v\) interchanged to \(h_t\) gives
 \[

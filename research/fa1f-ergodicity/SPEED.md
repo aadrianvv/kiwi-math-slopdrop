@@ -67,7 +67,7 @@ $$
 $$
 Indeed Jensen on $A$ gives the symmetrized Bernoulli relative entropy between $b/a$ and $q$, times $a$, and use $(x-y)\log(x/y)\ge2(x-y)^2/(x+y)$ on its first term. Here and below zero conditioning masses contribute zero. For $i=1$ we have the stronger centered version
 $$
-                (b-ma)^2\le C [I_1(\infty)-I_*](b+ma).             \tag{S7}
+                (b-ma)^2\le C [I_1(\infty)-I_*] (b+ma).             \tag{S7}
 $$
 In Jensen's difference for the symmetrized entropy keep just the convex term $D(\cdot\|q)$; its Jensen difference is the average of $D(\cdot\|m)$. Restrict to $A$ and use $D(x\|m)\ge(\sqrt{x}-\sqrt m)^2$ for the Bernoulli relative entropy.
 

@@ -4,7 +4,7 @@ Checked preparation, 19 December 2026. A companion to the compact quadratic-inte
 
 Let \(D_n=\binom n2,\ c_{n,k}=[z^k]I_n(z)\) in Stanley's rooted-forest convention, \(r=D_n-k\), and
 \[
- B_{n,r}=[t^r](1+t+\cdots+t^{n-1})^n,\qquad
+ B_{n,r}=[t^r] (1+t+\cdots+t^{n-1})^n,\qquad
  A_{n,r}=\binom{n+r-1}{n-1}.
 \]
 Thus \(B_{n,r}\) and \(A_{n,r}\) count bounded and unrestricted weak compositions. For \(r=0,\ldots,n-1\) the coefficient equals \(A_{n,r}\) exactly. Along every sequence \(0\le r=o(n^2)\),

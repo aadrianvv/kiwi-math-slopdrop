@@ -1,6 +1,6 @@
 # S0004: bridge and endpoint verification evidence
 
-The complete [105-module source, object and evidence manifest](S0004-FULL-CLOSURE.json) and [eight-theorem scope audit](S0004-FULL-STRICT.log) accompany the [exact ranked theorem](../../S0004-SCOPE.md). These are local strict Lean checks on the pinned Kiwi release, not a GitHub Actions run.
+The complete [105-module source, object and evidence manifest](S0004-FULL-CLOSURE.json) and [eight-theorem scope audit](../../replays/s0004-endpoint-audit.log) accompany the [exact ranked theorem](../../S0004-SCOPE.md). These are local strict Lean checks on the pinned Kiwi release, not a GitHub Actions run.
 
 ## Independent combined import and axiom query
 

@@ -137,7 +137,7 @@ We first identify the correct closure of (1). For every $T\ge0$ the same supremu
 
 To prove this, write $h=\mathcal U_T w$, so $w=\mathcal U_T h$. Convolve $w$ with a nonnegative smooth approximate identity $\psi$ of mass one supported compactly in $(0,\infty)$. Then $w_\psi=w*\psi$ is supported a positive distance to the right of zero, and $\mathcal U_T w_\psi$ is $h$ convolved with the reflection of $\psi$, hence bounded by one. The function $w_\psi$ is smooth with bounded derivatives since its multiplier on $\widehat h(-v)$ is Schwartz. For fixed $\psi$, multiply $w_\psi(y)$ by $\chi(y/K)$, $K\to\infty$, with $\chi$ smooth compactly supported, $0\le\chi\le1$, equal to one near zero. We claim
 $$
- \left\|\mathcal U_T[\chi(\cdot/K)w_\psi](x)
+ \left\|\mathcal U_T[\chi(\cdot/K)w_\psi] (x)
  -\chi(-x/K)(\mathcal U_T w_\psi)(x)\right\|_\infty
  =O_{\psi,T,\chi}(K^{-1}) .
  \tag{11}
@@ -162,16 +162,16 @@ $$
 
 We record a common realization used both here and later. For a real integrable weight $w$ supported in $[0,\infty)$, continuous and zero at zero with $\widehat w$ integrable, use $G,H$ from (M15) and set
 $$
- f[w](t)=(-1)^{n+1}\frac{M}{\lambda}\int w(y)H(t+y/\lambda)\,dy,
+ f[w] (t)=(-1)^{n+1}\frac{M}{\lambda}\int w(y)H(t+y/\lambda)\,dy,
  \quad
- g[w](t)=\frac{M}{\lambda}\int w(y)G(t+y/\lambda)\,dy .
+ g[w] (t)=\frac{M}{\lambda}\int w(y)G(t+y/\lambda)\,dy .
 $$
 As in (B17), $f[w]^{(n)}=g[w]$ and, for $t\ge0$,
 $$
  \begin{aligned}
- g[w](t)&=\frac M{2\pi}\int e^{iv\lambda t}
+ g[w] (t)&=\frac M{2\pi}\int e^{iv\lambda t}
                   \frac{\widehat w(-v)}{p(i\lambda v)}\,dv,\\
- f[w](t)&=(-1)^{n+1}\frac M{2\pi}\int e^{iv\lambda t}
+ f[w] (t)&=(-1)^{n+1}\frac M{2\pi}\int e^{iv\lambda t}
                   \frac{(i\lambda v)^n\widehat w(-v)}{p(i\lambda v)}\,dv .
  \end{aligned}
  \tag{13}
@@ -180,8 +180,8 @@ The missing constant from the transform of $H$ contributes zero by $w(-\lambda t
 
 For fixed $w$ in (1), dominated convergence on the Fourier side when $N\to T$ gives, uniformly on $t\ge0$,
 $$
- f[w](t)=o(1),\qquad
- g[w](t)=(\mathcal U_T w)(\lambda t-d)+o(1).
+ f[w] (t)=o(1),\qquad
+ g[w] (t)=(\mathcal U_T w)(\lambda t-d)+o(1).
 $$
 The two multipliers before $\widehat w(-v)$ in (13) have modulus at most one. Thus the shifted weak limit is exactly $\mathcal U_T w$, since $d\to\infty$. The preceding argument now gives $A_n(1)\to-\int_0^\infty e^{-y}w(y)\,dy$. By (7) and normalization this proves the matching lower bound in (12).
 

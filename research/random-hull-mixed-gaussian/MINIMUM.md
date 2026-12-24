@@ -1,6 +1,6 @@
 # The sharp minimum wet part for log-concave laws
 
-Research manuscript. The wet-part bound is independent of the fluctuation arguments and strengthens the elementary growth estimate in [the fluctuation proof](PROOF.md).
+Research manuscript. The wet-part bound is independent of the fluctuation arguments and strengthens the elementary growth estimate in [the fluctuation proof](LOG-CONCAVE.md).
 
 ## 1. Statement and prior boundary
 
@@ -108,4 +108,4 @@ $$
  w(t)\lesssim_d t^2 L^{d-1}+t\left(\int_0^{2L}\frac{da}{1+a}\right)^{d-1}
  \lesssim_d t(\log L)^{d-1}.
 $$
-Together with (1) this proves sharpness. In view of [the fluctuation proof](PROOF.md) the same minimum-order conclusion holds for the individual face variances and the variance of the scaled missing probability, in both sampling models. Those variance deductions depend on that companion, not on a general implication from first moments.
+Together with (1) this proves sharpness. In view of [the fluctuation proof](LOG-CONCAVE.md) the same minimum-order conclusion holds for the individual face variances and the variance of the scaled missing probability, in both sampling models. Those variance deductions depend on that companion, not on a general implication from first moments.

@@ -11,7 +11,7 @@ Suppose dim A_m=N in its apolar algebra, and suppose Φ factors through a curvil
 Use the normalized coordinates and [the septic proof](lefschetz-punctual.md) with D=K[t]/(t^N), f=t^k+O(t^{k+1}), e instead of 7 and m instead of 3. Write E_j⊂D for degree-j evaluations. Their first m+1 dimensions are binom(j+2,2) by injectivity, and E_j=D for j≥m. Every weight is Φ(g)=[t^{N−1}]ω(t)g(1,t,f(t)) with ω a unit, by perfect pairing and the dimension hypothesis in degree m. Thus the socle is nonzero; all symmetric pairings in degrees m≤j≤e/2 are perfect for unit linear evaluation, since both complementary spaces equal D. In fact dim A_j=min(binom(j+2,2),N,binom(e−j+2,2)) by perfect pairing. For j=0 pure powers suffice.
 
 Let 1≤j<m, r=binom(j+2,2), p=e−2j, and B_j={a₀<…<a_{r−1}} be the pivot orders in E_j. The Laurent test L_λ=X+bλ^(−1)Y+cλ^(−k)Z, scaling entries by λ^{N−1−a_i−a_l}, gives limiting matrix ω(0) times
-    M_{il}=[t^{N−1−a_i−a_l}](1+bt+ct^k)^p.
+    M_{il}=[t^{N−1−a_i−a_l}] (1+bt+ct^k)^p.
 Invertibility for *some* b,c (possibly depending on j) implies that the true determinant is nonzero. The product of these finitely many nonzero polynomials proves SLP as in the septic proof.
 
 No unknown valuation list need be computed. The following inclusions hold:

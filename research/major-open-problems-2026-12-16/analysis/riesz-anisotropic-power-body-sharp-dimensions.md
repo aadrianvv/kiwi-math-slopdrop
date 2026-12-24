@@ -21,7 +21,7 @@ It has \(L^1\) norm \(O(\delta_\ell^\alpha)\), shared by all derivatives. For \(
 
 For \(0<\delta\ll1\), let \(M_\delta\) be the positive maximal operator over centered thick spherical means on \(\mathbb R^N\), of radii \(r>0\) and relative thickness \(C\delta\). The absolute convolution of the dilated derivative kernel from a single rim piece is bounded by
 \[
- C\delta_\ell^\alpha M_x[M_{\delta_\ell}h](x,y)
+ C\delta_\ell^\alpha M_x[M_{\delta_\ell}h] (x,y)
 \]
 uniformly in the dilation, since the horizontal interval is centered and one can take the supremum over the shell radii before horizontally averaging. Here \(h\) is a relevant \(R_j\) of the input, and \(M_x\) is the one-dimensional centered maximal operator.
 

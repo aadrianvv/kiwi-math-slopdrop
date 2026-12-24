@@ -36,7 +36,7 @@ $$
 $$
 where $\mathcal A$ ranges over subcollections of the five sets. Indeed substitute $z/(1-z)$ in the face enumerator by cardinality and multiply by $(1-z)^d$. Up to degree $k$, the sum is $1-z^k-2z^3+z^4$: the first two forbidden sets have size greater than $k$, a union of $C$ with either triple has size greater than $k$, and the two triples have union of size four. For $k=3$ the last displayed monomial contributes nothing. Therefore
 $$
- g_k=[z^k](1-z)h(\Delta,z)
+ g_k=[z^k] (1-z)h(\Delta,z)
      =(k+1)-1-2(k-2)+(k-3)=1.
 $$
 
