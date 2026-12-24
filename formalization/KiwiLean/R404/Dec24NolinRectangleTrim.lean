@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec24OrdinaryRectBlocking
+import KiwiLean.R404.TriangularAttachmentCrossing
 /-! Nolin (2008), §2.1: on the two end sides the sites of a
 crossing need not have the requested color; all remaining vertices lie
 strictly between all four sides. Remove the two endpoint vertices, then
@@ -45,7 +46,7 @@ theorem strip_trim {n:ℕ} (hn:1≤n) :
 /-- Only need Nolin's (3.4) crossing estimate for the untranslated
 color convention at the fixed translate (-1,-1), up to dR. -/
 theorem strips_from_relaxed {p:ℝ→Set.Icc (0:ℝ) 1} {d q:ℝ} (dp:0<d)
-    (rsw:∀ᶠ R:ℝ in atTop,∀ m:ℕ,1≤m→(m:ℝ)≤d*R →
+    (rsw:∀ᶠ R:ℝ in atTop,∀ m:ℕ,3≤m→(m:ℝ)≤d*R →
       q≤(siteLaw (unitInterval.symm (p R))).real (relaxedHorizontal (-1) (-1) (803*m) m)) :
     ∀ᶠ R:ℝ in atTop, ∀ n:ℕ,1≤n→(n:ℝ)≤(d/2)*R →
       q≤(siteLaw (unitInterval.symm (p R))).real (horizontalRect 0 0 (803*n) n) := by

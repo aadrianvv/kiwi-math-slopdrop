@@ -29,6 +29,7 @@ theorem envelope_disk {n:ℕ}(big:4≤n) : axialFour n ≤ Clock.weight (diskExi
   apply measureReal_mono
   rintro ω ⟨A,_⟩
   exact alternating_mono (axial_in_disk big) ⟨A⟩
+  exact measure_ne_top _ _
 theorem axial_upper {c:ℝ} (H:Sharp (fun R=>Clock.weight (diskExit R)) c) :
     ∃ C:ℝ,0<C ∧ ∀ n:ℕ,axialFour n*(n:ℝ)^(5/4:ℝ)≤C := by
   have h:=H.dilate (b:=(1/4:ℝ)) (by norm_num)

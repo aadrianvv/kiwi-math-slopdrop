@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec24OrdinaryRoundArms
+import KiwiLean.R404.TriangularShortcutSixWindow
 /-! Ordinary physical six-arm bound at fixed radii, in exactly the order
 of quantifiers available in Camia–Newman (2007), Lemma 6.1, proof (11),
 and its near-critical extension in Camia–Joosten–Meester (2010), discussion

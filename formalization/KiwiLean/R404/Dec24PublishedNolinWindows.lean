@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec24NolinRoundAdapters
+import KiwiLean.R404.Dec24NolinCyclicSignature
 import KiwiLean.R404.Dec24NolinRectangleTrim
 import KiwiLean.R404.Dec24OrdinaryShortcutBudget
 /-! Full finite-box/arm input reconciler for R404. The only Nolin priors
@@ -22,14 +23,14 @@ structure PublishedNolin (ε:ℝ) (K q g η:ℝ) : Prop where
   positive_q : 0<q
   positive_g : 0<g
   near : 0<η
-  /-- (3.4), specializing the homogeneous closed colour in one translate. -/
-  rsw : ∀ p:Bias,∀ n:ℕ,1≤n→embeddedWindow p (nolinLength ε) n →
-     q≤(siteLaw (unitInterval.symm p)).real (relaxedHorizontal (-1) (-1) (803*n) n)
-  /-- (6.1), at the finitely many cyclic words; strong-event/weak-event
-  formulation deals separately with location of the first arm. -/
-  comp : ∀ p:Bias,∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow p (nolinLength ε) t →
-    ∀ s:WordSet,(siteLaw p).real (wordEvent c r t s.val) ≤
-      K * (siteLaw KiwiLean.R398.Arm.critical).real (relaxedGroup c r t s.val)
+  /-- (3.4), specializing the homogeneous closed colour in one translate, at heights n≥3 to exclude degenerate strips with no interior row. -/
+  rsw : ∀ p:Bias,∀ color:Bool,∀ n:ℕ,3≤n→embeddedWindow p (nolinLength ε) n →
+     q≤(siteLaw (if color then p else unitInterval.symm p)).real (relaxedHorizontal (-1) (-1) (803*n) n)
+  /-- Exact (6.1) comparison for the *same* ordinary cyclic event at both parameters,
+  with either convention for sharing the uncolored endpoints. -/
+  comp : ∃ free:Bool,∀ p:Bias,∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow p (nolinLength ε) t →
+    ∀ s:WordSet,(siteLaw p).real (cyclicArmEvent free c r t s.val) ≤
+      K * (siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free c r t s.val)
   /-- Lower bound (7.13); relaxing the terminal marker disjointness
   in `axialFour` only increases the right-hand side. -/
   product : ∀ p:Bias, (p:ℝ)≠1/2 → |(p:ℝ)-1/2|<η →
@@ -46,20 +47,36 @@ theorem shortcut_inputs_of_published {p:ℝ→Bias}{c K q g η ε C β Λ:ℝ}(q
     filter_upwards [scale,limit.eventually_lt_const qprior.near] with R bd small diff
     exact qprior.product _ diff (bd.trans_lt small)
   obtain ⟨d,dp,len⟩ := characteristic_window sharp lp qprior.positive_g scale prod
-  have compare:WindowComparison p (nolinLength ε) K:=Eventually.of_forall (fun R=>qprior.comp _)
+  obtain ⟨free,comparison⟩:=qprior.comp
+  have compare:WindowComparison p (nolinLength ε) K:=Eventually.of_forall
+    (fun R c r t lo room win s=>strong_weak_of_cyclic qprior.positive_K (comparison (p R) c r t lo room win s))
   obtain ⟨B,bpos,arm⟩:=round_of_nolin_words dp qprior.positive_K cp bp len compare crit
-  have rsw:∀ᶠ R:ℝ in atTop, ∀ n:ℕ,1≤n→(n:ℝ)≤d*R →
+  have rsw:∀ᶠ R:ℝ in atTop, ∀ n:ℕ,3≤n→(n:ℝ)≤d*R →
      q≤(siteLaw (unitInterval.symm (p R))).real (relaxedHorizontal (-1) (-1) (803*n) n):=by
     filter_upwards [len] with R length n nn nh
-    exact qprior.rsw _ _ nn (length.imp id (fun h=>nh.trans h))
+    exact qprior.rsw _ false _ nn (length.imp id (fun h=>nh.trans h))
   exact published_shortcuts p dp bpos bp (half_pos dp) qprior.positive_q arm (strips_from_relaxed dp rsw)
+
+theorem bounded_parameter {ι : Type*}
+    {z : ι → PhysicalPlane} {o : ι} {lam : ℝ} (f : NearCriticalMultipointPath z o lam) :
+    ∀ᶠ R : ℝ in atTop, |(f.p R:ℝ)-1/2| ≤(|lam|+1)*R^(-(3/4:ℝ)) := by
+  have h := (Metric.tendsto_nhds.mp f.parameter_limit) 1 one_pos
+  filter_upwards [h,f.parameter_eq,eventually_gt_atTop (0:ℝ)] with R hR he R0
+  have h' : |f.parameter R-lam|<1 := by simpa only [Real.dist_eq] using hR
+  have absP : |f.parameter R| ≤|lam|+1 := by
+    calc
+      _ = |(f.parameter R-lam)+lam| := by rw [sub_add_cancel]
+      _ ≤ |f.parameter R-lam|+|lam| := abs_add_le _ _
+      _ ≤ _ := by linarith only [h']
+  rw [he,add_sub_cancel_left,abs_mul,abs_of_nonneg (Real.rpow_nonneg R0.le _)]
+  exact mul_le_mul_of_nonneg_right absP (Real.rpow_nonneg R0.le _)
 
 theorem multipoint_shortcut_inputs {ι:Type*} {z:ι→PhysicalPlane}{o:ι}{lam c K q g η ε C β:ℝ}
     (f:NearCriticalMultipointPath z o lam)(qprior:PublishedNolin ε K q g η)(cp:0≤C)(bp:0<β)
     (crit:CriticalSix C β)(sharp:Sharp (fun R=>Clock.weight (diskExit R)) c) :
     ∃ b B,0<b ∧ b≤1 ∧ 0≤B ∧ ShortcutUnitPublishedInputs f.p b B β :=
   shortcut_inputs_of_published qprior (by positivity : 0<|lam|+1) cp bp crit sharp
-    (NearCriticalMultipointPath.eventually_bounded_parameter f)
+    (bounded_parameter f)
 #print axioms shortcut_inputs_of_published
 #print axioms multipoint_shortcut_inputs
 end KiwiLean.R404.Triangular.OrdinaryArms

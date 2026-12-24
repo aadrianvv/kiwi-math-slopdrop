@@ -1,4 +1,6 @@
-import KiwiLean.R404.TriangularRectRSWPorts
+import KiwiLean.R404.Dec23StripCircuitCore
+import KiwiLean.R404.Dec23ReflectedCircuits
+import KiwiLean.R404.TriangularShortcutUniformCap
 /-! Blocking from the ordinary near-critical rectangle estimate, Nolin
 (2008), §3.2, (3.4), with k=803. We require this elementary external
 RSW lower bound only on n≤L(p), not on scales above L(p). Actual

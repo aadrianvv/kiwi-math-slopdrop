@@ -1,4 +1,5 @@
-import KiwiLean.R404.TriangularShortcutSixWindow
+import KiwiLean.R404.TriangularEuclideanShortcut
+import KiwiLean.R404.TriangularShortcutAnnularTests
 /-! Unordered polychromatic six arms, with *no alternating-order hypothesis*.
 Camia–Newman (2007), Lemma 6.1 and (11), use six disjoint monochromatic
 crossings of a round annulus, not all of the same colour. An arm below has
@@ -26,8 +27,11 @@ theorem clip {d:Site→ℝ}{u v e:ℝ} (step:∀ x y,adjacent x y→d y≤d x+e)
   have uy:u<d y:=by linarith only [bv,step y b yb,room]
   rcases pre.symm.stay_or_first_exit (D:={z|u<d z}) uy with stay|⟨x,a,arm,xa,am,ao⟩
   · exact (not_lt_of_ge small (Walk.target_mem stay).2).elim
-  exact ⟨a,x,y,b,am.1,bW,le_of_not_gt ao,bv,adjacent_symm xa,yb,
-    arm.symm.mono (fun _ hz=>⟨hz.1.1,hz.2,hz.1.2⟩)⟩
+  have bounded : Walk (V ∩ {z|u<d z ∧ d z<v}) x y := by
+    apply arm.symm.mono
+    rintro z ⟨⟨c,hi⟩,lo⟩
+    exact ⟨c,lo,hi⟩
+  exact ⟨a,x,y,b,am.1,bW,le_of_not_gt ao,bv,adjacent_symm xa,yb,bounded⟩
 
 def mixedRound (R:ℝ) (z:PhysicalPlane) (u v:ℝ) : Set Config :=
   {ω| ∃ (colors:Six→Bool) (V:Six→Set Site),

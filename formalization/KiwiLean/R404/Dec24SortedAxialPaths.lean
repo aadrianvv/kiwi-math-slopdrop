@@ -14,6 +14,11 @@ def rimIndex (c:Site)(t:ℕ)(v:Site) : ℤ :=
   let x:=v.1-c.1; let y:=v.2-c.2; let T:ℤ:=t
   if y= -T then x+T else if x=T then 2*T+(y+T)
     else if y=T then 4*T+(T-x) else 6*T+(T-y)
+/-- The outer edge of each crossing meets the half-integer rhombus.
+The doubled midpoint retains the order even when two arms use the same
+uncolored outer endpoint. The triangular basis has positive orientation. -/
+def landingIndex (c:Site)(t:ℕ)(v b:Site) : ℤ :=
+  rimIndex (c+c) (2*t-1) (v+b)
 def axialInterior (c:Site)(r t:ℕ) : Set Site := {z|r<latticeDist c z ∧ latticeDist c z<t}
 structure AxialPath (c:Site)(r t:ℕ)(V:Set Site) where
   enter : Site
@@ -33,7 +38,7 @@ colour of enter or leave. Only the sites strictly between the two
 rims are required to be colored. -/
 def wordEvent (c:Site)(r t:ℕ)(word:Fin 6→Bool) : Set Config :=
  {ω| ∃ (V:Fin 6→Set Site)(P:∀ i,AxialPath c r t (V i)), Pairwise (Disjoint on V) ∧
-   Monotone (fun i=>rimIndex c t (P i).leave) ∧
+   Monotone (fun i=>landingIndex c t (P i).last (P i).leave) ∧
    ∀ i z, z∈V i ∩ axialInterior c r t → ω z=word i}
 /-- At criticality only an upper envelope is needed: forget the outer
 order and require disjointness only strictly inside. Thus cyclic shifts
@@ -86,7 +91,7 @@ theorem round_to_words {R u v:ℝ} (rp:0<R) (c:Site) {r t:ℕ}(gap:r+1<t)
     · have h:=(scaledEquilateral_latticeDist_comparison rp c b).2
       exact_mod_cast (show (t:ℝ)≤latticeDist c b by nlinarith only [h,outer,mul_le_mul_of_nonneg_left high' rp.le])
   let P:=fun i=>Classical.choice (A i)
-  let key:=fun i:Fin 6=>rimIndex c t (P (sixTo i)).leave
+  let key:=fun i:Fin 6=>landingIndex c t (P (sixTo i)).last (P (sixTo i)).leave
   let e:Fin 6≃Six := (Tuple.sort key).trans sixTo
   let word:=fun i=>colors (e i)
   have both:polyWord word := ⟨by obtain ⟨i,ok⟩:=ct; exact ⟨e.symm i,by simpa [word] using ok⟩,

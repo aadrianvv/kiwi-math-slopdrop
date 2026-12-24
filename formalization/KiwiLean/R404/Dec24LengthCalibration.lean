@@ -11,16 +11,21 @@ abbrev Bias := Set.Icc (0:ℝ) 1
 def embeddedWindow (p:Bias)(L:Bias→ℕ)(v:ℝ) : Prop :=
   (p:ℝ)=1/2 ∨ v≤(L p:ℝ)
 
-theorem characteristic_window {p:ℝ→Bias}{L:Bias→ℕ}{c Λ g:ℝ}
-    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g)
-    (near:∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ)))
-    (prod:∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2|*(L (p R):ℝ)^2*axialFour (L (p R))) :
-    ∃ d:ℝ,0<d ∧ ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R) := by
+/-- The window radius depends on the compact near-critical parameter bound,
+not on a chosen cofinal path. This quantifier order matters for multipoint
+scales: every member of an arbitrary family uses the same blocking cost. -/
+theorem characteristic_uniform {L:Bias→ℕ}{c Λ g:ℝ}
+    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g) :
+    ∃ d:ℝ,0<d ∧ ∀ (p:ℝ→Bias),
+    (∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ))) →
+    (∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2|*(L (p R):ℝ)^2*axialFour (L (p R))) →
+    ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R) := by
   obtain ⟨U,up,Ubd⟩:=axial_upper sharp
   have lu:0<Λ*U:=mul_pos lp up
   let d:ℝ:=(g/(Λ*U))^(3/4:ℝ)⁻¹
   have dp:0<d:=Real.rpow_pos_of_pos (div_pos gp lu) _
   refine ⟨d,dp,?_⟩
+  intro p near prod
   filter_upwards [near,prod,eventually_gt_atTop (0:ℝ)] with R atR lower rp
   by_cases pc:(p R:ℝ)=1/2
   · exact Or.inl pc
@@ -47,5 +52,13 @@ theorem characteristic_window {p:ℝ→Bias}{L:Bias→ℕ}{c Λ g:ℝ}
     apply (le_div_iff₀ rp).mp
     apply (Real.rpow_inv_le_iff_of_pos (div_nonneg gp.le lu.le) (div_nonneg np.le rp.le) (by norm_num : (0:ℝ)<3/4)).mpr
     exact (div_le_iff₀ lu).mpr (by linarith only [cap])
+theorem characteristic_window {p:ℝ→Bias}{L:Bias→ℕ}{c Λ g:ℝ}
+    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g)
+    (near:∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ)))
+    (prod:∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2|*(L (p R):ℝ)^2*axialFour (L (p R))) :
+    ∃ d:ℝ,0<d ∧ ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R) := by
+  obtain ⟨d,dp,uniform⟩:=characteristic_uniform (L:=L) sharp lp gp
+  exact ⟨d,dp,uniform p near prod⟩
+#print axioms characteristic_uniform
 #print axioms characteristic_window
 end KiwiLean.R404.Triangular.OrdinaryArms
