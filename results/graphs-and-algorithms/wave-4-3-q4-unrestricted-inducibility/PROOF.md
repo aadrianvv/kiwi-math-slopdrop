@@ -1,7 +1,7 @@
 > **ID:** `Wave 4.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2018
 > **Target / Source:** [Dossou-Olory–Wagner, arXiv:1811.12010](https://arxiv.org/abs/1811.12010)
-> **Verification Status:** ✅ Lean 4 checked. Unrestricted Q₄ inducibility is exactly one half, including leaf semantics and sharp witnesses. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ `KiwiLean.Wave4_3.Bridge.wave4_3_ranked_closure` proves unrestricted Q₄ inducibility is exactly one half by direct tail bounds over actual topological hosts with no outdegree-one vertex, including sharp topological witnesses. The strict three-module cold replay passed with 25 allowed-axiom reports. [Lean scope and replay](../../../formalization/WAVE4-3-SCOPE.md).
 > **Scope & Prior-Work Credit:** Unrestricted J(Q_4) = 1/2 only (prior source gives degree-3 bounds; separate I_3 unclaimed).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-4-3.md)

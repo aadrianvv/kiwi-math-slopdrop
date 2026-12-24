@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 4.3 | ✅ Full ranked closure: `J(Q₄)=1/2` by direct tail bounds over actual topological hosts with no outdegree-one vertex, including sharp topological witnesses. | [`wave4_3_ranked_closure`](KiwiLean/Wave4_3Closure.lean); [scope and strict three-module replay](WAVE4-3-SCOPE.md), 25 allowed-axiom reports |
 | Wave 19.1 | ✅ Full ranked closure: exact ordinary/regular invariant triangulation denominator `|H|` for every finite group, plus unbounded denominator/exponent ratio. | [`wave19_1_ranked_closure`](KiwiLean/Wave19_1Closure.lean); [scope and strict eight-module replay](WAVE19-1-SCOPE.md), 21 allowed-axiom reports |
 | Wave 2.5 | ✅ Full ranked closure: the actual clique-blowup graphs for every `k ≥ 5`, `m ≥ 2` are connected with exact degree/diameter and strictly violate the normalized curvature bound. | [`wave2_5_ranked_closure`](KiwiLean/Wave2_5Closure.lean); [scope and strict five-module replay](WAVE2-5-SCOPE.md), 33 allowed-axiom reports |
 | Wave 36.5 | ✅ Full ranked closure: exact permutohedron distortion for every `N ≥ 2`, universal minimality, attainment, and optimal-map uniqueness up to similarity. | [`wave36_5_ranked_closure`](KiwiLean/Wave36_5Closure.lean); [scope and strict thirteen-module replay](WAVE36-5-SCOPE.md), 66 allowed-axiom reports |
@@ -668,15 +669,17 @@ character-count formula and its complexity bound are not formalized here.
 See the [proof packet](../results/algebra-and-coding/wave-60-6-mo228710-anchored-factorizations/PROOF.md).
 
 **Full Lean proof of unrestricted Q4 inducibility (Wave 4.3).**
-[`unrestricted_half`](KiwiLean/Wave4_3Bridge.lean) gives tail bounds and
-arbitrarily large witnesses at the exact limit 1/2. Rooted hosts are encoded
-by their child subtrees. Lean checks the induced-shape predicate on leaf
-addresses, its invariance under ordering the same four leaves, the exact
-sampling conversion, and the recursive density formulas. The companion
-[algebra module](KiwiLean/Wave4_3.lean) checks the continuous Bernstein
-certificate, the heavy/light induction, and the two-star construction.
-No external computation is needed. The separate bounded-outdegree question
-is not addressed. See the [proof packet](../results/graphs-and-algorithms/wave-4-3-q4-unrestricted-inducibility/PROOF.md).
+[`wave4_3_ranked_closure`](KiwiLean/Wave4_3Closure.lean) proves `J(Q₄) = 1/2`
+by direct tail bounds over `Host.Topological`, finite rooted trees with no
+outdegree-one vertex. `Host.density` counts actual successful ordered
+distinct leaf quadruples over all such quadruples, and the recursive `qEvent`
+recognizer identifies induced `Q₄` copies. The upper bound applies to every
+sufficiently large topological host; the lower witnesses are explicitly
+proved topological two-star trees. This needs no external limit-existence
+theorem or computation. Run `./replays/check-wave4-3.sh`; the strict
+three-module cold replay has 25 allowed-axiom reports. The separate
+degree-three question is outside the ranked claim. See
+[the full scope](WAVE4-3-SCOPE.md).
 
 **Exact Steiner sparsifiers at bounded treewidth (Wave 5.7).**
 [`Wave5_7`](KiwiLean/Wave5_7.lean) proves that a single subgraph at the

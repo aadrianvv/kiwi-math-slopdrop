@@ -66,6 +66,8 @@ $J(Q_4)$. GitHub not reachable. `NO-EARLIER-MATCH`.
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave4_3Closure.lean` adds the explicit `Host.Topological` no-outdegree-one predicate and proves both tail bounds over that exact ranked host class, with topological two-star witnesses. `formalization/replays/check-wave4-3.sh` rebuilds all three local modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 25 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`, and the witness theorem is axiom-free. See `formalization/WAVE4-3-SCOPE.md`.
+
 `python3 checks/check_q4_certificate.py` from the entry folder: exit 0, 0.02 s, output
 `0 0 19/384`, `0 1 19/128`, `1 0 43/768`, `1 1 849/2048` (matches the table and the baseline).
 Code read: patch reparametrisations $t=(i+X)/8$, $z=1+3(j+Y)/2$ correct; polynomial matches the
