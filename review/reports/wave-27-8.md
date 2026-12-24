@@ -81,9 +81,9 @@ case (medico vertex of eccentricity ≤ 2). Classification `NO-EARLIER-MATCH`.
 
 ## 6. Reproducibility
 
-No bundled Python; computation role NONE. The Lean replay script
-`formalization/replays/check-wave27-8-partial-cube.sh` exists; not run (brief: do not build
-Lean).
+Lean closure: `formalization/KiwiLean/Wave27_8Closure.lean` proves connectivity from unique root medians and packages the actual injective Hamming embedding with no extra connectivity hypothesis. `formalization/replays/check-wave27-8-partial-cube.sh` now rebuilds both modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 4 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE27-8-PARTIAL-CUBE-SCOPE.md`.
+
+No bundled Python; computation role NONE.
 
 ## 7. Changes made
 
