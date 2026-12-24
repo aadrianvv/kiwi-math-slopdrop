@@ -8,7 +8,7 @@
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | 🟡 | [✓](../../review/reports/r407.md#5-prior-work) | 03C | 20B | assigned |
+| **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ✅ | [✓](../../review/reports/r407.md#5-prior-work) | 03C | 20B | assigned |
 | **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) | 03C | 06A | assigned |
 | **64.** | [A categorical Seese-type MSO dichotomy](../../projects/monadic-nip-orbits/MSO.md) | P25d | ⬜ | [✓](../../review/reports/r475.md#5-prior-work) | 03C | 03B 68Q | assigned |
 | **65.** | [All first-order reducts of generic finite interleaving families](../../results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md) | P34a | ⬜ | [✓](../../review/reports/s0043.md#5-prior-work) | 03C | 68Q 06A | assigned |

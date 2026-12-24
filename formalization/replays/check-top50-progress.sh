@@ -149,6 +149,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{LateMarkers,MarkerCoding,CodingCriteria,OrbitTypes,TypeTransport,FormulaCoding,MonadicNIP})
       modules+=(KiwiLean.P25a.{GridScale,PairGap,GuardedRegions})
       modules+=(KiwiLean.P25a.{Rectangular,Projections,FormulaRegions,TraceCodes,TraceAssembly,SampleBound,CountableModels})
+      modules+=(KiwiLean.P25a.{CountableIso,NIPTransfer,AllModels,OrbitGap})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

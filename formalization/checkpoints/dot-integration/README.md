@@ -1,8 +1,10 @@
 # Top 50 Lean work on work-research
 
-The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. P26a and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
+The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. P25a, P26a and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
 
 ## Completed ranked theorems
+
+**28 · P25a** — [Monadic NIP and exponential orbit growth](../../P25a-SCOPE.md). [OrbitGap](../../KiwiLean/P25a/OrbitGap.lean) proves both implications and the quantitative lower bound. The milestones below are chronological and record which hypotheses remained at each stage.
 
 **34 · P26a** — [Higher generic rigidity without large missing faces](../../P26a-SCOPE.md). The [final theorem](../../KiwiLean/P26a/Rigidity.lean) closes the characteristic-zero transfer and proves generic rigidity and the edge and g-number bounds. The earlier conditional results below record the order of development. P26b, tied at the same rank, remains separate.
 
@@ -182,6 +184,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [The joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now follows from the sharp critical four-arm disk law and a single convergent sequence at strictly negative tilt on integer meshes. [VariableArmWindow](../../KiwiLean/R404/VariableArmWindow.lean) proves guard stability, discharging the self-dual zoom hypothesis.
 * **28.** [SampleBound](../../KiwiLean/P25a/SampleBound.lean) rules out shattering in a coloured structure with the splitting property by bounding the number of responses on each finite sample. [CountableModels](../../KiwiLean/P25a/CountableModels.lean) shows how to extend a finite tuple match between models.
+
+### Both directions and the large-growth case
+
+* **28.** [OrbitGap](../../KiwiLean/P25a/OrbitGap.lean) proves the full equivalence and quantitative gap. [CountableIso](../../KiwiLean/P25a/CountableIso.lean) and [AllModels](../../KiwiLean/P25a/AllModels.lean) transfer the no-shattering conclusion to unary expansions of every model.
 
 ## Initial snapshot replay
 
