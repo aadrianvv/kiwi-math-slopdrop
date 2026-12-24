@@ -820,9 +820,9 @@ lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
 
 [Finite-sign averaging, spectral-radius infrastructure, orthonormal Hadamard assembly, and the explicit sharpness family](S0256-SCOPE.md) prove the complete global two-matrix Hölder inequality in every positive dimension, including the dimension-one convention, and an explicit uniform bounded-set corollary. The family `I + J + εE_{n1}` has exact radius gap `ε^(1/(n+1))` and perturbation norm `|ε|`; an explicit counterexample rules out every larger exponent with the literal norm factor. `s0256_ranked_closure` packages the bound and optimality. Run `./replays/check-s0256.sh` for the strict eight-module cold replay and 42 allowed-axiom reports.
 
-## S0333: downward-chain absorption (partial excursion algebra)
+## S0333: downward-chain absorption (partial chain semantics and excursion algebra)
 
-The [rank-excursion module](S0333-SCOPE.md) proves the exact geometric-sum identity and the bound `(ρ^(K-1)-ρ^K)/(1-ρ^K) ≤ ρ^(K-1)` for `0 < ρ < 1`, including `ρ = 1/2`. This is algebra only: the explicit chain, all-cut flow bound, hitting-time estimate, and asymptotic families remain open. Run `./replays/check-s0333.sh` for the strict cold replay and axiom audit.
+The [rank-excursion and explicit-chain modules](S0333-SCOPE.md) prove the geometric excursion bound and define the actual finite binary-word/countdown state with exactly `1+T(2^K-1)` states. Dependent append/erase operations and the sink, layer-one, leaf, and ordinary transition branches are implemented. The one-step masses are proved nonnegative with total mass one and packaged as a genuine `PMF` kernel; every positive-mass nonsink transition strictly decreases the countdown label. The all-cut flow bound, gambler’s-ruin/strong-Markov hitting argument, expected absorption estimates, κ bounds, and asymptotic families remain open. Run `./replays/check-s0333.sh` for the strict two-module cold replay and 14 allowed-axiom reports.
 
 ## S0270: diffuse-trace partitions (partial first-hit trace infrastructure)
 
