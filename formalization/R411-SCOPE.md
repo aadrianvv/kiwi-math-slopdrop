@@ -16,6 +16,10 @@ identities for k = n−1, n ≥ 256 and every nonnegative cap. It uses a
 [two-knot spline](KiwiLean/R411/TerminalSpline.lean) and a separate
 [interior bound](KiwiLean/R411/TerminalInterior.lean).
 
+[KarlinSecondLast](KiwiLean/R411/KarlinSecondLast.lean) covers k = n−2 for
+the same n and caps using a [quadratic integral estimate](KiwiLean/R411/QuadraticMean.lean)
+and [endpoint witnesses](KiwiLean/R411/SecondWitness.lean).
+
 ## Statement audit
 
 [JetClass](KiwiLean/R411/IntervalDilation.lean) uses real representatives
@@ -45,8 +49,7 @@ with a supporting functional. [SaturatedPieces](KiwiLean/R411/SaturatedPieces.le
 and [KarlinHigh](KiwiLean/R411/KarlinHigh.lean) establish the required
 alternation and finish the comparison.
 
-This is partial coverage. For n ≥ 256 the two missing orders are
-n−3 and n−2. For n < 256 only the second range above is covered
+This is partial coverage. For n ≥ 256 only k = n−3 remains open. For n < 256 only the second range above is covered
 by this theorem. The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -57,10 +60,11 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate
+lake build KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate KiwiLean.R411.KarlinSecondLast
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinEdges.lean
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinPenultimate.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinSecondLast.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate KiwiLean.R411.KarlinSecondLast
 ```
 
 Both theorems report only `propext`, `Classical.choice` and `Quot.sound`.

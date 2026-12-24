@@ -154,6 +154,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [SixPower](../../KiwiLean/R404/SixPower.lean) deduces an annular six-arm test at exponent 33/16 from the critical one-arm envelope and the five-arm area bound. The latter remains a hypothesis. [FiveTrials](../../KiwiLean/R404/FiveTrials.lean) supplies a two-colour gluing estimate.
 * **28.** [PairedSwitches](../../KiwiLean/P25a/PairedSwitches.lean) extracts paired changes on separated tuple intervals for the coding argument.
 
+### Karlin at order n−2
+
+* **41.** [KarlinSecondLast](../../KiwiLean/R411/KarlinSecondLast.lean) proves both endpoint identities at k = n−2 for every n ≥ 256 and τ ≥ 0. Only order n−3 remains in that range of n.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
