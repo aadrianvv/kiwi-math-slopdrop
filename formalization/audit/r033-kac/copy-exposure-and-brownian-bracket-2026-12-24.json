@@ -1,0 +1,42 @@
+{
+  "base": "92171656c38b13e89735c36b7f118beab10940a4",
+  "scope": "An arbitrary iid real law is reproduced exactly by independent pair sampling and a mask; for each frozen background with 2m strong coordinate lifts, the actual cube near-minimum frequency is at most 1/sqrt(m+1). The stationary covariance is bracketed by the classical integrated-Brownian Lamperti kernel at speeds 1 and 1/2. Full non-Gaussian prefactor still open.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.CopyChoiceLaw",
+      "sha256": "0867bb7caeb936de491b568ec1785340dd51df06e379aed54ed0788f0931c3e8",
+      "strict_native_exit": 0,
+      "olean_sha256": "2b65a94ed1bf0e276830915bd5ac8fed35987a640b2f2eaf900e71912935d127",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.chooseCopy_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.arbitrary_iid_switch_representation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PartialCube",
+      "sha256": "d10f976380ea3973ebde5d2dc41a6aca1c7021e46ecbb901975b7a29afdaec9d",
+      "strict_native_exit": 0,
+      "olean_sha256": "3caa5623f6b07019ec7b53a2183b0661a3f1f5aa863ced83ac7fadc92ab8a166",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SmallEndBits": "41c6e0544e05ee987fdfe50fbfaf28a295a888eca9465aaab74b33a70b175c54"
+      },
+      "axioms_output": "'KiwiLean.R033.partial_cube_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SechBrownianKernel",
+      "sha256": "b94a6327b92f6c57ae6e4181240a81cfa8c8426ad30ca4fd3ee4020d54d0c85e",
+      "strict_native_exit": 0,
+      "olean_sha256": "7710624750165c79f6e0508669a60c7232b732825ee165ebc0f665e072032473",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.HyperbolicGram": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6"
+      },
+      "axioms_output": "'KiwiLean.R033.sech_brownian_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
