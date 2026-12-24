@@ -39,7 +39,7 @@ theorem dequantized_pointwise (M:ℕ→ℝ) (P:∀n,0<M n) (large:Tendsto M atTo
   filter_upwards [ok] with n hn
   change s n*(sideLaw (expTilt (M n) (P n))).real {d n}=
     (Ici (0:ℝ)).indicator (fun z:ℝ=>s n*(sideLaw (expTilt (M n) (P n))).real {⌊z*s n⌋₊}) (x+b*s n)
-  rw [Set.indicator_of_mem hn]
+  rw [Set.indicator_of_mem (show x+b*s n∈Set.Ici (0:ℝ) from hn)]
 
 theorem normalized_density_L1 {Ω:Type*} [MeasurableSpace Ω] {μ:Measure Ω} (F:ℕ→Ω→ℝ) (g:Ω→ℝ)
     (FI:∀n,Integrable (F n) μ) (GI:Integrable g μ) (F0:∀n x,0≤F n x) (G0:∀x,0≤g x)

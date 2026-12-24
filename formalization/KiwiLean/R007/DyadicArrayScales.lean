@@ -47,7 +47,7 @@ theorem dyadic_power_saving (j:ℕ):
     K^47*√K ≤ (fullLength j:ℝ)^((1/2:ℝ)-1/192) :=by
   intro K
   have Kp:0<K:=by dsimp only [K];exact_mod_cast (true_dyadic_shapes j).2.1
-  have H:K^96≤(fullLength j:ℝ):=by exact_mod_cast (true_dyadic_shapes j).2.2.2.2.2.1
+  have H:K^96≤(fullLength j:ℝ):=by dsimp only [K];exact_mod_cast (true_dyadic_shapes j).2.2.2.2.2.1
   have R:=Real.rpow_le_rpow (pow_nonneg Kp.le 96) H (by norm_num : (0:ℝ)≤1/2-1/192)
   refine le_trans (le_of_eq ?_) R
   rw [←Real.rpow_natCast K 96,←Real.rpow_mul Kp.le,Real.sqrt_eq_rpow,←Real.rpow_natCast K 47,←Real.rpow_add Kp]

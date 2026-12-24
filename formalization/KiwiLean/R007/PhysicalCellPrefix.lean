@@ -19,7 +19,7 @@ theorem actual_cell_index {m l:ℕ} (h:ℕ→ℝ) (hp:∀j,0<h j) (z:Fin m→Cel
   have e:g.val*l+j.val=k.val:=by change _=j.val+l*g.val;ring
   rw [e]
   unfold physicalCellError
-  rw [dif_pos k.isLt]
+  rw [dite_eq_left k.isLt]
   have F:(k.divNat,k.modNat)=(g,j):=finProdFinEquiv.symm_apply_apply (g,j)
   have a:k.divNat=g:=congrArg Prod.fst F
   have b:k.modNat=j:=congrArg Prod.snd F

@@ -57,9 +57,9 @@ theorem realised_boundary_price {Ω:Type*} [MeasurableSpace Ω] {P:Measure Ω} [
   have LX (j:Fin t):HasLaw (X j) (ξ j.val) P:=by
     have H:HasLaw (D (j.castLE ht)) (ν j.val) P:=by
       have U:=law j.val
-      rw [show f j.val=D (j.castLE ht) from f_i _] at U
+      rw [show f j.val=D (j.castLE ht) from f_i (j.castLE ht)] at U
       exact U
-    exact (hasLaw_map (μ:=ν j.val) (measurable_id.div_const s).aemeasurable).fun_comp H
+    exact (hasLaw_map (P:=ν j.val) (measurable_id.div_const s).aemeasurable).fun_comp H
   have LS:HasLaw (fun w=>S w/s) (arraySumLaw ξ t) P:=by
     apply (finite_mixed_sum_law X ξ IX MX LX).congr
     filter_upwards with w
