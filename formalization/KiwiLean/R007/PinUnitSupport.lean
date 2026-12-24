@@ -1,4 +1,6 @@
-import KiwiLean.R007.PinRectangles
+import KiwiLean.R007.CuspUnitSupport
+import KiwiLean.R007.ExteriorBoxMass
+import KiwiLean.P4a.CountableBarrier
 import KiwiLean.R007.UnitPatchGram
 /-! One positive number works for every moving unit block in every length
 T, including blocks next to either boundary. It is the mass of one fixed
@@ -15,22 +17,8 @@ def unitHard (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) : Set Ω :=
   {w | ∀ q : ℚ, J (interior 1 (grid 1 q)) w ≤ -1}
 
 include law in
-theorem unitHard_pos : 0 < P.real (unitHard J) := by
-  let a := exp (1/2)
-  have h : 0 < P.real (freeGrid J 1 ∩ whiteBox J 1 a (a+1)) :=
-    white_rectangle_positive law zero_lt_one (by linarith)
-  have H := h.trans_le (pin_box_sandwich law zero_le_one a (a+1)).2
-  have K := pos_of_mul_pos_left H ENNReal.toReal_nonneg
-  apply K.trans_le (measureReal_mono ?_ (measure_ne_top P _))
-  intro w hw q
-  have hq := (grid_mem (t:=1) zero_le_one q).2
-  have e : 1 ≤ a*exp (-(grid 1 q)/2) := by
-    rw [show a*exp (-(grid 1 q)/2) = exp (1/2-(grid 1 q)/2) by
-      dsimp [a];rw [← exp_add];congr 1;ring]
-    exact one_le_exp_iff.mpr (by linarith)
-  have z := hw q
-  change _ ≤ -a*(exp (-(grid 1 q)/2)+exp (-(1-grid 1 q)/2)) at z
-  exact z.trans (by nlinarith only [e,mul_nonneg (exp_pos (1/2)).le (exp_pos (-(1-grid 1 q)/2)).le])
+theorem unitHard_pos : 0 < P.real (unitHard J) :=
+  cusp_unit_support law (-1)
 
 omit [IsProbabilityMeasure P] in
 private theorem patch_observation (l r x : ℝ) :
