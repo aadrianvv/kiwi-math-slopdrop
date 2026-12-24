@@ -1,7 +1,30 @@
-# R411 · Karlin’s endpoint conjecture in small and large dimensions
+# R411 · Karlin’s endpoint conjecture
 
-[KarlinTerminal](KiwiLean/R411/KarlinTerminal.lean) and [KarlinSixteen](KiwiLean/R411/KarlinSixteen.lean) combine the following cases of the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
-for real functions and every finite cap τ ≥ 0.
+[karlin_interval](KiwiLean/R411/KarlinInterval.lean) proves the
+[ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
+for all integers 1 ≤ k < n and all finite real caps τ ≥ 0.
+The supremum of the absolute kth derivative over the class of admissible
+functions has its greatest value at 1 and takes that same value at −1.
+
+## Statement audit
+
+[IntervalJetClass](KiwiLean/R411/IntervalJets.lean) uses the manuscript’s
+real C^(n−1,1) representatives on [−1, 1]. It imposes |f| ≤ 1 and a
+Lipschitz bound τ on the (n−1)st derivative. The derivatives are taken
+within the interval, including at the endpoints. This formulation uses
+the representative convention directly, without developing a separate
+theory of weak derivatives.
+
+The extension lemma constructs a C^(n−1) function on the real line by
+successively integrating continuous extensions. Its derivatives agree
+with the interval derivatives through order n−1. This identifies the
+admissible values and their least upper bounds pointwise, so the global
+representative [theorem](KiwiLean/R411/Karlin.lean) applies on the closed
+interval.
+
+## Proof by ranges
+
+The following cases supply the first part of the proof.
 
 * [All orders](KiwiLean/R411/KarlinSixteen.lean) for 2 ≤ n ≤ 16 and 1 ≤ k < n.
 * [All orders](KiwiLean/R411/KarlinHundred.lean) for n ≥ 100 and 1 ≤ k < n.
@@ -21,7 +44,7 @@ keeps the distance dependence in the quadratic bound. This gives
 a cutoff at one half for every n ≥ 3. [SecondLimit](KiwiLean/R411/SecondLimit.lean)
 handles the cap comparison at the common threshold.
 
-## Statement audit
+## Comparison estimates
 
 [JetClass](KiwiLean/R411/IntervalDilation.lean) uses real representatives
 of class C^(n−1) on the real line. The absolute value bound of one and
@@ -96,12 +119,24 @@ maxima by rational Chebyshev comparisons on overlapping intervals.
 cap ranges. The [small cases](KiwiLean/R411/TinyTest.lean) and
 [orders through sixteen](KiwiLean/R411/WindowData.lean) supply the data.
 
-For 2 ≤ n < 256 the combined results cover 27,903 of 32,385 pairs
-(n,k) for every nonnegative cap. The 4,482 remaining pairs have
-17 ≤ n < 100 and 1 ≤ k ≤ n−4.
-The written proof uses a separate
-[finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
-for certain other orders. The Lean theorem uses no external certificate.
+## Completing the middle range
+
+The remaining 4,482 pairs have 17 ≤ n < 100 and 1 ≤ k ≤ n−4.
+[KarlinBelow](KiwiLean/R411/KarlinBelow.lean) covers every cap up to
+and including 2^(n−1) n!. The [grid](KiwiLean/R411/GridData.lean)
+certifies overlapping comparison intervals. For an ordinary row (a,b)
+put y = a/1000 and s = b/10000. The map t ↦ x + (t−y)/s sends the
+unit interval [−1, 1] into itself for (1+y)/s−1 ≤ x ≤ 1−(1−y)/s.
+[IntegerWindows](KiwiLean/R411/IntegerWindows.lean) checks the rational
+comparisons using integer arithmetic.
+
+Above the threshold the [endpoint tests](KiwiLean/R411/ScoreWitness.lean)
+supply lower bounds for each pair. The [sine bounds](KiwiLean/R411/ScoreSine.lean)
+and [soundness proof](KiwiLean/R411/ScoreSound.lean) justify the numerical
+inequalities. The [interval data](KiwiLean/R411/IntervalData.lean) and
+[high-cap comparison](KiwiLean/R411/HighDominance.lean) then give the
+pointwise upper bounds. Lean checks the finite tables in the kernel.
+Replaying the proof does not require the manuscript’s Python calculation.
 
 ## Replay
 
@@ -109,9 +144,9 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinSixteen
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinSixteen.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinSixteen KiwiLean.R411.KarlinTerminal KiwiLean.R411.KarlinThirdAll KiwiLean.R411.KarlinHundred
+lake build KiwiLean.R411.KarlinInterval
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinInterval.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinInterval KiwiLean.R411.Karlin
 ```
 
 These theorems report only `propext`, `Classical.choice` and `Quot.sound`.

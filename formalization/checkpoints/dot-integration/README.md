@@ -1,12 +1,14 @@
 # Top 50 Lean work on work-research
 
-The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. P25a, P25b, P26a and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
+The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. P25a, P25b, P26a, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
 
 ## Completed ranked theorems
 
 **28 · P25a** — [Monadic NIP and exponential orbit growth](../../P25a-SCOPE.md). [OrbitGap](../../KiwiLean/P25a/OrbitGap.lean) proves both implications and the quantitative lower bound. The milestones below are chronological and record which hypotheses remained at each stage.
 
 **34 · P26a** — [Higher generic rigidity without large missing faces](../../P26a-SCOPE.md). The [final theorem](../../KiwiLean/P26a/Rigidity.lean) closes the characteristic-zero transfer and proves generic rigidity and the edge and g-number bounds. The earlier conditional results below record the order of development. P26b, tied at the same rank, remains separate.
+
+**41 · R411** — [Karlin’s endpoint conjecture](../../R411-SCOPE.md). The [interval theorem](../../KiwiLean/R411/KarlinInterval.lean) gives the maximum at both endpoints for all derivative orders and every finite nonnegative cap. The kernel checks the integer comparisons and interval covers for the last 4,482 pairs.
 
 **46 · R418** — [Both exponential orbital-growth limits](../../R418-SCOPE.md). [CameronLimits](../../KiwiLean/R418/CameronLimits.lean) rules out a reduced stable counterexample by iterating strict descent of contact fibres. This proves both limits for arbitrary infinite oligomorphic permutation groups.
 
@@ -261,6 +263,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [Disk order](../../KiwiLean/R404/PivotalDiskOrder.lean) gives two-sided bounds for the critical disk four-arm weight. The [optional ranked module](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) supplies the domain charts and proves the bounds unconditionally. What remains is weak convergence of the single sequence of laws at tilt −1. [SnapshotTests](../../KiwiLean/R404/SnapshotTests.lean) proves that this is equivalent to countably many comparisons for finite intersections of padded crossings.
 * **25.** [ModeRecovery](../../KiwiLean/S0005/ModeRecovery.lean) derives all even radial levels from the angular modes under the joint moment identities. [RawMoments](../../KiwiLean/S0005/RawMoments.lean) proves integrability for the Brownian law. [HeatLaplacian](../../KiwiLean/S0005/HeatLaplacian.lean) computes the second derivatives needed in the Gaussian transition formula.
+
+### Closing Karlin’s endpoint conjecture
+
+* **41.** [GridTransfer](../../KiwiLean/R411/GridTransfer.lean) and [KarlinBelow](../../KiwiLean/R411/KarlinBelow.lean) handle every cap up to the Chebyshev threshold. Above it [HighDominance](../../KiwiLean/R411/HighDominance.lean) compares the verified interval bounds to the endpoint witnesses. [Karlin](../../KiwiLean/R411/Karlin.lean) combines the ranges, and [IntervalJets](../../KiwiLean/R411/IntervalJets.lean) transfers the conclusion to derivatives within the closed interval.
 
 ## Initial snapshot replay
 

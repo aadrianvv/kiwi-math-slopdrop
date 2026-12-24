@@ -127,6 +127,12 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{PhaseSamples,RationalJets,RationalStationary,RationalWindows,WindowData,WindowSound,WindowComparison,TinyTest,KarlinSixteen})
       modules+=(KiwiLean.R411.{HighScores,ScoreFraction,ScoreSine,ScoreTest,ScoreSound,ScoreRows})
       modules+=(KiwiLean.R411.{ScoreData17,ScoreData40,ScoreData55,ScoreData67,ScoreData77,ScoreData85,ScoreData93,ScoreWitness})
+      modules+=(KiwiLean.R411.{IntegerWindows,PacketNormalization,PacketBounds,PacketTransfer,GridTransfer,GridRows})
+      modules+=(KiwiLean.R411.{GridData17,GridData36,GridData47,GridData56,GridData64,GridData71})
+      modules+=(KiwiLean.R411.{GridData77,GridData82,GridData87,GridData92,GridData96,GridData,KarlinBelow})
+      modules+=(KiwiLean.R411.{HighCosts,HighTable,HighShift,HighIntervals,HighNormalization,HighTransfer,HighGridSound,HighDominance})
+      modules+=(KiwiLean.R411.{IntervalData17,IntervalData36,IntervalData47,IntervalData56,IntervalData64,IntervalData71})
+      modules+=(KiwiLean.R411.{IntervalData77,IntervalData82,IntervalData87,IntervalData92,IntervalData96,IntervalData,IntervalJets,Karlin,KarlinInterval})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
