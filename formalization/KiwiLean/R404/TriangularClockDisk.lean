@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23ClockDiskCore
 import KiwiLean.R404.TriangularClockSquare
+import KiwiLean.R404.Dec23ClockDiskCore
 
-/-! Backwards-compatible full square and disk clock sources. -/
+/-! Compatibility wrapper for the unchanged four-arm disk-clock API. -/

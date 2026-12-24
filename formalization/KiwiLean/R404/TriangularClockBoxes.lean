@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23CenteredFourBox
+import KiwiLean.R404.Dec24GPSPivotalWindowCore
 import KiwiLean.R404.TriangularClockSquare
 import KiwiLean.R404.TriangularPivotalColorSwap
 
@@ -16,6 +16,8 @@ namespace KiwiLean.R404.Triangular.Clock
 open KiwiLean.R398.Arm Pivotal MeasureTheory Set Function
 open scoped Classical
 noncomputable section
+
+
 
 private def groupColors (white : Bool) : Fin 2 ⊕ Fin 2 → Fin 4 :=
   if white then Sum.elim ![0,2] ![1,3] else Sum.elim ![1,3] ![0,2]

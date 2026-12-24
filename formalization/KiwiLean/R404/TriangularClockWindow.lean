@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec23CenteredFourBox
+import KiwiLean.R404.Dec24GPSPivotalWindowCore
 import KiwiLean.R404.TriangularClockBoxes
 import KiwiLean.R404.TriangularClockDisk
 
@@ -66,6 +66,8 @@ private theorem budget {k : ℕ} (kp : 0 < (k:ℝ)) (lp : 0 < L)
       ring
     _ ≤ _ := (mul_le_mul_of_nonneg_left bound (by positivity)).trans
       ((le_div_iff₀ lp).mp small)
+
+
 
 theorem Stability.window (stable : Stability δ B) (disk : DiskInput T C d)
     (order : CriticalOrder b A) : ∃ E > 0, ∃ K ≥ 1, Window E K := by
