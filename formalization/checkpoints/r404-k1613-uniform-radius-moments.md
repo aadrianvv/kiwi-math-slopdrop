@@ -1,0 +1,11 @@
+# R404 / K1613: actual local input for the radius tail and spatial moments
+
+Original reviewed companion: [Stauffer exact-mass cluster shape](../../results/analysis-probability-and-optimization/r404-near-critical-cluster-profile/supporting/stauffer-exact-mass-conditioned-cluster-shape.md), §§3–4. This is a partial checkpoint, not a row badge. No new postulational input, no mass or shape conditional limit assumed.
+
+* A. The original cluster empirical measure integrated against a product of bounded nonnegative continuous tests has the exact repeated-site lattice sum. A good macroscopic cutoff supplies one limiting joint density per tuple size for every normalized bias path and every test. Inserting unit spatial tests supplies any nonnegative integer power of the actual scaled cluster volume. Proofs include a.e. finite-radius integrability and the polynomial norm bound.
+* B. At one base radius (r=4s), rejection of the larger-radius condition `J≥r` by the hidden resampling is impossible: the explored grid contains each hidden interior well within the base disk. This preserves the literal terminal-record Fourier contraction; the original unconditional shortage pays all errors. `exists_actual_all_radius_differences` gives every integer difference of the original restricted mass law, uniformly in the outer J. `conditional_radius_under_actual_fisher` uses that estimate plus the scalar lower L and the unconditional capped law [n,n+ceil(B r^d)] to bound the actual conditional probability P(ρ≥J | V=n) by sqrt(4 D r^{−a−2d} Y)/L. Neither the gradient nor the window length is imposed on the conditioned law. It does not claim an unconditional exponential coarse estimate; that is a separate ingredient.
+
+All native modules were checked with strict warnings, no sorry, and only the three standard axioms allowed. The attached manifest authenticates the complete source and object dependency cone. No badge, main, or rank edit.
+
+
+Lean 4.35.0; Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; warnings and `sorry`s are errors. The adjacent manifest records exact source and olean hashes **and** matching direct dependency receipts for all 192 local modules; SHA-256 `ad6a0369bd4e573c55a55c6d0800da60a6bfdb7e17a54837176733c3ad1dbb28`. No claim of completion of the full ranked entry.
