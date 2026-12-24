@@ -10,9 +10,11 @@ def areaAxialChart : ℂ ≃ₜ ℝ × ℝ where
   toFun z := (z.re-z.im/Real.sqrt 3, 2*z.im/Real.sqrt 3)
   invFun u := ⟨u.1+u.2/2,Real.sqrt 3*u.2/2⟩
   left_inv z := by
-    apply Complex.ext <;> dsimp <;> field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)] <;> ring
+    apply Complex.ext <;> dsimp <;> field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
+    ring
   right_inv u := by
-    apply Prod.ext <;> dsimp <;> field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)] <;> ring
+    apply Prod.ext <;> dsimp <;> field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
+    ring
   continuous_toFun := by fun_prop
   continuous_invFun := by
     exact Complex.equivRealProdCLM.symm.continuous.comp ((continuous_fst.add (continuous_snd.div_const 2)).prodMk
@@ -28,13 +30,13 @@ theorem areaPoint_coordinates (R:ℝ) (x:Site):
     change R⁻¹*((x.1:ℝ)+(x.2:ℝ)/2)-(R⁻¹*(Real.sqrt 3*(x.2:ℝ)/2))/Real.sqrt 3=_
     rw [div_eq_mul_inv (x.1:ℝ) R]
     field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
-    <;> ring
+    ring
   · change 2*(R⁻¹ • center x).im/Real.sqrt 3=_
     simp only [Complex.smul_im,smul_eq_mul]
     change 2*(R⁻¹*(Real.sqrt 3*(x.2:ℝ)/2))/Real.sqrt 3=_
     rw [div_eq_mul_inv (x.2:ℝ) R]
     field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
-    <;> ring
+
 
 theorem areaPoint_dist {R:ℝ} (rp:0<R) (x y:Site):
     dist (areaPoint R x) (areaPoint R y) = (latticeDist x y:ℝ)/R:=by
