@@ -10,9 +10,266 @@ namespace KiwiLean.S0696
 
 open scoped Classical
 
+variable {α : Type*}
+
+def segmentAdj (G : SimpleGraph α) (u v : α) : Option α → Option α → Prop
+  | none, none => False
+  | some a, some b => G.Adj a b ∧ ¬((a = u ∧ b = v) ∨ (a = v ∧ b = u))
+  | none, some a => a = u ∨ a = v
+  | some a, none => a = u ∨ a = v
+
+def segmentGraph (G : SimpleGraph α) (u v : α) : SimpleGraph (Option α) where
+  Adj := segmentAdj G u v
+  symm := ⟨by
+    intro a b h
+    cases a with
+    | none =>
+        cases b with
+        | none => exact h
+        | some b => exact h
+    | some a =>
+        cases b with
+        | none => exact h
+        | some b =>
+            exact ⟨h.1.symm, by simpa only [and_comm, or_comm] using h.2⟩⟩
+  loopless := ⟨by
+    intro a h
+    cases a with
+    | none => exact h
+    | some a => exact G.loopless.irrefl a h.1⟩
+
+lemma segmentAdj_none_some (G : SimpleGraph α) (u v a : α) :
+    (segmentGraph G u v).Adj none (some a) ↔ a = u ∨ a = v := Iff.rfl
+
+lemma segmentAdj_some_none (G : SimpleGraph α) (u v a : α) :
+    (segmentGraph G u v).Adj (some a) none ↔ a = u ∨ a = v := Iff.rfl
+
+lemma segmentAdj_some_some (G : SimpleGraph α) (u v a b : α) :
+    (segmentGraph G u v).Adj (some a) (some b) ↔
+      G.Adj a b ∧ ¬((a = u ∧ b = v) ∨ (a = v ∧ b = u)) := Iff.rfl
+
+def stellarLeft (G : SimpleGraph α) {u v x : α} (hx : G.Adj u x ∧ G.Adj v x) :
+    G.neighborSet x := ⟨u, hx.1.symm⟩
+
+def stellarRight (G : SimpleGraph α) {u v x : α} (hx : G.Adj u x ∧ G.Adj v x) :
+    G.neighborSet x := ⟨v, hx.2.symm⟩
+
+def commonLinkMap (G : SimpleGraph α) {u v x : α} (hx : G.Adj u x ∧ G.Adj v x) :
+    Option (G.neighborSet x) → (stellarGraph G u v).neighborSet (some x)
+  | none => ⟨none, Or.inr (Or.inr hx)⟩
+  | some a => ⟨some a.val, by
+      change (stellarGraph G u v).Adj (some x) (some a.val)
+      rw [stellarAdj_some_some]
+      exact ⟨a.property, by simp [hx.1.symm.ne, hx.2.symm.ne]⟩⟩
+
+def commonLinkInv (G : SimpleGraph α) (u v x : α) :
+    (stellarGraph G u v).neighborSet (some x) → Option (G.neighborSet x)
+  | ⟨none, _⟩ => none
+  | ⟨some a, h⟩ => some ⟨a, (stellarAdj_some_some G u v x a).mp h |>.1⟩
+
+def commonLinkEquiv (G : SimpleGraph α) {u v x : α} (hx : G.Adj u x ∧ G.Adj v x) :
+    Option (G.neighborSet x) ≃ (stellarGraph G u v).neighborSet (some x) where
+  toFun := commonLinkMap G hx
+  invFun := commonLinkInv G u v x
+  left_inv a := by
+    cases a with
+    | none => rfl
+    | some a => congr 1
+  right_inv b := by
+    rcases b with ⟨a, h⟩
+    cases a with
+    | none => apply Subtype.ext; rfl
+    | some a => apply Subtype.ext; rfl
+
+lemma commonLink_endpoint_iff (G : SimpleGraph α) {u v x y : α}
+    (hx : G.Adj u x ∧ G.Adj v x) (hxyadj : ¬G.Adj x y)
+    (hcommon : ∀ w, G.Adj u w → G.Adj v w → w = x ∨ w = y) (a : G.neighborSet x) :
+    (a.val = u ∨ a.val = v ∨ (G.Adj u a.val ∧ G.Adj v a.val)) ↔
+      a = stellarLeft G hx ∨ a = stellarRight G hx := by
+  simp only [stellarLeft, stellarRight, Subtype.ext_iff]
+  constructor
+  · rintro (h | h | h)
+    · exact Or.inl h
+    · exact Or.inr h
+    · rcases hcommon a.val h.1 h.2 with heq | heq
+      · have hp := a.property
+        rw [heq] at hp
+        exact (G.loopless.irrefl x hp).elim
+      · have hp := a.property
+        rw [heq] at hp
+        exact (hxyadj hp).elim
+  · rintro (h | h)
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+
+def commonLinkIso (G : SimpleGraph α) {u v x y : α}
+    (hx : G.Adj u x ∧ G.Adj v x)
+    (hxyadj : ¬G.Adj x y) (hcommon : ∀ w, G.Adj u w → G.Adj v w → w = x ∨ w = y) :
+    segmentGraph (neighborLink G x) (stellarLeft G hx) (stellarRight G hx) ≃g
+      neighborLink (stellarGraph G u v) (some x) :=
+  RelIso.mk (commonLinkEquiv G hx) (by
+    intro a b
+    cases a with
+    | none =>
+        cases b with
+        | none => simp [segmentGraph, neighborLink]
+        | some b =>
+            change (stellarGraph G u v).Adj none (some b.val) ↔ _
+            rw [stellarAdj_none_some, segmentAdj_none_some]
+            exact commonLink_endpoint_iff G hx hxyadj hcommon b
+    | some a =>
+        cases b with
+        | none =>
+            change (stellarGraph G u v).Adj (some a.val) none ↔ _
+            rw [stellarAdj_some_none, segmentAdj_some_none]
+            exact commonLink_endpoint_iff G hx hxyadj hcommon a
+        | some b =>
+            change (stellarGraph G u v).Adj (some a.val) (some b.val) ↔ _
+            rw [stellarAdj_some_some, segmentAdj_some_some]
+            simp only [neighborLink, SimpleGraph.induce_adj, stellarLeft, stellarRight,
+              Subtype.ext_iff])
+
 noncomputable section
 
-variable {α : Type*} [Fintype α]
+variable [Fintype α]
+
+omit [Fintype α] in
+lemma reachable_segment_some (G : SimpleGraph α) (u v : α) {a b : α}
+    (hab : G.Reachable a b) :
+    (segmentGraph G u v).Reachable (some a) (some b) := by
+  rw [SimpleGraph.reachable_iff_reflTransGen] at hab
+  refine Relation.ReflTransGen.trans_induction_on
+    (motive := fun {a b} _ => (segmentGraph G u v).Reachable (some a) (some b)) hab ?_ ?_ ?_
+  · intro a
+    exact SimpleGraph.Reachable.refl _
+  · intro a b h
+    by_cases hrem : (a = u ∧ b = v) ∨ (a = v ∧ b = u)
+    · rcases hrem with ⟨ha, hb⟩ | ⟨ha, hb⟩
+      · subst b
+        subst a
+        exact (show (segmentGraph G u v).Adj (some u) none from Or.inl rfl).reachable.trans
+          (show (segmentGraph G u v).Adj none (some v) from Or.inr rfl).reachable
+      · subst b
+        subst a
+        exact (show (segmentGraph G u v).Adj (some v) none from Or.inr rfl).reachable.trans
+          (show (segmentGraph G u v).Adj none (some u) from Or.inl rfl).reachable
+    · exact (show (segmentGraph G u v).Adj (some a) (some b) from ⟨h, hrem⟩).reachable
+  · intro a b c h₁ h₂ ih₁ ih₂
+    exact ih₁.trans ih₂
+
+omit [Fintype α] in
+lemma preconnected_segment (G : SimpleGraph α) (u v : α) (hG : G.Preconnected) :
+    (segmentGraph G u v).Preconnected := by
+  intro a b
+  cases a with
+  | none =>
+      cases b with
+      | none => exact SimpleGraph.Reachable.refl _
+      | some b =>
+          exact (show (segmentGraph G u v).Adj none (some u) from Or.inl rfl).reachable.trans
+            (reachable_segment_some G u v (hG u b))
+  | some a =>
+      cases b with
+      | none =>
+          exact ((show (segmentGraph G u v).Adj none (some u) from Or.inl rfl).reachable.trans
+            (reachable_segment_some G u v (hG u a))).symm
+      | some b => exact reachable_segment_some G u v (hG a b)
+
+omit [Fintype α] in
+lemma neighborSet_segment_none (G : SimpleGraph α) (u v : α) :
+    (segmentGraph G u v).neighborSet none = {some u, some v} := by
+  ext a
+  cases a <;> simp [segmentGraph, segmentAdj]
+
+omit [Fintype α] in
+lemma neighborSet_segment_some_of_ne (G : SimpleGraph α) {u v a : α}
+    (hau : a ≠ u) (hav : a ≠ v) :
+    (segmentGraph G u v).neighborSet (some a) = some '' G.neighborSet a := by
+  ext b
+  cases b with
+  | none => simp [segmentGraph, segmentAdj, hau, hav]
+  | some b => simp [segmentGraph, segmentAdj, SimpleGraph.mem_neighborSet, hau, hav]
+
+omit [Fintype α] in
+lemma neighborSet_segment_some_left (G : SimpleGraph α) {u v : α} (huv : G.Adj u v) :
+    (segmentGraph G u v).neighborSet (some u) =
+      insert none (some '' (G.neighborSet u \ {v})) := by
+  ext b
+  cases b with
+  | none => simp [segmentGraph, segmentAdj]
+  | some b =>
+      simp [segmentGraph, segmentAdj, SimpleGraph.mem_neighborSet,
+        huv.ne, and_comm, or_comm]
+
+omit [Fintype α] in
+lemma neighborSet_segment_some_right (G : SimpleGraph α) {u v : α} (huv : G.Adj u v) :
+    (segmentGraph G u v).neighborSet (some v) =
+      insert none (some '' (G.neighborSet v \ {u})) := by
+  ext b
+  cases b with
+  | none => simp [segmentGraph, segmentAdj]
+  | some b =>
+      simp [segmentGraph, segmentAdj, SimpleGraph.mem_neighborSet,
+        huv.ne', and_comm]
+
+lemma isCycles_segment (G : SimpleGraph α) (hG : G.IsCycles) {u v : α}
+    (huv : G.Adj u v) : (segmentGraph G u v).IsCycles := by
+  intro a ha
+  cases a with
+  | none =>
+      rw [neighborSet_segment_none]
+      exact Set.ncard_pair (by simpa using huv.ne)
+  | some a =>
+      have haOld : (G.neighborSet a).Nonempty := by
+        rcases ha with ⟨b, hb⟩
+        cases b with
+        | none =>
+            have ha' : a = u ∨ a = v := hb
+            rcases ha' with rfl | rfl
+            · exact ⟨v, huv⟩
+            · exact ⟨u, huv.symm⟩
+        | some b => exact ⟨b, hb.1⟩
+      by_cases hau : a = u
+      · subst a
+        rw [neighborSet_segment_some_left G huv,
+          Set.ncard_insert_of_notMem (by simp),
+          Set.ncard_image_of_injective _ (Option.some_injective α),
+          Set.ncard_sdiff_singleton_of_mem (s := G.neighborSet u) (a := v) huv]
+        have hcard := hG haOld
+        omega
+      by_cases hav : a = v
+      · subst a
+        rw [neighborSet_segment_some_right G huv,
+          Set.ncard_insert_of_notMem (by simp),
+          Set.ncard_image_of_injective _ (Option.some_injective α),
+          Set.ncard_sdiff_singleton_of_mem (s := G.neighborSet v) (a := u) huv.symm]
+        have hcard := hG haOld
+        omega
+      rw [neighborSet_segment_some_of_ne G hau hav,
+        Set.ncard_image_of_injective _ (Option.some_injective α)]
+      exact hG haOld
+
+omit [Fintype α] in
+lemma isCycles_of_iso {β : Type*} {G : SimpleGraph α} {H : SimpleGraph β}
+    (e : G ≃g H) (hG : G.IsCycles) : H.IsCycles := by
+  intro v hv
+  obtain ⟨u, rfl⟩ := e.toEquiv.surjective v
+  have hu : (G.neighborSet u).Nonempty := by
+    rcases hv with ⟨w, hw⟩
+    obtain ⟨z, rfl⟩ := e.toEquiv.surjective w
+    exact ⟨z, e.map_rel_iff.mp hw⟩
+  have hset : H.neighborSet (e.toEquiv u) = e.toEquiv '' G.neighborSet u := by
+    ext w
+    obtain ⟨z, rfl⟩ := e.toEquiv.surjective w
+    constructor
+    · intro hw
+      exact ⟨z, e.map_rel_iff.mp hw, rfl⟩
+    · rintro ⟨z', hz', heq⟩
+      have hzz : z' = z := e.toEquiv.injective heq
+      subst z'
+      exact e.map_rel_iff.mpr hz'
+  rw [hset, Set.ncard_image_of_injective _ e.toEquiv.injective]
+  exact hG hu
 
 lemma exists_hamiltonianCycle_stellar_none (G : SimpleGraph α) {u v x y : α}
     (huv : G.Adj u v) (hx : G.Adj u x ∧ G.Adj v x) (hy : G.Adj u y ∧ G.Adj v y)
@@ -155,6 +412,19 @@ lemma exists_hamiltonianCycle_stellar_none (G : SimpleGraph α) {u v x y : α}
     · rw [hY]
       exact Set.ncard_pair hUVne
 
+lemma commonLink_preconnected_isCycles (G : SimpleGraph α) {u v x y : α}
+    (huv : G.Adj u v) (hx : G.Adj u x ∧ G.Adj v x) (hxyadj : ¬G.Adj x y)
+    (hcommon : ∀ w, G.Adj u w → G.Adj v w → w = x ∨ w = y)
+    (hpre : (neighborLink G x).Preconnected) (hcyc : (neighborLink G x).IsCycles) :
+    (neighborLink (stellarGraph G u v) (some x)).Preconnected ∧
+      (neighborLink (stellarGraph G u v) (some x)).IsCycles := by
+  let e := commonLinkIso G hx hxyadj hcommon
+  have hsegpre := preconnected_segment (neighborLink G x)
+    (stellarLeft G hx) (stellarRight G hx) hpre
+  have huv' : (neighborLink G x).Adj (stellarLeft G hx) (stellarRight G hx) := huv
+  have hsegcyc := isCycles_segment (neighborLink G x) hcyc huv'
+  exact ⟨e.preconnected_iff.mp hsegpre, isCycles_of_iso e hsegcyc⟩
+
 omit [Fintype α] in
 lemma exists_hamiltonianCycle_of_preconnected_isCycles {G : SimpleGraph α} [Finite α]
     (hG : G.Preconnected) (hcyc : G.IsCycles) {v : α} (hv : (G.neighborSet v).Nonempty) :
@@ -172,6 +442,24 @@ lemma exists_hamiltonianCycle_of_preconnected_isCycles {G : SimpleGraph α} [Fin
   intro w
   rw [← SimpleGraph.Walk.mem_verts_toSubgraph, hverts, hsupp]
   exact Set.mem_univ w
+
+lemma exists_hamiltonianCycle_commonLink (G : SimpleGraph α) {u v x y : α}
+    (huv : G.Adj u v) (hx : G.Adj u x ∧ G.Adj v x) (hxyadj : ¬G.Adj x y)
+    (hcommon : ∀ w, G.Adj u w → G.Adj v w → w = x ∨ w = y)
+    (hpre : (neighborLink G x).Preconnected) (hcyc : (neighborLink G x).IsCycles) :
+    ∃ (a : (stellarGraph G u v).neighborSet (some x))
+      (p : (neighborLink (stellarGraph G u v) (some x)).Walk a a), p.IsHamiltonianCycle := by
+  obtain ⟨hpre', hcyc'⟩ := commonLink_preconnected_isCycles G huv hx hxyadj hcommon hpre hcyc
+  let N : (stellarGraph G u v).neighborSet (some x) := commonLinkMap G hx none
+  let U : (stellarGraph G u v).neighborSet (some x) :=
+    commonLinkMap G hx (some (stellarLeft G hx))
+  have hNU : (neighborLink (stellarGraph G u v) (some x)).Adj N U := by
+    change (stellarGraph G u v).Adj none (some u)
+    exact Or.inl rfl
+  refine ⟨N, ?_⟩
+  convert exists_hamiltonianCycle_of_preconnected_isCycles (v := N) hpre' hcyc' ⟨U, hNU⟩ using 1
+  funext p
+  congr 1
 
 end
 

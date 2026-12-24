@@ -199,3 +199,9 @@ import KiwiLean.S0696.StellarLinks
 #print axioms KiwiLean.S0696.s0696_all_order_flag_density
 #print axioms KiwiLean.S0696.exists_hamiltonianCycle_stellar_none
 #print axioms KiwiLean.S0696.exists_hamiltonianCycle_of_preconnected_isCycles
+#print axioms KiwiLean.S0696.preconnected_segment
+#print axioms KiwiLean.S0696.isCycles_segment
+#print axioms KiwiLean.S0696.isCycles_of_iso
+#print axioms KiwiLean.S0696.commonLinkIso
+#print axioms KiwiLean.S0696.commonLink_preconnected_isCycles
+#print axioms KiwiLean.S0696.exists_hamiltonianCycle_commonLink
