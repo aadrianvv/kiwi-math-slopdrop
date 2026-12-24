@@ -192,7 +192,7 @@ noncomputable def entranceFace (n : ℕ)
     (hr : IsRealizer (· ≤ ·) r) (γ : Fin (n + 1 + 1))
     (hγ : ∀ i, selectedColor (n + 1) r hr i ≠ γ)
     (w : Fin (n + 1) → Fin (gridM (n + 1))) :
-    Σ _i : Fin (n + 1), Fin (n + 1) × (Fin n → Fin (gridM (n + 1))) :=
+    Fin (n + 1) × Fin (n + 1) × (Fin n → Fin (gridM (n + 1))) :=
   let i := direction n r hr γ hγ w
   let k := faceLabel n w i
   ⟨i, k, Fin.removeNth k (entrance n w i)⟩
@@ -227,6 +227,195 @@ theorem entrance_eq_of_face_eq (n : ℕ) {w v : Fin (n + 1) → Fin (gridM (n + 
     _ = Fin.insertNth k (entrance n v i k) (Fin.removeNth k (entrance n v i)) := by
       rw [hcoord, hremove]
     _ = entrance n v i := hvrec
+
+theorem interiorValid_interiorIndex (n : ℕ) (w : Fin (n + 1) → Fin (gridM (n + 1))) :
+    InteriorValid (n + 1) (fun j => ((interiorIndex (n + 1) w j).val : ℤ)) := by
+  intro j
+  have hj := (w j).isLt
+  simp only [interiorIndex_val]
+  omega
+
+theorem interiorIndex_injective (n : ℕ) :
+    Function.Injective (interiorIndex (n + 1)) := by
+  intro w v h
+  funext j
+  apply Fin.ext
+  have hj := congrArg (fun s : Extended (n + 1) => (s j).val) h
+  simp only [interiorIndex_val] at hj
+  omega
+
+theorem interiorOfValid_eq_of_val_int (n : ℕ)
+    (w : Fin (n + 1) → Fin (gridM (n + 1))) (s : Fin (n + 1) → ℤ)
+    (h : InteriorValid (n + 1) s)
+    (hs : ∀ j, s j = ((interiorIndex (n + 1) w j).val : ℤ)) :
+    interiorOfValid (n + 1) s h = w := by
+  funext j
+  apply Fin.ext
+  change (s j).toNat - 1 = (w j).val
+  rw [hs j]
+  simp only [interiorIndex_val, Int.toNat_natCast]
+  omega
+
+theorem shiftA_interiorIndex_eq_of_entrance_eq (n : ℕ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))} {i : Fin (n + 1)}
+    (he : entrance n w i = entrance n v i) :
+    shiftA (n + 1) (interiorIndex (n + 1) w) i (entranceStep n w i : ℤ) =
+      shiftA (n + 1) (interiorIndex (n + 1) v) i (entranceStep n v i : ℤ) := by
+  have hindex : entranceIndex n w i = entranceIndex n v i := by
+    rw [← interiorIndex_entrance n w i, ← interiorIndex_entrance n v i, he]
+  funext j
+  rw [← entranceIndex_val_int n w i j, ← entranceIndex_val_int n v i j, hindex]
+
+theorem eq_of_entrance_eq_of_step_eq (n : ℕ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))} {i : Fin (n + 1)}
+    (he : entrance n w i = entrance n v i)
+    (hst : entranceStep n w i = entranceStep n v i) : w = v := by
+  apply interiorIndex_injective n
+  funext j
+  apply Fin.ext
+  have hshift := shiftA_interiorIndex_eq_of_entrance_eq n he
+  rw [hst] at hshift
+  have hj := congrArg (fun q : Fin (n + 1) → ℤ => q j) hshift
+  by_cases hji : j = i
+  · subst j
+    simp only [shiftA, ↓reduceIte] at hj
+    omega
+  · simp only [shiftA, hji, ↓reduceIte] at hj
+    omega
+
+theorem val_eq_shiftB_of_shiftA_eq (d : ℕ) {a b : Extended d} {i : Fin d}
+    {s t : ℕ} (h : shiftA d a i (s : ℤ) = shiftA d b i (t : ℤ)) (hst : s ≤ t) :
+    (fun j => ((b j).val : ℤ)) = shiftB d a i ((t - s : ℕ) : ℤ) := by
+  funext j
+  have hj := congrArg (fun q : Fin d → ℤ => q j) h
+  have hsub : (((t - s : ℕ) : ℤ)) = (t : ℤ) - (s : ℤ) := by omega
+  rw [hsub]
+  by_cases hji : j = i
+  · subst j
+    simp only [shiftA, shiftB, ↓reduceIte] at hj ⊢
+    omega
+  · simp only [shiftA, shiftB, hji, ↓reduceIte] at hj ⊢
+    omega
+
+theorem val_eq_shiftA_of_shiftA_eq (d : ℕ) {a b : Extended d} {i : Fin d}
+    {s t : ℕ} (h : shiftA d a i (s : ℤ) = shiftA d b i (t : ℤ)) (hst : s ≤ t) :
+    (fun j => ((a j).val : ℤ)) = shiftA d b i ((t - s : ℕ) : ℤ) := by
+  funext j
+  have hj := congrArg (fun q : Fin d → ℤ => q j) h
+  have hsub : (((t - s : ℕ) : ℤ)) = (t : ℤ) - (s : ℤ) := by omega
+  rw [hsub]
+  by_cases hji : j = i
+  · subst j
+    simp only [shiftA, ↓reduceIte] at hj ⊢
+    omega
+  · simp only [shiftA, hji, ↓reduceIte] at hj ⊢
+    omega
+
+theorem eq_of_entrance_eq_of_plus_of_step_lt (n : ℕ)
+    (r : Fin (n + 1 + 1) → RankedOrder (Elem (Grid (n + 1) (gridN (n + 1)))))
+    (hr : IsRealizer (· ≤ ·) r) (γ : Fin (n + 1 + 1))
+    (hγ : ∀ i, selectedColor (n + 1) r hr i ≠ γ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))} {i : Fin (n + 1)}
+    (hw : IsPlus (n + 1) (Nat.succ_pos n) r hr γ w)
+    (hv : IsPlus (n + 1) (Nat.succ_pos n) r hr γ v)
+    (hiw : direction n r hr γ hγ w = i)
+    (he : entrance n w i = entrance n v i)
+    (hst : entranceStep n w i < entranceStep n v i) : w = v := by
+  have hshift := shiftA_interiorIndex_eq_of_entrance_eq n he
+  have hrel := val_eq_shiftB_of_shiftA_eq (n + 1) hshift (Nat.le_of_lt hst)
+  have hvalid : InteriorValid (n + 1)
+      (shiftB (n + 1) (interiorIndex (n + 1) w) i
+        ((entranceStep n v i - entranceStep n w i : ℕ) : ℤ)) := by
+    rw [← hrel]
+    exact interiorValid_interiorIndex n v
+  have hend : interiorOfValid (n + 1) _ hvalid = v :=
+    interiorOfValid_eq_of_val_int n v _ hvalid (fun j => (congrFun hrel j).symm)
+  have hi : Request.color r hr (minusRequest (n + 1) (Nat.succ_pos n) r hr w) =
+      selectedColor (n + 1) r hr i := by
+    rw [← hiw]
+    exact direction_spec_plus n r hr γ hγ w hw
+  have ht : (0 : ℤ) < ((entranceStep n v i - entranceStep n w i : ℕ) : ℤ) := by
+    omega
+  have hnot := not_isPlus_endpoint_of_plus (n + 1) (Nat.succ_pos n) r hr w γ hγ hw i hi
+    ((entranceStep n v i - entranceStep n w i : ℕ) : ℤ) ht hvalid
+  exfalso
+  apply hnot
+  rw [hend]
+  exact hv
+
+theorem eq_of_entrance_eq_of_not_plus_of_step_lt (n : ℕ)
+    (r : Fin (n + 1 + 1) → RankedOrder (Elem (Grid (n + 1) (gridN (n + 1)))))
+    (hr : IsRealizer (· ≤ ·) r) (γ : Fin (n + 1 + 1))
+    (hγ : ∀ i, selectedColor (n + 1) r hr i ≠ γ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))} {i : Fin (n + 1)}
+    (hw : ¬IsPlus (n + 1) (Nat.succ_pos n) r hr γ w)
+    (hv : ¬IsPlus (n + 1) (Nat.succ_pos n) r hr γ v)
+    (hiv : direction n r hr γ hγ v = i)
+    (he : entrance n w i = entrance n v i)
+    (hst : entranceStep n w i < entranceStep n v i) : w = v := by
+  have hshift := shiftA_interiorIndex_eq_of_entrance_eq n he
+  have hrel := val_eq_shiftA_of_shiftA_eq (n + 1) hshift (Nat.le_of_lt hst)
+  have hvalid : InteriorValid (n + 1)
+      (shiftA (n + 1) (interiorIndex (n + 1) v) i
+        ((entranceStep n v i - entranceStep n w i : ℕ) : ℤ)) := by
+    rw [← hrel]
+    exact interiorValid_interiorIndex n w
+  have hend : interiorOfValid (n + 1) _ hvalid = w :=
+    interiorOfValid_eq_of_val_int n w _ hvalid (fun j => (congrFun hrel j).symm)
+  have hi : Request.color r hr (plusRequest (n + 1) (Nat.succ_pos n) r hr v) =
+      selectedColor (n + 1) r hr i := by
+    rw [← hiv]
+    exact direction_spec_not_plus n r hr γ hγ v hv
+  have ht : (0 : ℤ) < ((entranceStep n v i - entranceStep n w i : ℕ) : ℤ) := by
+    omega
+  have hp := isPlus_endpoint_of_not_plus (n + 1) (Nat.succ_pos n) r hr v γ hγ hv i hi
+    ((entranceStep n v i - entranceStep n w i : ℕ) : ℤ) ht hvalid
+  rw [hend] at hp
+  exact (hw hp).elim
+
+theorem exists_direction_entrance_eq_of_entranceFace_eq (n : ℕ)
+    (r : Fin (n + 1 + 1) → RankedOrder (Elem (Grid (n + 1) (gridN (n + 1)))))
+    (hr : IsRealizer (· ≤ ·) r) (γ : Fin (n + 1 + 1))
+    (hγ : ∀ i, selectedColor (n + 1) r hr i ≠ γ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))}
+    (h : entranceFace n r hr γ hγ w = entranceFace n r hr γ hγ v) :
+    ∃ i, direction n r hr γ hγ w = i ∧ direction n r hr γ hγ v = i ∧
+      entrance n w i = entrance n v i := by
+  unfold entranceFace at h
+  dsimp only at h
+  injection h with hi hrest
+  injection hrest with hk hremove
+  refine ⟨direction n r hr γ hγ v, hi, rfl, ?_⟩
+  rw [hi] at hk hremove
+  exact entrance_eq_of_face_eq n hk hremove
+
+theorem eq_of_entranceFace_eq_of_plus (n : ℕ)
+    (r : Fin (n + 1 + 1) → RankedOrder (Elem (Grid (n + 1) (gridN (n + 1)))))
+    (hr : IsRealizer (· ≤ ·) r) (γ : Fin (n + 1 + 1))
+    (hγ : ∀ i, selectedColor (n + 1) r hr i ≠ γ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))}
+    (hw : IsPlus (n + 1) (Nat.succ_pos n) r hr γ w)
+    (hv : IsPlus (n + 1) (Nat.succ_pos n) r hr γ v)
+    (h : entranceFace n r hr γ hγ w = entranceFace n r hr γ hγ v) : w = v := by
+  obtain ⟨i, hiw, hiv, he⟩ := exists_direction_entrance_eq_of_entranceFace_eq n r hr γ hγ h
+  rcases lt_trichotomy (entranceStep n w i) (entranceStep n v i) with hlt | heq | hgt
+  · exact eq_of_entrance_eq_of_plus_of_step_lt n r hr γ hγ hw hv hiw he hlt
+  · exact eq_of_entrance_eq_of_step_eq n he heq
+  · exact (eq_of_entrance_eq_of_plus_of_step_lt n r hr γ hγ hv hw hiv he.symm hgt).symm
+
+theorem eq_of_entranceFace_eq_of_not_plus (n : ℕ)
+    (r : Fin (n + 1 + 1) → RankedOrder (Elem (Grid (n + 1) (gridN (n + 1)))))
+    (hr : IsRealizer (· ≤ ·) r) (γ : Fin (n + 1 + 1))
+    (hγ : ∀ i, selectedColor (n + 1) r hr i ≠ γ)
+    {w v : Fin (n + 1) → Fin (gridM (n + 1))}
+    (hw : ¬IsPlus (n + 1) (Nat.succ_pos n) r hr γ w)
+    (hv : ¬IsPlus (n + 1) (Nat.succ_pos n) r hr γ v)
+    (h : entranceFace n r hr γ hγ w = entranceFace n r hr γ hγ v) : w = v := by
+  obtain ⟨i, hiw, hiv, he⟩ := exists_direction_entrance_eq_of_entranceFace_eq n r hr γ hγ h
+  rcases lt_trichotomy (entranceStep n w i) (entranceStep n v i) with hlt | heq | hgt
+  · exact eq_of_entrance_eq_of_not_plus_of_step_lt n r hr γ hγ hw hv hiv he hlt
+  · exact eq_of_entrance_eq_of_step_eq n he heq
+  · exact (eq_of_entrance_eq_of_not_plus_of_step_lt n r hr γ hγ hv hw hiw he.symm hgt).symm
 
 end
 
