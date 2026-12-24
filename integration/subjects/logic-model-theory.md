@@ -65,7 +65,7 @@ The following entries have a different primary field.
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **2.** | [The Abraham–Bonnet–Kubiś conjecture: every WQO is σ-BQO](../../results/posets-and-topology/r190-abk-wqo-decomposition/PROOF.md) | R190 | ✅ | [✓](../../review/reports/r190.md#5-prior-work) | 06A | 03E | assigned |
 | **13.** | [Translinearity implies bounded merge-width](../../results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ✅ | [✓](../../review/reports/r399.md#5-prior-work) | 05C | 03C 68Q | assigned |
-| **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ⬜ | [✓](../../review/reports/r418.md#5-prior-work) | 20B | 03C | assigned |
+| **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ✅ | [✓](../../review/reports/r418.md#5-prior-work) | 20B | 03C | assigned |
 | **52.** | [Finite generation of countable unary–binary age algebras](../../results/algebra-and-coding/s0020-pouzet-thiery-unary-binary-age-algebra-finite-generation/PROOF.md) | S0020 | ⬜ | [✓](../../review/reports/s0020.md#5-prior-work) | 13A02 | 03C 05E | assigned |
 | **84.** | [The primitive permutation groups at exponential rate two](../../results/posets-and-topology/r430-braunfeld-rate-two/PROOF.md) | R430 | ⬜ | [✓](../../review/reports/r430.md#5-prior-work) | 20B | 03C | assigned |
 | **85.** | [CSP dichotomy for ordered monotone free-amalgamation hypergraphs](../../results/graphs-and-algorithms/s0033-ordered-free-amalgamation-hypergraph-csp/PROOF.md) | S0033 | ⬜ | [✓](../../review/reports/s0033.md#5-prior-work) | 68Q25 | 03C 05C65 | assigned |

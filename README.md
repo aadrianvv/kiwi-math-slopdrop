@@ -69,7 +69,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">21</td><td align="right">0</td><td align="right">0</td><td align="right">30</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">20</td><td align="right">0</td><td align="right">0</td><td align="right">31</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -83,7 +83,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2256</td><td align="right">23</td><td align="right">5</td><td align="right">86</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2255</td><td align="right">23</td><td align="right">5</td><td align="right">87</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -154,7 +154,7 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 | **43.** | [Sharp fastest intrinsic-volume approximation by random hulls](projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](review/reports/r550.md#5-prior-work) |
 | **44.** | [Infinite-time Wiener-sausage intersection](results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](review/reports/s0010.md#5-prior-work) |
 | **45.** | [A power-saving asymptotic for one-sided fractional Brownian survival](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](review/reports/r020.md#5-prior-work) |
-| **46.** | [Existence of both exponential orbital-growth limits](results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ⬜ | [✓](review/reports/r418.md#5-prior-work) |
+| **46.** | [Existence of both exponential orbital-growth limits](results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ✅ | [✓](review/reports/r418.md#5-prior-work) |
 | **47.** | [The critical summability spectrum for Eremenko’s deficiencies](results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) | R417 | ⬜ | [✓](review/reports/r417.md#5-prior-work) |
 | **48.** | [Labelled well-quasi-ordering for monadically NIP ages](projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](review/reports/r408.md#5-prior-work) |
 | **49.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ✅ | [✓](review/reports/s0012.md#5-prior-work) |
