@@ -28,7 +28,7 @@ theorem countable_association {Ω ι κ T : Type} [MeasurableSpace Ω] [Countabl
     exact ⟨fun i => hl ⟨i.val,h.1 i.2⟩,fun j => hr ⟨j.val,h.2 j.2⟩⟩
   have all : (⋂ s, W s) = {w | ∀ i, X (t i) w ≤ b i} ∩ {w | ∀ j, X (u j) w ≤ c j} := by
     ext w
-    simp only [mem_iInter,mem_inter_iff,mem_setOf_eq]
+    simp only [mem_iInter,mem_inter_iff,mem_ofPred_eq]
     constructor
     · intro h
       exact ⟨fun i => (h ({i},∅)).1 ⟨i,Finset.mem_singleton_self i⟩,

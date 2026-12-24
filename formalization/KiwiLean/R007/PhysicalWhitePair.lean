@@ -45,23 +45,23 @@ theorem actual_noise_pair (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖
     IndepFun (fun w t => J (sumWeight T t) w) (fun w t => J (diffWeight T t) w) P :=
   ⟨eval_indep law _ _ (fun s t => mirror_orthogonal s t T),
    eval_indep law _ _ (fun s t => sum_diff_orthogonal s t T)⟩
+theorem physical_difference_eval (J : Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T s : ℝ) : ⇑(J (diffWeight T s)) =ᵐ[P] fun w =>
+    (J (physicalLoad T s) w-J (whiteMirror (physicalLoad T s)) w)/sqrt 2 := by
+  let A := J (physicalLoad T s)
+  let B := J (whiteMirror (physicalLoad T s))
+  rw [diffWeight,map_smul,map_sub]
+  filter_upwards [Lp.coeFn_smul ((sqrt 2)⁻¹) (A-B),Lp.coeFn_sub A B] with w h₁ h₂
+  change ((sqrt 2)⁻¹ • (A-B)) w=_
+  rw [h₁];change (sqrt 2)⁻¹*(A-B) w=_
+  rw [h₂];ring
 theorem physical_difference_law [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (law' : ∀ u, HasLaw ⇑(J' u) (gaussianReal 0 (‖u‖₊^2)) Q)
     {ι : Type} [Countable ι] (T : ℝ) (t b : ι → ℝ) :
     P {w | ∀ i, (J (physicalLoad T (t i)) w - J (whiteMirror (physicalLoad T (t i))) w)/sqrt 2 ≤ b i} =
       Q {w | ∀ i, J' (interior T (t i)) w ≤ b i} := by
-  have K (s : ℝ) : ⇑(J (diffWeight T s)) =ᵐ[P] fun w =>
-      (J (physicalLoad T s) w-J (whiteMirror (physicalLoad T s)) w)/sqrt 2 := by
-    let A := J (physicalLoad T s)
-    let B := J (whiteMirror (physicalLoad T s))
-    rw [diffWeight,map_smul,map_sub]
-    filter_upwards [Lp.coeFn_smul ((sqrt 2)⁻¹) (A-B),Lp.coeFn_sub A B] with w h₁ h₂
-    change ((sqrt 2)⁻¹ • (A-B)) w=_
-    rw [h₁];change (sqrt 2)⁻¹*(A-B) w=_
-    rw [h₂];ring
   refine (measure_congr (t:={w | ∀ i, J (diffWeight T (t i)) w ≤ b i}) ?_).trans ?_
-  · filter_upwards [ae_all_iff.mpr (fun i => K (t i))] with w all
+  · filter_upwards [ae_all_iff.mpr (fun i => physical_difference_eval J T (t i))] with w all
     apply propext; exact forall_congr' (fun i => by rw [all i])
   apply KiwiLean.P4a.countable_barrier_eq (eval_process law (fun i=>diffWeight T (t i)))
     (eval_process law' (fun i=>interior T (t i))) (fun _=>eval_meas J _) (fun _=>eval_meas J' _)

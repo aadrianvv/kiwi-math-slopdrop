@@ -46,7 +46,7 @@ theorem rectangle_prefactor_transfer {F : ℝ → ℝ → ℝ} {a : ℝ → ℝ}
     have H := pl t (-1) (e n) (u n) (hu n).le (hu1 n)
     have E : u n*(-1) + (1-u n)*e n = -(e n) := by
       dsimp [u,e]
-      field_simp [show (n:ℝ)+1≠0 by positivity,show (n:ℝ)+2≠0 by positivity] <;> ring
+      field_simp [show (n:ℝ)+1≠0 by positivity,show (n:ℝ)+2≠0 by positivity]; ring
     simpa only [E] using H
   · intro n
     filter_upwards [sand 0 (e n) (he n), sand (-(e n)) 0 (neg_lt_zero.mpr (he n))] with t A H
