@@ -59,6 +59,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PivotalPhysical,PivotalMirror})
       modules+=(KiwiLean.R404.{PivotalRepoint,PivotalReverse,PivotalSwap,PivotalUniform})
       modules+=(KiwiLean.R404.{PivotalAnchor,PivotalAxis,PivotalChannel,PivotalLanding,PivotalLeg,PivotalLinear,PivotalTrace,PivotalTwins})
+      modules+=(KiwiLean.R404.{PivotalPin,PivotalWindow,PivotalCollision,PivotalScales,PivotalSeed,PivotalComparisonWindow})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -116,6 +117,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{ShiftedSplice,ExactQuadraticMean,MixedPower,TerminalTest,MiddlePenultimate,KarlinPenultimateAll})
       modules+=(KiwiLean.R411.{SecondHalf,SecondLimit,KarlinSecondLastAll})
       modules+=(KiwiLean.R411.{ThirdData,ThirdNumeric,ThirdNear,ThirdCenters,ThirdOuter,KarlinThird})
+      modules+=(KiwiLean.R411.{RootSamples,ThirdPerturbation,ThirdSmallData,ThirdSmallTest,ThirdSmallHigh,QuarticComparison,KarlinThirdAll,KarlinTerminal})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -179,6 +181,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{StageCount,StageTag})
       modules+=(KiwiLean.P25b.{Charts,Context,Initial,Issued,Prefix,Render,Singles,Restrict,Acts})
       modules+=(KiwiLean.P25b.{FiniteHistory,HistoryPath,HistoryTree,HistoryRepeat})
+      modules+=(KiwiLean.P25b.{Peel,ThreeBlocks,Duplicate,Picture,Graft,StageMass,PicturePaths,PictureCrop})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

@@ -11,12 +11,12 @@ def cutoff (n : ℕ) := (reach n : ℝ)/1000
 def testPoint (n : ℕ) := (knot n : ℝ)/1000
 def target (n : ℕ) (v : ℝ) :=
   let x := (n : ℝ)
-  1/(8*x*(x-1)*(x-2)) + (1/(2*x)+0.17+1/3)/(4*(x-2)) +
+  1/(8*x*(x-1)*(x-2)) + (1/(2*x)+0.173+1/3)/(4*(x-2)) +
     v*(1/(4*x*(x-1))+1/(4*(x-1)))/2 + v^3/12
 
 variable {n : ℕ}
 
-theorem certificate (hl : 18 ≤ n) (hu : n < 100) :
+theorem certificate (hl : 17 ≤ n) (hu : n < 100) :
     let b := breadth n
     let d := cutoff n
     let u := testPoint n
@@ -24,9 +24,9 @@ theorem certificate (hl : 18 ≤ n) (hu : n < 100) :
     0 < d ∧ d < b ∧ b ≤ 7/15 ∧ x*(2*b)^(n-1) < 1 ∧
     (0.3+d/2)*(total n n/1000:ℝ) < x-3 ∧
     8*(2*b)^(n-3) < 1-(1-d/b)^3 ∧
-    0 < u ∧ 0.8/x*(2*u)^n ≤ 4 ∧
-    target n (1-d) ≤ (2-(1+0.8/x)^3)*u^3/6 := by
-  have hh := all_valid ⟨n-18,by omega⟩
+    0 < u ∧ 0.73/x*(2*u)^n ≤ 4 ∧
+    target n (1-d) ≤ (2-(1+0.73/x)^3)*u^3/6 := by
+  have hh := all_valid ⟨n-17,by omega⟩
   dsimp only at hh
   rw [Nat.add_sub_of_le hl] at hh
   unfold valid interior at hh
@@ -43,7 +43,7 @@ theorem certificate (hl : 18 ≤ n) (hu : n < 100) :
   · simpa using (Rat.cast_le (K := ℝ)).mpr h
   · simpa using (Rat.cast_le (K := ℝ)).mpr i
 
-theorem single_cost (hl : 18 ≤ n) (hu : n < 100) (i : ℕ) (hi : i < n) :
+theorem single_cost (hl : 17 ≤ n) (hu : n < 100) (i : ℕ) (hi : i < n) :
     1/(0.3 + min (breadth n) (Collar.grid ((i:ℝ)/n))) ≤ (cost n i:ℝ)/1000 := by
   have hn : 0 < n := by omega
   have hb := (certificate hl hu).2.2.1
@@ -69,7 +69,7 @@ theorem single_cost (hl : 18 ≤ n) (hu : n < 100) (i : ℕ) (hi : i < n) :
   push_cast at hr
   linarith only [hr]
 
-theorem barrier_bound (hl : 18 ≤ n) (hu : n < 100) :
+theorem barrier_bound (hl : 17 ≤ n) (hu : n < 100) :
     (0.3+cutoff n/2)*Collar.barrier n 0.3 (breadth n) < (n:ℝ)-3 := by
   have h (m : ℕ) (hm : m ≤ n) :
       ∑ i ∈ range m, 1/(0.3 + min (breadth n) (Collar.grid ((i:ℝ)/n))) ≤

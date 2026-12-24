@@ -10,10 +10,10 @@ open Spline (D sigma)
 variable {n : ℕ} {τ v d L : ℝ} {F : ℝ → ℝ}
 
 def limit (n : ℕ) (v τ : ℝ) :=
-  sigma (n-3) + (sigma n/(2*n)+0.17*τ+τ/3)/(4*((n:ℝ)-2)) +
+  sigma (n-3) + (sigma n/(2*n)+0.173*τ+τ/3)/(4*((n:ℝ)-2)) +
     v*(sigma (n-2) + τ/(4*((n:ℝ)-1)))/2 + τ*v^3/12
 
-theorem outer (hn : 18 ≤ n) (hl : 0 ≤ τ) (hL : 2 ≤ L)
+theorem outer (hn : 17 ≤ n) (hl : 0 ≤ τ) (hL : 2 ≤ L)
     (hf : JetClass n τ 0 L F) (hv : v ∈ Icc (0:ℝ) 1) (hd : d ∈ Icc (1-v) (L/2))
     (hz : iteratedDeriv (n-3+1) F d = 0) :
     |iteratedDeriv (n-3) F d| ≤ limit n v τ := by
@@ -39,8 +39,8 @@ theorem outer (hn : 18 ≤ n) (hl : 0 ≤ τ) (hL : 2 ≤ L)
   have hv' := hv.1
   gcongr
 
-theorem normalized (hn : 18 ≤ n) (v : ℝ) : limit n v (sigma n) = sigma n*target n v := by
-  have hn' : 18 ≤ (n:ℝ) := by exact_mod_cast hn
+theorem normalized (hn : 17 ≤ n) (v : ℝ) : limit n v (sigma n) = sigma n*target n v := by
+  have hn' : 17 ≤ (n:ℝ) := by exact_mod_cast hn
   have hn0 : 0 < n := by omega
   have hp : (0:ℝ) < (n:ℝ)-1 := by linarith
   have hp' : (0:ℝ) < (n:ℝ)-2 := by linarith
@@ -50,14 +50,14 @@ theorem normalized (hn : 18 ≤ n) (v : ℝ) : limit n v (sigma n) = sigma n*tar
   field_simp
   ring
 
-theorem limit_estimate (hn : 18 ≤ n) (hl : 0 ≤ τ) :
+theorem limit_estimate (hn : 17 ≤ n) (hl : 0 ≤ τ) :
     limit n 1 τ ≤ 0.03*(sigma n/n)+0.105*τ := by
-  have hn' : 18 ≤ (n:ℝ) := by exact_mod_cast hn
+  have hn' : 17 ≤ (n:ℝ) := by exact_mod_cast hn
   have hn0 : 0 < n := by omega
   have hp : (0:ℝ) < (n:ℝ)-1 := by linarith
   have hp' : (0:ℝ) < (n:ℝ)-2 := by linarith
   have hs : 0 < sigma n := by unfold sigma; positivity
-  have h2 : sigma (n-2) ≤ 0.015*(sigma n/n) := by
+  have h2 : sigma (n-2) ≤ 0.016*(sigma n/n) := by
     rw [sigma_second (by omega)]
     field_simp
     linarith
@@ -66,21 +66,21 @@ theorem limit_estimate (hn : 18 ≤ n) (hl : 0 ≤ τ) :
       Nat.cast_ofNat,div_le_iff₀ (by positivity)]
     linarith only [h2,show 0 ≤ sigma n/n by positivity,
       mul_le_mul_of_nonneg_right hn' (show 0 ≤ sigma n/n by positivity)]
-  have he : τ/(4*((n:ℝ)-1)) ≤ 0.015*τ := by rw [div_le_iff₀ (by positivity)]; nlinarith
-  have hh : (sigma n/(2*n)+0.17*τ+τ/3)/(4*((n:ℝ)-2)) ≤
-      (0.5*(sigma n/n)+0.17*τ+τ/3)/64 := by
+  have he : τ/(4*((n:ℝ)-1)) ≤ 0.016*τ := by rw [div_le_iff₀ (by positivity)]; nlinarith
+  have hh : (sigma n/(2*n)+0.173*τ+τ/3)/(4*((n:ℝ)-2)) ≤
+      (0.5*(sigma n/n)+0.173*τ+τ/3)/60 := by
     rw [show sigma n/(2*n) = 0.5*(sigma n/n) by ring]
     exact div_le_div_of_nonneg_left (by positivity) (by norm_num) (by linarith)
   unfold limit
   linarith only [h2,h3,he,hh,hl,show 0 ≤ sigma n/n by positivity]
 
-theorem low (hn : 18 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n) : StationaryCap n (n-3) τ := by
+theorem low (hn : 17 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n) : StationaryCap n (n-3) τ := by
   intro F d hf hd hz
   have he := outer hn hl (by norm_num) hf (v := 1) ⟨by norm_num,le_rfl⟩
     ⟨by linarith [hd.1],by linarith [hd.2]⟩ hz
   obtain ⟨G,hg,h⟩ := cap_witness (by omega : n-3+1 < n) hl hu
   refine ⟨G,hg,he.trans ((limit_estimate hn hl).trans ?_)⟩
-  have hn' : 18 ≤ (n:ℝ) := by exact_mod_cast hn
+  have hn' : 17 ≤ (n:ℝ) := by exact_mod_cast hn
   have hn0 : 0 < n := by omega
   have hs : 0 < sigma n := by unfold sigma; positivity
   have hp : 0 < D n (n-3) := by unfold D; positivity

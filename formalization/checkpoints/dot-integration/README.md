@@ -234,6 +234,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **48.** [Initial](../../KiwiLean/P25b/Initial.lean) obtains faithful normalized representations and a uniform forward split from the monadic NIP and oligomorphy hypotheses. [HistoryTree](../../KiwiLean/P25b/HistoryTree.lean) decorates every node with finite sets of earlier products. [HistoryRepeat](../../KiwiLean/P25b/HistoryRepeat.lean) selects three contexts with identical boundary records and the same idempotent product. This makes the check for repeating a context local. The duplication, termination and assembly of a labelled embedding are still needed.
 * **7.** [PivotalTwins](../../KiwiLean/R404/PivotalTwins.lean) builds separated lattice paths from opposite neighbours of the centre. [PivotalLanding](../../KiwiLean/R404/PivotalLanding.lean) controls their boundary contacts. These are geometric steps towards the bounded-radius estimate.
 
+### All terminal orders, pivotal lower bound and a decreasing charge
+
+* **41.** [KarlinTerminal](../../KiwiLean/R411/KarlinTerminal.lean) covers the last three orders for every admissible n and cap, and all orders for n ≥ 100. Exactly 4,560 pairs have yet to be covered by this theorem.
+* **7.** [PivotalComparisonWindow](../../KiwiLean/R404/PivotalComparisonWindow.lean) establishes a lower bound of order R^(−5/4) for marked quadrilaterals whose angular mass is bounded below, using the R398 chart and marked Cardy inputs. The narrow-angle upper bound and transfer to the disk event are still required.
+* **48.** [Duplicate](../../KiwiLean/P25b/Duplicate.lean) preserves a faithful configuration after duplicating three blocks. [Graft](../../KiwiLean/P25b/Graft.lean) lifts a local replacement, and [PictureCrop](../../KiwiLean/P25b/PictureCrop.lean) prunes the side trees. [StageMass](../../KiwiLean/P25b/StageMass.lean) gives a natural number measure for decreasing the number of branches above an elastic edge. The termination argument and final assembly remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

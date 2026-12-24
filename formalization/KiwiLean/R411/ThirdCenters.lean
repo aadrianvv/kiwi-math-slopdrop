@@ -63,11 +63,11 @@ theorem cubic_center (ht : v ∈ Icc (-1:ℝ) 1)
   · linarith only [hp,mul_le_mul_of_nonneg_right (neg_le_abs (j 0)) (sq_nonneg v)]
   linarith only [hm,mul_le_mul_of_nonneg_right (le_abs_self (j 0)) (sq_nonneg v)]
 
-theorem centers (hn : 18 ≤ n) (hτ : 0 ≤ τ) (hf : JetClass n τ (-1) 1 F) :
+theorem centers (hn : 17 ≤ n) (hτ : 0 ≤ τ) (hf : JetClass n τ (-1) 1 F) :
     |iteratedDeriv (n-2) F 0| ≤ sigma (n-2) + τ/(4*((n:ℝ)-1)) ∧
     |iteratedDeriv (n-3) F 0| ≤ sigma (n-3) +
-      (sigma n/(2*n)+0.17*τ+τ/3)/(4*((n:ℝ)-2)) := by
-  have hn' : 18 ≤ (n:ℝ) := by exact_mod_cast hn
+      (sigma n/(2*n)+0.173*τ+τ/3)/(4*((n:ℝ)-2)) := by
+  have hn' : 17 ≤ (n:ℝ) := by exact_mod_cast hn
   have hn0 : 0 < n := by omega
   have hp : (0:ℝ) < (n:ℝ)-1 := by linarith
   have hp' : (0:ℝ) < (n:ℝ)-2 := by linarith
@@ -89,7 +89,7 @@ theorem centers (hn : 18 ≤ n) (hτ : 0 ≤ τ) (hf : JetClass n τ (-1) 1 F) :
     rw [Nat.cast_sub (by omega : 2 ≤ n),Nat.cast_ofNat,show (n:ℝ)-2+1=n-1 by ring]
     field_simp
     ring
-  have hj : |j 0| ≤ sigma n/(2*n)+0.17*τ := by
+  have hj : |j 0| ≤ sigma n/(2*n)+0.173*τ := by
     obtain ⟨s,hs,he⟩ : ∃ s : ℝ, |s| = 1 ∧ s*j 0 = |j 0| := by
       rcases le_total 0 (j 0) with h|h
       · exact ⟨1,abs_one,by simp [abs_of_nonneg h]⟩
@@ -108,7 +108,7 @@ theorem centers (hn : 18 ≤ n) (hτ : 0 ≤ τ) (hf : JetClass n τ (-1) 1 F) :
         constructor <;> nlinarith [sq_nonneg (t-1/6),sq_nonneg (t+1/6)]
       linarith only [h2,h3,mul_le_mul_of_nonneg_left h4 hτ]
     rw [he,sigma_prev (by omega),Nat.cast_sub (by omega : 1 ≤ n),Nat.cast_one,sub_add_cancel] at h1
-    have h2 : (3*τ)/(2*n) ≤ τ/12 := by rw [div_le_iff₀ (by positivity)]; nlinarith
+    have h2 : (3*τ)/(2*n) ≤ 0.089*τ := by rw [div_le_iff₀ (by positivity)]; nlinarith
     linarith only [h1,h2,hτ]
   refine (exact_center (by omega : 2 ≤ n-3)
     (hf.1.of_le (by exact_mod_cast (show n-3 ≤ n-1 by omega))) hf.2.1

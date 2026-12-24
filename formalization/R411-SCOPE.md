@@ -1,12 +1,12 @@
 # R411 · Karlin’s endpoint conjecture for large n
 
-The following cases of the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
-are proved for real functions and every finite cap τ ≥ 0.
+[KarlinTerminal](KiwiLean/R411/KarlinTerminal.lean) combines the following cases of the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
+for real functions and every finite cap τ ≥ 0.
 
 * [All orders](KiwiLean/R411/KarlinHundred.lean) for n ≥ 100 and 1 ≤ k < n.
 * [The order k = n−1](KiwiLean/R411/KarlinPenultimateAll.lean) for every n ≥ 2.
 * [The order k = n−2](KiwiLean/R411/KarlinSecondLastAll.lean) for every n ≥ 3.
-* [The order k = n−3](KiwiLean/R411/KarlinThird.lean) for n ≥ 18.
+* [The order k = n−3](KiwiLean/R411/KarlinThirdAll.lean) for every n ≥ 4.
 
 All four theorems prove that the supremum at 1 is the greatest of the
 pointwise suprema on [−1, 1] and that the value at −1 is the same.
@@ -80,14 +80,17 @@ orders for n ≥ 100. The [stationary quadrature](KiwiLean/R411/TerminalQuadratu
 cancels the cubic coefficient in the integral estimate.
 
 For the third-last order [ThirdData](KiwiLean/R411/ThirdData.lean)
-checks 82 sets of rational inequalities in the kernel, one per n from 18
+checks 83 sets of rational inequalities in the kernel, one per n from 17
 to 99. [ThirdNumeric](KiwiLean/R411/ThirdNumeric.lean) converts the rounded
 barrier sum to a real bound. [KarlinThird](KiwiLean/R411/KarlinThird.lean)
-combines it with the stationary and endpoint comparisons.
+combines it with the stationary and endpoint comparisons. For n from 4
+through 16 [ThirdSmallData](KiwiLean/R411/ThirdSmallData.lean) checks a
+second set of comparisons, with a [quartic argument](KiwiLean/R411/QuarticComparison.lean)
+at n = 4.
 
-For 2 ≤ n < 256 the combined results cover 27,811 of 32,385 pairs
-(n,k) for every nonnegative cap. The 4,574 remaining pairs have
-4 ≤ n < 18 and 1 ≤ k ≤ n−3, or 18 ≤ n < 100 and 1 ≤ k ≤ n−4.
+For 2 ≤ n < 256 the combined results cover 27,825 of 32,385 pairs
+(n,k) for every nonnegative cap. The 4,560 remaining pairs have
+5 ≤ n < 100 and 1 ≤ k ≤ n−4.
 The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -98,12 +101,9 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll KiwiLean.R411.KarlinSecondLastAll KiwiLean.R411.KarlinThird
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinHundred.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinPenultimateAll.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinSecondLastAll.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinThird.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll KiwiLean.R411.KarlinSecondLastAll KiwiLean.R411.KarlinThird
+lake build KiwiLean.R411.KarlinTerminal
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinTerminal.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinTerminal KiwiLean.R411.KarlinThirdAll KiwiLean.R411.KarlinHundred
 ```
 
 All four theorems report only `propext`, `Classical.choice` and `Quot.sound`.

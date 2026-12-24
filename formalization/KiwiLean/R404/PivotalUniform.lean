@@ -88,18 +88,23 @@ theorem child_radius {ε C : ℝ} {Q : Quad} {S : Scan Q} (P : Parallel S ε C)
 def smallerBounds (N δ l u : ℝ) (Q : Quad) : Prop :=
   ∀ R : Quad, MarkedQuad R → N ≤ radius R.sites → R.sites.ncard < Q.sites.ncard → Between δ l u R
 
-theorem wide_step (charts : DomainCharts) (cardy : MarkedCardy) :
+def inRange (cap : ℝ → Prop) (N δ l u : ℝ) (Q : Quad) : Prop :=
+  ∀ R : Quad, MarkedQuad R → N ≤ radius R.sites → cap (radius R.sites) →
+    R.sites.ncard < Q.sites.ncard → Between δ l u R
+
+theorem limited_step (charts : DomainCharts) (cardy : MarkedCardy) :
     ∃ q : ℝ, 0 < q ∧ ∀ δ : ℝ, 0 < δ → δ ≤ q → δ ≤ 1 →
-    ∀ᶠ R : ℝ in atTop, ∀ Q : Quad, radius Q.sites = R → MarkedQuad Q →
+    ∀ᶠ R : ℝ in atTop, ∀ cap : ℝ → Prop,
+      (∀ r ≤ R, cap r) → ∀ Q : Quad, radius Q.sites = R → MarkedQuad Q →
       maximal Q.offsets → separated q Q → ∀ {N l u : ℝ}, 2*N ≤ R → 0 ≤ l → 0 ≤ u →
-      smallerBounds N δ l u Q → Between δ l u Q := by
+      inRange cap N δ l u Q → Between δ l u Q := by
   obtain ⟨q,qp,window⟩ := accuracy_window charts cardy
   obtain ⟨D⟩ := Calibration.exists_calibration (by norm_num : (3072:ℝ) ≤ 3072)
   refine ⟨q,qp,?_⟩
   intro δ dp dq d1
   filter_upwards [window,ready_window qp dp dq d1 D,eventually_gt_atTop (1:ℝ)]
     with R acc ready r1
-  intro Q eq marked m wide N l u big lp up prev
+  intro cap lim Q eq marked m wide N l u big lp up prev
   subst R
   have h := acc Q.sites rfl
   have space (i : Fin 3) : 32*mesh (radius Q.sites ^ (-q)) ≤ distEnd (Q.offsets i) := by
@@ -107,9 +112,71 @@ theorem wide_step (charts : DomainCharts) (cardy : MarkedCardy) :
     rw [one_div,inv_inv] at low
     linarith only [low,h.fine.thin,h.fine.pos]
   obtain ⟨S,⟨P⟩,final⟩ := physical_scan marked r1 h space
+  have below (ω : Config) : cap (radius (S.final ω).sites) := by
+    have e := (P.moves ω 0).elapsed
+    rw [P.time ω] at e
+    exact lim _ ((log_le_log_iff (radius_pos (final ω)) (radius_pos marked)).mp (sub_nonneg.mp e))
   exact P.descend (ready Q rfl) m wide lp up fun ω =>
     prev _ (final ω) ((show N ≤ radius Q.sites / 2 by linarith only [big]).trans
-      (child_radius P h.fine marked ω (final ω))) (ncard_lt_ncard (P.smaller ω) Q.domain.1)
+      (child_radius P h.fine marked ω (final ω))) (below ω)
+      (ncard_lt_ncard (P.smaller ω) Q.domain.1)
+
+theorem wide_step (charts : DomainCharts) (cardy : MarkedCardy) :
+    ∃ q : ℝ, 0 < q ∧ ∀ δ : ℝ, 0 < δ → δ ≤ q → δ ≤ 1 →
+    ∀ᶠ R : ℝ in atTop, ∀ Q : Quad, radius Q.sites = R → MarkedQuad Q →
+      maximal Q.offsets → separated q Q → ∀ {N l u : ℝ}, 2*N ≤ R → 0 ≤ l → 0 ≤ u →
+      smallerBounds N δ l u Q → Between δ l u Q := by
+  obtain ⟨q,qp,step⟩ := limited_step charts cardy
+  refine ⟨q,qp,?_⟩
+  intro δ dp dq d1
+  filter_upwards [step δ dp dq d1] with R ok
+  intro Q eq marked m wide N l u big lp up prev
+  exact ok (fun _ => True) (fun _ _ => trivial) Q eq marked m wide big lp up
+    (fun T t large _ lt => prev T t large lt)
+
+theorem limited_induction (charts : DomainCharts) (cardy : MarkedCardy) :
+    ∃ q : ℝ, 0 < q ∧ ∀ δ : ℝ, 0 < δ → δ ≤ q → δ ≤ 1 →
+    ∀ᶠ N : ℝ in atTop, ∀ cap : ℝ → Prop, (∀ a b, a ≤ b → cap b → cap a) →
+      ∀ l u : ℝ, 0 ≤ l → 0 ≤ u →
+      (∀ Q : Quad, MarkedQuad Q → N ≤ radius Q.sites → radius Q.sites < 2*N →
+        Between δ l u Q) →
+      (∀ Q : Quad, MarkedQuad Q → 2*N ≤ radius Q.sites → cap (radius Q.sites) → maximal Q.offsets →
+        ¬separated q Q → inRange cap N δ l u Q → Between δ l u Q) →
+      ∀ Q : Quad, MarkedQuad Q → N ≤ radius Q.sites → cap (radius Q.sites) → Between δ l u Q := by
+  obtain ⟨q,qp,step⟩ := limited_step charts cardy
+  refine ⟨q,qp,?_⟩
+  intro δ dp dq d1
+  obtain ⟨M,ok⟩ := eventually_atTop.mp (step δ dp dq d1)
+  filter_upwards [eventually_ge_atTop M] with N mn
+  intro cap downward l u lp up small narrow Q
+  induction Q using (measure (fun Q : Quad => Q.sites.ncard)).wf.induction with
+  | h Q ih =>
+    intro marked big upper
+    obtain ⟨R,m,s,b⟩ := choose_tip marked
+    apply s.apply
+    rw [s.radius_eq] at big upper
+    rcases lt_or_ge (radius R.sites) (2*N) with low|high
+    · exact small R m big low
+    have prev : inRange cap N δ l u R := fun T t large c lt =>
+      ih T (by change T.sites.ncard < Q.sites.ncard; rw [s.number]; exact lt) t large c
+    by_cases sep : separated q R
+    · exact ok _ (mn.trans big) cap (fun _ le => downward _ _ le upper)
+        R rfl m b sep high lp up prev
+    exact narrow R m high upper b sep prev
+
+theorem capped_induction (charts : DomainCharts) (cardy : MarkedCardy) :
+    ∃ q : ℝ, 0 < q ∧ ∀ δ : ℝ, 0 < δ → δ ≤ q → δ ≤ 1 →
+    ∀ᶠ N : ℝ in atTop, ∀ C l u : ℝ, 0 ≤ l → 0 ≤ u →
+      (∀ Q : Quad, MarkedQuad Q → N ≤ radius Q.sites → radius Q.sites < 2*N →
+        Between δ l u Q) →
+      (∀ Q : Quad, MarkedQuad Q → 2*N ≤ radius Q.sites → radius Q.sites ≤ C → maximal Q.offsets →
+        ¬separated q Q → inRange (· ≤ C) N δ l u Q → Between δ l u Q) →
+      ∀ Q : Quad, MarkedQuad Q → N ≤ radius Q.sites → radius Q.sites ≤ C → Between δ l u Q := by
+  obtain ⟨q,qp,step⟩ := limited_induction charts cardy
+  refine ⟨q,qp,?_⟩
+  intro δ dp dq d1
+  filter_upwards [step δ dp dq d1] with N ok
+  exact fun C => ok (· ≤ C) (fun _ _ lt le => lt.trans le)
 
 theorem marked_induction (charts : DomainCharts) (cardy : MarkedCardy) :
     ∃ q : ℝ, 0 < q ∧ ∀ δ : ℝ, 0 < δ → δ ≤ q → δ ≤ 1 →
@@ -119,26 +186,16 @@ theorem marked_induction (charts : DomainCharts) (cardy : MarkedCardy) :
       (∀ Q : Quad, MarkedQuad Q → 2*N ≤ radius Q.sites → maximal Q.offsets →
         ¬separated q Q → smallerBounds N δ l u Q → Between δ l u Q) →
       ∀ Q : Quad, MarkedQuad Q → N ≤ radius Q.sites → Between δ l u Q := by
-  obtain ⟨q,qp,step⟩ := wide_step charts cardy
+  obtain ⟨q,qp,step⟩ := limited_induction charts cardy
   refine ⟨q,qp,?_⟩
   intro δ dp dq d1
-  obtain ⟨M,ok⟩ := eventually_atTop.mp (step δ dp dq d1)
-  filter_upwards [eventually_ge_atTop M] with N mn
-  intro l u lp up small narrow Q
-  induction Q using (measure (fun Q : Quad => Q.sites.ncard)).wf.induction with
-  | h Q ih =>
-    intro marked big
-    obtain ⟨R,m,s,b⟩ := choose_tip marked
-    apply s.apply
-    rw [s.radius_eq] at big
-    rcases lt_or_ge (radius R.sites) (2*N) with low|high
-    · exact small R m big low
-    have prev : smallerBounds N δ l u R := fun T t large lt =>
-      ih T (by change T.sites.ncard < Q.sites.ncard; rw [s.number]; exact lt) t large
-    by_cases sep : separated q R
-    · exact ok _ (mn.trans big) R rfl m b sep high lp up prev
-    exact narrow R m high b sep prev
+  filter_upwards [step δ dp dq d1] with N ok
+  intro l u lp up small narrow Q m big
+  refine ok (fun _ => True) (fun _ _ _ _ => trivial) l u lp up small ?_ Q m big trivial
+  intro R r large _ mx sep prev
+  exact narrow R r large mx sep (fun T t h lt => prev T t h trivial lt)
 
+#print axioms capped_induction
 #print axioms wide_step
 #print axioms marked_induction
 end KiwiLean.R404.Triangular.PivotalAngle

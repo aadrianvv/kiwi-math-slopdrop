@@ -2,15 +2,15 @@ import KiwiLean.R411.ThirdNumeric
 import KiwiLean.R411.KarlinHigh
 import KiwiLean.R411.SecondSplice
 
-/-! # The initial interval for the third-last derivative, 18 ≤ n < 100 -/
+/-! # The initial interval for the third-last derivative, 17 ≤ n < 100 -/
 namespace KiwiLean.R411.Third
 open Set Polynomial Collar
 open Spline (D sigma D_step)
 
 variable {n k m : ℕ} {d L : ℝ} {F : ℝ → ℝ} {z : ℕ → ℝ}
 
-theorem third_ratio (hl : 18 ≤ n) : 0.13*sigma n ≤ D n (n-3) ∧ D n (n-3) ≤ sigma n/6 := by
-  have hn' : 18 ≤ (n:ℝ) := by exact_mod_cast hl
+theorem third_ratio (hl : 17 ≤ n) : 0.13*sigma n ≤ D n (n-3) ∧ D n (n-3) ≤ sigma n/6 := by
+  have hn' : 17 ≤ (n:ℝ) := by exact_mod_cast hl
   have hn : 0 < n := by omega
   have hs : 0 < sigma n := by unfold sigma; positivity
   have hp : (0:ℝ) < (n:ℝ)-1 := by linarith
@@ -24,7 +24,7 @@ theorem third_ratio (hl : 18 ≤ n) : 0.13*sigma n ≤ D n (n-3) ∧ D n (n-3) �
       mul_le_mul_of_nonneg_right hn' hs.le,hs]
   linarith only [he,mul_le_mul_of_nonneg_left h2.2 (show (0:ℝ) ≤ 2*n-5 by linarith),hs]
 
-theorem controls (hl : 18 ≤ n) (hu : n < 100) (hk : k+3 = n)
+theorem controls (hl : 17 ≤ n) (hu : n < 100) (hk : k+3 = n)
     (hd : d ∈ Ioc 0 (cutoff n)) (hc : Capped n (d/cutoff n*breadth n) m z) :
     |(derivative^[k] (term m z)).eval d| ≤ |(derivative^[k] (term m z)).eval 0| := by
   let a := d/cutoff n
@@ -40,7 +40,7 @@ theorem controls (hl : 18 ≤ n) (hu : n < 100) (hk : k+3 = n)
   refine (mul_le_mul_of_nonneg_left he (by positivity)).trans_lt ?_
   linarith only [barrier_bound hl hu,show (k:ℝ)+3=n by exact_mod_cast hk]
 
-theorem gain (hl : 18 ≤ n) (hu : n < 100) (hd : d ∈ Ioc 0 (cutoff n)) :
+theorem gain (hl : 17 ≤ n) (hu : n < 100) (hd : d ∈ Ioc 0 (cutoff n)) :
     Gain n (n-3) (d/cutoff n*breadth n) d := by
   let b := d/cutoff n*breadth n
   obtain ⟨hr,hrb,_,_,_,hc,_⟩ := certificate hl hu
@@ -66,7 +66,7 @@ theorem gain (hl : 18 ≤ n) (hu : n < 100) (hd : d ∈ Ioc 0 (cutoff n)) :
   rw [h2]
   gcongr
 
-theorem near (hl : 18 ≤ n) (hu : n < 100) (hd : d ∈ Ioc 0 (cutoff n))
+theorem near (hl : 17 ≤ n) (hu : n < 100) (hd : d ∈ Ioc 0 (cutoff n))
     (hL : 2 ≤ L) (hf : IntervalAdmissible n 0 L F) :
     ∃ G : ℝ → ℝ, IntervalAdmissible n 0 L G ∧
       |iteratedDeriv (n-3) F d| < |iteratedDeriv (n-3) G 0| := by
