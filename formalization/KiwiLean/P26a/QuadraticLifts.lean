@@ -40,7 +40,7 @@ theorem quadratic_span :
   rw [images,quadratic,map_mul,map_X,map_X,map_mul]
   rfl
 
-theorem image_sum [Fintype J] (B : J → MvPolynomial V R) (c : J → R) :
+theorem image_sum {d : ℕ} (x : Fin d → V → R) [Fintype J] (B : J → MvPolynomial V R) (c : J → R) :
     Canonical.project Δ (rows x f) (MvPolynomial.map f (∑ j, C (c j) * B j)) =
       ∑ j, f (c j) • images Δ x f B j := by
   rw [map_sum,map_sum]

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checked advances after the initial Dot snapshot. Pass one or more result IDs
-# for a smaller replay. With no arguments all eight groups are checked.
+# for a smaller replay. With no arguments all listed groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R404 R007 R419 R411 R418 R407 R408 S0005; fi
+if [[ $# == 0 ]]; then set -- R404 R007 R419 R420 R411 R418 R407 R408 S0005; fi
 modules=()
 for result in "$@"; do
   case "$result" in
@@ -80,12 +80,19 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{MomentExits,MomentCondition,MomentConditionalLimit})
       modules+=(KiwiLean.R404.{MomentPassage,MomentSpokes,MomentSplice,MomentUnsafe,MomentBadBands,MomentRare,MomentAnnular,MomentAnnularPrice,MomentAnnularLimit})
       modules+=(KiwiLean.R404.{MixSplit,MixOrder,MixEnds,MixBase,MixCrown,MixRoutes,MixTrack,MixJoin,MixMaintains,MixPay,MixRelative,MixBridge})
+      modules+=(KiwiLean.R404.{MixCharges,MixRates,MixLaw,MixPositive,MixUnsafe,MixError,MixApprox,MixFiber,MixAmplification,MixImprove,MixLimit,MixOpt})
+      modules+=(KiwiLean.R404.{MixDiskClusters,MixDiskSplice,MixDiskTest,MixDiskNormalize,MixDiskLimit})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
         mod=${source%.lean}
         modules+=("${mod//\//.}")
       done
+      ;;
+    R420|P26b)
+      modules+=(KiwiLean.R420.{Pairing,Derivatives})
+      modules+=(KiwiLean.R420.{MovingOrigin,Quadrics,Stress,Lift,Reconstruction,Parameters,EvenCartier,Integral,Anisotropy,Column,DoubleCommutator,Multiplier,QuotientDirections})
+      modules+=(KiwiLean.R420.{Exchange,Socle,ScalarTransfer,Transfer,Bidegree,Prolong})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -226,6 +233,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{TiltedMoment,TiltedMGF,TentScales,TentFunction,TentLoss,TentAccumulation,PeakPenalty,DominanceBudget,DominanceUpper})
       modules+=(KiwiLean.R007.{PrefixReserve,PrefixTransfer,PrefixSlope,LowSurvivalTransfer,LowDyadicScales,LowDyadicBlock,LowDyadicTransfer,LowDyadicSampler,LowDyadicUpper})
       modules+=(KiwiLean.R007.{LogCell,LogCellEnergy,LogCellPair,LogCellField,LogCellTail,LogCellGuard,LogCellInterval,LogCellTilt,LogCellRate})
+      modules+=(KiwiLean.R007.{RateScales,RateBarrier,RateLosses,RatePrice,RateSelection,RateConjugate,StationaryUpper,LowerTilt,LowerField})
+      modules+=(KiwiLean.R007.{ArrayHarris,HarrisEvent,LowerTransfer,WeightedBallot,BallotMass,BallotEnergy})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})

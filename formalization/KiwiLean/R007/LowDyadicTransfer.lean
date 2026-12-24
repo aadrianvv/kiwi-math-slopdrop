@@ -29,7 +29,7 @@ theorem measurable_whiteSurvival (d K H : ℕ) (δ : ℝ) :
 def whitePrice {M : ℝ} (hM : 0 < M) (d K H : ℕ) (δ : ℝ) :=
   ((whiteCells hM 0 d).prod (whiteCells hM 0 d)).real (whiteSurvival d K H δ)
 
-private theorem pair_discrepancy {M : ℝ} (hM : 0 < M) {d : ℕ} (x y : Fin d → ℕ)
+theorem pair_discrepancy {M : ℝ} (hM : 0 < M) {d : ℕ} (x y : Fin d → ℕ)
     (u v : Fin d → ℝ) (k : ℕ) :
     lowGap M (x,y) k - whiteGap u v k =
       discrepancy hM 0 y v k - discrepancy hM 0 x u k := by

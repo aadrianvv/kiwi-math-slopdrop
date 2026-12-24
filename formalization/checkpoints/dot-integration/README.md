@@ -346,6 +346,18 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **25.** [UniformEndpoint](../../KiwiLean/S0005/UniformEndpoint.lean) recovers the endpoint and its direction by Borel maps of angular occupation alone. [ConeDecoder](../../KiwiLean/S0005/ConeDecoder.lean) exploits terminal pieces lying inside a wedge, together with the almost sure absence of a return to the wedge vertex within it. This removes the last cut-point hypothesis. See the [complete scope](../../S0005-SCOPE.md).
 
+### Four-arm mixing, stationary upper rates and middle stresses
+
+* **7.** [MixLimit](../../KiwiLean/R404/MixLimit.lean) proves that the difference between the two conditional laws on distant observations tends uniformly to zero as the inner scale shrinks. The result uses the four-arm power comparison and crossing charts and treats square boundaries. The full near-critical limit is still needed.
+* **12.** [StationaryUpper](../../KiwiLean/R007/StationaryUpper.lean) identifies a common stationary survival exponent θ and a positive prefactor. For every σ < θ/2, both conjugate dominance and graphical probabilities multiplied by n^σ tend to zero. This does not yet identify their leading constants.
+* **34 · R420.** [Stress](../../KiwiLean/R420/Stress.lean) turns derivative generation into degree-one detection. [Reconstruction](../../KiwiLean/R420/Reconstruction.lean) proves affine equivalence from equal middle stresses assuming detection for both configurations. [Anisotropy](../../KiwiLean/R420/Anisotropy.lean) proves that no nonzero middle class of the generic rational parameter quotient of a mod-two homology sphere has square zero in even dimension. [Multiplier](../../KiwiLean/R420/Multiplier.lean) gives an exchange identity. For the natural-coordinate proof, [Lift](../../KiwiLean/R420/Lift.lean) uniquely lifts each quadratic correction under cancellation and local representability, by varying one coordinate at a time. Both detection arguments are still in progress.
+
+### Disk exits, weighted ballots and changes of field
+
+* **7.** [MixDiskLimit](../../KiwiLean/R404/MixDiskLimit.lean) transfers the mixing estimate to Euclidean disk exits for events supported away from the inner hole. Several marked sites still have to be handled jointly.
+* **12.** [LowerTransfer](../../KiwiLean/R007/LowerTransfer.lean) gives a lower bound with a positive margin on the central cuts for unconditioned geometric arrays. [BallotEnergy](../../KiwiLean/R007/BallotEnergy.lean) bounds the probability of satisfying the weighted ballot inequalities from an initial buffer. Conditioning on the exact area is still necessary.
+* **34 · R420.** [Exchange](../../KiwiLean/R420/Exchange.lean) and [Prolong](../../KiwiLean/R420/Prolong.lean) address the algebraic steps in degree-one detection. [Transfer](../../KiwiLean/R420/Transfer.lean) carries detection to real coordinates by taking coefficients in a basis of the field extension. [Bidegree](../../KiwiLean/R420/Bidegree.lean) proves the vanishing argument in the natural-coordinate proof by comparing a single polynomial coefficient.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

@@ -22,9 +22,9 @@ noncomputable section
 open MvPolynomial Canonical
 
 variable {V R K L J : Type*} [CommRing R] [Field K] [Field L]
-    [Fintype V] (Δ : Complex V) (x : Fin 5 → V → R) (f : R →+* K) (g : R →+* L)
+    [Fintype V] {d : ℕ} (Δ : Complex V) (x : Fin d → V → R) (f : R →+* K) (g : R →+* L)
 
-@[expose] def rows : Fin 5 → V → K := fun i v => f (x i v)
+@[expose] def rows : Fin d → V → K := fun i v => f (x i v)
 
 abbrev Common := {p : MvPolynomial V R //
   MvPolynomial.map f p ∈ Δ.reduced (rows x f) ∧ MvPolynomial.map g p ∈ Δ.reduced (rows x g)}
@@ -43,7 +43,7 @@ private theorem lift_multiple {S : Submodule K (MvPolynomial V K)}
     dsimp only [r] at mem
     rwa [map_mul,map_monomial,map_one,← smul_mul_assoc,smul_monomial,smul_eq_mul,mul_one] at mem
 
-private theorem lift_form (i : Fin 5) : MvPolynomial.map f (∑ v, C (x i v) * X v) =
+private theorem lift_form (i : Fin d) : MvPolynomial.map f (∑ v, C (x i v) * X v) =
     form (rows x f i) := by
   simp only [map_sum,map_mul,map_C,map_X,← C_mul',form,rows]
 

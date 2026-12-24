@@ -24,7 +24,7 @@ open MvPolynomial Canonical Module
 universe u
 
 variable {V L : Type u} {R K J : Type*} [CommRing R] [Field K] [Field L]
-    [Fintype V] [DecidableEq V] {Δ : Complex V} {x : Fin 5 → V → R}
+    [Fintype V] [DecidableEq V] {Δ : Complex V} {d : ℕ} {x : Fin d → V → R}
     {f : R →+* K} {g : R →+* L}
 
 theorem spanning (inj : Function.Injective g) {k : ℕ} (B : J → MvPolynomial V R)
@@ -55,15 +55,15 @@ theorem spanning (inj : Function.Injective g) {k : ℕ} (B : J → MvPolynomial 
     rw [zero]
     exact Submodule.zero_mem _
 
-private theorem top_generated (h : Complex.HomologySphere 5 Δ)
+theorem top_generated (h : Complex.HomologySphere d Δ)
     (interp : Interpolates Δ (rows x f)) {q : MvPolynomial V R}
-    (hom : q.IsHomogeneous 5) (ne : Canonical.project Δ (rows x f) (MvPolynomial.map f q) ≠ 0) :
-    linear Δ (rows x f) ^ 5 ≤
+    (hom : q.IsHomogeneous d) (ne : Canonical.project Δ (rows x f) (MvPolynomial.map f q) ≠ 0) :
+    linear Δ (rows x f) ^ d ≤
       Submodule.span K (Set.range (images Δ x f (fun _ : Unit => q))) := by
   let y := Canonical.project Δ (rows x f) (MvPolynomial.map f q)
   let W := Submodule.span K (Set.range (images Δ x f (fun _ : Unit => q)))
   obtain ⟨z,le⟩ := top_span h interp
-  have mem : y ∈ linear Δ (rows x f) ^ 5 := by
+  have mem : y ∈ linear Δ (rows x f) ^ d := by
     rw [← component]
     exact ⟨_,(mem_homogeneousSubmodule _ _).mpr (hom.map f),rfl⟩
   obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp (le mem)
@@ -77,7 +77,7 @@ private theorem top_generated (h : Complex.HomologySphere 5 Δ)
   rw [← hc] at sub
   simpa only [inv_smul_smul₀ nz] using W.smul_mem c⁻¹ sub
 
-theorem top_nonzero (h : Complex.HomologySphere 5 Δ)
+theorem top_nonzero {x : Fin 5 → V → R} (h : Complex.HomologySphere 5 Δ)
     (interp : Interpolates Δ (rows x f)) (high : Standard Δ (rows x g))
     (inj : Function.Injective g) {q : MvPolynomial V R}
     (hom : q.IsHomogeneous 5) (ne : Canonical.project Δ (rows x f) (MvPolynomial.map f q) ≠ 0) :

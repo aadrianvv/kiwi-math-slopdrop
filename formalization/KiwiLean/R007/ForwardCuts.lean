@@ -18,7 +18,7 @@ theorem side_le_root {n : ℕ} (u : atArea n) : u.val.d ≤ n.sqrt := by
   have e : u.val.d^2 + arrayMass u.val.counts.1 + arrayMass u.val.counts.2 = n := u.property
   omega
 
-private theorem safe_real {d : ℕ} (a : Fin d → ℤ) (x : ℤ) (b : Fin d → Bool)
+theorem safe_real {d : ℕ} (a : Fin d → ℤ) (x : ℤ) (b : Fin d → Bool)
     (H : safe a x b) (w : Fin d → ℝ) (u : ℝ) (U : 0 ≤ u) (W : ∀ i, 0 ≤ w i)
     (M : Antitone w) (C : ∀ i, w i ≤ u) :
     0 ≤ x*u + ∑ i : Fin d, w i * (signStep (a i) (b i):ℝ) := by
