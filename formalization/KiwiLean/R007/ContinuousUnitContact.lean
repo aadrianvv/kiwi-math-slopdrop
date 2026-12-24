@@ -16,5 +16,5 @@ theorem finite_continuous_unit_contact {Ω:Type} [MeasurableSpace Ω] {P:Measure
     ∀ ε:ℝ,0<ε→ε≤1/2→
     let A:={w|∀t∈Icc 0 T,U t w≤b t}
     P.real (A ∩ {w|∃x∈Icc 0 1,b (s+x)-ε≤U (s+x) w})≤c*ε*P.real A :=
-  continuous_unit_contact_of_price (J:=J) (finite_interval_block_cost law)
+  continuous_unit_contact_of_price (X:=fun T t=>J (interior T t)) (finite_interval_block_cost law)
 end KiwiLean.R007.Gaussian

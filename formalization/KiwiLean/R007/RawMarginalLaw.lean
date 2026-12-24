@@ -16,7 +16,7 @@ theorem dominated_raw_limit_measure {X:Type*} [MeasurableSpace X] (Q:ℝ→Measu
     (dom:∀t A,MeasurableSet A→(Q t).real A≤K*sqrt (W.real A)) (c:Set X→ℝ)
     (lim:∀A,MeasurableSet A→Tendsto (fun t=>(Q t).real A) atTop (𝓝 (c A))):
     ∃ V:Measure X,IsFiniteMeasure V ∧ ∀A,MeasurableSet A→V.real A=c A:=by
-  have p(A)(ma:MeasurableSet A):0≤c A:=le_of_tendsto (lim A ma) (Eventually.of_forall fun _=>ENNReal.toReal_nonneg)
+  have p(A)(ma:MeasurableSet A):0≤c A:=ge_of_tendsto (lim A ma) (Eventually.of_forall fun _=>ENNReal.toReal_nonneg)
   have ez:c ∅=0:=tendsto_nhds_unique (lim _ .empty) (by simp)
   let m:=fun A:Set X=>fun _:MeasurableSet A=>ENNReal.ofReal (c A)
   have mz:m ∅ .empty=0:=by dsimp [m];rw [ez,ENNReal.ofReal_zero]

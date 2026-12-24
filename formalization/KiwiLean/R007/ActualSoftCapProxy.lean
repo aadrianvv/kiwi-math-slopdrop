@@ -19,6 +19,6 @@ theorem fixed_soft_cap_proxy {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [
   have E := H (left_soft_cap_meas L hL D η e) (rightWindowTime L) (right_window_nonneg hL)
       (right_soft_cap_meas L D η e)
   simp_rw [two_soft_caps_eq] at E
-  exact ⟨_,le_of_tendsto E (Eventually.of_forall fun _=>mul_nonneg (exp_pos _).le ENNReal.toReal_nonneg),E⟩
+  exact ⟨_,ge_of_tendsto E (Eventually.of_forall fun _=>mul_nonneg (exp_pos _).le ENNReal.toReal_nonneg),E⟩
 #print axioms fixed_soft_cap_proxy
 end KiwiLean.R007.Gaussian

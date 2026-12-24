@@ -20,6 +20,6 @@ theorem local_weighted_holder {X:Type*} [MeasurableSpace X] {μ ν:Measure X}
   calc
     _ ≤ ∫⁻x,F x ∂c • μ.withDensity w := lintegral_mono' H (le_refl F)
     _ = c*∫⁻x,(w*F) x ∂μ := by rw [lintegral_smul_measure,lintegral_withDensity_eq_lintegral_mul μ mw mf,smul_eq_mul]
-    _ ≤ _ := (mul_le_mul le_rfl cs (zero_le _) (zero_le _)).trans_eq (mul_assoc _ _ _).symm
+    _ ≤ _ := (mul_le_mul_left' cs c).trans_eq (mul_assoc _ _ _).symm
 #print axioms local_weighted_holder
 end KiwiLean.R007.Gaussian

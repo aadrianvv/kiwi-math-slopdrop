@@ -15,7 +15,7 @@ theorem actual_packet_section {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsP
     ∃ B α:ℝ,0<B ∧ 0≤α ∧ ∀{T a b:ℝ},1≤T → 0≤a → a≤b → b≤T → b≤a+1 →
     ∀{ι κ:Type} [Countable ι] (t k:ι→ℝ) (u:κ→Driving), (∀i,t i∈Icc 0 T) → (∀i,0≤k i) →
     (∀i,sheetSupported (Ioc a b) (u i)) →
-    let L:=sheetRead J (packetArgs t u a b);let R:=sheetRead J (fun i=>outsidePacket T a b (t i))
+    let _L:=sheetRead J (packetArgs t u a b);let R:=sheetRead J (fun i=>outsidePacket T a b (t i))
     ∀x:((κ⊕(ι⊕Bool))→ℝ),(P.map R).real (Prod.mk x ⁻¹' packetTest t a b k)≤
       B*(1+exp (1/2)*packetRadius x)^α*P.real {w|∀i,J (interior T (t i)) w≤k i} :=
   packet_section_of_price law (outside_packet_price law)

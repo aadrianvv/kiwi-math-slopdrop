@@ -24,8 +24,8 @@ theorem actual_raw_local_density {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [
   let μ:=P.map L;let ν:=P.map R
   have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
   have mr:Measurable R:=Measurable.of_eval (fun _=>eval_meas J _)
-  letI : IsProbabilityMeasure μ:=(Measure.isProbabilityMeasure_map_iff ml.aemeasurable).2 inferInstance
-  letI : IsProbabilityMeasure ν:=(Measure.isProbabilityMeasure_map_iff mr.aemeasurable).2 inferInstance
+  have : IsProbabilityMeasure μ:=(Measure.isProbabilityMeasure_map_iff ml.aemeasurable).2 inferInstance
+  have : IsProbabilityMeasure ν:=(Measure.isProbabilityMeasure_map_iff mr.aemeasurable).2 inferInstance
   let E:=@packetTest ι κ t a b k
   let weight:=fun x:((κ⊕(ι⊕Bool))→ℝ)=>B*(1+exp (1/2)*packetRadius x)^α
   have wp (x):0≤weight x:=by apply mul_nonneg bp.le;apply Real.rpow_nonneg;dsimp [packetRadius];positivity

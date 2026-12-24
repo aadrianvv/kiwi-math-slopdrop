@@ -7,7 +7,7 @@ namespace KiwiLean.R007.Gaussian
 open MeasureTheory Set Real
 open scoped ENNReal
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
-    {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure ν]
 theorem absolute_local_bound {A : Set (X × Y)} (hA : MeasurableSet A)
     {c:ℝ≥0∞} (hc:c≠⊤) {w : X → ℝ≥0∞}
     (bound : ∀ x, ν (Prod.mk x ⁻¹' A) ≤ w x * c)

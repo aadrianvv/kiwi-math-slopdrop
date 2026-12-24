@@ -33,7 +33,7 @@ theorem local_moment_auxiliary {X Y:Type*} [MeasurableSpace X] [MeasurableSpace 
     _ = ∫⁻x,g x ∂ν :=lintegral_prod _ mf.aemeasurable
     _ ≤ _ :=bound g mg
     _ ≤ K*(∫⁻z,f z^(2:ℝ) ∂μ.prod ρ)^(1/(2:ℝ)) := by
-      apply mul_le_mul le_rfl _ (zero_le _) (zero_le _)
+      apply mul_le_mul_left' _ K
       apply ENNReal.rpow_le_rpow _ (by norm_num)
       rw [lintegral_prod _ (mf.pow_const (2:ℝ)).aemeasurable]
       exact lintegral_mono fun x=>integral_square_prob ρ (mf.comp measurable_prodMk_left)
