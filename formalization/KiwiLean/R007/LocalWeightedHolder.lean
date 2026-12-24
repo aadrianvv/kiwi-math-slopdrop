@@ -7,7 +7,7 @@ The constant is the L² norm of its explicit relative density upper bound. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
-open Set ProbabilityTheory MeasureTheory Filter Real
+open Set MeasureTheory Filter Real
 open scoped ENNReal
 theorem local_weighted_holder {X:Type*} [MeasurableSpace X] {μ ν:Measure X}
     (c:ℝ≥0∞) {w F:X→ℝ≥0∞} (mw:Measurable w) (mf:Measurable F)

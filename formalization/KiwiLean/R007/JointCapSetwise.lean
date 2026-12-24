@@ -34,7 +34,7 @@ private theorem finite_rectangle_union_limit {X:Type*} [MeasurableSpace X] (Q:�
   have pres(n):Tendsto (fun t=>(Q t).real (C n)) atTop (𝓝 (V.real (C n))):=by
     simp_rw [add];exact tendsto_finsetSum _ (fun j _=>lim j)
   have we:Tendsto (fun n:ℕ=>W.real (U\C n)) atTop (𝓝 0):=by
-    simp_rw [measureReal_sdiff (sub _) (cm _)]
+    simp_rw [measureReal_sdiff (μ:=W) (sub _) (cm _) (measure_ne_top W _)]
     simpa only [sub_self] using (tendsto_const_nhds.sub (prefix_real_limit W f))
   let er:=fun n=>K*sqrt (W.real (U\C n))
   have small:Tendsto er atTop (𝓝 0):=by simpa only [er,sqrt_zero,mul_zero] using we.sqrt.const_mul K
@@ -44,7 +44,7 @@ private theorem finite_rectangle_union_limit {X:Type*} [MeasurableSpace X] (Q:�
       intro n;apply Eventually.of_forall;intro t
       refine ⟨measureReal_mono (sub n) (measure_ne_top _ _),?_⟩
       have bound:=dom t (U\C n) (hm.diff (cm n))
-      rw [measureReal_sdiff (sub n) (cm n)] at bound
+      rw [measureReal_sdiff (μ:=Q t) (sub n) (cm n) (measure_ne_top (Q t) _)] at bound
       change _≤_+K*sqrt (W.real (U\C n));linarith only [bound])
   exact (tendsto_nhds_unique v (prefix_real_limit V f)) ▸ yes
 

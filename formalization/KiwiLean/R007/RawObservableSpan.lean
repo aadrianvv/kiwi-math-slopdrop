@@ -16,7 +16,7 @@ def observedLoads (J:E →ₗᵢ[ℝ] Lp ℝ 2 P) (r:Ω→X):Submodule ℝ E whe
   carrier:={v | ∃d:X→ℝ,Measurable d ∧ ∀ᵐw ∂P,d (r w)=J v w}
   zero_mem':=by
     refine ⟨fun _=>0,measurable_const,?_⟩
-    rw [map_zero];exact Lp.coeFn_zero.symm
+    rw [map_zero];exact (Lp.coeFn_zero ℝ 2 P).symm
   add_mem':=by
     rintro u v ⟨a,ma,ha⟩ ⟨b,mb,hb⟩
     refine ⟨fun x=>a x+b x,ma.add mb,?_⟩
