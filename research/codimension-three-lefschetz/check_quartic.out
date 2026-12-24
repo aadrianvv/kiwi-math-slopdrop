@@ -1,0 +1,13 @@
+Normal form: leading determinant -81; 7 bordered identities verified
+Final 3R_04 after substitutions: -1/4 times 8p^3-9r^2
+Factorization verified on a unisolvent 5^3 grid
+Case 1 det -16384 operators verified 0
+Case 2 det 6 operators verified 0
+Case 3 det -4 operators verified 3
+  degree-7 rank (listed operators only) 15 forced cubic (3, 0, 0)
+Case 4 det -729 operators verified 5
+  degree-7 rank (listed operators only) 36 forced cubic (2, 1, 0)
+Case 5 det -729 operators verified 4
+  degree-7 rank (listed operators only) 27 forced cubic (0, 3, 0)
+Case 6 det -81 operators verified 3
+  degree-7 rank (listed operators only) 15 forced cubic (3, 0, 0)

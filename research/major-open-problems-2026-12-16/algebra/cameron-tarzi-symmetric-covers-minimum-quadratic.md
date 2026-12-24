@@ -1,0 +1,56 @@
+# Cameron–Tarzi finite symmetric covers: the sharp quadratic kernel exponent
+
+Let \(n\) be a positive multiple of \(8\). Let \(g(n)\) be the least order of a finite group \(G\) with a surjection to \(S_n\) such that **no element of order 2** maps to a fixed-point-free involution. Then \(g(n)\) exists for every such \(n\), and for \(n\ge32\)
+\[
+ n!\;2^{(n^2-5n+4)/2}\ \le\ g(n)\ \le\
+ n!\;2^{\binom n2}.
+ \tag{1}
+\]
+In particular \(\log_2(g(n)/n!)=\tfrac12n^2+O(n)\) on the full exceptional progression. The upper construction actually forbids involution lifts of *all* nonidentity involutions. This settles existence and the sharp leading logarithmic minimum, not the exact minimum order at finite \(n\).
+
+**Source and scope.** [Cameron–Tarzi, BCC21.13, 2007](https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html) and [Cameron Problem 64](https://cameroncounts.github.io/web/QM/oldprob.html) ask exactly for existence and the smallest order when \(8\mid n\). [Cameron–Tarzi's paper, pp.3–4](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/autautpaper.pdf#page=3) gives the same question for finite supplements in the full automorphism group of the countable \(n\)-coloured random complete graph and explains the equivalence: their regular-action construction realizes any such \(G\) as a supplement, and a colour-permuting vertex involution must fix at least one colour (look at the edge between the two points in one of its transpositions). Thus the same bounds hold for the smallest such supplement. The paper handles even \(n\) not divisible by 8 via a double cover, and odd \(n\) has no fixed-point-free involution. The two-fold Schur-cover obstruction is classical. The new quantitative substance is the sharp quadratic minimum exponent over **arbitrary finite kernels**, not a novelty claim about general techniques for finding a finite lift. Searches for BCC21.13, Problem 64, this fixed-point-free order obstruction, and minimal symmetric covers found the old problem and ordinary Schur-cover computations, not an exact match for (1).
+
+## 1. An explicit upper construction
+
+Let \(\mathcal E=\binom{[n]}2\) and orient each edge from the smaller label to the larger. Let \(s(\sigma)_e\in\mathbb F_2\) be the indicator that the orientation transported by \(\sigma\) from \(\sigma^{-1}e\) disagrees with the chosen orientation at \(e\). Transporting twice gives
+\[
+ s(\sigma\tau)=s(\sigma)+\sigma s(\tau),
+\]
+where the action permutes the edge coordinates. Hence
+\[
+ G_{\rm edge}=\{(v,\sigma)\in(\mathbb Z/4)^{\mathcal E}\rtimes S_n:
+                      v\bmod2=s(\sigma)\}
+\]
+is a group, with surjection onto \(S_n\) and kernel of order \(2^{|\mathcal E|}\). Given a nontrivial involution \(\tau\), choose a two-cycle \((i\,j)\) of \(\tau\). Its edge \(e=\{i,j\}\) is fixed by \(\tau\) while \(s(\tau)_e=1\). For every lift \((v,\tau)\), its square has edge-\(e\) coordinate \(2v_e=2\) in \(\mathbb Z/4\). This proves the upper bound and existence.
+
+## 2. The universal alternating cover has no degree-two cohomology on the two small modules
+
+Write \(U_j=2.A_j\) for the universal central extension of \(A_j\) when \(j\ge8\); the Schur multiplier is then of order 2. We use the classical Schur double covers, also reviewed in [Cameron–Tarzi, pp.3–4](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/autautpaper.pdf#page=3); for the multiplier statement see for instance [Kleshchev et al., *Representations of symmetric and alternating groups and their double covers that remain irreducible modulo every prime*](https://link.springer.com/article/10.1007/s00209-024-03646-x), introductory Schur-cover convention. The inverse image of the usual \(A_{j-1}\) in \(U_j\) is \(U_{j-1}\) when \(j-1\ge8\). Indeed the restriction to \(A_{j-1}\) is nonsplit: a double transposition lifts to order 4 (one may use the product of two orthogonal unit transposition vectors in the Clifford realization of a Schur cover, whose square is \(-1\)). As the multiplier has order 2, this is the universal double cover of \(A_{j-1}\). On the other hand, a product of \(n/2\) disjoint transpositions, \(8\mid n\), has an **involutory** lift in \(U_n\): the positive-square orthogonal Clifford lifts give square \((-1)^{(n/2)(n/2-1)/2}=1\), or use the classical Schur lift rule just cited. Both lifts are then involutions.
+
+The domain \(U\) of a universal central extension of a perfect group \(J\) is perfect and \(H^2(U,\mathbb F_2)=0\) for the trivial module. Here is a direct argument. By universality the central surjection \([U,U]\twoheadrightarrow J\) gives a map \(U\to [U,U]\) whose composite into \(U\) must be the identity over \(J\), so \(U=[U,U]\). For any central extension \(E\twoheadrightarrow U\) with abelian kernel \(V\), each element of the preimage of \(\ker(U\to J)\) has commutators in \(V\). Commuting against this element defines a homomorphism \(E\to V\) (all these commutators are central) which kills \(V\) and therefore factors through the perfect group \(U\); it is trivial. Thus the preimage is central, so \(E\twoheadrightarrow J\) is central and universality gives a section of \(E\twoheadrightarrow U\), again by the uniqueness over \(J\).
+
+The other small module is the fully deleted natural module
+\[
+ P_n=\mathbb F_2^n,\quad P_n^0=\ker(\textstyle\sum),\quad
+ D_n=P_n^0/\langle(1,\ldots,1)\rangle
+\]
+for even \(n\), with the \(U_n\)-action via \(A_n\). We claim that \(H^2(U_n,D_n)=0\) for \(n\ge32\). First,
+\[
+ H^3(U_n,\mathbb F_2)\longrightarrow H^3(U_{n-1},\mathbb F_2)
+ \tag{2}
+\]
+is injective, in fact an isomorphism in this range. To check this, use the Lyndon–Hochschild–Serre spectral sequences for the compatible central \(C_2\)-extensions of \(A_{n-1}\) and \(A_n\). The common coefficient \(H^q(C_2,\mathbb F_2)\) is trivial and one-dimensional in each degree. The map of \(E_2\)-pages is therefore restriction on \(H^p(A_n,\mathbb F_2)\). It is an isomorphism through \(p=4\), by the integral homological stability of the inclusions of alternating groups ([Hausmann's result, also Palmer's Corollary A, PDF p.4](https://arxiv.org/pdf/1106.4540#page=4)) and the universal coefficient theorem. Palmer's range for \(A_{n-1}\to A_n\) is \((n-6)/3\). The first-quadrant comparison gives isomorphisms on abutments through total degree 3 because the \(E_2\) map is an isomorphism in total degrees at most 3 and injective in total degree 4 (one may propagate these two properties page by page using the differentials of total degree \(+1\)). This proves (2).
+
+By Shapiro, \(H^2(U_n,P_n)=H^2(U_{n-1},\mathbb F_2)=0\). The first short exact sequence \(0\to P_n^0\to P_n\to\mathbb F_2\to0\), together with \(H^1(U_n,\mathbb F_2)=0\), gives \(H^2(U_n,P_n^0)=0\). From \(0\to\mathbb F_2\to P_n^0\to D_n\to0\) the remaining \(H^2(U_n,D_n)\) is the kernel of \(H^3(U_n,\mathbb F_2)\to H^3(U_n,P_n^0)\). Its composite with the map to \(H^3(U_n,P_n)\) is (2) under Shapiro, because the constant function embedding into the permutation module corresponds to restriction. Hence this kernel vanishes.
+
+## 3. The small-module gap
+
+For \(n\ge32\), \(8\mid n\), every irreducible \(\mathbb F_2 A_n\)-module of dimension below \(L_n=(n^2-5n+4)/2\) is trivial or \(D_n\). Here is the precise reduction. Over an algebraic closure the simple \(S_n\)-modules are indexed by 2-regular partitions; let \(m=n-\lambda_1\) be the level. [Kleshchev–Morotti–Tiep, *Lower bounds for dimensions of irreducible representations of symmetric groups*, Theorems A and C and Lemma 2.4](https://arxiv.org/pdf/1903.09853) give the following simple cutoff: all level-\(\ge3\) modules have dimension greater than \(n^2\) in this range. For \(m>2\log_2 n\), use \(2^m\); for \(4\le m\le2\log_2 n\le n/3\), the product \(\prod_{i=1}^m(n-2i)/m!\) is increasing through this range and its \(m=4\) value exceeds \(n^2\). For \(m=3\) the listed bound \((n^3-9n^2+14n)/6\) also exceeds \(n^2\). The only level-two 2-regular partition is \((n-2,2)\), and [Kleshchev–Morotti–Tiep, *Irreducible restrictions ... in small characteristics*, Table I, PDF p.3](https://arxiv.org/pdf/1903.09854#page=3) gives exactly \(L_n\) for \(n\equiv0\bmod4\) and shows that its restriction to \(A_n\) is irreducible. The level-zero and level-one modules restrict respectively to the trivial module and the irreducible \(D_n\) (same table). If an absolutely irreducible \(A_n\)-module has dimension less than \(L_n\), induce to \(S_n\), doubling its dimension to less than \(2L_n<n^2\); in the restriction of some composition factor it occurs, since restriction of the induced module contains it. The cutoff now gives only the trivial module or \(D_n\). Over \(\mathbb F_2\) one can descend without any splitting assumption: a simple submodule after extending scalars is the scalar extension of one of these two known modules. The corresponding Hom space commutes with scalar extension (linear equations over \(\mathbb F_2\)), so the original irreducible module already admits a nonzero homomorphism from that known module, and is isomorphic to it.
+
+## 4. Why arbitrary kernels cannot evade the gap
+
+Choose a smallest finite \(G\) with the required property, with kernel \(K\) over \(S_n\). Every subgroup of \(G\) surjecting onto \(S_n\) also has the property. If a maximal subgroup omitted any element of \(K\), its product with the normal \(K\) would be the whole group and it would be a proper surjecting subgroup. Thus \(K\le\Phi(G)\). The finite Frattini subgroup is nilpotent, so \(K\) is nilpotent. Its odd-order Hall factor is characteristic in \(K\) and may be quotiented out without losing the property: if an involution in that quotient mapped to a forbidden permutation, the preimage of its order-two subgroup would have even order with odd kernel and contain an involution lifting it, by Cauchy's theorem. Minimality therefore makes \(K\) a 2-group.
+
+Let \(E\) be the inverse image of \(A_n\). If \(|K|<2^{L_n}\), every minimal-normal layer of the kernel in \(E\) or its corresponding quotients is one of the two small modules of §3. Indeed a nonzero minimal normal subgroup \(N\) lying in a 2-group kernel is elementary abelian (use its characteristic center, then its elements of order at most 2). The fixed-point subspace of the normal 2-group \(K\) acting on \(N\) is nonzero by orbit counting, and is invariant under \(E\), hence is all of \(N\). Thus \(N\) is irreducible as a module for \(E/K=A_n\), and its dimension is at most \(\log_2|K|<L_n\).
+
+Now lift the universal map \(U_n\to A_n\) to a homomorphism into \(E\) by induction on the kernel order. After dividing out a minimal normal layer \(N\), induction gives the map into \(E/N\). Pull back the extension by \(N\) under that map. Its \(U_n\)-action on \(N\) is exactly the action through \(A_n\), just established. The pullback splits because \(H^2(U_n,N)=0\) by §2, producing the homomorphism \(U_n\to E\) over \(A_n\). The base case with no kernel is the universal projection itself. For \(8\mid n\) an involution in \(U_n\) projects to a fixed-point-free involution of \(A_n\) as in §2. Its image in \(E\) still has order two, since the projection is nontrivial. This contradicts the defining property. Hence \(|K|\ge2^{L_n}\), finishing (1).

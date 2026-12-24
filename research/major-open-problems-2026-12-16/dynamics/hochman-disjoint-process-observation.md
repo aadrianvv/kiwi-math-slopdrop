@@ -1,0 +1,38 @@
+# Classifying an unknown process up to isomorphism between disjoint models
+
+The last problem on p. 2 of [Michael Hochman, *What can we learn by observing a stationary process?*](https://math.huji.ac.il/~mhochman/problems/estimation-from-samples.pdf#page=2) asks whether, given two processes disjoint in Furstenberg's sense, one can determine which is isomorphic to an observed process by observing longer and longer finite words. The answer is yes, with eventual almost sure correctness, for the ergodic processes in the setup of that note. The observation scheme depends on the two known model laws, not on the unknown isomorphism or on a convergence rate for the observed presentation.
+
+**Theorem.** Fix two non-isomorphic, disjoint ergodic stationary process models \(X\) and \(Y\), on finite (or standard Borel) alphabets. There is a sequence of finite-observation rules that is eventually correct almost surely for every stationary process \(Z\) isomorphic, as a measure-preserving shift, to either model. More generally it works when \(Z\) is ergodic and has a nonproduct joining with exactly one model and is disjoint from the other. In particular, it identifies the model from the observation of any nontrivial factor of one of the two disjoint models. The rule extends to a countable known family when exactly one model has a nonproduct joining with \(Z\).
+
+The established results of [Ryabko–Ryabko, *Nonparametric statistical inference for ergodic processes*](https://arxiv.org/abs/0804.0510) and [D. Ryabko, *Testing composite hypotheses about discrete ergodic processes*](https://arxiv.org/abs/0905.4937) concern tests for process distributions or families of distributions via empirical distances. Here the observed marginal need not match either prescribed distribution because its coding is unknown. We compare empirical **joinings** rather than matching the observed law to a named presentation. Targeted searches for the exact isomorphism-class/disjointness question did not locate this rule.
+
+## 1. Typical words of the known models only
+
+For clarity, write all alphabets as subsets of \([0,1]\), using any fixed one-to-one Borel coding when necessary. This loses no information and puts the path spaces in the compact metrizable shift \(\Omega=[0,1]^{\mathbb Z}\). We describe the rules on this ambient alphabet, or simply on the respective finite alphabets. Denote the model laws by \(\mu_X,\mu_Y\) and the observed law by \(\nu\). All joinings of the compactified processes are supported on the original coded path spaces since their marginals are; hence the notion of disjointness has not changed.
+
+For a word \(w=(w_0,\ldots,w_{n-1})\), let \(P_w\) be the uniform orbit measure of its periodic extension. For a pair of words \(w,z\) of the same length, write \(P_{w,z}\) for the corresponding paired orbit measure on \(\Omega^2\). These measures are shift-invariant and the pair has marginals \(P_w,P_z\). If a sequence is typical for an ergodic law, then its periodic-word empirical measures converge weakly to that law. This is the ergodic theorem on a countable dense family of continuous finite-coordinate tests; cyclic wrapping affects a fixed window at only \(O(1)\) of the \(n\) shifts. The same holds for a typical pair sampled from an ergodic joining.
+
+Fix bounded metrics \(d_1,d_2\le1\) metrizing weak convergence on probabilities on \(\Omega,\Omega^2\), respectively. For each known model \(U\), choose deterministic \(\epsilon_n^U\downarrow0\) such that under its own law
+\[
+ d_1(P_{U_0^{n-1}},\mu_U)\le\epsilon_n^U
+ \quad \hbox{eventually almost surely.}                                      \tag{1}
+\]
+This is possible without a known numerical mixing rate: for each \(k\) choose a sufficiently large deterministic \(n_k\), increasing to infinity, such that the probability of a discrepancy \(>1/k\) at any \(n\ge n_k\) is at most \(2^{-k}\), and use tolerance \(1/k\) on the interval from \(n_k\) to \(n_{k+1}-1\). Apply Borel–Cantelli to those tail events. This tolerance schedule uses the *known* law \(\mu_U\), not \(\nu\).
+
+Let \(\mathcal T_n^U\) be the set of words \(w\) with \(d_1(P_w,\mu_U)\le\epsilon_n^U\). For an observed \(n\)-word \(z\), define the score
+\[
+  s_n^U(z)=\sup_{w\in\mathcal T_n^U}d_2(P_{w,z},P_w\otimes P_z),               \tag{2}
+\]
+taking zero for an empty set. In the finite case this is a finite enumeration. On the compact ambient alphabet use all words in \([0,1]^n\) in the supremum, including virtual symbols outside the original alphabet: the admitted word set is compact since \(w\mapsto P_w\) is continuous. The objective is continuous jointly, so the supremum defines a continuous function of the ambient observed word whenever the candidate set is nonempty. Composing with any Borel alphabet coding gives a measurable finite-observation rule. No effective uniform rate for arbitrary ergodic laws is asserted.
+
+## 2. The two scores
+
+**Disjoint model.** For almost every observed path, \(P_{Z_0^{n-1}}\to\nu\). On any such path, suppose that the score for a model \(U\) disjoint from \(Z\) has a positive limsup. Choose a witnessing subsequence of candidate words \(w\) whose distances in (2) are bounded below by a positive constant. Extract a weak limit of the paired orbit measures. It is invariant, has first marginal \(\mu_U\) by the tolerance and second marginal \(\nu\) by typicality. Continuity of products and of \(d_2\) imply it is not their product. This contradicts disjointness. Hence the score tends to zero.
+
+**Model with a nonproduct joining.** Let \(\rho\) be an ergodic nonproduct joining of \(U\) and \(Z\). Such a joining exists if there is any nonproduct joining: almost every ergodic component retains both ergodic marginals, so not every component can be their product. If \(U\) and \(Z\) are isomorphic and nontrivial, one can instead directly use the ergodic graph joining of the isomorphism. On a \(\rho\)-full set of paired samples, the \(U\)-word is eventually admissible by (1), and the paired orbit measure tends to \(\rho\). Therefore on that full set the score of the observed word has liminf at least \(d_2(\rho,\mu_U\otimes\nu)>0\). The score depends only on the observed path, so the same assertion holds for \(\nu\)-almost every path. This avoids trying to construct the unknown isomorphism.
+
+Choose the larger of the two scores. For both nontrivial models, if \(Z\) is isomorphic to one of them it has a nonproduct graph joining with that model and is disjoint from the other, so this rule is eventually correct almost surely. If one model is trivial, output it until two distinct symbols are observed and then output the other. Any nontrivial ergodic path law has a non-point-mass one-symbol law and therefore eventually exhibits two distinct symbols by ergodicity.
+
+If \(Z\) is a nontrivial ergodic factor of one model, its factor graph gives a nonproduct joining with that model. Disjointness from the other passes to factors: any proposed joining with the factor can be lifted over the original factor map by conditionally drawing the original model point according to its disintegration over that factor. The lift is invariant, and a nonproduct joining would give a nonproduct lift. Thus the same score rule applies to observation of a nontrivial factor.
+
+For countably many known models \(U_i\), maximize \(2^{-i}s_n^{U_i}\) instead. The scores are bounded by one, so a positive maximum is attained and the weighted tail is uniformly small. On the almost sure event where each wrong fixed score tends to zero, the positive liminf of the correct fixed score and the uniformly small tail give eventual correctness. The same conclusion is available by a finite search over the first \(n\) models at time \(n\).

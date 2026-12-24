@@ -1,0 +1,51 @@
+# Quenched freezing-time support on all regular branches and on the PWIT
+
+This extends the [binary conditional-support theorem](rath-swart-terpai-binary-frozen-percolation-conditional-density-support.md), which answers [Ráth–Swart–Terpai Question 6, printed p. 2285](https://staff.utia.cas.cz/swart/papers/AOP1507_published_paper.pdf#page=14). Use the branch-independent processes from [the regular-tree and PWIT nonendogeny theorem](rath-swart-terpai-frozen-percolation-all-regular-and-pwit-nonendogenous.md), whose canonical two-copy disagreement is positive on a nonempty interval next to the critical bare percolation threshold. Their unoriented edge states are not needed below. No general density or finite-graph local weak convergence is claimed.
+
+**Theorem.** On the oriented \(d\)-ary tree, \(d\ge2\), let \(C_i\) be the earliest level permitting a ray with all vertex activation marks at most that level from \(i\), irrespective of freezing. The conditional law of its burning state given the entire mark field has support \([C_i,1]\cup\{\infty\}\), with strictly positive conditional atom at infinity. On the PWIT let \(C_i\) be the corresponding uncensored ray threshold using forward edge activations from \(i\). The conditional law of its vertex-side threshold is supported on \([C_i,\infty)\) in the real line, with full support there and strictly positive mass beyond every finite threshold. It has no atom at infinity. These statements hold almost surely at every vertex.
+
+Write \(\xi\) for the conditional root law, \(L\) for the infimum of its finite support (infinity if no finite mass), \(q_t=\xi([0,t])\), \(\beta(t)=\Pr(L>t)\), and let \(W(t)\) be the marginal survival. The one-coordinate laws, subtree independence conditional on marks, and consistency of the canonical pair under the shared-mark recursion are as in the two linked notes. In either model \(L\ge C\): every finite state can be carried down an actual ray whose marks are bounded by that state. Moreover \(C>1/d\) in the regular case and \(C>1\) on the PWIT, a.s. Indeed ordinary percolation at the critical parameter is a nondegenerate critical Galton–Watson process (offspring \(d\mathbf1_{\{\tau\le1/d\}}\), respectively Poisson(1)), so has no surviving ray. Rays at levels decreasing to the critical value would yield a critical ray by compactness, using on the PWIT the finitely branching active tree at a fixed larger level. Ordinary percolation survives with probability tending to one as its parameter approaches the upper endpoint (1 or infinity), so \(C\) is strictly below that endpoint a.s.
+
+### 1. Propagating canonical two-copy disagreement
+
+Put \(\delta(t)=\mathbb E[q_t(1-q_t)]\), the one-sided disagreement of the conditionally independent replicas. The linked Question 9 theorem gives \(\delta(s)>0\) arbitrarily close above the critical value in both models. Suppose \(t>s\) and \(\delta(t)=0\). The canonical pair \((A,B)\) then cannot have \(A\le t<B\). Thus the event \(A\le s<B\le t\) has strictly positive probability \(\delta(s)\).
+
+For a regular-tree parent, put this pair at one child and require all other child pairs to be above \(t\) in both coordinates, independently with positive probability (each has such probability at least \(W(t)^2\) by conditional independence and Jensen). Place the shared parent mark strictly between \(A\) and \(B\), a positive-probability possibility since \(B>A\) and \(B\le t\le1\). The output is infinite in the first coordinate and at most \(t\) in the second, contradicting \(\delta(t)=0\) by symmetry. For a PWIT parent the set of child edges marked by a pair \(A\le s<B\le t\) and an edge weight strictly between \(A\) and \(B\) has positive finite Poisson intensity, by independent marking. Require exactly one such edge and no other edge that is retained with a value at most \(t\) in either coordinate. These are counts on disjoint mark-space sets of finite intensity (the relevant weights are at most \(t\)), so this event has positive probability; it gives the same contradiction. Thus \(\delta(t)>0\) at every finite supercritical \(t\) in the model's range. It is continuous there, since its change between two finite thresholds is bounded by the sum of the two one-coordinate masses between them, and the finite marginal is atomless.
+
+Since \(L>t\) implies \(q_t=0\) and \(1-q-\mathbf1_{\{q=0\}}\ge q(1-q)\) on \([0,1]\), we get
+\[
+                    \beta(t)\le W(t)-\delta(t).                   \tag{1}
+\]
+In particular the inequalities \(d t\beta(t)^{d-1}<1\) on the regular tree and \(t\beta(t)<1\) on the PWIT are uniformly strict on every compact supercritical interval, by \(dtW(t)^{d-1}=1\) or \(tW(t)=1\).
+
+### 2. Positive remaining tail on every branch
+
+On the regular tree let \(A=\{\xi(\{\infty\})=0\}\), \(h(s)=\Pr(A,L>s)\). The output is infinite if its minimum child fails the gate or if all children are infinite. Independence of the child conditional states therefore makes \(A\) equivalent to “some child is in \(A\) and the parent mark is less than every child support infimum.” Equality of a child infimum and the parent mark has probability zero by independence of the continuous mark. On \(A\), the root support infimum is the minimum of the child infima, which is finite. Integrating out the uniform mark gives
+\[
+ h(s)=s\{\beta(s)^d-(\beta(s)-h(s))^d\}
+      +\int_s^1\{\beta(u)^d-(\beta(u)-h(u))^d\}\,du .
+\]
+Use \(\beta^d-(\beta-h)^d\le d\beta^{d-1}h\) and (1). On any \([a,1]\), \(a>1/d\), this bounds \(h(s)\) by a constant times \(\int_s^1 h(u)\,du\). A backward Gronwall argument gives \(h=0\) there: the integral is nonnegative, vanishes at 1, and its derivative is bounded below by minus a constant times itself. Since \(L\ge C>1/d\), this proves \(\Pr(A)=0\).
+
+On the PWIT fix \(T>1\), let \(A_T=\{\xi((T,\infty])=0\}\) and \(h_T(s)=\Pr(A_T,L>s)\). Conditional on all marks, the probability of no retained child value at most \(T\) is the finite product
+\[
+ \xi((T,\infty])=\prod_{\tau_j\le T}\bigl(1-\xi_j((\tau_j,T])\bigr).
+\]
+Thus \(A_T\) requires a child in \(A_T\) whose support infimum \(L_j\) exceeds its edge weight \(\tau_j\); conversely any such child forces \(A_T\). Indeed a factor vanishes exactly when the child lies in \((\tau_j,T]\) conditionally almost surely, and equality of a finite edge weight with its child infimum has zero probability by marked Poisson insertion. A child in \(A_T\) has \(L_j\le T\). On \(A_T,L>s\) any such witness child must have \(L_j>s\), since it passes the gate always and the root is no greater than its value. Furthermore, deleting that child can only increase the conditional root support infimum: couple the other child values identically, then the minimum over a subset is pointwise larger. Thus the remaining sides have support infimum \(>s\). The Poisson insertion formula, dropping the requirement of being a unique witness, gives for \(1<s<T\)
+\[
+ \begin{split}
+ h_T(s)&\le\int_0^T
+   \Pr(A_T\text{ in inserted subtree}, L>\max(s,\tau))
+   \Pr(L_{\mathrm{remaining}}>s)\,d\tau\\
+ & =\beta(s)\left[s\, h_T(s)+\int_s^T h_T(u)\,du\right].             \tag{2}
+ \end{split}
+\]
+The remaining marked Poisson process has the original law and is independent of the inserted child environment, so its support infimum has the original marginal \(\beta\); this is not a statement about independence after selecting a witness. On each \([a,T]\), \(a>1\), the strict margin in (1) makes (2) again a backward Gronwall inequality and hence \(h_T=0\). Since \(L\ge C>1\), \(\Pr(A_T)=0\). Intersecting over integer \(T\) gives the conclusion at every finite threshold, simultaneously at all vertices. The conditional atom at infinity is zero because the marginal PWIT law is finite almost surely.
+
+### 3. Every interval above the uncensored threshold is charged
+
+Fix rational \(a<b\) strictly between the critical level and the upper endpoint of the finite marginal. The event that a fresh subtree has \(\xi((a,b))>0\) has positive probability \(p_{a,b}\), since its annealed probability of that interval is positive. Explore the ordinary \(a\)-open tree. Use the frontier at generation \(n\), including endpoints reached from the preceding generation but not exposing their own marks or child-edge lists. Conditional on what was exposed strictly above the frontier, the full frontier subtrees are independent copies. Their tests \(\xi((a,b))>0\) are independent with probability \(p_{a,b}\). The frontier sizes grow to infinity on survival: if there were infinitely many visits to a positive size at most \(K\), each would have a uniformly positive conditional chance of extinction in the next generation (all the \(K\) or fewer vertices have zero offspring). For each \(K\), the chance of no successful test at generation \(n\) and frontier size at least \(K\) is at most \((1-p_{a,b})^K\). Let \(n\to\infty\) on survival and then \(K\to\infty\). It follows that on bare survival at level \(a\) some finite frontier vertex has positive conditional interval mass.
+
+Propagate that mass back toward the root along its \(a\)-open path. On the regular tree require the other \(d-1\) child states at each step to be infinite, which has positive conditional product probability by §2; the carried value is bigger than the mark and passes. On the PWIT require all other children with weights \(\le b\) to have values \(>b\); there are only finitely many of them at each node, their conditional tail probabilities are positive by §2, and the child states are conditionally independent. Children with larger weights cannot contribute a smaller retained value. The selected child value in \((a,b)\) passes its own weight \(\le a\), so the output is again in \((a,b)\). This proves positive root conditional mass on each such interval for which the \(a\)-open tree survives.
+
+On the simultaneous probability-one event for all rational intervals, every real \(x>C\) in the finite support range has arbitrarily small such intervals about it, taking \(C<a<x<b\). Bare survival at every \(a>C\) follows directly from the definition of its infimum and monotonicity. Take the closure at \(C\), and also at 1 on the regular tree, add its positive infinity atom, and use \(L\ge C\) to exclude anything below. This proves the claimed support.

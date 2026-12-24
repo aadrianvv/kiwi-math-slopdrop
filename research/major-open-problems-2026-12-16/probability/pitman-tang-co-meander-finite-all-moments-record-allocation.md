@@ -1,0 +1,31 @@
+# The Brownian co-meander embeds at an anticipating shift with all positive moments
+
+This completes the second law in [Pitman–Tang, *Patterns in Random Walks and Brownian Motion*, Remark 3 (2015), printed p. 80](https://www.columbia.edu/~wt2319/Patterns.pdf#page=32) in the sense of an arbitrary random shift. The [general Brownian-window companion](pitman-tang-brownian-window-distribution-embedding-moment-criterion.md) proves the corresponding BES(3) result and explains why selecting among iid meander marks alone cannot embed co-meander with finite expected index. The stronger reference constructed here uses overlapping windows in one bounded Brownian block, not iid meander marks. As in that companion the shift can anticipate, and no assertion about a stopping shift or any fixed stopping-time delay is made. Palm marking of record measures is classical; e.g., [*Self-similar co-ascent processes and Palm calculus* (2024)](https://doi.org/10.1016/j.spa.2024.104378) concerns different rescaled first-passage paths. The allocation below keeps unit scale and uses the pathwise total-weight bound (2).
+
+Let μ_m be the unit Brownian meander law, and let ν be the co-meander law. For r distributed as μ_m put x=r(1). The endpoint has Rayleigh density x e^(−x²/2), and dν/dμ_m=√(2/π)/x by the Imhof/Yen–Yor identities stated as Pitman–Tang Theorem 12. We will construct a selector distribution η using a unit window with start in [0,a], for any fixed a∈(0,1], such that for any nonnegative nonincreasing integrable weight w on (0,∞) with W=∫_0^∞w>0,
+    η(dr) ≥ [a/(W√(2π))] w(r(1)) μ_m(dr).                                      (1)
+
+## 1. A pathwise allocation bound
+
+Within a Brownian block [0,a+1] put m_t=min_{t≤v≤a}B_v for t∈[0,a]. This is continuous nondecreasing, with Stieltjes measure dm_t supported on backward record times B_t=m_t. Indeed if B_t>m_t, the future minimizer is strictly later and by continuity slightly shifting t does not change the minimum. Call t a good start if its window r_t(u)=B_{t+u}−B_t is strictly positive for every 0<u≤1. A good start is necessarily a backward record because [t,a] is contained in its unit window. Let M=sup m_t over the good starts (the empty case has zero allocation).
+
+For each good record start t one has r_t(1)≥M−m_t. In fact for a later good record start s, t+1 belongs to [s,s+1] because a≤1, so B_{t+1}≥B_s=m_s; earlier starts have m_s≤m_t already. On good starts, weighted record measure therefore satisfies
+    ∫ 1_good(t) w(r_t(1)) dm_t
+       ≤ ∫_{m_0}^M w(M−y)dy ≤ W.                                             (2)
+In the first inequality continuity of m allows Stieltjes substitution; in particular a single value of m carries no dm-mass. Allocate to each good start the measure W^(-1) w(r_t(1))dm_t, and use start zero for the leftover probability. This is a measurable randomized selector: goodness is the countable family of strict positive minima over compact [1/k,1], and the Stieltjes kernels are jointly measurable in the block path. Formula (2), unlike an expected-total bound, applies to each path.
+
+## 2. Exact one-block record identity
+
+For every nonnegative Borel functional F on the unit windows,
+    E ∫ 1_good(t) F(r_t) dm_t = [a/√(2π)] ∫ F dμ_m.                           (3)
+Here is the verification with constants and endpoints. Reverse the left part of the block by U_s=B_a−B_{a−s}, 0≤s≤a. This is standard Brownian motion independent of V_h=B_{a+h}−B_a, h≥0. Under t=a−s the measure dm_t is the record measure of max_{u≤s}U_u. Parameterize it by Lebesgue measure db on record heights b>0, with s=τ_b, the first hitting time of b by U. Passage plateaus do not affect this representation, since their levels are countable for each path. On {τ_b=s≤a}, the first s units of r_t are b−U_{s−u}, 0≤u≤s, strictly positive away from zero, and the rest is b+V_h, 0≤h≤1−s. Thus goodness requires survival of this independent continuation above zero.
+
+Conditionally on τ_b=s, the reversed first-passage prefix is a BES(3) bridge from 0 to b in time s. For completeness, write p_h^+(x,y) for the Brownian kernel killed at zero and q_h(y)=y(2πh³)^(-1/2) exp(−y²/(2h)) for the hitting density. Reversal of the killed path from b to 0 uses the symmetry of p_h^+ and the initial factor q_h(y). The BES(3) kernels (y/x)p_h^+(x,y) and entrance kernel 2y q_h(y) telescope to exactly 2b times this killed reversal density, including the final endpoint; normalizing therefore gives the asserted bridge. Equivalently the first-passage density q_s(b) is 1/(2b) times the BES(3) endpoint density at time s. The continuation surviving above zero has density b/R_1 relative to BES(3) started at b at time s, by the same Doob h-transform. Thus after integrating b the path measure for each ds is dP_{BES(3)}(R)/(2R_1). The endpoints s=0,a are irrelevant in ds, including a=1. The meander identity dμ_m=√(π/2) dP_{BES(3)}/R_1 now gives (3). Equations (2)–(3) imply (1).
+
+## 3. Co-meander selection
+
+Take w(x)=[x log²(1/x)]^(-1) for 0<x≤e^(-3), and extend continuously as w(e^(-3))(e^(-3)/x)² for x>e^(-3). This w is nonincreasing and integrable. The density f=dν/dη therefore satisfies, ν-almost surely,
+    f(r) ≤ C/[x w(x)] ≤ C(1+x+log²_+(1/x)),   x=r(1).
+The co-meander endpoint density is √(2/π)e^(−x²/2), so ∫ f^p dν<∞ for every p>0. In particular this is a single reference selector law, not a separate approximation for each moment.
+
+Use independent chronological blocks of length 1+a, selecting η in each. Give their iid marks Y_j independent rate-one Poisson arrival times S_j. The minimizer J of S_j/f(Y_j) has winning mark of law ν by the Poisson change of variables, credited in the companion to Li–El Gamal. Conditional on the winning transformed time U and mark y, J−1 is Poisson with mean U∫(f(y)−f(z))_+η(dz)≤Uf(y), and U has the independent unit exponential law. It follows that E J^p<∞ for every p>0. The Brownian window selected in block J starts by time (1+a)J, using an initial spare unit of Brownian motion to generate all independent seeds as in the companion. This gives one shift with the required co-meander law and all finite positive moments. Exact scope: the Brownian path is not time-scaled, the original one-unit window is used, and anticipation is allowed.

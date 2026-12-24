@@ -1,0 +1,9 @@
+# Source and scope
+
+[Sheng–Trudinger–Wang, Math. Z. 252 (2006), 497–510](https://doi.org/10.1007/s00209-005-0862-1), [final Remarks (1) and (3)](https://maths-people.anu.edu.au/~wang/publications/3-MathZ2006.pdf#page=15), establish a necessary sign for affine mean curvature on an interior contact region and explicitly ask about the global converse for a uniformly convex container. Here we prove the converse in ambient three-space under classical (C^4) positive-curvature hypotheses, and obtain a quantitative width bound and an integral inequality. We do not claim the ambient dimension four and higher cases, or nonsmooth distributions as curvature hypotheses.
+
+- [Trudinger–Wang, *The affine Plateau problem*, Remark 9.1](https://arxiv.org/pdf/math/0405541#page=46) poses an adjacent boundary-value problem for graphs. It is not the enclosed closed-body criterion proved here. Their [later higher-dimensional Plateau paper](https://arxiv.org/abs/2610.09385) concerns interior regularity in a Plateau problem and Bernstein-type results.
+- [Schneider, Theorem 1](https://home.mathematik.uni-freiburg.de/rschnei/Aff.surf.ell.type.pdf#page=2) gives maximality and uniqueness for bodies of elliptic type, a stronger pointwise curvature condition. The [Bárány counterexamples](../barany-elliptic-type/PROOF.md) show that elliptic type is not necessary in dimension three or above.
+- The [three-dimensional matched-section inequality](../lattice-affine-area/UNIQUENESS-3D.md) is the existing ingredient in this repository. The proof here rederives it and does not assume the previous manuscript's arbitrary-container uniqueness assertion. The new bridge is its first variation through mixed area measures.
+
+A targeted search located no earlier exact treatment of the three-dimensional closed-body converse under these hypotheses. The result remains a research manuscript, not an external referee report.

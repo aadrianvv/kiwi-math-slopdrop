@@ -1,0 +1,39 @@
+# Every prescribed noncircular aspect ratio realizes every three-order convex geometry
+
+[Fishburn–Trotter, *Containment orders for similar ellipses with a common center*, Discrete Math. 256 (2002), printed p. 130](https://www.sciencedirect.com/science/article/pii/S0012365X00003666), [author PDF p. 2](https://trotter.math.gatech.edu/papers/116.pdf#page=2), ask both whether every finite three-dimensional poset has an inclusion representation by planar ellipses of some common aspect ratio \(r\in(0,1)\), and whether such a representation depends on \(r\) beyond that restriction. Their Theorem 1 establishes the two-dimensional result with a common center for every prescribed \(r\). The answer to the three-dimensional question is **yes for every prescribed \(0<r<1\)**, with unrestricted centers as in their question. More strongly, the same statement holds for full convex hull closures of convex geometries of convex dimension at most three, and all ellipses can be taken arbitrarily close to one prescribed reference ellipse.
+
+This is distinct from [Goel's recent preprint, Proposition 1.2 and Table 1](https://hexagonmath.org/pdf/2612.00626v1#page=3), which treats arbitrary-aspect three-dimensional containment and explicitly leaves the fixed-aspect three-dimensional question open in its [Open Problem 8.3, PDF p. 33](https://hexagonmath.org/pdf/2612.00626v1#page=33). If one also uses his separate Theorem 1.1(1), the universal poset dimension for ellipses of any fixed noncircular ratio is exactly three. The new positive claim below does not depend on Goel's work. No common-center representation in dimension three is asserted.
+
+## 1. True similarities and their first variation
+
+Fix \(L=\operatorname{diag}(1,r)\), \(E_0=L\mathbb B^2\), and normalize all shapes by \(L^{-1}\). For real \(a,\tau\) and vector \(b\), use the actual similar ellipse
+\[
+E(\epsilon)=\epsilon Lb+(1+\epsilon a) R_{\epsilon\tau} L\mathbb B^2 ,
+\]
+where \(R_\psi\) denotes the ordinary rotation by \(\psi\) in physical coordinates. For the normalized ellipse and a unit direction \(u\),
+\[
+h_{L^{-1}E(\epsilon)}(u)
+=1+\epsilon\{a+b\cdot u+\tau\,u^\top S u\}+O(\epsilon^2),\qquad
+S=\tfrac12(r^{-1}-r)\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Indeed \(L^{-1}R_{\epsilon\tau}L=I+\epsilon\tau L^{-1}JL+O(\epsilon^2)\), where \(J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), and the derivative of \(\|(L^{-1}R_{\epsilon\tau}L)^\top u\|\) uses the symmetric part \(S\). In the chart \(u=(\cos(t+\pi/4),\sin(t+\pi/4))\), \(u^\top S u=\frac12(r^{-1}-r)\cos 2t\). Hence the attainable first variations are exactly the span of \(1,\cos t,\sin t,\cos 2t\). The error bound is uniform on the sphere and over any fixed finite list of parameters. Crucially, every actual ellipse in the physical plane, for all sufficiently small \(\epsilon>0\), has the original aspect ratio \(r\).
+
+## 2. Three channels, with a triangular witness condition
+
+Let \(r_1(x),r_2(x),r_3(x)\in\{0,\ldots,n-1\}\) be the ranks in three total orders generating the given geometry by the Edelman–Jamison prefix rule (repeat an order if fewer suffice). For nonempty \(S\), membership in its closure means that each of the three ranks of \(x\) is at most the respective maximum over \(S\). Take \(B>3\), \(W=4 B^{n-1}\), and use
+\[
+F_x(t)=B^{r_1(x)}(1+\cos t)+B^{r_2(x)}(1-\cos t)+W B^{r_3(x)}\sin^2 t .
+\]
+This is in the first-variation span, and each summand is nonnegative. For \(x\notin S\) in the closure, at every \(t\) take the largest summand of \(F_x(t)\) and an element of \(S\) of strictly larger rank in its order. Its corresponding summand alone is at least \(B F_x(t)/3\). Since \(F_x(t)\ge2\), this is a uniform strict additive margin. For \(x\) outside the closure, a witnessing deficit of order 1 or 2 is detected at \(t=0\) or \(t=\pi\), respectively, where the other terms vanish. A deficit of order 3 is detected at \(t=\pi/2\): the third summand exceeds the third summand of each \(s\in S\) by at least \(W(B-1)\), while the combined possible loss in the first two is at most \(2(B^{n-1}-1)\). This yields a strict witness even though the slots at that direction do not all vanish.
+
+Choose the parameters of §1 giving exactly these \(F_x\). A common sufficiently small \(\epsilon>0\) preserves the strict gaps after multiplying them by \(\epsilon\), since the errors are uniformly \(O(\epsilon^2)\). Now use \(h_{\operatorname{conv}(\bigcup_{s\in S}E_s)}=\max_{s\in S}h_{E_s}\), and invariance of all the hull relations under \(L^{-1}\). This proves the claimed hull representation. The empty set and already-present elements are automatic, and the ellipses are distinct by the witness at \(t=0\) for different first ranks. They contain \(E_0\) in their interiors for sufficiently small \(\epsilon\), because \(F_x(t)\ge2\). To recover any finite poset of order dimension at most three, use its three realizer orders as the generating orders; the singleton closure gives exactly the desired order. Consequently both parts of the 2002 question are answered.
+
+## 3. Fixed semiaxes in higher ambient dimension
+
+The same construction works for a prescribed nondegenerate ellipsoid in \(\mathbb R^D\), \(D\ge2\), more generally for convex dimension at most \(D-m+2\), where \(m\) is the largest multiplicity of an equal semiaxis. In particular with all semiaxes distinct the positive bound is \(D+1\), now using only similar copies of the reference. This is a sufficient bound, not a sharpness assertion in higher dimensions.
+
+To see it, in the coordinates \(L=\operatorname{diag}(l_1,\ldots,l_D)\) use a physical rotation \(\exp(\epsilon\Omega)\) with \(\Omega^\top=-\Omega\), physical translation \(\epsilon Lb\), and scale \(1+\epsilon a\). After normalization by \(L^{-1}\), its first variation on \(|u|=1\) is \(a+b\cdot u+u^\top S u\), where \(S_{ii}=0\) and \(S_{ij}=\Omega_{ij}(l_j/l_i-l_i/l_j)/2\) for \(i\ne j\). Thus every off-diagonal symmetric coefficient between unequal semiaxes is available, together with a constant and all linear terms.
+
+Choose a largest equal-semiaxis group as \(m\) anchor coordinates. Assign each coordinate a unit row from the standard basis of \(\mathbb R^m\), assigning the anchors bijectively and the members of every other equal-semiaxis group injectively. Call the resulting \(D\times m\) matrix \(A\). Let \(B_0=AA^\top\). For each external (nonanchor) coordinate \(p\), let \(B_p\) be the same Gram matrix with row \(p\) first negated. These matrices are positive semidefinite, have diagonal 1, and have zero off-diagonal entries within each equal-semiaxis group. Hence each \(u^\top B_pu=1+u^\top(B_p-I)u\) is an attainable first variation. For external \(p\), let \(u_p=(e_p-e_{a(p)})/\sqrt2\), where \(a(p)\) is its matching anchor. Then \(u_p^\top B_0u_p=0\), and \(u_p^\top B_j u_p=0\) for external \(j\ne p\), but \(u_p^\top B_pu_p=2\).
+
+If there is at least one external coordinate \(p_0\), start with slots \(1\pm u_{p_0}\cdot u\) tested at \(\pm u_{p_0}\). Use the slots \(u^\top B_pu\) for external \(p\ne p_0\), each tested at \(u_p\), and finally \(u^\top B_0u\) tested at any anchor direction (where it is 1). There are \(2+(D-m-1)+1=D-m+2\) slots. At each test its slot is positive and all *later* slots vanish; possible earlier contamination is overcome by choosing the positive coefficient scales successively large relative to the finite rank list, exactly as in §2. The closure direction again holds by largest-summand domination for \(B\) larger than the number of slots, and their sum is uniformly positive because the first two add to 2. If all axes coincide there are just the two affine slots \(1\pm u_0\cdot u\). This yields the stated sufficiency using genuine rotations, translations and scalings only.

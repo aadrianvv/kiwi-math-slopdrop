@@ -1,0 +1,82 @@
+# Planar Brownian motion meets every finite-total-curvature curve in zero length
+
+Proof draft, 19 December 2026.
+
+**Theorem.** Almost surely the full planar Brownian trace has zero one-dimensional Hausdorff measure in common with every locally difference-of-convex (DC) graph in either coordinate orientation, even if the graph is selected from the realized path. In particular it has zero length in common with every rectifiable curve of finite total curvature, and with every \(C^2\) parametrized curve. This is a regularity-restricted answer to the Lipschitz positive-length question of [Mörters and Peres, *Brownian Motion* (2010), Selected Open Problems (2), printed p.384](https://www.mi.uni-koeln.de/~moerters/book/book.pdf#page=394), and to the rectifiable-arc question in [Bishop's 2009 NSF proposal, Question 19](https://www.math.stonybrook.edu/~bishop/vita/nsf09.pdf#page=11). [Pemantle (1997)](https://www.numdam.org/item/AIHPB_1997__33_2_147_0.pdf#page=1) excluded positive-length intersection simultaneously for straight segments. No unrestricted Lipschitz/rectifiable or minimum-dimension assertion is made. The present theorem subsumes the separate \(C^m\) exclusion and Gevrey-null-intersection arguments.
+
+Near prior work on occupation is [Bass–Khoshnevisan, *Local times on curves and uniform invariance principles*, PTRF 92 (1992), 465–492, Theorems 2.2, 2.9 and §7C](https://link.springer.com/content/pdf/10.1007/BF01274264.pdf). Their general uniformity criterion requires entropy exponent strictly below \(1/2\) in the potential metric. The direct sup-displacement potential comparison for the planar graphs gives \(O(\delta\log(1/\delta))\), while the DC sup-norm entropy used here is at the \(1/2\) scale, so this comparison does not plug into that criterion. Their graph local-time and invariance results do not assert the simultaneous zero-length range conclusion.
+
+The proof has two parts. A Tanaka formula with a uniform martingale chaining argument controls the occupation of thin tubes around all graphs in a compact DC class. A separated disk test then controls **range**, using the tube occupation to bound the number of excursions rather than treating the occupation itself as a proxy for intersection length.
+
+## 1. Entropy of bounded DC classes
+
+Write \(B=(X,Y)\) for independent standard one-dimensional Brownian motions. Work on a fixed integer deterministic time interval \([0,T]\). Fix integers \(A,M\ge1\). Initially use smooth functions \(f\) supported in \([-A,A]\) with \(\|f\|_\infty+\|f'\|_\infty+\int |f''(x)|\,dx\le M\); enlarging these countable bounds as needed will give every locally DC graph patch. Include shifts \(F=f-a\) by \(|a|\le2\). The smooth class, with shifts, has sup-norm \(\delta\)-nets satisfying
+\[
+ \log N(\delta)\ \le C_{A,M}\delta^{-1/2}(1+\log(1/\delta)). \tag{1}
+\]
+Indeed split \([-A,A]\) dyadically until an interval \(I\) has \(|I|\operatorname{Var}_I f'\le\delta\). At depth \(j\), at most \(\min(2^j,\,2AM\,2^{-j}/\delta)\) intervals are split, by additivity of variation bounds over disjoint interiors. The total is \(O_{A,M}(\delta^{-1/2})\). The chord approximates \(f\) uniformly to within \(\delta\) on each leaf, since the oscillation of the derivative bounds its discrepancy from the chord slope. Encode the finite binary tree and \(\delta\)-rounded endpoint values, together with a \(\delta\)-rounded shift. The number of tree codes is exponential in the number of nodes, and the number of endpoint symbols is \(O_M(1/\delta)\). This yields (1) after adjusting the accuracy by an absolute factor. Net representatives can be taken from any specified subclass by retaining just one representative for each nonempty code. In particular fix a countable dense set of unshifted smooth functions in this class and all its rational shifts; take the chaining nets inside this countable set. Density here follows, for example, by choosing the union of finite nets at dyadic accuracies.
+
+## 2. Uniform thin-tube occupation
+
+Write \(L_t^x(X)\) for the continuous Brownian local times, normalized by the occupation-density formula. For a fixed integer \(H\ge1\), stop at \(T_H=T\wedge\inf\{t:\sup_x L_t^x(X)\ge H\}\). The supremum is finite and continuous on any compact time interval: by joint continuity all nonzero local times there are supported in the compact range of \(X\) on that interval. For each deterministic shifted function \(F\) in the countable class define the martingale terminal value
+\[
+ \mathcal M_H(F)=
+ \int_0^{T_H}\operatorname{sgn}(Y_t-F(X_t))\bigl(dY_t-F'(X_t)dX_t\bigr).
+\]
+If \(\|F-G\|_\infty\le\delta\le1\), the sign difference is bounded by \(2\,1_{\{|Y_t-F(X_t)|\le\delta\}}\). Also integration by parts (the differences of derivatives have compact support) gives
+\[
+ \int |F'-G'|^2\,dx
+ =-\int (F-G)(F''-G'')\,dx\le2M\delta.
+\]
+Stopping the horizontal local-time supremum before deterministic level \(H\), the occupation-density formula bounds the corresponding quadratic-variation contribution by \(2MH\delta\). Consequently the bracket of \(\mathcal M_H(F)-\mathcal M_H(G)\) is at most \(C_M(\mathcal A_\delta(F)+H\delta)\), where
+\[
+ \mathcal A_\delta(F)=\int_0^T1_{\{|Y_t-F(X_t)|\le\delta\}}\,dt.
+\]
+The right side uses the full interval, not a time changed by random conditioning.
+
+For integer \(p\ge1\), conditional on the full \(X\) path, the joint probability of the strip constraints at ordered times \(0<t_1<\cdots<t_p<T\) is at most \(\prod_{i=1}^{p} C\delta/\sqrt{t_i-t_{i-1}}\), where \(t_0=0\). This follows by successively using the Gaussian transition sup-density of \(Y\); the strip centres are deterministic given \(X\). Ordered integration (the beta integral) bounds the conditional \(p\)-th moment of \(\mathcal A_\delta(F)\) by \(p!(C\delta\sqrt T)^p/\Gamma(1+p/2)\). Thus its \(L^p\) norm is at most \(C_T\delta\sqrt p\). The exponential martingale bound, split according to whether the bracket exceeds \(C_{A,M,H,T}\delta\sqrt p\), gives
+\[
+ \mathbb P\bigl(|\mathcal M_H(F)-\mathcal M_H(G)|
+             > C_{A,M,H,T}\sqrt\delta\, p^{3/4}\bigr)\le 3e^{-p}. \tag{2}
+\]
+This bound only uses the unconditional bracket-tail estimate; the integrals are not taken conditional on \(X\).
+
+Take successive nets at \(\delta_j=2^{-j}\) and for each parameter choose representatives within \(\delta_j\). Parent/child pairs are at distance at most \(3\delta_{j-1}\), and their number is at most the product of adjacent net sizes. Apply (2) to all these pairs with integers \(p_j\asymp C\,2^{j/2}(j+1)\), with \(C\) larger than the entropy constants. The total failure probability over scales is summable; on the good pairs their bounds sum, since \(2^{-j/2}p_j^{3/4}=O(2^{-j/8}(j+1)^{3/4})\). Finitely many bad scales have finitely many finite increments. For each parameter in the countable set, its net martingales converge to its own martingale almost surely: the bracket first-moment bound gives \(L^2\)-error \(O(\delta_j^{1/2})\) in norm, hence summable probabilities of error exceeding \(\delta_j^{1/4}\). Countable intersection proves \(\sup_F|\mathcal M_H(F)|<\infty\) almost surely. Taking all integer \(H\) and then one with \(H>\sup_x L_T^x(X)\) gives the same bound for the unstopped martingales.
+
+For each smooth \(f\) in the countable class, \(Z^f=Y-f(X)\) is a continuous semimartingale. Its quadratic variation rate is \(1+f'(X_t)^2\ge1\). Tanaka's formula for \(Z^f-a\) gives
+\[
+ L_T^a(Z^f)=|Z_T^f-a|-|Z_0^f-a|-\mathcal M(f-a)
+       +\frac12\int_0^T \operatorname{sgn}(Z_t^f-a) f''(X_t)\,dt .
+\]
+The drift term in absolute value is at most \(\frac12 M\sup_x L_T^x(X)\), uniformly in \(f,a\). Thus the local times for every countable \(f\) and rational \(|a|\le2\) are bounded by one finite random constant. Use the usual local-time version right-continuous in level, simultaneously for these countably many scalar semimartingales; the bound on rational \(a\) gives the same bound at every \(|a|<2\). The occupation formula and \(d\langle Z^f\rangle_t\ge dt\) now imply, for \(0<h\le1/4\),
+\[
+ \sup_f \int_0^T1_{\{|Y_t-f(X_t)|\le h\}}\,dt\le C_\omega h. \tag{3}
+\]
+For an arbitrary function in the uniform closure of the smooth class, approximate within \(h\) by a countable smooth representative and use the countable width \(2h\) bound with the same constant. This proves (3) for that entire closure, pathwise. All random bounds can be chosen measurable by the above countable construction. Every locally DC graph on a compact interior patch is in the closure of some such smooth class: multiply its graph function by a smooth cutoff supported in its domain and equal to one on the patch, extend by zero, and mollify. The graph function is locally Lipschitz with distributional second derivative a locally finite signed measure; the compact cutoff preserves finite total variation of the second derivative, and mollification uniformly bounds its \(L^1\) norm. The support, amplitude and slope fit enlarged integer bounds \(A,M\).
+
+## 3. From tube occupation to the number of target excursions
+
+Fix a compact interval \(I=[a,a+\ell]\), \(\ell>0\), with rational endpoints and bounded coordinates, and a smooth-net class as above. Fix an integer \(R\) so large that these bounded graphs over \(I\) lie in \(B(0,R/2)\); below we stop the range at its first exit \(\sigma_R\) from \(B(0,R)\). This stopping time is finite almost surely. Fix also deterministic integers \(T,b\), and let \(V_b\) be the event \(\sigma_R\le T\) and \(C_\omega\le b\) in the uniform bound (3) with this \(T\). The union of the events \(V_b\) over \(T,b\) has probability one for the fixed \(R\) and class.
+
+Let \(\epsilon\) tend dyadically to zero and put \(\eta=\epsilon^{3/4}\). For each candidate \(f\) and deterministic offset \(v\in[0,4\eta)\), put \(K=\lfloor\ell/(4\eta)\rfloor\) and select the graph points \(z_i=(a+v+4\eta i,f(a+v+4\eta i))\), \(0\le i<K\). The outer disks \(B(z_i,\eta)\) are disjoint, and the entire interior of any such disk lies in the vertical tube \(|y-f(x)|\le(1+M)\eta\). Remove at most one centre whose inner disk \(\overline B(z_i,\eta/2)\) contains the starting point.
+
+Alternately run exterior pieces to the next inner entry or \(\sigma_R\) and interior excursions from the entry position to the first exit of the corresponding outer disk. Every interior excursion has conditional probability at least an absolute \(p_0>0\) of duration at least \(c_0\eta^2\): the Brownian increment can stay within distance \(\eta/3\) for that duration, by scaling. The whole excursion is before \(\sigma_R\). For any integer \(N\ge1\), the probability that \(N\) excursions exist and fewer than \(p_0N/2\) of their first \(N\) durations exceed this threshold is at most \(e^{-c_1N}\). Indeed condition successively at the inner entries to bound the expectation of the product of \(e^{-\lambda 1_{\{\text{long}\}}}\), multiplied by the indicator that the \(N\) entries occur, by \((1-p_0(1-e^{-\lambda}))^N\); an absent entry contributes zero. Exponential Markov with a sufficiently small \(\lambda>0\) gives the stated bound. This uses fresh increments at entries, not an assertion of independence conditioned on the number of excursions.
+
+On \(V_b\), the sum of all interior durations is at most \(b(1+M)\eta\) by (3). Put \(N=\lceil 4b(1+M)/(c_0 p_0\eta)\rceil+1\). If \(N\) excursions exist on \(V_b\), fewer than \(p_0 N/2\) of the first \(N\) can be long. Therefore
+\[
+ \mathbb P(V_b,\ \#\text{excursions}\ge N)\le e^{-c_1N}. \tag{4}
+\]
+
+## 4. Conditional covering on the skeleton and a graph-net union
+
+Reveal exterior path segments with their individual durations, the sequence of visited centres, and the inner entry and outer exit positions, but no elapsed clock or duration of any interior excursion. Strong Markov at each entry and exit factors the joint law into successive exterior kernels depending only on the preceding exit position, and interior kernels depending on the entry. Disintegrating each interior kernel over its exit position gives, conditional on this skeleton, mutually independent Brownian excursions conditioned on their specified exits. The stopping rule is external-domain exit, not a physical time limit; the final exterior piece determines termination. For a fixed finite number of excursions this factorization follows directly by integrating the products of kernels, and the number of excursions is finite almost surely by uniform continuity of the path on the finite stopped interval. In the following conditional argument we do **not** condition on \(V_b\) or any durations.
+
+An interior excursion enters at distance \(\eta/2\) from its centre, and the chance to hit its closed radius-\(\epsilon\) disk before exiting radius \(\eta\) is \(\log2/\log(\eta/\epsilon)\). Conditioning on an outer exit point changes this probability by at most an absolute factor: by strong Markov at the smaller hit, the joint density of hit and exit \(w\) is the mean of the disk Poisson kernel at the hit point times the hit indicator. The Poisson kernel is at most \(C/\eta\) at the small hit and at least \(c/\eta\) at the inner entry, uniformly over \(w\). Every target hit occurs in an excursion at that centre. Thus when fewer than \(N\) excursions occur, after conditioning on the skeleton the number of distinct targets hit is stochastically bounded by a binomial variable with parameters \(N\) and \(p=C/\log(\eta/\epsilon)\), plus the one centre omitted at the start. In particular, for any fixed \(0<\theta<1\), uniformly in deterministic offset \(v\) and candidate \(f\), for all sufficiently small \(\epsilon\) the conditional probability of hitting \(\theta K/4\) targets on this skeleton is at most \(e^{-c_{\theta,b,M,\ell}/\eta}\) by the binomial tail. Here \(N/K\) is bounded and \(p\to0\). Combining with (4) gives the same bound up to a constant for this many hits **and** \(V_b\), without needing the latter event to be measurable in the skeleton.
+
+For a fixed candidate \(f\) put \(J_f=\{x\in I:\operatorname{dist}((x,f(x)), B[0,\sigma_R])\le\epsilon\}\). When \(|J_f|\ge\theta\ell\), averaging the hit count over uniform \(v\in[0,4\eta)\) yields a mean fraction at least \(\theta-O(\eta/\ell)\), since the offsets uniformly cover \([a,a+4\eta K)\). For small \(\eta\), at least \(\theta/4\) of offsets must then have hit fraction at least \(\theta/4\), with any omitted centre counted as a hit. Fubini and the preceding offset-uniform bound give
+\[
+ \mathbb P(V_b,\ |J_f|\ge\theta\ell)\le C_\theta e^{-c_{\theta,b,M,\ell}/\eta}. \tag{5}
+\]
+Take a deterministic \(\epsilon/2\)-net from the smooth class, using (1) and density. The graph-approximation error is at most \(\epsilon\) for all functions in the uniform closure. The number of candidates is bounded by \(\exp[C\epsilon^{-1/2}(1+\log(1/\epsilon))]\), whereas \(1/\eta=\epsilon^{-3/4}\). Union of (5) over all these candidates is summable on the dyadic sequence. Borel–Cantelli, for countably many \(I,A,M,R,T,b\) and rational \(\theta>0\), excludes positive-Lebesgue-measure intersections of the full trace with every graph in the class: its intersecting horizontal set on \(I\) with the stopped trace would be a subset of the \(J_f\) of its approximant at every fine scale. Take increasing \(R\) to exhaust time and exchange the axes if needed. Since the graph map is Lipschitz, its length intersection is zero as well.
+
+Finally, an arc-length-parametrized rectifiable curve of finite total curvature has a unit tangent of bounded variation (equivalently, one can take this as the definition of finite total curvature for such curves). Away from the countably many discontinuities of its regulated tangent representative, some coordinate of the tangent is bounded away from zero with constant sign on a parameter interval. On this interval that coordinate gives a bi-Lipschitz change of parameter. The graph slope almost everywhere is the quotient of the other tangent coordinate by the chosen one. This quotient is of bounded variation and remains so after that monotone change of parameter; hence the graph is locally DC. Countably many such patches cover the parameter interval except the discontinuities and endpoints, whose images are length-null. For an arbitrary \(C^2\) parametrized curve, use its regular graph patches and note the critical parameter set has length-null image by the one-dimensional area formula. This proves both asserted corollaries.

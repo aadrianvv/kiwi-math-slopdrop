@@ -1,0 +1,17 @@
+# Finite diagrams and all ideal subquotients
+
+**Proposition.** The comparison in the [all-characteristic intrinsic theorem](clements-lindstrom-all.md) over \(B\) holds simultaneously for any finite family of graded ideals and every subquotient \(J/I\) for which \(I\subseteq J\) in the family. More explicitly the table of \(J/I\) over \(B\) is obtained from the table of \(J^{\rm lex}/I^{\rm lex}\) over \(B\) by consecutive cancellations within each internal degree. We may include the zero and unit ideals in the family. The ambient ring for all these Betti numbers is the same pure-power quotient \(B\); it is **not** the varying ring \(B/I\).
+
+Indeed the initial reduction, using induced filtrations on submodules and quotient filtrations on their quotients, gives
+\[
+  \operatorname{gr}(J/I)=\operatorname{in}(J)/\operatorname{in}(I).
+\]
+The bar argument of §1 applies to any such filtered module. The finite-cap reduction likewise works by truncation. For a common move in §§1–6, \(N_I\subseteq N_J\) follows directly from prefix generators, and the same is true after taking initials. Thus we may apply the initial comparison to \(N_J/N_I\), giving associated graded module
+\((J'/I')\otimes E\).
+It remains to show that \(N_J/N_I\) over \(C\) has Betti table \(m=\dim E\) times that of \(J/I\) over \(B\).
+
+Lift a minimal multigraded resolution of \(J/I\) by precisely the consecutive products in §1; take monomials for a minimal generating set. The same composition and auxiliary-filtration arguments give a minimal complex exact in positive positions, whose cokernel has Hilbert function \(m\) times that of \(J/I\). A summand at position zero corresponding to a generator \(x^\alpha\bmod I\) maps to \(N_J/N_I\) by the matrix \(\Phi(x^\alpha)\) modulo \(N_I\). This kills the lifted first differential: at each source multidegree \(\delta\), all composed terms are scalar multiples of \(\Phi(x^\delta)\), extended by the interval convention even past caps. Either the scalars sum to zero, or \(x^\delta\) is zero over \(B\), in which case a wrap vanishes, or \(x^\delta\in I\), in which case every column lies in \(N_I\). The induced map from the cokernel is onto since every monomial of \(J\setminus I\) is a multiple of one of the chosen generators, and the corresponding prefix products extend on the right. It is an isomorphism by Hilbert functions, since §1 already gives the separate Hilbert functions of \(N_J\) and \(N_I\). This proves the asserted equality of Betti tables up to the factor \(m\).
+
+As in §1, all cancellation numbers divide by \(m\). Keep designating any nonlex member of the family until every member is lex; the sum of all segment counts is bounded and strictly increases at each move. Composing comparisons gives the result.
+
+**Scope and attribution.** For the single-ideal comparison the original question is attributed to Gasharov–Hibi–Peeva, *Resolutions of a-stable ideals* (2002), in [Mermin–Murai, §10.2, Conjecture 10.5](https://arxiv.org/pdf/0801.0391#page=29); their theorem on ordinary polynomial resolutions treats another comparison. [Murai–Peeva, Theorem 4.6.5](https://doi.org/10.1112/S0010437X1100741X) proves the intrinsic statement with consecutive cancellations over characteristic zero. The finite-flag formulation is also motivated by [Chi's transfer manuscript](https://doi.org/10.5281/zenodo.24874825), whose abstract describes a reduction to monomial flags. Only the pure-power-ring comparison is proved here; the proof uses no such transfer assertion.

@@ -1,0 +1,23 @@
+# Bias laws for recursive separable increasing subsequences
+
+Research manuscripts, December 2026. Not a ranking update or Lean formalization.
+
+In the [Féray–Rivera-Lopez model](https://arxiv.org/abs/2306.04278), repeatedly replace a uniformly selected point of a permutation by two adjacent points, in increasing order with probability $`p`$, decreasing otherwise. Put $`\beta(p)=\lim_{n\to\infty}\log(\mathbf E L_{n,p})/\log n`$ for the longest increasing subsequence length. Its existence and fixed-$`p`$ limit theory are inputs from the repository's [P5f](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d91c67acd3553d9cb7e016c872d8412f7b0e637d/projects/monotone-subsequences-of-walks/p5f-ultra-fat-tails.md) and [P5g](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d91c67acd3553d9cb7e016c872d8412f7b0e637d/projects/monotone-subsequences-of-walks/p5g-separable-permutations.md).
+
+- [Rare positive signs](RARE-POSITIVE.md): $`\log 2/\beta(p)=\log(1/p)+\log(4/\pi^2)+o(1)`$, with centered logistic and centered Gumbel profiles for the log-normalized Yule and fixed-size limits, respectively.
+- [Endpoint estimates](ENDPOINTS.md): a renewal-tree lower bound valid for every $`p`$, and $`\beta(1-q)=1-q/2-\log(3/2)\,q^2/4+o(q^2)`$ as $`q\downarrow0`$.
+- [Strict monotonicity and continuity](MONOTONICITY.md): $`\beta`$ is a continuous increasing bijection of $`(0,1)`$ onto itself.
+- [Rare defects near the all-positive endpoint](RARE-DEFECTS.md): for the unit-mean fixed-size limit, the second-moment-weighted law divided by $`1-p`$ tends to half Lebesgue measure on $`[1/2,1]`$. The variance is asymptotic to $`(1-p)/4`$.
+- [Jointly growing sizes](JOINT-SIZES.md): a dyadic staircase when $`\log n/\log(1/p)`$ has a noninteger limit, and an explicit two-point law in each critical window $`np^j\to\lambda`$. This proof is independent of P5f and P5g.
+
+- [Near-all-positive finite-size law](NEAR-ONE-FINITE.md): for every moving bias, $`L_{n,1-q}/n`$ is close in probability to $`\exp(-q\log n/2)`$, uniformly over $`q`$. This only needs the finite Yule tree.
+- [Typical near-all-positive fluctuations](NEAR-ONE-STABLE.md): the stationary fixed-size limit has reflected one-stable fluctuations after scaling by $`q`$ and subtracting $`\tfrac12\log(1/(2q))`$. This complements the earlier rare-defect measure but does not claim a joint finite-size fluctuation law.
+
+- [Finite-size one-stable law](FINITE-STABLE.md): when $`q\log n\to c\in(0,\infty)`$, the optimally retained length has one-stable fluctuations with explicit deterministic centering. The [sparse bridge](SPARSE-STABLE.md) covers $`c=0`$ when $`nq\to\infty`$.
+- [Compound-Poisson boundary](COMPOUND-POISSON.md): when $`nq\to\lambda<\infty`$, the integer deficit itself has a compound-Poisson limit. Its jumps have infinite mean, consistent with the separate logarithmic expansion of the finite-size expectation.
+
+The stationary endpoint limits above take $`n\to\infty`$ before changing $`p`$. They are not claims about the [Brownian separable model](https://arxiv.org/abs/2506.19123), nor do they give an all-$`p`$ formula for $`\beta`$.
+
+The same random tree also represents the longest directed source-to-sink path in the uniform Bernoulli series-parallel network: start with a single directed edge and replace a uniformly chosen edge by two in series with probability $`p`$, or two in parallel otherwise. The graph longest-path lengths at the corresponding replacements compose by sum and max. This is Mahmoud's model as described by [Kuba and Panholzer, §2.1](https://arxiv.org/pdf/1804.05150#page=3), with their parallel probability equal to $`1-p`$. Their [Theorem 3.4](https://arxiv.org/pdf/1804.05150#page=9) analyzes the random and leftmost paths, not optimization over all paths. [Borga, Féray and Winkler's survey](https://arxiv.org/abs/2611.12104) also distinguishes the recursive and Brownian permutons. The source search found no earlier statement of these bias laws; it is not a certification of priority.
+
+Equivalently, the length is the independence number of the recursive cograph in [Féray and Rivera-Lopez, §1.4](https://arxiv.org/pdf/2306.04278#page=8), with adjacent twins created with probability $`1-p`$. The series-parallel [distance models studied by Chen, Derrida, Duquesne and Shi](https://www.cambridge.org/core/journals/advances-in-applied-probability/article/distance-on-the-slightly-supercritical-random-seriesparallel-graph/6905B80BCE4DAD97DA9CDECCB48AE924) use shortest paths and simultaneous edge replacement instead. In the joint-size theorem, the first critical window already follows from the probability of having no positive signs; the new critical-window argument concerns the higher windows and the concentration on their top two values.

@@ -1,0 +1,81 @@
+# A sharp heavy-traffic information gap with size estimates
+
+Research draft, 18 December 2026. Proposed proof, pending independent check.
+
+**The literal conjecture.** [Down, *Stochastic Systems* 9 (2019), 295–296, second problem, p. 296](https://pubsonline.informs.org/doi/pdf/10.1287/stsy.2019.0041#page=2), asks whether as k→∞ and load tends to one, multiserver SRPT using estimated sizes \(\widehat S=S X\) approaches its performance with perfect sizes, for prescribed service and multiplicative-error laws. There is no rate relation or tail restriction in the statement. This fails even for bounded positive service, independent unbiased estimates of finite variance, and mean response time. In our example every scheduler that only sees the estimates, attained service, and completions loses a factor at least 4/3 against perfect-size SRPT whenever \(k(1-\rho)\to0\). The factor is attained by an elementary feasible policy, so is an information loss, not just a defect of how one computes estimated remaining size. Across fixed bounded finite-support service laws, the factor can be arbitrarily large.
+
+**General theorem.** Consider a central preempt-resume queue with k unit-speed servers, a job using at most one server at once, and iid marks \((S,Z)\) on rate-\(\lambda\) Poisson arrivals. Here \(0<S\le b<\infty\), \(m=\mathbb E S\), \(\rho=\lambda m/k<1\), and \(Z\) is an arbitrary standard-Borel signal observed on arrival. The scheduler otherwise sees only attained service and completion information, as well as the usual arrival/queue history, and can use independent randomness. Use a regular conditional size law given \(Z=z\); on states with positive survival write
+\[
+ r(z,a)=\mathbb E[S-a\mid Z=z,\ S>a],
+ \qquad M_*=\sup_{a\in\mathbb Q_{\ge0}}\operatorname*{ess\,sup}_{z:\,\mathbb P(S>a\mid Z=z)>0}r(z,a).
+\]
+Empty survival sets can be dropped. Let \(\inf_\pi \mathbb E T_\pi\) be the infimum of stationary mean response time over policies with this information, and define \(\inf_\pi\mathbb E N_\pi\) similarly for the stationary number present. For the fixed mark law, along any \(\rho\uparrow1\) and \(k(1-\rho)\to0\), including sequences with k→∞,
+\[
+ (1-\rho)\inf_\pi\mathbb E N_\pi\longrightarrow
+ \frac{\mathbb E S^2}{2m M_*},\qquad
+ k(1-\rho)\inf_\pi\mathbb E T_\pi\longrightarrow
+ \frac{\mathbb E S^2}{2M_*}.                                               \tag{1}
+\]
+If the size is observed, \(M_*=\operatorname{ess\,sup}S\). We only claim the joint regime stated in (1).
+
+## 1. Workload and stationarity
+
+Write \(W\) for total true remaining service and \(V\) for a coupled pooled workload with service speed k and the same arrival sizes. No policy can reduce W faster than k, so \(V\le W\) pathwise, with V started from zero or with the stationary pooled process obtained by taking its start to the remote past. If the policy is nonidling among available jobs, then \(W>kb\) forces more than k jobs present and all k servers busy. Consequently, starting empty, \(W\le V+kb\): jumps are shared and between jumps a positive excess over kb cannot increase. The same bound holds in a regenerative stationary regime: start at an actual empty epoch in the past, at which V is also zero by the lower comparison. The pooled Pollaczek–Khinchine mean is
+\[
+ \mathbb E V=\frac{\lambda\mathbb E S^2}{2(k-\lambda m)}
+            =\frac{\rho\,\mathbb E S^2}{2m(1-\rho)}.                         \tag{2}
+\]
+
+All nonidling policies constructed or compared below can be started from the true empty state and have proper regenerative stationary regimes with finite mean number present, for each \(\rho<1\). Here are details that do not assume any moments of the estimate. Above kb, W follows the compound Poisson input minus k times elapsed time until returning to kb. For small c>0, \(\psi(c)=\lambda(\mathbb E e^{cS}-1)-kc<0\). The exponential martingale stopped at the hitting time gives, from \(w>kb\),
+\(\mathbb E_w e^{-\psi(c)\tau_{kb}}\le e^{c(w-kb)}\); the hit is a.s. by negative drift, with no downward jump. From W≤kb, a window of length kb+1 with no arrivals empties the system, with fixed positive conditional probability \(q\). On failure try again after the window and the next return to W≤kb. The work added in a trial window has a fixed compound Poisson upper bound with finite exponential moments. Thus the trial durations have a uniform exponential moment at some positive order, and at a sufficiently small exponent the conditional exponential moment restricted to failure is at most \(1-q/2\) (use \(e^{r x}-1\le(r/r_0)(e^{r_0x}-1)\)). Iteration gives an exponential moment for a regenerative cycle. If \(C\) is its length and \(A(t)\) the Poisson count from its start, the cycle area under N is at most \(C A(C)\), which is integrable by summing Cauchy–Schwarz bounds using \(A(n+1)\) and \(\mathbb P(C\ge n)\) over integer n. State policies below use no cross-cycle memory and can use fixed arrival-order tie conventions. The lower bound for arbitrary policies needs only a stationary nonanticipating realization, not an empty-state regeneration assumption.
+
+We use also a restricted-work version. Suppose a class of currently relevant stages has per-stage remaining service at most b, has strict priority, and whenever a job enters this class other than by an exogenous arrival, it does so only on a free relevant-priority slot (including an in-service job crossing a priority threshold). When there are such promotions, the number of relevant jobs immediately after the promotions alone is at most k. If a simultaneous exogenous arrival occurs, charge its work to the arrival term. Thus each promotion can only move relevant work within \([0,kb]\), and relevant work above kb drains at speed k. Its stationary total is bounded by \(kb+V_Y\), where \(V_Y\) is the pooled workload fed only the relevant first-stage work Y supplied by external arrivals. This follows by applying the same workload comparison to \((W_{\rm rel}-kb)_+\), starting at an empty epoch. If \(\mathbb E Y<m\) for this fixed mark law, \(\mathbb E V_Y=\lambda\mathbb E Y^2/[2(k-\lambda\mathbb E Y)]=O(1)\) uniformly in k and \(\rho<1\). Arrivals with Y=0 do not matter.
+
+## 2. Posterior bound for an alive tag
+
+For a tagged arrival, fix its signal z, the prearrival system history, all other job marks, and the scheduler's independent randomness. Replace this tag alone by a job that never completes, without changing its signal or telling the scheduler of the replacement. At a fixed observation horizon let U be the attained service of the immortal tag on this hypothetical evolution. Before the actual tag completes, the scheduler cannot distinguish the two paths, since age, survival, and all other observations agree. Thus the actual tag is present exactly if \(S>U\), and whenever present its age and all its observed state as a job agree with those on the hypothetical path. At equality the tag is counted as departed. The rule may be extended arbitrarily to unsupported ages on the hypothetical path; that extension is immaterial. The conditional size distribution given the fixed data outside the tag remains the conditional law given z, because marks are iid and the prearrival history and scheduler randomness do not reveal this tag's size. This argument is conditional under arrival Palm; alternatively apply the marked Poisson formula to tagged arrivals in a finite time window and then increase the window.
+
+For almost every z all the rational-age bounds \(r(z,a)\le M_*\) hold simultaneously. They extend to arbitrary real ages with positive survival since \(r(z,a)\) is right-continuous there, by letting larger rational ages decrease to a in its conditional numerator and denominator. Hence, conditionally on the fixed data above,
+\[
+ \mathbb E[(S-U)\mathbf1_{\{S>U\}}]\le M_*\,\mathbb P(S>U).
+\]
+Sum this over tags, initially in a finite arrival window and then by monotone convergence. Together with the lower comparison in §1 it yields, for any policy,
+\[
+ \mathbb E N\ \ge\ \frac{\mathbb E W}{M_*}\ \ge\ \frac{\mathbb E V}{M_*}.     \tag{3}
+\]
+In the two-point example below this simply says that before the age-one test, an uncertain job still present is equiprobably a short and a long job: its actual earlier queueing and service history cannot distinguish these possibilities. After age one its true residual is at most one. Conditioning on presence legitimately censors at the counterfactual age, not on the true eventual size.
+
+## 3. A shelving policy giving the matching constant
+
+Fix \(0<\epsilon<M_*\). By the definition of \(M_*\), there is a fixed rational age a and a measurable signal set \(D\) of positive probability with positive conditional survival to a, on which \(r(z,a)>M_*-\epsilon\). In particular \(\mathbb E[(S-a)_+\mathbf1_{\{Z\in D\}}]>0\).
+
+Define the following nonidling two-priority policy. Initially every job outside D receives high priority for its entire service. A D-job initially has high priority until it completes or receives age a. If it survives, put it on a shelf (the lower-priority queue) at exactly that age. Inside each priority use FIFO by entry to that queue. When a free slot not needed by the high-priority queue first selects a shelved job, immediately promote it to high and start it for its remaining service; it never returns to the shelf. If a=0 the D-jobs enter directly onto the shelf. High-priority stages are not interrupted by later high-priority entries. The stop at age a can of course suspend an unfinished original job; only service within each high-priority stage is nonpreemptive.
+
+The external work of the high queue is \(Y=S\) outside D and \(Y=\min(S,a)\) within D. It has \(\mathbb E Y<m\). Internal promotions occur only when fewer than k high jobs are present, and group promotions use at most all free slots. The restricted-work bound in §1 gives \(\mathbb E W_H\le kb+O_\epsilon(1)\). A new external high stage waits at most \(W_H^-/k\): while it waits, only earlier high work occupies all k servers; no later-arriving high job or newly promoted low job can get ahead. Its service within that stage then takes at most b and is uninterrupted. Promoted jobs start immediately, and there are at most k such jobs simultaneously. PASTA and the stage occupation formula therefore give
+\[
+ \mathbb E N_H\le k+\lambda(\mathbb E W_H/k+b)=O_\epsilon(k).
+\]
+This step does not require a positive lower bound on service sizes. Every shelved job has attained exactly a and has signal in D. The same immortal-tag coupling, now restricted to the event that the hypothetical tag is shelved, gives \(\mathbb E W_{\rm shelf}\ge(M_*-\epsilon)\mathbb E N_{\rm shelf}\); before it leaves the shelf its trajectory cannot depend on its size beyond the fact of survival to a. The total workload upper bound yields
+\[
+ \mathbb E N\le \frac{\mathbb E V+kb}{M_*-\epsilon}+O_\epsilon(k).
+\]
+Together with (2)–(3), multiply by \(1-\rho\) and use \(k(1-\rho)\to0\) first at fixed \(\epsilon,D,a\); only afterwards let \(\epsilon\downarrow0\). This gives the first limit in (1). Little's law and \(\lambda=k\rho/m\) give the second. If the supremum is attained on a positive-probability signal set at a fixed age, one can take \(\epsilon=0\) in the construction.
+
+## 4. Explicit calibrated counterexample to Down
+
+Take \(\mathbb P(S=1)=8/9,\ \mathbb P(S=2)=1/9\), and independently take \(X=(2/3)P\), where \(\mathbb P(P>x)=x^{-3}\) for \(x\ge1\). Thus \(\mathbb E X=1\), \(\mathbb E X^2=4/3\), and the prescribed estimate \(Z=S X\) is unbiased conditional on S. The conditional signal density given \(S=s\) is proportional to \(s^3 z^{-4}\) on \(z\ge (2/3)s\). For \(Z<4/3\), the true size is 1; for every \(Z>4/3\) the two true sizes are equiprobable. There is no atom at the threshold. The largest posterior residual mean is \(M_*=3/2\), attained at age zero in the overlapping signal range. The policy in §3 with a=0 and \(D=\{Z>4/3\}\) gives the sharp estimate-information coefficient, whereas (3) holds in particular for SRPT using estimated remaining size, whether that rank is kept signed or clipped to zero.
+
+For true-size SRPT there is a direct comparison with the perfect-information coefficient, not merely an optimal-policy proxy. In a finite-support service distribution, for each value s there are at most k started but unfinished jobs of original size s: a started s-job strictly outranks a not-yet-started s-job, so no new such job starts whenever k are already started. This remains true at simultaneous starts by counting the available places. For the two-point law, the true remaining work of rank at most 1 is at most \(2k+V_Y\) by the restricted-work comparison: an original size-1 arrival adds 1, and a large job crosses that rank while in service only when a rank-at-most-1 place is free. Simultaneous crossings take at most the available places. Therefore the mean number of unstarted short jobs is O(k), and the mean number of started present jobs is at most 2k. Apart from these jobs, every present job holds exactly two units of remaining work. Hence \( \mathbb E N_{\rm true}=\mathbb E V/2+O(k)\), using both workload bounds. The same argument applies to arbitrary integer-valued support in \(\{1,\ldots,L\}\) with mass at L, comparing rank at most L−1 and allowing at most k started jobs per atom; it gives \( \mathbb E N_{\rm true}=\mathbb E V/L+O_L(k)\).
+
+Here \(m=10/9,\ \mathbb E S^2=4/3\). Consequently whenever \(k(1-\rho)\to0\),
+\[
+ k(1-\rho)\mathbb E T_{\rm true\ SRPT}\to\tfrac13,\qquad
+ k(1-\rho)\inf_{\rm estimate\ information}\mathbb E T\to\tfrac49.
+\]
+In particular the lower limit of the estimated-SRPT/perfect-SRPT mean response ratio is at least 4/3, and the absolute difference diverges. This refutes the literal joint-limit conjecture; it does not rule out better behavior in other traffic regimes or for special error tails.
+
+For an unbounded collection of gap factors with the very same multiplier law, fix any L≥2 and take \(S\) with mass proportional to \(2^{-s}\) on \(1\le s\le L\). Given an estimate z, the posterior has weights proportional to \(s^3 2^{-s}\) truncated above at \(\min(L,3z/2)\). At an age u with positive survival let \(n=\lfloor u\rfloor+1\). The denominator includes the first weight at n, and the ratio of the weight at \(n+j\) to that at n is at most \((j+1)^3 2^{-j}\), while its residual is at most \(j+1\). Thus \(M_*\le \sum_{j\ge0}(j+1)^4 2^{-j}<\infty\) independently of L. The true SRPT coefficient just proved and (1) give an information-loss factor \(L/M_*\), arbitrarily large over these fixed bounded service distributions (each L is fixed before a traffic limit).
+
+## 5. Prior scope
+
+[Grosof–Scully–Harchol-Balter (2018), *SRPT for Multiserver Systems*, §5](https://arxiv.org/pdf/1805.07686#page=5) develops the comparison of multiserver and pooled relevant work and proves heavy-traffic optimality for perfect-size SRPT. [Scully–Grosof–Harchol-Balter (2020/2021), Theorems 3.1, 3.3 and 7.5](https://arxiv.org/pdf/2003.13232#page=7) treat fixed-k optimality with unknown sizes and order-of-growth scaling with bounded sizes. [Grosof–Scully–Harchol-Balter–Scheller-Wolf (2022), Theorems 5.1 and 5.2](https://www.cs.cmu.edu/~harchol/Papers/Sigmetrics23a.pdf#page=19) include partially known durations and give a comparison to pooled Gittins with an additive logarithmic term, yielding fixed-k optimality. The explicit coefficient (1) for all bounded service and arbitrary initial signals, and the obstructing calibrated independent multiplicative law for Down's joint limit, are the claims here. [Grosof–Hurtado-Lange (2025), §7.4](https://arxiv.org/pdf/2510.25963#page=25) studies imperfect sizes empirically for a different additive-error model at fixed server count. [Scully–Harchol-Balter (2021), *The Gittins Policy in the M/G/1 Queue*](https://arxiv.org/abs/2111.10703) already gives the single-server optimal-policy answer under partially known service information; Down's first problem is not a new claim here. This draft found no previous sharp arbitrary-signal coefficient in the stated joint regime or the above counterexample to the second problem.
