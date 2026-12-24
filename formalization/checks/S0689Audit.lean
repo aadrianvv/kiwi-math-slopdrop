@@ -115,3 +115,5 @@ import KiwiLean.S0689.Greedy
 #print axioms KiwiLean.S0689.Weighted.exists_two_mul_abs_lt_generator
 #print axioms KiwiLean.S0689.Weighted.weightedSum_strictGreedyExpansion
 #print axioms KiwiLean.S0689.Weighted.strictGreedyExpansion_eq_greedyUpTo_of_threshold
+#print axioms KiwiLean.S0689.Weighted.greedyRound_eq_of_abs_remainder_lt
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_succ_eq_single_add_of_remainder

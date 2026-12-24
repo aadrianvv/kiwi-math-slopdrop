@@ -161,6 +161,36 @@ theorem strictGreedyExpansion_eq_greedyUpTo_of_threshold {p : ℕ → ℤ}
     strictGreedyExpansion p hp0 hp m = greedyUpTo p m n := by
   exact greedyExpansion_eq_greedyUpTo_of_threshold hp hn
 
+theorem greedyRound_eq_of_abs_remainder_lt {k : ℤ} {R q : ℝ}
+    (hq : 0 < q) (hR : |R| < q / 2) :
+    greedyRound (((k : ℝ) * q + R) / q) = k := by
+  have h := abs_lt.mp hR
+  have hlower : -(1 / 2) < R / q := by
+    apply (lt_div_iff₀ hq).mpr
+    nlinarith
+  have hupper : R / q < 1 / 2 := by
+    apply (div_lt_iff₀ hq).mpr
+    nlinarith
+  have heq : ((k : ℝ) * q + R) / q = (k : ℝ) + R / q := by
+    field_simp
+  rw [greedyRound, heq, Int.floor_eq_iff]
+  constructor <;> linarith
+
+theorem greedyUpTo_succ_eq_single_add_of_remainder {p : ℕ → ℤ} {m R : ℤ}
+    {k : ℤ} {n : ℕ} (hp : 0 < (p (n + 1) : ℝ))
+    (hm : m = k * p (n + 1) + R) (hR : |(R : ℝ)| < (p (n + 1) : ℝ) / 2) :
+    greedyUpTo p m (n + 1) =
+      Finsupp.single (n + 1) k + greedyUpTo p R n := by
+  rw [greedyUpTo]
+  have hround : greedyRound ((m : ℝ) / (p (n + 1) : ℝ)) = k := by
+    rw [hm]
+    push_cast
+    exact greedyRound_eq_of_abs_remainder_lt hp hR
+  have hrem : m - k * p (n + 1) = R := by
+    rw [hm]
+    ring
+  rw [hround, hrem]
+
 end
 
 end KiwiLean.S0689.Weighted
