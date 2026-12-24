@@ -1,0 +1,16 @@
+--- a/TauCeti/RepresentationTheory/CharacterTable/Completeness.lean
++++ b/TauCeti/RepresentationTheory/CharacterTable/Completeness.lean
+@@ -382,6 +382,13 @@
+ theorem sum_finrank_mul_character (g : G) :
+     ∑ i, (Module.finrank k (V i) : k) * (ρ i).character g =
+       if g = 1 then (Nat.card G : k) else 0 := by
++  let _ := Fintype.ofFinite G
++  have (i : ι) : FiniteDimensional k (ρ i).asModule := by
++    let _ := IsSimpleModule.nontrivial (MonoidAlgebra k G) (ρ i).asModule
++    obtain ⟨v,hv⟩ := exists_ne (0 : (ρ i).asModule)
++    exact Module.Finite.of_surjective
++      ((LinearMap.toSpanSingleton (MonoidAlgebra k G) (ρ i).asModule v).restrictScalars k)
++      (IsSimpleModule.toSpanSingleton_surjective (MonoidAlgebra k G) hv)
+   have := fun i => (ρ i).asModuleEquiv.finiteDimensional
+   simpa using ClassFunction.card_conjClass_mul_sum_char_mul_char_inv ρ hind hcard 1 g⁻¹
+ 

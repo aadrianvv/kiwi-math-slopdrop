@@ -1,0 +1,55 @@
+{
+  "base": "287fb3190156f519d35cd5416441e30063e3380b",
+  "scope": "A raw logarithmic moment alone prices the standardized truncated innovation with finite variance, third/fourth moments and exact dyadic scales. Grouping preserves the exact original finite law; a finite standard-Borel observation can be attached without altering either marginal. These are parts of the non-Gaussian coupling, not its persistence equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.ClipMoment",
+      "sha256": "8d1c2637dfef61f8d7c9a987223e9bb573fb3e06f1933b70d602addcae8ee0ef",
+      "strict_native_exit": 0,
+      "olean_sha256": "dec0d3a1e4fc1f6f561a3320a4c57f5e9197470e6b532f0394fdd46769cb7f0b",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ClipStandard": "c58b1df4b8dd99bfcedf7c4ea652ea75ced52ce06ca9217bb41426c14e52988f"
+      },
+      "axioms_output": "'KiwiLean.R033.dyadic_standardized_innovation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadicGroupScales",
+      "sha256": "fa6700c72e0d01c816b254ff548ef4ccac71c0ac2d45bb7168aa1ec40404fe23",
+      "strict_native_exit": 0,
+      "olean_sha256": "91c0f5c0b8799cbb2d95c43f12f166f517af90909f0bd9c0d676ed065a4f7402",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.LogTruncation": "81f2686cdb6e4e1ebf96948a19be62841e7ca64cfc1ea0c37a0b66f6f73708a0"
+      },
+      "axioms_output": "'KiwiLean.R033.dyadic_group_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.mesh_exponential_little' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GroupVectors",
+      "sha256": "5b27541d101372ff582d19b17cff48d251df475b93245d043f45790518f827e5",
+      "strict_native_exit": 0,
+      "olean_sha256": "3d628ffb42aa21cb214076a090ce0321bfff9e0669fae7debce108774bbf7292",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GroupStitch": "caef9bd5ebda13a6fa8b6b14d73b2c90a80ef5f59e3778ff0432c9641fd92277",
+        "KiwiLean.R033.FourthGroup": "3f42297f6e101c4dd4098e2d990bd972228c64a09f6d400ab630eb39f1a740db"
+      },
+      "axioms_output": "'KiwiLean.R033.grouped_iid_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.finite_group_max_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.VectorObservationLift",
+      "sha256": "e442900caae640b43896b379a76680ca05ac722613016bdfbffd674b893c1f2e",
+      "strict_native_exit": 0,
+      "olean_sha256": "3f2b41ce679aa36aa4b36c5aa5425d1236da567d7840bc6f9407391bc32e045b",
+      "local_import_object_sha256": {
+        "KiwiLean.R007.StatisticLift": "fb90bfe9f8a30376b4e171f96bed25d0b3f82834bdcf06ba8069468b76308531"
+      },
+      "axioms_output": "'KiwiLean.R033.lift_vector_observations' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

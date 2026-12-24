@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.PinRectangleComparison",
+  "scope": "Match the literal full-line white-noise survival and end strips to the stationary rank-one endpoint probabilities at the shared rate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinRectangleComparison.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ExteriorBoxMass": "43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b",
+    "KiwiLean.R007.PinEvents": "948905e72b9610c1949ba142d8843c917c836854053da93d3486293abf4745e8",
+    "KiwiLean.R007.PinProjectionMass": "8e1a1cc867b490af5f25e1cd69019b4f9b2a597df78d8f79a37598499ba3c387"
+  },
+  "source_sha256": "371f940fe343bbff385d173f279ebded61c3f8d485e443b38c126a2f8dede7ca",
+  "object_sha256": "ffa8ae3b425f6216a7e166d2337157e55f7ae23b13b1524d897b60fbf9f05341",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinRectangleComparison\t371f940fe343bbff385d173f279ebded61c3f8d485e443b38c126a2f8dede7ca\tffa8ae3b425f6216a7e166d2337157e55f7ae23b13b1524d897b60fbf9f05341\t3.334",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_rectangle_prefactor_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

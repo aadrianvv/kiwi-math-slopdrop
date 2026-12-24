@@ -1,0 +1,105 @@
+{
+  "base": "25aaafde5af509508eda62e792a1acb0ac646989",
+  "scope": "Both full vector marginals survive the single-sum coupling exactly for arbitrary laws, including atoms. Includes the unchanged R007 paired-disintegration import from 4f4341bf; the finite iid fourth-moment step, deterministic two-support-letter strings at all sufficiently large even lengths and the exact joint Gaussian window chain are separate partials. No finite-n equivalent or full event claimed.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R007.StatisticLift",
+      "sha256": "5e7db12786045c5788dd8004c9565b79bc6c80d09c8e5cff1614a3c7fecd2f54",
+      "strict_native_exit": 0,
+      "olean_sha256": "fb90bfe9f8a30376b4e171f96bed25d0b3f82834bdcf06ba8069468b76308531",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R007.BlockFourier.lift_equal_real_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R007.PairedStatisticLift",
+      "sha256": "be386bb72e3da9a7f09a94f132317377c5b509afc8eee7798a10e952c6d35ad8",
+      "strict_native_exit": 0,
+      "olean_sha256": "4d6d8940b1fa652150a31f9eaba297a90162070455e22dd0525625e1431b968d",
+      "local_import_object_sha256": {
+        "KiwiLean.R007.StatisticLift": "fb90bfe9f8a30376b4e171f96bed25d0b3f82834bdcf06ba8069468b76308531"
+      },
+      "axioms_output": "'KiwiLean.R007.BlockFourier.lift_both_real_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltLift",
+      "sha256": "9947083fb35a1ed2529d23dde2a80869af4b651a94a5cdfe58a752243dfb0e08",
+      "strict_native_exit": 0,
+      "olean_sha256": "22911f80eb289aa4ea320f00705bb9a23891434605fe7afacfb264d4c5df24b8",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltInput": "187702f921e113573dda587e92cd6901ce30b5a9355ad2bebdba4c4faa4c4d8f",
+        "KiwiLean.R033.QuantileLaw": "fc84f36f0a46c4924307cb058a2d04587935e43393b4b5209d6bd3b51a42d680",
+        "KiwiLean.R007.PairedStatisticLift": "4d6d8940b1fa652150a31f9eaba297a90162070455e22dd0525625e1431b968d"
+      },
+      "axioms_output": "'KiwiLean.R033.actual_coupled_groups' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FourthSum",
+      "sha256": "c5cdba30753648b7190ff28f81e366a636cf9a0c1d53a1b19c85e94cc36c3a29",
+      "strict_native_exit": 0,
+      "olean_sha256": "0cc1925ce75abfa9ae5b2e731a3bed73eb1356b6e9f9505be00aa555f8d86864",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalPredictable": "c400852c40d4389fe06aff8b76d3d5ab35931eadf0ceff95b2a28ffd59e37063"
+      },
+      "axioms_output": "'KiwiLean.R033.independent_fourth_add' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MaximalFourth",
+      "sha256": "f9368d39a81147b2b06047ca751ac97120f48053396ac59d23e4cbd336c7501d",
+      "strict_native_exit": 0,
+      "olean_sha256": "f46931e0f5d6a27a39e833a4b26e431d6aac081e353cef81ee0b8f95af5e0cdc",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalFourthPath": "0c38c405ce1a118f4236fd1cdbb538fabaa2396af60050bc39a34ff66f93ae10",
+        "KiwiLean.R033.MaximalPredictable": "c400852c40d4389fe06aff8b76d3d5ab35931eadf0ceff95b2a28ffd59e37063"
+      },
+      "axioms_output": "'KiwiLean.R033.independent_maximal_L4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.QuantileMoment",
+      "sha256": "dcfeccff7ee20a0ea21ecac61170137fcb172078032720fafb673475c2a1917c",
+      "strict_native_exit": 0,
+      "olean_sha256": "36c4ca7aee7d14d1764a8b4177e301d31641c7f41eccc3b5bd1b63a9ddfa37ce",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.QuantileGrid": "b2483c551053d29a9a9df1aec1235c5cd2c7286d2516af5f6faa26728cd6ef37"
+      },
+      "axioms_output": "'KiwiLean.R033.quantile_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WordMargin",
+      "sha256": "a05a63c67f0f6e1fcaf182cf53aa1666ad480fa4114d687a34d2e50991555031",
+      "strict_native_exit": 0,
+      "olean_sha256": "a3097ac1cb325aa72b6da9c09d8dbc6f7bd1bd456fe887ff17d289dc2ebc7401",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PositiveWord": "d793475ffcedfeadaaa7b99a98a9686f0b27a10ff6dcf5a7396f3a9ae15464b3"
+      },
+      "axioms_output": "'KiwiLean.R033.robust_endword' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.stable_pair_length' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WordStrings",
+      "sha256": "230268e7429252dc389a968e62f3a923b39d37f64ba8aaccca926af3a7074943",
+      "strict_native_exit": 0,
+      "olean_sha256": "7d904f9872008f619d5b762117d73c9390be21b14399c365c908d3bbfdc555f0",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WordMargin": "a3097ac1cb325aa72b6da9c09d8dbc6f7bd1bd456fe887ff17d289dc2ebc7401"
+      },
+      "axioms_output": "'KiwiLean.R033.two_letter_support_strings' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowChain",
+      "sha256": "13309f8cd8f82491a20086f1d01a8ee8d2409a79d734510aed7708791c092dbf",
+      "strict_native_exit": 0,
+      "olean_sha256": "bdd5bbf957f1c3797c92576bc1c78fbfb279809773a523725047739a6fd6134d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.IndependentWindows": "c0f83d244645f7858b573fb61d527752e94fd6405eb7f1b5af6c959c81c27c0a"
+      },
+      "axioms_output": "'KiwiLean.R033.independent_window_chain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

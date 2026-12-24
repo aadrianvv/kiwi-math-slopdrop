@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchStaticEnteredRows",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticEnteredRows.lean",
+  "source_sha256": "a2e424e8f7007250975635c783ecd8bc47520f979a3b152b982457a8d9127f76",
+  "object_sha256": "20b8cbbc1f1def9d667e61e99b76cf362a6e88aa520b03be6162a215a5b70a37",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticEnteredRows\ta2e424e8f7007250975635c783ecd8bc47520f979a3b152b982457a8d9127f76\t20b8cbbc1f1def9d667e61e99b76cf362a6e88aa520b03be6162a215a5b70a37\t2.614",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.enteredRows_val",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.enteredRows_fee",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.enteredRows_val' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.enteredRows_fee' depends on axioms: [propext, Quot.sound]\n"
+}

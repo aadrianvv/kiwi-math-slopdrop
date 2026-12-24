@@ -1,0 +1,15 @@
+Strict exit 0.
+source SHA256 1f9a6eb59dc51ef32358204d48a267b8e7b66af97d93e235ee39424c01bb7e5e
+object SHA256 c4e0a64aeead2904ff1869270493a290edaa70740fbd03f9c158fe2e347fbf2c
+'KiwiLean.S0012.charge_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.charge_moment_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.spine_exp_probability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.weighted_ratio_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.weighted_ratio_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.expected_weighted_ratio_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.centered_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.lower_denominator_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.independent_bad_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.tilted_count_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.truncated_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.tilted_operator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

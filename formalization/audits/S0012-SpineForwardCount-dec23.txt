@@ -1,0 +1,7 @@
+Strict exit 0.
+source SHA256 f37a05a46b27058a4aab1903e3c4da2895c061869e7fb51dc2dd6ad39375ef65
+object SHA256 48e4a0afbb709f200b433806c62f7b5e0d2fa90b31ba3b92beb87adb1df3357d
+'KiwiLean.S0012.reverseWeights_getD_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.defectCount_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.forward_high_count_le_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.low_good_implies_low_outside' depends on axioms: [propext, Classical.choice, Quot.sound]

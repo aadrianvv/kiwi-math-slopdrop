@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.AccumulatedEndCapPriceAudit",
+  "scope": "Independent kernel axiom audit for genuine two-end deletion and exterior tapered threshold relaxation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/AccumulatedEndCapPriceAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.AccumulatedEndCapPrice": "87dc2b5126808e3aad61aaa23681f83efdc00a1e0ce4daece8fb9b20864e7445"
+  },
+  "source_sha256": "f4bc17d391701fe886a714cdabcffba692a924237029b1c87e1d27dbddfbc042",
+  "object_sha256": "17092d034535e5fa42bc983dc2eb585471231dd6d5a2754fcf64fd306d1a1625",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.AccumulatedEndCapPriceAudit\tf4bc17d391701fe886a714cdabcffba692a924237029b1c87e1d27dbddfbc042\t17092d034535e5fa42bc983dc2eb585471231dd6d5a2754fcf64fd306d1a1625\t3.431",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.outside_endcap_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

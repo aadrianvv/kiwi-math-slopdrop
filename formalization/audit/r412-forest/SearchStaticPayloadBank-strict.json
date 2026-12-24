@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPayloadBank",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPayloadBank.lean",
+  "source_sha256": "e2253e1272fb36ce1ef939381f8c553de50459aa7cc356d15c7270010a477d2f",
+  "object_sha256": "3930b7f77aefc84883e34011ed450da86b16fd29aa5375123a54b729617f70bb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPayloadBank\te2253e1272fb36ce1ef939381f8c553de50459aa7cc356d15c7270010a477d2f\t3930b7f77aefc84883e34011ed450da86b16fd29aa5375123a54b729617f70bb\t5.643",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.unpack_original",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fromTreePayload_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payload_build_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payload_read_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.unpack_original' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fromTreePayload_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payload_build_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.payload_read_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

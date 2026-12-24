@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticTagWork",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticTagWork.lean",
+  "source_sha256": "078ae592c69216e51cc92fa86b93df2b8a6e97449920ae49fff55a32dcbad590",
+  "object_sha256": "3330ff4433db23d8591cf7bdda8dc0d91f85ef9959a2c7e7dcbc71d9bbfa433a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticTagWork\t078ae592c69216e51cc92fa86b93df2b8a6e97449920ae49fff55a32dcbad590\t3330ff4433db23d8591cf7bdda8dc0d91f85ef9959a2c7e7dcbc71d9bbfa433a\t10.821",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.tape_tags_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.peg_and_seam_reads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.tape_tags_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.peg_and_seam_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

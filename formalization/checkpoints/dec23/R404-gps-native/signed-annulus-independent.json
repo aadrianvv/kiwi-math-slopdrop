@@ -1,0 +1,15 @@
+{
+  "module": "KiwiLean.R404.Dec23GPSAnnulusDriver",
+  "declaration": "KiwiLean.R404.Triangular.PivotalTest.signed_annulus_driver",
+  "source_sha256": "39d8d8833f8ddee72596921f8078f80d1f16b07bfa46a9235336dbf662c41a29",
+  "native_input_commit": "6217a3036a838a8c1fa0fe246a77ddd5c2c62f43",
+  "native_input_path": "formalization/checkpoints/dec23/R404-signed-driver-inlined.lean",
+  "native_input_sha256": "b926e8f2aa1658581cfa8fdf2ca14fe0348bbe29d7020aca041b407b74af7c3b",
+  "checked_as": "Canonical imported signed/atomic modules, inlined actual square law dependencies and literal adapter source in one strict Lean stdin input. Not a cold standalone closure build.",
+  "exit": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

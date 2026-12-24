@@ -1,0 +1,9 @@
+# Two literal character identities and the dense enlarged allocation
+
+Strict development checkpoint for S0047, not a certificate for the ranked entry.
+
+* `CriticalHook.actual_hook_pieri`: for both actual flip eigenspaces of the staircase square and every allowable level, the row-by-column character averages on the two genuine symmetric-group blocks are exactly the sum of the two consecutive hook multiplicities, with the level-zero convention. This is a formula for the real signed ranks, not only the undivided Pieri formula.
+* `CriticalHook.literal_lr_restriction`: the ordinary character of the actual staircase Specht representation at a genuine block permutation is the sum over its actual subdiagrams of products of the two Specht characters, with the literal Littlewood–Richardson tableau counts. `lrWeight_le` proves that every such count is bounded by the dimension of its right-hand Specht. No postulated LR decomposition or formal skew representation enters.
+* `ShortTail.all_index_dense_or_band`: for every enlarged index **m ≥ 22**, for every permitted arm size and target partition with the stated first two column reservations, one has either enough actual paired-band capacity or an integral allocation: every real color demand is filled, all columns used by the short arm are saturated, and the precise leftover bottom area is recovered. This joins a proof covering every medium pair (22 ≤ m ≤ 100) to the uniform large-index theorem. It does not by itself construct the final Specht map.
+
+Exact strict Lean 4.35.0 source/object and local dependency audit: **329/329**, manifest SHA-256 `698bf82f26fe5b752546fce3b834e604722a05ce3fa76d0e51eaf7e015549d2f`. No new axiom or native-decide shortcut. The full all-degree enlarged statement and its two finite regular bases are tracked separately; no full-row badge.

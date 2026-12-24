@@ -1,0 +1,37 @@
+{
+  "base": "d072f642d64f63ff411531b05c4933041b682a13",
+  "scope": "Actual arbitrary positive-drift iid standard Gaussian Kac polynomial on the whole real line in all large even degrees. A positive constant times stationary sech persistence squared lower-bounds true zero avoidance via two uniformly inexpensive genuine drift charts, two fluctuating charts, both caps and whole-line Gaussian association. This is a lower bound, not a sharp prefactor or iid universality.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.DriftCharts",
+      "sha256": "c3af724fa4f807583f3f678ee1e523a79f7cea4bb28f95a05cd202d2dfe9575d",
+      "strict_native_exit": 0,
+      "olean_sha256": "f090d740126c61c0ab31fa29d3403fa7b8c3e4569e0799ca9cc998e5c4c87f3a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.DriftBarrier": "9c5d36b2ef1d21f27c71d5c3566ea169af20010b077578c422065dfc10b6abb4",
+        "KiwiLean.R033.PositiveDriftUnit": "bed97ca45b5f643d2a6ee9283f82870c3cdba803c18e3956d7d9413749ea3959"
+      },
+      "axioms_output": "'KiwiLean.R033.driftMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.favorable_chart_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianDriftLower",
+      "sha256": "9afed7bcf084d0c836bcb6a5c77b35be42c0efa5c30acb0b87690e4094e4348b",
+      "strict_native_exit": 0,
+      "olean_sha256": "edce0d148b37dc4b7197da5d7c55db0787be4712eca607684e39243922d77a60",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianFivePieces": "e636a7446b109c7653d5b039b5ef204b12ee92413830d9ba732162cd835da9f5",
+        "KiwiLean.R033.GaussianCapsEndpoint": "f01f2689444abf80d55b058220a001df1e16657f5968dbca104b35d42178d9cf",
+        "KiwiLean.R033.DriftCharts": "f090d740126c61c0ab31fa29d3403fa7b8c3e4569e0799ca9cc998e5c4c87f3a"
+      },
+      "axioms_output": "'KiwiLean.R033.gaussian_nonzero_mean_avoidance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

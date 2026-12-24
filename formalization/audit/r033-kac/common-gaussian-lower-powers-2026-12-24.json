@@ -1,0 +1,37 @@
+{
+  "base": "2733355b54b538a63144655f8a375b7203c8e8ed",
+  "scope": "An actual finite stationary-sech persistence exponent b exists by strict positive finite-window survival, stationarity, Gaussian association and Fekete. For true iid Gaussian Kac polynomials the centered lower power is 4b+epsilon; for fixed nonzero Gaussian drift the lower power is 2b+epsilon. Unlike the preceding transfer theorem no existence of b is assumed. The value 3/16, corresponding upper bounds, and the original nonGaussian leading equivalent are not attributed to this checkpoint.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SechRate",
+      "sha256": "5cf95d616958c2ea5070e7ff6943a5dae1a8355a6e4569108ab8c0f3fde95391",
+      "strict_native_exit": 0,
+      "olean_sha256": "20262d78b2d6f0c3d95924bd25128f40e2c418c316b44be98282894285e58004",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechCompact": "9bea7c4f65a2438f026b22c6dd21f849ddc32862e7bc7fa34dec64aee6833f2b",
+        "KiwiLean.R033.SechShift": "65373c4b5545ca8c74a096113dfb5d0aa4335cc691f76fbebc0d8759d7a1cca9"
+      },
+      "axioms_output": "'KiwiLean.R033.sech_rate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianCommonRate",
+      "sha256": "0c28a0b17fe985056f0a8a04141e59fcfc33bf4cb17885a653c6178930347f67",
+      "strict_native_exit": 0,
+      "olean_sha256": "fca2137633e17a0ae9ab16d7160bad8efa88ae156ae4a5f2cd936f9776fa8bce",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianExponentTransfer": "e5772021b99192ab5b47759893e43b097bad80a404a2019308e6a90845b717d3",
+        "KiwiLean.R033.GaussianDriftLower": "edce0d148b37dc4b7197da5d7c55db0787be4712eca607684e39243922d77a60",
+        "KiwiLean.R033.SechRate": "20262d78b2d6f0c3d95924bd25128f40e2c418c316b44be98282894285e58004"
+      },
+      "axioms_output": "'KiwiLean.R033.gaussian_two_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

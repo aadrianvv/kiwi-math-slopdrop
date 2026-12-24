@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchForestAllPrepared",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestAllPrepared.lean",
+  "source_sha256": "dd39156bbbc04b33851db4a1cdbaa08928cf759b866cbd2442214eaa0582e602",
+  "object_sha256": "c70fa7283d79c92d374c67a10eb7f7880dc180d2adcf43eb380852c79db90f9b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestAllPrepared\tdd39156bbbc04b33851db4a1cdbaa08928cf759b866cbd2442214eaa0582e602\tc70fa7283d79c92d374c67a10eb7f7880dc180d2adcf43eb380852c79db90f9b\t2.925",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.points_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.every_augmented",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_prepared_forests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.points_unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.every_augmented' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_prepared_forests' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

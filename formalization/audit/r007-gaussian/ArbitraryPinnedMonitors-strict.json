@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ArbitraryPinnedMonitors",
+  "scope": "True equality in joint law for every chosen-position white-noise observation and both boundary values against the causal stationary process.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ArbitraryPinnedMonitors.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinGram": "6f8605b445cf388dbad12d290348c2227078b37e976642b57d62bf86810ca436",
+    "KiwiLean.R007.JointGramLaw": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+  },
+  "source_sha256": "cf487843879e0e768a0a5fc92bc37b1f75ff843e95027dcf5463e362a7431ddb",
+  "object_sha256": "362067fe125258753b3686c48c47a061cbe99378b00d0255d90cf89fa2fa84b3",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ArbitraryPinnedMonitors\tcf487843879e0e768a0a5fc92bc37b1f75ff843e95027dcf5463e362a7431ddb\t362067fe125258753b3686c48c47a061cbe99378b00d0255d90cf89fa2fa84b3\t4.341",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_causal_monitor_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

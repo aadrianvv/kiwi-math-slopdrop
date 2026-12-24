@@ -1,0 +1,864 @@
+{
+  "scope": "Exact finite witness, character transport, and compressed positivity checkpoints. No all-degree coverage claim.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstreamSaxl": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "numericChecks": "Fully proved original finite degrees at this checkpoint: 10, 11. These are actual complex signed-square results for all target tableaux, not the independent numerical diagnostics. Every prescribed degree at least 65 has the exact spectrum on shapes with at most four rows. No full 55-degree or all-height claim.",
+  "units": {
+    "FlipCharacter": {
+      "source": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7",
+      "object": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+      "kernelOutput": [
+        "'KiwiLean.S0047.tensor_flip_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedSquare_character' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedSquare_intertwining_rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ClassSum": {
+      "source": "bc5d533918396a7d301f8310dd9a7ff5221dcb575c7c3c95a91262aec1931f47",
+      "object": "adbab0f368e6b2b63ccbf79f52b352448785a9ab09d677b642f4c9d4ab683e04",
+      "kernelOutput": [
+        "'KiwiLean.S0047.sum_by_cycleType' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedSquare_rank_cycle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpectralCertificate": {
+      "source": "c1eba9302221e2a5c1219d3951f88935ba1dadab808bda1a85356d1d18f2e986",
+      "object": "4a97018c4e9aba9c44205e34f4bed0324562ac1e20f0e5875d418d4f43962fe2",
+      "kernelOutput": [
+        "'KiwiLean.S0047.positive_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.irreducible_integer_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signed_rank_pos_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FiniteSources": {
+      "source": "1d3044363fd5290155fd1bab10a76c2fd8c18a1b3d0351bfa617be08d9deb10a",
+      "object": "f15a22ccf8098f0b067e7da0454de57c8dfa943b03df0b0054fab5864214e72f",
+      "kernelOutput": [
+        "'KiwiLean.S0047.finiteSource_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.finiteSource_self_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "CyclePower": {
+      "source": "44db89dc221e4b27dbed4defbd53b2bdd9fab859cfa663272ef9299cba38b97b",
+      "object": "4897633547a89c3ec656a34f2a62399690b66c2b41859aa4ffad6764e94ab469",
+      "kernelOutput": [
+        "'KiwiLean.S0047.reducedCycleType_pow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.reducedCycleType_sq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PartitionCodes": {
+      "source": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b",
+      "object": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mem_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rowLens_in_partitionRows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpechtCertificate": {
+      "source": "48f80518b2aa1139e7237d9571037f9570913eddd931d43aff266eff7cc75f5d",
+      "object": "d444a09ed047353786a42ca2c444dc030967080d84da76840ac2014632fb6508",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_pos_of_class_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "TabloidWords": {
+      "source": "99a457b9881f2a9ce4cc0b49a0b93c657b2b10ef7b8274cc404f69fe8648dcf2",
+      "object": "0070c395bc59edef23bb40b6d0b927763f303a4f993008bea9572eaabbed18ea",
+      "kernelOutput": [
+        "'KiwiLean.S0047.tabloidWordLinear_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.scalarExtendIntertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RimRows": {
+      "source": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890",
+      "object": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+      "kernelOutput": [
+        "'KiwiLean.S0047.certified_mnRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.partitionRows_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RowClasses": {
+      "source": "3ad9f457462a44b200b27fd115e0e7f6c0340d84f92724a2907701e53f00914a",
+      "object": "8989eafcf7d16283510c3624ddba8ac730b6fb74bebe7ac99bf6ea63b9bd4742",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rowClassCatalogue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signedMultiplicity_pos_of_rowNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PartitionSums": {
+      "source": "6d29328e4071f9f616f6e39a94aa2617607738b7aa93dca0c823d87650124e96",
+      "object": "c658def175330b1a2cbb8c6f63bbc46a6a3738a6583fba01547ead2be1f8969b",
+      "kernelOutput": [
+        "'KiwiLean.S0047.sum_partition_rows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PackedEnumeration": {
+      "source": "e6574375dbecac381ab604d23f6484c0bdb31af469ad0c6199fdbcb6d93d1cb4",
+      "object": "0e1757aff39be860df31364dc5b1754f98248a1aa4e702bbfa6ba8c0d070ba78",
+      "kernelOutput": [
+        "'KiwiLean.S0047.quickMNLayer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FiniteTenTable": {
+      "source": "b334125e768e3537522755aa0075c1bc73b456b4bc97f60af962485488ba36f8",
+      "object": "d89400769d4deadf27de004b5900fd2e5d3f25ed3c03c73b10f1d7d5f24c6220",
+      "kernelOutput": []
+    },
+    "FiniteTenSmoke": {
+      "source": "d0754a30f990403a6f077fc0142e59f0ae95dc0dc2e61b2de4b0c5e60a7c0bf2",
+      "object": "59b8cd36a9fc76b94b7f346b3df620b51a242ff6d9432da2da66deb123082962",
+      "kernelOutput": [
+        "'KiwiLean.S0047.layerTen_5' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FiniteTenPairing": {
+      "source": "4d2f8ce32b7b7dfaa2369af32eb32ac997095962ae4682d01fff39dfc72368c3",
+      "object": "0da6da6d0d61bee8513ad672d32f7af5574dc7f2bec29df3caedf05e8b73c0c7",
+      "kernelOutput": [
+        "'KiwiLean.S0047.ten_trivial_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FiniteTenChecks": {
+      "source": "97fbd7751efd279434322299e1aad8e2decdd6c66e7e27efdbc2571ae8997268",
+      "object": "8d86d6304db70190a65681c023987241b3d5afb3a74a6dfc7842ecd91210dd0e",
+      "kernelOutput": []
+    },
+    "ActualTenSpectrum": {
+      "source": "a65bf4b387b072e1f8f9a95837085bcda317fd0ef530720cb504c6540c40d124",
+      "object": "cd83d8629afe345e7abe5870451d446af4198fd4c9a126197a343da304d9bcc6",
+      "kernelOutput": [
+        "'KiwiLean.S0047.degree_ten_signed_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.degree_ten_optimal_split_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "AllLargeFourRowBoundary": {
+      "source": "aa8292a342b907479b5d2f2dd45d1563fffcff73efd898dfffd0a8d326e6d1d6",
+      "object": "ed56613feab1a77cc8fe1f177b20ff15a1165f2884b1dca1bd0fcdee68f97306",
+      "kernelOutput": [
+        "'KiwiLean.S0047.all_large_four_row_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "AllLargeTwoRowBoundary": {
+      "source": "95719fc84f40a13059d1accdd87e4482a46782301ffdc99001e441d3b63fccbf",
+      "object": "15b824e6d348396d2dd4f34a9c92a79866684424a33861694266dce7598be13c",
+      "kernelOutput": [
+        "'KiwiLean.S0047.all_large_two_row_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FiniteNearRow": {
+      "source": "b8907d1d487f8710ee2aa01a2c4f96ee0dbe69322459c35d53c011ab53b01ae5",
+      "object": "50164c6b4d5602650faf1fd69d53cb3bd2ec94f00475cd4c18c965b5f196a92f",
+      "kernelOutput": [
+        "'KiwiLean.S0047.finite_source_four_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.finite_near_row_double' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FinitePref11Batch00": {
+      "source": "f410cdca8f0c0dc7b171f3d160049b9b234401f52d3ae75e15c95e33a6f7ba69",
+      "object": "ae95e132881a7d336b2e46ec448b25ed99ac6f3409caad969cfe1ea252756c60",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch01": {
+      "source": "c37bc2b5eca783f93af19e87a9edb88246203c2e640c455cd9a15cb929e6bee4",
+      "object": "7d7b19cff504cdcc355916e78360d14cd27f248c915ff4a368b2dd8335071925",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch02": {
+      "source": "c3a8e31a3add57c6cb007ce58eec79f635639ba420ae8cf9a24be6f41908c8af",
+      "object": "b503ed0196cf0db419ca711fb5fb60d0ceaa5e7ba18fd9bdf7d287a995c81280",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch03": {
+      "source": "e6482a110c53b34ffcd47778b9867ede6f3c11ecf4ae444c483c85bae06698a6",
+      "object": "30daf30150d89de3f0aaad7a88cdc82bf5defb0dd8bee99300064e492b6ff9db",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch04": {
+      "source": "537ecde86e067080c1562cb96872e3d20975d6ede7653757e9937d06e42f8e1b",
+      "object": "666a2572771f045d335c5295b68a0c461599359f2ae9ff3305d8ba6d29bb4e85",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch05": {
+      "source": "3418e22b403ac588cd2122631f622963afa6578dd202af35e5daff4606c6231b",
+      "object": "e93ab7cda572513f53e001ab4c7eff06fe98d5a278dbf4aa91d1bbc900d64b7d",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch06": {
+      "source": "64824e40b24df43a74a15102eed0896fec2cf91db581ce92acc169ef31b85874",
+      "object": "0cc015b5431f4e06492d5bcee99cc0e0dba03909eb32cbc5a34b3aed733e7649",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch07": {
+      "source": "f0829f98b723b32290802d47a7f3cf3a4a677d83af45bf7ccb545eb0d5141143",
+      "object": "289e9808922d08c1ea54e970c0c5b5dec3621f1af50ce33b571fa3bcd2eedb21",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch08": {
+      "source": "d48931ded463be01ee9ce52898da5c08d9e08c1f4b5937cafbf92429f3fbaefa",
+      "object": "c631330d385273b0214363b86d91552589eb92e00ff28f9e6083b15c2db01e9f",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch09": {
+      "source": "0b6cd867ce1025ec6123449dd54bf1df186ef83766f9db18ccb55884c17bac59",
+      "object": "52016a4e5ac9d96e20f13605274dcd2fe960ed958398626f95c0c3c796e0ca9b",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch10": {
+      "source": "d2bd8b809c85b57d9581a74aaf1250592f91f2854753be3d3b829495e1a2fd71",
+      "object": "0329787d47af31481c89b71d76abba14a23d0bb1613ff0cf041d4be74cebd43b",
+      "kernelOutput": []
+    },
+    "FinitePref11Batch11": {
+      "source": "fb1b5c878fbc4dd169bd67a3e9663cfea405755a572399d00a270365bbdc3bda",
+      "object": "2cead71731c81c031e7e85f7f5adc385e3a984e5c7e1616474cf8381d2da5c93",
+      "kernelOutput": []
+    },
+    "FinitePref11Complete": {
+      "source": "577ee52ac93b166f37e4b787a036e597af90a11d0fd71f9b93ce3b515d4d80ec",
+      "object": "6e00431a3a98a0d35afebcd47db97387c34a9a74512cd5db8aa9f0f82c2e1c0a",
+      "kernelOutput": [
+        "'KiwiLean.S0047.degree_11_optimal_split_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FinitePref11Data": {
+      "source": "0a5256ed78e97526b98276b144b931f2250c78a816856bf5d9539ade1d13f0f7",
+      "object": "6e7dfd483c7d5aeaec3a3281790fc2e982de2d07ab955252edf35a614b5433a3",
+      "kernelOutput": []
+    },
+    "FinitePref11Tranche00": {
+      "source": "bc324c7fe639a1f56bbb02e96839443947d418fe717e2bbd4764422184a6b519",
+      "object": "01184357f259b3b99e28c683bc2e08dd9a9c7feb84516f29127136545178389b",
+      "kernelOutput": []
+    },
+    "FinitePrefixShell": {
+      "source": "7f65dc3de959c4da632cf7982989bb4a56ffaed96d79acaf6ef399cc758b535a",
+      "object": "0c058d284baacf605011a96f10845feba1de7441fd98b6f35ed1b70231e6b505",
+      "kernelOutput": [
+        "'KiwiLean.S0047.complete_row_prefix_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FiniteTenKernel10Last0": {
+      "source": "a68901ba4bde8e18be287445fc127dac3c800aede0d9338785623042aae2bb45",
+      "object": "20e9efa295aaeba499f1cf228c56d655852562b98b22679ab3b5a80b351c85d4",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10Last1": {
+      "source": "c4cc8ec71605fbe746a029953cdd812c6857665cb72a8d6de054a536b501b90f",
+      "object": "c241d35776415182a2b947228b5ae302f2f51526c7220a9ec0ab443952f989d9",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10Last2": {
+      "source": "11cc765d3bec388e8b7549bea071d586ce526581328c6adada81034fca11b11e",
+      "object": "9041f08b8cd7e8c2c5728e84baaac0d853edaf728712b6ded4c85b0ebccecfb5",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x0": {
+      "source": "c6b25c9094d49a12ebd942662919be30c00a8db090b6229bf3b842719e5dd5ee",
+      "object": "87b96e58da0e66018f5fb9d50fba557e741a44fc6ee81003e6f1a67d9d212ff7",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x12": {
+      "source": "9357f2d3044cd918adcd5e834b1f2ad63cee2315f590c6f04307d3b77f360874",
+      "object": "26e3c473f3989fec30459b1d9cadc400cae9eda8d877fbffa52fbde765018c4c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x15": {
+      "source": "9e44c3a49cdeea0fb26a10299c79700b0f33837c6fc1bbbc5f6c6c150ea97473",
+      "object": "048c846febff37bc7d666a647eab06a7edfbd2476e6f04025df7027ad69fd9b3",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x18": {
+      "source": "e5c06a37b7e95cae518bdb5f5d69b0f09f5d27d3adfdff0775fa6dd34cf145ef",
+      "object": "37ab40436e8d3a5bb9d812b8240cbccf10c7d10453139f6fe2371e18f9545507",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x21": {
+      "source": "bd3aba8e2b236954a307a0bbe922c2be0c1c7778beaf4231b2ce171c1f98e4cb",
+      "object": "c0f689f9a415d204ea50fca065f1007ab7d6f510f83b3c4aa95973c8b4807834",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x24": {
+      "source": "483febea7da6e6c9a9cadb521919757a016fffa556c063a1007ad9eae956c3fa",
+      "object": "3807a3359608a45e7bb85093353435be8cfbb308d7c76256dca411b9fe72d356",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x27": {
+      "source": "e0ff7f69fe7234938aeee5864a9673bec7c60579f65e7d296111062116818850",
+      "object": "ae8112446e8871e7cb4f7ebdcc0c0214f42d0b636bf3cba655703d3dcc259552",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x3": {
+      "source": "8bfbe8a4e531001c16d921cca446252b9c07cf69ee134126f2c9970357898be4",
+      "object": "f90bf135ac07e837522bee75b83d04a5d1d28d5961bb56a21d9667ecd58cc0b2",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x30": {
+      "source": "c3cac882431e77a1663d2c0443d2b623b77d63462032f568c1f549a7081eda2e",
+      "object": "56b3c206ccb495bf3db659f2ab7958fc122a290a6a17dbbc622aaf3d8fe664bb",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x33": {
+      "source": "7fae0ddf586e89167129b9226705454f13cbb2855ebd1bd2980ca9f41bbfd5a1",
+      "object": "cdc808aa7d0a9b10882b30449ab487a5111bb42d66a362045b8e1e7294470d37",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x36": {
+      "source": "a0bd5120c28ed5b715d64cfc6abf09014cff8ce82d9fcd8c5813e066afb22090",
+      "object": "5907edc234e10ebb9e21fbc9620ac3a70c2b6dde57a55afb63ce39d7ab573733",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x39": {
+      "source": "102609f122e7c3e3630627dc3f85b7799e8ab66f6e0163f8a8c0b3dbd4b21103",
+      "object": "b2d0d148851002529a38b868a202471cc29b939dec6fddab9cfa9e7103fb426c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x6": {
+      "source": "f2e4fe05e575c9a2ba858ca67960f3c2b33445ce017557d1402feb4aa498213b",
+      "object": "b195165b26320fe35d4f14bb30d576b26db49cb13caf76dca0788e497cab4068",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel10x9": {
+      "source": "5e63ae2946ffccf4143cbb0820315db1c53247d58c6efb4ca66aa9b87604f1ca",
+      "object": "545317d80813e06f40bfbfa2c0e83922f05d825ec50b39ffe8c0a332b1627ab1",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel6x0": {
+      "source": "43ef363470964c1f8ab230c29538738bca4171d988d99e4cf22156b1923dcd7e",
+      "object": "19010d509aff11a3a8815bd2ae83ab4e110f62f4e5bdc10cf5a389161533de9f",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel6x7": {
+      "source": "3f2983eb8c1d4c7b49920c543fefefd20bce3310befe4396ac80d3befd9472bf",
+      "object": "774672f62a167c19e1584f655bf3d7f1997b5acb04125347a86af5c5e58e88be",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel7x0": {
+      "source": "25e2e14c76cb9fd1653063df32056526856d59faeb69da8935864cba5294b190",
+      "object": "a215746e7b4bf37b34d0d102d9c29d33cdc193db61af31dfc3751b7462c46271",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel7x14": {
+      "source": "3f26840d81f7e4c2f66a38decb2ce7d2fa070b34f66e248ef7168b425fe424d6",
+      "object": "c390efb2fff14920fe6d1d49d3c1d7af95fc41f20ff8c6e5eafdd540d48eb721",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel7x7": {
+      "source": "f906d765bb2afb05a20ab8b35780b3fe7268f7b4126b585388ebc946dd994265",
+      "object": "cb5feed127216687eaf1ae20bdd5e132373610bb00b03580a606483afa5fb95c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x0": {
+      "source": "8321f84383153cdea893f5d4cd0cd2125eda65eabacdcce8d49663510f8b3519",
+      "object": "3a4953deef50f8d857289ea0fdda3b38449d82f54a85f86bec97dc59023f403d",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x14": {
+      "source": "c88e11c84aba6af55a164972a80031e83fe3b66d8b826168e22fcc99339d04b2",
+      "object": "ce4a2f7c4d2913658d015a36a6e1d04e54706d0b5ed5a7062c72eebb873b07a8",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x21": {
+      "source": "6a9acf67399866ea8f4b1e466ddf17cdd289d383b9d9f1af85305082c4fe46c9",
+      "object": "5c9afcde66ff8c2b8a2d3e96ba96377f9a2da651c0051cd8d4f3ae23bcf35b19",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel8x7": {
+      "source": "d0eaedb0b1a2c294d080b5da79cbebee4a0fb9f4b181d80f3594d0ed31a7f08d",
+      "object": "ee6c6ca094bf8b1f1290592284eda905e5697543c8117015b083aa40f9400b1c",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x0": {
+      "source": "ab776de570b1056ab313ae19a6dae5afac1e2c106fe4b6ef8f878930166a155e",
+      "object": "48ce6d848ad93a554e4623a26a72124d1182fe9d75472448b217a4b61e9cc1f9",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x14": {
+      "source": "af6fd17bf336a866e3dc1d0ed2fc76dcb544b593ad497351649caf1940722607",
+      "object": "0acf43b6b1bba9fede80f140ec21fa3ede5e06d1d424d7c5515e69eb8a4228b8",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x21": {
+      "source": "d33eb49b4f536dfa3f0b4eea3734c6a344889b50f7952857104d3b14ead9716a",
+      "object": "9d8611993d6cb1a98c4d2c174106c2a0516da9bf3315c1f7a743c2904d6af589",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x28": {
+      "source": "6503f950ae5033259cad202f7b52c4edbb45cf5a1973c16f02ba101cc0e9ec24",
+      "object": "10e275a4ef7f73717535ab7ddaade1a0b29358be494fef31d543172f6635a4d0",
+      "kernelOutput": []
+    },
+    "FiniteTenKernel9x7": {
+      "source": "29c31327c950f333367de7a8b130998a77983c546b71fb9d46dabb934490ce2a",
+      "object": "cd72b0932993bdf03e7a0526533ef00c1262233e67054eeae2cbbaf0bbcb46f0",
+      "kernelOutput": []
+    },
+    "FiniteTenSpectrum": {
+      "source": "a17bf85b7196fb81bed679aee2d11571844f931a8e6e846ec75cac9ffca93ef6",
+      "object": "1406856aee215b2ab3792961841c3534ba66820eef00f4342beda6e19a397918",
+      "kernelOutput": [
+        "'KiwiLean.S0047.tenChar_eq_mnRows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.signed_row_spectrum_ten' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "HookData": {
+      "source": "95e647e8fe1baf0a0dd7f2c0e06ee4eaeb7dcb026c471f41baa94d41548bfcf6",
+      "object": "b8e60a7df2a986fcb2c582105707d62473ae1753ead709f3838454e6684edb78",
+      "kernelOutput": [
+        "'KiwiLean.S0047.columnCount_rowLens' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "HookRepresentation": {
+      "source": "1a560848c41b887a50b1f45a9462c12eef8b149dae49aa1a301e19182f8e6713",
+      "object": "9c27afa4b798778c7c3d9ddd8e4b3efe77f4ce6f7ac4ce67b04a82726666363c",
+      "kernelOutput": [
+        "'KiwiLean.S0047.reduced_mn_genuine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "HookRows": {
+      "source": "c60dec15f8d745423f1ca3214ccef282a0f38885731d2280fa92f5eb3af766b7",
+      "object": "ac0ed8344b57ea7eccd6dfed8ff2fe920b2b11aaa2516a75afd46aa5b6a9b5f9",
+      "kernelOutput": [
+        "'KiwiLean.S0047.hookRowDimension_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "IdentityCut": {
+      "source": "dfe7f419de4062d87aef0f3c5df222e9a974ddf5604a561a71dc1a8ddf1b3336",
+      "object": "72c873884aaff3294fbb3ea695ea8cd8bf60f60c37641389b11806ca1d525f6e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_of_dim_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "IndexedMNCache": {
+      "source": "bccb6571792b349399184390cf8d6d01517e3855e0eb44904464357660aa8615",
+      "object": "9334772a89e9e64b85dc1cd137e80aef5220a18d136f1b368a08acd82535dcee",
+      "kernelOutput": [
+        "'KiwiLean.S0047.indexedCache_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "MarkedRims": {
+      "source": "106478edafc880681eb6c11ba0d6e9427f05970bdb8f9cf20816e1dbe050a1bb",
+      "object": "5b094b634ecebcfc7e1365542184c446c72dd9e4e744576825de4af02d64802a",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnRows_marked_char' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "MurnaghanRows": {
+      "source": "1da422bce102a49ec74064103fbefcd79d996f5d492bc199fc84a6068990cced",
+      "object": "de21530e7f535aa08ccd6bbd58b15cfb253aa20ee2fa67f1b9c06aa1efd31e9b",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnRows_eq_spechtCharValue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "NodeRows": {
+      "source": "7d4edb61267099e6d45d762bc8f0bcaa2b0324a82dd348ace166b1039abed65d",
+      "object": "bc91e58068eb817d297ec1b8160302869c186c96d77ab5885489002079dadb15",
+      "kernelOutput": []
+    },
+    "PaddedClass": {
+      "source": "73ea02c0886ce46096bd750de9132381b60e0d2e80ef93015c7aec890d108aac",
+      "object": "5c7137b7a07960c818a4eb15302bedf73e2a1282109c9851674bf6a70b907648",
+      "kernelOutput": [
+        "'KiwiLean.S0047.fullCycleRows_eq_padded' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PaddedMN": {
+      "source": "c63027b55e436117b0842aeb30cfd4d0c472f711f44d9f8f433aaa1f4c5d9e33",
+      "object": "60a33b6e70070bff401cf7a44f8cde8a9e4410b025421a7d6d186ccc33420358",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnWithIdentity_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PartitionCount64": {
+      "source": "bdbeb79ae829779e96d3de4912bcafb8d697b32e2a36fb3b9d4022065fbd3b6d",
+      "object": "16ae03a9fc63503734ddca125b5b6ddd2813021f0a6fb9428ff2f1771f33e4d2",
+      "kernelOutput": [
+        "'KiwiLean.S0047.partition_count_64' depends on axioms: [propext, Quot.sound]",
+        "'KiwiLean.S0047.twistCap_64' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PermutationTwistNorm": {
+      "source": "22f0bede920efec83c9a60db1b21b8666ca9b24135015fb578ed54d327df2ed3",
+      "object": "35864d627a4ef2d15e5de9bdff55bf0d21bbfa8b9782c5836244f73370ca04b9",
+      "kernelOutput": [
+        "'KiwiLean.S0047.square_fibre_le_twistCap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.twisted_sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Prefix64ClassTable": {
+      "source": "a25f93dfde0b9f6f8f83c6a4f6935575b8e756b4afd7bc3b4afeb38360fd3a97",
+      "object": "054a70496c4c01a144b882b5266d8eb1cd36e6aa7ccf5b1219b18ecd8a31ba58",
+      "kernelOutput": []
+    },
+    "Prefix64Geometry": {
+      "source": "25d61b9161a052ae0630c5013e27dd89c27e571b6560657a122099337b97ef27",
+      "object": "bc2d007775d974df460fdde81b7345d690955e41031c78bf212649f2e1cc6974",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signed_above_dimension_of_verified64' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.source_itself_in_both_of_verified64' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Prefix64Nodes000": {
+      "source": "6b8b84644e2bb29a80b8e4e298108a68c79177a55344d0d863759b13f60e4cbd",
+      "object": "5b2ed32a232181cad9ff769265d073f2ff433d2af86944da14946e1f7fe363b3",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes016": {
+      "source": "8a78560a8e02753a401dadceff96ee600b50c91f9248f3016d1e69e1254a2fb0",
+      "object": "e39abef31095b08956ad03cc6450d03fbbc5feaecf70dec7dc88666202e8ef04",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes032": {
+      "source": "c0f00cb842903062b602a4e2d062583595be4c00aa74010014d8435b3166e767",
+      "object": "3ac3d40d741c4deab77b6cb660f44c7923fa865126589fc2d4cee7201a7defa4",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes048": {
+      "source": "ad4b94cc36a3152b1ff08ebfdf388e37c791a2fa8a184a17e9dba18b9d61e9d4",
+      "object": "a3d1a700881359f817975f94f686dcb8565ce3581afffc676db822013fcc8f41",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes064": {
+      "source": "1b89c5e995ba756b3a0a3267169e0e2e3b6dae0db5787dd20a9d33cab55b2a58",
+      "object": "6f6b11197b21c468028c0b9d0a27d8dd5db98eeeea8fae95add4e3d3d3fd0c9e",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes080": {
+      "source": "c64e5fa8a6d4602a80a273fcd353be6dbcf23528fdba15f31dc22864ac59fd03",
+      "object": "897551b66218f369a7974bb2729b3b7fc7b3f48b099af05644f9a2472feb35da",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes096": {
+      "source": "ba884823d67198751af2ae3d2141590db6c7c7dfe8c3293ccd951ff261fa3314",
+      "object": "d6c4ba7f48fc0c2df5e9e7b7f6e187c98d4d0ffa9c8f25f33b2f55aee39cc215",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes112": {
+      "source": "b92f821a8e3ab58f9a51ebe8cd06e0c5eca654116c35dacac088170386874e19",
+      "object": "8f64f561a1ad192a53463b0e23940fcd6aac1fbcf081666bc2873077d0bb94b9",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes128": {
+      "source": "9075aa08e2eb0985c7183893ab1fb2f3360a8e4ffe66445a85125ac142a31cdf",
+      "object": "ae3c83d0e856c7ba69d66d92fa35c9dd9cfe891aba572dc6e52bc36be3136eff",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes144": {
+      "source": "a572fe43e01729df071a30c3336a9500e082163228a4ac3f555f34fe1260019d",
+      "object": "c68f1ed44dd8497391b5490734dff73c90513752e5e14c11210bb9f39779a34b",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes160": {
+      "source": "8236986887e0787616e9bb1fd19a0e5c1a86cd60eab9d3c7a7140e7f3aadf1be",
+      "object": "4be558f4a2f2bb2481a5cf6de3e076dc7ff258b34fd701b57392cb700c872efc",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes176": {
+      "source": "c775c81cbafcabb1001a709b0efdd5dd574bb0216bc10ce986538b412730d45a",
+      "object": "192d2e615dec921a02d517bdf39d60773d7ff9596141db389297ce5aaf6a27e8",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes192": {
+      "source": "afb270ca6b5b2a6454a081d9c8a887e64e5ba1eb2c7231247f509de468e9e214",
+      "object": "b0222ded43acc305d54836033e5371803f76e3851fd471da2216cad317da1761",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes208": {
+      "source": "705d4623269d9b704ab346feef9b54d91cb6701a6d5e262c69955152cd2a0add",
+      "object": "322274582044353bbc23f1d0a7f308db34da3300a02eb55e926604e2783b9ae2",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes224": {
+      "source": "2f64b7adcc271b4ea6cad6764c611cccf180d54f4fe6042b2abb93a365245739",
+      "object": "afdd321a38d5507dc3f6005c3e3ea7796e4d715c7eb3eab05b01aeed186454a9",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes240": {
+      "source": "61aa7fc15b2f23a84f685e58f1df3ac94a8fee7b588a9dc33bd839f14f14c63b",
+      "object": "d1c49538d7416c622aa96599725d29f2cc6260c70f98cd93c4edd1284158d382",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes256": {
+      "source": "88d2abc25c02109afa34c18b8bed02e48b333475ad54f5657a0a9215fb626741",
+      "object": "3e26e64edc69d53cb691acf4d4bd2ee8b7403311c13f09a537b6d30b2427ecb9",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes272": {
+      "source": "55974a94136f2e8c4c7c0639685036462e6797aff02edc10c7015e68ba3b2865",
+      "object": "8568e2c806e138a3a7149ab31e93090be21b21a241e50ce576cfe8d54b0a6bdd",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes288": {
+      "source": "3599d0f7d06e48758212df65dccfd02e7af9a13312eccc10103d2d8918965a5d",
+      "object": "1357023cd31928e67f97ed74d3318e673eeaf73c9b4135d9be01e08f24b0ded7",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes304": {
+      "source": "d8238f51d73174e38c6ca5af5f02fc49a3f5590888c2b2a25fcf798ccb9ca86b",
+      "object": "33d7ec075760dd72516be41c7ac3ada4aa63775aa9ec3b6da57e2bfad8fa153b",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes320": {
+      "source": "6acbfa18152f63bbed620c94aad309a26317a99cbedce4807eecd9e8ac38195e",
+      "object": "8ff350d988b6254102d4460fb091fdd2deadb42996486be88d0d6875eea4ec19",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes336": {
+      "source": "4391402c2d200bfde976906be3de1c01f3abb8fe340db3a2f2322497a092d1f7",
+      "object": "d13b57a9fc7d1bb348783548fdcb6fe4232150f6ed9ebc143923f0a40494392f",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes352": {
+      "source": "49e6779ca9cc74f68212e652bf1a24a75e7bb30dc56b594c21e75217691462b1",
+      "object": "17cbc49ddbdb56d664f29d13fc5da4c7a73277c2abe748a78b8a04e6e1be1971",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes368": {
+      "source": "033d68bb59ec01cb93aba74c156e7fb3fe4cfa529307e726ba0c39c173cb3355",
+      "object": "533a3f6d79b9432decc4c2f52a79ceb640b72cb396439c0bee2397c8794d6a12",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes384": {
+      "source": "0c27c02bba53bdafb7563fd6660c1c0a84673fb8d35b580f11709c71866ec122",
+      "object": "5f76dbbbe48054e1dbd2ce9c0e4eec476e8acfae40d530e92d46de83c093a6be",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes400": {
+      "source": "791a60487837b6f34f93fdb892adb1813159a91a5f35db7d477e25d18c0a0153",
+      "object": "991304d2a4c3d67de0b7009d83a94446bc254874b41981bf38e4a30ef6196b85",
+      "kernelOutput": []
+    },
+    "Prefix64Nodes416": {
+      "source": "625af64b9939b644d6df4160f3b821bbb0b1ce3b7a8e3fccfd315b90226c1d88",
+      "object": "25474ad62750ad776f4d94b05b8075eef90e861cad451df35647177d461f686f",
+      "kernelOutput": []
+    },
+    "Prefix64Numerics": {
+      "source": "514621dd7c61614eea0205ea0263b311533a9464cea17ef3c613877af28f1371",
+      "object": "48aabe1d509e8c370476d60b892ba1a10428690435e82c6463df334ee69dc40e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.prefix64Energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "QuickExactRank": {
+      "source": "ea47c993c5fca9525ccf0a13870d54e70171bfa7c2d07425a978c061de3d1a29",
+      "object": "552c54c8f4aebb55509fe8b47b03c5024972ee817d1e0c0a8d08049de2611402",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedRank_of_quickNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "R12Low3Minus": {
+      "source": "1a443c642460cae23f5c57dcc6562b34ba6b14668b66da7a4210fd42bfcfa37f",
+      "object": "dff82253b33737a12c4a7252e2aa7a8581750a7221cbd1d67460ed687d7d45df",
+      "kernelOutput": []
+    },
+    "R12Low3Plus": {
+      "source": "a0f42cb49324fdb08e7f4f328de595ab3f2cd74bb26adeb03f63d922649a13f5",
+      "object": "529a980ef877badb3b1835b6fba149053130b9e844b419f1e4b7e6d23cb391d8",
+      "kernelOutput": []
+    },
+    "R12Low4Minus": {
+      "source": "0476976964245919002012f6dd0ba1fbc70ca634cf689b4a8613f0e45c58eff8",
+      "object": "3a4d5a0237ef5bdd00960b40e04666e66f98cc4d6dd62ab8954c9e4520d6bb6e",
+      "kernelOutput": []
+    },
+    "R12Low4Plus": {
+      "source": "3e600547b5b5d011f23ed69dc1dd37b50f6ed344437c53245e615cf1fb9731e2",
+      "object": "e70a13a6a5017040852ee3a5e42116f1bc8ce0f78062d309f98be15fcca2e81c",
+      "kernelOutput": []
+    },
+    "RectangleChecks": {
+      "source": "fec6d2e062d0d13ee8b05f5bcc394dbec88aaefeafd6cd3d96f19c8f2fcbed8f",
+      "object": "c5d3937d1f962dd2d70285b74bb0947d5ab1ee2141977d342e91a110524806a4",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rectangle_eight_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RectangleTwelve": {
+      "source": "a12c48db69ecdb1f11f80a2b4ab8907bed464feca713d6721e15cf9b3a6e5639",
+      "object": "f5149cb133f2cf404099dac8a96b18cc6ed1898aced0f9f1352bf4038222eab7",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rectangle_twelve_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RectangleTwelveLow": {
+      "source": "2a8e75788238c052ce06076d0d0da0eb565529cc692a0dba31fddc5acdd0969c",
+      "object": "312f6bd7ee0a9352f1e5fbbbdd795f63882e08e4211050edce1afc06cac20810",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rectangle_twelve_three_signed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rectangle_twelve_four_signed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RectangleTwelveNumerical": {
+      "source": "8ae466f4473cd41107002b3d5765cffc9d5d437dd1ab70bcfaf80d5c188f4d83",
+      "object": "c9d913f61232206274d3d557fe710f9618db77c5120c6ea74f00b7895fe2ad48",
+      "kernelOutput": []
+    },
+    "ReducedMNCache": {
+      "source": "b08919f72aa4c661cf15e58368a75bf2ea6bbe41b48d09309e411cb7a813097a",
+      "object": "4fcbf090646eb99544ac2554e02827574a93ba1267ace6d32ce9f7b9b980c657",
+      "kernelOutput": [
+        "'KiwiLean.S0047.indexedReduced_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RequiredTen": {
+      "source": "212c1d2d3e3c907527b4e47542c01d3326a79ee86780514f87ac0c326890c0ea",
+      "object": "b7294a20564f2fc877efaee0cb05372afbe46141461f2537bcbf67e059ce6c8d",
+      "kernelOutput": [
+        "'KiwiLean.S0047.finiteSource_zero_rows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.exteriorRequired_not_exceptionTen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RimGeometry": {
+      "source": "f91b9a1bcaa2e9aaca2de219be570dd2bdd63c55ac1d7e15ba14d09c29e97414",
+      "object": "5284d4c7b317701f2868ee2aee9a862d644dfc79fc2e89ab323b0a5e501f57e2",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rowRimWeight_rowLens' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "RowMultiplicity": {
+      "source": "0889142143096274582f4527ff72e9c89afe76504ce16db8345ee63547c6297a",
+      "object": "c2fd25aae173f41d10acc935babf768e594862c92154b68f859d6d727bb79b55",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rowNumerator_eq_signedMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ScalarComparison": {
+      "source": "1b5023695cc7670ba9911a749226dd4ef63eea083cfd081d3bb4f498ad129e83",
+      "object": "cd8df1fa80dd8567856b9fe6fca9bddb2e17d8f50d0a9f2db3673b019036d29e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.scalarExtension_char_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ShortSourceCertificate": {
+      "source": "8b89faaf419e839706b631f6d12e7b91bf5b1614457fcb90f0dc790c76052f32",
+      "object": "b5a7c91d2a0cfd3bd34a08b0d52d7396321a2b16111e4a7f5bd69a45eab38adf",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_pos_of_short_source' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SmallCharLift": {
+      "source": "c0041cce4c7ca87ecc07bfd761558aaa636bbbe64df138ca6874aded16c44d2b",
+      "object": "4d6da049a4affd96041f39ea6ce999b5ec6caa56b89d390cb3c4464963112ca6",
+      "kernelOutput": [
+        "'KiwiLean.S0047.smallChar_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.RowEvaluatorCorrect.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SmallHookLift": {
+      "source": "014c723a26a59357c2280370c1f68143ea7ad2eaf1c51a4eae3381d1ffbf3b5d",
+      "object": "8fcb39a98941c6212994161f30e262e5b8c738dca1b0917d575455c19d3472c1",
+      "kernelOutput": [
+        "'KiwiLean.S0047.fastSmallChar_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SourceTailCut": {
+      "source": "042b1b1d732dd730090f4a0fa6833daafea32a0e9cc930208143d238c105b7a8",
+      "object": "1fbcad088b468c5aadd9cc40c8cca5c889ab5754cd446829202fe9f72a0dc851",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signed_source_tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SparseMN": {
+      "source": "de2df083bbaf63d64e71f6520acdcf776feac4b77a6792580eb692ca8a3fff64",
+      "object": "eb8650bf2a3f58cd6b2eb2d8da346484f6d7e329a6ddbe0b4be4fe592d5b3404",
+      "kernelOutput": [
+        "'KiwiLean.S0047.sparseLower_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.mnCache_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SparseRims": {
+      "source": "391a48f434f4990c954e5071aa8d015d04e9b21a046c815c94f2acb0bc6676a3",
+      "object": "eaedea5ea8d58f19109f472f42d60ff8a920b7b6d7088f04773c1e0e38ce458c",
+      "kernelOutput": [
+        "'KiwiLean.S0047.potentialRims_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rim_mem_potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rimEndpoint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpechtPolytabloidTransport": {
+      "source": "fd5fa087ffd39fbf96ea1a94a44d9b7a4d7177ad0b91facd6df636ab4621e168",
+      "object": "5b7008901a02192abd2cf1f0266303830ea615c17cb1f66c90bfdc90d7997d56",
+      "kernelOutput": [
+        "'KiwiLean.S0047.rationalSpechtToWords_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.rationalSpechtToWords_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpechtRowCharacter": {
+      "source": "1ccb299389ab0a39db017ba4ba0aabe97b739ef4e05c737940e609ddb8aebf44",
+      "object": "1fe4f11a48da32ed90c9e1d84f82199abd6c997353448e14dd3d7c8657436c79",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mnRows_eq_OAI_character' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SpectralHint": {
+      "source": "2912742757cb8695e99bd5d4d3847454bc0fc8bd45d2f579762d700d7a93c54e",
+      "object": "e373aa998a3f0c642b2c7ba77ae1cf5891b34a003f99cf8db624f49af323f6b0",
+      "kernelOutput": []
+    },
+    "Staged64Numerics": {
+      "source": "ad479ce49161b9dfc68fc35769c7f84982298b60279aecda8916f96cb68c37d1",
+      "object": "2426f67dd688a638f17955d58d567af25b419a624fcb9750dc5b533f6b5e4587",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staged64_energy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StagedCentralizer": {
+      "source": "602a18bbe5787b0be56d2147bdc1547d3ccc320ba2f31d5c5eb0e2a453c3d8e4",
+      "object": "0fb274f4d67f96d37b13fd7d2f268e63e1ff697803995a9b4b4c4b5297cb8421",
+      "kernelOutput": [
+        "'KiwiLean.S0047.signedMultiplicity_of_staged_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseFourAll": {
+      "source": "b21c213d880d141295c81528028575d51d75d27ed500fd8e73bb869d7db6a729",
+      "object": "bc850768c5794497db751e6fa8d948dcca48df6d6fd82dcc2237963419eeeedf",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_four_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.staircase_four_signed_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseFourBoundary": {
+      "source": "becf0ef27fc4c39c9b9330b21880abcfadbf68c9db6e7f3e0bf80fb097c47c2d",
+      "object": "08be4874e67a9829c7994f3f39bc7e9723649ffbe0af242e0bd860cf4818c150",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_four_two_row_signed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseFourData": {
+      "source": "8b5fcc8722fb7b060b93ff1cf6867583a6a41e79111588f5467439e5f004b121",
+      "object": "0bf5732e064e8cbbb768525f1f810bc2b267677f599734894e656b52cebd4b44",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_four_eq_finiteSource' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "StaircaseTwoRowBoundary": {
+      "source": "688ff76d04a6d917af830a4b7257454826e3c6892892c39adad799f441712677",
+      "object": "71ca58c5e774b5969dd194274e59ac149314881187ac6e3ac275b452c4c75a87",
+      "kernelOutput": [
+        "'KiwiLean.S0047.staircase_two_row_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "SupportCatalogue": {
+      "source": "5ddf9642e86ccd0917d37a49d0142fe401e2b2553057f88d2107b4e39960627e",
+      "object": "12148c6c604017d12d811354a9a80d182de044bdfe8461977575c13a6253141d",
+      "kernelOutput": [
+        "'KiwiLean.S0047.mem_movedCut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'KiwiLean.S0047.weight_lower_after' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "TableauCoordinates": {
+      "source": "35f09bb3fb47efe95c178e439781798b50eae3fc0fc3b545603d7f56cf725827",
+      "object": "317acbb0d3de266e9e4eb613c94e3a5278fe67e466ed72bce69e28209298487e",
+      "kernelOutput": [
+        "'KiwiLean.S0047.wordLinear_columnSum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "upstreamTauCeti": "cd41bffcb343151b3e58c89392e206b11fe78c1c"
+}

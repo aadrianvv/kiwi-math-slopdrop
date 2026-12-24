@@ -1,0 +1,56 @@
+{
+  "base": "f008b0f8b9d4dcbe591ff8a8cacadf6405c2b780",
+  "scope": "Original arbitrary iid array including atoms; genuine n-coefficient measure is super-polynomially small at exponentially narrow bands. Under any polynomial squared finite-prefix domination and uniformly bounded one-site first moments, the limiting series cannot be everywhere nonnegative with a touching zero on any compact set away from 0, ±1. No sharp prefix density exponent, no stationary-rate input, no assumptions of absolute continuity on the entire sequence; whole persistence equivalent remains open.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.OriginalLacunary",
+      "sha256": "4ad126c0c1e593b4a1fbd0ab54515223fbe2bf7ab7a9d5eebf19ec91c946647e",
+      "strict_native_exit": 0,
+      "olean_sha256": "8ce53a5e22d28d9d4ed4e4cb36e560c875e9da7847f932d9084a51312d4d7cb4",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ActualLacunary": "4d0cfcb8282685e714a582dd2e1c808a3dd57b1eabd9a4de1996e2874a44c6c3",
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "axioms_output": "'KiwiLean.R033.kac_exponential_contact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.LacunarySuperpoly",
+      "sha256": "a20efe4ea02c3e84c8e5f60a50fcfc5f36331681184783ce5360247ea546a9ab",
+      "strict_native_exit": 0,
+      "olean_sha256": "aaad0021285e7a5b97aa2d06962b55bb82b6999f3b63b67a1a41e42c69e0180f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.OriginalLacunary": "8ce53a5e22d28d9d4ed4e4cb36e560c875e9da7847f932d9084a51312d4d7cb4"
+      },
+      "axioms_output": "'KiwiLean.R033.kac_contact_superpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SeriesTail",
+      "sha256": "3829086ef0401211e99385b4de92943066b217ddcc4eea27edae189b5217d442",
+      "strict_native_exit": 0,
+      "olean_sha256": "9b58019f0736001ec903acd7f89a58139f9c8fd3338f5d75ecbd267684fe74a5",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "axioms_output": "'KiwiLean.R033.ae_compact_kac_tail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ConditionalSeriesContact",
+      "sha256": "61c043c1d251c28bcf1a8676a323bd33d5d64b4dd1899a07befbe3a41e77f6aa",
+      "strict_native_exit": 0,
+      "olean_sha256": "fb653e1e9ff4c455d4f2f9d32fc22eeccdcdb0b724473bd03e7f30d18d6c0f4f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.LacunarySuperpoly": "aaad0021285e7a5b97aa2d06962b55bb82b6999f3b63b67a1a41e42c69e0180f",
+        "KiwiLean.R033.SeriesTail": "9b58019f0736001ec903acd7f89a58139f9c8fd3338f5d75ecbd267684fe74a5"
+      },
+      "axioms_output": "'KiwiLean.R033.conditional_kac_contact_null' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

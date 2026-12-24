@@ -1,0 +1,40 @@
+{
+  "base": "5f5690c142a8b3abb911bf1f3389c1b6ff44de5e",
+  "scope": "True continuum Slepian gives q/2≤b≤q whenever q is the integrated Brownian persistence rate. Adaptive two-copy mask bound on compact attained minima covers arbitrary atomic laws at selected good sites. Exact transitive native audit: 109/109 matched source/object/dependencies, SHA256 287725482c62eea1c1e906845151a7ca3f4180753681103fbfb167febe3219eb. No original leading equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SechBrownianRate",
+      "sha256": "305e06b4e3b54ca04378eaa4edc797723ada6ddb5919ee8c7801a76f58d4ce2b",
+      "strict_native_exit": 0,
+      "olean_sha256": "60548e7bb15d6c3068fed482639b28894608f2f4d5f91fa1ee8d520a90ca1f39",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechBrownianKernel": "7710624750165c79f6e0508669a60c7232b732825ee165ebc0f665e072032473",
+        "KiwiLean.R033.SechRate": "20262d78b2d6f0c3d95924bd25128f40e2c418c316b44be98282894285e58004",
+        "KiwiLean.P4b.PersistenceRate": "1a50508fd05431a5250784ce2db6e15f058ffaeab7617ba59fbfa1378cf773c9",
+        "KiwiLean.P4b.LampertiLaw": "d07c2b7b1b575c34ae004a43a8a12def9a555ecf2d8a7f5b3bebdecdc157d6b7",
+        "KiwiLean.P4b.SlowKernel": "7dd3acb69f8c9033facb11dbe1e8575fdcc2a1febcb956de1a0f57fc69f195b4"
+      },
+      "axioms_output": "'KiwiLean.R033.sech_versus_brownian_rate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AdaptiveSmallEnd",
+      "sha256": "3737ee928aeb28c357483bd37219bf6ca4f3be232eb5a099dea6f91f090bf6a2",
+      "strict_native_exit": 0,
+      "olean_sha256": "c12b1199aa7dde91d1b1017e0c64ba43eec42b6f494c0284ae82dfdcdec1d6a4",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CopyChoiceLaw": "2b65a94ed1bf0e276830915bd5ac8fed35987a640b2f2eaf900e71912935d127",
+        "KiwiLean.R033.PartialCube": "3caa5623f6b07019ec7b53a2183b0661a3f1f5aa863ced83ac7fadc92ab8a166",
+        "KiwiLean.R033.GoodSiteCount": "471292b72a670c12b35438e6201b926aef9f8a9a8f7130c36974495b68cb9e6c"
+      },
+      "axioms_output": "'KiwiLean.R033.near_coefficients_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.adaptive_mask_small_end' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

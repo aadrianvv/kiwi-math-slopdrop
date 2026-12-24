@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.LocalPacketCut",
+  "scope": "Localization and disjointness of a true compact middle white sheet.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LocalPacketCut.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawPacketEnvelope": "b67644de196d856f8606ba7e9f5eae564cb37c89e3b63d0428f3b2991863e0f1",
+    "KiwiLean.R007.WhiteCutSupport": "1d6d110b9db3b315c03b8b17786a6f13b4a593d41e56ad1b18bb0352be88a5c2"
+  },
+  "source_sha256": "e912e14d73cdd7c7d6b57d3bf775925dac3c30683644864499c16f8605427077",
+  "object_sha256": "b80850c5547f4cbe229982d90f70cc48322b371181fc480fde95b025603d4024",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LocalPacketCut\te912e14d73cdd7c7d6b57d3bf775925dac3c30683644864499c16f8605427077\tb80850c5547f4cbe229982d90f70cc48322b371181fc480fde95b025603d4024\t3.375",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_packet_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_outside_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

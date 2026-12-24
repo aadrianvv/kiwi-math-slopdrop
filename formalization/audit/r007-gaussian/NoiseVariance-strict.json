@@ -1,0 +1,49 @@
+{
+  "module": "KiwiLean.R007.NoiseVariance",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/NoiseVariance.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteLoads": "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787"
+  },
+  "source_sha256": "c293131d0acc5088ccb5dd0469aba46cbb6618ede487b2e7da8062931909482e",
+  "object_sha256": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.NoiseVariance\tc293131d0acc5088ccb5dd0469aba46cbb6618ede487b2e7da8062931909482e\t61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6\t2.915",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.restricted_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.interior_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.begin_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.end_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.restricted_inner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.interior_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.begin_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.end_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

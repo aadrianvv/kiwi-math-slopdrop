@@ -1,0 +1,20 @@
+--- a/TauCeti/Data/Fin/Basic.lean
++++ b/TauCeti/Data/Fin/Basic.lean
+@@ -307,7 +307,7 @@
+     simp [← Finset.coe_inj, Set.Iio_def]
+   rw [← Finset.prod_subset (Finset.subset_univ (Finset.Iic i))
+       fun j _ hj => hf j (by simpa using hj),
+-    ← Finset.insert_Iio, Finset.prod_insert Finset.notMem_Iio_self, mul_comm, ← hIio,
++    ← Finset.Iio_insert, Finset.prod_insert Finset.notMem_Iio_self, mul_comm, ← hIio,
+     Finset.prod_map]
+   simp only [castLEEmb_apply]
+ 
+@@ -828,7 +828,7 @@
+       ∃ l : List J, l.foldl step 0 = (⟨m, hm⟩ : Fin (n + 1)) := by
+     intro m hm
+     induction m using Nat.strong_induction_on with
+-    | ind m ih =>
++    | h m ih =>
+         by_cases hzero : m = 0
+         · subst m
+           exact ⟨[], rfl⟩

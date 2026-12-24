@@ -1,0 +1,52 @@
+{
+  "base": "485cf9583d01bb8f3bf850a347859cda6a5c7c89",
+  "scope": "Exact deterministic signed transforms on every physical Brownian two-site cell, including both conventions at coefficient jumps; the rate selection and uniformly summable level weights for every log-moment exponent γ>3 and comparison exponent β<1/3; proof of uniqueness of finite-dimensional-and-path Markov/DLR limits once real positive common prefix mass for stationary submeasures has been verified. Local proofs, not a leading-equivalent badge.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PhysicalInterpolation",
+      "sha256": "cd241913c9f130f2e9a270bc933ec34916c67f149cbc53fa26cb048b8a53edff",
+      "strict_native_exit": 0,
+      "olean_sha256": "ab0298ed21c16e935c162e16108f5e96627eeebb40d319d413cb08e17ddf0868",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianCellEnvelope": "7741049362bb5e4c37943e721458f7948cf759b666c8d5336d9ad6d230d1d21b",
+        "KiwiLean.R033.ParityPrefix": "33eb23878291789cedb1bbdead2dafed83a964c90aa0c733d9b9a6bc2d9dde41"
+      },
+      "axioms_output": "'KiwiLean.R033.actual_cell_primitive_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.TransferScales",
+      "sha256": "7a13b147c4f59972312121bb2a01a291aa9f9a8663e1ea0ad12edce83c17dd28",
+      "strict_native_exit": 0,
+      "olean_sha256": "bf7757777cca90972013415de01746907642d236625fcd5de171af9408fb8b30",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.transfer_parameter_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.uniform_level_moments' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MarkovOverlap",
+      "sha256": "0f73b526138819e91a2869be0367f5b11ee3f8334480a03c814d05ec4a67501b",
+      "strict_native_exit": 0,
+      "olean_sha256": "2fb914ad843cf6c4985ccaecfad95536be894057cca59ee38cc19f63ef9dae91",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.dlr_dominated_overlap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SectionInput",
+      "sha256": "8beceaf941c7240e67bf8faa10a57c79166ba4bc2ee6e2f1cbd72d4b7b748ea2",
+      "strict_native_exit": 0,
+      "olean_sha256": "947a0ae6d282065040380871b56aacd127a156ce290a6871550e514addbe31df",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "axioms_output": "'KiwiLean.R033.light_window_below_meas' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

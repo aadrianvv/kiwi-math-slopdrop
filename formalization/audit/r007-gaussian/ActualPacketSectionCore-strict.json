@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.ActualPacketSectionCore",
+  "scope": "Outside-block survival cost converted into a true conditional Gaussian section.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualPacketSectionCore.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PacketCylinderLaw": "fdfb7c83c464e2fdd31820e899a8660f42aa61b16bf129da1f7daffd386fc80a",
+    "KiwiLean.R007.PacketSectionBound": "7b7f3e671d21d41e7d419f1ee8248c6039551c31b3b5f235977b7258af6291d4",
+    "KiwiLean.R007.CentralShellGeometry": "159467122cf6aac986756d801fd3d06e36229d7c9109b0560806fd4c2cb4c62c",
+    "KiwiLean.R007.RawPacketBudget": "a44fdbfebcec5b3e3bcf4fb9af485fbb1c3b1282bffb2586c7f3e54cca9c359d"
+  },
+  "source_sha256": "479b282331f4bf0e4e7811f63f0a66651deb63f8f08b7e8a6710d6f2ba33eb03",
+  "object_sha256": "c38a085bc2415c365c539023a6cc860243b4b46024d28e31c43ca673a817140c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualPacketSectionCore\t479b282331f4bf0e4e7811f63f0a66651deb63f8f08b7e8a6710d6f2ba33eb03\tc38a085bc2415c365c539023a6cc860243b4b46024d28e31c43ca673a817140c\t3.447",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_section_of_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

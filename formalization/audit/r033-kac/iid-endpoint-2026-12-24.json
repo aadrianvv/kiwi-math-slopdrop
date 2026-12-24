@@ -1,0 +1,34 @@
+{
+  "base": "633cf7ebdee4d9fa09b4089d0d261eeac33f001b",
+  "scope": "For independent identically distributed centered unit-variance real coefficients, no density or Gaussianity, writing p=P(N(0,1)>1), for all sufficiently large n, strict positivity on every x in [1-p/(8(n+1)),1+p/(8(n+1))] has probability at least p/4. The estimates use the literal degree-n polynomial and address one endpoint only; rare-event conditioning and the all-real-line leading equivalent remain open.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.EndpointCapProbability",
+      "sha256": "e2eca53bb83d21b960f4dd3a85d1f24a7a5b256e7b613dd6df3f0efd6bf92f24",
+      "strict_native_exit": 0,
+      "olean_sha256": "78dc0d65d7a819ded50e02cc5512d06324441bd89f95b337b1f11b428a4c4c89",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.EndpointCap": "db9af58c872901ea65b19157e1260e98ff46d591c7a239ef79b8c0fdb2c5229f"
+      },
+      "axioms_output": "'KiwiLean.R033.capError_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.endpoint_probability_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.EndpointCapCLT",
+      "sha256": "19c2954f0368b11321dd539ce3bf31cb13f0f0a234b60729c44b04f51feb971a",
+      "strict_native_exit": 0,
+      "olean_sha256": "97cf7ab3bdccb4016f493bb64efdc2c4195f877eaae6f7a3baadc867f9ff02f2",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.EndpointCapProbability": "78dc0d65d7a819ded50e02cc5512d06324441bd89f95b337b1f11b428a4c4c89"
+      },
+      "axioms_output": "'KiwiLean.R033.endpoint_tail_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.iid_positive_endpoint_cap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

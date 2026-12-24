@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.FreshSeedRelative",
+  "scope": "A multiplicative perturbation bound for the actual fresh independent exponential left letter.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FreshSeedRelative.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FreshLeftSeed": "2aa69ba260b05c963e61a01304b9cf2a747f284ddb777f508bad6d54466e2834"
+  },
+  "source_sha256": "fba981aa013611e8eb9c85b6afba147e508dcbac64fb3c465fc3d0185ea43ead",
+  "object_sha256": "3aaa6d3d1f2c4b4c4fd8dfc0bf9abbb667bbe8075e7bfd9270dd8cff8f1dde93",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FreshSeedRelative\tfba981aa013611e8eb9c85b6afba147e508dcbac64fb3c465fc3d0185ea43ead\t3aaa6d3d1f2c4b4c4fd8dfc0bf9abbb667bbe8075e7bfd9270dd8cff8f1dde93\t2.928",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.FreshSeed.finite_seed_relative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

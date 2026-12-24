@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.CanonicalHardAudit",
+  "scope": "Transitive axiom report for the literal Gaussian finite and stationary rates.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CanonicalHardAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CanonicalHardReference": "0f9a9607801a7118826d22a0a61126402c9e30eed845d15363eca2364b10cc48"
+  },
+  "source_sha256": "9a3661e329d8a2a6da2fc340c6cc349506249067661221e9a349bce53d1ccda0",
+  "object_sha256": "505d194d59f2e0a430e7e240a306f39cbe49e9f3bdeed5c30af8ba951627900c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CanonicalHardAudit\t9a3661e329d8a2a6da2fc340c6cc349506249067661221e9a349bce53d1ccda0\t505d194d59f2e0a430e7e240a306f39cbe49e9f3bdeed5c30af8ba951627900c\t3.019",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.canonical_reference_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

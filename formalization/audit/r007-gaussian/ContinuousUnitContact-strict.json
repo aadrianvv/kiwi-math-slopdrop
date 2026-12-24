@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.ContinuousUnitContact",
+  "scope": "Genuine moving-unit all-continuum near-contact mass is O(epsilon) times actual surviving mass.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ContinuousUnitContact.lean",
+  "source_sha256": "f27a1381061d1cf8f91ec62b7bdcc182b77de830404dc135961c912836a579fe",
+  "object_sha256": "9073d4da9c0aee205bb7169390a21dfb063fbe04304f9f0ce06d7e696d65e61f",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteBlockPrice": "f4e1bf291324a5ee912fc2161b4a513d7144bd3851a6742b22c1cb5fc30c09b1",
+    "KiwiLean.R007.ContinuousUnitContactCore": "891d6d4871eeff4bc531bf91664baba665807a619d88dd12238c31fa6bc88b2e"
+  },
+  "receipt_line": "KiwiLean.R007.ContinuousUnitContact\tf27a1381061d1cf8f91ec62b7bdcc182b77de830404dc135961c912836a579fe\t9073d4da9c0aee205bb7169390a21dfb063fbe04304f9f0ce06d7e696d65e61f\t3.525",
+  "axiom_audit_module": "KiwiLean.R007.ContinuousUnitContactAudit",
+  "axiom_audit_object_sha256": "896c0bc1e79fe2e97ba7cefb880d26657f201c4d507f1c4a6c2ce294a19fea31",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_continuous_unit_contact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "module": "KiwiLean.R412.SearchForestSourceCells",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestSourceCells.lean",
+  "source_sha256": "682016a9610794cdafdd5a1fe1ab44897726972f3136cadf061feaa4a6244b38",
+  "object_sha256": "84257f6a99590ee0cab0d24077a0488fad31c46665a2999371c68564b2dab0ff",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestSourceCells\t682016a9610794cdafdd5a1fe1ab44897726972f3136cadf061feaa4a6244b38\t84257f6a99590ee0cab0d24077a0488fad31c46665a2999371c68564b2dab0ff\t3.262",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.matrixCells_eq",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.matrixCells_count",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.matrixCells_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.matrixCells_eq' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.matrixCells_count' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.matrixCells_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.MarkGridPair",
+  "scope": "Native stationary causal Gaussian persistence with measurable arbitrary past-state and countably many future observations; true rank-one endpoint limit, no positivity assumption on either mark.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkGridPair.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkMiddlePrice": "cdad8ad9ddaf9c6e016460ac1c59c70bdab384830c4245f7acd61705eb41e184",
+    "KiwiLean.R007.BoundedPricePair": "2eb19367c5720c5d4fe7f0922e8cf39b7b2c99d25ca365d6e4caf799366aaef4",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "e4a676468e7b0cbdfe9f19e4aa78d69265564f0c48af799d239bf271ab2d0730",
+  "object_sha256": "7d534fa3e6c40717ba075c09cfd2f1f8d2e48d9a64e1a79358e00e4448af822e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkGridPair\te4a676468e7b0cbdfe9f19e4aa78d69265564f0c48af799d239bf271ab2d0730\t7d534fa3e6c40717ba075c09cfd2f1f8d2e48d9a64e1a79358e00e4448af822e\t3.230",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.mark_grid_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

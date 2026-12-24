@@ -1,0 +1,86 @@
+Strict aggregate native Lean v4.35.0 source (paired with R404-nine-cartesian-physical.lean), -DwarningAsError=true --error=hasSorry --stdin -j1. Exit 0. No claim GPS's actual phase law discharged or ranked theorem complete.
+'KiwiLean.R404.Triangular.Nolin.single_disk_subset_alternating_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.critical_ordered_lower_of_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.upper_characteristic_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.siteLaw_real_mono_of_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.siteLaw_real_antitone_of_decreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.crossing_tall_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.tall_crossing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.easy_cross_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.KiwiLean.R404.Triangular.Nolin.dyadic_easy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.exponential_above_small_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.both_tests_from_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.easy_seed_all_probabilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.outside_decay_from_one_measured_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.near_seed_of_upper_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.outside_from_nolin_square_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.four_landings_make_pivotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.landed_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.good_guard_gives_russo_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.one_easy_scale_of_landed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.outside_decay_from_landed_bulk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.outside_from_critical_disk_and_landing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._stdin.0.KiwiLean.R404.Triangular.Nolin.scale3_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.near_seed_of_one_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.Nolin.exterior_from_one_time_one_quad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._stdin.0.KiwiLean.R404.Triangular.GPSPlane.easy_region_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.actual_rhombus_crosses_station' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.easy_le_station' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.measured_easy_of_weak_station' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_one_weak_station' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.radius_clock_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_one_negative_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.physical_approaching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_positive_quads_at_one_rare_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.crop_cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.nine_cartesian_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.vertical_hits_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.concrete_horizontal_le_screens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.true_seed_from_nine_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.near_seed_from_cartesian_weak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_cartesian_negative_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.GPSPlane.exterior_from_nine_ordinary_corners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

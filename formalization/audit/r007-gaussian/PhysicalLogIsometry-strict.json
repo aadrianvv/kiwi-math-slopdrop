@@ -1,0 +1,40 @@
+{
+  "module": "KiwiLean.R007.PhysicalLogIsometry",
+  "scope": "Exact change of variable for signed physical white-noise cutoff test functions; the logarithmic pullback is the cusp load, with identical L² Gram values at all sample pairs.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalLogIsometry.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6"
+  },
+  "source_sha256": "1916eebd29492dc54a1fd0cdb01f5f4b2c886f44bf7065b15ec5b9e0fe8102a5",
+  "object_sha256": "fa8887d7b92b21967b04a153448b42d1ab6d6f8e26d7ae756b7d060bbcb825ad",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalLogIsometry\t1916eebd29492dc54a1fd0cdb01f5f4b2c886f44bf7065b15ec5b9e0fe8102a5\tfa8887d7b92b21967b04a153448b42d1ab6d6f8e26d7ae756b7d060bbcb825ad\t3.956",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.log_inner_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pull_physicalWeight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_log_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

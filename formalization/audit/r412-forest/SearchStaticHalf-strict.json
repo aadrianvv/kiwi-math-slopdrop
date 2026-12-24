@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchStaticHalf",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticHalf.lean",
+  "source_sha256": "e3ff6eafb4ac8a4ec72b1c2f63da438d5392734b28aacde09b6b198a6af75555",
+  "object_sha256": "6a909f31e71e1ae03f8bbef85e435ae6696d692d87c2193f18275ea68c534754",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticHalf\te3ff6eafb4ac8a4ec72b1c2f63da438d5392734b28aacde09b6b198a6af75555\t6a909f31e71e1ae03f8bbef85e435ae6696d692d87c2193f18275ea68c534754\t4.977",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.halfLE_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.railHalf_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.railHalf_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.halfLE_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.railHalf_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.railHalf_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

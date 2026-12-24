@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticProjectionContracts",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticProjectionContracts.lean",
+  "source_sha256": "380639c5f2acb351a5b9fa0a66a9132052ab8c2a2223b797bbcc01a457954101",
+  "object_sha256": "e59eeb4a56b802fef98cedbdcb3b3b6faf2110513f15a0bbb3ce5df6203f7717",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticProjectionContracts\t380639c5f2acb351a5b9fa0a66a9132052ab8c2a2223b797bbcc01a457954101\te59eeb4a56b802fef98cedbdcb3b3b6faf2110513f15a0bbb3ce5df6203f7717\t2.418",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareRaw_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareImage_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareRaw_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareImage_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

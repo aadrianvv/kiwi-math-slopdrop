@@ -1,0 +1,69 @@
+{
+  "module": "KiwiLean.R412.SearchForestWordBounds",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestWordBounds.lean",
+  "source_sha256": "939f7434ef5035c5443509e0dec199eb304326d0d80630c5b712ade096c9fee9",
+  "object_sha256": "dc683e95dd5fbf713ea86db19fbbaf7d5ffd48340d8ca90a381a7efdbb0e533f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestWordBounds\t939f7434ef5035c5443509e0dec199eb304326d0d80630c5b712ade096c9fee9\tdc683e95dd5fbf713ea86db19fbbaf7d5ffd48340d8ca90a381a7efdbb0e533f\t4.736",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.arbitrary_probe_words",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.storage_width_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.exact_bank_width",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.bank_word_ops",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.center_visit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.side_visit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.native_probe_words",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.arbitrary_probe_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.storage_width_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.exact_bank_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.bank_word_ops' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.center_visit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.side_visit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.native_probe_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 267be8804780f6397a23ef95dd386e5b5e3b774163f04a586cca85ffde1c1296
+object SHA256 7a1358b53d005c9bdef557737a5de7ea975056588911aeff842601a5f7e5106c
+'KiwiLean.S0012.reverseTrajectory_rec' depends on axioms: [propext, Classical.choice, Quot.sound]

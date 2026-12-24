@@ -1,0 +1,62 @@
+{
+  "module": "KiwiLean.R412.SearchStaticNumericSeeds",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticNumericSeeds.lean",
+  "source_sha256": "5b5515d08c3abf7d8a2c5d0fc78a4e6d398e168cce86171b0d4e05ec8e092f53",
+  "object_sha256": "bf2522639f623152318ec234f8f3b5d0ffc84cfcac3d774135b4e592bd9d2a5a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticNumericSeeds\t5b5515d08c3abf7d8a2c5d0fc78a4e6d398e168cce86171b0d4e05ec8e092f53\tbf2522639f623152318ec234f8f3b5d0ffc84cfcac3d774135b4e592bd9d2a5a\t3.968",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleAt_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleRead_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleBank_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleLookup_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.baseSeeds_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.numeric_seed_reads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleAt_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleRead_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleBank_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.scaleLookup_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.baseSeeds_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.numeric_seed_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

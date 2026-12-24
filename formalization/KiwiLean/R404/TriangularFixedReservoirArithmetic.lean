@@ -1,4 +1,4 @@
-import KiwiLean.R404.TriangularFixedReservoirTransfer
+import KiwiLean.R404.Dec23BiasMeshProbability
 
 /-! R404 §§8–9: exact floor-scale arithmetic for fixed k and R→∞.
 A sufficiently large fixed k also brings the actual parameter into
@@ -64,7 +64,7 @@ theorem eventually_local_nearCritical_at_reservoirScale {x s : ℝ} (hs : 0 < s)
     (hx : |x| ≤ s^(3/4:ℝ)) :
     ∀ᶠ R : ℝ in atTop,
       |(nearCriticalProbability x R:ℝ)-1/2| *(⌊R/s⌋₊:ℝ)^(3/4:ℝ) ≤ 1 := by
-  filter_upwards [eventually_gt_atTop (0:ℝ),(constantNearCriticalPath x).parameter_eq] with R hR he
+  filter_upwards [eventually_gt_atTop (0:ℝ),nearCriticalProbability_eventually_eq x] with R hR he
   change (nearCriticalProbability x R:ℝ) = 1/2+x*R^(-(3/4:ℝ)) at he
   rw [he,add_sub_cancel_left,abs_mul,abs_of_nonneg (Real.rpow_nonneg hR.le _)]
   have hFloor : (⌊R/s⌋₊:ℝ) ≤ R/s := Nat.floor_le (div_nonneg hR.le hs.le)

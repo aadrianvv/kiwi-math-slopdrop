@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 ed763431298db71167f0edea16efd36e33a2640ea7811c270702169f0dd55c71
+object SHA256 90ce77f29345c61f05df6b9e393bfbd4b6f3a5f22c1c5ef074f7d49e81235d21
+'KiwiLean.S0012.sum_block_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.residue_counts_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.some_low_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

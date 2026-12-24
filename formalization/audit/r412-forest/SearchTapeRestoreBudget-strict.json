@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeRestoreBudget",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeRestoreBudget.lean",
+  "source_sha256": "9d5475fce7f0cc6078ba0580336875bcfb1682ddbf263c22bc87abdbe8ba04be",
+  "object_sha256": "3480ee1b4c31ab1da2e9ece82990896d5be7be9b271d1ec59d501309053f5c9f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeRestoreBudget\t9d5475fce7f0cc6078ba0580336875bcfb1682ddbf263c22bc87abdbe8ba04be\t3480ee1b4c31ab1da2e9ece82990896d5be7be9b271d1ec59d501309053f5c9f\t3.438",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.restoreCut_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.restoreCut_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

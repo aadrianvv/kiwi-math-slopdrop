@@ -1,0 +1,7 @@
+Strict exit 0.
+source SHA256 1c7f6550cfbcc44d39b15d679be70235c4454f6fe65a41f1fdd97a31d8ebf646
+object SHA256 11ed23b0089a96bcf1b9b0d89372e917a7c07e720ca5da8a8f1e074b054242be
+'KiwiLean.S0012.pathMass_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.pathMass_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.pathMass_defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.path_affinity_defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

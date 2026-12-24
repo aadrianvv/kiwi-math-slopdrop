@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.FiniteReferenceSigns",
+  "scope": "True all-real finite nonnegative Gaussian persistence has positive amplitude C at positive exponent θ; two independent copies have leading amplitude C² at exponent 2θ.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferenceSigns.lean",
+  "source_sha256": "f84fbb4b1f057250f346e015c470679d6c38aded8bf6a1b073b790b05fa03113",
+  "object_sha256": "f630b310bcd34687a32760b69a334d9d0ca9cb1403d3072cd3913ea6c701ad6b",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.PositiveGridReference": "716173a23d9c507455f10f65f6bf5d3893b719519cc7c356a548aa1c50e3652f",
+    "KiwiLean.R007.NonnegativeGridTransfer": "0a3570f8580bf41ef49268457c364a88c43530c7edf8b6419c1fdf8f74844a0f"
+  },
+  "receipt_line": "KiwiLean.R007.FiniteReferenceSigns\tf84fbb4b1f057250f346e015c470679d6c38aded8bf6a1b073b790b05fa03113\tf630b310bcd34687a32760b69a334d9d0ca9cb1403d3072cd3913ea6c701ad6b\t3.341",
+  "axiom_audit_module": "KiwiLean.R007.FiniteReferenceSignsAudit",
+  "axiom_audit_object_sha256": "c551d9a52c561f1b8e26ca335a1eaef6e34c9720afc9020cdb91bb9d807d05f4",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.nonnegative_reference_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

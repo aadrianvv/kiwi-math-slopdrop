@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.FiniteMarkedPinGap",
+  "scope": "Native comparison ingredient: uniform finite-window pin cost for measurable marks, or the physical cutoff and independent product normalization from its theorem statement.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteMarkedPinGap.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ExteriorBoxMass": "43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b",
+    "KiwiLean.R007.AbstractMarkPinGap": "1d203c0a96e794bff45463cd707d87729e31fdfed34abef7a516a5eb49021579"
+  },
+  "source_sha256": "a1d886853d5c9769520bc18485ea5f906a92b52e266c5cc84bb26c14736c25ef",
+  "object_sha256": "0d317f267d7a96f10917501af741ce37f1603f2a432581384f197e7270487691",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteMarkedPinGap\ta1d886853d5c9769520bc18485ea5f906a92b52e266c5cc84bb26c14736c25ef\t0d317f267d7a96f10917501af741ce37f1603f2a432581384f197e7270487691\t3.554",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_pin_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_pin_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

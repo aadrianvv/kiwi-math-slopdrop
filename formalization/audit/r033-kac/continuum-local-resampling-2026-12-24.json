@@ -1,0 +1,60 @@
+{
+  "base": "f1b8d48643ca3f4a2f05e0e1c83e0968c6fe58d5",
+  "scope": "For any continuous centered Gaussian Kac cutoff trajectory, arbitrary observation set in the window, and any continuous nonnegative baseline, adding D exp(−η|t−s|) costs at most A(1+D)^K relative to true survival, uniformly in window length, cutoff, s and D. For any independent product realization with the displayed deterministic replacement envelope, the actual fixed-block survival section times the probability of the fresh restricted block obeys this same uniform polynomial domination. The physical noise-block envelope is not a premise on the continuum price but is a premise on its resampling corollary. Includes reusable scalar quantile and explicit cubic-test prerequisites; no whole-rank claim.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SymmetricWallPrice",
+      "sha256": "8a03d0f5556263ed1deb4fc89621f2bf07d62d6db780fd9db663128b876f4e02",
+      "strict_native_exit": 0,
+      "olean_sha256": "ff71911c4fad329a07b1775c21f299e2faf53e0b439364377691a2878fe12846",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowShellFloor": "1b0c72311388356c87e73efb631a54c3fd3aae2a6f5f55499e64352bcf74a71a"
+      },
+      "axioms_output": "'KiwiLean.R033.symmetric_kac_wall_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuousWallPrice",
+      "sha256": "b522c8f941d952d0c42560634afb963c44c93edfc47858aa25db29a88dcf947c",
+      "strict_native_exit": 0,
+      "olean_sha256": "5172c247f52121d7b03932a16d2b7b0416e6437834ac4bf762fc78b4b3f1b383",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SymmetricWallPrice": "ff71911c4fad329a07b1775c21f299e2faf53e0b439364377691a2878fe12846"
+      },
+      "axioms_output": "'KiwiLean.R033.continuous_kac_wall_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ConditionalBlockSection",
+      "sha256": "a388c91b48bb67ed1a5dd4399ed7959ad1f620ab6b66e3ec0b6931ddd7ae624c",
+      "strict_native_exit": 0,
+      "olean_sha256": "fa3759b175298582478c43b8abdc280435ba6c6fec43ef8276bcc05d359ea406",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ContinuousWallPrice": "5172c247f52121d7b03932a16d2b7b0416e6437834ac4bf762fc78b4b3f1b383"
+      },
+      "axioms_output": "'KiwiLean.R033.conditional_kac_block_section' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.QuantileCoupling",
+      "sha256": "335bac2f750c15450e79208ae9f8174cd1b6a9d8d953160dbe5cd00e78559e28",
+      "strict_native_exit": 0,
+      "olean_sha256": "55a0c1bb5e4639e31a63d5918490a2f205473b7c6b230d021ecdfec61be04640",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.quant_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.quant_meas' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltSpline",
+      "sha256": "b80f0438a3fe725ccb42be73f83ac72562b1e85ccca3ef832d9ea982881d3a90",
+      "strict_native_exit": 0,
+      "olean_sha256": "2ef9a974065762f21500869483a39ffb8e12915548674ac345f9ef2d1ae2ff42",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.posCube_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.smoothStep_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+'KiwiLean.R404.Triangular.GPSPlane.signed_window_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.EndCapProductTest",
+  "scope": "The true survivor and any product-measurable joint raw mark have the exact cut-sheet product integral.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapProductTest.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndCapRawLaw": "d42dd4df96654452b126dd98b822d31217de67ce82fe49ce5a00111169c56660"
+  },
+  "source_sha256": "e7321273459baf459d5308e8e3bacb95e3aabdd01ba7e3e3a908e00545b90356",
+  "object_sha256": "81cd47ef7cd22fd93ffa412122ecbbc03b63b7b8bf5e63c667b0fd547284152d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapProductTest\te7321273459baf459d5308e8e3bacb95e3aabdd01ba7e3e3a908e00545b90356\t81cd47ef7cd22fd93ffa412122ecbbc03b63b7b8bf5e63c667b0fd547284152d\t3.122",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_cap_test_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

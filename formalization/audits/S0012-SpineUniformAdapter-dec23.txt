@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 6642a52e39d1434bfd02d9f95c72b8841208f5a2b1073cdbb73038dcfa4b3fcf
+object SHA256 c546c00255b55108af23a51cd4be2d65a1e10b95edd28a9bf5c670435441a89d
+'KiwiLean.S0012.limitUniform_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.limitUniform_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.measurable_limitUniform_cone' depends on axioms: [propext, Classical.choice, Quot.sound]

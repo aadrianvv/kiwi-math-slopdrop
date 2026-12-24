@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.PositiveRateAlgebra",
+  "scope": "A positive matched stationary amplitude and vanishing stationary survival rule out zero exponent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PositiveRateAlgebra.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "a0ae5477d7e9c4d3c7ee73dc7690eeeb1d96b578a0a8ce7bc2778185db0e7e53",
+  "object_sha256": "8dcdeb6ea8a67c6257edb0db39555ee9832a537e7da5fdc403cfb41e035e392b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PositiveRateAlgebra\ta0ae5477d7e9c4d3c7ee73dc7690eeeb1d96b578a0a8ce7bc2778185db0e7e53\t8dcdeb6ea8a67c6257edb0db39555ee9832a537e7da5fdc403cfb41e035e392b\t2.124",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.matched_positive_of_vanish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

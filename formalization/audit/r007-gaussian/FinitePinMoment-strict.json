@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.FinitePinMoment",
+  "scope": "A finite exponent strictly greater than two with an integrable signed Gaussian endpoint likelihood power.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FinitePinMoment.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.DilatedPinCovariance": "da1fd48b3ba5a98d3489ee8b121ce7ecf8ae5dbd81f660660d3434974378c166",
+    "KiwiLean.P4a.FiniteSuper": "3ab52fd1723cde7c88268f2cd0f6c843b28814338a41e680d535359269b6ab4c",
+    "KiwiLean.P4a.SuperDensity": "07da656c292ea204e3930b8e61af44a9fccfb9e18848fd60d14f21b97372c23e"
+  },
+  "source_sha256": "18274069fb9575d5c725992edb21a64cba076de689b9b14539bff6d416dfbee8",
+  "object_sha256": "327f70dea616b9c3a61611e037643c7453c3a49ddee93660f9ee69a38ecd091e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FinitePinMoment\t18274069fb9575d5c725992edb21a64cba076de689b9b14539bff6d416dfbee8\t327f70dea616b9c3a61611e037643c7453c3a49ddee93660f9ee69a38ecd091e\t3.237",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_super_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

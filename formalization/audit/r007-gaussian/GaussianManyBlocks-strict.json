@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.GaussianManyBlocks",
+  "scope": "Finite colored patch comparison for a countable actual Gaussian field, with arbitrary positive support floors and clipped individual threshold sizes; sums local costs without independence.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/GaussianManyBlocks.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.GaussianBlockPrice": "36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802"
+  },
+  "source_sha256": "3f1aecd658a01bafc3290ed6572956c9791c4f01c6ef53d1f58f317dcec396d2",
+  "object_sha256": "a9d07c5cf14eaa46f4107741d54d171d3a9157d6c5b4d9c45fa12a3186dbe705",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.GaussianManyBlocks\t3f1aecd658a01bafc3290ed6572956c9791c4f01c6ef53d1f58f317dcec396d2\ta9d07c5cf14eaa46f4107741d54d171d3a9157d6c5b4d9c45fa12a3186dbe705\t3.424",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_block_comparison",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "module": "KiwiLean.R007.FiniteSigns",
+  "scope": "Exact Gaussian sign symmetry for arbitrary countable thresholds and exact product-survival equivalent for two independent entire paths; this transports signs and powers without changing the critical rate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteSigns.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualGaussian": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954",
+    "KiwiLean.P4a.CountableBarrier": "c5b0d70c3bea6c6758f4f9733d41bfe1cc83ba73f990f2bd13a371e6cd52f70a",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "648c46dc6e1a093c6373c7592174f24f10c06134ef31fe12f6ae396107ffb295",
+  "object_sha256": "14968ccb916286687460c3aa848dd36449918bd35df182addce1765138948007",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteSigns\t648c46dc6e1a093c6373c7592174f24f10c06134ef31fe12f6ae396107ffb295\t14968ccb916286687460c3aa848dd36449918bd35df182addce1765138948007\t4.428",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sign_barriers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.independent_survival_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

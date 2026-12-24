@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchForestBitCharge",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestBitCharge.lean",
+  "source_sha256": "fe7bec79be03fcf320a722eb5322ab6ceafbb47965eb96469eb2a10e7f953e04",
+  "object_sha256": "412620d12f967cc82aaa65e444d400cca439ead03edc79e62b9bfab36d6e233c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestBitCharge\tfe7bec79be03fcf320a722eb5322ab6ceafbb47965eb96469eb2a10e7f953e04\t412620d12f967cc82aaa65e444d400cca439ead03edc79e62b9bfab36d6e233c\t3.898",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.reprice_word",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.shape_addresses",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.bit_work_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.indexed_bit_charge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.reprice_word' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.shape_addresses' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.bit_work_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.indexed_bit_charge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

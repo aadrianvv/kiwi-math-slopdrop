@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeCorrectCost",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeCorrectCost.lean",
+  "source_sha256": "aa6fd01038b3c4cabc1654b8fea53be75df5572e8cd520b21060cf2e11b18bbd",
+  "object_sha256": "d231aa5fb9b2dc087805fb6eef1a9890d3c3cbd747e0e9c3e582157feb289120",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeCorrectCost\taa6fd01038b3c4cabc1654b8fea53be75df5572e8cd520b21060cf2e11b18bbd\td231aa5fb9b2dc087805fb6eef1a9890d3c3cbd747e0e9c3e582157feb289120\t3.232",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.bounded_correction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.bounded_correction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

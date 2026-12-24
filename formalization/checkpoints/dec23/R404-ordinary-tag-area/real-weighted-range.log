@@ -1,0 +1,1 @@
+'KiwiLean.R404.Triangular.RecordCross.signed_factorial_range' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+--- a/TauCeti/RingTheory/Polynomial/Resultant/Basic.lean
++++ b/TauCeti/RingTheory/Polynomial/Resultant/Basic.lean
+@@ -6,6 +6,7 @@
+ module
+ 
+ public import Mathlib.RingTheory.Jacobson.Ideal
++import Mathlib.RingTheory.Henselian
+ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+ import TauCeti.Algebra.Polynomial.Degree.Operations
+ 
+@@ -293,7 +294,7 @@
+ theorem isCoprime_of_isCoprime_map {I : Ideal R} (hI : I ≤ Ring.jacobson R) {g h : R[X]}
+     (hg : g.Monic) (hgh : IsCoprime (g.map (Ideal.Quotient.mk I)) (h.map (Ideal.Quotient.mk I))) :
+     IsCoprime g h := by
+-  have : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson hI
++  have : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson_bot I (by simpa only [Ideal.jacobson_bot] using hI)
+   rw [← isUnit_resultant_iff_isCoprime hg]
+   refine IsUnit.of_map (Ideal.Quotient.mk I) _ ?_
+   cases subsingleton_or_nontrivial (R ⧸ I) with

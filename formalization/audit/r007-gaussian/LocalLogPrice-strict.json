@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.LocalLogPrice",
+  "scope": "A conditional finite relative log-price inequality and finite telescoping of block displacements. This file is the scalar part, not a Gaussian probability theorem by itself.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LocalLogPrice.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinWindowSqueeze": "60594b6a59194bbdcbc94be3522dc352745f103e72ea9dcfab89a3491aeff1d0"
+  },
+  "source_sha256": "74510d4df8a25ef730e366b154eeaf7a5b3cb7f2b244a03edf51ec7601dbf231",
+  "object_sha256": "8307ceaeee223be6e0a743a973e1d5db1602f716fbe9c1f0d20ffc91bbc94f1b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LocalLogPrice\t74510d4df8a25ef730e366b154eeaf7a5b3cb7f2b244a03edf51ec7601dbf231\t8307ceaeee223be6e0a743a973e1d5db1602f716fbe9c1f0d20ffc91bbc94f1b\t3.472",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.block_log_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sum_block_prices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

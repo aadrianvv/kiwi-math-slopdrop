@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.FiniteReferenceScalar",
+  "scope": "Full axiom audit of the actual, nonconditional finite white-noise positive survival prefactor, with all dense monitoring times and all real horizons.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferenceScalar.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteReferenceCore": "945ba3f14547d6c76500cd253ad02577b23eff636d97550ca2c1a16d911538ab"
+  },
+  "source_sha256": "3027f0057b3307de0590ce6576fcc2ffe9c14b98e702ce2118c61ab4c0c1c998",
+  "object_sha256": "487d1b64b079c8b48a32825b27d562cb713c0b6085d96c29ce3a7c1b4710c5b2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteReferenceScalar\t3027f0057b3307de0590ce6576fcc2ffe9c14b98e702ce2118c61ab4c0c1c998\t487d1b64b079c8b48a32825b27d562cb713c0b6085d96c29ce3a7c1b4710c5b2\t3.237",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_reference_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

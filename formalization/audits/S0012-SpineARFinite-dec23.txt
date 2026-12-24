@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 fdd445dd2f1cb53c6f89e7fcd6d99e0097c4147d4b5be10295a74931df7c19cd
+object SHA256 54fb42f85da0c984592b1bc0bb8c4f3e564a94baf99ddee42816b52a7d5ba515
+'KiwiLean.S0012.finite_AR_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.finite_AR_high_count' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+{
+  "module": "KiwiLean.R007.ContinuousReference",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ContinuousReference.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualGaussian": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954",
+    "KiwiLean.P4b.FBMContinuous": "2738c8d063a866a90b29fc353b2dbdad8cc82a9f47f63d8634a1f11b7b7d07ec"
+  },
+  "source_sha256": "c5b9192bb73d5a228bd8b962b16b1f68ecf6f43272a11d3269e5026f71808640",
+  "object_sha256": "be19317de41526c339e2ee2fac8b0a3d3367178f5a1a1999c50b3c8c9fa609cb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ContinuousReference\tc5b9192bb73d5a228bd8b962b16b1f68ecf6f43272a11d3269e5026f71808640\tbe19317de41526c339e2ee2fac8b0a3d3367178f5a1a1999c50b3c8c9fa609cb\t3.949",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.increment_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.continuous_version",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.continuous_white_field",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.increment_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.continuous_version' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.continuous_white_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

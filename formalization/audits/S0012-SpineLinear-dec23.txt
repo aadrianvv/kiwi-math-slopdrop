@@ -1,0 +1,7 @@
+Strict exit 0.
+source SHA256 8d9f9e4d8399cb101171736fac8acf7429bf439561eb2a99584a8798320b4a02
+object SHA256 16c1db466f4d366dd5b41ea19ff2842c372762148acb7a14d96aa18a7ad74623
+'KiwiLean.S0012.spine_real_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.spine_real_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.spine_real_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.spine_real_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

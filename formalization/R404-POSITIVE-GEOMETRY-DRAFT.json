@@ -1,0 +1,20 @@
+{
+  "status": "UNVERIFIED work-in-progress only; no badge. Literal core-bridge and six closed shield rectangles, small annulus down to radius four and assembly of conditional positive-record input from genuine two-color arm/window hypotheses. Still requires replay plus actual near-critical macroscopic convergence/four-arm inputs.",
+  "modules": [
+    {
+      "path": "KiwiLean/R404/Dec23PositiveBridgeGeometry.lean",
+      "source_sha256": "733ddbebc39c909d8a11248927d1cc76d5ee1b9a4cad6946d9b49b77140818e6",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "KiwiLean/R404/Dec23PositiveClosedGeometry.lean",
+      "source_sha256": "682da7261b69db0e843015a5e7a6c8c39b8c0e193fcd522e7a386006a170e44c",
+      "status": "source-only; no strict compile receipt"
+    },
+    {
+      "path": "KiwiLean/R404/Dec23PositiveGeometry.lean",
+      "source_sha256": "a0e5dffafb17153601de765f2bffc59f49cdb3a8c567ecd77bc1baf6f3f3f910",
+      "status": "source-only; no strict compile receipt"
+    }
+  ]
+}

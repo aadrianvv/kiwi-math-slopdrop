@@ -1,0 +1,5 @@
+# S0012 work-in-progress proof tree
+
+This feature ref contains unverified source drafts alongside checked foundations, not a second result or a green badge. Only strict reproducibility receipts on the dedicated [GW feature branch](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/dot-lean-top50-s0012-gw/formalization) and [dimension feature branch](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/dot-lean-top50-s0012-dimension/formalization) establish checked status per source. Complete full-mass almost-sure and finite-power strict-drop endpoints are still open.
+
+New work includes actual Ulam-stem/censored-side independence, all-depth first-moment loss, intrinsic rule on every infinite locally finite tree, actual boundary measures, L1 population martingale normalization under log-square truncation, and a direct atomless-smoothing proof route for nonuniformity. These are drafts unless their exact sources appear in the separate strict manifest. The probability model is implemented independently.

@@ -1,0 +1,5 @@
+Strict exit 0 post-reset.
+source SHA256 32b5a22fceb590f3a11410644f4c16135460ee79ceb80011725e1effca8bd300
+object SHA256 6c7799f3b1cdf8a022fb979ef10e9740445654f5456269b3ba531d878b078731
+'KiwiLean.S0012.offspring_log_square_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.power_implies_log_square' depends on axioms: [propext, Classical.choice, Quot.sound]

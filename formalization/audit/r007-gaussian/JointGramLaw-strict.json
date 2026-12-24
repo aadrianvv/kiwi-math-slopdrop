@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.JointGramLaw",
+  "scope": "Arbitrary joint isonormal evaluation laws across independent choices of Hilbert driving space and probability space agree whenever all pairwise Gram values agree. Handles any index set and singular covariances.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/JointGramLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.IsonormalLaw": "635ce62ed61a10c8bba342516edde6aa89cf3ffce4cf2f24ee6430f1bd350f48"
+  },
+  "source_sha256": "ad7060392499deaaae5a0d5c6732f183091ec89f6ce72b445eac9e3124e72504",
+  "object_sha256": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.JointGramLaw\tad7060392499deaaae5a0d5c6732f183091ec89f6ce72b445eac9e3124e72504\t454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635\t3.649",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.joint_gram_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

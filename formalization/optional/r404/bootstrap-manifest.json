@@ -1,0 +1,205 @@
+{
+  "baseManifest": "cac1276024f121cbf62aa44d71d3d2f3c87d72c25e5868828fc09c816c61b933",
+  "buildOrder": [
+    {
+      "module": "KiwiLean.R404.TriangularPivotalRay",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalRay.lean",
+      "sha256": "b1ac72288a88ebe2b321a91fde4f407482ba311d4b7f1c485db3d28fd6e505c3"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalCircuit",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalCircuit.lean",
+      "sha256": "e8af2bf03c2f50d66931ef095e60cd0ea1873a3b42dfeed4b182bee63852a881"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularDifferentialWinding",
+      "path": "formalization/KiwiLean/R404/TriangularDifferentialWinding.lean",
+      "sha256": "6d569077bbc9b530bdb4cc104a115f43c2de973184a12a37f6a7621a334a9389"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularShortcutSeparator",
+      "path": "formalization/KiwiLean/R404/TriangularShortcutSeparator.lean",
+      "sha256": "921e68c07726e7069a09d6619f9e0704602cc53abe7f5395f3ac70009749562c"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularShortcutClosedArms",
+      "path": "formalization/KiwiLean/R404/TriangularShortcutClosedArms.lean",
+      "sha256": "82d5781e60adc8ac42bc19c018d1dfabec12d55d1c34bd9025519e3866f4956c"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalFlanks",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalFlanks.lean",
+      "sha256": "f32c51dc9f6101f8b8a51ca16ca6d31a391182fad464abfbba4661206888d8eb"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularShortcutSixArms",
+      "path": "formalization/KiwiLean/R404/TriangularShortcutSixArms.lean",
+      "sha256": "43a1bd4978b59741817d2fbfd6f91a3226056e1ca116e23999417863657237b2"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalArmEvents",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalArmEvents.lean",
+      "sha256": "29b91a5fc0c88cae1d7d986dba37fd59c0f1338eb3cd0cbdc1e15c8faa01984d"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalScales",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalScales.lean",
+      "sha256": "c7e43ae30c4b31b4869847918a1c0575069336947a5324157b41be56faa52c0b"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalRussoExact",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalRussoExact.lean",
+      "sha256": "6a5f09f33a4f9590ce6246a1bdb5c52a2091fe2a9e96c8dd3576cd664d488932"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalProducts",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalProducts.lean",
+      "sha256": "aac1b91a6ce43798526c7c79228e868d458c8a62362a839040e745d7460007b3"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalUpperBasics",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalUpperBasics.lean",
+      "sha256": "a6b8e1e6d5f4b7b257e768eea41017484529bd978e28004571c14fb8d25110a4"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularArmGluing",
+      "path": "formalization/KiwiLean/R404/TriangularArmGluing.lean",
+      "sha256": "cac9f6e3e4840f9800a9576e8c389d491580099c3e9f3de358f322a7a7ba5143"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularCriticalEnvelope",
+      "path": "formalization/KiwiLean/R404/TriangularCriticalEnvelope.lean",
+      "sha256": "f3092d500b6670fa6efa617100d3a4f31688b004cad9a67a7843c0d728e5beb5"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularArmFromEnvelope",
+      "path": "formalization/KiwiLean/R404/TriangularArmFromEnvelope.lean",
+      "sha256": "31a0366c2f3f919b1a2f7919e0f0aae9b43ea380d48c1cd69dad8ed5ca78364b"
+    },
+    {
+      "module": "KiwiLean.R404.DyadicPivotalCount",
+      "path": "formalization/KiwiLean/R404/DyadicPivotalCount.lean",
+      "sha256": "1584c8bc61f2195de31df0c164bc4f103c8bad2ac6a424b9aaa7c0db844c4ffd"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularCircularBandCount",
+      "path": "formalization/KiwiLean/R404/TriangularCircularBandCount.lean",
+      "sha256": "27c19d85ff70331f1ccdbbe361af05f1838d611e1e44cf58bf762e566382caa7"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalShellSum",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalShellSum.lean",
+      "sha256": "e53b90e06f660adc5684a196c47b3335bbef1a32a2ea6a8403b7104767ef7091"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalBulkUpper",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalBulkUpper.lean",
+      "sha256": "771d22660b1af915cfcb50a502cfb46531599fb0d82c3aedf15d4781973bbef8"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalOuterUpper",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalOuterUpper.lean",
+      "sha256": "19ddbfbf70b743d7d43d814dfa975b005a001323e00a4375b224c01d2ab5ece9"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalUpper",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalUpper.lean",
+      "sha256": "73329649ee6490e984085b44857d7fbdd16a2d3c207f8520f1146b5c8fd3dff2"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularArmBootstrap",
+      "path": "formalization/KiwiLean/R404/TriangularArmBootstrap.lean",
+      "sha256": "97bddb1eee90909dfe33a2bf592a23946f3197ce09e77ed4149ca5c481a79a97"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularMultipointArmPower",
+      "path": "formalization/KiwiLean/R404/TriangularMultipointArmPower.lean",
+      "sha256": "cf6748eb7599983529a03643553357b3532b4a8858ddf7345bc624c5731e0d86"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularMultiToGrowth",
+      "path": "formalization/KiwiLean/R404/TriangularMultiToGrowth.lean",
+      "sha256": "0bb0c3808eed8b7accb745c6e8ad8e7c3ea4e2b67dcf6014fcb62e0d51c8180c"
+    },
+    {
+      "module": "KiwiLean.R404.SharpMultiArm",
+      "path": "formalization/optional/r404/KiwiLean/R404/SharpMultiArm.lean",
+      "sha256": "7c91dce998cf416ef2b6a7806b3362ebfd4f50519f845d33be48aef4d22b0280"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularOrdinarySplit",
+      "path": "formalization/KiwiLean/R404/TriangularOrdinarySplit.lean",
+      "sha256": "6c70073bc7c832a8cbeccb2d56ee36ba3eb26b48450caef61309bba5c63de591"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularOrdinaryDiskLower",
+      "path": "formalization/KiwiLean/R404/TriangularOrdinaryDiskLower.lean",
+      "sha256": "b198517e8a6cb7705e43779fb59d0c3078de7efa229a9a42adf4cb0ba9f2eb96"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularOrdinaryAnnulusLower",
+      "path": "formalization/KiwiLean/R404/TriangularOrdinaryAnnulusLower.lean",
+      "sha256": "fe1774f76d77e60f7669f2c42ed6876ad125a2f8ae9084ad9d2ecc71914789b4"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularOrdinaryTrialRatio",
+      "path": "formalization/KiwiLean/R404/TriangularOrdinaryTrialRatio.lean",
+      "sha256": "9a05d02f579da686204d50213a2b954d417fa17b0200a2e87d49e3067d0f3838"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularOrdinaryArmRatio",
+      "path": "formalization/KiwiLean/R404/TriangularOrdinaryArmRatio.lean",
+      "sha256": "bc05ccad1eef9868e77f6f972db2cfc5cd4f48a87604a49a73c88b694b947e40"
+    },
+    {
+      "module": "KiwiLean.R404.SharpOrdinaryRatio",
+      "path": "formalization/optional/r404/KiwiLean/R404/SharpOrdinaryRatio.lean",
+      "sha256": "9e1d0845cf47afc3e015c73bf0f567fa6e9452f41b73590b59e2f35e7de380c0"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalColorSwap",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalColorSwap.lean",
+      "sha256": "8a7c236da56f4baa83dd435faff66d9cbbf40fb4d4d401d7d901c710a1e56637"
+    },
+    {
+      "module": "KiwiLean.R404.FiniteBernoulliBK",
+      "path": "formalization/KiwiLean/R404/FiniteBernoulliBK.lean",
+      "sha256": "117329ff8156c505ac4638a72470625949d93c8414bda3d8f73f64d60919d9f8"
+    },
+    {
+      "module": "KiwiLean.R404.FiniteBernoulliBKOR",
+      "path": "formalization/KiwiLean/R404/FiniteBernoulliBKOR.lean",
+      "sha256": "8d5d099f96fb52aa7b1ce372da6d5bae5f8347ad13fd23aa6ca94b4af9368a2f"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularCylinderBK",
+      "path": "formalization/KiwiLean/R404/TriangularCylinderBK.lean",
+      "sha256": "229fb2ef382ef44ba67f1ed1bd213537e958482ee65cdb5146fc40f64d75c802"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularPivotalThreeCost",
+      "path": "formalization/KiwiLean/R404/TriangularPivotalThreeCost.lean",
+      "sha256": "95ff79ca72cbe2178ca8491f2880125c28828b8be2991f3241f73d3cc32dce80"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularFourPower",
+      "path": "formalization/KiwiLean/R404/TriangularFourPower.lean",
+      "sha256": "f2aeb3349e4ef6a32b009573e6fe341b618b58cbb85e6374c24ca48bf5d678f0"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularFourInduction",
+      "path": "formalization/KiwiLean/R404/TriangularFourInduction.lean",
+      "sha256": "76773fa156326f56e41c89ca1346e5d99482242b9e5c4f7b19afb5c998601149"
+    },
+    {
+      "module": "KiwiLean.R404.TriangularMultipointFourPower",
+      "path": "formalization/KiwiLean/R404/TriangularMultipointFourPower.lean",
+      "sha256": "5831b8c165840e512cdab08d9e7985c4ac499a508e77f87de321847483376427"
+    },
+    {
+      "module": "KiwiLean.R404.SharpFourPower",
+      "path": "formalization/optional/r404/KiwiLean/R404/SharpFourPower.lean",
+      "sha256": "b57254430cda43482ddd234a49332a6a1c9657a72ffd278fc8abb1dd354d06d2"
+    }
+  ]
+}

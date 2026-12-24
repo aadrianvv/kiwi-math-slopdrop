@@ -1,0 +1,39 @@
+{
+  "primary_commit": "67bb98859341bb05fb6514cfa7a8ab5c11d143f7",
+  "secondary_endpoint": "KiwiLean.R412.SearchGraphAllInputs",
+  "scope": "The same physical output on any finite vertex alphabet, with graph validity and the unrestricted optimum transported exactly. The primary numbered-tape result is unchanged.",
+  "presentation": "The labels are identified using Fintype.equivFin; the standalone input to the machine remains the n²-bit adjacency table. No cost is claimed for processing an arbitrary user-defined label datatype.",
+  "exact_dependency_bound_closure": 1667,
+  "additional_modules": [
+    {
+      "module": "KiwiLean.R412.SearchGraphRelabelling",
+      "source": "442db0f6d65d28a147e6c83d842a24f894308c0f16ff2f13c3ced2fefa1209d4",
+      "object": "2e9adf280c449c717fa1c4ea413c2b856d25e032b67a492c7ed554063734d4c8",
+      "direct_import_objects": {
+        "KiwiLean.R412.OptimumGuess": "351e43a3b43b31d6908de0bc986bfdb202b9788321c3740a62b92bcb918d8a3b",
+        "KiwiLean.R412.GuessCode": "0e63e75b213c9aa6fa98b4461c741b965abedc0fc71b9b88f736f771c57fc5f4"
+      },
+      "axioms": "'KiwiLean.R412.Routing.Proposal.relabelSource_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.graph_distance_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.weighted_optimum_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.integer_certificate_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R412.SearchGraphOriginalScope",
+      "source": "168173d1617d5570584fd0fe327c00bf55c530cfbbff39a059dd9e8851dbcc47",
+      "object": "d307eb6e72162edaacfda0553622eeb43e868fda76b768f7b1dbe070a78b2855",
+      "direct_import_objects": {
+        "KiwiLean.R412.SearchTapeEncodedScope": "c8a51ef7a5af18f7233673d25f9d2249b88b67e2de91bbe73ecd669a2f6a576b",
+        "KiwiLean.R412.SearchGraphRelabelling": "2e9adf280c449c717fa1c4ea413c2b856d25e032b67a492c7ed554063734d4c8"
+      },
+      "axioms": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.arbitrary_alphabet_of_graphs' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R412.SearchGraphAllInputs",
+      "source": "329e115fb95d078d97bdfe2a5d7599fd65b4bf26a125a6e3f08fafdbd67c1b7d",
+      "object": "c8cab6434cef63839d7b810ceedea65ba7d1c20979eb3ca637c741e605a40247",
+      "direct_import_objects": {
+        "KiwiLean.R412.SearchTapeFixedHostEndpoint": "281de0d7e1abb563174932e2914ba52e3aa4e08e17835ff8db43e22975f6f906",
+        "KiwiLean.R412.SearchGraphOriginalScope": "d307eb6e72162edaacfda0553622eeb43e868fda76b768f7b1dbe070a78b2855"
+      },
+      "axioms": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.original_vertex_alphabet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ]
+}

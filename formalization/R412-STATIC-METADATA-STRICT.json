@@ -1,0 +1,1672 @@
+{
+  "claim": "Partial R412 static physically stored metadata, not a complete bit-time theorem.",
+  "checker": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "modules": [
+    {
+      "module": "KiwiLean/R412/SearchMetadataTemplates",
+      "source_sha256": "2ff1451bd779be1991dfb3f44e70f39ff684577ac2cfadcdfaeed4c077b7b436",
+      "object_sha256": "2858431f4d94ab5dd89061ce50d1be80d3693229c89e72c0ad6f50d59ee917c5",
+      "log_sha256": "f65ccb91ae77ae9515ce44138a5d57313fdf2724c6dda1dc2bcc056921c31d29",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.substitute_template' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.templateRoutes_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFraction",
+      "source_sha256": "8a21af7b28dc713c13d7ba9e31dc151bd1f5031ba55f498892e6775b2882a664",
+      "object_sha256": "443d6634bb5f10c36fea302ce79d09c76fdadc0117ae98bb9968f68ed0d14b50",
+      "log_sha256": "2fda97f6c8e85834b77bf244abff649f6cd207a43faba54de447f2c0d6184499",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.naturalWire_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.reciprocalWire_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.halfWire_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.halfWire_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataColumnNames",
+      "source_sha256": "40d3e3b7bcf6d51145cc037a6665a75ea8c1089e772bf1a3205c33e00202d24f",
+      "object_sha256": "9b0edd58725e2a5965d0be4ad44fb1b1685201edf90c6b55ad9f6e9aee89f70a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChartScan",
+      "source_sha256": "99aa767bfd09db17023e360ea839ae94eb479181693bae762b3a051df42ded7d",
+      "object_sha256": "bf3f2e9119b6156f61c3fdc4df3bd479c369e1dea2e0fdc8452c1b15e90234e7",
+      "log_sha256": "1f20724910ee756b980ed8081bffad2240e935658ed683fbde17966f7dff44fb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_trigger_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHostBoard",
+      "source_sha256": "8213bccf710daaa03a37e17d962f4521a68429f4d6bc963d97caef16ae7c1dc4",
+      "object_sha256": "6ae4149fc6273e4836a5b789c22399e40ec5ae78cd3654c70784780a0b534d06",
+      "log_sha256": "788454290fc1751e359b13fb4dcbb49c53aaec726ee6c0a36409983c81f639e7",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.adviceBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.boardTemplateRead_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.boardTemplateRead_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.spliceWords_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPanelForms",
+      "source_sha256": "4a2f97e85bdf34ecd9a7c3857a4712a2d240a51bf9b183ee0d539bf266fd6a5b",
+      "object_sha256": "1adeddd09271ed04c30a7b80482ad824560b697ba86573a69e4852e618982024",
+      "log_sha256": "7d0f4fa182e870f67f90f0d676c748a4e48d9c8f986e9abe28d7f63fb8776d0a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeForm_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeForm_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalName_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAlphabet",
+      "source_sha256": "0e4e21b61b8a3a943c32b7befdec2d948543f604d693af08163c49dfdf1af1d2",
+      "object_sha256": "f93fc3e2c4ede3cd9ab417a01ffa0bfa0b6760cc192ce8ff584fded6cb5c9013",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardRows",
+      "source_sha256": "930ed208b57f289aa1eef9a86d02f209b4ebcf67c2d5ad60eed48009cd36d14f",
+      "object_sha256": "1fb2a9bc98e702122283b2893cc96fad8c25b3068477f8678630d64a02214861",
+      "log_sha256": "9da56e6179441dc63e0e971d8559349c50bf0b759f22053e5cdd04db045f2e54",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_board_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.emitBoard_work' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardDeck",
+      "source_sha256": "282fc4ab74441ccee08044e9b4763eed6e9f0a094591952065403d12053d4621",
+      "object_sha256": "fd8c92efc05b553e215eece7c7887a2ecc86403644ec37dbb3b462b2d9657f38",
+      "log_sha256": "01cdd020920e734daf1fb217410609573b30cb912046d6f57a402f1ad9b428dd",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.boardDeckRead_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.boardDeck_fee' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClockSeeds",
+      "source_sha256": "93dafa1e1afdd101be4aa19f2623755f4363e6615ba1df71c521452f86aa8f83",
+      "object_sha256": "a714173877ecbb2848c69ea330a83e1ace8e019f80f0893af673ce4132586085",
+      "log_sha256": "1a31ead1361352f3467215fb36594d93bf332bd5162dae06b1eaa76b4c72a8cd",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_D' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_delta' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataColumnScan",
+      "source_sha256": "226381b89a63abb97954a495ff86088167f78c6cef7e6fd452af5d3f938b8fef",
+      "object_sha256": "c14ee48641897be4dd59586c76e9fdb7d6d8f1fc2079a4fad297af8dde3f7ef5",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAlphabetExact",
+      "source_sha256": "24d75f4d6b870b54f1cf4b7336c6d5d114c7544502c0c18f52ad9e3a73eca84e",
+      "object_sha256": "58102ddc579ce22e5c75c4659983342deebfdd1c81c9b2a90d90c6e636e732e7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressFinite",
+      "source_sha256": "b976e411cee2e92d3fbccaaa4125b83cfa5776a1bf3fe9d37ff3f2f0e1360787",
+      "object_sha256": "bc590e651c2b6b3f1e59ab3a15f6bc563c798eda87697d20bc6649b182cef3ef",
+      "log_sha256": "67b8e2d5eb3028eeaedaad8049505f872d65d289a5f355c4c0f62e6d47521e35",
+      "audit": "'KiwiLean.R412.Adaptive.RawMatrix.finiteColumn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAccessorCore",
+      "source_sha256": "1bfb44a8759794a5af786ccc4fb43102a0563628b929cf33741867a986287ad7",
+      "object_sha256": "a1e9bd64071fed11108598cf3104ffcbe441dbba59eabef21e41df5657c70f43",
+      "log_sha256": "3d0f138a8007785648715599c256d93051d63fee4372acfa2f3b384131adb346",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.distCell_val' does not depend on any axioms\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.BFSCell_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelTicket_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.labelTicket_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.frozenRead_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.flagBoard_cost' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_ordered' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_paired' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_tied' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressScan",
+      "source_sha256": "fa1f3e53756049feffab40624593068000fd5e6eb4c02568a78d0f2cac9109e5",
+      "object_sha256": "8d68df1254a9f8ee0a79d7a6446ebd7132d2c02bba3a2083ec91c8915872aab7",
+      "log_sha256": "e3c8861ac3f9ed92eb204c0796e49e27d9bbef58615e50070d1c2cf225d072b9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataAddress_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressBook",
+      "source_sha256": "723ba42f5e218d88b1595c1343778ffafd10536c0c35f652f99744b71bd3fbfd",
+      "object_sha256": "0541af61ae0e96ac17b5fb27b5c8ecc1dbc36b78b5988e10b00ee880143fdb81",
+      "log_sha256": "0a6803e1a5d3f6cad48ab45a5efa445053c6dcff4808162feae1fa48cbe8cada",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataAlphabet_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataAddress_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddresses",
+      "source_sha256": "9884f83ac9ca83c0f98e24269a3b3f69d1c71ad29791df5956b834bfcae96eb7",
+      "object_sha256": "57f043232888194d8ae5bf51737c2797c3b6d2a4440ff2d5b7fc34daf4b2e1c6",
+      "log_sha256": "f2b6832245a2f09d64275ac1787347681be7db1c3dff2692956235506841f304",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_clock_base' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_clock_extra' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_strip_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAddressBudget",
+      "source_sha256": "93adc2e36506d0f1e1a9af32e5c8b3cb6437eb330b8615681127ec49a261868a",
+      "object_sha256": "f8d01f9b5c77c2a59160ef64678609265efb8aef5ab8cbd0597280f356b61a96",
+      "log_sha256": "45fec7c224340c680099799828d3ccd377a3729a18321f01700334f4b659e55f",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadata_addr_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBank",
+      "source_sha256": "c61bd42670239bbb7e3b063e192ccd9c36e53286011ba81506b1e56a603d4dd0",
+      "object_sha256": "e3406506e09bcc957a479ce1e0e41c7f89c7b340e4dffdac6fd6c099d01fcf1f",
+      "log_sha256": "467a8d32d640167394fc86eee0c2f1ec7ccb5701e8ce332bc4afdce807503011",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bakeTreeDeck_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bakeTreeDeck_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.treeBankRead_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.baked_source' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.baked_ordinal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.all_tree_edge_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataMember_true' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataPoint_true' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataPoint_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardBind",
+      "source_sha256": "4607d7cb2c665c3ae1c9bbb5b3c0f9741d03c8c0e2f2ae28fe6fc8445f560846",
+      "object_sha256": "ff3fdf491cb7679bddd9d331fbfb8d0d5bd76689d301a96393acacf4863fd726",
+      "log_sha256": "16a7374464f94dfce26d440cd319b180851b627305c3d159518ff2721d3cbd7c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.boardReader_models' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.boardReader_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoundedAny",
+      "source_sha256": "06e85b6aba34c39eec439184fb656ae12b3e7146a952ad2fdf4ae66df2396a52",
+      "object_sha256": "c5c3430767ac744b7b39bf9f31ccc593c33a09e27c318386ff8f7574b37f6e3d",
+      "log_sha256": "a8f381025966d6b1479136eaa109550ff8dfe0fca6df6646a1198a16cc878a7e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.anyQ_mem_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.separated_true' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.separated_fee' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClamp",
+      "source_sha256": "16d834ec9945bd256b265e9b2399e806eddd54ebea647edf260702cbb94c69d7",
+      "object_sha256": "7a17d240f5f72766ad0241ca16c06e09b794939e1c3e884b3f0536d04f9b4cea",
+      "log_sha256": "1a36bce2807de16e39c754b7e6a500b768e8aad440bf5fdca851d82dd0d34421",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.clamp_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFlags",
+      "source_sha256": "d74f4010f1c5322a26100c47b7aa0ba31681134cf33c4c1d839b1884bbd401c0",
+      "object_sha256": "e6fd95307148a4758cb37d123ba34a2650178a2b7c88e9de3c3f09b23f2e2495",
+      "log_sha256": "6cee4909a19f6c8b91f45658ac087b63cae67f98bcd35136bf484d3b3ffb11fd",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.flagList_val' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairFlag_read' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairFlag_fee' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardPrice",
+      "source_sha256": "93146dced6f1085e6554d58b0d96cc5fb6ae2e8c08f733b97b7e23ae06ccd708",
+      "object_sha256": "8640b4ad7e23c2053ca1cb4f734a07c9902d5044d1c0c60f7a58cf4c14bb657b",
+      "log_sha256": "1e3d0c64d7a35c0bf6e13258387e54db33f86a3583e709912a444e56a4358f7b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.priceTape_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.splitPrice_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChartFields",
+      "source_sha256": "25abeb1e5b4eb63684e359f35f36b26e651524164537441d76fce91268641361",
+      "object_sha256": "762046dbe8efbf9cc2e5b938005aa78e5cfb003699141215e3d7d9ba71eb627a",
+      "log_sha256": "6ab84b933f1ae987653aecc41850385a4e01c77cd25f186d09862a755d7372ae",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.guardDesk_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLabelDeck",
+      "source_sha256": "259a67725dd4de58cc6437f446e5eb2c4cd8aac9d7dea876963a82fe17cc204a",
+      "object_sha256": "8c2c81ace0ac97c26482e7d8b26c15e511ae5a8e5ee93fbd26cb2c237b96dcd5",
+      "log_sha256": "cd898fb28b98df49a0cf04bff70fcda883d83ce93c5e06353b2ca54c26d34172",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.labelCells_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDistinct",
+      "source_sha256": "3027e39562c0626ed13c1ac714720b75c52510f7d3f49939657760956d679434",
+      "object_sha256": "1c0dd727d65935279daf1960cb6afb25498aa12a7cc2f0b7959288332b377654",
+      "log_sha256": "5433ec0577c4c1a7096163f175725f0f3f1c73fbc3f8ae2baabb27a45065fe8e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.distinctKeys_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.distinctKeys_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDrawing",
+      "source_sha256": "43f50e0beab62e8d7df0c57d950e1b6c364c3d8a1fadea5d103fbab2f40f1cd7",
+      "object_sha256": "a7018dc8acd857f35351b4bf37f8308b123bbcb11d9851c396c394d33f7b0f83",
+      "log_sha256": "993f8694d7cb211501fd433649c05c746caf9702b2720bcd3903167643c09d82",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Placement.socketDeck_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Placement.socketDeck_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.storedForm_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.openTable_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_fields_bill' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.endpoint_reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.endpoint_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.blueprint_host' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.blueprint_dynamic_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardEvaluator",
+      "source_sha256": "23ae810b18c3082562e597500914940f3bc096f0bbded1544647c94fa37f9f7e",
+      "object_sha256": "c6a8262c69d6bccb27264ab42b60ea621b410039b687a99b0f6de04d3ffa99b0",
+      "log_sha256": "7d5e493738522ef8c8e419df6916ecf54a71659d0a02d32d0b385e447527b0c5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.lowRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.highAll' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.profileRead_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.blockRead_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.jointRead_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.profileRead_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.blockRead_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.jointRead_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.tableProfile_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.tableBlocked_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.tableTerminal_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.arithmetic_growth' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.board_cost_polynomial' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardHotFees",
+      "source_sha256": "6ab10cd5e0d9e0f9694ee3f5c294c4fbf3f12628fa1649ab07f3e9e9d01ec8de",
+      "object_sha256": "32dcb89ce6a9712b5709930ab62402a93b9d1c25e2e725e4b1fed32243cd7085",
+      "log_sha256": "28e7a67cf8fc6353172c5b303d42b4191c97574d9a92e2215e0830bff44b1f99",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.profileHot_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.blockedHot_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.terminalHot_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHeaders",
+      "source_sha256": "632ff8622277118a3645b4e6010cb191ed96d123c2b27e9eaff691384b5fcbe5",
+      "object_sha256": "8be612c674793d277ae0a36ff852e4dd92df412ffbc77c143cfcdaed72c997fe",
+      "log_sha256": "bb4eb6fcb9e2d66ced851e954de2c2a9b28c4d4aafa3530bdc9777774706cda3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.headerCalc_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.headers_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHostObservers",
+      "source_sha256": "1b57f7131a04380e8a3eccb262e240d579ed89042931f88f8bdb37f6963039c0",
+      "object_sha256": "673193ada6f6f79dc9f63e0f7691cbea88e35748b4a61fee1671a2598cae47c3",
+      "log_sha256": "f034afdb45f8970de330706852ea903d2336ccdb3d63b67a968beb355a4fe06e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.tiedRead_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.orderRead_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.localRead_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.part_order_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.localRead_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sparse_query_growth' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHostShelf",
+      "source_sha256": "6898b143adcb421ca849f37331aeb9b49af56611c3171c52030306edcd5bbd41",
+      "object_sha256": "e26d018ac0964044ff97aecf969e6a5033a2ef911d784d55279bf663f122d5b0",
+      "log_sha256": "021d6db668136b83ed34d75c543705552020b38f7d8a7ffb864abc906b0b6b3c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fetchTile_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fetchTile_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRailStore",
+      "source_sha256": "e4ad8f660cd11ef739c2c27b44129b717792e3b639bc5421a17708807afedc7d",
+      "object_sha256": "ac44ce8d3327d034681a53da575b34afbce7f4a54c1f9d117c775b30b0fedd6c",
+      "log_sha256": "a23a3bb479e1df59f4c2b429bfd85e7381f75a139c8302524c0eec0f41bdf1ae",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.frozenRad_actual' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.frozenSite_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeAxis_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalDesk",
+      "source_sha256": "00b42e084e6274aef4a58c77cb96085040cc57ca6437f8fa620eeedea57d8e8d",
+      "object_sha256": "71f66a070dbce6f165e91840b89839b6b7d3c83bb7e1b01a0265efbae103036a",
+      "log_sha256": "1c45641013a28322c5fde4ffa8e4c0ef211dabec673a995598a10a709773903b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.both_roundtrips' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.weights_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.menu_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisBuild",
+      "source_sha256": "381b991a882024f1ea9558585695aeae7c8a51c937b6055df37e0d52eec9492a",
+      "object_sha256": "f7a5ccd97ce857e89cba4c83787e61e830ad2cffe218861943089468353b7a9b",
+      "log_sha256": "96f496f7bef3024f78785bdc07b3eac5d0e30166377caf63b378d0de6a966772",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.axisFromRows_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisCost",
+      "source_sha256": "3f2d9f2c9941e62e2d0df05761fa5423be8511b505dcdbb5a7c2d33f4dfcaf41",
+      "object_sha256": "55d7b25d1c73d4fd9f4c1abe208a569695b474bbab79f8dbac738d6749a7afc0",
+      "log_sha256": "55d1f151aaa32e7658d98f3c16c60689c2be096084924bd3c807df39f5e67c92",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.axisFacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fullAxisFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalForms",
+      "source_sha256": "37fdba4db49da372f7201bf96c7bdff179347af52552781e030fb2b6a4593052",
+      "object_sha256": "e4e84ecccd5d131cd7dbdff0315bdda1b7eab1147ae67fdb87b53e3e3a490355",
+      "log_sha256": "dde070d61ceedf96a9ac71edfbb96fd5457c6194cdc3ce246f0788a15fb92e15",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rebase_selector' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.writePanel_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.writePanel_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisRad",
+      "source_sha256": "367ce0815c2ce80036eab49538a738bad50a806990499964012c84ea64b11782",
+      "object_sha256": "355b30c56a6ab1c0cd2824b4312b5cd08a8f2288a905a43a2743d605d7a20667",
+      "log_sha256": "1e66c8e876bf2461ef21696b6a6705c1cfa45d747a5ef53e6ab72cc1ff4b351a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedRad_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataWireCount",
+      "source_sha256": "9e6c9797f126526349e545457b794ccb0802c254e4213cfe982466832ddc0327",
+      "object_sha256": "febc80d50b2573dfd2cd6dba9156e3e6e7a874f1294c8d346e0f0749d2c27aef",
+      "log_sha256": "25a020eaf3644e2d6fecdde0475b31d6339ef819e3ae7c7ec11113b04e5eaf0a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.wireLength_eq' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChartPairs",
+      "source_sha256": "692d16d84af9a19ad973317cc4d048a58569f4d487b3f8d1bc732c0173c32bc8",
+      "object_sha256": "c364e2c9596b517ba9dff2bf1c2372d9d4e36d307fb308a8cf10f2e2ae62617b",
+      "log_sha256": "0363979c23dc6b66d757c7edcb0c99a4c6a8835caa3332a5472d55f6e1f0c4c8",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairBook_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pairWidth_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.repeat_selector' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskPayload",
+      "source_sha256": "d62079d572016d30c716c44e87a4f80fdbc8883e40f37d5b4c01c033a437a5e7",
+      "object_sha256": "6aa5f9e4abfe6aae2a3896f6cd039fa0d0897bb997da1d7804445502fb6416d9",
+      "log_sha256": "47a8e47c09d6e746acfae9f9c05e57e8b0da2adbda38ba3e620a1be0a2ef6c5b",
+      "audit": "'KiwiLean.R412.BitWork.DeskAgrees.read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskEdgeCount_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskEdgePrice_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskShare_read' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskGuard",
+      "source_sha256": "9da11944183b9200e46c0a7079ef1d9e7ef585ac3c95f917aae7161f46bfa757",
+      "object_sha256": "35b502615074168ac59f2c9e7394b1c4b0cfd6ef48dfde6daa80a05071b91f2a",
+      "log_sha256": "531f2a17d5d8371cd04b161ae5d061d8d89243bd95e3175268e5f8c27f24cc86",
+      "audit": "'KiwiLean.R412.BitWork.deskGuard_bins_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataScale",
+      "source_sha256": "943db75597897eb90fa74a216a7b7dadb7c2e6c49dfcba104e4cde4506aae51d",
+      "object_sha256": "5d46fa87e74466858309a75c8d5371a529515272675be103daf6c7e9ddac3cea",
+      "log_sha256": "25a2d0dbe89848236a8d0d7f40fda17f7de44791777d86790bd92ee80d5b9b47",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataK' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataScale' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.metadataNorm' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisSample",
+      "source_sha256": "a96627f63a207d07d41727c54aa0982ca42c8b944c2ffcbcb99ce882d9c85106",
+      "object_sha256": "e3b94e16e5b22c674bc47bbe0b463c1ed339b4b3061f7de01a5edd35c7446ce3",
+      "log_sha256": "cd98278bed2e03f86f8054716a998017dbf52d47f0146cb0716a145a0508ccba",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.actual_site_at_rank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataVerifierKeys",
+      "source_sha256": "d3f390eab0df129f7be33c470be5098c420b914f25b23ac417e5bf58ee82cd58",
+      "object_sha256": "ae8edf4430e56d5b1c01030c19d72a77d84bf6f4febed4b4f92e7526a40f86f3",
+      "log_sha256": "850453d92842f41131004c8c75329b551dfbe4c2638b18e1e42af58f9547901f",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.DenseField.atId_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.freezeField_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataExpandedTable",
+      "source_sha256": "1ea2f632c6dd2a6cde280381c1c5f41b2fcc0fefeb2ddc7ac97332e7307e386d",
+      "object_sha256": "0a69fe52516f40dcee1adc7efa2d5d8d0d07cec39fc0bc3616d728d74177e54a",
+      "log_sha256": "4ac8e9271bd1a302f0299b918302ee62f758b6a6e9012216adb08ba565b41cb6",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.repeatTable_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.repeatTable_length' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.repeatTable_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskCosts",
+      "source_sha256": "683450d4854fbbf1bd3a2d7b398c8d76e30e6592deb14a7605e6b7ec344ea434",
+      "object_sha256": "18f52bb99823aa740995ab6f5dd5bf4454939f741deee222dd5a6acf43aefbd4",
+      "log_sha256": "15b9a9906d716c148d88bfe967accf8202f28ad3f23d330592aba7fd3011abfc",
+      "audit": "'KiwiLean.R412.BitWork.deskPrices_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskEdgePrice_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.deskShare_work' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisSite",
+      "source_sha256": "3a487905003a91b5245c4900f7565db61b773f4c4af889be1ecf0c5c30692a42",
+      "object_sha256": "645e37f9c2b702134a0dec38e43abc3ffdca1a73c583d42e527c5b85c51f70e3",
+      "log_sha256": "767b9f8fe3eb9702b03c4bbf59c8b779422f1242f7eb1e94258582441cdac525",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedSite_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRailHeads",
+      "source_sha256": "b52dc5e97cd8e86d90a201f25c7f93e0aa38b59249db50aa59eb052a650c505c",
+      "object_sha256": "da5b4aaf7b8458d584d3729c5fc7720bf3358f3ec81875ea3adc85973bb099d4",
+      "log_sha256": "e9e75dd5195029e9f464b12f1d5e2d03339aca2531f7c8e1a081ea2b9f1adff7",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedCount_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedRight_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedFraction_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRailFees",
+      "source_sha256": "fe3e31d340e5c0ca137e228164084232a558bde2ba5efdeb4bed39022aa4f0af",
+      "object_sha256": "012723f0a52752ad522d19cb94e5a6eb18eab494c875af6fd248379dde7163dc",
+      "log_sha256": "b1f2ecda65829a7ecbc36bb40e47a0236cf31123a82243fdabc3766daa114061",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.savedFees' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rail_bills_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskRunBins",
+      "source_sha256": "d9c3c696b6259a2d34caee18cccabf32cedc24034bff69c9ea1c83a71dc44e4f",
+      "object_sha256": "d04fa0bea3af6e8b43dd2e58686841637406a8eeb8f46dca6adbc88ef7d74bce",
+      "log_sha256": "40f1205a29a57f75e3565d86592f397610c799429d142382de2f40021ae3299f",
+      "audit": "'KiwiLean.R412.BitWork.deskRun_bins_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDeskShareUniform",
+      "source_sha256": "842404234a0a3d2b0f8f64a448d67d607db92458bb155deb31ca2ad1cb9ea8f6",
+      "object_sha256": "5c95f7488deb09bb992844196a2f0fc271bb0daa7bdb1f7f3fb03d634b0e6738",
+      "log_sha256": "0e52ea25e9bf2fe86951406a150bb4b85544902cd23c312552dd0abe4c5dd7eb",
+      "audit": "'KiwiLean.R412.BitWork.deskShare_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataVerifierShelf",
+      "source_sha256": "9756c08b32c0865e3f6f28cb30ee874b138eb030d3d104b618bf026dbd31419d",
+      "object_sha256": "5d3ffdc8a24f42fbe5f08114614f49cd1679fdd98586e04f1f374bb1eb96aef7",
+      "log_sha256": "008498f5dd7f03d59629367fcb224d939eb5a74320595783ebd029a80133e362",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.verifierAt_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.verifierAt_present' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshot",
+      "source_sha256": "0f763f5633a6de9779f7a3248c8514ccd466c06587ffe4f2731fbfb34b53931e",
+      "object_sha256": "034a4f40e09bd6765aba940210bbea54736fe12f9dc68d2824b90ccbf2a1af2c",
+      "log_sha256": "3cfe52b37e76e0f8924286d1e938c3e8f48b585787d724a0cea6019b5eee6f95",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotValues",
+      "source_sha256": "a2e0895b4b31c79dd6fedf4a2f6a11a519fa2d0f8a0d547d09cea1ac53b778eb",
+      "object_sha256": "eb91f78ac562afbf71d21c6cc36b2a0b30b2540e6473faa083857cc1b1c7e72d",
+      "log_sha256": "3319da76c886f8a09226c1b1c79f4843ab4956842f1fe2e3d260b5d3a99edd4b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_columns' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_labels' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_scalars' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBlueWire",
+      "source_sha256": "18700015896a86e381bbd854b0ac5f08a0eea48716d5136436c70dfb3a734c67",
+      "object_sha256": "a749d8f8873a6319fc00c66ab2cdf8d42cc2e13bd126e13174d463cfea7212d0",
+      "log_sha256": "729b186bd90f1b74a8bab485c0b13dba578402475a5dfa912621deb033914d21",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.planRows_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.planDist_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.socketPort_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.planTip_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.planTip_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataDenseTabulator",
+      "source_sha256": "067824b7c8103fcab696e55a7f0d0b033afd300dada2f8270c3ec90abedf6e7c",
+      "object_sha256": "18d783ab7e923461f7d86f2931cc239500e29a2502727448697e6436494d2524",
+      "log_sha256": "3489053a95aa7334c3d43654bbd61164dbee1573d3703e80359fa07cf7d89ba1",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.tabDense_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.tabDense_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataExactBins",
+      "source_sha256": "c5549d82e1a38670dc116d6e662a0991d9248c2cf924e40c183b7af8dc40f72a",
+      "object_sha256": "ff4ab99e816bf0ce76783e487fcb2363cdebbf613595310804dfaaff0f831830",
+      "log_sha256": "415210f093784fc6e3a45e247097d2c109a197319e42fd745d942c9e16c68a94",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.exactBins_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.exactBins_weight' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.exactBins_constants' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSlotBook",
+      "source_sha256": "c49d581ace0188938b88e8ca9487604a89280178345927598b3343b5e73bb207",
+      "object_sha256": "9b659ea835605f25ac73eb5b732f0abf8888137aa0944f26c1df54cb90211f5d",
+      "log_sha256": "479a131d8ca0efae20c6639ad8ad76c541c90c1ef6298912663a654e3a94f874",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rangeBook_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.productBook_spec' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.slotBook_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSocketDeck",
+      "source_sha256": "d173d805c4ae5ef84fd161f6eb6b7fa09dc23ab04ed39a4656a22668098d89e9",
+      "object_sha256": "a5dc9d6898b8ad3504d01762597d1ab915e6b796e432f70f1eaa439c577bd46b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataMarkInputs",
+      "source_sha256": "e66d178282ab91c26a190b647fc8c2b230ee0e86fa166b29a1a0cdde5892f663",
+      "object_sha256": "fd07004e77592e91e3f0f0ce988de8499d5643cd72852b3d4d7be7a2cf8a07ea",
+      "log_sha256": "cc6212b14c6f45531ca22685fad9bbb729cdb4a8f227b2389bf796dd202f1d83",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markPoint_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markBatch_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markBatch_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSparseCost",
+      "source_sha256": "2afc562ccf4da1f89c8eb79bb61a5f786d9c6bec8135b189a4ae4694f1cf9105",
+      "object_sha256": "9d1f01d78918a2e38df4754fabbeea816df575084d5e410ab0fdc0de75c74a6b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataImageKeys",
+      "source_sha256": "ed7f2289dd53e39b2b4193c8710af96f186200ac93cb3cdba5a9e636d210d723",
+      "object_sha256": "65d6d6e1f8d9587e5f21a0718c9e0c7da9be6f5fa157645d7e6257c50d3a6ea8",
+      "log_sha256": "9ee299d84a6bdaa8cbb00cbb06eb0f9dc8f6aae986b429ad400e5ce2a9d58596",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.keyed_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.keyed_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageMeta",
+      "source_sha256": "d804bf9874df0c74cb22096f66ba808af2240f478c820b2d46f603982e08d7ce",
+      "object_sha256": "bb5618a3063c59c2f61c14057064ca21552ab9cded2faf8e2318900d4dfa9d50",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPricePath",
+      "source_sha256": "7dc4a1c5418564fc70edbb01c3af1905922102a6f7cd22b50e5ae28a9b1ed24c",
+      "object_sha256": "d189ff9588fc1565150e1630cbace413586da883d9bf7b50a88ad47f22bb529b",
+      "log_sha256": "eeccfece268d7f3fa8ac95b6ccadead67aa18868f68728fc3ef92ce3e88de528",
+      "audit": "'KiwiLean.R412.BitWork.payPiece_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.payPath_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.payToll_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.payPath_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.payToll_cost' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBucketInputs",
+      "source_sha256": "0fa35a3dc07e55db0da251e88a351b145b2f9d8093977612f6ef230963386383",
+      "object_sha256": "4e94c1f6855a7be11014ba083f487e5c96165edec3232b5a48b452e991e4a49f",
+      "log_sha256": "1f4d55fe871afe56a5689d75336a23ee0cc184260bc364dbdb077599bf69b8d2",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.labelCells_for_buckets' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.labelCells_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalPage",
+      "source_sha256": "136e73d5be60046de2aac8863b21a160c632bcbbdd4af723faac22be7599a14b",
+      "object_sha256": "ca20aeae98dc4cbcba03ec3554ae7dfcd46a29b8bf82bc3844289862f8871be9",
+      "log_sha256": "0800bef63d8dc42c932793c0d5465d1047aa17fbe5b1f3e40efbabac55447a5c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinals_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalAnchor_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinal_matrix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinal_raw' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataNamedKeys",
+      "source_sha256": "b9445429ab144395d07a754aea32afae4cd69da36011560fa8aee5b005ea7887",
+      "object_sha256": "39c22979f936fa44d084651682f540c06e02223c8e1a338af64a3a5ebf85d8e6",
+      "log_sha256": "6d03d4caff9ce55eb808276b35fa869fd921d8a8f53d2273348ff1ed31f80b2b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_keys' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSparseGrowth",
+      "source_sha256": "2afc562ccf4da1f89c8eb79bb61a5f786d9c6bec8135b189a4ae4694f1cf9105",
+      "object_sha256": "3b3b429481b2777c78b011aa1e293d5fe35447e702a79c2feb5a6a38ff7a9fa3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataImageGround",
+      "source_sha256": "f8d92870108cb88335c5f24f17b5afb2802e46b25d155eaf0d9cf1e70813be1a",
+      "object_sha256": "363b55d6b60d5e521d3244ac29de96eba9625ed0801f53129a86876a1fbb620d",
+      "log_sha256": "6aae51c4202382ada86cc084714afe2c091a8b744f05e21b5abb7afd1720a0fb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_source_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_core_lists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_plan_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotFilter",
+      "source_sha256": "02af77cd9a0431cbc6a73662a4c01449d300cdef79691b3665ec8630a2624d57",
+      "object_sha256": "9be3cfa767fdd76f211e69fa4045c78062eec02f0c990114eb9feec7c2eb690f",
+      "log_sha256": "793e1c47284461186d3381dc428e47ecf5749ddd356242f7c771a2e9d2d056d0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_guards' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataImageCase",
+      "source_sha256": "69f86b511e070ee62716cac3c9d580b4478b48222e6d2a80768090a6249c8db0",
+      "object_sha256": "ead5c1d3817c07f654d70e2e7e5917902a9ae0a6445238527221f6e5286866ca",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataColumnSame",
+      "source_sha256": "50331be0d26c8eacb523b57ff7c69114761d00138af155f2c295e82f8a7a5328",
+      "object_sha256": "32c28296df36dbe6b6ed53b28b7086b05e4a70fcc2eda7f45c394bdf6114a823",
+      "log_sha256": "49076da6d2aca538756d7c6e11afec2536b383b0be9563f990f9c004c3fc9780",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.columnScan_other' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPublishDense",
+      "source_sha256": "4734219fc98854925209a5e6b85cb7d5e498ef4271bddcdf2a6e7e724525988f",
+      "object_sha256": "735a1a1ed2318e1f1977d8ffd0f5db6eddcd913d70b409fae4e0416583ae739b",
+      "log_sha256": "fb75c9ba7741659000ab1f24eb3b9e0fbb97749c9f14a38a7d73cbeab457becb",
+      "audit": "'KiwiLean.R412.BitWork.publishDense_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.publishDense_fee' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataImageAnchor",
+      "source_sha256": "5a2d6835c964a76564b3c3bb11743eeb0ed500f8294e151e8d3ef5342b40106d",
+      "object_sha256": "03be7dd265c4219fa3eba01a7a87afaf2f69bb30d6e5dcfa122fff21f403cfc5",
+      "log_sha256": "57ea4d7e46ac1bf8a9112cfa1437ce94d6b91f3bedec2ddf92cad908feed434e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sem_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataImageColumn",
+      "source_sha256": "a14b60c47969d0220137e867ba23369a991e1b30762fd6698d2c494dcaf71287",
+      "object_sha256": "49dc788a63e97e9fe095c50ad60e5d72c3c0d1d5ea54a7265c7a90ceb108bb6d",
+      "log_sha256": "809a81ec297f10f48068062f058ad5f39570c88ed3f07b35e28adc7a7b8e3e90",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sem_column' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAnchorShape",
+      "source_sha256": "953d8dc82ce3eb7208ff0f61440562586fd16e4fb36a14a6c2719f3108e75405",
+      "object_sha256": "43d0f78bf3be133a08829e49d8e366e0694432f9a2beb00b72ce3eaed8483823",
+      "log_sha256": "4a9cde2e09c4e829c36c2e319f6c63c372720c6be100abbf211743c152d0c65a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.anchor_for_shape' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataReadHeader",
+      "source_sha256": "b27dce893f4fff3b94cb4e00671cca26769110871f252e8002b336c3345cef15",
+      "object_sha256": "915eec3e45c82bb547a03779be128ad558d2d8ffb78d31b53a670b9ca18e1dad",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPayloadCore",
+      "source_sha256": "e426466fb567ceec315195e24ce1f16beb5b2289d2912b0dcc1ca45d7f9be384",
+      "object_sha256": "73172b02717fa56b6c560addc3e392bcf10f2bb5e5ca88f58c30550dd7c9a2fd",
+      "log_sha256": "5b4f9c87142d458ee8b4b1ca150632e0a080351794e1e8f3142ae87d97d6777d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.payloadFor_present' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSlotRank",
+      "source_sha256": "f88bed3ce560c6c49f3ce97d6efc9af49e58eb4a51e62bf2eaf045977f2ae405",
+      "object_sha256": "b5b605ce6e3a83804d8863b3b43cd925deeaaaf21b35aeb2a9950488c6c8c41e",
+      "log_sha256": "09175a2e27d2ab8e79927bfe345e633dbd19a9a6684922f21ad07bd76c872d9d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.slotOut_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.slotBack_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.slotIndex_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.readSlotDraw_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.readSlotDraw_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataMeterDraw",
+      "source_sha256": "67708b99fb8528679b8c6cfdb30d0c968682fd0f763329d9424a8a3666f3eee1",
+      "object_sha256": "089d69aa0ed25618b1822f3d37dbbcb457b63dda205cf3beee092508e6313834",
+      "log_sha256": "78e24dcedfb0a5da0011c07894519c07703819ab565fa1582483b45fd17ffd71",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.slotMeterDraw_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.slotMeterDraw_pays' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataNamedImage",
+      "source_sha256": "465bd050c1e21c7a692ccdafeae6aec2462efa69debff34eca8c85dc4ce09805",
+      "object_sha256": "96ba9c4b57e9a28b0f0d7545bb01e813bf58210ac8115ad5a4702f83a4376821",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalLabels",
+      "source_sha256": "452a33cde64e1de768654f8e89a19db49f53562cedec43ac1122216c21b29c80",
+      "object_sha256": "2f784dec2495438ea0731301da3eae00fe57fc99137e5ab339e8221431779b40",
+      "log_sha256": "7f986e3bd11720f9182b164270903044613f0223894818666c7413b9b0c71386",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.ordinal_setup_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.ordinal_bucket_core' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFreezeCase",
+      "source_sha256": "01cff79cd2684207084eb19393d6ef48f70fb6b1aeea6db9923024469989a15b",
+      "object_sha256": "912e9fced46eb80ad9461fe4898732e1b08d1b158c4940732783b97d9e665299",
+      "log_sha256": "3497ec41e7fb61c5ceb0142008c10bfad6797d1395c8d8c39840b6fe10345157",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.labelBill_real' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.guardBill_real' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.boardBill_real' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFreezeGrowth",
+      "source_sha256": "69a3091241e497979e495c6939d0b2976ade0c12236bb92b849766ec23c0c721",
+      "object_sha256": "ab7eb8a53ccc9607a8f028403682eee53974c091ee4958c26d2abd7326f664cc",
+      "log_sha256": "a211a8a556e9178c66cc9d844867ddfef2205dac70dc3c32167535be352d5162",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growsRailBuild' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growsLabelBuild' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growsFrozenChart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataExpandedInput",
+      "source_sha256": "39f16c4e7fe8d4ad38fbbc31b215c4f17d1081e8ecfbfb6b1b6eb596e2be79b1",
+      "object_sha256": "c18c644bdcfd2121a67ad2fbb63ad3f665544185401bf0c7aa0ed63b1c9da2f3",
+      "log_sha256": "712fdf859ead193698c6772582160b481effeb54841b08e3a2117e05a3810f27",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.testDesk_model' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.testDesk_pay' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalMask",
+      "source_sha256": "e201fec87dba14d18eead03acd8ecbe2fee2e2fb136d02d94a3f9801c2c4979f",
+      "object_sha256": "ba8eaffe64e13a4d07fdfbcd007e9df375805473a8360a6e450d809214ee5af9",
+      "log_sha256": "8981023327c531d66bd9bfaff4699a9e34b3a9f92ebe6bcf062805119f10be83",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalTag_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalForbidden_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalAux_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.inputSlot_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.chartWire_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataVisitTrace",
+      "source_sha256": "302f6dd8ede0fc58c06284188349cc40601c79f7d42c29264ca96e61f1eb0e7e",
+      "object_sha256": "f204212b71ecaf0bbeaffa5179ae33a5f209b858b936d13ab263716004d02054",
+      "log_sha256": "dabd8adac3e0623d9e67531e900b02208ad9848b870b7ee1c8a397a625f8e435",
+      "audit": "'KiwiLean.R412.BitWork.hostVisits_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.pathVisits_cost' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataVerifierBooks",
+      "source_sha256": "ddc12399b1aebdb219509b480f28337fbdecc3809e9ec29b910683384d97c1cd",
+      "object_sha256": "0cf3256630e21df7d4d0fde4b691dbfe186b3b01a150457f3d0f4abead271b6d",
+      "log_sha256": "255e2c99774383f6884e464b0940c6668a65388e58feee84261d98cb64ee5be0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.hostDiagram_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.verifierLists_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.verifier_lengths' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRuleEnds",
+      "source_sha256": "d173d805c4ae5ef84fd161f6eb6b7fa09dc23ab04ed39a4656a22668098d89e9",
+      "object_sha256": "f574151295341ad1e59ba654d4dbb392c4547fcdd43e9a2aabb5f5013116deb7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFinishArrays",
+      "source_sha256": "090412ffafeb10eb40ba178fc94537b185ace904cb1140856bb33620a76fe853",
+      "object_sha256": "8958d7c03d26d2352b6b4522a8dca34ecd82ef69b523e5a21afceb9088828f99",
+      "log_sha256": "fbf243a47644acc4429aa2ec4539f404013b19240e4c1de890c51d1cf3748a80",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fillFinish_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fillFinish_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinishArrays.lookup_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.sourceGraph_lookup' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSumCodes",
+      "source_sha256": "52acb9f2fae022c80c5b1cb7e81957e7886ada99d8fc5be4718662f72f5edc3a",
+      "object_sha256": "06073b58f67558b95a5f237e88c3d46a7f035534b3da8b69d341ba5d012abfd2",
+      "log_sha256": "943944ab219847961e64dda815c7b54aacbb19902089e15e38a0c8998128a146",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fuseName_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.splitName_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBfsTrace",
+      "source_sha256": "fef1ec8322e7f86f0a1761a168f6a9942493752e96fdb129f034706b02f6897f",
+      "object_sha256": "2a0ca20dfad60a9fb7f439e0611f32e1f263adf14beaf9e5b3d5015939503f40",
+      "log_sha256": "ab1ab903861bb0b9bcfc07b15d35dee582ca5912f86499bde82688967b06bc22",
+      "audit": "'KiwiLean.R412.BitWork.judgeGraph_pays_tape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSourceJudge",
+      "source_sha256": "779f2139a3f729b581a7a2025e695a215bcf3d3f189e8932c4a9319784fea9be",
+      "object_sha256": "5d3c9ad5f408833fd3c64b63ee53be1d2ee13027178cf7280667f99d1c994573",
+      "log_sha256": "4d631aef8b8825e6905714b1171d9d712c2f53da652d2cba60c270c281471d5b",
+      "audit": "'KiwiLean.R412.BitWork.judgeGraph_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.terminalRate_same' depends on axioms: [propext]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualTests",
+      "source_sha256": "317e64d675e72db658488ca854cb56c71927fe7446ee0f5ccc940cd71d922501",
+      "object_sha256": "8117c0e4616c113dbcedc02073ce88c9a103e566dfc78776d0fb781f466c96b0",
+      "log_sha256": "9b319a7fbf8ac10bb9286a65163ea179d8966869879eb92906939a4f2e4748b0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.testNames_length' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_test_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_plan_name' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_test_name_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_ordinal_masks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChargeChecks",
+      "source_sha256": "6b1b176abd99803872c0e0fbcd6300e33892bd088cf5b898185dca908e19d990",
+      "object_sha256": "e9a421f26b9173b1240f82bbdda25034ca530b2623d22b9f94e415a21a97f53a",
+      "log_sha256": "69e75ff131479d9841d5249274ffe4068dbf7a3688964ba2bd46b257d29c7d77",
+      "audit": "'KiwiLean.R412.BitWork.ChargeCircuit.read_examineBill' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChargeDisk",
+      "source_sha256": "f88ff3d989df2e287452ea6a555d938968883e8f03cc29f9c1f18bc51e85e94d",
+      "object_sha256": "69486afa7b5df1229434934667f7390d68fbf95bb771f1354ef1a93c4ef1ed50",
+      "log_sha256": "71731a7c475a05b1ee236c36dcb52e3013cdf4935616d622de7cab51924defe1",
+      "audit": "'KiwiLean.R412.BitWork.ChargeCircuit.read_publishDenseBill' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataChargeLocal",
+      "source_sha256": "c791c56f072cdd25141f1ef748ecbf71bd981a730336d9028f610e00d515b0f9",
+      "object_sha256": "47cb9b0b536f6fb4c6d7ce92307112db67e6e4b74961433f02b4412018ffa5e6",
+      "log_sha256": "e511bf97d23a4a3f569721075bbce972ea157e3d2a1e6056c760b795fbc1179e",
+      "audit": "'KiwiLean.R412.BitWork.ChargeCircuit.read_ordinalFeeBill' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHeaderChange",
+      "source_sha256": "b174cd3097eba3af87cdcab5428bd30541718b75504c0d9bbb23faf17aa63611",
+      "object_sha256": "2f1735559c272347833d7746b2fb10d774d56ab3982073a95ffe3bb1379fab70",
+      "log_sha256": "1fd5feffbd40f0d003dd91d9fcf6cde9b15b984d0cd725c1b3576016e1f14f20",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.changeFive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataImageAllowance",
+      "source_sha256": "40dd97adeb80c080991590602896392e3eb1065a13d6b9beffe4a8a71fbd4a6e",
+      "object_sha256": "85f75a3ef4cac1aa1daaa3e396c83a4082734d0cdf24d1830a865c6e55869ad7",
+      "log_sha256": "60a7280e3e5e8eea4c2f60cfaa206c5b5090a74fc680b83d979912aa338882c9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growsImage' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataNumericFits",
+      "source_sha256": "79dc4381390e105623d042f22ea4cbf307c01561bf415f57eff1ac069839d4df",
+      "object_sha256": "22c138fdb79bfbb8e49e7ae70f1454560017a78ef9e67e2f13f0b4da99949794",
+      "log_sha256": "b305af46d8d1451b0f3241e156ccef241444316420fc717d1b8015c30da75fba",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growScalarBudget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.all_scalars_fit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageWriter",
+      "source_sha256": "6d8de493e401ca04f7cf7c59378addaf19e8d64cb47cb7c2df49c8e4753cbc24",
+      "object_sha256": "d3cebc1fefb0c5ad38288be14042179e635b861db571edfea0158508d397d563",
+      "log_sha256": "852aab3f0eef20505a8a07bac3d1312742c6b9ab75b3b825b79abfe5296f0f3c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_page_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_clock_inputs' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPublishGrowth",
+      "source_sha256": "cd838cb651b43927c3c0ee334dca77b2f491705143b1e17c5384c4871bb883de",
+      "object_sha256": "a14cded3d7b2166568cdb8b459b4ce5b731ee93b9c4e262211f4ca5204bbc3e7",
+      "log_sha256": "78042d91d2258739e23a66c9e5886c82782c5f6f8a00d59474075c13335d38a6",
+      "audit": "'KiwiLean.R412.BitWork.growCharge_publication' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotBudget",
+      "source_sha256": "f62249d36f203a1a65f0753475325c4689e0104d068a6a532a96a60795f56f16",
+      "object_sha256": "2a0441a838f1925cca26c1df2064162e56c69352ad05777df7f8d02dd3afadd2",
+      "log_sha256": "027d93103b0a25be0a44506e9cfdc9331c02c002302cc65521c8b7ba4089a171",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.image_priced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.all_images_priced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalActual",
+      "source_sha256": "fc86970edc2fc7eafe51d0bceea5fc7841e3e4e82da8b0943b08b91c0ec06ed9",
+      "object_sha256": "53f36b8d8a56793671b467b2f341cf7506e80b6640c6f93a75029bed7011b9cb",
+      "log_sha256": "47788c6c717d8a825eca85bd59aa4d270aff0a6c06195bd28bbec4c98d53b0a2",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.ordinal_bucket_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPhysicalNames",
+      "source_sha256": "44b9ea5f30eb895252c51f11326ccce891ba81e8e7666ff1356fd84a05a6da02",
+      "object_sha256": "97c57f0d308a367492baebd6d3f68370417b17d12681ad4c4e0cb61fbfeff5ab",
+      "log_sha256": "f5224034f81cc495dc3ddc8875c9ac24df09c0706e7d0f62bb7e113046de907a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.FinBook.physical_names' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawEnds",
+      "source_sha256": "40596e7d62f48d2bdf185ae0d61aa72932bb963143ae4b4d10743894baccd27d",
+      "object_sha256": "89fd4cdaa70cc3585fe5eb760fe8b36358f2f579aa41561bd595f7b5fae51829",
+      "log_sha256": "d107cccf6f4e349a263451ff1f40b1c5b45b8966bc27721bffeba72de6852683",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawLeft_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawFeed",
+      "source_sha256": "d8a01a4ec24907df17ae1333f30ceb835bcd2e4964085fb6de18466a42c1be2d",
+      "object_sha256": "48aa6d49b5e29be354660008afe6ebb70a93b11b8693de2a36c17e437347a0f8",
+      "log_sha256": "25d8d51bfab025490b8cf85fed30c7c9f1c2e4d0f1ddf1f7f98e9005cf912158",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawFeed_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawRank_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawSite",
+      "source_sha256": "bae5165e27a1f01f02a6afabe35187b29fdc3e390c1e5cee25b43b4ed7f26527",
+      "object_sha256": "4ad918db5749feb94796cb03a7a0c861c7786020ebce150ecbe74d2e62726f1a",
+      "log_sha256": "e7d9aee8dd433285167ff10ac1bfde669a187fb113ae659d14df350597e4a0d1",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawSite_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataExpectedPage",
+      "source_sha256": "725187a20a74bdd3c91f76b930f5d3c8a49001671634f3c491e7bc9c7789aa17",
+      "object_sha256": "c8a80f9ca65bcc4c8230d263eb55ab6d5e5412aacbf9b0515c25d2bdcfc4f2d1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHeaderBinding",
+      "source_sha256": "0c16d498461465ff9a1caed63fb9690007b4d16957aac6fbe68cde1b58bc2e91",
+      "object_sha256": "5cf8f0041e4e1cc2ebace60faa7cf1ba585940e88e546af064c5425ee2c27bc7",
+      "log_sha256": "a5837204faff3acbfe595ba118a0f520cfe5b4c349f75e68685eab9dfdb3bb88",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.preflightHead_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.preflightHead_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataHeaderValues",
+      "source_sha256": "6a850eac338db5f60a04837d543dc925cb18fb2af72b14b88c3bd98478410de9",
+      "object_sha256": "33153c4adb939e21d650021a9c9e0c010503f2e0f33d1fb58f81a06e3f683f2d",
+      "log_sha256": "916fb18fb8f0f4cca0ba337dd0ae79623068c2b09804c29e0d9b7c4c6584320a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.headers_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawHeader_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageFields",
+      "source_sha256": "b2ff35ac361e25465e5fcf19b5c38e0f3ee0543aa2543078f5680854d8daf62e",
+      "object_sha256": "84dcba514c7e82e668325b490a52421a5b95656597946f690d06d29fe06a23f8",
+      "log_sha256": "d0e9b22b0935b6991f4f92e775e99994fbb58d31d501d1961f80cf065657d6a2",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageNumeric",
+      "source_sha256": "346449ad3a46adc8cb7690dd7bd4d2929cf062647ac3550710d4dfb1c3042281",
+      "object_sha256": "52979486b930d3118a2e9ff182152288ef1725558d7045de6fbd0ccaf7e0483c",
+      "log_sha256": "7623474d742551cd9f8cb6d8ed6a2c2296346c685db602f1913f3418f46fb22d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_numeric' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPayload",
+      "source_sha256": "982815fcb02fc077d3d49d6d7e27a764e2183e0bcb32691299f2a894cd76c65c",
+      "object_sha256": "3ab105b669db55ba9be1598be9714d525f1b2bca90e153ced8b9fcfa7271ea7c",
+      "log_sha256": "8c87297515c3e0cb51d2d57af6a29c481de4fcf1a2c76106e31f25f83f46fbaa",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.payloadFor_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.all_payloads_priced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPutOriginal",
+      "source_sha256": "eaf93641b2032c41696d93a568c12f1fef8a0e91b11d588ce43412d4c1e2d3b1",
+      "object_sha256": "2e6591caccdab288c7f867fae26771092b7c992b3ae11c526b45c4e14cd6e10f",
+      "log_sha256": "e7cb334aba9f0a15b302451dbac89d5053b6c7593a5277cbdd6a6fa3ab1aab39",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_original_page' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalPage",
+      "source_sha256": "96ead51f9a0dbc07195cb2a07130b4719793ffcb311ac98339b9e752d2604408",
+      "object_sha256": "0eb949195bbe1cdafa9b78d934592ff603669ec1632bd03eb54be85a6a37d8ae",
+      "log_sha256": "cb3af3acd47fe74f3a128d19fd777974d19ccd70ef571b3fb418d82e175e3727",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.expected_original' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_list_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_plan_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_constant_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOrdinalFees",
+      "source_sha256": "2558f3e5fa765ca80acfae924caea91508ebb5c5cecfa7978668850e29cc8cd9",
+      "object_sha256": "c2a377968bc9b3730b706bf41715abe7055d1bf48f1494c3b56a6f89aedbe5cb",
+      "log_sha256": "8498b066531c66853b0bacc5e156927125b5b307d1b6739e28bceb341b9e1440",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalActiveFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.ordinalPointFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.planPortFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLookupExtent",
+      "source_sha256": "c4523fa2205e390ba1b2fe82a07465ff7d33cd5b97abc175149ecc45ca5ed379",
+      "object_sha256": "baa0b13d2eca055239d8796190d2d3b371bb752ff65abe6782dc81cf1c14cdb9",
+      "log_sha256": "347398232d36dccf1185542c875a4a80df0c1e79d27720f29747998c52f1d593",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.lookupFees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFacePort",
+      "source_sha256": "7908557162d143def1fc870794ec7fb7808acc1b3e7ad0a8fadfa4410958b0c2",
+      "object_sha256": "f00b1e545d0cda031d2c507adebd6d713179a517b7530f7ed37b653acf7cd2b1",
+      "log_sha256": "9da6553c92af33c20f756183539c513cbcb5346279971799bccc9472ca0c94d5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.faceAt_public' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.cast_ruler_name' does not depend on any axioms"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalGate",
+      "source_sha256": "4ee2f5559c039b3ed9eed75a3771c00d90395321ffd53a12d6dcb9744efca0ff",
+      "object_sha256": "9abeefd17500513b73e2709de2b5a785997452b4a6ab2de7d9cc9667df440d0e",
+      "log_sha256": "d15f4c79f124909ee44ce7f9dd638a02cb6474b70c98ec8b879d3301e32d69e0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalGateReads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAxisRows",
+      "source_sha256": "f69c7ca652e8ced5c2323dc75d2471a9cae2ef6a6198a98b00972f6cb966f78e",
+      "object_sha256": "bf6d5e08df5a1e0629b0173415ddffa5a6d9f265e9af647f95ed84363e89b4b3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBlueprint",
+      "source_sha256": "d173d805c4ae5ef84fd161f6eb6b7fa09dc23ab04ed39a4656a22668098d89e9",
+      "object_sha256": "21cebec71c58686bb293bffe39f138ef691f4fbcb51348676084995623c3bbeb",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardExtrema",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "cb6242cb1742177959f7f612f9934a288b36fd0d82a9f2c8ce4248a5b112a640",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardFee",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "c81ad6b18edd7a13802c74b90d197eea921e84d855e44c26418d1a1ef77c26ea",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardGrowth",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "46c113b573a081c51d19041c44ebd1d689d3ae589206f39ba5989a33d4d9559e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardLevels",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "fe8981bb9935726a1dc9b008774155e3d59712ccd824a596404c25206fa165f3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBoardRun",
+      "source_sha256": "0f0a849f7bf7dbebbfa020b639f41d3e28a4129107a64427d7e7fd637644a990",
+      "object_sha256": "f933049c15500631847a49ef14347c30a3440ec6e80a41401f1d7e4674494556",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLabelPorts",
+      "source_sha256": "7fd20b83f3ccf0f203f9add454f4b0f3a91412e83f52474397f1aa020f35c30c",
+      "object_sha256": "54b39ce15c3abc2994c2a0f05e9572a6ed01a6cb0d3f2a2bded8dcd0a0504e75",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLocalParts",
+      "source_sha256": "2afc562ccf4da1f89c8eb79bb61a5f786d9c6bec8135b189a4ae4694f1cf9105",
+      "object_sha256": "d920a3bbc1a008b6fb17e305ad3617ec769e837d4cd77b351465539bdc6ff9ab",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataMasks",
+      "source_sha256": "a3b7dd4b82c5e6a4aa7d0f8ba1d1a7efd0cc76af7775ba26a1f46c287eb543ee",
+      "object_sha256": "13b9b1a4b8d6e89a027fc20aaa3b2b8aacbf0d79f8dbc9dc6583618f374c0827",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPhysicalRails",
+      "source_sha256": "8c8f506625a5c0d87b2c18916cc60106e51e7436d9bd8ddafb46f0e4164b0148",
+      "object_sha256": "9c5540c15eeb08ad8a58b3c572e6af633900f4c3701cec26002fe8496895ed57",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRowBank",
+      "source_sha256": "7fd20b83f3ccf0f203f9add454f4b0f3a91412e83f52474397f1aa020f35c30c",
+      "object_sha256": "a98b3e67ddee6d0e918159c33322bb2c81f1ca0e0db82bcccc4d0212db4a6e6b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataScriptTable",
+      "source_sha256": "d173d805c4ae5ef84fd161f6eb6b7fa09dc23ab04ed39a4656a22668098d89e9",
+      "object_sha256": "f9362438a7f54e89341fe3acc8099e28fee1446e7f7156e3c31d10e1478b028f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotRoute",
+      "source_sha256": "c15bded56ba2135e779c740d31ed3ae5bc53800d62a30bcdf55321b82d47d677",
+      "object_sha256": "8b56b44f0931bbca27550af93729e29b1ecd065527ce5fb3ae27ccedfb180796",
+      "log_sha256": "ca58fef4efe653ef3e000547bfe16538c8f265e1e4522f24b619beb377da0f81",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_board' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClockBoardRead",
+      "source_sha256": "7d66da93c162150345c1d109245b81a2bc4fbd25061e832df67dca7190793ab4",
+      "object_sha256": "3671416d865d6eb6751a83831fd7a803e1ce11677fa45d5283a35d6a30a0760b",
+      "log_sha256": "fcfd54c448f36976d038c1067bf3d18c9d80d2ce8d26bd35f256b468f7483123",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.BoardMeter.liveBoard_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLookupBound",
+      "source_sha256": "7c25450194c18f5c48164557167bc9f81590b900ed8aa8b36db04bd136faac18",
+      "object_sha256": "0d3581aa3af390924cbaf78291e98519fa8c0945278351a6343ddb9a2020c8d3",
+      "log_sha256": "369455775196caf6748e1af40d3d689fd033252984692d27119e1541e3651732",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.lookupFee_grows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_lookup_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataWireSizes",
+      "source_sha256": "60429eabbab2d619e4a92841fa6dfa143843ceef987d93775267bc1e2539ae9a",
+      "object_sha256": "d82eb8fb07e767ae2760e4a320a2df10b628468fe8adbc9d8152acc5c724b210",
+      "log_sha256": "d7d13ced94a8469fa311d32a43cf6541f37e3c535af6241344fc869241d87257",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.metadata_flag_sizes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.metadata_live_sizes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.metadata_static_sizes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.metadata_forest_sizes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPageDims",
+      "source_sha256": "9db97920f6417e8e9318ed7a8900c719ad0a26c8f9faac4e0bcd23be4e525b79",
+      "object_sha256": "8bed793cc82dbd5f7de34b7700844209b7f6c8e88fb5786afa358e6003071680",
+      "log_sha256": "9471883ad3c5c0a69a02277c81f438bdcb9a5c2d030405a7d26a7aa428f5d3d0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.pageDims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedFace_public' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClockPort",
+      "source_sha256": "086d5c62567b15453c24a9e2eb4f27e14674cce98b8d32348cf5229e49cbe99b",
+      "object_sha256": "313d140f29354d252a2363de3d32d9264bd9023b887b36b095aab919b4b87faf",
+      "log_sha256": "5e4ebb54ffc4a0d415daebee4c6a0dbfa53f7ad2703f67a0573e7cd1d71886e0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.pointWire_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.cartAt_public' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTestsGrowth",
+      "source_sha256": "576bf09fdecc1932694b11c32eba6b551f9112e343074ca13341aeab4e02299f",
+      "object_sha256": "b1a1283923a05dc6cbf81e2160f25c26a7c506fcf4c72c84b8fdbd965537e7e4",
+      "log_sha256": "75eb3e6ac90538889aba878877a6ab1a0fbed5e7efe0a61c91ffc08819d8786b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growExpandedBudget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.test_output_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawRail",
+      "source_sha256": "741e5c0c0d201459e5d0bfbb768ac96decf1941dc390655f3d57c32a01d89eb6",
+      "object_sha256": "63ad7d874411445013452fc1d8990ec8bea801463e6d939a2eae779707a0d637",
+      "log_sha256": "56b7a5ce1e73f5f9bf00c6a0c21bd2aa796198172be4f1731ceb2953ac6b238a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawRail_original' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawRight",
+      "source_sha256": "c5f40cd82cc0066537b0d80591d60e29c86b0c6848a6f683eea88cb4217b15ec",
+      "object_sha256": "3ee0399c28cd8f260ff64b1e3965d70ee42c979d9b5cd42f905236124126d6b6",
+      "log_sha256": "1ae215faea304cbd3930d3dca3663d6b5b6e1623403457558772ff39db9d3706",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rightFromSites' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotRail",
+      "source_sha256": "f155bf2ce3abfe6bcaaf18e70915304eb2a0497a55c072ec8a9a880c27ef7f65",
+      "object_sha256": "2177b6ee145f1bd9cfda1c8c50d935053b4dd1174dcfe0f038ac008198ea4d0b",
+      "log_sha256": "1f4bf22f826438791cdd95f511eb90f5d7f4695988a6c6639663dbf972732588",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.snapshot_rail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSnapshotBoard",
+      "source_sha256": "fd62dc5ce1b1ea13be6329cd65efba693c5e2e95ad102e996c633ab9f4ac7449",
+      "object_sha256": "5715f4b13dc1df09c68176c0a4cd02381ad5759cd597228bb87e2a2c5ef410a2",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPublishedCart",
+      "source_sha256": "0ffdc1099099206a169d1b06c42725c3c6d8942d1de1450bf6d9883caf0af1a4",
+      "object_sha256": "268d3004136f1d39fbb7a4649dd904141a9eff5f748d309f608d9380fb7b6a64",
+      "log_sha256": "47824614f82da887083445d7503fe0a4a6ee0e3b7fb1ea8d4b00c3001a93e087",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedCart_public' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSparseGuards",
+      "source_sha256": "a3b7dd4b82c5e6a4aa7d0f8ba1d1a7efd0cc76af7775ba26a1f46c287eb543ee",
+      "object_sha256": "22379402fa98d4771e4ca94525131365c608851df6e3953355977a7e53e000bd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalMeters",
+      "source_sha256": "09af8a534741ae23b0607733cd3b5f1c4aad8fb78e36a27cd833707fedebc84d",
+      "object_sha256": "42d9064def28dd5825e625eb1bbf3a52c7db034d188937e862aeda3195d50d17",
+      "log_sha256": "be685594d37689ba230e8ea95d6a92b3fcb26b62e8de40696aa5d6810ab40db7",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.terminalExtraGrowth' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminalSize_grows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminalTime_grows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalScalars",
+      "source_sha256": "9436340db8cd1e759bb1482103e5a2ea18e865045424a03d04169749a5bde845",
+      "object_sha256": "926e1e7d8671a29f419043aeb2529b972fad117bf2b39a8335504986ebd2c537",
+      "log_sha256": "758f1bd58659846007324073ade24f65f98db4a068b76734444161040854427c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_static_scalars' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalSetup",
+      "source_sha256": "d3152420f5c0cc939af9d121a7c8bf832a0c74244400fae558d65b5525f1b148",
+      "object_sha256": "ce950c14e87ce4b525264195ce6dd323b0d7371944610f1ed3f8327da4d23900",
+      "log_sha256": "04ffb2b1cae84eafbc5954086c1321dc925032410387cb7f897469865d5e9bb3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_slot_size' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_layout_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFaceToll",
+      "source_sha256": "2623bedc0e8b019e2c30af9070eb80e7e2dfc4baec9d9a4d3c2ff3c1bc4ffa41",
+      "object_sha256": "58faf6adc5e10437b199a67764af6ff593b12705d3942e6ed3e93fd212e139c0",
+      "log_sha256": "e84e0d68a021bd62ed72f0883c7cd78951b731d06d06279186cae3e56690a807",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growFaceToll' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFaceColumnTransfer",
+      "source_sha256": "d9bc61de834af75a04564f46f6b72b6c41a2ac6b866da51fd0cbe939e7ce6ec7",
+      "object_sha256": "685fa0eaadba810a0718a3441f3774baa91697624f688ef080423622f11f9924",
+      "log_sha256": "4aa86b95c1d50441b7d3de11ae76b30b0ce47cef1dce707deb4500c1f4e406e4",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.faceColCast' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFaceColumn",
+      "source_sha256": "20a0778637b764542e0fbdce9f27bb29709c2e9ee14d5b43e8472a185ac7bb69",
+      "object_sha256": "1d307046c02918b00af3bcf1e3f188346e689eba3ca727b895a97f63a37a2671",
+      "log_sha256": "2e39c4af7405cbeb520dc8c50378d6da95c7d96168778cd0749e72de3be553c3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.published_column' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFaceBinding",
+      "source_sha256": "c8a24cbc1627bcef36141a1b7c8f90bd3cfbe2a5d34649e1ef4c078a8aa01adf",
+      "object_sha256": "fec01537b4e738f048b49f54fa92c97e6a1d0532bf279739f465a0ab42e1e617",
+      "log_sha256": "5213572dd43157a9b5c32a56b0db9330563892a9d9cbb1387c0fc8489378794e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedFace_public' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.published_column' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedFace_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFaceCapTransfer",
+      "source_sha256": "ded626f77b70ede0c01983f76c5db06aded96e669676aea165dda758690adc12",
+      "object_sha256": "2f202d5060ec2efa3b29df0666e411ca7c2724970c64696295d7abca8346b128",
+      "log_sha256": "c8667473d9527253bca3ac9aa542af0c18a3a7ac4f3b89d2277c61bb99a02676",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.faceAt_caps' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFaceCharges",
+      "source_sha256": "8ed5b5b9e0be8f2f0a60a9bfc850a89f8d907350ba1d6832a9d39afd699c3e0d",
+      "object_sha256": "7febcd193cbbc165d57b2e2df8fc96c9c53c33cc27e26d0155fb2fc8067d2499",
+      "log_sha256": "999c5fbf7229d9efd76c51c30736206c8dfd98722c5c26e2907ba02243a8f661",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growFaceToll' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.faceFlagsFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedFace_charges' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClockColumnTransfer",
+      "source_sha256": "92121dd6f7fe0b2f9ba3d6082c5983b54fd89cb5bd1900caab04191513465753",
+      "object_sha256": "416725740f374ad0ffaa6e393ccd6a10b4ea9cdfa1e3bea3f9684cf726cc7bd4",
+      "log_sha256": "5fb3dea8fbe266d2fb073607d1c788451b36304f1d40d3f0b8370d1c70dbbb2b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.clockColsCast' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPublicClock",
+      "source_sha256": "6cbdabc68facc3d631fe96078586545970104dd11cf651404005f363a6008418",
+      "object_sha256": "1872ef633219f3f1aca8895c5c23839e06df47a62f03c647bae52dd3f5abe4ce",
+      "log_sha256": "60b5b4412fa344aafee63f1aa18ce7c9123fba8ece0fd9eb1edc4789dbba07bb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.published_clock' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.published_clock_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCartTransfer",
+      "source_sha256": "dacdc1b903f25432537caa1d65447baee1dcd9c6b1854b827eee146803d7a878",
+      "object_sha256": "68a38d1a147db4839bdb9d28c7c93ac8c0b9306c914dc77f7c4298c068ec4de5",
+      "log_sha256": "651f4ee34743b1556e6456b3470dabc805d0719fd85890d62707c76b785fbb6f",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.Snapshot.cartAt_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSubmittedDraw",
+      "source_sha256": "f1271d3c55e2918adaf95227975a3345561b0122f824e5868ae33f7edd771fb0",
+      "object_sha256": "c35755db1c7d3821835975c76a835c78333b29bcc476f2c452458c8fa8a0c6a5",
+      "log_sha256": "6a98dbee567a9dab6f1b70da9921383ccd4d6c2296056f7c1120a3750ea602c0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedGrid_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedDraw_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataStoredColumns",
+      "source_sha256": "f648a10fb80f2f69421a97d4282c193cdef68032bc2a8a53f42283640de8ee84",
+      "object_sha256": "48abc99e8a14f7e23ae57511b948878eb66b6041596640032f4b50f649ea81e3",
+      "log_sha256": "b97c0f88f8b7722106834a088b6de7dfe9c344ef51e4784d8c6009beb188c845",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.storedAddress_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRailContract",
+      "source_sha256": "0c343de16cd7bf3d9834a062b17b0c8b1497884d2a5d2e0d932e30ef8a3ae756",
+      "object_sha256": "e9ea8d7e24ff81689de64aa962296278a79ac5b8af90b7590ceb5a845f3d716a",
+      "log_sha256": "2f681e02c9e7992f498580ee7c62b511259c898350e043c2e8372f706507de3b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.RailFields.assemble' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCartRows",
+      "source_sha256": "04a7690c48f38f0965e564f03d8e056cddbff57b323b221fc6b176700ef0f76f",
+      "object_sha256": "db2dfc511350340c01ac2d632347f8c46cd735d73dcb981f9ca4ccee7b82ed44",
+      "log_sha256": "88b40ab0ac877417eccce87f962cf767838a1fac76e916ff2c12b2aea9a41ff1",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedCart_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClockBinding",
+      "source_sha256": "36ada9d39a8ea08d6f369e30232724028541ab31db92cfaebea37d1dfd3ea637",
+      "object_sha256": "7e4f4f876bfa9c22e45bd37b0a0aafe0071e2706da108d67164f8be0bcc60c62",
+      "log_sha256": "0349aca40d6be7753145c1b73f12f15fc3e8e700cbc405c5ef68f2a810480b40",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedCart_public' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedCart_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.publishedCart_topology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataVerifierSlots",
+      "source_sha256": "bf1e4c95d158f444d72f9488baa17767c515e36874a301b08405f8f73cb720d9",
+      "object_sha256": "af8275d0ca8053825519359b27b8a0653677a4dfaa9d497cad8dd3face640ca2",
+      "log_sha256": "c6de24a1805e0af535a45c16040d37feff45abd553b7097333f733cc7d183cc0",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.VerifierBooks.nodeAt_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.VerifierBooks.pieceAt_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.VerifierBooks.endAt_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.VerifierBooks.sourceAt_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pieceAt_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.nodeAt_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.endsAt_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSetupFinish",
+      "source_sha256": "739138a6fb6f0be839967ae51888823a4ec3af9446d4684f242687f939d984cc",
+      "object_sha256": "7bcb3adf2b0c19f23905fda0bd1135707d3d0d3d9e95acd328ad9965437da193",
+      "log_sha256": "3e0463b98a1fa36ce0ac21b6d13cc9fa0438b4bc97d4ee503153059092a83427",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.edgeCellAt_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.gapCellAt_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.setupFinish_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRegisterFinish",
+      "source_sha256": "f5a4cb987eeaa4b19517744a8f41b6703a194f7e44ac348570fdc68e5eef1653",
+      "object_sha256": "cc746dd6e3397fb32ac6ca67f7d99f83a4c2c4aa4cac49aee40279cb8af692ef",
+      "log_sha256": "9062af3f013b62c634143ad6b7ba03517c6d2caa708a5fc0b720aa8f231462b3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.tabByKeys_result' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.measuredFinish_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.measuredFinish_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataEmittedCart",
+      "source_sha256": "44901f26539feba8bb139ad469b95ba3146ea5f4295d241a8485545c2785f219",
+      "object_sha256": "bc44088db2f2b1a0788b31b70f45d89b2b3c520c09421f79ae41c43a0e32e037",
+      "log_sha256": "631730fd147dea60292c42bd4eb0f2b898c9e2dd500dd5eed10cba8b689e28fe",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_cart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_cart_topology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPhysicalFinish",
+      "source_sha256": "30b5e841aa598dfa9e01d1e32258b61926704c9419312331d378e33dbb8d4500",
+      "object_sha256": "22664b0ee272d8210a97a7f609345fd880dc4fe5ed87b863b271b0c6d04c2513",
+      "log_sha256": "6540f820047f19d5db9213ab87cfc70b2d92f27cae7d44e1ba7e2a04fdefaa08",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalEdges' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalGaps' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalNodes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.physicalTurn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataEmittedVerifier",
+      "source_sha256": "433baa5d647a74aad7b5977ffd6216716788770e47b309471f4887546b9224e4",
+      "object_sha256": "cc7d24fdb90caa1c1ee3bdf0ca0eb87b8bb5346146f58342250f8c1c5aef1a49",
+      "log_sha256": "5bdb9107b6092fe903fe8aef6e6136d49fb3128c8bdb41397702ae6cd05b234e",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedVerifier_equal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.prepareGeometry_complete' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.prepareGeometry_setupFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataGeometryBound",
+      "source_sha256": "7199156d20be182f089a02c33097829892505171af7a2d221827fb18348297fd",
+      "object_sha256": "a6bdd2a40de2567535b25e35318c2142cd6b5998f90462f79da035c1317bad6e",
+      "log_sha256": "0b4b794d06a1679bca0e95809edd9e769275c35d548a52b80f1265fae4943c67",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedGeometry_shape' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growGeometry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedGeometry_polynomial_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalHeader",
+      "source_sha256": "6c83a067e25392a7033f9018d89f17eaab51e68f1003b304cc7e6a307ace67c3",
+      "object_sha256": "6e0a5f3b27227051291819d99e002561ad7485706263389df78657fb3f56c4b5",
+      "log_sha256": "1a507a13b867172adf0b0b2fb56b1f81ea95cccf0d70733544329c95bc30b60a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_header_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminal_grid_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalLane",
+      "source_sha256": "78f7ea8ce350267a327dd0a57268b4e4c7a95ffefe69b38b7b15447ae71b997a",
+      "object_sha256": "a9ae8be5600ada2c86491ad3980dd51fd9cf684e4e3b5f62b1ddc74f9b36ca2a",
+      "log_sha256": "3c1d20f26d37fcd9fab138edd762273862243e405fd1811a2a16ee4c2dc3a78b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLaneReads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalInventory",
+      "source_sha256": "db8eaeb2916e4b9239b912056c1f92bf4629efe37586202ac4998e2dda14f391",
+      "object_sha256": "3a1b0fa98749a0ea8aaa67a27737d92fb5a8c0bdbc3744681b939feb5b62cc69",
+      "log_sha256": "08d0559145049a38ae51d15936af46ddb212eb34d5cb067d8e75c39a41b59f21",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.setup_slot_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.setup_dictionary_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.setup_geometry_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.grid_register_fees' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalAllowance",
+      "source_sha256": "5f498ddcb5ed1589b01bf52dc5e1e185c3ffe94ba4c54cb5da914cfa556a47b4",
+      "object_sha256": "1bf11c2c414201703085bc4603e54acd19cddd5002d4bd4047ae0c2d7d6ff708",
+      "log_sha256": "cb4acb03c6b03f59150fdc783e99217a3e19a37d6804e18dcdc47c37f0ad6e40",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.terminalStatic_grows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.all_static_terminal_receipts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataReportGate",
+      "source_sha256": "2412cfadbde5bd83afd317322f81249c1a57955d2d890f5d009f2de3d8cd732d",
+      "object_sha256": "7c16c21f4a53c42759c0b6ecb7f2fb0582e6b8c4e08bef837b5e770bac8fd2f9",
+      "log_sha256": "cf3e4fdd4d138b83f60fc18dfc685502ece4ec4c8a07aca83788bbb36d063132",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalReportGate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataReportLane",
+      "source_sha256": "0e4545d827ed8baa00a37afa4ee67442c3836d3efd78e1b8b7b7a4b126c32030",
+      "object_sha256": "d062939f014ad21a179dfff3af15d5bb3efb933ae472ec681f6a3bbb4d29166c",
+      "log_sha256": "c2230cda54747d027c87333ae26b37dccf7acb82f41b199e9a1f69bad6b15df1",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalReportLane' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPagePhysicsJoin",
+      "source_sha256": "180819a65535ca07aa7e3f7f822e03c49270687d8b50300a47393a885403d1dc",
+      "object_sha256": "355e1612d35ddbf116037abd72830d547ad4f222305a42ab9dee871459d11059",
+      "log_sha256": "e93cc140335fd5756ca27e9c4d91d75e30a655390f18638f8a9cc81276fb5888",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.literalJoinKernel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAwaitGate",
+      "source_sha256": "7cf8c5fd181daf1a3d5380b031c024504aaea3a6f82a9a6427d3c848a73b60b4",
+      "object_sha256": "46f1bf69fee11602da59fd105f4cb314e671f50d2c916ced7c18332420134a9f",
+      "log_sha256": "5b75de77e4428da930eb855f536dc94fb4aa977ff1e26bb687afd2f06b560ff9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.awaitGate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAwaitLane",
+      "source_sha256": "5a945beaa24197b63b3bdf0933d4d6c0746448cfede219d30470d47c5858fe40",
+      "object_sha256": "5e4c9f3e9beb0697c6d734124e09b49baf765a1c0c012a9a5c27fc2c79b5b944",
+      "log_sha256": "1809b53209779144be3246a6e100399db4aa7771d2094e4224597f00ec663476",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.awaitLane' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataShiftAgreement",
+      "source_sha256": "d43e2ba438fd9032b68431502dfa012759e382eb341c8396858b10648cab88ca",
+      "object_sha256": "7c4a8eb64fae7bc16bda8729bbfa019a24ec1cd869f68cc9cd8d584d9c6eca0d",
+      "log_sha256": "cd3e151933c5039fa35dedbe2bbdae858f7700ec7e42ab32ef977cd77851b892",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.genuineSlots' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSubmittedGate",
+      "source_sha256": "a27f123677222e595233294a2ac292d25b840a006c671d71fce1908376719440",
+      "object_sha256": "7e076b1e78b97b47f4ebe1fc58b13e864661397131a7b22aedd8abad938612b6",
+      "log_sha256": "e3f6fa05347aed440645bca8b967a3f25dc35e7fa8298b9b44495b6a3fb16f42",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedGate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSubmittedLane",
+      "source_sha256": "a82d35e33ca1336da5e79e95d938d59bb808d85654ed627725f78134fb22086e",
+      "object_sha256": "e2a0b66310a717aae3c19e9c90c3e45f95cb3f688eed245db62d79a235b3082d",
+      "log_sha256": "18ce1d6f1526124e15d252e8cb03061d54e6d7f9144850d2470278b2e0cd8b3c",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedLane' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSubmittedReports",
+      "source_sha256": "02293913f7ad5cb610f838f5d0eff844695ee355ccc8904a0c729f7df2333e2e",
+      "object_sha256": "85247b5871018833f6cbafba6d9a66c0d617c93c9495bb2388492577bb0bbdf3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualPageJoin",
+      "source_sha256": "1c95fc6c62b60d841fbb6fda908347034d767428804a6d08ff040de3f627fa02",
+      "object_sha256": "0306f1fb88071a88b089cfdfc3c20a5fb9c999a9e5789ccdd9c3edb199d13f00",
+      "log_sha256": "193251218747ba688ae757b96c5c562afbbc272428679d2568bc9c5a76e4aaeb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submittedPageJoin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTerminalView",
+      "source_sha256": "1b383698994bd49b44f2fcf886b88ba5e8bb9d808f007a62d9050ff2fcdc4911",
+      "object_sha256": "6172da70efce8a03e5322cc8ce01a99bc13b38950510472dfe75888eb24fa165",
+      "log_sha256": "487f013080a9fc09a4fe190ce17cc05392bb0c028c70de09eb5c22e118c9b00f",
+      "audit": "'KiwiLean.R412.BitWork.actualTerminalView' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataNamedReport",
+      "source_sha256": "caaff5f9a8020643cb841a79672ec6c8d9781325e6859fc9e244175bc25e99e6",
+      "object_sha256": "819c7705630daffab4d89b7d1d28c7b65e5ec012a15f84f104dad619b6530b5e",
+      "log_sha256": "d48ba02cf5e4d552868b4627831e06333099d71da84599420f6285aaa249c7ae",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.namedReport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataFinishView",
+      "source_sha256": "5b8b3618cccaebeb4655a8051cd3fe2b3282a1a157c538c66dd3da5ed88ab41e",
+      "object_sha256": "c28ce70b67b1d0cd060a3e40c803365dd80143343995930a4d74628280418100",
+      "log_sha256": "c93a9bd876e6624fa2954b0d1241eb4cc4b24102fb690c5f7a759fd7559adfcb",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.measuredPageValue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSenderValue",
+      "source_sha256": "bb26b08518784284550528f1baa990d4434e6fd2b3855b53e2f92fbf1fe7b558",
+      "object_sha256": "3236aede021f27304f57115a47015e3750bf07cc1e0bb5ccff5896c27a2615b8",
+      "log_sha256": "b5b84123f8b93fd62422b7783caff557d2f70f82f089401920674f6796958e19",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.senderOffer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualReceipt",
+      "source_sha256": "47cca07bf5e66a1927091c7f072ef552c6316dfe03415f5167e1b8c08eb87b63",
+      "object_sha256": "fd007beb51693c5ab4801dffe6f729e25a793bafac6de8f9839437ccbfb3295d",
+      "log_sha256": "8ad2b1ebc39850e4856d7caff10628e4607d7132114b3e10253a7dc10cb7bc4a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actualTerminalReceipt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAttemptTransport",
+      "source_sha256": "656362c4d15d4b0db337d54ba6d9e7fb5e4bb4d48feb6a968609f662534afd91",
+      "object_sha256": "3845f571a931427b6a42fe6daa062c94b88d7b4f0418b9003a762e3730ee20d1",
+      "log_sha256": "bfbf2805f88080cd1874ae380a20328ddbf09078da20ff8edb9acad9ef901705",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PageMeta.tryPositive_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeCoinAlign",
+      "source_sha256": "af7bcd18cb69580a76c4e59a7b71b59228adea01eea888b12a9bea3626859a85",
+      "object_sha256": "7e48b6ffee08bca1fc4c4a117c74a9a872778f2d8f2ab913814ccbdd454cccc6",
+      "log_sha256": "f7d7ad918757846e0cd01ac7646774b2a08436618199d1f6e14776e23833a4d7",
+      "audit": "'KiwiLean.R412.BitWork.alignBits' depends on axioms: [Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPaidLottery",
+      "source_sha256": "a328e083bb7db92aa8b8af889a09a54c29251745d3b1449d2e0f425ac02e028e",
+      "object_sha256": "e9ae15998ee48f46bbda648292de1b532fc63d20c946aa103b4d5fa34bd9b513",
+      "log_sha256": "7f5153063c3df511fcc9e1e0c3d9b724d088e500ffc812d73d3e3297bf638861",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCodeAttempt",
+      "source_sha256": "d662f39e8a51c38bb7f72d36b6e3a3d8beb37ed8b2da3da3fe89c9b52fe775e6",
+      "object_sha256": "bb5214068cdf5fe992021d82d5eb55c7d9d53d318a5ded80bad829dc69ef8068",
+      "log_sha256": "5824cae33f8a7b94bae55a777a491099fccd90317bd5522e03d6bd057e04e904",
+      "audit": "'KiwiLean.R412.BitWork.namedAttempt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataReplayAtCode",
+      "source_sha256": "6abbdc8b35143c31394dd9cee29db6eb6e00c1f1d4004fda5cab1c01a34bc7d2",
+      "object_sha256": "494ff3463ffddafa7d52d2263a3c7a6bcc53ae705279a415591d57367e93f5a0",
+      "log_sha256": "2027fa6e0557e19e6f7f6026f6922477595b34cd8125547da4a7ba7babff387d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.replayAtCode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataAttemptPublic",
+      "source_sha256": "a40678bc9fa9a13aaf1042d4f9e7eddde7543c838233d222503c0056687f9002",
+      "object_sha256": "c909f74f358e347b03affdc2e66acd36ddf1e35c9717074c2f18a7a06349d994",
+      "log_sha256": "fc09664044519f09ad249c9d648ea665f32bf4a8f4682623c95a47951dcf2fb5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.try_expected_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataActualReceiptsAll",
+      "source_sha256": "e768c16f37e8884557b21750f2bce2529e5b72d84b1469e4e3364dfcd80cbbf8",
+      "object_sha256": "38ea444d1d1b482632033d18efe3cbc06fb55e1ab15c31d5253c94daf1e21ae3",
+      "log_sha256": "f49e74f3828d7dcf6a9828ebf447d8e164c021bb8bb731876c9ae829ed4ec89d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.suppliedReceipts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClaimsFromRun",
+      "source_sha256": "4dd50804688827424d3c182ec70253c654bb65745740f5eb695c94f3d32d3ac7",
+      "object_sha256": "18fb92251d995a788533def4467bb10d5ed07865b5f845654ea4cb45e28adc45",
+      "log_sha256": "01b839b4c52057b949be5929cdb77128ee9b5037f2ba3d7a1811b5c387d427e3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.pageClaims_of_pointwise' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCaseLawTypes",
+      "source_sha256": "a67fbf7e8cd8274aea19642e296951d2828ac499d353bb6ca80cc107ed580ce5",
+      "object_sha256": "da995d51b4b00fd9108307bf3e1d388d8fec66ed0f3f416ad89e08437a1ebf3f",
+      "log_sha256": "b03693d0b52e5d2b57f622339122018925211bafa896dd8da4984e5ff09b4afa",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.CaseLaws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.lawQuery' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataClaimsOnPage",
+      "source_sha256": "fad68da1340efb5556603b115257a04f02cf08d7bfa519713642ef76981d2b35",
+      "object_sha256": "9c31bee413ed433033bd4c748e5775422182c96bcbe548b9819b6c39f514bfa0",
+      "log_sha256": "04966d0471c8fe3133ee8d6ac0ea104b3650d5d253d2baecd59a84c3a24774e8",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLawProgram",
+      "source_sha256": "4f1e264d383195cffb0c7df2e4403dc8f18fc404c515638ce4d5b5e76b5a5303",
+      "object_sha256": "8cecfbe6368f7da3007f1e91b161b4cc37d5eb9052748e8018770eb261edd5f4",
+      "log_sha256": "2a34ea483dad0724852a0c57b5f009106a6001da7f0a6bfec0cfe5ad0b3679e4",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.lawProgram' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLawQueryBuild",
+      "source_sha256": "ad405fc9115702e83dbbc0a694a8edd3f4d948995d5eb4bbfba456d39101d0b7",
+      "object_sha256": "6fcd644c4a921b9e46ee27d019ab665914e639fa0dfa460ad2dd30b0949c2851",
+      "log_sha256": "24959ccc8337d2b8e02418d18b58ab3c8c8c447f5ba9feaf09aece4c93390c44",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.lawQuery_build' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLawOnRecord",
+      "source_sha256": "0930a5ff527fd87fdfe02ffdca6c51cb61872072e5d82ec0a197a245c9b4468d",
+      "object_sha256": "7970f36584fdcf046a0a220f0dc38b965cdd05aa63c2724a7bb46dfe2db7072e",
+      "log_sha256": "e4396bdd130059f75234fabce1e39f12c6a85f121e52d3fd442ca6642f75124d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.lawQuery_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLawOnDeck",
+      "source_sha256": "900fbfc7c3802eebdecd633ae8519a6553615d4c2f3241019c48e85e4c5f46c8",
+      "object_sha256": "65891cb6f919e85e4ed630afcb6135d35599a590a3dece11907fcbcb624e958f",
+      "log_sha256": "b9322c04ca3431e2fe304fc18adc54cffc4eb5aa3a7ea71884d29e3105039813",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.originalClaims_of_cases' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeExpectedAttempt",
+      "source_sha256": "8a8bc0884e5489ee1bcd5ecbdf4808bfbbef4453f312bd33f11bb26d221f45fa",
+      "object_sha256": "9e389e267a0218904f08a0d239e29d6d0059d7e9710edf4c031817c35c32ad34",
+      "log_sha256": "fc09664044519f09ad249c9d648ea665f32bf4a8f4682623c95a47951dcf2fb5",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.try_expected_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLotteryCast",
+      "source_sha256": "758ab78e85b2b680faa59cf59f7da37d9e32790247817fd13fd4002bb103c86b",
+      "object_sha256": "1fd75fb557e901a19e689037d0e015fa4fbef9dac9ee181eb0414d2c6a64dabf",
+      "log_sha256": "4c437a9139b38d6a5ff5fc2993efacaf499771b5bf23d2b53f67c524271011ca",
+      "audit": "'KiwiLean.R412.BitWork.play_align_roll' depends on axioms: [Quot.sound]\n'KiwiLean.R412.BitWork.play_align' depends on axioms: [Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLotteryEvaluation",
+      "source_sha256": "c5a55a2e0c1b1d7de932a7e2ab1a001d66dca94fe5e42188fc9602397fbb52fb",
+      "object_sha256": "41532152e8b571d7d466b0329efc3486c99478858a50009959426a3297afc149",
+      "log_sha256": "d7bc5192be2d2336a31a36ed7e4a80b0ae7b9cbbd20954196cbebc89ef4b89bf",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLotteryTransport",
+      "source_sha256": "9cd1ceeae0c275c6ee2ac821f46c271e2f719b71212cc451c4ed224dfbfb8099",
+      "object_sha256": "a9e0311ebd7fa20cd522b46e11ab709707dc82267cbf9a71897cb3eb79c02ac9",
+      "log_sha256": "2f92b705f4b89b61bf651b0775ac2e6b71d6c7f82d1e02a12f2f1cd789858789",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.paidLottery_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSavedRoll",
+      "source_sha256": "618072e919ac96cf3b94635ac02e5260701ceb0b1ab6204f787b544af5f27a2d",
+      "object_sha256": "48c6402036ab7290901730cc33c159f59b10b6c0a8f32e54cc2ae96dafdebade",
+      "log_sha256": "81650b1732b687eb035766324e2b7db435b60bd4882ae9b19ba6db9ce4433fb6",
+      "audit": "'KiwiLean.R412.BitWork.play_saved_roll' depends on axioms: [Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataProgramLottery",
+      "source_sha256": "7aea742430d53938e95379dc7c85149ea5175908e32eaad5be56b777b680beb4",
+      "object_sha256": "c8f20347443b7d40ccfb0fc4ee424a4e47afb0e335fa1f227b5727a2c5bf8f04",
+      "log_sha256": "2dd91a268cf7992f294e6aa7e81ec0b591058a12aa7ad2e30cf39c1e8f42031d",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.page_signed_roll' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.claims_from_original_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCountedCases",
+      "source_sha256": "ecc6f8f16fe160d3efd9e623009d8f3f76746f21b9c68288308e8937a4cb2336",
+      "object_sha256": "b2a3a4bf271ff02134a3ca6707ff25f8fbe66522caf18ab98de34edee4ef82cf",
+      "log_sha256": "0f1961cbb92fa1535660e05c1b46c0c9feae6cdf68ecaecc30d7684e545e542a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.original_counted_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataProofApplication",
+      "source_sha256": "4667b2c17043aaf13d9ad18746a7386fd5db71056b7cd849d2e5cf2e6800d5ee",
+      "object_sha256": "72443ae9275462dc3c3562dbdac9b3056781c55b6d95465d02aaf77b1dce579c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": ""
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeChosenTables",
+      "source_sha256": "4b4c17b07801b9bc84c6369f3e98cd42d2865581dffccc926085faae20ee95ef",
+      "object_sha256": "e93abe5da6ea63f91badaa836a83a2bfdaae77748bb3fbeae6cb71ef2a787584",
+      "log_sha256": "4e32746bd95eed0db15b6ed0cfa14301b3ab8c4d39e3f239c91b9142dc2016ec",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_table_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.BitWork.from_source_topology' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalTopology",
+      "source_sha256": "5d32bfac78b3297bb58d85d53c79445344c360dcc9b43aa832ac15437763d7ab",
+      "object_sha256": "0ae1fe31e4dbbf506bf3c2ada9e3c9cff0ff2299d0ef96cd5edff28cb38d6905",
+      "log_sha256": "261b08a6a6f5703804468b9d7f4777e33fa8eee0075b571d2112ccfb6bb20e5b",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalTopology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeFeeOnPage",
+      "source_sha256": "4ed9a135c397a6aaba10f58f5f3da763e31569ee203c7ccf25c99ef69dbe5097",
+      "object_sha256": "7e8a4531954d28ba8f1ed68b71d7c4cf015257f2cc4a48171d14b664878bb418",
+      "log_sha256": "70902d7abe1fa4319187ce2475d63fffc8c74fc8592521e2cb4cfb5b5a888405",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.feeQuery_transfer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeFeeQueryTransfer",
+      "source_sha256": "faf0d589bb4623ffeb77a10c9d52e819c2a76b59a1f0512dc39c90cf5c1552d0",
+      "object_sha256": "13dfeb0306b60a56fc4fd790ba4b6100211714b28aa659fedd0b46245ab4283f",
+      "log_sha256": "a26fac037adaeaea0a413622008a10a5a75be4aca43643c0c651a5219d2ed5ae",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.feeQuery_at_case' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRollReadback",
+      "source_sha256": "6476ff125ea31737ae637c8bb6836558335aae9da60a55b7766768c16d0e8c64",
+      "object_sha256": "9bfa49f603e94d3cf1381ef3165ba06ea129a9632a341a35358524445c4d8582",
+      "log_sha256": "45cdb33e4cc1255aa303e5f87d451798032ba4e20dafa55cb816b301b46fc592",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollLists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRollCongr",
+      "source_sha256": "991e8afe602a45f99e89156e6415498ddf76f6b23326e7ff129fa0b5b17a9a45",
+      "object_sha256": "3bf6dd13aa9f82ffc6578a2f5d883af43019df001a87b90559ef22bb816a98e6",
+      "log_sha256": "087a0743d30142210d7ed5cbf0d672b301ba8980a8a5a2473f32bc32d312c270",
+      "audit": "'KiwiLean.R412.BitWork.codeView_roll_congr' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalRoll",
+      "source_sha256": "3c62cd999ca153588060166d1803b0b9df0ca9bfa363e180b385d234f8bbb8f2",
+      "object_sha256": "0c4cf98ed40381bd2eb2415048490151d7c578006a49034352b3677dd2490102",
+      "log_sha256": "6a65288a8bd16ed581619f87388a345cd181cf7d67de82fa919f1cba3d719cdd",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalRollCodeView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLPProjection",
+      "source_sha256": "8232f8fefe7c6789d1f5073f77c073f7df460dba39694a7cc9eac629c7f6783a",
+      "object_sha256": "c3d24539448ba81b89201024aeb054b208efef157131490c4ded0dc7655a493a",
+      "log_sha256": "39082ac6e577f715d97bc213f09b632c20c8bfcaf6cde2b3fd0e5a5d99783bd9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_problem_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_order_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.source_bits_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataLPFactsCore",
+      "source_sha256": "daf1ce6b8138383f94edb5fa6e8f37abd5dac538c10fe214cc496ca6137f902a",
+      "object_sha256": "fe1b38daa28ef287afdaecb801120c5df2a8e883e76eb884770245674daeeec3",
+      "log_sha256": "369b993ceb69addc6d0ce42daa23182aa35661a5a4f734f97a4c9d8e0f7dd3be",
+      "audit": "'KiwiLean.R412.BitWork.OriginalLPFacts.from_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.original_view_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalLPFacts",
+      "source_sha256": "26b3336d5c9bbc773328bbdb9c93e17d94b8e48eae5880b59a3dbd1c920addcb",
+      "object_sha256": "bb8771207969c9bbb519b09879064e5219ab65f5c0f9373f5cf8bc358a38b7f4",
+      "log_sha256": "c468cb143dd60a1f094df6fb7915ec3e4ed9388216c119f24dbd1bb670cde1e3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLPFacts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalLPView",
+      "source_sha256": "283ae38d4863d4cbe9117495d77c982bbf7ea49016ddbd184fb7946fc3c12417",
+      "object_sha256": "c12af1d2d95c3c48c0baed29510938c2f645b77cd4866168db3d5c72daf59b7d",
+      "log_sha256": "a85969b75fa9f1c0502f9a478429112d9c373e5766dbe46694abf619ece3f3ef",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalLPView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataRawSubmitLaw",
+      "source_sha256": "b37428fbada6cb5938c44c62f9597c9c7da3e7fa10bd80ba49205751bb92552d",
+      "object_sha256": "e51fb3bf537b9daca99b9dc0a172822109d1988119d921ba7c4c31c0da52cb26",
+      "log_sha256": "ea917f84afc379b87fa088d9cb4e491d0dd59eff359bdb75404f2737b70db3c7",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submitted_from_raw_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCaseFromLaunch",
+      "source_sha256": "6651a35056eccf1d012374239eb862d54ce224bb0630f1e703d17ae3141c0365",
+      "object_sha256": "2c63d03690213951847e5d38eb6e5e7e5a9d58bcae1ff2d99b98ec3e96c79b50",
+      "log_sha256": "ebb18750051113c7c4825c97c6f41642a80aa679faecf83cb163dfb0041341c3",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.caseLaws_from_raw_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataObservedPair",
+      "source_sha256": "eb6164e7ec70125d354e23534c6965fdd9476d7f98defa1c6ac5ab8e6bb0ae94",
+      "object_sha256": "4af6f9a99355e881607d802d57a10712b7e3c6113e8ac374ca9c8c4957a1bbc2",
+      "log_sha256": "1b91992075a50be6f6efcf1b0aadca701d2fef1485068c2e5fa5342e286393e1",
+      "audit": "'KiwiLean.R412.BitWork.ObservedPair.from_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.ObservedPair.through' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataObservedFirst",
+      "source_sha256": "26a8795a7beb41d04aa5cc12f09d91437de021e16b84111608306c653da23f8f",
+      "object_sha256": "97d887b5b95767b15e0196296773f532c6d17b63fdf64979079057075e949e2a",
+      "log_sha256": "cc96d70a53e2cf81b122cd513ea7a58773230b402a4a2c56fcdc053bdc4744ec",
+      "audit": "'KiwiLean.R412.BitWork.offered_pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataTryObservation",
+      "source_sha256": "56a95f27e427adb15c7f009113ab7d78ee8780ad53618f212d56ba2ea03affc2",
+      "object_sha256": "686e1a1da9a565e9e728ac7eac4a9b6f890fb5c02318c0dc8b1de5c9e5674fd8",
+      "log_sha256": "6eb63015dc48fea56faa91563755602e095f6164db8d131c3f49b20222e3a58a",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalTryObservation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalNamedAttempt",
+      "source_sha256": "dd9cdbf6c670ea3d85e420e5c42e8068912632337ece642eca8305d1b0ea87cd",
+      "object_sha256": "192d7c38589790007774ef0f96c2ac7cd3fb69f903a9043889ca8f4a9c6f47e6",
+      "log_sha256": "d9cf047245b1edb86388f24b2ae82c0123333ed1d9e36d0fe6ecd52335301df9",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalNamedPair' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataPhysicalPairObserved",
+      "source_sha256": "56fa668ba1f13e1c2b68390df9075e4390ac3895451158f844da9c8904e917f8",
+      "object_sha256": "98a09a8dca1482e8c0279a60bbac489826e427c7b4c7921882f84e5135a2f588",
+      "log_sha256": "b1f1e1e190445dd6a524c22c8e69add68eadf64146ca9d24fc41cdcb6562e423",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalTryPair' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataOriginalTryView",
+      "source_sha256": "d7c044d5b2e393d778c7091f54d0a440836bf4d9c6644c3c71d2937b4c9a14b4",
+      "object_sha256": "89df328d4844e1c5f1257241c19bccf9c0d3d9221d76397d4ecfb2bd16be46de",
+      "log_sha256": "b0ad10defb7b8e40600be6e06bd847f109dfe1a6fbb32a28001370da2da0cc82",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originalTryView' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataCaseLawFinish",
+      "source_sha256": "34aac5d3d831a12540f0cb151a5a42b2664caf634ac606aca3783bed462adb68",
+      "object_sha256": "02a72b325e28ebf2c76f6615835a830a4d8e882fb35f6fbbb1e8132c072952fe",
+      "log_sha256": "95088939bb622f86411f000674fa138dd774a21624176c576ba9959cd0b7fbaa",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.caseLaws_of_receipts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataBarePageLaws",
+      "source_sha256": "6e02f60a367767fecf233fbe06b989001d48f579f8e1dececc1e55540c9ffd7e",
+      "object_sha256": "258453765e7dc5a2f4239f40f07a04177a0c149857b48fdb1c214d468e810d8f",
+      "log_sha256": "9e62e38d2e0ed1828ae7071b1e7fe8349af2446163555df2921ac7279892de92",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bare_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_printed_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeBarePageLaws",
+      "source_sha256": "0e207a69de8ee48bb5564b8936e5215ecf9e4e3fc575e0d5fdd395f23cae32ba",
+      "object_sha256": "90f0380982b18e94b1cde683b52320b7648ee7fc6170fa7b2255a16bd2e60f38",
+      "log_sha256": "9e62e38d2e0ed1828ae7071b1e7fe8349af2446163555df2921ac7279892de92",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bare_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.all_printed_page_claims' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataSubmittedControl",
+      "source_sha256": "45366f38f12c2bfe747f0fd89bccdb45973b9e704758ce9c9e38196a1b8902b0",
+      "object_sha256": "643a58b2215c9cbf0e3e98911058bb200de2c91e40fe55a7a9ac533fbf3e8047",
+      "log_sha256": "d7df7331df7b2fc50cdc71145ecad890c25c9996eb36afcd62d589f411c01105",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.submitted_control' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchTapeExpectedLottery",
+      "source_sha256": "9cbac491ca4ae53e91a12bd713798d7550701101ff1df866835c1421486f6d13",
+      "object_sha256": "fe3ed11b460bb14a9a9b8544c43f7deb5b4e7e42d26af2ca3e523933c9cca3f6",
+      "log_sha256": "94dec7c4a6ef77d210515a482074d9006fd39f08d3a3c3c3f1faaee4b4b3c481",
+      "audit": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.pointwise_winner' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.actual_pointwise_winner' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R412/SearchMetadataStreamHalts",
+      "source_sha256": "8b0ca828acaf0addd820bd81541bf3d97522ea64c5d2a55158078f3b8734b752",
+      "object_sha256": "ba321066b7ee3ad407513f9da10111f7c3b486371f18f9d365ce3b637e108fb0",
+      "log_sha256": "3d95810b034d65d9d6dc0723b215eb3c557ae827cb014896338f65eebc13fced",
+      "audit": "'KiwiLean.R412.PrivateGrid.packet_prefix_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.PrivateGrid.packet_prefix_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.PrivateGrid.ae_exit_of_counted_tails' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

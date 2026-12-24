@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.MarkedSoftCapAudit",
+  "scope": "Native independent standard-axiom audit of fixed soft capped stationary marks.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedSoftCapAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkedSoftCapProxy": "806bd02416a115ad02a51c582336731f688c83481684eb0672e195590d7656cd"
+  },
+  "source_sha256": "e5cb37af49d33eb7fb8a3393e275461604b71dc2a4f53c5acebb6d2cd79f2776",
+  "object_sha256": "9cc02bda0a2a7090e31f9c363bd9e3520bfb621364cecd7eca77010660082cf6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedSoftCapAudit\te5cb37af49d33eb7fb8a3393e275461604b71dc2a4f53c5acebb6d2cd79f2776\t9cc02bda0a2a7090e31f9c363bd9e3520bfb621364cecd7eca77010660082cf6\t3.326",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_marked_soft_proxies",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

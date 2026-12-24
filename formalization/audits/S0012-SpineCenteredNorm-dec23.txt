@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 857fdd786648275bf02a7db7605050aacdd5e41cf17c4e269260ebeab9994938
+object SHA256 3c7f967e5b87cb84ae4f9d71905ee6b80a166c992aa31dfa32cd74c2d6655491
+'KiwiLean.S0012.bounded_centered_spine_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

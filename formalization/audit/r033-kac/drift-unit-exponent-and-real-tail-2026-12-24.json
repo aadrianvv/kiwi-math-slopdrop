@@ -1,0 +1,65 @@
+{
+  "base": "2010bfc7a846f4052b44fde922c6c0f3cbf486db",
+  "scope": "Any iid integrable real coefficients of positive mean have positive probability of strict positivity of all Kac truncations on all of [0,1] simultaneously; the independent prefix/tail product and Abel summation account for atoms. The centered Gaussian whole-line bound implies the one-sided 4b exponent for any actual stationary sech rate b (no numerical value assumed). Real midpoint tail bounds hold for arbitrary integrable coefficients, including both reciprocal signs. No full sharp equivalent or row badge.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PositiveDriftUnit",
+      "sha256": "7d9d9382ff80096807ec7ea342fdaa5a144f910f749390c8896467bdb7ad1242",
+      "strict_native_exit": 0,
+      "olean_sha256": "bed97ca45b5f643d2a6ee9283f82870c3cdba803c18e3956d7d9413749ea3959",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PositiveDrift": "606a8e1f23a64c3c4202b1b629c6e4cab8d409878f3a8c4b5ec7f4e09a01f3ae"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_reindexed_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.positive_drift_unit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FourWindowExponent",
+      "sha256": "0a9c4a7a9594b49eec35c1378e952c14ebacf1493b5db147372e22ad56c99dd3",
+      "strict_native_exit": 0,
+      "olean_sha256": "bfa703b81823b704e022b1e49a7b23f0e77fa31ea532315a41eeb68010b8ab88",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.four_power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianExponentTransfer",
+      "sha256": "06c53e97dba89df3ccc006f764ab352574085e5b101e6cd2e8ab20b2c380f60c",
+      "strict_native_exit": 0,
+      "olean_sha256": "e5772021b99192ab5b47759893e43b097bad80a404a2019308e6a90845b717d3",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianGlobalLower": "2b8c6d70105ccd16b2d92e134af68f5f78365ee69ccb827cc67f63f1ab875252",
+        "KiwiLean.R033.FourWindowExponent": "bfa703b81823b704e022b1e49a7b23f0e77fa31ea532315a41eeb68010b8ab88",
+        "KiwiLean.P4b.PersistenceRate": "1a50508fd05431a5250784ce2db6e15f058ffaeab7617ba59fbfa1378cf773c9"
+      },
+      "axioms_output": "'KiwiLean.R033.gaussian_avoidance_lower_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DriftBarrier",
+      "sha256": "f7b028fc0fc8761ba8678b336dae4c57d7a40adab616b0ea87deea602c45b5ad",
+      "strict_native_exit": 0,
+      "olean_sha256": "9c5d36b2ef1d21f27c71d5c3566ea169af20010b077578c422065dfc10b6abb4",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianSignMass": "bacfed5278b835dfed2847971507ba4d965cb3923c816ee9b36195a5630baf2f",
+        "KiwiLean.R033.KacChartGeometry": "748ead3f11fadda8d8293b203f92ec659bb159ca85f6bb615b67c6652685b53f"
+      },
+      "axioms_output": "'KiwiLean.R033.barrierMass_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.barrierMass_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BulkTail",
+      "sha256": "8a2c4d4c84917aa896f4fb04e0de54b58402ae385a7e718b5141cc0c9ea17ef8",
+      "strict_native_exit": 0,
+      "olean_sha256": "63180f99e430db524303e62ddc3402fc01e3b1339da8d2675e4e8ab530a94573",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianTransforms": "718a1613d9ab443c037b4b1396646d2fcd9bd53b9524c9d74bac03f822ace99f"
+      },
+      "axioms_output": "'KiwiLean.R033.pairTail_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.pairTail_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

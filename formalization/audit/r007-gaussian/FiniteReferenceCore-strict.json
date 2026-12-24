@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.FiniteReferenceCore",
+  "scope": "Define the genuine unconditional dense-monitor positive finite white-noise prefactor. The transitive axiom audit was performed in its separate one-import audit module to stay within the compiler memory cap.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferenceCore.lean",
+  "source_sha256": "706f32218de8440574f7972186549308a70c139ab3d2377aa68322cee1f7f438",
+  "object_sha256": "945ba3f14547d6c76500cd253ad02577b23eff636d97550ca2c1a16d911538ab",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.StationaryWhiteBoxes": "106f6eada9a2ab1bee1a50b71e13be2fbe103dc56a8885cce373d061ab833b65",
+    "KiwiLean.R007.FiniteReferenceComposition": "bc9972d30bd060ecc4a3ea23050716a53385d914597bb4a850d17afde4e562eb"
+  },
+  "receipt_line": "KiwiLean.R007.FiniteReferenceCore\t706f32218de8440574f7972186549308a70c139ab3d2377aa68322cee1f7f438\t945ba3f14547d6c76500cd253ad02577b23eff636d97550ca2c1a16d911538ab\t3.016",
+  "axiom_audit_module": "KiwiLean.R007.FiniteReferenceScalar",
+  "axiom_audit_object_sha256": "487d1b64b079c8b48a32825b27d562cb713c0b6085d96c29ce3a7c1b4710c5b2",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_reference_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

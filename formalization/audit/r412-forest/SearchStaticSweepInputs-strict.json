@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSweepInputs",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSweepInputs.lean",
+  "source_sha256": "5a17d2a4755bd927660eede39c70a367707ce6d80aea6eb44a1ca1c74af31214",
+  "object_sha256": "5792bd798afbe2bc961557a0d9c2df1c7c86ed14d50558d728f9ab03bf43e10b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSweepInputs\t5a17d2a4755bd927660eede39c70a367707ce6d80aea6eb44a1ca1c74af31214\t5792bd798afbe2bc961557a0d9c2df1c7c86ed14d50558d728f9ab03bf43e10b\t2.814",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.sweepSource_size",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_sweep_source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.sweep_code",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.sweepSource_size' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.put_sweep_source' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.sweep_code' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,12 @@
+--- a/TauCeti/RepresentationTheory/Induction/Projection.lean
++++ b/TauCeti/RepresentationTheory/Induction/Projection.lean
+@@ -297,8 +297,7 @@
+   have key := Rep.coinvariantsTensorIndHom_mk_tmul_indVMk φ (1 : H) x y
+   simp only [Functor.postcompose₂_obj_obj_obj_obj, curriedTensor_obj_obj,
+     Rep.coinvariantsFunctor_obj_carrier, Rep.tensor_V, Rep.tensor_ρ, Rep.res_obj_ρ,
+-    LinearMap.coe_comp, Function.comp_apply, mk_apply, LinearMap.compr₂_apply, map_one,
+-    one_apply_eq_self] at key
++    LinearMap.coe_comp, Function.comp_apply, mk_apply, LinearMap.compr₂_apply, map_one] at key
+   refine Eq.trans ?_ key
+   refine congrArg (Rep.coinvariantsTensorIndHom φ X Y).hom ?_
+   refine Eq.trans (congrArg (Coinvariants.mk _) (indProjection_hom_hom_apply φ X Y h x y)) ?_

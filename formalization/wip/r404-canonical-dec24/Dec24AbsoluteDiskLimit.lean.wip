@@ -1,0 +1,14 @@
+import KiwiLean.R404.Dec24DiskLimitFromRank16
+import KiwiLean.R398.SharpOneArm
+
+/-! Optional target linking the already-complete rank-16 theorem. -/
+namespace KiwiLean.R404.Triangular
+open Filter KiwiLean.R398.Arm
+open scoped Topology
+
+theorem absolute_disk_limit :
+    ∃ d : ℝ, 0<d ∧ Tendsto (fun r : ℝ => r^armExponent*diskProb r) atTop (𝓝 d) :=
+  disk_limit_of_rank16_prefix KiwiLean.R398.sharpOneArm
+
+#print axioms absolute_disk_limit
+end KiwiLean.R404.Triangular

@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.PositionTentNodal",
+  "scope": "On the whole line every actual finite nodal tent record has exactly two active adjacent coefficients and an explicit uniform interpolation defect.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PositionTentNodal.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PositionTentWeights": "2e31e8ce2f646fedc44f59981c00753232bd4495b338833cefe628d1433b5a55"
+  },
+  "source_sha256": "8fb32cbadc42383e14901a4b7251ff9cdbb5b5ff87db3514a68da3674fe52fbd",
+  "object_sha256": "6f8f1c5b10afd128c6656d003bc9b9a8478c6ce26ec193e3b7723672a878e150",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PositionTentNodal\t8fb32cbadc42383e14901a4b7251ff9cdbb5b5ff87db3514a68da3674fe52fbd\t6f8f1c5b10afd128c6656d003bc9b9a8478c6ce26ec193e3b7723672a878e150\t3.721",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.nodal_bracket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.nodal_uniform_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

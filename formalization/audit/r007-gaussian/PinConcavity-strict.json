@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.PinConcavity",
+  "scope": "Finite and countably monitored orthant probabilities are log-concave in an affine wall parameter for every centered, possibly singular jointly Gaussian field. Exact finite-dimensional factors, Gaussian Prekopa, and passage to the countable grid are proved.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinConcavity.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4b.OrthantEnergy": "21bfb555dafb1f9cb59be1979a1cc93f4c1f820e52446a3c2796b2bf54985b64",
+    "KiwiLean.P4b.GaussianGrid": "96bb1530199b4f15954b8392a767312d14e1d58388e60303adf02031a933fb54"
+  },
+  "source_sha256": "eb538dd38925760e2900143726f339a1b7cb4e7c41d292ca082355f937f75cb8",
+  "object_sha256": "80675cdd39f11ea8f73e2618636d9db0a447b37cbccf824476fda223154b6940",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinConcavity\teb538dd38925760e2900143726f339a1b7cb4e7c41d292ca082355f937f75cb8\t80675cdd39f11ea8f73e2618636d9db0a447b37cbccf824476fda223154b6940\t2.819",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.countable_gaussian_pl",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

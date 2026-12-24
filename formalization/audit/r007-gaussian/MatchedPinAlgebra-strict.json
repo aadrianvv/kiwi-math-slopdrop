@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.MatchedPinAlgebra",
+  "scope": "Matching the actual positive exterior-box limits to the finite white-noise survival law and taking their positive quotient.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MatchedPinAlgebra.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FinitePinTransfer": "934301a2f477e15fb3f4967f0942718f0142f00b5341311393332003faccb535"
+  },
+  "source_sha256": "caaf31c0b29e8bcfaae41fcb804ea864483051651d5e7fcd0bf730be7d32d073",
+  "object_sha256": "24bbff24f248950e345a215e3374c6c832f2b9450a14b482f6ce524370db3607",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MatchedPinAlgebra\tcaaf31c0b29e8bcfaae41fcb804ea864483051651d5e7fcd0bf730be7d32d073\t24bbff24f248950e345a215e3374c6c832f2b9450a14b482f6ce524370db3607\t3.776",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_ratio_of_pin_limits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

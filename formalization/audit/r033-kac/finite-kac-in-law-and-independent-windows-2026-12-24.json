@@ -1,0 +1,58 @@
+{
+  "base": "3e890dc978a9051a2376e6a062c7252071abaa52",
+  "scope": "Actual full iid product law for finite Kac compact contact (Sperner rate), native additive Gaussian-window recreation, centered-polynomial test to one-sided CDF conversion and deterministic fourth-moment maximal inequality. No full sharp asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.ActualKacSmallEnd",
+      "sha256": "3f9b2e661b6c2120725bb91a1aca856e7707080c90bd6d84092549a2e0eb94c3",
+      "strict_native_exit": 0,
+      "olean_sha256": "eefe0787a8ea7b72186e22bcd3b326c0f53530a0b9f3efc6dd6927a3c0ca0bb6",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.IIDBackground": "016357e6c0168068900569da103dd310a7ed114ef6dc9379b837ffe94f9cac63",
+        "KiwiLean.R033.FiniteKacWitness": "871fbe8e9a69b44c1a6b74f4fc381930a4744e317e70c026367bd416fbf39471"
+      },
+      "axioms_output": "'KiwiLean.R033.finite_kac_small_end' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MaximalFourthPath",
+      "sha256": "7f8730ef7b5c67f043a00a836e7466fe4dff289e8aaecbe38ce30030269c5512",
+      "strict_native_exit": 0,
+      "olean_sha256": "0c38c405ce1a118f4236fd1cdbb538fabaa2396af60050bc39a34ff66f93ae10",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalPath": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e"
+      },
+      "axioms_output": "'KiwiLean.R033.maximal_four_path' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltSmoothing",
+      "sha256": "77831f3c17fb3f0a9cce001ea72161e10ac59407b749c1f3c638635c9c5f7869",
+      "strict_native_exit": 0,
+      "olean_sha256": "45bbfd0ad053da0de2970096336758a451a435589945f2f370089d54401793c7",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltReplacement": "773ca13b90bce6a0a04b68fcbfa20c29fd85f63095bf4c63c0dd770f16b6881c",
+        "KiwiLean.P4a.ScalarConcentration": "f5b9df472e1454f425d07c4199afe353d36a6ce2bab2b46ba807b1de538d7d88"
+      },
+      "axioms_output": "'KiwiLean.R033.kolmogorov_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.IndependentWindows",
+      "sha256": "1b512049e924725165179fea8402d8e02f0f32f5acaf2a2366b207c736808786",
+      "strict_native_exit": 0,
+      "olean_sha256": "c0f83d244645f7858b573fb61d527752e94fd6405eb7f1b5af6c959c81c27c0a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392",
+        "KiwiLean.P4b.GaussianMixture": "9e21be2d84d3210c5f62cb7028fa1df584bc4b20a3a2050133043a27e83ab09c"
+      },
+      "axioms_output": "'KiwiLean.R033.independentWindow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

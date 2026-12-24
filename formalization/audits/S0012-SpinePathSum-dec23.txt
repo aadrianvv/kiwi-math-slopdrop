@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 d4b040020e1aa20c22d0572d84e87e29ae4c83f644414988d25f244312fe20bd
+object SHA256 75adf105d157d52473fde83d671875e1f9587765a42f741cc8d711aa028f9187
+'KiwiLean.S0012.spinePathProduct_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

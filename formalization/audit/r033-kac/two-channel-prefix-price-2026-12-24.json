@@ -1,0 +1,93 @@
+{
+  "base": "16e67daafa19b74bd583c70c4b21da3b787dfddb",
+  "scope": "Actual product-coordinated coupled marks pay an unconditional L² price under two independent channel tests; independent Hadamard normal increments, parity prefix jump and uniform Brownian cell interpolation price are standard-axiom native. Includes precise input closure used by MarkHolder. Not the ranked persistence equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PrefixCauchy",
+      "sha256": "5db046a14c6a8c38f98e2dacf8656e501db0f81e8261793d6607fe8a2b741189",
+      "strict_native_exit": 0,
+      "olean_sha256": "2eed8e334854473755f45e5af57dcce7b3b8208ec4134c5cae9e695f18370401",
+      "local_import_object_sha256": {
+        "KiwiLean.P4a.KernelRows": "753057ed892f3a08a6645e1e90de14667257770909def5ba814592e0791979b4"
+      },
+      "axioms_output": "'KiwiLean.R033.product_prefix_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_prefix_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixSectionFubini",
+      "sha256": "bd160cf5c63364aed7020ea8946f0dc71be352a77d46632b91880d6f5dd6bc0f",
+      "strict_native_exit": 0,
+      "olean_sha256": "e8ba6ef63edf7d1e508ab4d6a0180d14ec7e60ef8402551694e036307962567f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixCauchy": "2eed8e334854473755f45e5af57dcce7b3b8208ec4134c5cae9e695f18370401"
+      },
+      "axioms_output": "'KiwiLean.R033.conditional_prefix_squared' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DoubleSection",
+      "sha256": "5bad6f9a8504eb005b4e9bd3f3f8a7281753f0729ec37a499e83e8ddae49d2c8",
+      "strict_native_exit": 0,
+      "olean_sha256": "65703f3add4964534de27508321c94c4215f4c5910518f1a45ae8dd3eb33319f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ObservablePrice": "3b304f8da70d70aa99cfac2cdc07cf8182113d4350144d717f59bbaec4e6f6f5"
+      },
+      "axioms_output": "'KiwiLean.R033.doubleSection_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.two_channel_marked_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ObservablePrice",
+      "sha256": "82943ff6faa762aad0c7c1b512961a142900a50ea52f5f5978d472bace1ca6a5",
+      "strict_native_exit": 0,
+      "olean_sha256": "3b304f8da70d70aa99cfac2cdc07cf8182113d4350144d717f59bbaec4e6f6f5",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixSectionFubini": "e8ba6ef63edf7d1e508ab4d6a0180d14ec7e60ef8402551694e036307962567f"
+      },
+      "axioms_output": "'KiwiLean.R033.coupled_observable_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.product_density_moment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BrownianCellEnvelope",
+      "sha256": "2f25456383b316ccd84fffc91942adad129c2c190cca836947062007d8671b31",
+      "strict_native_exit": 0,
+      "olean_sha256": "7741049362bb5e4c37943e721458f7948cf759b666c8d5336d9ad6d230d1d21b",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianMeshLift": "2bd5b183921b8f353ef8bc6dc48fe4e44df42d50a1c6755f3c5e87c99ab8d761",
+        "KiwiLean.R033.GroupMaxPrice": "801687e674c8d97a91f3d4cbbb910424c6be75066d67d50f9e851de94557bf6a",
+        "KiwiLean.P4a.MolchanScaling": "022ead5f9505be041f4123047402a9a04ab0e8e4381faeee0ee8af30f843d79a"
+      },
+      "axioms_output": "'KiwiLean.R033.cellArc_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.brownian_cell_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ParityPrefix",
+      "sha256": "d46bd95abca4a5893adee071b32745a10e46b31ae01b72421d365e325b4f5d65",
+      "strict_native_exit": 0,
+      "olean_sha256": "33eb23878291789cedb1bbdead2dafed83a964c90aa0c733d9b9a6bc2d9dde41",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.DiscretePulse": "324e17e6f1579712744000c2ca4d5e30789c03e09af3c6931c287d4272a5817d",
+        "KiwiLean.R033.MaximalPath": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e"
+      },
+      "axioms_output": "'KiwiLean.R033.paired_cell_primitive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.Hadamard",
+      "sha256": "8e4955ebe706d0ffa3349ec802565bfa212fa6e337410f656c03930ae4cfd79d",
+      "strict_native_exit": 0,
+      "olean_sha256": "0afcee37f68db8a1c27580333140cb5b165196708a60b176e56ebb26f975d96e",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.gaussian_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.gaussian_hadamard_array' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.LevelBudget",
+      "sha256": "1fdd6a7e785efa20dd044d5e3c75720f5ac9e99ac2bbd2edb8920b86d289561d",
+      "strict_native_exit": 0,
+      "olean_sha256": "8d4b657eef7936a46d4e9743b7306db7aa6cf4b43e3ac6a0039eee28512b0363",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.level_configuration_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

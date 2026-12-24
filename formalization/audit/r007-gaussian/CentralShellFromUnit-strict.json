@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.CentralShellFromUnit",
+  "scope": "Positive association and clamped unit supports imply two-arm lower support on any distance shell around an arbitrary packet.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CentralShellFromUnit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CountableAssociation": "d5938c057feb018e071e5162f236632e79ba06e24915ae738a6e0664fd2bc552",
+    "KiwiLean.R007.CentralShellGeometry": "159467122cf6aac986756d801fd3d06e36229d7c9109b0560806fd4c2cb4c62c"
+  },
+  "source_sha256": "0b67a540effa5726997ee5044698e8632af535b4a5d8f1481914163a84e7d89f",
+  "object_sha256": "1b1fd4e482c6b52173534195392af22ee0ee2acab86eac4da834e2830321e93f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CentralShellFromUnit\t0b67a540effa5726997ee5044698e8632af535b4a5d8f1481914163a84e7d89f\t1b1fd4e482c6b52173534195392af22ee0ee2acab86eac4da834e2830321e93f\t4.060",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.center_shell_from_unit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

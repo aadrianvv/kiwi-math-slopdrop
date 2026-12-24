@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PacketTestLaw",
+  "scope": "Exact independent packet/exterior test law for arbitrary raw local Borel marks coupled to the finite survival cylinder.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PacketTestLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PacketCoordinates": "6cdd9c74e36d5fc51c36002f1c28fde67a537638a6c4ae117d36505bece1db8d"
+  },
+  "source_sha256": "671149669a9f6cd43af08708b0a8e4c98e10a77cfe3994f14251192ddf619c2a",
+  "object_sha256": "c2b7ed1bda12d0161ea47dabfbedfe569255be372405c230ad8be68f28c15004",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PacketTestLaw\t671149669a9f6cd43af08708b0a8e4c98e10a77cfe3994f14251192ddf619c2a\tc2b7ed1bda12d0161ea47dabfbedfe569255be372405c230ad8be68f28c15004\t3.872",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_packet_test_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

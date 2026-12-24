@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchForestAddresses",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestAddresses.lean",
+  "source_sha256": "47a09c2059d22b766ba50b50ee59a73b9a631eecc86b4409aba98a5d8606441c",
+  "object_sha256": "d22448b498975a1bc8e582d3961bb3d8c4ec2f1d27c55762c4428c6f53e312e8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestAddresses\t47a09c2059d22b766ba50b50ee59a73b9a631eecc86b4409aba98a5d8606441c\td22448b498975a1bc8e582d3961bb3d8c4ec2f1d27c55762c4428c6f53e312e8\t2.065",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.nodeKey_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.vertexKey_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.vertexKey_width",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.equality_by_small_cells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.nodeKey_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.vertexKey_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.vertexKey_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.equality_by_small_cells' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

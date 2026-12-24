@@ -1,4 +1,4 @@
-import KiwiLean.R404.TriangularConditionalProfileTheorem
+import KiwiLean.R404.Dec24PositiveRecordInputsCore
 import KiwiLean.R404.TriangularShieldRowFamily
 
 /-! No positivity hypothesis on any actual lattice atom is needed

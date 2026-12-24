@@ -1,0 +1,35 @@
+{
+  "scope": "Strict partial; exact ambient dimension, generation test; not full S0012.",
+  "modules": [
+    {
+      "source": "formalization/KiwiLean/S0012/GaltonWatson.lean",
+      "source_sha256": "423346c96b22570d15eadf7655379e7f7303763e0c4b86c3eb913fc9120c3600",
+      "object_sha256": "3cb895edebb2d2a8ff7a97f06f4486f17bd447a32bd60147cb8bbf44380e6aaf"
+    },
+    {
+      "source": "formalization/KiwiLean/S0012/BranchingPair.lean",
+      "source_sha256": "162c4784f3dcda139ff8fd666cbfbbb6ec2e1ce7ca75f16da5be6b8868ec7e4e",
+      "object_sha256": "ae9851c2bdaa04ba101235b40bca70c60ce63553c3f223ee56272909af5d341c"
+    },
+    {
+      "source": "formalization/KiwiLean/S0012/Branching.lean",
+      "source_sha256": "f151a27feb0679703ec0e40afcdf077aa5ccfd1082f21988eb0e4292b7750622",
+      "object_sha256": "57985001712ac2a6dc5ecf0d04a853c002de5f93c47d1e2950b9d9da53d57f80"
+    },
+    {
+      "source": "formalization/KiwiLean/S0012/GenerationMean.lean",
+      "source_sha256": "9f4f634cdf868c8fb46d42f314ea821183456a373a8ee16a06b88fd853781c8c",
+      "object_sha256": "0f5b43cf1225b8956fb0659ab1ea61dee39fd80e1423fd8015b968970ae7d659"
+    },
+    {
+      "source": "formalization/KiwiLean/S0012/AmbientExact.lean",
+      "source_sha256": "5ec3aff70448aaf05e531049c441fd8355a38ec79657808e9edd466aa9bc9a7a",
+      "object_sha256": "df576a02f9ddcdada4eba79604f1da4cb011ec057cac0ddc277118b9531e2acb"
+    },
+    {
+      "source": "formalization/KiwiLean/S0012/GenerationTests.lean",
+      "source_sha256": "eceb38e30d86e8e720e48e718ee2a3dcb5c3c0a265dc46f9d4b41ad9fc611a06",
+      "object_sha256": "a49f5f81f4b878a930289f55b74c27083f326b3172b7ca824ae5596cf453dd24"
+    }
+  ]
+}

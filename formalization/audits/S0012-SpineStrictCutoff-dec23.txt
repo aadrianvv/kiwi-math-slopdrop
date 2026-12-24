@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 2a620bdbccbd5b8515885daabf7071559efc1457f4d1f5c46bd422991c29cca8
+object SHA256 ea28ab8d55d05c1f59f608451e4316977551491079115da94fbf719e7753ba79
+'KiwiLean.S0012.actual_strict_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticHeaderRead",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticHeaderRead.lean",
+  "source_sha256": "22e39914593f88027c2940ce1931a2b045c6544db89e457751b235572ba2377d",
+  "object_sha256": "70895ff39eb3f3db25cdf757bcb2c7e2c50751ef72ac8d9fee4d8e184c17a70c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticHeaderRead\t22e39914593f88027c2940ce1931a2b045c6544db89e457751b235572ba2377d\t70895ff39eb3f3db25cdf757bcb2c7e2c50751ef72ac8d9fee4d8e184c17a70c\t2.524",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.readGateRegisters_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.readGateRegisters_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

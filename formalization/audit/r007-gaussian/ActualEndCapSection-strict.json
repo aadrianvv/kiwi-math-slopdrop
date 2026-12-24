@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.ActualEndCapSection",
+  "scope": "Unconditional uniform true joint two-cap likelihood section for any finite interval, arbitrary nonnegative monitored baselines and arbitrary raw records; normalized against full-window survival.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualEndCapSection.lean",
+  "source_sha256": "e954678b8b634bcdaf439bda3fe13fafd389d998adc81c6d4947e2e91a5d4476",
+  "object_sha256": "34a083ee88e147f5372579c25b3d7aa37e18788094c1fc4f0c0fdd4ee4902e9c",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualEndCapSectionCore": "991b2d9a59b68ac308c5e68f1ff11b5b2a73bf4dca9e90a9f91b57c282b56b9a",
+    "KiwiLean.R007.AccumulatedEndCapPrice": "87dc2b5126808e3aad61aaa23681f83efdc00a1e0ce4daece8fb9b20864e7445"
+  },
+  "receipt_line": "KiwiLean.R007.ActualEndCapSection\te954678b8b634bcdaf439bda3fe13fafd389d998adc81c6d4947e2e91a5d4476\t34a083ee88e147f5372579c25b3d7aa37e18788094c1fc4f0c0fdd4ee4902e9c\t4.057",
+  "axiom_audit_module": "KiwiLean.R007.ActualEndCapSectionAudit",
+  "axiom_audit_object_sha256": "c92f828d9c65e366483fa51b69954e204f592843272ed1990b6e0dfe4001002a",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_endcap_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

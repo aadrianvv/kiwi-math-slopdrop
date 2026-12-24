@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchForestSerialTape",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestSerialTape.lean",
+  "source_sha256": "a0e0aec63b36d2870541798fd700b25aadf0326696c05b8f9320032fd6871454",
+  "object_sha256": "14b56f8c9f897d3c27d8da286e3e2c673bed3e701c8a09082904cc678c710430",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestSerialTape\ta0e0aec63b36d2870541798fd700b25aadf0326696c05b8f9320032fd6871454\t14b56f8c9f897d3c27d8da286e3e2c673bed3e701c8a09082904cc678c710430\t3.361",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.rawSerial_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.rawSerial_addresses",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.storedSerial_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.rawSerial_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.rawSerial_addresses' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.storedSerial_budget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

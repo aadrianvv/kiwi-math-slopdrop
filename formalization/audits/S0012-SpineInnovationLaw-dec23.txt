@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 5e4f6be8e12f17ce114cca0b81b36bdf51540fbf992837d71b571147d6ab109c
+object SHA256 a9250ba7468e53468455bacc14518d41bde8472846573922abac8beb2c0b5312
+'KiwiLean.S0012.innovationLaw_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.innovationLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.innovationLaw_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]

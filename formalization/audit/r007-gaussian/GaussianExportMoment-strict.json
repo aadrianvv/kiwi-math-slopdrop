@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.GaussianExportMoment",
+  "scope": "Uniform normal mgf and deterministic pointwise envelope for any two Gaussian boundary exports",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/GaussianExportMoment.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "93c1576d4e3ec5ed01b951348ae678b80cbcbc3d485472aa962d66eb190d9aea",
+  "object_sha256": "0d824671b02c8c1fdafe853c60779f214f3a8d0e9a041926e2e7c8dee40d6f65",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.GaussianExportMoment\t93c1576d4e3ec5ed01b951348ae678b80cbcbc3d485472aa962d66eb190d9aea\t0d824671b02c8c1fdafe853c60779f214f3a8d0e9a041926e2e7c8dee40d6f65\t3.721",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_weight_scalar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.gaussian_export_mgf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "base": "76a32ee71ab8482bff014925cbcfd87c0d2fb6ab",
+  "scope": "Brownian primitive integration by parts gives the actual 2 and 1/2 envelope, split into a logarithmic core and two tails; common quantiles and one-variable smooth replacement are certified for possibly atomic laws. No full approximation or Kac prefactor is claimed.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PrimitiveProfile",
+      "sha256": "7fab59fc967b9a08e7da9116f0367e41ef416968672ac8252690a083c6d7af0c",
+      "strict_native_exit": 0,
+      "olean_sha256": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.NoiseGram": "faae54b9ca92848128b047c61d90a66f7551ffaf9c4d951e9fc8de55503d7ce1"
+      },
+      "axioms_output": "'KiwiLean.R033.primitiveOutput_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.normalized_pulse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AsymmetricClip",
+      "sha256": "6079a906c606979431e6601ca4c2bef96213ae3d7774dfd586e5c569a0cda09c",
+      "strict_native_exit": 0,
+      "olean_sha256": "4b2df7a05b48694ae5467bece8b5b98543fb3815e3d5504699578592af201a20",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824"
+      },
+      "axioms_output": "'KiwiLean.R033.profile_residual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.QuantileLaw",
+      "sha256": "e323efd2f9fc2d397d06b6393db74a27cb198f66b55a5f4323c8687a36499d40",
+      "strict_native_exit": 0,
+      "olean_sha256": "fc84f36f0a46c4924307cb058a2d04587935e43393b4b5209d6bd3b51a42d680",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.QuantileCoupling": "55a0c1bb5e4639e31a63d5918490a2f205473b7c6b230d021ecdfec61be04640"
+      },
+      "axioms_output": "'KiwiLean.R033.quantile_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.directional_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltReplacement",
+      "sha256": "f581757693f65b5539b35f66f9b6a5ef02afd204d8a95c16b8e53b31b92bad2e",
+      "strict_native_exit": 0,
+      "olean_sha256": "773ca13b90bce6a0a04b68fcbfa20c29fd85f63095bf4c63c0dd770f16b6881c",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltSpline": "2ef9a974065762f21500869483a39ffb8e12915548674ac345f9ef2d1ae2ff42"
+      },
+      "axioms_output": "'KiwiLean.R033.one_lindeberg_step' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.RawLocalConditionalDensityAudit",
+  "scope": "Independent transitive axiom audit of the actual relative packet density",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawLocalConditionalDensityAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawLocalConditionalDensity": "964a31ce87ff61ce91535aee47d855194a25659f54dc3ed3fed8ab635fbdcc67"
+  },
+  "source_sha256": "0648b0b6a7ef628699542bf69a2d10b111b443eabca6c72d3ceaa0e6d179694d",
+  "object_sha256": "ba60d04aac329368ef0969f82d6e82ea94609f74cd89736b721f3946ed15ee75",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawLocalConditionalDensityAudit\t0648b0b6a7ef628699542bf69a2d10b111b443eabca6c72d3ceaa0e6d179694d\tba60d04aac329368ef0969f82d6e82ea94609f74cd89736b721f3946ed15ee75\t3.246",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_raw_local_density",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

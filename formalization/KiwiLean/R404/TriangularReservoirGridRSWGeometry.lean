@@ -1,6 +1,6 @@
 
 import KiwiLean.R404.TriangularReservoirGridEvents
-import KiwiLean.R404.TriangularRectRSWGlue
+import KiwiLean.R398.RSWStripGeometry
 
 /-! Exact finite rectangle supports for the many-box grid in FISHER
 §7(i). Each bridge lies in the central square; the start extends

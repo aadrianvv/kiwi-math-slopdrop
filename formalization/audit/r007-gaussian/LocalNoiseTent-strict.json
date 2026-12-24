@@ -1,0 +1,40 @@
+{
+  "module": "KiwiLean.R007.LocalNoiseTent",
+  "scope": "Exact compactly supported hyperbolic white-noise test recovered from three Gaussian position values; the two unobserved exterior exponentials both cancel.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LocalNoiseTent.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualGaussian": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954"
+  },
+  "source_sha256": "6d62f3b5f5be16d375e32ddc193ece7b491e6efaaf845ed17c2d0e0e2bff1ac5",
+  "object_sha256": "83048315d921a091a0a2b81d59bd900e06317842efc78ef3c3318d5783b46f93",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LocalNoiseTent\t6d62f3b5f5be16d375e32ddc193ece7b491e6efaaf845ed17c2d0e0e2bff1ac5\t83048315d921a091a0a2b81d59bd900e06317842efc78ef3c3318d5783b46f93\t4.835",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cell_weight_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cellLoad_ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.noise_cell_readout",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

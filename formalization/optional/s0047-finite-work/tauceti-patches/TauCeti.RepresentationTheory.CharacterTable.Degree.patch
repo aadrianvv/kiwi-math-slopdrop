@@ -1,0 +1,14 @@
+--- a/TauCeti/RepresentationTheory/CharacterTable/Degree.lean
++++ b/TauCeti/RepresentationTheory/CharacterTable/Degree.lean
+@@ -122,6 +122,11 @@
+   · rw [Nat.card_eq_zero_of_infinite]
+     exact dvd_zero _
+   let _ : Fintype G := Fintype.ofFinite G
++  let _ := IsSimpleModule.nontrivial (MonoidAlgebra k G) ρ.asModule
++  obtain ⟨v,hv⟩ := exists_ne (0 : ρ.asModule)
++  have : FiniteDimensional k ρ.asModule := Module.Finite.of_surjective
++    ((LinearMap.toSpanSingleton (MonoidAlgebra k G) ρ.asModule v).restrictScalars k)
++    (IsSimpleModule.toSpanSingleton_surjective (MonoidAlgebra k G) hv)
+   have : FiniteDimensional k V := ρ.asModuleEquiv.finiteDimensional
+   have hcard : (Nat.card G : k) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+   have : Invertible (Nat.card G : k) := invertibleOfNonzero hcard

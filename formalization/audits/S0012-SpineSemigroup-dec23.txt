@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 6123ed9e74594bc27e5f61164163481d9faa238ed8593d4e9c316411530700d7
+object SHA256 4282977c280dcfecc2eaeb422cb1d7e2bd5e2ae2bc5825e61a476b656566b8d0
+'KiwiLean.S0012.spine_real_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]

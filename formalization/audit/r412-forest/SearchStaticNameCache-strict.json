@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticNameCache",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticNameCache.lean",
+  "source_sha256": "518672e33fc7135f21db41aa8ffaecb7e5e21c0a1083436bc2f8445490b8d688",
+  "object_sha256": "55e98d018688241faf46bcb52219144a774055468944a684e8f223eb7a7e4e7b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticNameCache\t518672e33fc7135f21db41aa8ffaecb7e5e21c0a1083436bc2f8445490b8d688\t55e98d018688241faf46bcb52219144a774055468944a684e8f223eb7a7e4e7b\t3.924",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.groundCache",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.groundCache' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,3 @@
+'KiwiLean.R404.Triangular.GPSMarks.snapshot_scalar_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSMarks.snapshot_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.GPSMarks.physical_snapshots_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

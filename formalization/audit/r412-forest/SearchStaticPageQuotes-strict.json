@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPageQuotes",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPageQuotes.lean",
+  "source_sha256": "a6a79425c98e776369c4deb1389ebb8363d94383a4d60d6a1b1a0288c8960c6a",
+  "object_sha256": "55faf4736ecee1b8f9e4d09d0c3e4ccb97b1ae95bd8b1aa1458b78e942b180a7",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPageQuotes\ta6a79425c98e776369c4deb1389ebb8363d94383a4d60d6a1b1a0288c8960c6a\t55faf4736ecee1b8f9e4d09d0c3e4ccb97b1ae95bd8b1aa1458b78e942b180a7\t2.714",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.gateCostAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.coinCostAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.gateCostAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.coinCostAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

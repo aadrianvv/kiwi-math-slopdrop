@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R412.SearchPrintedLPGate",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchPrintedLPGate.lean",
+  "source_sha256": "787090b562261df004344d89398b52493351f87314ec42011f31ab82dcad4889",
+  "object_sha256": "57d5563c1cfe222107a0650e81bfe5309461165ea22928fc488394969fe68427",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchPrintedLPGate\t787090b562261df004344d89398b52493351f87314ec42011f31ab82dcad4889\t57d5563c1cfe222107a0650e81bfe5309461165ea22928fc488394969fe68427\t3.524",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.admitRows_present",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.admitRows_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.firstScreen_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.admitRows_present' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.admitRows_fee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.firstScreen_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticEmittedFee",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticEmittedFee.lean",
+  "source_sha256": "5bebf34873c9efb4fc0795381ba08a2de89f0b43a4d5d99d8d751bf9bbed8c4a",
+  "object_sha256": "3806f0733a76c9b5d2adb0770413fdb9dea59dc7ae470b34ad7235cb76d34ead",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticEmittedFee\t5bebf34873c9efb4fc0795381ba08a2de89f0b43a4d5d99d8d751bf9bbed8c4a\t3806f0733a76c9b5d2adb0770413fdb9dea59dc7ae470b34ad7235cb76d34ead\t2.533",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedContents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growEmittedFee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.emittedContents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growEmittedFee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

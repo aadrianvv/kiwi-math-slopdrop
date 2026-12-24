@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.MarkedCausalLimit",
+  "scope": "Actual stationary OU persistence with arbitrary past/future Gaussian state marks: all joint hard-survival-weighted masses have factorized limiting amplitudes, including zero-amplitude marks.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedCausalLimit.lean",
+  "source_sha256": "38554282bbb4e68be4ee4436f412c1edba2f8c77354189f40ad562fdd9eebc49",
+  "object_sha256": "c97635266dc329231971eb4deab4d3c62a10e80d7125acdf4d373f9cb4158549",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkPerronTransfer": "d69a6058c1d55dabf780ee30d18db9b31ac3cf9372c85b7f137dc893764c3ba7",
+    "KiwiLean.R007.KilledReferenceFlow": "32f9812ffd759bbd8d1fa22e2505e2999060f2f96f46cce037fdeab721977f80"
+  },
+  "receipt_line": "KiwiLean.R007.MarkedCausalLimit\t38554282bbb4e68be4ee4436f412c1edba2f8c77354189f40ad562fdd9eebc49\tc97635266dc329231971eb4deab4d3c62a10e80d7125acdf4d373f9cb4158549\t3.621",
+  "axiom_audit_module": "KiwiLean.R007.MarkedCausalAudit",
+  "axiom_audit_object_sha256": "6138a944b76f263f0877423c6877e9da07307d59997508d4addfff5c67609ad4",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_mark_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

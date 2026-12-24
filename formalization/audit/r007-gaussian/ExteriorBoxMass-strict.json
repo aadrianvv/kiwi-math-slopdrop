@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ExteriorBoxMass",
+  "scope": "Under the genuine white-noise law, both exterior coefficients are independent Gaussians of variance one half; their interval-box probability is exactly the square of a single normal interval mass, strictly positive for nondegenerate intervals.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ExteriorBoxMass.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinBoxes": "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf",
+    "KiwiLean.R007.CoupledReference": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08"
+  },
+  "source_sha256": "7dbee42a8d69330375fd4d7fcfb342c1a8fa2fad0c9e7551807b3a571cba8990",
+  "object_sha256": "43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ExteriorBoxMass\t7dbee42a8d69330375fd4d7fcfb342c1a8fa2fad0c9e7551807b3a571cba8990\t43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b\t4.385",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_box_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

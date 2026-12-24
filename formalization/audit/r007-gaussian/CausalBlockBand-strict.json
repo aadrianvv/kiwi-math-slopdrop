@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.CausalBlockBand",
+  "scope": "For the actual Gaussian causal position on any length-one interval, varying a coordinate-dependent countable barrier by r−l changes unconditional probability by at most exp(1/2)(r−l), uniformly in the initial time and all original cut values.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CausalBlockBand.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CausalRealization": "b8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89",
+    "KiwiLean.P4a.IsonormalBand": "9bb4c999594682215debc53ab1940351711b3a0907094383ccf07d3f717ee7df",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "5c7bfcba6b3a1667253bd65fe44bfde59f4202a6ded6228d5e91abc55bc2a2af",
+  "object_sha256": "63cc5f589501a45c9781f04a28213dd74665a61be48eb77fe7216745e3b6fa91",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CausalBlockBand\t5c7bfcba6b3a1667253bd65fe44bfde59f4202a6ded6228d5e91abc55bc2a2af\t63cc5f589501a45c9781f04a28213dd74665a61be48eb77fe7216745e3b6fa91\t4.905",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.causal_block_band",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

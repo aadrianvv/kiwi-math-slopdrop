@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeCodeCircuit",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeCodeCircuit.lean",
+  "source_sha256": "a6dd2c8208264e098aac8591457509653c42e0bf904fca84397035416a2c8081",
+  "object_sha256": "682b77498eaa0d873e610abfff650afd22860acdf941c7c12b2340805ce2aa20",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeCodeCircuit\ta6dd2c8208264e098aac8591457509653c42e0bf904fca84397035416a2c8081\t682b77498eaa0d873e610abfff650afd22860acdf941c7c12b2340805ce2aa20\t4.170",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.code_circuit_setup",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.code_circuit_setup' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

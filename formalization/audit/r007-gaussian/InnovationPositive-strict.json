@@ -1,0 +1,34 @@
+{
+  "module": "KiwiLean.R007.InnovationPositive",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/InnovationPositive.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.StandardPulse": "31f51d70c32fe374b530ef387059556176bf21aadcabad95cc5ef475c6a942d9",
+    "KiwiLean.P4a.ProjectedPositive": "d425b3371adfe873f129930eadb7420579ca615829cf6d2b7c3eb0a2800f3300"
+  },
+  "source_sha256": "b42ad8a9309d8a5df88eb18992c052b82414698ea007265ddd7282f5ecfa3aab",
+  "object_sha256": "e426762ff2697a2038bc751340d0f781ec0b1a71fbb6f200dae9374cc5868389",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.InnovationPositive\tb42ad8a9309d8a5df88eb18992c052b82414698ea007265ddd7282f5ecfa3aab\te426762ff2697a2038bc751340d0f781ec0b1a71fbb6f200dae9374cc5868389\t5.991",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.innovation_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.endpoints_posDef",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.innovation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.endpoints_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

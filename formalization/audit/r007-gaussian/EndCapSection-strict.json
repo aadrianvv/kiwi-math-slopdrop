@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.EndCapSection",
+  "scope": "Cost of a fixed two-endpoint packet section is controlled by its two real exported coordinates and an averaged soft exterior test.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapSection.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndCapProductTest": "81cd47ef7cd22fd93ffa412122ecbbc03b63b7b8bf5e63c667b0fd547284152d",
+    "KiwiLean.R007.AbsoluteSectionBound": "7a6ce63b0ddba66fb3f603849845fc6319ea1b8f1bf7542e04d5bcf8316f6b0f"
+  },
+  "source_sha256": "7e1a251460a74748ee68cfe4d810e0c60e9d36fda7ded50efa1a686ce2543ebd",
+  "object_sha256": "7c6ff128d9ce7229ef689d745e021a5ee98f14f5e5bd754159d1989a16659a58",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapSection\t7e1a251460a74748ee68cfe4d810e0c60e9d36fda7ded50efa1a686ce2543ebd\t7c6ff128d9ce7229ef689d745e021a5ee98f14f5e5bd754159d1989a16659a58\t3.620",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cap_section_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+'KiwiLean.R404.Triangular.RecordCross.log_free_cardinal_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

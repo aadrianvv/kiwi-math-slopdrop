@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 f229618d7e623453da8c11a5804d4e57e0f2081bd1d7fbcfe747af93656cbdac
+object SHA256 e8964da328384596f0fe97bb34ed89ccd321bb00a7313dfe945074fbcc1c719b
+'KiwiLean.S0012.highVisitMass_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.highVisitMass_expected' depends on axioms: [propext, Classical.choice, Quot.sound]

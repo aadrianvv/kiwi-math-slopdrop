@@ -1,0 +1,21 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRawShape",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRawShape.lean",
+  "source_sha256": "dbd136dd5d0168c5edad4973d4fc4b0cec4014aeba07197f731d96d9ae8a35c6",
+  "object_sha256": "0a6a1e69113dffbc820a1be0ea36a00a863557c155e380e3c6438a3746518bc0",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRawShape\tdbd136dd5d0168c5edad4973d4fc4b0cec4014aeba07197f731d96d9ae8a35c6\t0a6a1e69113dffbc820a1be0ea36a00a863557c155e380e3c6438a3746518bc0\t2.326",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.raw_shape",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.raw_shape' depends on axioms: [propext, Quot.sound]\n"
+}

@@ -1,0 +1,175 @@
+{
+  "compiler": "Lean 4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual accepted numeric clock tables on connected inputs; ordered panel stock of source-polynomial size and exact classifier/share decisions under local renaming; geometric star roots, finite plot and transport of local side predicates, forest load, LP data and geometric transport to renamed input labels. These source-level theorems do not assert end-to-end coverage or a complete bit-time bound.",
+  "records": [
+    {
+      "source": "KiwiLean/R412/SearchPlotBase.lean",
+      "sha256": "51161aa19c1f4aff0610bbb87bd8d29f5598e092f45900d939b8f4f8d9c1acd6",
+      "object_sha256": "1e5414201c0dcbbb1a407879f89c728d2d6c100edb7f29fad6537bc429521ef8",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:52:37.641720+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Physical.forest_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchPanelEquiv.lean",
+      "sha256": "69444f26f1ec25c3800dda1965e8784fd8eab348b3a091dfcaf571a896245277",
+      "object_sha256": "5c86137108d323601f6703c37288dc22a766de0353b59acd9b7050d85e57ca6d",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:54:37.414133+00:00",
+      "axioms": {
+        "KiwiLean.R412.Perturbation.Exact.Name.relabel_classify": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Perturbation.Exact.Name.relabel_sharingSafe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchProgramPages.lean",
+      "sha256": "166a07263d297727b22005f13622c411e40a990fa6fd385925bc06f92bf3f04d",
+      "object_sha256": "6e902cd175faff35f722f774cf9670a5e1155f5de5d2812258187896068839a5",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:57:45.458734+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.stock_and_scripts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchStarRoot.lean",
+      "sha256": "bcef73ef1bc14c06b0fc04ce0523c61574edb68dc09d8222a30b02c38089238b",
+      "object_sha256": "908e7a2957db405e695fea2ba9be540267f00566bd3441314f512f90838e858d",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:00:21.923811+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Terrain.Grounded.long_outer_tip": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Routing.Diagram.Terrain.Grounded.physical_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchGraphTransport.lean",
+      "sha256": "910d5e8d6657fadd3d9e52f6c9de794e8a88331eb1662bc021acd9b10f4349e4",
+      "object_sha256": "d70553f5521e4cdf97031c8da19c8ad8cf0212c0bbb9ae424620dabcdcea7aaf",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:00:31.910879+00:00",
+      "axioms": {
+        "KiwiLean.R412.Adaptive.Interpolation.LabelMatch.window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Adaptive.Interpolation.LabelMatch.projects": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.Adaptive.forest_label_reindex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRulerCast.lean",
+      "sha256": "d890b9644eef3d6b09e4f051c13c15574ea51217f300e964aca6feb60878256a",
+      "object_sha256": "b249ddb95dedd2839277b2051c8b27e06d3b2f76f7bdd6af936c85bcf1b611eb",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T02:58:38.540864+00:00",
+      "axioms": {}
+    },
+    {
+      "source": "KiwiLean/R412/SearchChartIncidence.lean",
+      "sha256": "e17965171b9d01e3249c26f99c74f652c64a43241b2b6ffd3c8fe258c6549cbe",
+      "object_sha256": "099f4850b9736249859d61db8c3033c767ca589940138e806895ced4721a82d6",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:00:39.460300+00:00",
+      "axioms": {
+        "KiwiLean.R412.StarPlan.Related.pull_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.StarPlan.Related.together_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KiwiLean.R412.StarPlan.Related.pull_sides": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchSheetTransport.lean",
+      "sha256": "5666606aaebd6a8ff3d99df4d3d674373b3f5fb263cfebbf0c12390f69e1bf56",
+      "object_sha256": "6be2045a71b17a960dba4aa17ec48fd95c4ddb5366ef2d5ce629a2af7bb0b774",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:00:42.680999+00:00",
+      "axioms": {
+        "KiwiLean.R412.Adaptive.Sheet.transport_on_input": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchSheetData.lean",
+      "sha256": "84f0627d1289ef59bfc2bd11bc2f5b2a040556e4aee732799daa84d268c48f88",
+      "object_sha256": "9ff5194c9d1e088a620fd2f8bf6db9f9ccd571d6f90308e346b07cc0d3bf1a41",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:03:10.867962+00:00",
+      "axioms": {
+        "KiwiLean.R412.Adaptive.Sheet.data_on_input": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "KiwiLean/R412/SearchRawClockTable.lean",
+      "sha256": "18675c4d1e8bfa2c862ab85efcb599737dfe1f7072b59d47cd5beebdb3c86f39",
+      "object_sha256": "6ba200102b246f606f78de173bb0a29cc54ee754162422ebde59e8c52b141d94",
+      "exit": 0,
+      "timestamp_utc": "2026-12-23T03:03:50.018702+00:00",
+      "axioms": {
+        "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.rawTables_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}

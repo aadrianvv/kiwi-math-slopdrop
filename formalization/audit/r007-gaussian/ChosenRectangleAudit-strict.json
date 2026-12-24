@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ChosenRectangleAudit",
+  "scope": "Independent transitive axiom audit for the stationary pin rectangles of the chosen causal Perron decomposition.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ChosenRectangleAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ChosenPerronRectangles": "3ea5d7e457404c1f58846c482198e7d625b58fbe0c8539d4b8047a10e805eaa4"
+  },
+  "source_sha256": "5bf74d92460b37125bc327de14dd40d527fc784143c3a8a0b97a04837fa7a28a",
+  "object_sha256": "e6baf13775c093df125e18cf4770e67b9ffc0847a26f5d7dc3ec926473ac8fbf",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ChosenRectangleAudit\t5bf74d92460b37125bc327de14dd40d527fc784143c3a8a0b97a04837fa7a28a\te6baf13775c093df125e18cf4770e67b9ffc0847a26f5d7dc3ec926473ac8fbf\t3.363",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.chosen_perron_rectangles",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "base": "1865be47c8f980e544e92357f42f08e3396a1d44",
+  "scope": "On actual cutoff Brownian blocks the normalized height has fixed law, uniformly positive fresh mass, and moments of every order. On any measurable enlarged noise prefix, true rare-event masses obey the squared product-moment price. The result is not the full leading equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.BrownianHeight",
+      "sha256": "7e0e56ae149c6263355df8fc3c92f2ff42b3bdcef87efa707bb2e8b7868bb03c",
+      "strict_native_exit": 0,
+      "olean_sha256": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianPath": "6177ed800f442e9abb1417a8751f46ab6366432d753c1488644ef5bb059dfb15",
+        "KiwiLean.P4a.MolchanScaling": "022ead5f9505be041f4123047402a9a04ab0e8e4381faeee0ee8af30f843d79a"
+      },
+      "axioms_output": "'KiwiLean.R033.blockHeight_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.blockHeight_fresh_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.blockHeight_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.brownian_dyadic_profile' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MarkStability",
+      "sha256": "f2cf3c9e2dc50ad13e6dd79a19a82ae0f64c363f2fb1c24757e5b0ed7096b5bb",
+      "strict_native_exit": 0,
+      "olean_sha256": "88dc96ef219934e8ec4a298d1e7783d6760067c2667dfb2eaed30bac220bb6eb",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.measurable_endpoint_marks' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixCauchy",
+      "sha256": "5db046a14c6a8c38f98e2dacf8656e501db0f81e8261793d6607fe8a2b741189",
+      "strict_native_exit": 0,
+      "olean_sha256": "2eed8e334854473755f45e5af57dcce7b3b8208ec4134c5cae9e695f18370401",
+      "local_import_object_sha256": {
+        "KiwiLean.P4a.KernelRows": "753057ed892f3a08a6645e1e90de14667257770909def5ba814592e0791979b4"
+      },
+      "axioms_output": "'KiwiLean.R033.product_prefix_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_prefix_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixSectionFubini",
+      "sha256": "bd160cf5c63364aed7020ea8946f0dc71be352a77d46632b91880d6f5dd6bc0f",
+      "strict_native_exit": 0,
+      "olean_sha256": "e8ba6ef63edf7d1e508ab4d6a0180d14ec7e60ef8402551694e036307962567f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixCauchy": "2eed8e334854473755f45e5af57dcce7b3b8208ec4134c5cae9e695f18370401"
+      },
+      "axioms_output": "'KiwiLean.R033.conditional_prefix_squared' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

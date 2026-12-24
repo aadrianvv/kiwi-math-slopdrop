@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.CountableAssociation",
+  "scope": "Positive association for two arbitrary, potentially overlapping, countable sets of inequalities on a Gaussian field with nonnegative covariance. This is a relative lower bound even for rare joint events.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CountableAssociation.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4b.BlockGrid": "459e10994577094241baea5c7d3b2f93c5a0ed677479a24028ac0de0e29356a9"
+  },
+  "source_sha256": "e196c23276b6285ac9d2e24187cb08395f4d2cd697ce0cbcfcafdcd9c81e676f",
+  "object_sha256": "d5938c057feb018e071e5162f236632e79ba06e24915ae738a6e0664fd2bc552",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CountableAssociation\te196c23276b6285ac9d2e24187cb08395f4d2cd697ce0cbcfcafdcd9c81e676f\td5938c057feb018e071e5162f236632e79ba06e24915ae738a6e0664fd2bc552\t4.007",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.countable_association",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+'KiwiLean.R404.Triangular.SchoenfliesGraph.crosscutTwoSides_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

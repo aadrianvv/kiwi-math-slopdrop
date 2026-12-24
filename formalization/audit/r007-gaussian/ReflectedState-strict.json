@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ReflectedState",
+  "scope": "Symmetric finite state coordinates and the reflected rational monitoring representation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ReflectedState.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ReflectedGram": "df581e59703a001aca44ce85c60d3533f6c898e6064428984afb88ccad65d171",
+    "KiwiLean.R007.JointGramLaw": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+  },
+  "source_sha256": "0892d3daaa16ad56eeb1363239580d777663b93e498511ae0711ba8ec48d25bb",
+  "object_sha256": "f6deb59f5ed651a455539eb3d0cb2284786a9c170cbd63dff6c5f9c3d352d960",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ReflectedState\t0892d3daaa16ad56eeb1363239580d777663b93e498511ae0711ba8ec48d25bb\tf6deb59f5ed651a455539eb3d0cb2284786a9c170cbd63dff6c5f9c3d352d960\t3.646",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.reflected_grid_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

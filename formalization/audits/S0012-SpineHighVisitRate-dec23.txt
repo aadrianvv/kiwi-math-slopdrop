@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 e312957e63757318770e1076fa354e6aa07b2b17b3ed774452633b55d8de1f68
+object SHA256 3a04f0817fa1c624f76a9c72103053c1134b8ba7791df35c7000f0b6a68402f5
+'KiwiLean.S0012.actual_high_visits_exp' depends on axioms: [propext, Classical.choice, Quot.sound]

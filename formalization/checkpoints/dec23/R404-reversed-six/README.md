@@ -1,0 +1,7 @@
+# R404: two signed phases and paired calibration
+
+The true positive-phase four/six estimates, full signed four-arm window and actual original arbitrary-torus conditional site price are natively checked. In this packet PeriodicProtectedLayout.sum_of_tags (after exact argument-order repair) and PairGateCalibration.ratios_and_short_pair_suffice passed independently under Lean 4.35.0 strict warning/sorry settings, with only propext, Classical.choice, Quot.sound. AllBiasTaggedCutoff and SampledTagCrops repaired, pending their independent final native replay at snapshot time.
+
+The eight new two-sign six-arm source files in this snapshot are **drafts pending replay**, not recorded as native closures. The proposed argument charges any actual destructive opening for k-open/two-closed arms to a true stable balanced pivotal in the reflected colors (two-open/two-closed); independent macroscopic annuli retain the original k+2 fixed colors at the original parameter. The rank decreases on either smaller outer radius or larger inner radius; the finite negative Russo sum is the actual one for the original i.i.d. measure. If verified, the last module gives the explicit 5/2 power for the physical shortcut-six-arm test below d times R at every signed compact parameter budget, using critical paper inputs alone.
+
+No new axiom, Nolin nearcritical comparison, signed GPS occupation law or off-critical scaling profile has been added or inferred. The ranked nonzero signed mass-profile theorem is still open here. No main badge.

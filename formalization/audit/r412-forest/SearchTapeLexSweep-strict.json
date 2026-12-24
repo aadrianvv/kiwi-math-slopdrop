@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeLexSweep",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeLexSweep.lean",
+  "source_sha256": "a53c82ef3fb0a31122b7b9efbba2d023fc9a9ef9e41a09a33d90ae4fbe3d46e6",
+  "object_sha256": "86d38c9c9adfeb0bc6fd4919b4eeee3a1e0961b685cbb8b6b4fa395117244781",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeLexSweep\ta53c82ef3fb0a31122b7b9efbba2d023fc9a9ef9e41a09a33d90ae4fbe3d46e6\t86d38c9c9adfeb0bc6fd4919b4eeee3a1e0961b685cbb8b6b4fa395117244781\t2.931",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.sweepWords_state",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.sweepWords_state' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

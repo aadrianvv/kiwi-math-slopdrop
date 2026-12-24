@@ -12,10 +12,6 @@ open scoped ENNReal NNReal Classical ProbabilityTheory BigOperators Topology
 
 namespace KiwiLean.R404.Triangular
 
-def scaledCutoffMass {ι : Type*} [Fintype ι] (p : Set.Icc (0 : ℝ) 1) (R Kcut : ℝ)
-    (x : ι → Site) : ℝ :=
-  R^(armExponent * (Fintype.card ι : ℝ)) * (siteLaw p).real (euclideanJointCutoff R Kcut x)
-
 def disjointArmNormalizer {ι : Type*} [Fintype ι] (p : Set.Icc (0 : ℝ) 1) (R b : ℝ)
     (x : ι → Site) (z : ι → PhysicalPlane) : ℝ :=
   R^(armExponent * (Fintype.card ι : ℝ)) * (siteLaw p).real (jointLocatedPointArms R x z b)

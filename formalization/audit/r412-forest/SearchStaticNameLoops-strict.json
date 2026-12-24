@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticNameLoops",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticNameLoops.lean",
+  "source_sha256": "7cb1b77d9d7882f46b4a52b6a0cbd19edc6c52fcefffeb397036251876c86598",
+  "object_sha256": "c3631cb4a658e0f13268941e6c22b7258368b40634635f814a0d76fe1c47caac",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticNameLoops\t7cb1b77d9d7882f46b4a52b6a0cbd19edc6c52fcefffeb397036251876c86598\tc3631cb4a658e0f13268941e6c22b7258368b40634635f814a0d76fe1c47caac\t4.367",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.branch_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.nested_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.branch_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.nested_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.ResidualTracePrice",
+  "scope": "Shrinking-event integrals tend uniformly to zero against L²-bounded terminal tests after fixing the incoming trace; no uniform Hilbert–Schmidt bound at vanishing fractional block length is assumed.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ResidualTracePrice.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "ef604d32c3c45ffe42bc5bb3f4d3afa93b1c610989670939acf760e383fed12d",
+  "object_sha256": "008c5a8f16e03aeeb80987ac61d1f168efd7fe11e4f3eaf50c1e7405806ef5b2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ResidualTracePrice\tef604d32c3c45ffe42bc5bb3f4d3afa93b1c610989670939acf760e383fed12d\t008c5a8f16e03aeeb80987ac61d1f168efd7fe11e4f3eaf50c1e7405806ef5b2\t3.256",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shrinking_trace_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

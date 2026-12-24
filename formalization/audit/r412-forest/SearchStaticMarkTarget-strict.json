@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticMarkTarget",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticMarkTarget.lean",
+  "source_sha256": "849bcdb9279395e657693beade45ed05df14112c9752dd45b2121260981e0b96",
+  "object_sha256": "523b1ec535ee8e1f25c192ec08a40cfe4c9e6522a62f7b9bd831c019c797f99d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticMarkTarget\t849bcdb9279395e657693beade45ed05df14112c9752dd45b2121260981e0b96\t523b1ec535ee8e1f25c192ec08a40cfe4c9e6522a62f7b9bd831c019c797f99d\t2.817",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markLocation_index",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markLocation_target",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markLocation_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.markLocation_target' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

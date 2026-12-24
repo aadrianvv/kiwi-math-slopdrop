@@ -1,0 +1,29 @@
+{
+  "module": "KiwiLean.R412.SearchStaticLiveLabels",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticLiveLabels.lean",
+  "source_sha256": "bff2eda5cb9e0d02da962132b7a08180ccff1fde542a0206f111f5362c773a8e",
+  "object_sha256": "869a6845317ed8ba123a0dd20160c8b52c4a6e427c93ec0f68b484e06a6dd47f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticLiveLabels\tbff2eda5cb9e0d02da962132b7a08180ccff1fde542a0206f111f5362c773a8e\t869a6845317ed8ba123a0dd20160c8b52c4a6e427c93ec0f68b484e06a6dd47f\t2.957",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.selectLive_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.ticketLive_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.selectLive_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.SparseMeter.ticketLive_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

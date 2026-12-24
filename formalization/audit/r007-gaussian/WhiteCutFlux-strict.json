@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.WhiteCutFlux",
+  "scope": "Flux projection identifies the unique exported scalar in each direction across a physical noise cut.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteCutFlux.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteLoads": "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787"
+  },
+  "source_sha256": "cb93413cc6e4164720f2ab6fae887a1df3c73c7649dc9007734d4a6ffc5ed198",
+  "object_sha256": "e7b19f702379a30d109e78272ec59054e8fd46136112fb4f3031670b5d65c52c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteCutFlux\tcb93413cc6e4164720f2ab6fae887a1df3c73c7649dc9007734d4a6ffc5ed198\te7b19f702379a30d109e78272ec59054e8fd46136112fb4f3031670b5d65c52c\t3.541",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.exported_past",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.exported_future",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+'KiwiLean.R404.Triangular.BoardExposure.hasSum_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.hasSum_absolute_mass_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.log_free_scaled_tail_l1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'KiwiLean.R404.Triangular.BoardExposure.maxHit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.log_free_translated_arms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

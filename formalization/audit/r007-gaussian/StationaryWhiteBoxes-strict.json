@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.StationaryWhiteBoxes",
+  "scope": "Existence of a common exponent for the true Gaussian white-noise boxes of the given realization, independent of the width and location of the pins.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/StationaryWhiteBoxes.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinRectangles": "ce0972f617f1f60f41e554f69b612571ae6dde927022cd581eda17f1a8d43cf9"
+  },
+  "source_sha256": "9f5087fd645b8b219b08f4cfc6b6eb02cbea491eedb67eac34ae9d1730d769f0",
+  "object_sha256": "106f6eada9a2ab1bee1a50b71e13be2fbe103dc56a8885cce373d061ab833b65",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.StationaryWhiteBoxes\t9f5087fd645b8b219b08f4cfc6b6eb02cbea491eedb67eac34ae9d1730d769f0\t106f6eada9a2ab1bee1a50b71e13be2fbe103dc56a8885cce373d061ab833b65\t3.562",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_white_boxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

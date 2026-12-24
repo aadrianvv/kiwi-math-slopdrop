@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R412.SearchStaticBareSource",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticBareSource.lean",
+  "source_sha256": "2bd355c43a47b688f911ea0d03b0bc302cf4fc501509bff2324fbec7daa87da1",
+  "object_sha256": "3a3ed0852f870b78b8e163ed4f125ce2862bf2db68af3baa3a63b55bf82b97df",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticBareSource\t2bd355c43a47b688f911ea0d03b0bc302cf4fc501509bff2324fbec7daa87da1\t3a3ed0852f870b78b8e163ed4f125ce2862bf2db68af3baa3a63b55bf82b97df\t2.327",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.source_is_read",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.source_unique",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.source_is_read' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.source_unique' depends on axioms: [propext, Quot.sound]\n"
+}

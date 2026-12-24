@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticFieldOriginal",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticFieldOriginal.lean",
+  "source_sha256": "4078bee1e506a12e4f2d0e79df909eb95daf369ec3fa40ae8e7b717ccf72ee18",
+  "object_sha256": "c26db83dcc23f68d83f40b7a64412611a6cbcce54f37b6c0260adfd2476abec6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticFieldOriginal\t4078bee1e506a12e4f2d0e79df909eb95daf369ec3fa40ae8e7b717ccf72ee18\tc26db83dcc23f68d83f40b7a64412611a6cbcce54f37b6c0260adfd2476abec6\t12.896",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.printFields_original",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.printFields_original' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

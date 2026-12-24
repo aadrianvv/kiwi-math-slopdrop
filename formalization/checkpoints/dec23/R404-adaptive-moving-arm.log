@@ -1,0 +1,15 @@
+'KiwiLean.R404.ExposureEntropy.fair_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.ExposureEntropy.record_hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.atom_eq_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.atom_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.score_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.expected_explored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.moving_arm_same_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.disk_arm_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.disk_exposure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.moving_arm_hellinger_from_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

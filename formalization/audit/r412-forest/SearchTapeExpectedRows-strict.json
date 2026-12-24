@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R412.SearchTapeExpectedRows",
+  "source_sha256": "66ae4b076a20851567c8bdb57e62a11173ab92f311a6b1dd0ba8b4352c669f57",
+  "object_sha256": "b2c297b99d76cd77e04bb390f887966969e454761a2b745adaeb65517178e700",
+  "dependencies": {
+    "KiwiLean.R412.SearchMetadataOriginalLPFacts": "bb8771207969c9bbb519b09879064e5219ab65f5c0f9373f5cf8bc358a38b7f4",
+    "KiwiLean.R412.SearchMetadataOriginalLPView": "c12af1d2d95c3c48c0baed29510938c2f645b77cd4866168db3d5c72daf59b7d",
+    "KiwiLean.R412.SearchMetadataReplayAtCode": "494ff3463ffddafa7d52d2263a3c7a6bcc53ae705279a415591d57367e93f5a0",
+    "KiwiLean.R412.SearchTapeExpectedReceipt": "7940e11f458178094350292bca63c90b72a93250b0c6efa57350cc7b3e89488e",
+    "KiwiLean.R412.SearchTapeTrueSystem": "0a8527a09db46c6977d49d6e22ce95e533c35f9f10857224e2ff05b248642cb8",
+    "KiwiLean.R412.SearchTapeExpectedExperiment": "ec0fe33738071a240e39186335f3e005274c07b94d243e64d1cc49c92e229536"
+  },
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeExpectedRows\t66ae4b076a20851567c8bdb57e62a11173ab92f311a6b1dd0ba8b4352c669f57\tb2c297b99d76cd77e04bb390f887966969e454761a2b745adaeb65517178e700\t4.748",
+  "compiler_stdout": "",
+  "axiom_audit_module": "KiwiLean.R412.SearchTapeOriginRowsAudit",
+  "axiom_audit_source_sha256": "ec5e7bc2538dacfbcacdd6941d6d86ca38161b16a066f47f2ad84c3e6ab51b25",
+  "axiom_audit_native_receipt": "KiwiLean.R412.SearchTapeOriginRowsAudit\tec5e7bc2538dacfbcacdd6941d6d86ca38161b16a066f47f2ad84c3e6ab51b25\t1d531e997f07eb3fe6888fc83268743526918376fd7d99be951e1bdbc2e38752\t3.786",
+  "axiom_audit_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originRows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "reported_theorem": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originRows",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

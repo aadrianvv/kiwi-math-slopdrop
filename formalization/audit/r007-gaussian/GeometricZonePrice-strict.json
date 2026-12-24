@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.GeometricZonePrice",
+  "scope": "Uniform price for an arbitrary finite collection of geometrically nested zones against a nonnegative baseline.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/GeometricZonePrice.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.GaussianManyBlocks": "a9d07c5cf14eaa46f4107741d54d171d3a9157d6c5b4d9c45fa12a3186dbe705",
+    "KiwiLean.R007.ClippedGeometricBudget": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+  },
+  "source_sha256": "15340b27ed84363364f17afd5ccc7eb2de8051599fbda437e8e50e642a730a86",
+  "object_sha256": "7bf93599fd795715c84951fa6b8066041608e83e56194b0852a8bbf3ee46da91",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.GeometricZonePrice\t15340b27ed84363364f17afd5ccc7eb2de8051599fbda437e8e50e642a730a86\t7bf93599fd795715c84951fa6b8066041608e83e56194b0852a8bbf3ee46da91\t3.223",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.geometric_zone_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

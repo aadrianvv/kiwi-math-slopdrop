@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.LinearPinSupport",
+  "scope": "Both Gaussian linear pin strips hit each nonempty interval with positive mass while the canonical position is negative.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LinearPinSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.Isonormal": "127e231dacde6cb468a30e908207b5a6074a6eeed343f3d69823088c8ef5efee"
+  },
+  "source_sha256": "add3e421bd79566612ec066144832f94b92279ea4b0906ba43c70f605f294ea2",
+  "object_sha256": "df6fead8556b72c308a6f6c1c6423ea8ad57085e0e4edd9836346b8ba2fe0fcd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LinearPinSupport\tadd3e421bd79566612ec066144832f94b92279ea4b0906ba43c70f605f294ea2\tdf6fead8556b72c308a6f6c1c6423ea8ad57085e0e4edd9836346b8ba2fe0fcd\t3.377",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.linear_left_strip_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.linear_right_strip_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

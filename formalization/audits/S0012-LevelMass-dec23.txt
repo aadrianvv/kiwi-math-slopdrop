@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 054e459684f65f692a727b9c281e866b353dd421e4cd3c856da819ba7a89fb47
+object SHA256 e9ead9569bf5ec7b02ab8846f149d238a49ef04ad887793e292bb17eabb31973
+'KiwiLean.S0012.levelAffinity_bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_level_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.level_cover_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

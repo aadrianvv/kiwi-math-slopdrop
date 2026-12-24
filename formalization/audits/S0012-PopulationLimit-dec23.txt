@@ -1,0 +1,5 @@
+Strict exit 0 post-reset.
+source SHA256 13a5bbb1e70df452ab0e1c3b1e221e50dc8102b929aa964456da4fff89e6a15f
+object SHA256 a073f95dbb7d73803c489707be250478051f042dce7710abe0ead9d527d6acdb
+'KiwiLean.S0012.measurable_popLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.population_succ' depends on axioms: [propext, Classical.choice, Quot.sound]

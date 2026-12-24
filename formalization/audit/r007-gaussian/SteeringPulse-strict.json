@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R007.SteeringPulse",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SteeringPulse.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RepeatedPole": "5d702600fbc4e3a89b084f23ccaf7a392358b3a736899102c960a52afbd9b5ca"
+  },
+  "source_sha256": "1ab53a294e37225aead2e483bf2598998108dae84953527685f3639d7462c7a1",
+  "object_sha256": "04bcbd5b9563ad790ca0fa5d04b1c42011c622f156c674528e88704c17f60fa2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SteeringPulse\t1ab53a294e37225aead2e483bf2598998108dae84953527685f3639d7462c7a1\t04bcbd5b9563ad790ca0fa5d04b1c42011c622f156c674528e88704c17f60fa2\t4.023",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.velocity_drive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.position_drive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.dipReadout_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.velocity_drive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.position_drive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.dipReadout_neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

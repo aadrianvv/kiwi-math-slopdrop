@@ -1,5 +1,6 @@
 import KiwiLean.R398.SkewMirrorPaste
-import KiwiLean.R398.RSWStripProbability
+import KiwiLean.R398.Dec23RectangleCylinders
+import KiwiLean.R398.Dec23CriticalColorReversal
 
 /-! Exact horizontal translation of the skew crossing and the
 two mirror hooks. This allows normalized slab geometry to be

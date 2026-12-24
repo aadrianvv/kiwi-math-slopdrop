@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 681bd29cf91ab61526a973ff66628f61acbec30f7e36f07500e93e2bcee53a2e
+object SHA256 95f5b4f7dba7dcfdffa4ff9c02803f111e351105c5ee0e6f00502f6627e6477f
+'KiwiLean.S0012.spine_centered_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

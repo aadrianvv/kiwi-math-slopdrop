@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.ReferenceRatio",
+  "scope": "At the same rate the true stationary and truncated white-noise interval survival masses have strictly positive constants; their ratio tends to C/D.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ReferenceRatio.lean",
+  "source_sha256": "43d8159ad3a2b292ee1901b87e39f13368b8487d371c31029b33ea413784d4de",
+  "object_sha256": "6032671ba125bb8d0c7ea6eb6a2faee9bf4db26b084723948faf6166f316ad66",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.StationaryPinAndWhole": "b70137fbd5cf5e7e19bd823dd141f2e1b9e45e027f587a81d5330add1d00cd82",
+    "KiwiLean.R007.MatchedPinAlgebra": "24bbff24f248950e345a215e3374c6c832f2b9450a14b482f6ce524370db3607"
+  },
+  "receipt_line": "KiwiLean.R007.ReferenceRatio\t43d8159ad3a2b292ee1901b87e39f13368b8487d371c31029b33ea413784d4de\t6032671ba125bb8d0c7ea6eb6a2faee9bf4db26b084723948faf6166f316ad66\t3.757",
+  "axiom_audit_module": "KiwiLean.R007.ReferenceRatioAudit",
+  "axiom_audit_object_sha256": "83067409843296bcc62b264796fe7f8e12daceb77a84acfbd3a8d051dd0a0ef3",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_to_stationary_ratio",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

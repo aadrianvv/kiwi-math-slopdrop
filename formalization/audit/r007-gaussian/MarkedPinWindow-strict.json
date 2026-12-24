@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.MarkedPinWindow",
+  "scope": "True finite-sheet survival with arbitrary horizon-dependent Borel path marks and arbitrary shrinking positive end-pin box: the normalized additive change vanishes on the actual positive hard-survival scale.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedPinWindow.lean",
+  "source_sha256": "a9b04a6a47b2f11d4a76a10fbf824b66d67a551207dbcab928b5459dd95f6d25",
+  "object_sha256": "383acd39502745719198fa652535d9f3e70e370b220e40e2868ea4485b215c7f",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualPinAmplitudes": "dd7e63ea2cdff2b4092ce68fa0b7c063dcdcb30ad57d7a902f459f4d628dd0d3",
+    "KiwiLean.R007.FiniteMarkedPinGap": "0d317f267d7a96f10917501af741ce37f1603f2a432581384f197e7270487691"
+  },
+  "receipt_line": "KiwiLean.R007.MarkedPinWindow\ta9b04a6a47b2f11d4a76a10fbf824b66d67a551207dbcab928b5459dd95f6d25\t383acd39502745719198fa652535d9f3e70e370b220e40e2868ea4485b215c7f\t3.624",
+  "axiom_audit_module": "KiwiLean.R007.MarkedPinWindowAudit",
+  "axiom_audit_object_sha256": "1ce3ad6762a916870d616b2e8b08b2071d4f4b4b796ce7ba0260f389062fd73f",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.moving_marked_pin_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

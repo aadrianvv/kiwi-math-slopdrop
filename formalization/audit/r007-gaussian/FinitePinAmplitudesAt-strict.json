@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.FinitePinAmplitudesAt",
+  "scope": "A full signed finite-window pin amplitude and stability under moving pin heights, from positive causal rectangles.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FinitePinAmplitudesAt.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinStability": "79b72845f781c679092b89449cf79f701007619d58bf9c2caecbbc587d7fc815",
+    "KiwiLean.R007.PricedPinBox": "464faa45cf318eeabb8a0c570b91134d6c85c262e751cb4b4b2ba5ba8860c4f8",
+    "KiwiLean.R007.AllPinLevels": "3e5acd61f26eda08da1616f8ebf389bdee1e6b878d6bc83164a93b3721249c46",
+    "KiwiLean.R007.PinAmplitudeRegularity": "1c2eeaabdf141a54aaace001fa32942da257b6066b1d63aea35b322fcce393ef"
+  },
+  "source_sha256": "42c3e1d67aee5a18ff22e74d6e99f9c32dec46e7e8982e8674b5c9f0e35da471",
+  "object_sha256": "004cdd5afa4e8568e78fd68265440c6d1b4ebeca19559e1801ac7e5d8b87f6d1",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FinitePinAmplitudesAt\t42c3e1d67aee5a18ff22e74d6e99f9c32dec46e7e8982e8674b5c9f0e35da471\t004cdd5afa4e8568e78fd68265440c6d1b4ebeca19559e1801ac7e5d8b87f6d1\t3.533",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_pin_amplitudes_from_boxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

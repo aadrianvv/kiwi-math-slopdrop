@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.MovingEventStability",
+  "scope": "Ordinary symmetric-difference convergence of horizon-dependent endpoint tests persists under genuine square-root domination; no uniform total variation is asserted.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MovingEventStability.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "0d91dab21d176d948b310935e20a0b7cf8088448f66c6bab0a420908dea6a65c",
+  "object_sha256": "c8f5073d737ddb14b4141b01251e7859e6957f367a37039dc1921300032fc068",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MovingEventStability\t0d91dab21d176d948b310935e20a0b7cf8088448f66c6bab0a420908dea6a65c\tc8f5073d737ddb14b4141b01251e7859e6957f367a37039dc1921300032fc068\t2.856",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.moving_cap_event_stability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

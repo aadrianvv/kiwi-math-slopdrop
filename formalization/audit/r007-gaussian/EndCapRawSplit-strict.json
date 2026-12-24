@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.EndCapRawSplit",
+  "scope": "The whole finite Gaussian center uses exactly one exported coordinate per end white sheet.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapRawSplit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawPacketEnvelope": "b67644de196d856f8606ba7e9f5eae564cb37c89e3b63d0428f3b2991863e0f1"
+  },
+  "source_sha256": "3c90752dac7b220e258f8849674915898507025f960a54a4a02ee851ebf644c4",
+  "object_sha256": "6a1abfa2e0e841056b1ce82d352da5f68aa6167841ac04daf36a87e2c352cc90",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapRawSplit\t3c90752dac7b220e258f8849674915898507025f960a54a4a02ee851ebf644c4\t6a1abfa2e0e841056b1ce82d352da5f68aa6167841ac04daf36a87e2c352cc90\t3.236",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_adjacent_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.two_cap_center_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

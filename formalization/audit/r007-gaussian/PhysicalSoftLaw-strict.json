@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.PhysicalSoftLaw",
+  "scope": "Exact path probability for every continuous lower physical wall, against the correctly oriented genuine logarithmic-grid Gaussian event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalSoftLaw.lean",
+  "source_sha256": "6b343e11d3ff5dca236168292ef27cc7b01142d7da66c4277fcbfb22bbd0e4b2",
+  "object_sha256": "f0d24deff986d932cacc6d87916e72c6d189245531be65b76689a243668db9cf",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalLowerGrid": "be8d46c3785ac223f5709610c6996db6832e55df81fa41bcbd97766dcc83ea1c",
+    "KiwiLean.R007.FiniteSigns": "14968ccb916286687460c3aa848dd36449918bd35df182addce1765138948007"
+  },
+  "receipt_line": "KiwiLean.R007.PhysicalSoftLaw\t6b343e11d3ff5dca236168292ef27cc7b01142d7da66c4277fcbfb22bbd0e4b2\tf0d24deff986d932cacc6d87916e72c6d189245531be65b76689a243668db9cf\t2.817",
+  "axiom_audit_module": "KiwiLean.R007.PhysicalSoftLawAudit",
+  "axiom_audit_object_sha256": "27b88cdee216bf85c1dad88f967f3bfeb4e1c335a57cfc55b1c866862106aeec",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_shifted_path_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.InvisibleSteering",
+  "scope": "One actual finite-energy perturbation of the repeated-pole filter, in its single common physical noise channel, gives a strict negative displacement throughout every interval interior and leaves both entire two-coordinate endpoint states fixed. This is the killed-endpoint positivity input, not a survival prefactor by itself.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/InvisibleSteering.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CausalRealization": "b8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89",
+    "KiwiLean.R007.SteeringPulse": "04bcbd5b9563ad790ca0fa5d04b1c42011c622f156c674528e88704c17f60fa2",
+    "KiwiLean.P4a.OneNoise": "bb5b068a6761b22fc8d2403c600da94cfbbfc27aac72df2f8564e1d0f45078a7",
+    "KiwiLean.P4a.DipCover": "3c9ca582e2065506c05576fd63eab37ff86544d45fedc573f737780d46678106"
+  },
+  "source_sha256": "fc21de3cdbaf86e86757739b2ebc19ffa70e15da927c398b2960a9ad4ff025dc",
+  "object_sha256": "f63fe5e3c4f8844b5928641b63520d27f02dbd7615d89024bf951e0c9e96abcc",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.InvisibleSteering\tfc21de3cdbaf86e86757739b2ebc19ffa70e15da927c398b2960a9ad4ff025dc\tf63fe5e3c4f8844b5928641b63520d27f02dbd7615d89024bf951e0c9e96abcc\t3.725",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.causal_dip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

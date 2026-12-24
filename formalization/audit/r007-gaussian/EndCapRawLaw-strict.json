@@ -1,0 +1,35 @@
+{
+  "module": "KiwiLean.R007.EndCapRawLaw",
+  "scope": "Actual arbitrary two-cap raw record is jointly independent of the intermediate white sheet; reconstruction holds at every central observation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapRawLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndCapRawSplit": "6a1abfa2e0e841056b1ce82d352da5f68aa6167841ac04daf36a87e2c352cc90",
+    "KiwiLean.R007.WhiteCutSupport": "1d6d110b9db3b315c03b8b17786a6f13b4a593d41e56ad1b18bb0352be88a5c2",
+    "KiwiLean.R007.WhiteSheetProduct": "1645a829a15f5d59583a4d05ef477ff4beea59fe734e955989e9a614b394bafa",
+    "KiwiLean.R007.EndCapRawEnvelope": "265dbec42319394745f2206210fbfbb3747e2fd9cf59ff27936373d5dfaf76bb"
+  },
+  "source_sha256": "e53cdd93caa9c56f36588bc07eb4e2becd74ce33739d0326068d68ed1abae6a5",
+  "object_sha256": "d42dd4df96654452b126dd98b822d31217de67ce82fe49ce5a00111169c56660",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapRawLaw\te53cdd93caa9c56f36588bc07eb4e2becd74ce33739d0326068d68ed1abae6a5\td42dd4df96654452b126dd98b822d31217de67ce82fe49ce5a00111169c56660\t4.670",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cap_joint_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cap_coordinates_ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

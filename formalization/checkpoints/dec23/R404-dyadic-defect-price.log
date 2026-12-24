@@ -1,0 +1,13 @@
+'KiwiLean.R404.Triangular.ArmMenger.real_pivot_in_one_defect_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.two_pairs_force_local_arms_with_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outer_four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outward_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.inward_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.spatial_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.separate_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.scale_only_pivot_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.dyadic_pivot_price' depends on axioms: [propext, Classical.choice, Quot.sound]

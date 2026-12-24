@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.PinProjectionMass",
+  "scope": "The actual two endpoint readouts have positive mass on every nonempty bounded interval under the killed-state base Gaussian measure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinProjectionMass.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinReadouts": "27fbfb11ac9179f1e269dbcb98a7464d91202a5d3d583e837243aaa4fe13aab1",
+    "KiwiLean.R007.LinearPinSupport": "df6fead8556b72c308a6f6c1c6423ea8ad57085e0e4edd9836346b8ba2fe0fcd"
+  },
+  "source_sha256": "459103c3c9384643e86b9ddc3297e704b492c808778d7ab9a5a897f59dd4d621",
+  "object_sha256": "8e1a1cc867b490af5f25e1cd69019b4f9b2a597df78d8f79a37598499ba3c387",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinProjectionMass\t459103c3c9384643e86b9ddc3297e704b492c808778d7ab9a5a897f59dd4d621\t8e1a1cc867b490af5f25e1cd69019b4f9b2a597df78d8f79a37598499ba3c387\t3.574",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.left_projection_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.right_projection_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

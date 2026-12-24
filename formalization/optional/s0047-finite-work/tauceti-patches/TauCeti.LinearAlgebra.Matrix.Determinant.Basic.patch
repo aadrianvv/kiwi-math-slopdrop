@@ -1,0 +1,22 @@
+--- a/TauCeti/LinearAlgebra/Matrix/Determinant/Basic.lean
++++ b/TauCeti/LinearAlgebra/Matrix/Determinant/Basic.lean
+@@ -134,7 +134,8 @@
+ theorem det_submatrix_ne_zero_of_map {m n R S l : Type*} [Fintype l] [DecidableEq l] [CommRing R]
+     [CommRing S] (f : R →+* S) {A : Matrix m n R} {r : l → m} {c : l → n}
+     (h : ((A.map f).submatrix r c).det ≠ 0) : (A.submatrix r c).det ≠ 0 := by
+-  rw [← f.map_det_submatrix] at h
++  change (f.mapMatrix (A.submatrix r c)).det ≠ 0 at h
++  rw [← f.map_det] at h
+   exact ne_of_apply_ne f (by rwa [map_zero])
+ 
+ /-- Along an injective ring homomorphism `f`, a minor of `A.map f` is nonzero exactly when the
+@@ -142,7 +143,8 @@
+ theorem det_submatrix_map_ne_zero_iff {m n R S l : Type*} [Fintype l] [DecidableEq l] [CommRing R]
+     [CommRing S] {f : R →+* S} (hf : Function.Injective f) {A : Matrix m n R} {r : l → m}
+     {c : l → n} : ((A.map f).submatrix r c).det ≠ 0 ↔ (A.submatrix r c).det ≠ 0 := by
+-  rw [← f.map_det_submatrix, map_ne_zero_iff f hf]
++  change (f.mapMatrix (A.submatrix r c)).det ≠ 0 ↔ _
++  rw [← f.map_det, map_ne_zero_iff f hf]
+ 
+ /-- **Multilinearity of the determinant in all rows at once.** The determinant of a matrix whose
+ `i`-th row is a sum over a finite set `A i` is the sum, over the choices of one summand in each

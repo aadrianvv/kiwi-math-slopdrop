@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.RawMarkedFactor",
+  "scope": "Actual marked raw two-ended integral equals its two one-sided conditional expectations.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawMarkedFactor.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkedWhiteCutLaw": "2a27add993160a7051f0907d4b0e61573458562bedac856f4d50686f4d47015c",
+    "KiwiLean.R007.WhiteCapProduct": "347088a1ae8dd10033ccad61cd5605fe8fafd8a2d070e83e0a99ca66e7eeec65"
+  },
+  "source_sha256": "4854bda60e55db1d735c75423e6715c6b9981a44ef5241dec65ce8e443596aaf",
+  "object_sha256": "3b00bf0c50bdd22bc4cd3388bd4b9ddab36b5aba8cbc9e5ed6422a2b0575e144",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawMarkedFactor\t4854bda60e55db1d735c75423e6715c6b9981a44ef5241dec65ce8e443596aaf\t3b00bf0c50bdd22bc4cd3388bd4b9ddab36b5aba8cbc9e5ed6422a2b0575e144\t3.024",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.raw_marked_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

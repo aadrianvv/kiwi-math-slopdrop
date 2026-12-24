@@ -1,0 +1,41 @@
+{
+  "module": "KiwiLean.R007.LipschitzCusp",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LipschitzCusp.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CuspKernel": "a2a68a610c372afdd07744fe3385430f7c81df7409ef2d747024a78e6cd05c87"
+  },
+  "source_sha256": "095887eb75af05e93452bde333d2bb445e7f4e30444d8085d48273f47b84e3c0",
+  "object_sha256": "ebba33162af0ef7d7bb69a48a93ac85897d78358160400f99dc12bb368cee73f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LipschitzCusp\t095887eb75af05e93452bde333d2bb445e7f4e30444d8085d48273f47b84e3c0\tebba33162af0ef7d7bb69a48a93ac85897d78358160400f99dc12bb368cee73f\t3.568",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_lipschitz",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_ac",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_derivative_decay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.cusp_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.cusp_ac' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.cusp_derivative_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

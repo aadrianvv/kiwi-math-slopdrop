@@ -1,0 +1,2 @@
+'KiwiLean.R404.VertexMenger.crossing_cut_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.exact_pivot_separator' depends on axioms: [propext, Classical.choice, Quot.sound]

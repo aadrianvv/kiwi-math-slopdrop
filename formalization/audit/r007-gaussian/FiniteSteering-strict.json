@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.FiniteSteering",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteSteering.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6"
+  },
+  "source_sha256": "3e9bfb2feffc930547739b9e8c838986d80e90a67f739f7204106e843d6656fc",
+  "object_sha256": "49cc6a05b93d022f27a89fe2bc51651664320248ca246b63802807c382f593cc",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteSteering\t3e9bfb2feffc930547739b9e8c838986d80e90a67f739f7204106e843d6656fc\t49cc6a05b93d022f27a89fe2bc51651664320248ca246b63802807c382f593cc\t4.930",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finiteSteer_dominates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finiteSteer_norm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.finiteSteer_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.finiteSteer_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

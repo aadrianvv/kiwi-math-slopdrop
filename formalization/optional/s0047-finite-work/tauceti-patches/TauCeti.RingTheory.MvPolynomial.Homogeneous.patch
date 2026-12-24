@@ -1,0 +1,13 @@
+--- a/TauCeti/RingTheory/MvPolynomial/Homogeneous.lean
++++ b/TauCeti/RingTheory/MvPolynomial/Homogeneous.lean
+@@ -338,7 +338,9 @@
+     conv_lhs => rw [← sum_homogeneousComponent P]
+     rw [map_sum]
+     refine Finset.sum_congr rfl fun d _ => ?_
+-    rw [(homogeneousComponent_isHomogeneous d P).eval_smul, zpow_natCast]
++    rw [zpow_natCast]
++    simpa [Pi.smul_def, smul_eq_mul] using
++      (homogeneousComponent_isHomogeneous d P).eval₂_const_mul (RingHom.id K) x (ζ ^ j)
+   -- Weighting by `(ζ ^ j) ^ (-a)` and summing over `j` keeps exactly the degrees `d ≡ a`.
+   have hweight : ∀ (j : ℕ) (d : ℕ), (ζ ^ j) ^ (-a) * (ζ ^ j) ^ (d : ℤ) = (ζ ^ ((d : ℤ) - a)) ^ j :=
+     fun j d => by

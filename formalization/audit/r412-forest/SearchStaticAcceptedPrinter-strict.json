@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticAcceptedPrinter",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticAcceptedPrinter.lean",
+  "source_sha256": "5b68e3c27399bb28fd118477f956d0c0184d74cb24e6b0d792ddfbba54fd8431",
+  "object_sha256": "fbc13ce9630b70fbbb63a51b73fbb91884c4406c1a0e95deb7fec84896b8f42d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticAcceptedPrinter\t5b68e3c27399bb28fd118477f956d0c0184d74cb24e6b0d792ddfbba54fd8431\tfbc13ce9630b70fbbb63a51b73fbb91884c4406c1a0e95deb7fec84896b8f42d\t2.934",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.matrixFirst",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.matrixFirst' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

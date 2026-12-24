@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.PinBoxes",
+  "scope": "Actual measurable exterior-pin box, full-path orthant, and finite unpadded path threshold event used to connect the two processes without conditioning on a single pin.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinBoxes.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualGaussian": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "55e8793a72d8c8a4e9e803b70df65b39ee6299c40841b659c59141c46c887612",
+  "object_sha256": "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinBoxes\t55e8793a72d8c8a4e9e803b70df65b39ee6299c40841b659c59141c46c887612\t21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf\t3.438",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.measurable_whiteBox",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.measurable_finiteGrid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

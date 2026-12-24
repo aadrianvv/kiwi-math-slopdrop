@@ -1,0 +1,31 @@
+--- a/TauCeti/RepresentationTheory/CharacterTable/Pairing.lean
++++ b/TauCeti/RepresentationTheory/CharacterTable/Pairing.lean
+@@ -31,6 +31,19 @@
+ -/
+ 
+ public section
++
++-- In Lean 4.35 the finite-dimensionality consequence of simplicity must be made explicit:
++-- every simple module is a quotient of the finite-dimensional monoid algebra.
++namespace Representation
++variable {k G V : Type*} [Field k] [Group G] [Fintype G] [AddCommGroup V] [Module k V]
++instance (priority := 50) finiteDimensional_asModule_of_irreducible
++    (ρ : Representation k G V) [ρ.IsIrreducible] : FiniteDimensional k ρ.asModule := by
++  let : Nontrivial ρ.asModule := IsSimpleModule.nontrivial (MonoidAlgebra k G) _
++  obtain ⟨m, hm⟩ := exists_ne (0 : ρ.asModule)
++  exact Module.Finite.of_surjective
++    ((LinearMap.toSpanSingleton (MonoidAlgebra k G) ρ.asModule m).restrictScalars k)
++    (IsSimpleModule.toSpanSingleton_surjective _ hm)
++end Representation
+ 
+ namespace TauCeti
+ 
+@@ -201,6 +214,8 @@
+     characterPairing (ofCharacter ρ) (ofCharacter σ) =
+       if Nonempty (Representation.Equiv σ ρ) then (1 : k) else 0 := by
+   rw [characterPairing_ofCharacter]
++  let := ρ.asModuleEquiv.finiteDimensional
++  let := σ.asModuleEquiv.finiteDimensional
+   exact Representation.char_orthonormal ρ σ
+ 
+ /-- An irreducible character pairs to `1` with itself. -/

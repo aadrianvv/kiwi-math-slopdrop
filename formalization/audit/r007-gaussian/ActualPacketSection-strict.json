@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.ActualPacketSection",
+  "scope": "True survival section controlled by two exported boundary Gaussian readings, uniformly over all local probes.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualPacketSection.lean",
+  "source_sha256": "e303e654fbf1f6173cfeaff9666b5c6ea28f6fe8d61b882824e8862f881eb213",
+  "object_sha256": "260f593a6c0196d6d8933ae031696e0f3a75733a129b78d350a697246c4551be",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualPacketSectionCore": "c38a085bc2415c365c539023a6cc860243b4b46024d28e31c43ca673a817140c",
+    "KiwiLean.R007.OutsidePacketPrice": "c7c3e3e5e96979686e42dedc0493369fe491e92d11fc67a39a0482572f0f6abd"
+  },
+  "receipt_line": "KiwiLean.R007.ActualPacketSection\te303e654fbf1f6173cfeaff9666b5c6ea28f6fe8d61b882824e8862f881eb213\t260f593a6c0196d6d8933ae031696e0f3a75733a129b78d350a697246c4551be\t2.919",
+  "axiom_audit_module": "KiwiLean.R007.ActualPacketSectionAudit",
+  "axiom_audit_object_sha256": "f278ce67c352946dafa31a4fd1ea2c57fc3d9d3988c96271c2e72f291e39f487",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_packet_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

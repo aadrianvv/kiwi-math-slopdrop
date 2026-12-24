@@ -1,0 +1,35 @@
+{
+  "base": "a007591313b0372d7937aafb303c20718ee5452f",
+  "scope": "For independent square-integrable coefficients with uniformly bounded log^γ moment C, the real path supremum of centered truncation residuals over n prefixes has second moment ≤4 n C/t^γ for cutoff exp(t), without Gaussianity or an extra power moment. Thus taking t proportional to dyadic block index proves the manuscript's original-to-centered-truncation maximal step at exactly (1+i)^(-γ/2). Uniform white-noise standard-deviation floor through both microscopic endpoints also checked. Coupling to Gaussian blocks / global prefactor still open.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.MaximalTruncation",
+      "sha256": "988f002970b530afa2c660c471b13e2c60cc14ea284291497b9c5f402eaf5e43",
+      "strict_native_exit": 0,
+      "olean_sha256": "8647add97a8cd78e9027c3eb20474facc877ebea1bbbb8f7c89148968fc24e3d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalL2": "ec62f143772f39414cf70b1a54c1ca2d3baf50fa2be0f3ccadd71e0dae5c402c",
+        "KiwiLean.R033.LogTruncation": "81f2686cdb6e4e1ebf96948a19be62841e7ca64cfc1ea0c37a0b66f6f73708a0"
+      },
+      "axioms_output": "'KiwiLean.R033.finite_block_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowFloor",
+      "sha256": "55ffc492ed699a54f29b256bc869671063c0451c146ff1bd446329c9f82a2d5d",
+      "strict_native_exit": 0,
+      "olean_sha256": "d32147ff494a3dc5a7e436ba146f0e5a3c676e7cb1bab39b707f2f41976954cc",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "axioms_output": "'KiwiLean.R033.windowScale_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

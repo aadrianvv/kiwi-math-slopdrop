@@ -1,0 +1,5 @@
+Strict exit 0.
+source SHA256 3258aff3ec1f7dc68442137395cd9be3713e7fa001731be09ac47c09bda1d175
+object SHA256 89a66a36029525e070089618e390a2c3e0744d686536851911c8aa035558cb09
+'KiwiLean.S0012.ae_local_agreement_implies_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.positive_local_event_of_not_ae' depends on axioms: [propext, Classical.choice, Quot.sound]

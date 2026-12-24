@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec23EuclideanCellCoordinates
 import KiwiLean.R404.TriangularMultipointCutoff
 import KiwiLean.R404.TriangularVolumeTupleExpansion
 import KiwiLean.R404.TriangularEuclideanDisk
@@ -13,10 +14,6 @@ open Set MeasureTheory
 open scoped Classical
 
 namespace KiwiLean.R404.Triangular
-
-abbrev PhysicalPlane := EuclideanSpace ℝ (Fin 2)
-
-def scaledEquilateral (R : ℝ) (s : Site) : PhysicalPlane := R⁻¹ • equilateral s
 
 def locatedDisk (R : ℝ) (z : PhysicalPlane) (r : ℝ) : Set Site :=
   {s | dist (scaledEquilateral R s) z ≤ r}

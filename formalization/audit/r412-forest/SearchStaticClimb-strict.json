@@ -1,0 +1,29 @@
+{
+  "module": "KiwiLean.R412.SearchStaticClimb",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticClimb.lean",
+  "source_sha256": "e59d24c9313dda1386a770b9dcd30823d4e5eed4d5d03f4578f81324d52c86b5",
+  "object_sha256": "4f13565248331a64a1912fd3f70679bcdea83fae974f54db6bee8767d4a514c8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticClimb\te59d24c9313dda1386a770b9dcd30823d4e5eed4d5d03f4578f81324d52c86b5\t4f13565248331a64a1912fd3f70679bcdea83fae974f54db6bee8767d4a514c8\t3.737",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.climbQ_val",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.climbQ_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.climbQ_val' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.climbQ_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

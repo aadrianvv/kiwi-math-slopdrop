@@ -1,0 +1,5 @@
+Strict exit 0 post-reset.
+source SHA256 53bafad7a0cc67a6512829c236e8bd8d5c224e5ede40705de09e167c6a9823a8
+object SHA256 10a60c6ab5f05cc55aee7fc6b5d0576285bd0dcc06596263441e1a5046af4e0a
+'KiwiLean.S0012.population_mean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.increment_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

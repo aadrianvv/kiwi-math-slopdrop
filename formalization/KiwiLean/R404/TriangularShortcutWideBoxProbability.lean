@@ -1,7 +1,7 @@
 import KiwiLean.R404.TriangularSiteLawMonotone
 import KiwiLean.R404.TriangularShortcutWideBoxGeometry
-import KiwiLean.R398.PlacedCircuits
-import KiwiLean.R398.DiameterColor
+import KiwiLean.R404.Dec23RecordRings
+import KiwiLean.R398.Dec23CriticalColorReversal
 
 /-! R404 SHORTCUTS §5 large-box reduction. Transfer ordinary critical
 RSW by Boolean monotonicity in the favorable color and take exactly
@@ -56,7 +56,7 @@ def shortcutFavorableBlack (p : Set.Icc (0 : ℝ) 1) : Bool := decide (p < criti
 theorem exists_siteLaw_favorable_shortcutCircuit_lower :
     ∃ (q : ℝ), 0 < q ∧ q ≤ 1 ∧ ∀ (p : Set.Icc (0 : ℝ) 1) (n : ℕ), 20 ≤ n →
       q ≤ (siteLaw p).real (shortcutColorCircuit n (shortcutFavorableBlack p)) := by
-  obtain ⟨q,hq,hRSW⟩ := critical_centered_annularSearch
+  obtain ⟨q,hq,hRSW⟩ := RecordCross.critical_record_rings
   have hWhite (n : ℕ) (hn : 20 ≤ n) : q ≤ (siteLaw critical).real (shortcutColorCircuit n false) :=
     hRSW 0 n hn
   have hBlack (n : ℕ) (hn : 20 ≤ n) : q ≤ (siteLaw critical).real (shortcutColorCircuit n true) := by

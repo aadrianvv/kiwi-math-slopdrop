@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchTapeAdaptiveGate",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeAdaptiveGate.lean",
+  "source_sha256": "d908ffdb408bf67af309a3e56166470cc58c9e9d924d1122cdc666f9a2c1fbf0",
+  "object_sha256": "098c4598f72f38fb2c95a9c68a4a193efa399c4af63a928aa6fc69e7b988002c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeAdaptiveGate\td908ffdb408bf67af309a3e56166470cc58c9e9d924d1122cdc666f9a2c1fbf0\t098c4598f72f38fb2c95a9c68a4a193efa399c4af63a928aa6fc69e7b988002c\t2.819",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.forwardCells_invariant",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.wordGate_view",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.forwardCells_invariant' depends on axioms: [propext]\n'KiwiLean.R412.BitWork.wordGate_view' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

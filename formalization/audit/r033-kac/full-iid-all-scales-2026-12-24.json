@@ -1,0 +1,72 @@
+{
+  "base": "187e24ffcb786c2deaf182739db789b1125b8ba4",
+  "scope": "The whole original iid coordinate array and the whole Gaussian array retain their exact marginals for every dyadic length, not only sufficiently large ones; the maximal squared gap has one uniform logarithmic-moment bound. Also includes the true sign-block cost on paired noise marginals, uniform Brownian height moments and the discrete convolution estimate. This is not the final root-avoidance asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SignBlockMoment",
+      "sha256": "39185677e5bca0af03b68ecae9873af91145e4908f8c740e162913435e25d20a",
+      "strict_native_exit": 0,
+      "olean_sha256": "8073e261beb2a363a0102bd9e6459dd7293200e419ce0d2665f893e74697e95c",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SignBlockPriceDefs": "370bf32653c6a97d620547f81a941301bc980b85341b9cec248a2b7db6ace869"
+      },
+      "axioms_output": "'KiwiLean.R033.sign_price_integral' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.HeightPolynomial",
+      "sha256": "2a8b61fcd815e4fce56a98899c132f54c3a5704b8b6710b1ffd9a27567eda5cf",
+      "strict_native_exit": 0,
+      "olean_sha256": "8a6904455ccf83d6ec78ff9d5f94b25e6ec4db896b01558ad83775cf6a43f988",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianHeight": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd"
+      },
+      "axioms_output": "'KiwiLean.R033.height_power_major' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_height_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.uniform_fresh_height' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadicLevels",
+      "sha256": "9733d8c1e508574d3b19dbecc7b6cb8070728f7f1cb3c753875055f32d624631",
+      "strict_native_exit": 0,
+      "olean_sha256": "f8bc5e0b5e584c8827fe1de79008415dc1d78bb1e823d3d03c16bdf088f96c52",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ConfigProbability": "3afe881e44326a415659905b6ac2713c574e6b64447537116bd8d504bc7dfe1a"
+      },
+      "axioms_output": "'KiwiLean.R033.dyadBin_measurable_level' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.no_large_controls_all' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadCoordinates",
+      "sha256": "da2d176b415a34e43685746c9399f877c52641698f3a8b5dcebab1ed2d4b19c2",
+      "strict_native_exit": 0,
+      "olean_sha256": "d21d5a2dcf8c6b104dbcf794f289da634e0dd4fd23338110dcd5d99f2cce83b5",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.dyad_site_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ProfileConvolution",
+      "sha256": "85017a315fada018630087d686748d39b85c05d06dd252480fbcb04de74341e0",
+      "strict_native_exit": 0,
+      "olean_sha256": "e03dee549a1127da4ade13518ed81cc6610c677c1660a075f402dd82bbe7f191",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.TransferScales": "bf7757777cca90972013415de01746907642d236625fcd5de171af9408fb8b30"
+      },
+      "axioms_output": "'KiwiLean.R033.mesh_poly_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AllDyadicPaths",
+      "sha256": "2587534dd1386820efb7f83974df3732a1bc4c8dfff01d2d06db644d2084a00e",
+      "strict_native_exit": 0,
+      "olean_sha256": "a2fda93bc36bbdcc4c711c3e4d5cab741a527b38e6c58560db7372122cead936",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.DyadicOriginalPath": "678198439026424b4e56c5b2afa74f192db75478038a65175802778ff11ecacf"
+      },
+      "axioms_output": "'KiwiLean.R033.all_dyadic_original_paths' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

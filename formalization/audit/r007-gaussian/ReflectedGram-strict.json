@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ReflectedGram",
+  "scope": "Exact invariance of all position/velocity covariances under real-time reversal with velocity sign reversal.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ReflectedGram.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CausalRealization": "b8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89"
+  },
+  "source_sha256": "b97a4aab397c0b1234962711b3589d8eaebcab07d143b2a7200de3014a90f96d",
+  "object_sha256": "df581e59703a001aca44ce85c60d3533f6c898e6064428984afb88ccad65d171",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ReflectedGram\tb97a4aab397c0b1234962711b3589d8eaebcab07d143b2a7200de3014a90f96d\tdf581e59703a001aca44ce85c60d3533f6c898e6064428984afb88ccad65d171\t3.847",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.reflected_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeExpectedModel",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeExpectedModel.lean",
+  "source_sha256": "76327a3e88d7a4b1545ee50ac270a557d887d5beed898b9ed07534a58c862e56",
+  "object_sha256": "09243d458808718ab8050e5b93bc2eb0e7f3210a3dd6d46df9aab584d76f7477",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeExpectedModel\t76327a3e88d7a4b1545ee50ac270a557d887d5beed898b9ed07534a58c862e56\t09243d458808718ab8050e5b93bc2eb0e7f3210a3dd6d46df9aab584d76f7477\t4.449",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originModel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

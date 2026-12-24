@@ -17,9 +17,6 @@ namespace KiwiLean.R404.Triangular
 def jointLocatedPointArms {ι : Type*} (R : ℝ) (x : ι → Site) (z : ι → PhysicalPlane) (b : ℝ) :
     Set Config := ⋂ i, locatedPointArm R (x i) (z i) b
 
-def euclideanJointCutoff {ι : Type*} (R K : ℝ) (x : ι → Site) : Set Config :=
-  jointOrigin x ∩ {ω | EuclideanArm (K*R) ω}ᶜ
-
 def euclideanProxyEvent {ι : Type*} (R δ K : ℝ) (z : ι → PhysicalPlane) (o : ι) : Set Config :=
   {ω | DiskCutoffProxy ω (fun i => locatedDisk R (z i) δ) o (locatedExterior R 0 K)}
 

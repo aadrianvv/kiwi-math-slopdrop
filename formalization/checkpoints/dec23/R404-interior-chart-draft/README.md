@@ -1,0 +1,11 @@
+# R404: physical two-disk tests with local interior arc charts
+
+This research checkpoint concerns the signed ordinary disk-pair tests used in the actual finite-deck occupation approximation. It does **not** close the ranked percolation theorem.
+
+The local chart theorem needs a chart of an accessible *interior subarc*, not ambient straightening of every endpoint of the entire input arc. `Dec23FixedQuadFromAccessibleArc` constructs the stable fixed quad between enlarged targets; the ensuing six modules make the physical shortcut compactness and upper/lower disagreement argument under the actual local-chart hypothesis. `Dec23RecordWideBoxProbability` uses the independently checked literal centered critical `AnnularCandidate` circuit from `Dec23RecordRings`, together with the exact color reversal, instead of importing the older unrelated cluster-diameter/placed-circuit machinery. The actual reroute and independent-ring argument is the same. The resulting signed disk vector has one radius chosen by the right-continuous points of the finite family of limiting marginal laws. On a given physical sign, all finitely many disk-pair decisions then agree in probability. No independence of pair tests is asserted.
+
+Remaining external inputs include accessible planar interior charts (a separately staged pinned Schoenflies adapter is not yet a native import), ordinary physical blocking and six-arm estimates, and the actual joint weak-state/occupation convergence used in the complete rank. Conditional instances must not be assigned a full Lean badge. ## Native replay
+
+`KiwiLean.R404.Triangular.ordinary_signed_pair_vector_interior` passed strict Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 with `-DwarningAsError=true --error=hasSorry`. Axiom report: `propext`, `Classical.choice`, `Quot.sound` only. Exact source/object/dependency-bound closure: 214/214, manifest SHA256 `5c0eb983eb3d34e326386bacb97434352950fb03c8f713375573e5db2ff63986`. Per-radius disagreement theorem: 212/212. Actual wide-box theorem: 203/203. The new ring-source substitution reduces the previous dependency cone from 285 to 214 without changing the theorem hypotheses. No main badge or claimed full rank.
+
+See `native-closure.tsv` for the precise strict source and object receipt and `endpoint-axioms.log` for the kernel report.

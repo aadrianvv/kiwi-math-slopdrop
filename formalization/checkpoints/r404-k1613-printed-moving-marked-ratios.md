@@ -1,0 +1,9 @@
+# K1613: moving exact-mass spatial moments from ordinary sources
+
+`KiwiLean.R404.Triangular.Shape.marked_exact_ratios_from_printed` derives a common limit for every product of compactly supported nonnegative bounded continuous spatial tests, over all positive real mesh sequences, raw biases with normalized bias tending to any fixed real λ, and positive-volume sequences with n/R^d tending to any v>0. The numerator and denominator are the original Bernoulli lattice-cluster event, conditioned on an exact integer volume, not a histogram or an assumed conditional limit.
+
+The proof uses the actual simultaneous-mark Fisher reservoir, true sub-arm and terminal volume atom inversion, Euclidean cutoff-cell test limits, and elimination of the radius cutoff. The attached shrinking-energy theorem bounds real near-diagonal two-mark read energy on the literal lattice by the uncut nearest-neighbor integrable continuum majorant and a genuine higher moment; it does not yet assert nonatomicity. The scalar, signed near-critical and mixed-arm inputs are exactly those explicitly stated in the existing printed-source cluster-profile front door. No change to ranked status.
+
+The 128 imported Schoenflies modules are the existing pinned Álvaro Begué Apache-2.0 topology port, not new Kiwi sources. Each of their source hashes matches the 130-module upstream-archive/Lean-4.35 patch recipe in [the optional dependency README](../optional/r404-schoenflies/README.md); the original license, credit, patch and checksums are retained.
+
+Lean 4.35.0; Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; warnings and `sorry`s are errors. The adjacent manifest records exact source and olean hashes **and** matching direct dependency receipts for all 942 local modules; SHA-256 `678a23a19ffe5edee6f492cea102c7396aa27f41b451a9c409d25ef413569cfd`. No claim of completion of the full ranked entry.

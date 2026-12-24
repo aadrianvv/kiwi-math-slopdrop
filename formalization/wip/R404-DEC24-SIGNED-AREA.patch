@@ -1,0 +1,1153 @@
+# UNCHECKED assembly sources for R404. Apply from repository root with: git apply <this-file>
+# Base: dot-lean-r404-record-geometry 765b1ef7e7f3dceab3d7402df29a4667c8e20a80.
+# Physical dependencies: original Ellie 4429f9144fc9ab27f72024270dc8b527ffaf9767; Dec23AreaPointChart includes a strict-lint repair.
+# Six new assembly modules remain subject to fresh native replay. This checkpoint is not a result or rank badge.
+diff --git a/formalization/KiwiLean/R404/Dec23FixedGPSAreaCells.lean b/formalization/KiwiLean/R404/Dec23FixedGPSAreaCells.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23FixedGPSAreaCells.lean
+@@ -0,0 +1,76 @@
++import KiwiLean.R404.Dec23AreaAtomTests
++import KiwiLean.R404.Dec23FixedCartesianDeck
++/-! Raw physical root and outer weights are GPS's *fixed* Borel patch
++observables: never an R-dependent test, approximate polygon, or random
++annulus. Integer flooring at the root and outer window cancels exactly. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal Classical Topology
++
++def patchCoordinate (x:ℝ×ℝ)(i:Fin 2):ℝ:=
++  ![(areaAxialChart.symm x).re,(areaAxialChart.symm x).im] i
++
++def fixedGpsTile {m:ℕ}(β h:ℝ)(j:CartesianDeck m):Set (ℝ×ℝ):={x|‖x‖≤β/20 ∧
++   ∀i:Fin 2,(j i:ℝ)≤patchCoordinate x i/(2*h) ∧ patchCoordinate x i/(2*h)<(j i:ℝ)+1}
++
++theorem measurable_fixedGpsTile {m:ℕ}(β h:ℝ)(j:CartesianDeck m):MeasurableSet (fixedGpsTile β h j):=by
++  have P (i:Fin 2):Continuous (fun x=>patchCoordinate x i):=by
++    fin_cases i
++    · exact Complex.continuous_re.comp areaAxialChart.symm.continuous
++    · exact Complex.continuous_im.comp areaAxialChart.symm.continuous
++  unfold fixedGpsTile
++  simp only [setOf_and,setOf_forall]
++  exact (measurableSet_le continuous_norm.measurable measurable_const).inter
++    (MeasurableSet.iInter (fun i=>(measurableSet_le measurable_const ((P i).div_const _).measurable).inter
++      (measurableSet_lt ((P i).div_const _).measurable measurable_const)))
++
++theorem fixedGpsTile_exact {m:ℕ}{β h R A:ℝ}(bp:0≤β)(hp:0<h)(rp:0<R)
++    (A0:0≤A)(size:A/(2*h)+1≤(m:ℝ))
++    (inside:∀z∈reservoirCore 0 ⌊β*R⌋₊,‖scaledEquilateral R z‖≤A)
++    (j:CartesianDeck m)(z:Site):
++     areaPoint R z∈fixedGpsTile β h j ↔ z∈reservoirCore 0 ⌊β*R⌋₊ ∧ deckIndex m R h z=j:=by
++  have coord (i:Fin 2):patchCoordinate (areaPoint R z) i=(scaledEquilateral R z) i:=by
++    unfold patchCoordinate areaPoint
++    rw [areaAxialChart.symm_apply_apply]
++    fin_cases i <;> rfl
++  change (‖areaPoint R z‖≤β/20 ∧ _) ↔ _
++  rw [←site_in_fixed_axial_core z rp bp]
++  apply and_congr_right
++  intro zw
++  have uq:=deckIndex_uncut hp A0 size (inside z zw)
++  constructor
++  · intro test
++    funext i
++    apply Subtype.ext
++    rw [uq i]
++    apply Int.floor_eq_iff.mpr
++    simpa only [coord i] using test i
++  · intro ij i
++    rw [coord i]
++    apply Int.floor_eq_iff.mp
++    change scaledAddress R h z i=(j i:ℤ)
++    exact (uq i).symm.trans (congrArg (fun w:CartesianDeck m=>(w i:ℤ)) ij)
++
++theorem exact_old_circle_weight {m:ℕ}{β h R A e b:ℝ}(bp:0≤β)(hp:0<h)(rp:0<R)
++    (A0:0≤A)(size:A/(2*h)+1≤(m:ℝ))(he:2*h≤e)(eb:e≤b/4)
++    (inside:∀z∈reservoirCore 0 ⌊β*R⌋₊,‖scaledEquilateral R z‖≤A)
++    (a:ℝ≥0)(j:CartesianDeck m)(v:ArmLabels):
++    (gpsPhysicalArea R b (deckCenter h j) a (shortcutThresholdConfig critical v)).toMeasure.real (fixedGpsTile β h j)=
++    (a:ℝ)*criticalCellWeight (reservoirCore 0 ⌊β*R⌋₊) (deckIndex m R h)
++      (oldCircleGate (deckCenter h) (deckIndex m R h) R b v) j:=by
++  apply critical_weight_is_fixed_measure _ _ R b a _ _ (measurable_fixedGpsTile _ _ _) j
++    (fixedGpsTile_exact bp hp rp A0 size inside j)
++  intro z zw zj
++  have ow:=fixed_deck_contains_every_site hp he A0 size (inside z zw)
++  rw [zj] at ow
++  have cv:R • asComplex (scaledEquilateral R z)=center z:=by
++    change R • (R⁻¹ • center z)=center z
++    rw [smul_smul,mul_inv_cancel₀ rp.ne',one_smul]
++  rw [←cv,dist_smul₀,Real.norm_eq_abs,abs_of_pos rp,asComplex_dist]
++  exact (mul_le_mul_of_nonneg_left ((show dist _ _≤e from ow).trans eb) rp.le).trans_eq (by ring)
++
++#print axioms measurable_fixedGpsTile
++#print axioms exact_old_circle_weight
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23AreaAtomTests.lean b/formalization/KiwiLean/R404/Dec23AreaAtomTests.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23AreaAtomTests.lean
+@@ -0,0 +1,65 @@
++import KiwiLean.R404.Dec23RawAreaAtoms
++import KiwiLean.R404.Dec23PhysicalOldCircleRead
++/-! An actual GPS critical fixed-circle measurement is an atomic measure
++in the fixed observation chart, regardless of which signed disks happen
++to be joined. This identifies the critical weight vector pathwise, not
++just in distribution or up to a possibly oscillating scalar. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal Classical Topology
++
++theorem weighted_atoms_on_borel (R:ℝ)(a:ℝ≥0)(V:Finset Site)(A:Set (ℝ×ℝ))(am:MeasurableSet A):
++    (areaClusterMeasure R a V).toMeasure.real A =
++      (a:ℝ)*∑z∈V,if areaPoint R z∈A then (1:ℝ) else 0:=by
++  rw [areaClusterMeasure,FiniteMeasure.toMeasure_smul,measureReal_nnreal_smul_apply,FiniteMeasure.toMeasure_sum]
++  congr 1
++  induction V using Finset.induction_on with
++  | empty => simp
++  | @insert x s hn ih =>
++      rw [Finset.sum_insert hn,Finset.sum_insert hn,measureReal_add_apply,ih]
++      by_cases yes:areaPoint R x∈A
++      · simp [areaSingleSite,measureReal_def,Measure.dirac_apply' _ am,yes]
++      · simp [areaSingleSite,measureReal_def,Measure.dirac_apply' _ am,yes]
++
++/-- At scale R take the fixed-annulus inner disk of radius b/4 and
++the true outer tile circle of radius b. Coordinates below are in the
++axial chart, exactly the pushforward of GPS's atomic measure. -/
++def gpsAreaSites (R b:ℝ)(c:PhysicalPlane)(w:Config):Finset Site:=
++  ((finite_circleReadBoard (R • asComplex c) (R*b/4-1)).toFinset).filter
++    (fun z=>occupiedCircleGate (R • asComplex c) (R*b) w z)
++
++def gpsPhysicalArea (R b:ℝ)(c:PhysicalPlane)(a:ℝ≥0)(w:Config):FiniteMeasure (ℝ×ℝ):=
++  areaClusterMeasure R a (gpsAreaSites R b c w)
++
++theorem critical_weight_is_fixed_measure {ι:Type*} [Fintype ι] (o:ι→PhysicalPlane)(idx:Site→ι)
++    (R b:ℝ)(a:ℝ≥0)(W:Finset Site)(A:Set (ℝ×ℝ))(am:MeasurableSet A)(j:ι)
++    (cell:∀z:Site,areaPoint R z∈A ↔ z∈W ∧ idx z=j)
++    (inside:∀z∈W,idx z=j→dist (center z) (R • asComplex (o j))≤R*b/4)(v:ArmLabels):
++    (gpsPhysicalArea R b (o j) a (shortcutThresholdConfig critical v)).toMeasure.real A =
++      (a:ℝ)*criticalCellWeight W idx (oldCircleGate o idx R b v) j:=by
++  rw [gpsPhysicalArea,weighted_atoms_on_borel R a _ A am]
++  congr 1
++  let V:=gpsAreaSites R b (o j) (shortcutThresholdConfig critical v)
++  have eql:V.filter (fun z=>areaPoint R z∈A)=W.filter (fun z=>idx z=j ∧ oldCircleGate o idx R b v z):=by
++    ext z
++    constructor
++    · intro h
++      obtain ⟨hV,hA⟩:=Finset.mem_filter.mp h
++      obtain ⟨zw,zi⟩:=(cell z).mp hA
++      have g:occupiedCircleGate (R • asComplex (o j)) (R*b) (shortcutThresholdConfig critical v) z:=(Finset.mem_filter.mp hV).2
++      exact Finset.mem_filter.mpr ⟨zw,zi,by simpa only [oldCircleGate,zi] using g⟩
++    · intro h
++      obtain ⟨zw,zi,g⟩:=Finset.mem_filter.mp h
++      refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Set.Finite.mem_toFinset.mpr ?_,?_⟩,(cell z).mpr ⟨zw,zi⟩⟩
++      · change dist (center z) (R • asComplex (o j))≤R*b/4-1+1
++        rw [sub_add_cancel];exact inside z zw zi
++      · simpa only [oldCircleGate,zi] using g
++  unfold criticalCellWeight
++  change (∑z∈V,if areaPoint R z∈A then (1:ℝ) else 0)=_
++  rw [←Finset.sum_filter,←Finset.sum_filter,eql]
++
++#print axioms weighted_atoms_on_borel
++#print axioms critical_weight_is_fixed_measure
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23RawAreaAtoms.lean b/formalization/KiwiLean/R404/Dec23RawAreaAtoms.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23RawAreaAtoms.lean
+@@ -0,0 +1,31 @@
++import KiwiLean.R404.Dec23AreaPointChart
++import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
++import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
++/-! The finite Dirac counting measure on the actual mesh and its mass. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory TopologicalSpace
++open scoped BoundedContinuousFunction ENNReal NNReal Topology Classical BigOperators
++
++def areaSingleSite (x:ℝ×ℝ) : FiniteMeasure (ℝ×ℝ):=⟨Measure.dirac x,inferInstance⟩
++
++def areaClusterMeasure (R:ℝ) (a:ℝ≥0) (C:Finset Site):FiniteMeasure (ℝ×ℝ):=
++  a • (∑v∈C,areaSingleSite (areaPoint R v))
++
++theorem areaClusterMeasure_eval (R:ℝ) (a:ℝ≥0) (C:Finset Site) (φ:(ℝ×ℝ)→ᵇℝ≥0):
++    (areaClusterMeasure R a C).testAgainstNN φ = a*(∑v∈C,φ (areaPoint R v)):=by
++  simp only [areaClusterMeasure,FiniteMeasure.smul_testAgainstNN_apply,smul_eq_mul]
++  congr 1
++  apply ENNReal.coe_inj.mp
++  rw [FiniteMeasure.testAgainstNN_coe_eq,FiniteMeasure.toMeasure_sum,lintegral_finsetSum_measure]
++  simp [areaSingleSite,lintegral_dirac]
++
++theorem areaClusterMeasure_mass (R:ℝ) (a:ℝ≥0) (C:Finset Site):
++    (areaClusterMeasure R a C).mass=a*(C.card:ℝ≥0):=by
++  rw [←FiniteMeasure.testAgainstNN_one,areaClusterMeasure_eval]
++  simp
++
++#print axioms areaClusterMeasure_eval
++#print axioms areaClusterMeasure_mass
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23AreaPointChart.lean b/formalization/KiwiLean/R404/Dec23AreaPointChart.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23AreaPointChart.lean
+@@ -0,0 +1,55 @@
++import KiwiLean.R398.ArmDomain
++import KiwiLean.R404.TriangularArmCoreBounds
++/-! The equilateral-to-axial change of coordinates, including the exact closed core. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory TopologicalSpace KiwiLean.R398.Arm
++open scoped ENNReal Topology Classical BigOperators
++
++def areaAxialChart : ℂ ≃ₜ ℝ × ℝ where
++  toFun z := (z.re-z.im/Real.sqrt 3, 2*z.im/Real.sqrt 3)
++  invFun u := ⟨u.1+u.2/2,Real.sqrt 3*u.2/2⟩
++  left_inv z := by
++    apply Complex.ext <;> dsimp <;> field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
++    ring
++  right_inv u := by
++    apply Prod.ext <;> dsimp <;> field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
++    ring
++  continuous_toFun := by fun_prop
++  continuous_invFun := by
++    exact Complex.equivRealProdCLM.symm.continuous.comp ((continuous_fst.add (continuous_snd.div_const 2)).prodMk
++       ((continuous_snd.const_mul (Real.sqrt 3)).div_const 2))
++
++def areaPoint (R:ℝ) (x:Site):ℝ×ℝ:=areaAxialChart (R⁻¹ • center x)
++
++theorem areaPoint_coordinates (R:ℝ) (x:Site):
++    areaPoint R x=((x.1:ℝ)/R,(x.2:ℝ)/R):=by
++  apply Prod.ext
++  · change (R⁻¹ • center x).re-(R⁻¹ • center x).im/Real.sqrt 3=_
++    simp only [Complex.smul_re,Complex.smul_im,smul_eq_mul]
++    change R⁻¹*((x.1:ℝ)+(x.2:ℝ)/2)-(R⁻¹*(Real.sqrt 3*(x.2:ℝ)/2))/Real.sqrt 3=_
++    rw [div_eq_mul_inv (x.1:ℝ) R]
++    field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
++    ring
++  · change 2*(R⁻¹ • center x).im/Real.sqrt 3=_
++    simp only [Complex.smul_im,smul_eq_mul]
++    change 2*(R⁻¹*(Real.sqrt 3*(x.2:ℝ)/2))/Real.sqrt 3=_
++    rw [div_eq_mul_inv (x.2:ℝ) R]
++    field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3)]
++
++
++theorem areaPoint_dist {R:ℝ} (rp:0<R) (x y:Site):
++    dist (areaPoint R x) (areaPoint R y) = (latticeDist x y:ℝ)/R:=by
++  simp only [areaPoint_coordinates,Prod.dist_eq,Real.dist_eq,←sub_div,abs_div,abs_of_pos rp,
++    latticeDist,siteRadius,Prod.fst_sub,Prod.snd_sub,Nat.cast_max,Nat.cast_natAbs,Int.cast_abs,Int.cast_sub]
++  rw [abs_sub_comm (x.1:ℝ),abs_sub_comm (x.2:ℝ),max_div_div_right rp.le]
++
++theorem areaPoint_cell {R:ℝ} (rp:0<R) (x z:Site) (t:ℕ):
++    z∈reservoirCore x t ↔ dist (areaPoint R x) (areaPoint R z)≤((t/20:ℕ):ℝ)/R:=by
++  rw [mem_reservoirCore,areaPoint_dist rp,div_le_div_iff_of_pos_right rp]
++  exact_mod_cast Iff.rfl
++
++#print axioms areaPoint_coordinates
++#print axioms areaPoint_cell
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23PhysicalOldCircleRead.lean b/formalization/KiwiLean/R404/Dec23PhysicalOldCircleRead.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23PhysicalOldCircleRead.lean
+@@ -0,0 +1,55 @@
++import KiwiLean.R404.Dec23GPSCircleLocal
++import KiwiLean.R404.Dec23SparsePairMeasurable
++import KiwiLean.R404.Dec23EqualDiskCells
++import KiwiLean.R404.Dec23AreaPointChart
++/-! Exact fixed-circle occupation gates from GPS, before taking a limit.
++The half-open measurement tile can be much smaller than the circle and
++all of its sites use the same frozen center. Equilateral and complex
++coordinates agree exactly at the physical mesh. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal Classical Topology
++
++def oldCircleGate {ι:Type*}(cs:ι→PhysicalPlane)(idx:Site→ι)(R b:ℝ)(v:ArmLabels)(z:Site):Prop:=
++  occupiedCircleGate (R • asComplex (cs (idx z))) (R*b) (shortcutThresholdConfig critical v) z
++
++theorem frozen_circle_read {ι:Type*}(cs:ι→PhysicalPlane)(idx:Site→ι){R γ e:ℝ}(rp:0<R)
++    (wide:8≤R*(2*γ/3))(room:e≤(2*γ/3)/16)(W:Finset Site)
++    (own:∀z∈W,z∈locatedDisk R (cs (idx z)) e):
++    (∀z:Site,MeasurableSet {v|oldCircleGate cs idx R (2*γ/3) v z}) ∧
++    ∀v:ArmLabels,∀z∈W,(v∈siteArmFlag critical (γ*R) z→oldCircleGate cs idx R (2*γ/3) v z) ∧
++      (oldCircleGate cs idx R (2*γ/3) v z→v∈siteArmFlag critical ((γ*R)/2) z):=by
++  constructor
++  · intro z
++    exact (measurable_occupied_circle _ _ _).preimage (measurePreserving_shortcutThresholdConfig critical).measurable
++  intro v z zw
++  have cv:R • asComplex (scaledEquilateral R z)=center z:=by
++    change R • (R⁻¹ • center z)=center z
++    rw [smul_smul,mul_inv_cancel₀ rp.ne',one_smul]
++  have near:dist (center z) (R • asComplex (cs (idx z)))≤(R*(2*γ/3))/16:=by
++    rw [←cv,dist_smul₀,Real.norm_eq_abs,abs_of_pos rp,asComplex_dist]
++    calc R*dist (scaledEquilateral R z) (cs (idx z))≤R*((2*γ/3)/16):=
++           mul_le_mul_of_nonneg_left ((show dist _ _≤e from own z zw).trans room) rp.le
++         _=_:=by ring
++  have test:=gps_circle_gate_between_exact_flags (R • asComplex (cs (idx z))) wide near critical v
++  rwa [show 3*(R*(2*γ/3))/2=γ*R by ring] at test
++
++/-- The axial root window has exactly the same fixed boundary at each
++positive mesh: the floor and the division by twenty cancel for integer
++site radii. There is no mesh-dependent limit of a boundary charge. -/
++theorem site_in_fixed_axial_core (z:Site){R β:ℝ}(rp:0<R)(bp:0≤β):
++    z∈reservoirCore 0 ⌊β*R⌋₊ ↔ ‖areaPoint R z‖≤β/20:=by
++  have zero:areaPoint R 0=0:=by rw [areaPoint_coordinates];simp
++  have dis:=areaPoint_dist rp 0 z
++  rw [zero,dist_zero_left] at dis
++  rw [mem_reservoirCore,dis]
++  have num:0≤β*R:=mul_nonneg bp rp.le
++  rw [Nat.le_div_iff_mul_le (by norm_num),Nat.le_floor_iff num,div_le_iff₀ rp]
++  push_cast
++  constructor <;> intro H <;> linarith only [H]
++
++#print axioms frozen_circle_read
++#print axioms site_in_fixed_axial_core
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23SparsePairMeasurable.lean b/formalization/KiwiLean/R404/Dec23SparsePairMeasurable.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23SparsePairMeasurable.lean
+@@ -0,0 +1,73 @@
++import KiwiLean.R404.Dec23SparsePairReads
++import KiwiLean.R404.Dec23PairProxyCap
++import KiwiLean.R404.Dec23ActualGuardMoments
++import KiwiLean.R404.Dec23GPSAreaCircle
++/-! Genuine finite-site statistic and its cap under the common threshold labels.
++Outer disk links are unlocalized plane paths: they are countable unions
++of true walk cylinders, not assumed measurable variables. Old critical
++weights can be sampled by the literal occupied-hex circle observable. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal symmDiff Classical
++variable {ι:Type*} [Fintype ι]
++
++theorem measurable_terminalPair (A B:Set Site):
++    MeasurableSet {w:Config|terminalPair (openSites w) A B}:=by
++  have E:{w:Config|terminalPair (openSites w) A B}=⋃x:A,{w:Config|hitsPiece (openSites w) x.val B}:=by
++    ext w
++    simp only [mem_ofPred_eq,mem_iUnion,hitsPiece,sitePiece,terminalPair]
++    constructor
++    · rintro ⟨x,xa,y,yb,P⟩;exact ⟨⟨x,xa⟩,y,P,yb⟩
++    · rintro ⟨x,y,P,yb⟩;exact ⟨x.val,x.property,y,yb,P⟩
++  rw [E]
++  exact MeasurableSet.iUnion (fun x=>measurable_hit_terminal x.val B)
++
++theorem measurable_occupied_circle (o:ℂ)(b:ℝ)(z:Site):
++    MeasurableSet {w:Config|occupiedCircleGate o b w z}:=
++  measurable_hit_terminal z {s|∃u∈tile s,dist u o=b}
++
++private theorem measurable_decide_of_measurableSet {Ω:Type*}[MeasurableSpace Ω]
++    (P:Ω→Prop)(m:MeasurableSet {x|P x}):Measurable (fun x=>decide (P x)):=by
++  have E:(fun x=>decide (P x))=(fun x=>if x∈{u|P u} then true else false):=by
++    funext x
++    by_cases h:P x <;> simp [h]
++  rw [E]
++  exact Measurable.ite m measurable_const measurable_const
++
++omit [Fintype ι] in
++theorem measurable_true_signed_edge_data (p:Set.Icc (0:ℝ) 1)(W I:Finset Site)(idx:Site→ι)(Q:ι→Set Site)
++    (G:ArmLabels→Site→Prop)(gm:∀z,MeasurableSet {v|G v z})(k:ℝ)(D:Finset (ι×ι)):
++    Measurable (fun v=>trueEdgeData (openSites (shortcutThresholdConfig p v)) W I idx Q (G v) k D):=by
++  let w:=shortcutThresholdConfig p
++  have mw:Measurable w:=(measurePreserving_shortcutThresholdConfig p).measurable
++  have weights (S:Finset Site)(i:ι):Measurable (fun v=>k*criticalCellWeight S idx (G v) i):=by
++    apply measurable_const.mul
++    apply Finset.measurable_sum S
++    intro z _
++    by_cases h:idx z=i
++    · simpa only [h,true_and] using Measurable.ite (gm z) (measurable_const:Measurable (fun _:ArmLabels=>(1:ℝ)))
++        (measurable_const:Measurable (fun _:ArmLabels=>(0:ℝ)))
++    · simp [h]
++  apply Measurable.prodMk _ ((Measurable.of_eval (weights W)).prodMk (Measurable.of_eval (weights I)))
++  apply Measurable.of_eval
++  intro e
++  exact measurable_decide_of_measurableSet _ ((measurable_terminalPair (Q e.val.1) (Q e.val.2)).preimage mw)
++
++theorem integrable_capped_signed_edge_read (p:Set.Icc (0:ℝ) 1)(W I:Finset Site)(idx:Site→ι)(Q:ι→Set Site)
++    (G:ArmLabels→Site→Prop)(gm:∀z,MeasurableSet {v|G v z})(k:ℝ)(D:Finset (ι×ι))(J:Finset ι)
++    (far:ι→Finset ι){φ:ℝ→ℝ}(hc:Continuous φ){C:ℝ}(cp:0≤C):
++    Integrable (fun v=>min C (max 0 (pairAreaProbe far φ (deckPairDiagram D J
++        (trueEdgeData (openSites (shortcutThresholdConfig p v)) W I idx Q (G v) k D))))) shortcutUniformProduct:=by
++  let g:=fun v=>trueEdgeData (openSites (shortcutThresholdConfig p v)) W I idx Q (G v) k D
++  have sm:=((cappedPairDiagram hc far cp).continuous.comp (continuous_deckDiagram D J)).measurable.comp
++    (measurable_true_signed_edge_data p W I idx Q G gm k D)
++  refine (integrable_const C).mono' sm.aestronglyMeasurable (ae_of_all _ (fun v=>?_))
++  change ‖min C (max 0 (pairAreaProbe far φ (deckPairDiagram D J (g v))))‖≤C
++  rw [Real.norm_eq_abs,abs_of_nonneg (le_min cp (le_max_left _ _))]
++  exact min_le_left _ _
++
++#print axioms measurable_terminalPair
++#print axioms integrable_capped_signed_edge_read
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23FixedCartesianDeck.lean b/formalization/KiwiLean/R404/Dec23FixedCartesianDeck.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23FixedCartesianDeck.lean
+@@ -0,0 +1,61 @@
++import KiwiLean.R404.Dec23FixedDiskGuard
++/-! Genuine finite, mesh-independent Cartesian terminal labels for every
++scaled axial crop. Clamping is used for sites outside the observed frame
++only; for every observed site the full ordinary floor-address is retained.
++Thus without a random matching or a growing list of centers one gets the
++same fixed locations in the signed and critical marginal limits. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal Classical Topology
++
++abbrev CartesianDeck (m:ℕ):=Fin 2→Icc (-(m:ℤ)) (m:ℤ)
++
++def deckIndex (m:ℕ)(R h:ℝ)(z:Site):CartesianDeck m:=fun i=>
++  ⟨max (-(m:ℤ)) (min (m:ℤ) (scaledAddress R h z i)),le_max_left _ _,max_le (by omega) (min_le_left _ _)⟩
++
++def deckCenter {m:ℕ}(h:ℝ)(v:CartesianDeck m):PhysicalPlane:=
++  cartesianTileCenter h (fun i=>(v i:ℤ))
++
++theorem deckIndex_uncut {R h A:ℝ}(hp:0<h)(_A0:0≤A){m:ℕ}(size:A/(2*h)+1≤(m:ℝ))
++    {z:Site}(inside:‖scaledEquilateral R z‖≤A):
++    ∀i:Fin 2,(deckIndex m R h z i:ℤ)=scaledAddress R h z i:=by
++  intro i
++  let x:=(scaledEquilateral R z) i
++  have pos:0<2*h:=by positivity
++  have a:|x|≤A:=(show |x|≤‖scaledEquilateral R z‖ by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le (scaledEquilateral R z) i).trans inside
++  have U: x/(2*h)≤A/(2*h):=div_le_div_of_nonneg_right (abs_le.mp a).2 pos.le
++  have V: -(A/(2*h))≤x/(2*h):=by rw [←neg_div];exact div_le_div_of_nonneg_right (abs_le.mp a).1 pos.le
++  have floor:(⌊x/(2*h)⌋:ℝ)≤x/(2*h):=Int.floor_le _
++  have top:x/(2*h)<(⌊x/(2*h)⌋:ℝ)+1:=Int.lt_floor_add_one _
++  have upper:⌊x/(2*h)⌋≤(m:ℤ):=by exact_mod_cast (show (⌊x/(2*h)⌋:ℝ)≤(m:ℝ) by linarith only [floor,U,size])
++  have lower:-(m:ℤ)≤⌊x/(2*h)⌋:=by exact_mod_cast (show -(m:ℝ)≤(⌊x/(2*h)⌋:ℝ) by linarith only [top,V,size])
++  change max (-(m:ℤ)) (min (m:ℤ) ⌊x/(2*h)⌋)=⌊x/(2*h)⌋
++  rw [min_eq_right upper,max_eq_right lower]
++
++theorem fixed_deck_contains_every_site {R h e A:ℝ}(hp:0<h)(he:2*h≤e)(A0:0≤A){m:ℕ}
++    (size:A/(2*h)+1≤(m:ℝ)){z:Site}(obs:‖scaledEquilateral R z‖≤A):
++     z∈locatedDisk R (deckCenter h (deckIndex m R h z)) e:=by
++  have H:(fun i=>(deckIndex m R h z i:ℤ))=scaledAddress R h z:=funext (deckIndex_uncut hp A0 size obs)
++  unfold deckCenter
++  rw [H]
++  exact center_closed_disk_cover R hp he z
++
++theorem scaled_norm_of_lattice_radius {R:ℝ}(rp:0<R)(y:Site):
++    ‖scaledEquilateral R y‖≤2*(latticeDist 0 y:ℝ)/R:=by
++  rw [scaledEquilateral,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr rp),←div_eq_inv_mul]
++  exact div_le_div_of_nonneg_right (euclideanRadius_le_two_latticeDist_zero _) rp.le
++
++theorem finite_deck_in_axial_frame {A h:ℝ}(A0:0≤A)(hp:0<h):
++    ∃m:ℕ,∀R:ℝ,0<R→∀e:ℝ,2*h≤e→∀z:Site,(latticeDist 0 z:ℝ)≤A*R→
++      z∈locatedDisk R (deckCenter h (deckIndex m R h z)) e:=by
++  refine ⟨⌈(2*A)/(2*h)+1⌉₊,?_⟩
++  intro R rp e he z hz
++  have norm:‖scaledEquilateral R z‖≤2*A:=(scaled_norm_of_lattice_radius rp z).trans
++    ((div_le_iff₀ rp).mpr (by linarith only [hz]))
++  exact fixed_deck_contains_every_site hp he (mul_nonneg (by norm_num) A0) (Nat.le_ceil _) norm
++
++#print axioms deckIndex_uncut
++#print axioms finite_deck_in_axial_frame
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23FixedSignedDataset.lean b/formalization/KiwiLean/R404/Dec23FixedSignedDataset.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23FixedSignedDataset.lean
+@@ -0,0 +1,65 @@
++import KiwiLean.R404.Dec23SparsePhysicalDeck
++import KiwiLean.R404.Dec23FixedCartesianDeck
++import KiwiLean.R404.Dec23PhysicalOldCircleRead
++import KiwiLean.R404.Dec23AreaScaleChange
++/-! Unconditioned fixed finite observation on the ORIGINAL common iid
++uniform labels: signed whole-plane connections between deterministic
++physical disks, and fair outer-circle measures in fixed deterministic
++cells. The raw diagram contains no cluster-volume test or pivotal mark. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal Classical Topology BoundedContinuousFunction
++
++structure SignedAreaStencil where
++  grid:ℕ
++  spacing:ℝ
++  rootScale:ℝ
++  outerScale:ℝ
++  armScale:ℝ
++  radiusBound:ℝ
++
++namespace SignedAreaStencil
++abbrev V (S:SignedAreaStencil):=CartesianDeck S.grid
++def cs (S:SignedAreaStencil):S.V→PhysicalPlane:=deckCenter S.spacing
++def far (S:SignedAreaStencil):S.V→Finset S.V:=farCenters S.cs S.armScale S.radiusBound
++def guards (S:SignedAreaStencil):Finset S.V:=remoteDiskLabels 0 (16*S.rootScale) S.cs Finset.univ
++def active (S:SignedAreaStencil):Finset S.V:=activeCenters S.cs (S.rootScale+S.radiusBound)
++def edges (S:SignedAreaStencil):Finset (S.V×S.V):=sparseEdges S.active S.guards S.far
++abbrev Data (S:SignedAreaStencil):= (S.edges→Bool)×(S.V→ℝ)×(S.V→ℝ)
++def roots (S:SignedAreaStencil)(R:ℝ):=reservoirCore 0 ⌊S.rootScale*R⌋₊
++def crop (S:SignedAreaStencil)(R:ℝ):=reservoirCore 0 ⌊S.outerScale*R⌋₊
++def observe (S:SignedAreaStencil)(e R:ℝ)(p:Icc (0:ℝ) 1)(v:ArmLabels):S.Data:=
++  trueEdgeData (openSites (shortcutThresholdConfig p v)) (S.crop R) (S.roots R) (deckIndex S.grid R S.spacing)
++    (fun j=>locatedDisk R (S.cs j) e) (oldCircleGate S.cs (deckIndex S.grid R S.spacing) R (2*S.armScale/3) v)
++    (R^(-volumeExponent)) S.edges
++
++theorem measure_observe (S:SignedAreaStencil)(e R:ℝ)(p:Icc (0:ℝ) 1):Measurable (S.observe e R p):=
++  measurable_true_signed_edge_data p _ _ _ _ _ (fun z=>(measurable_occupied_circle _ _ _).preimage
++    (measurePreserving_shortcutThresholdConfig critical).measurable) _ _
++
++def physicalLabels:ProbabilityMeasure ArmLabels:=⟨shortcutUniformProduct,inferInstance⟩
++def law (S:SignedAreaStencil)(e R:ℝ)(p:Icc (0:ℝ) 1):ProbabilityMeasure S.Data:=
++  physicalLabels.map (S.observe e R p)
++def probe (S:SignedAreaStencil){φ:ℝ→ℝ}(hc:Continuous φ):S.Data→ᵇℝ:=
++  (cappedPairDiagram hc S.far (show (0:ℝ)≤1 from zero_le_one)).compContinuous
++    ⟨deckPairDiagram S.edges S.guards,continuous_deckDiagram S.edges S.guards⟩
++
++set_option synthInstance.maxSize 512 in
++theorem true_common_mean (S:SignedAreaStencil){e:ℝ}{R:ℕ→ℝ}{p:ℕ→Icc (0:ℝ) 1}
++    (rp:∀n,0<R n)(grow:Tendsto R atTop atTop)(bp:0<S.rootScale)
++    {μ:ProbabilityMeasure S.Data}(measured:Tendsto (fun n=>S.law e (R n) (p n)) atTop (𝓝 μ))
++    {φ:ℝ→ℝ}(hc:Continuous φ):
++    Tendsto (fun n=>(R n)^2/((S.roots (R n)).card:ℝ)*
++       (∫v,S.probe hc (S.observe e (R n) (p n) v) ∂shortcutUniformProduct)) atTop
++      (𝓝 (((S.rootScale/10)^2)⁻¹*(∫d,S.probe hc d ∂(μ:Measure S.Data)))):=by
++  apply (core_area_scale_limit 0 rp grow bp).mul
++  apply (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp measured (S.probe hc)).congr
++  intro n
++  exact integral_map (S.measure_observe e (R n) (p n)).aemeasurable (S.probe hc).continuous.aestronglyMeasurable
++
++#print axioms measure_observe
++#print axioms true_common_mean
++end SignedAreaStencil
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23SparsePhysicalDeck.lean b/formalization/KiwiLean/R404/Dec23SparsePhysicalDeck.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23SparsePhysicalDeck.lean
+@@ -0,0 +1,71 @@
++import KiwiLean.R404.Dec23FixedDiskGuard
++/-! The finite signed disk deck requires only deterministic spatial facts,
++with every inspected edge named before sampling. The full finite-cluster
++volume and any unverified nearcritical law play no part in this record. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal Classical Topology
++
++structure SparseSiteDeck (ι:Type*) [Fintype ι] (W I:Finset Site)(o:Site)(r:ℝ)(s M N:ℕ) where
++  idx : Site→ι
++  Q : ι→Set Site
++  far : ι→Finset ι
++  J : Finset ι
++  active : Finset ι
++  D : Finset (ι×ι)
++  cover : ∀z∈I,idx z∈active
++  seen : ∀i∈active,∀j∈far i∪J,(i,j)∈D
++  self : ∀y∈W,y∈Q (idx y)
++  small : ∀y∈W,Q (idx y)⊆boxAround y (s-1)
++  farB : ∀z∈I,∀a∈Q (idx z),∀b∈finiteTerminalUnion J Q,2*r≤dist (equilateral a) (equilateral b)
++  rim : occupiedRim (boxAround o N)⊆finiteTerminalUnion J Q
++  sep : ∀z∈I,∀j∈far (idx z),∀a∈Q (idx z),∀b∈Q j,2*r≤dist (equilateral a) (equilateral b)
++  collar : ∀z∈I,∀y∈W,idx y∉far (idx z)→latticeDist z y≤M
++
++/-- All locations and all requested edges are chosen using an upper
++radius, *before* selecting a common right-good radius in a range. -/
++def activeCenters {ι:Type*} [Fintype ι] (c:ι→PhysicalPlane)(u:ℝ):Finset ι:=
++  Finset.univ.filter (fun i=>‖c i‖≤u)
++def farCenters {ι:Type*} [Fintype ι] (c:ι→PhysicalPlane)(γ H:ℝ)(i:ι):Finset ι:=
++  Finset.univ.filter (fun j=>2*γ+2*H≤dist (c i) (c j))
++def sparseEdges {ι:Type*} [Fintype ι] (A J:Finset ι)(f:ι→Finset ι):Finset (ι×ι):=
++  Finset.univ.filter (fun z=>z.1∈A ∧ z.2∈f z.1∪J)
++
++theorem remote_radius_cost {R u e b:ℝ}(rp:0<R){n:ℕ}(room:6*(n:ℝ)≤(b-u-e)*R)
++    {ι:Type*}(cs:ι→PhysicalPlane)(J:Finset ι){z:Site}(central:‖scaledEquilateral R z‖≤u)
++    (y:Site)(hy:y∈finiteTerminalUnion (remoteDiskLabels 0 b cs J) (fun j=>locatedDisk R (cs j) e)):
++    3*n≤latticeDist z y:=by
++  obtain ⟨j,h,own⟩:=hy
++  have large:b≤dist (cs j) 0:=(Finset.mem_filter.mp h).2
++  have tri:=dist_triangle (cs j) (scaledEquilateral R y) 0
++  rw [dist_comm (cs j) (scaledEquilateral R y)] at tri
++  have route:=dist_triangle (scaledEquilateral R y) (scaledEquilateral R z) 0
++  rw [dist_comm (scaledEquilateral R y) (scaledEquilateral R z),dist_zero_right (scaledEquilateral R z)] at route
++  have far:b-u-e≤dist (scaledEquilateral R z) (scaledEquilateral R y):=by
++    linarith only [tri,route,central,large,(show dist (scaledEquilateral R y) (cs j)≤e from own)]
++  rw [dist_scaledEquilateral_eq rp] at far
++  have physical:=point_to_axial_radius (z:=z) (y:=y)
++  rw [dist_eq_norm,←equilateral_sub_eq] at physical
++  have h':6*(n:ℝ)≤2*(latticeDist z y:ℝ):=(room.trans ((le_div_iff₀ rp).mp far)).trans physical
++  exact_mod_cast (show 3*(n:ℝ)≤(latticeDist z y:ℝ) by linarith only [h'])
++
++theorem sparse_uses_only_regular_pairs {ι:Type*}[Fintype ι](cs:ι→PhysicalPlane){γ H u b:ℝ}
++    (gp:0<γ)(room:u+2*H<b):
++    ∀z∈sparseEdges (activeCenters cs u) (remoteDiskLabels 0 b cs Finset.univ) (farCenters cs γ H),
++      2*H<dist (cs z.1) (cs z.2):=by
++  intro z hz
++  obtain ⟨az,seen⟩:=(Finset.mem_filter.mp hz).2
++  rcases Finset.mem_union.mp seen with x|x
++  · have far:2*γ+2*H≤dist (cs z.1) (cs z.2):=(Finset.mem_filter.mp x).2
++    linarith only [gp,far]
++  · have u':‖cs z.1‖≤u:=(Finset.mem_filter.mp az).2
++    have far:b≤dist (cs z.2) 0:=(Finset.mem_filter.mp x).2
++    have tri:=dist_triangle (cs z.2) (cs z.1) 0
++    rw [dist_comm (cs z.2) (cs z.1),dist_zero_right (cs z.1)] at tri
++    linarith only [u',far,tri,room]
++
++#print axioms remote_radius_cost
++#print axioms sparse_uses_only_regular_pairs
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec23ActualTwoGraphLaws.lean b/formalization/KiwiLean/R404/Dec23ActualTwoGraphLaws.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec23ActualTwoGraphLaws.lean
+@@ -0,0 +1,45 @@
++import KiwiLean.R404.Dec23SignedPairGraphJoin
++import KiwiLean.R404.Dec23FixedSignedDataset
++/-! Marginal measurements that suffice for one fixed signed stencil.
++Both samples are recorded on the original common thresholds. The signed
++and critical marginal graph theorems are separate, and need not be
++asserted jointly or independent. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter Real MeasureTheory
++open scoped ENNReal Classical Topology
++variable {X Y:Type*}
++  [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] [CompleteSpace X]
++  [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] [SecondCountableTopology Y] [CompleteSpace Y]
++
++private theorem two_maps_join {A B Z:Type*}[MeasurableSpace A][MeasurableSpace B][MeasurableSpace Z]
++    (μ:ProbabilityMeasure A)(f:A→B)(g:B→Z)(mf:Measurable f)(mg:Measurable g):
++    (μ.map f).map g=μ.map (fun x=>g (f x)):=Subtype.ext (Measure.map_map mg mf)
++
++set_option synthInstance.maxSize 1024 in
++theorem joint_ordinary_read (S:SignedAreaStencil){e:ℝ}{R:ℕ→ℝ}{p:ℕ→Icc (0:ℝ) 1}
++    (criticalState:ℕ→ArmLabels→X)(tiltedState:ℕ→ArmLabels→Y)(mx:∀n,Measurable (criticalState n))
++    (my:∀n,Measurable (tiltedState n))(Q:ProbabilityMeasure (X×Y))
++    (W:X→(S.V→ℝ)×(S.V→ℝ))(B:Y→S.edges→Bool)(mw:Measurable W)(mb:Measurable B)
++    (joint:Tendsto (fun n=>physicalLabels.map (fun v=>(criticalState n v,tiltedState n v))) atTop (𝓝 Q))
++    (old:Tendsto (fun n=>physicalLabels.map (fun v=>(criticalState n v,(S.observe e (R n) (p n) v).2))) atTop
++      (𝓝 (Q.map (fun q=>(q.1,W q.1)))))
++    (bits:Tendsto (fun n=>physicalLabels.map (fun v=>(tiltedState n v,(S.observe e (R n) (p n) v).1))) atTop
++      (𝓝 (Q.map (fun q=>(q.2,B q.2))))):
++    Tendsto (fun n=>S.law e (R n) (p n)) atTop (𝓝 (Q.map (fun q=>(B q.2,W q.1)))):=by
++  let d:=fun n=>S.observe e (R n) (p n)
++  let f:=fun (n:ℕ) (v:ArmLabels)=>(((criticalState n v,tiltedState n v),(d n v).2),(d n v).1)
++  have mf (n:ℕ):Measurable (f n):=(((mx n).prodMk (my n)).prodMk
++    (S.measure_observe e (R n) (p n)).snd).prodMk (S.measure_observe e (R n) (p n)).fst
++  let P:=fun n=>physicalLabels.map (f n)
++  have H:=GPSUnmarked.pair_and_critical_weights P Q W B mw mb
++    (joint.congr (fun n=>(two_maps_join physicalLabels (f n) _ (mf n) (measurable_fst.comp measurable_fst)).symm))
++    (old.congr (fun n=>(two_maps_join physicalLabels (f n) _ (mf n)
++       ((measurable_fst.comp (measurable_fst.comp measurable_fst)).prodMk (measurable_snd.comp measurable_fst))).symm))
++    (bits.congr (fun n=>(two_maps_join physicalLabels (f n) _ (mf n)
++       ((measurable_snd.comp (measurable_fst.comp measurable_fst)).prodMk measurable_snd)).symm))
++  exact H.congr (fun n=>two_maps_join physicalLabels (f n) _ (mf n) (measurable_snd.prodMk (measurable_snd.comp measurable_fst)))
++
++#print axioms joint_ordinary_read
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end
+diff --git a/formalization/KiwiLean/R404/Dec24GPSActualTileFrontier.lean b/formalization/KiwiLean/R404/Dec24GPSActualTileFrontier.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24GPSActualTileFrontier.lean
+@@ -0,0 +1,71 @@
++import KiwiLean.R404.Dec24GPSClippedCellGeometry
++import KiwiLean.R404.Dec24GPSCommonSpacing
++import KiwiLean.R404.Dec23FixedGPSAreaCells
++
++/-! Rotational covariance is applied in Euclidean *physical* coordinates.
++The literal old-circle GPS measure is read in its axial chart on the
++existing fixedGpsTile, without approximating its boundary or forgetting
++the half-open convention. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross
++open Set Filter Real Metric MeasureTheory ProbabilityTheory KiwiLean.R404.UnmarkedArea
++open scoped ENNReal Topology
++
++def planarAxial : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) :=
++  Complex.equivRealProdCLM.symm.toHomeomorph.trans areaAxialChart
++
++def cartesianDeckCentre {m : ℕ} (h : ℝ) (j : CartesianDeck m) : ℝ × ℝ :=
++  (deckCenter h j 0,deckCenter h j 1)
++
++theorem cartesianDeckCentre_eq {m : ℕ} (h : ℝ) (j : CartesianDeck m) :
++    cartesianDeckCentre h j = cellCentre h (fun i => (j i : ℝ)) := rfl
++
++theorem fixedGpsTile_physical_preimage {m : ℕ} (β h : ℝ) (j : CartesianDeck m) :
++    planarAxial ⁻¹' fixedGpsTile β h j = clippedDeckCell (β/20) h (fun i => (j i:ℝ)) := by
++  ext z
++  have coord (i : Fin 2) : patchCoordinate (planarAxial z) i = ![z.1,z.2] i := by
++    change ![(areaAxialChart.symm (areaAxialChart _)).re,(areaAxialChart.symm (areaAxialChart _)).im] i = _
++    rw [areaAxialChart.symm_apply_apply]
++    rfl
++  change (‖planarAxial z‖≤β/20 ∧ ∀ i:Fin 2, (j i : ℝ) ≤ patchCoordinate (planarAxial z) i / (2*h) ∧
++        patchCoordinate (planarAxial z) i / (2*h) < (j i:ℝ)+1) ↔ _
++  simp_rw [coord]
++  rfl
++
++theorem gps_tile_null_frontier_of_rotations {Ω : Type*} [MeasurableSpace Ω]
++    (ρ : Measure Ω) [IsFiniteMeasure ρ] (area : Ω → FiniteMeasure (ℝ × ℝ))
++    (ma : Measurable area) {m : ℕ} {h : ℝ} (hp : 0 < h) (β : ℝ) (j : CartesianDeck m)
++    (loff : ∀ i:Fin 4, 2 ≤ i → linearRead (deckNormals i) (cartesianDeckCentre h j) ≠ -(β/20))
++    (hoff : ∀ i:Fin 4, 2 ≤ i → linearRead (deckNormals i) (cartesianDeckCentre h j) ≠ β/20)
++    (hinv : ∀ n : ℕ, IdentDistrib (fun w => (area w).map (rotationAbout (cartesianDeckCentre h j) n)) area ρ ρ) :
++    ∀ᵐ w ∂ρ, ((area w).map planarAxial : Measure (ℝ × ℝ)) (frontier (fixedGpsTile β h j)) = 0 := by
++  filter_upwards [clipped_deck_cell_frontier ρ area ma hp (β/20) (fun i=>(j i:ℝ)) loff hoff hinv] with w hw
++  rw [(area w).map_apply' planarAxial.continuous.measurable.aemeasurable isClosed_frontier.measurableSet,
++    planarAxial.preimage_frontier,fixedGpsTile_physical_preimage]
++  exact hw
++
++/-- Keeping *all* prescribed positive crop and root apertures fixed, there
++is a single spacing in any open interval such that every physical fixed
++tile is an almost sure continuity set at every grid size and centre. -/
++theorem exists_spacing_all_actual_tile_frontiers {J : Type*} [Countable J]
++    (aperture : J → ℝ) (ap : ∀ j, 0 < aperture j) {a b : ℝ} (aa : 0 ≤ a) (ab : a < b) :
++    ∃ h ∈ Ioo a b, ∀ {Ω : Type} [MeasurableSpace Ω] (ρ : Measure Ω) [IsFiniteMeasure ρ]
++      (m : ℕ) (j : CartesianDeck m) (l : J) (area : Ω → FiniteMeasure (ℝ × ℝ)),
++      Measurable area →
++      (∀ n : ℕ, IdentDistrib (fun w => (area w).map (rotationAbout (cartesianDeckCentre h j) n)) area ρ ρ) →
++      ∀ᵐ w ∂ρ, ((area w).map planarAxial : Measure (ℝ × ℝ)) (frontier (fixedGpsTile (aperture l) h j)) = 0 := by
++  have wn (l) : aperture l / 20 ≠ 0 := ne_of_gt (div_pos (ap l) (by norm_num))
++  obtain ⟨h,hh,avoid⟩ := exists_deck_spacing deckNormals (fun l => aperture l/20) wn ab
++  refine ⟨h,hh,?_⟩
++  intro Ω _ ρ _ m j l area ma law
++  apply gps_tile_null_frontier_of_rotations ρ area ma (aa.trans_lt hh.1) (aperture l) j _ _ law
++  · intro i _
++    exact (avoid (j 0:ℤ) (j 1:ℤ) i l).2
++  · intro i _
++    exact (avoid (j 0:ℤ) (j 1:ℤ) i l).1
++
++#print axioms fixedGpsTile_physical_preimage
++#print axioms gps_tile_null_frontier_of_rotations
++#print axioms exists_spacing_all_actual_tile_frontiers
++end KiwiLean.R404.Triangular.RecordCross
++end
+diff --git a/formalization/KiwiLean/R404/Dec24PhysicalCriticalWeights.lean b/formalization/KiwiLean/R404/Dec24PhysicalCriticalWeights.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24PhysicalCriticalWeights.lean
+@@ -0,0 +1,54 @@
++import KiwiLean.R404.Dec23FixedGPSAreaCells
++import KiwiLean.R404.Dec23FixedSignedDataset
++
++/-! Exact pathwise identification between the critical weights of the
++signed occupation stencil and the two cell evaluations of the *same*
++unmarked critical GPS area for each deck centre. This is not a scaling
++limit and does not assume any independence of cells or thresholds. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal NNReal Topology
++
++def gpsCount {R den : ℝ} (rp : 0 < R) (dp : 0 < den) : ℝ≥0 :=
++  ⟨cckCountingWeight R den, by unfold cckCountingWeight; positivity⟩
++
++private theorem scale_weight (R den : ℝ) (rp : 0 < R) (dp : 0 < den) (w : ℝ) :
++    R ^ (-volumeExponent) * w = (R^armExponent*den)*((gpsCount rp dp : ℝ)*w) := by
++  have E := raw_cluster_weight_eq_cck rp dp 1
++  simp only [Nat.cast_one,one_div,mul_one] at E
++  rw [Real.rpow_neg rp.le,E]
++  change ((R^armExponent*den)*cckCountingWeight R den)*w = _
++  ring
++
++/-- Raw GPS normalization for the pair (outer-crop weight, root weight)
++in `observe`. The two physical area tests use exactly the same annular
++measure. The area weight is eta squared divided by the ordinary one-arm
++normalizer, and the remaining multiplier is exposed. -/
++theorem actual_two_cell_values (S : SignedAreaStencil)
++    {R den A e : ℝ} (rp : 0 < R) (dp : 0 < den)
++    (hp : 0 < S.spacing) (root : 0 ≤ S.rootScale) (outer : 0 ≤ S.outerScale)
++    (A0 : 0 ≤ A) (size : A/(2*S.spacing)+1 ≤ (S.grid:ℝ))
++    (he : 2*S.spacing ≤ e) (eb : e ≤ (2*S.armScale/3)/4)
++    (inO : ∀z∈S.crop R, ‖scaledEquilateral R z‖ ≤ A)
++    (inI : ∀z∈S.roots R, ‖scaledEquilateral R z‖ ≤ A)
++    (j : S.V) (p : Icc (0:ℝ) 1) (v : ArmLabels) :
++    let area := gpsPhysicalArea R (2*S.armScale/3) (S.cs j) (gpsCount rp dp) (shortcutThresholdConfig critical v)
++    ((S.observe e R p v).2.1 j,(S.observe e R p v).2.2 j) =
++      ((R^armExponent*den)*(area : Measure (ℝ × ℝ)).real (fixedGpsTile S.outerScale S.spacing j),
++       (R^armExponent*den)*(area : Measure (ℝ × ℝ)).real (fixedGpsTile S.rootScale S.spacing j)) := by
++  dsimp only
++  have o := exact_old_circle_weight outer hp rp A0 size he eb inO (gpsCount rp dp) j v
++  have i := exact_old_circle_weight root hp rp A0 size he eb inI (gpsCount rp dp) j v
++  change (R^(-volumeExponent)*criticalCellWeight _ _ _ j, R^(-volumeExponent)*criticalCellWeight _ _ _ j) = _
++  change (R^(-volumeExponent)*_,R^(-volumeExponent)*_) =
++    ((R^armExponent*den)*(gpsPhysicalArea R (2*S.armScale/3) (deckCenter S.spacing j) (gpsCount rp dp)
++       (shortcutThresholdConfig critical v)).toMeasure.real (fixedGpsTile S.outerScale S.spacing j),
++     (R^armExponent*den)*(gpsPhysicalArea R (2*S.armScale/3) (deckCenter S.spacing j) (gpsCount rp dp)
++       (shortcutThresholdConfig critical v)).toMeasure.real (fixedGpsTile S.rootScale S.spacing j))
++  rw [o,i]
++  exact Prod.ext (scale_weight R den rp dp _) (scale_weight R den rp dp _)
++
++#print axioms actual_two_cell_values
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end
+diff --git a/formalization/KiwiLean/R404/Dec24ActualGPSWeightFields.lean b/formalization/KiwiLean/R404/Dec24ActualGPSWeightFields.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24ActualGPSWeightFields.lean
+@@ -0,0 +1,88 @@
++import KiwiLean.R404.Dec24PhysicalCriticalWeights
++import KiwiLean.R404.Dec24GPSCalibratedFields
++
++/-! Read the actual paired fields of a signed stencil from separated
++critical-state/single-annulus area tests. This is the `old` input of the
++coupled signed/critical graph reduction, not a purported solution of
++the remaining percolation estimates. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter Real Metric MeasureTheory ProbabilityTheory KiwiLean.R398.Arm Pivotal
++open scoped ENNReal NNReal Topology
++
++def singleAreaCellValue (S : SignedAreaStencil) {R den : ℝ} (rp : 0 < R) (dp : 0 < den)
++    (j : S.V × Bool) (v : ArmLabels) : ℝ :=
++  (gpsPhysicalArea R (2*S.armScale/3) (S.cs j.1) (gpsCount rp dp)
++    (shortcutThresholdConfig critical v) : Measure (ℝ × ℝ)).real
++      (fixedGpsTile (if j.2 then S.rootScale else S.outerScale) S.spacing j.1)
++
++private theorem pushTwice {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
++    (Q : ProbabilityMeasure A) (f : A → B) (g : B → C) (mf : Measurable f) (mg : Measurable g) :
++    (Q.map f).map g = Q.map (fun x => g (f x)) := by
++  apply Subtype.ext
++  exact Measure.map_map mg mf
++
++set_option synthInstance.maxSize 1024 in
++theorem critical_fields_from_single_annuli (S : SignedAreaStencil) {X : Type*}
++    [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] [CompleteSpace X]
++    (state : ℕ → ArmLabels → X) (ms : ∀ n, Measurable (state n)) (μ : ProbabilityMeasure X)
++    {R den : ℕ → ℝ} (rp : ∀ n, 0 < R n) (dp : ∀ n, 0 < den n)
++    {k A e : ℝ} (cal : Tendsto (fun n => (R n)^armExponent * den n) atTop (𝓝 k))
++    (p : ℕ → Icc (0:ℝ) 1) (hp : 0 < S.spacing) (root : 0 ≤ S.rootScale) (outer : 0 ≤ S.outerScale)
++    (A0 : 0 ≤ A) (size : A/(2*S.spacing)+1 ≤ (S.grid:ℝ)) (he : 2*S.spacing ≤ e)
++    (eb : e ≤ (2*S.armScale/3)/4) (inO : ∀ n, ∀z∈S.crop (R n), ‖scaledEquilateral (R n) z‖ ≤ A)
++    (inI : ∀ n, ∀z∈S.roots (R n), ‖scaledEquilateral (R n) z‖ ≤ A)
++    (F : X → (S.V × Bool) → ℝ) (mF : ∀ j, Measurable (fun x => F x j))
++    (marg : Tendsto (fun n => physicalLabels.map (state n)) atTop (𝓝 μ))
++    (single : ∀ j, Tendsto (fun n => physicalLabels.map (fun v =>
++      (state n v,S.singleAreaCellValue (rp n) (dp n) j v))) atTop (𝓝 (μ.map (fun x => (x,F x j))))) :
++    Tendsto (fun n => physicalLabels.map (fun v => (state n v,(S.observe e (R n) (p n) v).2))) atTop
++      (𝓝 (μ.map (fun x => (x,(fun i => k*F x (i,false)),(fun i => k*F x (i,true)))))) := by
++  let c (n : ℕ) := (R n)^armExponent * den n
++  let singleVal (n : ℕ) (v : ArmLabels) (j : S.V × Bool) := S.singleAreaCellValue (rp n) (dp n) j v
++  let W (n : ℕ) (v : ArmLabels) := (S.observe e (R n) (p n) v).2
++  have exactPair (n : ℕ) (v : ArmLabels) (i : S.V) :
++      ((W n v).1 i,(W n v).2 i) = (c n*singleVal n v (i,false),c n*singleVal n v (i,true)) :=
++    S.actual_two_cell_values (rp n) (dp n) hp root outer A0 size he eb (inO n) (inI n) i (p n) v
++  have cn (n : ℕ) : c n ≠ 0 := (mul_pos (Real.rpow_pos_of_pos (rp n) _) (dp n)).ne'
++  have wm (n : ℕ) : Measurable (W n) := (S.measure_observe e (R n) (p n)).snd
++  have measurable_single (n) : Measurable (singleVal n) := by
++    apply Measurable.of_eval
++    rintro ⟨i,b⟩
++    cases b
++    · have eq : (fun v => singleVal n v (i,false)) = fun v => (W n v).1 i / c n := by
++        funext v
++        apply (eq_div_iff (cn n)).mpr
++        exact (mul_comm _ _).trans (congrArg Prod.fst (exactPair n v i)).symm
++      rw [eq]
++      exact ((measurable_pi_apply i).comp (wm n).fst).div_const _
++    · have eq : (fun v => singleVal n v (i,true)) = fun v => (W n v).2 i / c n := by
++        funext v
++        apply (eq_div_iff (cn n)).mpr
++        exact (mul_comm _ _).trans (congrArg Prod.snd (exactPair n v i)).symm
++      rw [eq]
++      exact ((measurable_pi_apply i).comp (wm n).snd).div_const _
++  let f (n : ℕ) (v : ArmLabels) := (state n v,singleVal n v)
++  have mf (n) : Measurable (f n) := (ms n).prodMk (measurable_single n)
++  let P (n : ℕ) := physicalLabels.map (f n)
++  have marginal : Tendsto (fun n => (P n).map Prod.fst) atTop (𝓝 μ) := by
++    exact marg.congr (fun n => (pushTwice physicalLabels (f n) Prod.fst (mf n) measurable_fst).symm)
++  have coord (j) : Tendsto (fun n => (P n).map (fun z => (z.1,z.2 j))) atTop
++      (𝓝 (μ.map (fun x => (x,F x j)))) := by
++    exact (single j).congr (fun n => (pushTwice physicalLabels (f n) _ (mf n)
++      (measurable_fst.prodMk ((measurable_pi_apply j).comp measurable_snd))).symm)
++  have H := GPSUnmarked.calibrated_two_window_fields P μ F mF marginal coord cal
++  refine H.congr (fun n => ?_)
++  rw [P,pushTwice physicalLabels (f n) _ (mf n) (by fun_prop)]
++  apply congrArg (fun g => physicalLabels.map g)
++  funext v
++  apply Prod.ext rfl
++  apply Prod.ext
++  · funext i
++    exact (congrArg Prod.fst (exactPair n v i)).symm
++  · funext i
++    exact (congrArg Prod.snd (exactPair n v i)).symm
++
++#print axioms critical_fields_from_single_annuli
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end
+diff --git a/formalization/KiwiLean/R404/Dec24InteriorDiskEdges.lean b/formalization/KiwiLean/R404/Dec24InteriorDiskEdges.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24InteriorDiskEdges.lean
+@@ -0,0 +1,83 @@
++import KiwiLean.R404.Dec24StateFiniteBits
++import KiwiLean.R404.Dec23GPSInteriorPairWeak
++import KiwiLean.R404.Dec23JointRegularDisks
++
++/-! A measured signed GPS quad state and a finite vector of *actual* lattice
++disk-to-disk path observations converge jointly. The same padding radius
++works for every edge and can be fixed from the limiting marginal alone. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.GPSPlane
++open Set Filter MeasureTheory ProbabilityTheory Metric
++open scoped ENNReal Topology Classical
++local instance finiteDiskSecondCountable : SecondCountableTopology State :=
++  (GPSQuad.quad_state_compact_metric (X := Plane)).2.2
++
++def diskEdgesRaw {ι : Type*} (R r : ℝ) (z w : ι → PhysicalPlane) (ω : Config) (i : ι) : Bool :=
++  decide (shortcutConnection R (closedBall (z i) r) (closedBall (w i) r) ω)
++def diskEdgesLimit {ι : Type*} (r : ℝ) (z w : ι → PhysicalPlane) (s : State) (i : ι) : Bool :=
++  decide (s ∈ interiorQuadTopology.limitPair (z i) (w i) r)
++
++theorem measurable_diskEdgesRaw {ι : Type*} (R r : ℝ) (z w : ι → PhysicalPlane) :
++    Measurable (diskEdgesRaw R r z w) := by
++  apply Measurable.of_eval
++  intro i
++  apply measurable_to_bool
++  have E : (fun x => diskEdgesRaw R r z w x i) ⁻¹' {true} =
++      {ω | shortcutConnection R (closedBall (z i) r) (closedBall (w i) r) ω} := by
++    ext x; simp [diskEdgesRaw]
++  rw [E]
++  exact measurableSet_shortcutConnection _ _ _
++
++theorem measurable_diskEdgesLimit {ι : Type*} (r : ℝ) (z w : ι → PhysicalPlane) :
++    Measurable (diskEdgesLimit r z w) := by
++  apply Measurable.of_eval
++  intro i
++  apply measurable_to_bool
++  have E : (fun x => diskEdgesLimit r z w x i) ⁻¹' {true} =
++       interiorQuadTopology.limitPair (z i) (w i) r := by
++    ext x; simp [diskEdgesLimit]
++  rw [E]
++  exact (interiorQuadTopology.isOpen_limitPair _ _ _).measurableSet
++
++/-- The good radii are picked before considering any lattice sample or
++subsequence, so independently converging approximations can reuse them. -/
++theorem exists_good_finite_disk_radius {ι : Type*} [Countable ι] (ν : ProbabilityMeasure State)
++    (z w : ι → PhysicalPlane) {a b : ℝ} (ab : a < b) :
++    ∃ r ∈ Ioo a b, ∀ i, ShortcutRightGood
++      (fun t => (ν : Measure State).real (interiorQuadTopology.limitPair (z i) (w i) t)) r := by
++  exact shared_right_good_radius _ (fun i _ _ h => measureReal_mono (fun _ hp =>
++    interiorQuadTopology.hits_mono (ball_subset_ball h) (ball_subset_ball h) hp)) ab
++
++/-- No coupling of microscopic configurations or continuum occupation law
++appears in this joint edge theorem. The state law and geometric inputs
++are explicit. -/
++theorem tendsto_state_and_disk_edges {ι : Type*} [Fintype ι]
++    {R : ℕ → ℝ} (pos : ∀ n, 0 < R n) (grow : Tendsto R atTop atTop)
++    {p : ℝ → Icc (0:ℝ) 1} (chart : GPSArc.InteriorArcCharts PhysicalPlane)
++    {q C β : ℝ} (qp : 0 < q) (q1 : q ≤ 1) (C0 : 0 ≤ C) (bp : 0 < β)
++    (physical : ShortcutUnitPublishedInputs p q C β) (ν : ProbabilityMeasure State)
++    (ordinary : Tendsto (fun n => meshStateLaw (⟨R n,pos n⟩,p (R n))) atTop (𝓝 ν))
++    (z w : ι → PhysicalPlane) {r : ℝ} (rp : 0 < r) (sep : ∀ i, 2*r < dist (z i) (w i))
++    (good : ∀ i, ShortcutRightGood
++      (fun t => (ν : Measure State).real (interiorQuadTopology.limitPair (z i) (w i) t)) r) :
++    Tendsto (fun n => (⟨siteLaw (p (R n)),inferInstance⟩ : ProbabilityMeasure Config).map
++        (fun ω => (interiorEncode (R n) ω,diskEdgesRaw (R n) r z w ω))) atTop
++      (𝓝 (ν.map (fun y => (y,diskEdgesLimit r z w y)))) := by
++  let μ n : ProbabilityMeasure Config := ⟨siteLaw (p (R n)),inferInstance⟩
++  have eqEnc n : interiorEncode (R n) = encode (R n) (pos n) := by
++    funext x; simp [interiorEncode,pos n]
++  have ord : Tendsto (fun n => (μ n).map (interiorEncode (R n))) atTop (𝓝 ν) := by
++    exact ordinary.congr (fun n => by rw [eqEnc]; rfl)
++  apply tendsto_state_and_calibrated_bits μ ν (fun n => interiorEncode (R n))
++    (fun n => interiorEncode_measurable _ (pos n)) ord
++    (fun n => diskEdgesRaw (R n) r z w) (diskEdgesLimit r z w)
++    (fun n => measurable_diskEdgesRaw (R n) r z w) (measurable_diskEdgesLimit r z w)
++  intro i
++  simpa only [diskEdgesRaw,diskEdgesLimit,decide_eq_true_eq,Set.ofPred_mem_eq] using
++    (interior_pair_weakly_calibrated grow chart qp q1 C0 bp physical (ν : Measure State)
++       (z i) (w i) rp (sep i) (good i))
++
++#print axioms exists_good_finite_disk_radius
++#print axioms tendsto_state_and_disk_edges
++end KiwiLean.R404.Triangular.GPSPlane
++end
+diff --git a/formalization/KiwiLean/R404/Dec24MeasuredSignedStencil.lean b/formalization/KiwiLean/R404/Dec24MeasuredSignedStencil.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24MeasuredSignedStencil.lean
+@@ -0,0 +1,105 @@
++import KiwiLean.R404.Dec24InteriorDiskEdges
++import KiwiLean.R404.Dec23ActualTwoGraphLaws
++
++/-! Literal signed edge observations on the original common uniforms. The
++critical area read is not assumed jointly with the signed edge read. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter MeasureTheory ProbabilityTheory Metric GPSPlane
++open scoped ENNReal Topology Classical
++local instance finiteDeckStateCountable : SecondCountableTopology State :=
++  (GPSQuad.quad_state_compact_metric (X := GPSPlane.Plane)).2.2
++
++def labelState (R : ℝ) (p : Icc (0:ℝ) 1) (u : ArmLabels) : State :=
++  interiorEncode R (shortcutThresholdConfig p u)
++theorem measurable_labelState {R : ℝ} (pos : 0 < R) (p : Icc (0:ℝ) 1) :
++    Measurable (labelState R p) :=
++  (interiorEncode_measurable R pos).comp (measurePreserving_shortcutThresholdConfig p).measurable
++
++def sourceCenter (S : SignedAreaStencil) (j : S.edges) : PhysicalPlane := S.cs j.1.1
++def targetCenter (S : SignedAreaStencil) (j : S.edges) : PhysicalPlane := S.cs j.1.2
++
++theorem literal_stencil_bits (S : SignedAreaStencil) (r R : ℝ) (p : Icc (0:ℝ) 1) (u : ArmLabels) :
++    (S.observe r R p u).1 =
++      diskEdgesRaw R r S.sourceCenter S.targetCenter (shortcutThresholdConfig p u) := by
++  funext j
++  apply Bool.eq_iff_iff.mpr
++  change decide (terminalPair _ _ _) = true ↔ decide (shortcutConnection _ _ _ _) = true
++  simp only [decide_eq_true_eq]
++  exact ⟨fun ⟨x,hx,y,hy,path⟩ => ⟨x,y,hx,hy,path⟩,
++    fun ⟨x,y,hx,hy,path⟩ => ⟨x,hx,y,hy,path⟩⟩
++
++private theorem stateLaw_exact {R : ℝ} (pos : 0 < R) (p : Icc (0:ℝ) 1) :
++    physicalLabels.map (labelState R p) = meshStateLaw (⟨R,pos⟩,p) := by
++  apply Subtype.ext
++  change shortcutUniformProduct.map (interiorEncode R ∘ shortcutThresholdConfig p) =
++    (siteLaw p).map (encode R pos)
++  rw [← Measure.map_map (interiorEncode_measurable R pos)
++    (measurePreserving_shortcutThresholdConfig p).measurable,(measurePreserving_shortcutThresholdConfig p).map_eq]
++  have e : interiorEncode R = encode R pos := by funext x; simp [interiorEncode,pos]
++  rw [e]
++
++private theorem meshBits_exact (S : SignedAreaStencil) {R : ℝ} (pos : 0 < R)
++    (p : Icc (0:ℝ) 1) (r : ℝ) :
++    physicalLabels.map (fun v => (labelState R p v,(S.observe r R p v).1)) =
++      (⟨siteLaw p,inferInstance⟩ : ProbabilityMeasure Config).map
++        (fun w => (interiorEncode R w,diskEdgesRaw R r S.sourceCenter S.targetCenter w)) := by
++  simp_rw [literal_stencil_bits]
++  apply Subtype.ext
++  let f := fun w => (interiorEncode R w,diskEdgesRaw R r S.sourceCenter S.targetCenter w)
++  change shortcutUniformProduct.map (f ∘ shortcutThresholdConfig p) = (siteLaw p).map f
++  rw [← Measure.map_map ((interiorEncode_measurable R pos).prodMk (measurable_diskEdgesRaw _ _ _ _))
++        (measurePreserving_shortcutThresholdConfig p).measurable,
++      (measurePreserving_shortcutThresholdConfig p).map_eq]
++
++private theorem twoPush {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
++    (Q : ProbabilityMeasure A) (f : A → B) (g : B → C) (mf : Measurable f) (mg : Measurable g) :
++    (Q.map f).map g = Q.map (fun x => g (f x)) := by
++  apply Subtype.ext
++  exact Measure.map_map mg mf
++
++/-- Only the critical fixed-area graph law and the unmarked *two-time*
++state law are required. The signed disk condition follows from the raw
++spatial calibration, with any good radius for the limiting signed marginal. -/
++set_option synthInstance.maxSize 1024 in
++theorem finite_stencil_from_ordinary (S : SignedAreaStencil)
++    {R : ℕ → ℝ} (rp : ∀ n, 0 < R n) (grow : Tendsto R atTop atTop)
++    {p : ℝ → Icc (0:ℝ) 1} (chart : GPSArc.InteriorArcCharts PhysicalPlane)
++    {q C β : ℝ} (qp : 0 < q) (q1 : q ≤ 1) (C0 : 0 ≤ C) (bp : 0 < β)
++    (physical : ShortcutUnitPublishedInputs p q C β) (Q : ProbabilityMeasure (State × State))
++    (W : State → (S.V → ℝ) × (S.V → ℝ)) (mW : Measurable W)
++    (joint : Tendsto (fun n => physicalLabels.map (fun v =>
++      (labelState (R n) critical v,labelState (R n) (p (R n)) v))) atTop (𝓝 Q))
++    {r : ℝ} (pos : 0 < r)
++    (separate : ∀ i, 2*r < dist (S.sourceCenter i) (S.targetCenter i))
++    (good : ∀ i, ShortcutRightGood
++      (fun t => (Q.map Prod.snd : Measure State).real
++        (interiorQuadTopology.limitPair (S.sourceCenter i) (S.targetCenter i) t)) r)
++    (old : Tendsto (fun n => physicalLabels.map (fun v =>
++      (labelState (R n) critical v,(S.observe r (R n) (p (R n)) v).2))) atTop
++      (𝓝 (Q.map (fun q => (q.1,W q.1))))) :
++    Tendsto (fun n => S.law r (R n) (p (R n))) atTop
++      (𝓝 (Q.map (fun q => (diskEdgesLimit r S.sourceCenter S.targetCenter q.2,W q.1)))) := by
++  let B := diskEdgesLimit r S.sourceCenter S.targetCenter
++  have mB : Measurable B := measurable_diskEdgesLimit _ _ _
++  have proj := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ joint
++    (continuous_snd : Continuous (Prod.snd : State × State → State))
++  have ord : Tendsto (fun n => meshStateLaw (⟨R n,rp n⟩,p (R n))) atTop (𝓝 (Q.map Prod.snd)) := by
++    refine proj.congr (fun n => ?_)
++    rw [twoPush _ _ _ ((measurable_labelState (rp n) critical).prodMk
++      (measurable_labelState (rp n) (p (R n)))) measurable_snd]
++    exact stateLaw_exact (rp n) _
++  have bits := tendsto_state_and_disk_edges rp grow chart qp q1 C0 bp physical (Q.map Prod.snd)
++    ord S.sourceCenter S.targetCenter pos separate good
++  have graphB : (Q.map Prod.snd).map (fun y => (y,B y)) = Q.map (fun v => (v.2,B v.2)) :=
++    twoPush Q Prod.snd (fun y => (y,B y)) measurable_snd (measurable_id.prodMk mB)
++  apply S.joint_ordinary_read (fun n => labelState (R n) critical)
++    (fun n => labelState (R n) (p (R n))) (fun n => measurable_labelState (rp n) _)
++    (fun n => measurable_labelState (rp n) _) Q W B mW mB joint old
++  rw [← graphB]
++  exact bits.congr (fun n => (S.meshBits_exact (rp n) (p (R n)) r).symm)
++
++#print axioms literal_stencil_bits
++#print axioms finite_stencil_from_ordinary
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end
+diff --git a/formalization/KiwiLean/R404/Dec24GPSActualStencilBridge.lean b/formalization/KiwiLean/R404/Dec24GPSActualStencilBridge.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24GPSActualStencilBridge.lean
+@@ -0,0 +1,71 @@
++import KiwiLean.R404.Dec24MeasuredSignedStencil
++import KiwiLean.R404.Dec24ActualGPSWeightFields
++
++/-! No signed occupation, multi-annulus area limit, or signed-edge graph
++convergence is a hypothesis here. The inputs separate the published common
++two-time *unmarked states* from per-annulus critical-area observations. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter Real Metric MeasureTheory ProbabilityTheory GPSPlane KiwiLean.R398.Arm Pivotal
++open scoped ENNReal NNReal Topology
++local instance finiteDeckStateCountable : SecondCountableTopology State :=
++  (GPSQuad.quad_state_compact_metric (X := GPSPlane.Plane)).2.2
++
++private theorem joinPush {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
++    (Q : ProbabilityMeasure A) (f : A → B) (g : B → C) (mf : Measurable f) (mg : Measurable g) :
++    (Q.map f).map g = Q.map (fun x => g (f x)) := by
++  apply Subtype.ext
++  exact Measure.map_map mg mf
++
++set_option synthInstance.maxSize 1024 in
++theorem finite_stencil_from_separate_area_tests (S : SignedAreaStencil)
++    {R den : ℕ → ℝ} (rp : ∀ n, 0 < R n) (dp : ∀ n, 0 < den n) (grow : Tendsto R atTop atTop)
++    {p : ℝ → Icc (0:ℝ) 1} (chart : GPSArc.InteriorArcCharts PhysicalPlane)
++    {q C β : ℝ} (qp : 0 < q) (q1 : q ≤ 1) (C0 : 0 ≤ C) (bp : 0 < β)
++    (physical : ShortcutUnitPublishedInputs p q C β) (Q : ProbabilityMeasure (State × State))
++    (joint : Tendsto (fun n => physicalLabels.map (fun v =>
++      (labelState (R n) critical v,labelState (R n) (p (R n)) v))) atTop (𝓝 Q))
++    {r : ℝ} (pos : 0 < r)
++    (separate : ∀ i, 2*r < dist (S.sourceCenter i) (S.targetCenter i))
++    (good : ∀ i, ShortcutRightGood
++      (fun t => (Q.map Prod.snd : Measure State).real
++        (interiorQuadTopology.limitPair (S.sourceCenter i) (S.targetCenter i) t)) r)
++    {k A : ℝ} (cal : Tendsto (fun n => (R n)^armExponent * den n) atTop (𝓝 k))
++    (hp : 0 < S.spacing) (root : 0 ≤ S.rootScale) (outer : 0 ≤ S.outerScale)
++    (A0 : 0 ≤ A) (size : A/(2*S.spacing)+1 ≤ (S.grid:ℝ))
++    (he : 2*S.spacing ≤ r) (eb : r ≤ (2*S.armScale/3)/4)
++    (inO : ∀ n, ∀z∈S.crop (R n), ‖scaledEquilateral (R n) z‖ ≤ A)
++    (inI : ∀ n, ∀z∈S.roots (R n), ‖scaledEquilateral (R n) z‖ ≤ A)
++    (F : State → (S.V × Bool) → ℝ) (mF : ∀ j, Measurable (fun x => F x j))
++    (single : ∀ j, Tendsto (fun n => physicalLabels.map (fun v => (labelState (R n) critical v,
++      S.singleAreaCellValue (rp n) (dp n) j v))) atTop (𝓝 (Q.map (fun x => (x.1,F x.1 j))))) :
++    Tendsto (fun n => S.law r (R n) (p (R n))) atTop
++      (𝓝 (Q.map (fun u => (diskEdgesLimit r S.sourceCenter S.targetCenter u.2,
++        (fun i => k*F u.1 (i,false)), (fun i => k*F u.1 (i,true)))))) := by
++  let W := fun x : State => ((fun i => k*F x (i,false)),(fun i => k*F x (i,true)))
++  have mw : Measurable W :=
++    (Measurable.of_eval (fun i => measurable_const.mul (mF (i,false)))).prodMk
++      (Measurable.of_eval (fun i => measurable_const.mul (mF (i,true))))
++  have joint_m (n) : Measurable (fun v => (labelState (R n) critical v,labelState (R n) (p (R n)) v)) :=
++    (measurable_labelState (rp n) critical).prodMk (measurable_labelState (rp n) (p (R n)))
++  have marg := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ joint
++    (continuous_fst : Continuous (Prod.fst : State × State → State))
++  have raw : Tendsto (fun n => physicalLabels.map (labelState (R n) critical)) atTop (𝓝 (Q.map Prod.fst)) :=
++    marg.congr (fun n => joinPush physicalLabels _ _ (joint_m n) measurable_fst)
++  have coordinates (j) : Tendsto (fun n => physicalLabels.map (fun v => (labelState (R n) critical v,
++      S.singleAreaCellValue (rp n) (dp n) j v))) atTop
++      (𝓝 ((Q.map Prod.fst).map (fun x => (x,F x j)))) := by
++    rw [joinPush Q _ _ measurable_fst (measurable_id.prodMk (mF j))]
++    exact single j
++  have old := S.critical_fields_from_single_annuli (fun n => labelState (R n) critical)
++    (fun n => measurable_labelState (rp n) _) (Q.map Prod.fst) rp dp cal (fun n => p (R n))
++    hp root outer A0 size he eb inO inI F mF raw coordinates
++  have E : (Q.map Prod.fst).map (fun x => (x,W x)) = Q.map (fun x => (x.1,W x.1)) :=
++    joinPush Q _ _ measurable_fst (measurable_id.prodMk mw)
++  apply S.finite_stencil_from_ordinary rp grow chart qp q1 C0 bp physical Q W mw joint pos separate good
++  rw [←E]
++  exact old
++
++#print axioms finite_stencil_from_separate_area_tests
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end

@@ -1,0 +1,34 @@
+{
+  "module": "KiwiLean.R007.CoupledReference",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CoupledReference.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6",
+    "KiwiLean.R007.ContinuousReference": "be19317de41526c339e2ee2fac8b0a3d3367178f5a1a1999c50b3c8c9fa609cb"
+  },
+  "source_sha256": "ee43cea9a46e0a0db4cdd35a84356dbe6b1e1ca5222b1e5f981f0be7e2538a13",
+  "object_sha256": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CoupledReference\tee43cea9a46e0a0db4cdd35a84356dbe6b1e1ca5222b1e5f981f0be7e2538a13\tad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08\t3.534",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.exterior_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.coupled_continuous_reference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.exterior_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.coupled_continuous_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

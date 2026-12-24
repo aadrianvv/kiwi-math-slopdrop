@@ -1,0 +1,78 @@
+{
+  "base": "2c1a4a94a61df447b36d467a8e0fac51f85fc33d",
+  "scope": "The two independent standard Brownian sign fields and both complete coupled iid original/Gaussian parity vectors coexist with exact marginals and all signed two-cell identities. The unconditional squared discrepancy is estimated on this very same product coupling, and signed partial or reversed block reads include a cutoff at an arbitrary atom. Separate price estimates do not certify the full asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SignMeshes",
+      "sha256": "6502fb9eef9f1b990174bca0801f313bdfc3e151154de2ee53a26cd6a1058ae4",
+      "strict_native_exit": 0,
+      "olean_sha256": "ffebb92cffa04ca0a4b04bd6d5865dfca18c45bd7b33ce0c3b84b3a18a782fde",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SignBlockPriceDefs": "370bf32653c6a97d620547f81a941301bc980b85341b9cec248a2b7db6ace869"
+      },
+      "axioms_output": "'KiwiLean.R033.exactEvenCells' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SignMeshPrice",
+      "sha256": "4d6b9c4f9cb978bb6b949acba63b9baf5517676100ec347aee7d668e903072f7",
+      "strict_native_exit": 0,
+      "olean_sha256": "0dee1e9edfc6202ce131dbad4d68680d387fad19ce929ac477c3e2e48881202f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SignMeshes": "ffebb92cffa04ca0a4b04bd6d5865dfca18c45bd7b33ce0c3b84b3a18a782fde",
+        "KiwiLean.R033.SignedBlockTransform": "0f05afa0f7102ddd96970fb1052b0516ad7bee585fecdf58527b54733580deee"
+      },
+      "axioms_output": "'KiwiLean.R033.mesh_actual_read' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalParityLaw",
+      "sha256": "eb5a4ddaa002688b573966e2ac25d51923152d557887c5159818e7752190cb4a",
+      "strict_native_exit": 0,
+      "olean_sha256": "16aab69913dd335f549cd54526ea6a30f6da62308cdaec5c4f501c576aa4ffc1",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SignMeshes": "ffebb92cffa04ca0a4b04bd6d5865dfca18c45bd7b33ce0c3b84b3a18a782fde",
+        "KiwiLean.R033.ParityBrownianLift": "584b71d0fd1ae3632724af41776e2749c88a91bee7732c3d65c37867f606a3ab",
+        "KiwiLean.R033.SignBlockMoment": "8073e261beb2a363a0102bd9e6459dd7293200e419ce0d2665f893e74697e95c"
+      },
+      "axioms_output": "'KiwiLean.R033.true_physical_parity_law' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedPhysicalReads",
+      "sha256": "7a926586cb35c9be4943f33a57ebb72c8a6a130580b97937cd83009895e0b65e",
+      "strict_native_exit": 0,
+      "olean_sha256": "daff6f4dfcdfc4b6487baf6485a01b295dcb582bfa620df31df771dfd889a7ff",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.JumpSides": "21636cdd2662e85c42bef7a30bdd80d3399e1696fd5ccf7b958ce80e070ffbb2"
+      },
+      "axioms_output": "'KiwiLean.R033.clipped_forward_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.clipped_reverse_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.HeightWeightInput",
+      "sha256": "c3e19d59f5fc0484ddd12a0a1fcf63e5eea0b38a9998631248aebc170cd95625",
+      "strict_native_exit": 0,
+      "olean_sha256": "8d63808819cbad971337575d3e54ad4a83b7be7b7aa505165498cf6b9536ee62",
+      "local_import_object_sha256": {
+        "KiwiLean.P4b.FBMQuarterLaw": "248b9a81aad0e240dcb7c9e27595dbc402748357024c5003f600a5a4d9a6c571"
+      },
+      "axioms_output": "'KiwiLean.R033.HeightWeightInput' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.HeightWeightBridge",
+      "sha256": "f15fe08984397339ddcc800884422b9be248adc50c3e6c1358986bc54f935e3c",
+      "strict_native_exit": 0,
+      "olean_sha256": "1f0e3b5fc415183c42c6a34f315d6513a9543f797d43dd27b2b9cad0021fb3f6",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.HeightWeightInput": "8d63808819cbad971337575d3e54ad4a83b7be7b7aa505165498cf6b9536ee62",
+        "KiwiLean.R033.HeightPolynomial": "8a6904455ccf83d6ec78ff9d5f94b25e6ec4db896b01558ad83775cf6a43f988"
+      },
+      "axioms_output": "'KiwiLean.R033.physical_height_weight_input' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Strict exit 0.
+source SHA256 f78efbb4f8763e982f8e45d7faa0598e999ba4d2eaf98d931fd733bc523f1963
+object SHA256 360fe7f4a848ca91ce98b6f68c2a8dc12ee10f76e54d529777491c3e7d031119
+'KiwiLean.S0012.weightCDF_small_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.actual_smallW_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.expected_smallWeightCard' depends on axioms: [propext, Classical.choice, Quot.sound]

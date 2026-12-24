@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24GPSPivotalWindowCore
 import KiwiLean.R404.TriangularClockBoxes
 import KiwiLean.R404.TriangularClockDisk
 
@@ -66,10 +67,7 @@ private theorem budget {k : ℕ} (kp : 0 < (k:ℝ)) (lp : 0 < L)
     _ ≤ _ := (mul_le_mul_of_nonneg_left bound (by positivity)).trans
       ((le_div_iff₀ lp).mp small)
 
-def Window (E K : ℝ) : Prop :=
-  ∀ k : ℕ, 1 ≤ k → ∀ p : Icc (0:ℝ) 1,
-    |(p:ℝ)-(critical:ℝ)| *(k:ℝ)^(3/4:ℝ) ≤ E →
-    boxMass p k ≤ K * (k:ℝ)^(-(5/4:ℝ))
+
 
 theorem Stability.window (stable : Stability δ B) (disk : DiskInput T C d)
     (order : CriticalOrder b A) : ∃ E > 0, ∃ K ≥ 1, Window E K := by

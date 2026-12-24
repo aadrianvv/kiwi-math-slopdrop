@@ -1,0 +1,44 @@
+{
+  "base": "aea285fd3c6f684e13996e7b1992d019c49697a4",
+  "scope": "The earliest differing well-separated even coefficient orders both entire polynomials uniformly on the compact test set; at most one good-coordinate bit string survives a sufficiently thin band. Exact n-letter smooth Lindeberg price also passes. Random averaging and transport to actual original-space compact minima remain to be verified; no full persistence equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.LacunaryGap",
+      "sha256": "7fcb7179e1e663e6cf55ef04d86ef3bd0186c4c9968d18deeb8845e09acc1b99",
+      "strict_native_exit": 0,
+      "olean_sha256": "ed9567fbe5c86533e121aeab82ea8526523da1b0c3f855d065fc2bb75919f79a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.AdaptiveSmallEnd": "c12b1199aa7dde91d1b1017e0c64ba43eec42b6f494c0284ae82dfdcdec1d6a4"
+      },
+      "axioms_output": "'KiwiLean.R033.lacunary_first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.LacunaryMask",
+      "sha256": "3045d3709a7420417073aaeee39ebd2bfa99fa263af1eed525dabd1e34433ad1",
+      "strict_native_exit": 0,
+      "olean_sha256": "f600f61cb5598c59eb5e3d0df5bca27dc86d3188f3ee323f7f02fe75ce23c5d9",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.LacunaryGap": "ed9567fbe5c86533e121aeab82ea8526523da1b0c3f855d065fc2bb75919f79a"
+      },
+      "axioms_output": "'KiwiLean.R033.sparse_mask_injective' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltCascade",
+      "sha256": "ac45ab1925d0727807d9dbec23eb228a138a79d128922de829576dbb9665364f",
+      "strict_native_exit": 0,
+      "olean_sha256": "4ab5806c1761f2476f47fc9547718e9aa9253fa6744765e13a16bc697dc8f484",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltReplacement": "773ca13b90bce6a0a04b68fcbfa20c29fd85f63095bf4c63c0dd770f16b6881c"
+      },
+      "axioms_output": "'KiwiLean.R033.replace_iid_steps' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 2cff23cd7a4d13d910706a528c5f9b0783dc30835b21acfc76e8a3e049288cd2
+object SHA256 dfe4fd84b9878e24fc408b1b981bb46b94a9a02c6399b03023259adb9e27e4e6
+'KiwiLean.S0012.offset_aversion_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticAxisFlags",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticAxisFlags.lean",
+  "source_sha256": "56bc0a3358e7e821071d2a431285cf5b05075b54e19deabf870f9d32456704e9",
+  "object_sha256": "c4846686bc00169b9aab5e708612cbe9556123ddd254eb0b48d4e495c717574f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticAxisFlags\t56bc0a3358e7e821071d2a431285cf5b05075b54e19deabf870f9d32456704e9\tc4846686bc00169b9aab5e708612cbe9556123ddd254eb0b48d4e495c717574f\t3.119",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rowAxis_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.rowAxis_pair' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

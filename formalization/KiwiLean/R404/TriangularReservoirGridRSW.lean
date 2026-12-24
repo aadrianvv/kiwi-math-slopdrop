@@ -1,6 +1,6 @@
 
 import KiwiLean.R404.TriangularReservoirGridRSWGeometry
-import KiwiLean.R404.TriangularRectRSWCircuits
+import KiwiLean.R404.Dec23StripCircuitCore
 
 /-! A single literal strip window supplies every finite test of the
 many-box grid. The start and link support sets are constructed

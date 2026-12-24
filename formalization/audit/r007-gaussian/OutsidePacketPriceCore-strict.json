@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.OutsidePacketPriceCore",
+  "scope": "Relative price of dropping one whole local block and clipping a decaying external perturbation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/OutsidePacketPriceCore.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "aad0dfbadb3243df28bc04bef2b1adefa77e747a9b17f960a535511d183ea0b4",
+  "object_sha256": "6f1ac1d0207d20a9c9f41fb18e1700d10a7ad7463300792ef5a15c8a77b2b1e5",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.OutsidePacketPriceCore\taad0dfbadb3243df28bc04bef2b1adefa77e747a9b17f960a535511d183ea0b4\t6f1ac1d0207d20a9c9f41fb18e1700d10a7ad7463300792ef5a15c8a77b2b1e5\t3.485",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.outside_packet_from_prices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

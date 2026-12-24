@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Simultaneous first spatial coordinate sign reflection fixes the actual squared Fourier amplitudes and the physical qStar at the stereographic chart is even in its first parameter.",
+  "modules": {
+    "SpatialReflection": {
+      "source_sha256": "1dd1fbfa8f2ed4e8551ec3822ca6244500335c651a54f93be8e769f75ebe8b9f",
+      "object_sha256": "121ab5e6494a7bb59bdc8a0d430ea9caed3d295e0811980626461539d681cb1d",
+      "log_sha256": "ec3292732ffd7ccb8d6c2470a2462461c91370a73491f10c2986127662f6e2ba",
+      "strict_log": "'KiwiLean.S0002.PhysicalFourier.qStar_spatial_flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.PhysicalFourier.chart_qStar_even_outer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}

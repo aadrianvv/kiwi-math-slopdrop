@@ -1,0 +1,66 @@
+{
+  "base": "c533654050eb5ddafdf24856f098f737a4caaf7c",
+  "scope": "Keeps both complete original physical row marginals, and identifies the needed cancellation in finite-mass Gaussian prefix refresh, even for zero acceptance on some suffixes. No full root equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PairedRows",
+      "sha256": "803515f537dfc1e44489aa65eac4edb08052bdc20e123af3274a135e31d3c1b2",
+      "strict_native_exit": 0,
+      "olean_sha256": "0f94e9ba164494961936123b7f8d84b9d6f866b40210fad37f37a9d9f3f25576",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GroupVectors": "3d628ffb42aa21cb214076a090ce0321bfff9e0669fae7debce108774bbf7292",
+        "KiwiLean.R033.GroupMaxPrice": "801687e674c8d97a91f3d4cbbb910424c6be75066d67d50f9e851de94557bf6a",
+        "KiwiLean.R033.CltInput": "187702f921e113573dda587e92cd6901ce30b5a9355ad2bebdba4c4faa4c4d8f"
+      },
+      "axioms_output": "'KiwiLean.R033.pair_rows_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.pair_rows_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FiniteSectionFubini",
+      "sha256": "92d067b7768dd7fc87b3fb01b296ce75954c9862b4501654e8ef886e452a0dc7",
+      "strict_native_exit": 0,
+      "olean_sha256": "8a81d31adb79ed24b92412686faf6c0ee21765964f81abc1684b18ae86ab7dc6",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.finite_section_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixResampling",
+      "sha256": "52c4fdc300659d8d0171b011af5e4812ad9e456dea7562979aa658ba3f1e2a7b",
+      "strict_native_exit": 0,
+      "olean_sha256": "12cb38f1fb5727f96bd24c6b21dd8e3ba9907f5ddc1ba9a62f60183592b187bb",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.FiniteSectionFubini": "8a81d31adb79ed24b92412686faf6c0ee21765964f81abc1684b18ae86ab7dc6"
+      },
+      "axioms_output": "'KiwiLean.R033.prefixKernel_realization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.prefix_good_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowChainInput",
+      "sha256": "971ff12d88519dfe878e2995e1474155852afc934305fd8925e8984e480d6a60",
+      "strict_native_exit": 0,
+      "olean_sha256": "4bb2bc452e6c920a969f774e09aa5ddaf81ffc186c1b761cf09e010a0aa9dad8",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "axioms_output": "'KiwiLean.R033.WindowChainInput' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowChainBridge",
+      "sha256": "44fe6cb4cfefbb256735d2d378d0c32d5c9baa0d02ffe31e2cd7114df3db6b42",
+      "strict_native_exit": 0,
+      "olean_sha256": "48122d5fffdba2507d0ab331ca96e5c189905b2be7720ded4af19f5f8260214b",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowChain": "bdd5bbf957f1c3797c92576bc1c78fbfb279809773a523725047739a6fd6134d",
+        "KiwiLean.R033.WindowChainInput": "4bb2bc452e6c920a969f774e09aa5ddaf81ffc186c1b761cf09e010a0aa9dad8"
+      },
+      "axioms_output": "'KiwiLean.R033.window_chain_ready' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

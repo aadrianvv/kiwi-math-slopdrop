@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticWireParameters",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticWireParameters.lean",
+  "source_sha256": "aa8f19653aa7a61eeb434ec535a10b298cca45e98c475b9451f450a0d0f79739",
+  "object_sha256": "0e72f10b2fc9a45b21b0d168d7fd0f6c800660c7cebd95d4b7ff98666d5bcd90",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticWireParameters\taa8f19653aa7a61eeb434ec535a10b298cca45e98c475b9451f450a0d0f79739\t0e72f10b2fc9a45b21b0d168d7fd0f6c800660c7cebd95d4b7ff98666d5bcd90\t2.820",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growAllowance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.growAllowance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

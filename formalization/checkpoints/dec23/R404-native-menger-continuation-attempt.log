@@ -1,0 +1,41 @@
+'KiwiLean.R404.VertexMenger.hall_from_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.tracks_from_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.small_vertex_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.avoids_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.single_site_pivot_after_deleting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.avoid_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.routes_of_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.bundle_of_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.four_iff_two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.positive_pivot_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.real_alternating_arms_after_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.real_pivot_in_one_defect_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.two_pairs_force_local_arms_with_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+<stdin>:536:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≥ 0
+  g ≥ 0
+  f ≥ 1
+  f - g ≤ 0
+  e ≥ 0
+  e - h ≥ 1
+  d ≥ 0
+  d - e ≥ 0
+where
+ d := ↑p.length
+ e := ↑k
+ f := ↑(latticeDist c r₁)
+ g := ↑(latticeDist c r₂)
+ h := ↑j
+'KiwiLean.R404.Triangular.ArmMenger.two_arms_of_transit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

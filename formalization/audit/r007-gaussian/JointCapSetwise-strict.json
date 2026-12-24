@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.JointCapSetwise",
+  "scope": "Uniform square-root absolute continuity upgrades raw endpoint rectangle limits to genuine setwise joint limits and moving tests of negligible symmetric difference.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/JointCapSetwise.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkedPinLimit": "220d81e79c952aeb8a98d06af1ad1b2b3da9f38b37c09ef6d7a98ccac966adbc",
+    "KiwiLean.R007.MovingEventStability": "c8f5073d737ddb14b4141b01251e7859e6957f367a37039dc1921300032fc068"
+  },
+  "source_sha256": "e2cfe2770c40988542abe62007158eb66a5d06ce3fcfd1f8683a1a0b85859631",
+  "object_sha256": "e8aa19652056b85231051441ddae71f0fd0aef17232761f8e8d70c3645d37682",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.JointCapSetwise\te2cfe2770c40988542abe62007158eb66a5d06ce3fcfd1f8683a1a0b85859631\te8aa19652056b85231051441ddae71f0fd0aef17232761f8e8d70c3645d37682\t3.116",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.joint_cap_setwise",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.moving_joint_cap_setwise",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+'KiwiLean.R404.Triangular.GPSLocal.unmarked_mixed_four_from_critical_papers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

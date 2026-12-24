@@ -1,0 +1,7 @@
+Independent exact arithmetic; this output is not Lean proof.
+
+10 labels 35 min required double 1 hard tail example (5, 1, 1, 1, 1, 1) (16, 8) dual (12, 12) secs 0.02
+11 labels 37 min required double 1 hard tail example (6, 1, 1, 1, 1, 1) (9, 3) dual (9, 3) secs 0.022
+12 labels 38 min required double 1 hard tail example (7, 1, 1, 1, 1, 1) (35, 19) dual (28, 26) secs 0.037
+64 labels 38 min required double 4 hard tail example (59, 1, 1, 1, 1, 1) (12464, 10060) dual (11198, 11326) secs 0.067
+64 labels 134 min required double 4 hard tail example (56, 1, 1, 1, 1, 1, 1, 1, 1) (1896307, 1945769) dual (1919531, 1922545) secs 1.161

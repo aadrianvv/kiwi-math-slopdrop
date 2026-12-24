@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticColumnVisitCore",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticColumnVisitCore.lean",
+  "source_sha256": "d4725d9ef214ae637efd05491f8f82dbf08030a74a85d23e7a397a4c756bd08a",
+  "object_sha256": "ab0470f20458addded620ec188ef283181006422c687f7cc250630ef61909bfb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticColumnVisitCore\td4725d9ef214ae637efd05491f8f82dbf08030a74a85d23e7a397a4c756bd08a\tab0470f20458addded620ec188ef283181006422c687f7cc250630ef61909bfb\t6.129",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.address_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.address_fee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.address_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.Shape.PreparedRow.address_fee' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

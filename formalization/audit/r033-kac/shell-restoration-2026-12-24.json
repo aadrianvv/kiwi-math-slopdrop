@@ -1,0 +1,43 @@
+{
+  "base": "cf979fc5d974c8df9d249df5126a7fd32c8e542e",
+  "scope": "For the actual finite-cutoff Gaussian Kac law and an arbitrary nonnegative baseline, deleting any clipped time interval costs no more than the inverse true stationary survival on its full length. Two separated halves of each distance shell have a uniform genuine negative-unit Gaussian mass by positive association, without independence. No iid leading-equivalent badge.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.DistanceShells",
+      "sha256": "b2f2d1a3d8e1d2bf3344d1362640f2f9cee81486ce9aacaa4539d6dc06dc39c6",
+      "strict_native_exit": 0,
+      "olean_sha256": "8c5504c90a27cbacf4b8f29f0c62746ec233ddb64c77121b3587e0317ee47257",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.zone_below_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.zone_interval' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowShellFloor",
+      "sha256": "4c390af6ca410de6defce7822888ea229fea5535b740e91392273ce542a7d2b4",
+      "strict_native_exit": 0,
+      "olean_sha256": "1b0c72311388356c87e73efb631a54c3fd3aae2a6f5f55499e64352bcf74a71a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowManyPrices": "af449922055717137e590ac0a1f904774c96faf228ffff9a03e89816d4f335bf",
+        "KiwiLean.R033.DistanceShells": "8c5504c90a27cbacf4b8f29f0c62746ec233ddb64c77121b3587e0317ee47257"
+      },
+      "axioms_output": "'KiwiLean.R033.window_shell_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowRestore",
+      "sha256": "9e08644f73fd15c75d0377c1b53f810e27d06bc5823901e93b27bf45a6370a71",
+      "strict_native_exit": 0,
+      "olean_sha256": "4010b0a51333bb1383a6f5ecd9e6b61a8c99001d5bec8b89ba4e4b93bbfab664",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowExcisionRate": "37457f5c9a87f9193464d22e2751bcc5e63927bc71a29c60a222e2ccbdd59283"
+      },
+      "axioms_output": "'KiwiLean.R033.window_restore' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "base": "f8b82bfe958bc05d729d4ea5d2fb84796926bc7d",
+  "scope": "Actual Kac cutoff noise: removing an arbitrary length-T interval from any other continuous Gaussian tests costs at most the reciprocal of actual full, stationary sech survival on [0,T], including overlapping tests and either endpoint. A single strictly positive probability works for the complete level-minus-one unit interval and every countable subset in the scale range, uniformly in both noise cutoffs. No exact prefactor, non-Gaussian transfer, or whole ranked badge.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SechShift",
+      "sha256": "5083831778cc7c3845c17e51489ba1a8ac703832ab464202f18300fc844da167",
+      "strict_native_exit": 0,
+      "olean_sha256": "65373c4b5545ca8c74a096113dfb5d0aa4335cc691f76fbebc0d8759d7a1cca9",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowDomination": "c922456ca035d2f9dd09eab516e8a4c8a47b76b733e563fe7015338d966ac1c6",
+        "KiwiLean.P4b.BarrierLimit": "5c077e2a54ad7ab6e1904411fa34cc67e26b10db5150cb328cc051d6e4a03eca"
+      },
+      "axioms_output": "'KiwiLean.R033.sech_shift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowExcision",
+      "sha256": "7d6142369917805fcf8e9a8a47e84adbcfff2ba459da65e6ed86889d1ae67223",
+      "strict_native_exit": 0,
+      "olean_sha256": "ad90282b6be4eeb899e9b34ea757ef7797882fbd00605b1653747fd1bd552bdc",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechShift": "65373c4b5545ca8c74a096113dfb5d0aa4335cc691f76fbebc0d8759d7a1cca9"
+      },
+      "axioms_output": "'KiwiLean.R033.window_interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_window_excision' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SechUnitPrice",
+      "sha256": "d614801041b7f6cb709d51953bfdf5f0bbedd8c212e17cc47865a0f4f4e2ec84",
+      "strict_native_exit": 0,
+      "olean_sha256": "36b272ca3bff1793fb3c07cce555549c04e12948ab416a605906aa3618ef28bb",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechGridPrice": "3ecd7983a6d41e0f406139582876fac7b2563d64bbc7d4a1867bf0b7a049766e"
+      },
+      "axioms_output": "'KiwiLean.R033.bounded_negative_countable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.bounded_negative_unit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

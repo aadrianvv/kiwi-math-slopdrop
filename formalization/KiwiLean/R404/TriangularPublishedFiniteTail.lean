@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24FiniteRadiusPowerCore
 import KiwiLean.R404.TriangularFullVagueLimit
 import KiwiLean.R404.TriangularSubcriticalLargeTail
 import KiwiLean.R404.TriangularSupercriticalLargeTail
@@ -84,13 +85,6 @@ private theorem finiteRadius_exp_to_power {T u κ : ℝ} (hT : 0 < T) (hu : T �
     rw [hUs,Real.mul_rpow hT.le hs.le,mul_assoc,Real.rpow_neg hs.le,inv_mul_cancel₀ (by positivity),mul_one]
   rw [HE,mul_assoc,mul_comm (κ⁻¹)]
   exact mul_le_mul_of_nonneg_left hE (by positivity)
-
-/-- Ordinary small-scale arm or rectangle estimates, in the exact
-published lattice geometry. One of the three alternatives is
-supplied at each parameter. -/
-def FiniteRadiusPowerInputs (p : Set.Icc (0:ℝ) 1) (A B c : ℝ) : Prop :=
-  (∀ L : ℕ, 0 < L → (siteLaw p).real (fullPlaneArm 0 L) ≤ A*(L:ℝ)^(-armExponent)) ∨
-  ∃ T ≥ 1, SubcriticalTailInputs p T A B c ∨ SupercriticalTailInputs p T A B c
 
 def finiteRadiusPowerConstant (A B c : ℝ) : ℝ :=
   A*2^armExponent+

@@ -1,0 +1,55 @@
+{
+  "base": "0ae75c2ce9f5b95c0b9a2ebbc28303b1de7765cd",
+  "scope": "Original-space iid compact tests; a stable even two-letter motif for arbitrary separated support values with a positive upper value; independent-coordinate group sum law; removal of physical time observations at the stationary rate. The marked leading equivalent is not claimed.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.OriginalKacSmallEnd",
+      "sha256": "71c68f4d48c3eb6e3bcae7542caf5162a36267b6f63ba9f2750178047839df83",
+      "strict_native_exit": 0,
+      "olean_sha256": "c8e793f4543d6fedb671b85db27d5bf21ef5e1c5a71f074b6e1ba427d892a1de",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ActualKacSmallEnd": "eefe0787a8ea7b72186e22bcd3b326c0f53530a0b9f3efc6dd6927a3c0ca0bb6",
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "axioms_output": "'KiwiLean.R033.kac_original_space_small_end' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CoreRatePrice",
+      "sha256": "a5fc0ba6facfe134b150cd8e14c84392349dbada3dd9b5c2989de9dcbe3255cf",
+      "strict_native_exit": 0,
+      "olean_sha256": "28fab808cad2d7d4844b50d371be2bf15872a89a92e5a48b94739c2e4f7eba0e",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.TrueCorePrice": "d8bd8e8a955f682a91dfe49e3bca182e58352dccddbca33ae16da4a3f6b4015f"
+      },
+      "axioms_output": "'KiwiLean.R033.core_rate_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltInput",
+      "sha256": "ba9a579477be1aa046b4022fbcc08e64639d168361af9dd6f56ca1bb97bf950a",
+      "strict_native_exit": 0,
+      "olean_sha256": "187702f921e113573dda587e92cd6901ce30b5a9355ad2bebdba4c4faa4c4d8f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltGroup": "e7fbf73cc9e64138e12cd17224359a448e35bbf832a7d1bc04530830950c0e4d"
+      },
+      "axioms_output": "'KiwiLean.R033.coordinate_group_law' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PositiveWord",
+      "sha256": "f7bb5f498542caeb21f1160df5e252c07e78954d70509dbfcabfcf344eba6f70",
+      "strict_native_exit": 0,
+      "olean_sha256": "d793475ffcedfeadaaa7b99a98a9686f0b27a10ff6dcf5a7396f3a9ae15464b3",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49"
+      },
+      "axioms_output": "'KiwiLean.R033.endWord_positive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

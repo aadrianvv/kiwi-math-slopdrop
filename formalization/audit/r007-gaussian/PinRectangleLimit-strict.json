@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PinRectangleLimit",
+  "scope": "Positive fixed box macroscopic limits and log-concave pin inequalities transfer to a single finite positive zero-pin prefactor without conditioning on a zero-probability pin.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinRectangleLimit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinWindowSqueeze": "60594b6a59194bbdcbc94be3522dc352745f103e72ea9dcfab89a3491aeff1d0"
+  },
+  "source_sha256": "c3d19dc9371b331bfe8927f3650dee1a90879375ba2ea79c578419f55d6a3932",
+  "object_sha256": "9b54f8c8f340d1f01399982324e7182be104e6b602dffb7cc887f48465ad8ab1",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinRectangleLimit\tc3d19dc9371b331bfe8927f3650dee1a90879375ba2ea79c578419f55d6a3932\t9b54f8c8f340d1f01399982324e7182be104e6b602dffb7cc887f48465ad8ab1\t2.969",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.rectangle_prefactor_transfer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

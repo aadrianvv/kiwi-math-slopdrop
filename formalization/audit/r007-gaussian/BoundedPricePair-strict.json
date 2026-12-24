@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.BoundedPricePair",
+  "scope": "A bounded nonnegative conditional price gives an honest square-integrable endpoint function and the exact joint kernel pairing.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/BoundedPricePair.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.KernelPair": "7a043f9d2ce122c1369ddfbc3aea6092b72f16182695cd54bcdc78839707f5e6",
+    "KiwiLean.P4a.MovingJensen": "dbe7f4235cf92b86d9fe8a1d7ab02621924ee80047cfa640fc8697835921a61c"
+  },
+  "source_sha256": "fd1936297c50f890e43e24ef9797d41cf5e01fa746e4a4a808fa0a7ac9a37975",
+  "object_sha256": "2eb19367c5720c5d4fe7f0922e8cf39b7b2c99d25ca365d6e4caf799366aaef4",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.BoundedPricePair\tfd1936297c50f890e43e24ef9797d41cf5e01fa746e4a4a808fa0a7ac9a37975\t2eb19367c5720c5d4fe7f0922e8cf39b7b2c99d25ca365d6e4caf799366aaef4\t3.536",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.bounded_price_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.price_L2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

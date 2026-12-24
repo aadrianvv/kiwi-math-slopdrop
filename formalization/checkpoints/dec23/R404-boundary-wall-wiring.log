@@ -1,0 +1,17 @@
+'KiwiLean.R404.Triangular.ArmMenger.real_pivot_in_one_defect_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.two_pairs_force_local_arms_with_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outward_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.flood_extends_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.inward_noncorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.wired_inner_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.fully_wired_annulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.true_three_near_either_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.boundary_three_away_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

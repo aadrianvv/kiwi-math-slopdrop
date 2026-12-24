@@ -1,0 +1,34 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRhsBits",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRhsBits.lean",
+  "source_sha256": "0ce6e66bad6015a6097f113e7d877eca6cf4131a308c0efa0d9118b3843e7097",
+  "object_sha256": "6908ded39d0671fa264896c4668e0daa1249af6f9acbebc398d63deb000a87c2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRhsBits\t0ce6e66bad6015a6097f113e7d877eca6cf4131a308c0efa0d9118b3843e7097\t6908ded39d0671fa264896c4668e0daa1249af6f9acbebc398d63deb000a87c2\t5.039",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_valid",
+      "axioms": []
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_valid' does not depend on any axioms\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

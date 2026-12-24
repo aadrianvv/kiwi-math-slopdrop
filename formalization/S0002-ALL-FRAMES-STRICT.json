@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "invocation": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "scope": "Complete O(2) and physical normal-sign invariance of the actual Fourier second variation, with chart-to-all-orthonormal-frames transfer including the stereographic south pole. Does not itself check the separate chart arithmetic or lower-bound the length of every rectifiable path.",
+  "modules": {
+    "FramePlane": {
+      "source_sha256": "2542a07249aa527d5af3d9a794042dac0e914fe2b28fd4f64938a479dbcbd4f6",
+      "object_sha256": "15ca29da9ec9818cc39cc684c19239abc29ba47386bb1945c31e4ed9a6dcba2e",
+      "log_sha256": "6fff2a780ebb38ced11a7849df685cd47d152d135edbd4ea85d429c7f04bc43d",
+      "strict_log": "'KiwiLean.S0002.StereographicFrame.plane_phase' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FourierPhase": {
+      "source_sha256": "44f433212f7d0051173a4918407091a0522a36fd4a9b912699821a30968715c1",
+      "object_sha256": "9117e56286fcddf40599553c31c15f99f77709bbd8a2ada5e865fc38175e54fc",
+      "log_sha256": "8402cef8eca9e248c4800b1e9c151b1d1f6ea0e298f3908495a5560c02ccbc62",
+      "strict_log": "'KiwiLean.S0002.CircleLaurent.phase_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "PhysicalFramePhase": {
+      "source_sha256": "0074f92117fbd76d72a88cb538150775badfe745671b9650a8cb70d8f034ccb8",
+      "object_sha256": "eaffb24d44e77b4339c1a0c31afffafa2172c2e3478bf6ef99a072b29d1a9f19",
+      "log_sha256": "ab6476dedb1e0307a6cfaf92a81bdc636dd57cb7564479e058907c76df171a2a",
+      "strict_log": "'KiwiLean.S0002.PhysicalFourier.qStar_unoriented_frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.S0002.PhysicalFourier.qStar_neg_normal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FrameTransfer": {
+      "source_sha256": "5767d1ad74c7da8587a3a972b1a87f5c0f6de6f856395a1d2ec4ac7debad60c1",
+      "object_sha256": "f4d1bd31ed70ef1ef43aec6d5bf233bccf968d94166d817f7f207b5fc8f0a48f",
+      "log_sha256": "84544264ca2a6932b3dd18b1eba66e164656ee3fcce15939f06c327475738e02",
+      "strict_log": "'KiwiLean.S0002.PhysicalFourier.all_frame_lower_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}

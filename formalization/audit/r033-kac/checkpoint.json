@@ -1,0 +1,272 @@
+{
+  "result": "partial, not the persistence prefactor",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.HyperbolicGram",
+      "git_blob": "8ed31705caa6e0c1c44fc4a3c6ec2e12dfd857f7",
+      "source": "c07e747bd39cebfcf768cec030d919814e16ff1b07e2cbf3d108b6c38c296233",
+      "dependencies": {},
+      "object": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.finite_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.finite_gram_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.IIDCovariance",
+      "git_blob": "352013731216d5aed7d28d810ed75622e68c8418",
+      "source": "9e7886312429e7ab17fc8187f2a4fa35fd8f782b41dbf1273695c6d0674bc4c3",
+      "dependencies": {
+        "KiwiLean.R033.HyperbolicGram": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6"
+      },
+      "object": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.observe_kac' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_covariance_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianReadout",
+      "git_blob": "fbd19a1eb610641e7b2225cdf91020b2f9266d21",
+      "source": "ef9c1f3db090b1cf5c731db7e145e39a3c2c4332565e5ab0b76b8dd5f71fe72f",
+      "dependencies": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "object": "0dd0561d302ebc15a1e534eb71b72fd41e4727658737cd9f05323976c421629a",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.finite_gaussian_kac' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DegreeDrop",
+      "git_blob": "28933f56b82dec1c5e72e9fa82942982b1df2826",
+      "source": "3c907e7a6227eb77025633679016140f07ceec89cb21c5b2d485737fd166a828",
+      "dependencies": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "object": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.avoid_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.odd_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.degree_pair' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BorelRoots",
+      "git_blob": "3624e31883a5d9402bde84e69a5b70627f0fad73",
+      "source": "d64abd34247594e946f5983a7f33672103f6da505c762bd95bbfaf7fb82e73e9",
+      "dependencies": {
+        "KiwiLean.R033.DegreeDrop": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c"
+      },
+      "object": "953b2348efe2af22d441519772e52ae7a44fd6cca36f424929eb4d030a874205",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.compactRoots_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.measurable_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AtomMass",
+      "git_blob": "bc952f3fd784814d58c9fe6faf413e6770b44405",
+      "source": "277e46c821f59a0a8c48e9eac4da89c75ee47d3923a577504e071ac97f3c906e",
+      "dependencies": {
+        "KiwiLean.R033.BorelRoots": "953b2348efe2af22d441519772e52ae7a44fd6cca36f424929eb4d030a874205"
+      },
+      "object": "e1d85d547b10f7f5a944f2888ee8e430952daea0e845ef7de0ccd7c699c40862",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.prefix_two_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.exact_degree_drop' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GeometricRenewal",
+      "git_blob": "eb665c952f7461ae19854565fd9d430a722a328f",
+      "source": "2a44d1738ef5c6ca3dc6a587f65e67b4ebc2340455f20265999620ab39323deb",
+      "dependencies": {},
+      "object": "2fe20cdf03dc3db3718899780524db5192227f33a3b4e9e2a886a6297e7fbd36",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.affine_stability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.weighted_renewal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AtomPrefactor",
+      "git_blob": "8231d39b37f870a4a51d3413a3f1caec3c780ee8",
+      "source": "c86b370bff6f7d988df6af187bde51e496a497d3eb9faf26d81a003e0a887a4b",
+      "dependencies": {
+        "KiwiLean.R033.AtomMass": "e1d85d547b10f7f5a944f2888ee8e430952daea0e845ef7de0ccd7c699c40862",
+        "KiwiLean.R033.GeometricRenewal": "2fe20cdf03dc3db3718899780524db5192227f33a3b4e9e2a886a6297e7fbd36"
+      },
+      "object": "831560ec88c4cea6b44427441a06f23f91b2c96a19343b84ade6bc8f0debce3c",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.atom_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.iid_degree_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.no_root_prefactor_from_leading' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WrongSign",
+      "git_blob": "0bad276831926f862e1a35e7d5f787d4b1e438c2",
+      "source": "6842ec5ec7e4b9a274b30ffe6a8572a5a0d10ffb510125ec2d341e96e2526135",
+      "dependencies": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "object": "41016233280c6ca09a2bfe013253d757b4c902879b5df88470f743729110c99a",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.negative_sign_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.negative_sign_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FourCharts",
+      "git_blob": "00906d97cbbcd770e4da8479d45702be41213f56",
+      "source": "bc6d06e1279b854c239bfb0877cb633cfeb37650c2402c7379e6dddc23236679",
+      "dependencies": {
+        "KiwiLean.R033.DegreeDrop": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c"
+      },
+      "object": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.reverse_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.four_compact_charts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.NoiseGram",
+      "git_blob": "72cb437eab0a7986d2ebceb80f97a02a5ef6ba64",
+      "source": "1df8e6acd8f44bf3fcb83965017b28b69bad70c923008122a0f02797b6e91d78",
+      "dependencies": {
+        "KiwiLean.R033.HyperbolicGram": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6"
+      },
+      "object": "faae54b9ca92848128b047c61d90a66f7551ffaf9c4d951e9fc8de55503d7ce1",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.tail_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.window_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.full_pulse_gram' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.NoiseProcess",
+      "git_blob": "b3947cb40c8b5c8a7f88ce96aaf7b7bd4b6eaf1f",
+      "source": "7174d7b2f871c29d1092667eb0e6c972153af49d825ef8bb921dd5239e3350c9",
+      "dependencies": {
+        "KiwiLean.R033.NoiseGram": "faae54b9ca92848128b047c61d90a66f7551ffaf9c4d951e9fc8de55503d7ce1",
+        "KiwiLean.P4a.IsonormalProcess": "3053effd2c70ea793fcd04652eb96a2ed787f64d144537d926fad12f15b71760"
+      },
+      "object": "44c83dcceb82a015770080943d8056119ddf4f9f1ea49e13aa3be4685110bc59",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.stationary_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.window_reference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuousNoise",
+      "git_blob": "27114c3da7db823f704b5c6a167cd8eee45ca1ca",
+      "source": "47b87d1fd69e05e08c90699781ce7d3e3fc45d1f7b747a47dedb866cd0192ea3",
+      "dependencies": {
+        "KiwiLean.R033.NoiseProcess": "44c83dcceb82a015770080943d8056119ddf4f9f1ea49e13aa3be4685110bc59",
+        "KiwiLean.P4b.FBMContinuous": "2738c8d063a866a90b29fc353b2dbdad8cc82a9f47f63d8634a1f11b7b7d07ec"
+      },
+      "object": "ca44db46d30fd347116408af53343ae0031ddfbb15a83de3edd7defa0d2022dd",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.sech_increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.continuous_stationary_reference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadicSewing",
+      "git_blob": "2e705827b527b4aa406479ed234106e6c58ebc1b",
+      "source": "802648364fc9b2efceeb98bd3afa23cc2a701bf755ec602be7c203cac4ee460b",
+      "dependencies": {},
+      "object": "40fb0a2a00eaae3a15b8839081546c5dd81038a20bb94e611c03cafd64f91036",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.dyadic_sewing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.LogTruncation",
+      "git_blob": "935ffd550467d139a93765a3313e900a7d1c276a",
+      "source": "7cf35d598fc8a50dc4fb413438a5e16b2e3cfb0bd9dc3d327c474f21fbb32442",
+      "dependencies": {},
+      "object": "81f2686cdb6e4e1ebf96948a19be62841e7ca64cfc1ea0c37a0b66f6f73708a0",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.log_tail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_tail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.TruncatedCorrelation",
+      "git_blob": "d5fd006c05455907cb369129833a7efa8c230e91",
+      "source": "d11f6deed4efe1cf38077376c5b667ab6afc5454acf9724d92b8346b24b2325d",
+      "dependencies": {
+        "KiwiLean.R033.NoiseGram": "faae54b9ca92848128b047c61d90a66f7551ffaf9c4d951e9fc8de55503d7ce1"
+      },
+      "object": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.window_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.window_diag' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PathLaw",
+      "git_blob": "d4597d8a18411bc36c750ce55d3767b1c217a8b5",
+      "source": "45eaf54c7088b7d3e345f4b4e3032dbe046ce166982f89243469fe368b05d71f",
+      "dependencies": {
+        "KiwiLean.R033.ContinuousNoise": "ca44db46d30fd347116408af53343ae0031ddfbb15a83de3edd7defa0d2022dd",
+        "KiwiLean.P4b.GaussianGrid": "96bb1530199b4f15954b8392a767312d14e1d58388e60303adf02031a933fb54"
+      },
+      "object": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.path_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.PathLaw.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuousCut",
+      "git_blob": "04a71052ab9e1953831590793f5b800dfd1959ba",
+      "source": "ec9bc937abf663d7c445232706ef946cae4bf7ce16f420707360d64dc67e69ab",
+      "dependencies": {
+        "KiwiLean.R033.ContinuousNoise": "ca44db46d30fd347116408af53343ae0031ddfbb15a83de3edd7defa0d2022dd",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "object": "0d2971ed92d9053e2618e6775ed1891ca50f63267d96cac371a9560b9cbedaac",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.window_increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.continuous_window_reference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowDomination",
+      "git_blob": "2a3ff7bd2d4279498e5982b110a0e151c082275a",
+      "source": "f56ac44cadd8062d274f586afb4432b9eaabca7e62e99111043d27ea5836a9ca",
+      "dependencies": {
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.R033.ContinuousCut": "0d2971ed92d9053e2618e6775ed1891ca50f63267d96cac371a9560b9cbedaac",
+        "KiwiLean.P4b.ShiftBarrier": "8d1c1aecf17c5dab567fd3f3536f8454c87631577f8ba4639dd17211411ab631",
+        "KiwiLean.P4b.GridPersistence": "82afd4ba2976e82a6222ece6d5cea7fcc9c7a29081e582cac5e05a2c8a399189",
+        "KiwiLean.P4b.OrthantEnergy": "21bfb555dafb1f9cb59be1979a1cc93f4c1f820e52446a3c2796b2bf54985b64"
+      },
+      "object": "c922456ca035d2f9dd09eab516e8a4c8a47b76b733e563fe7015338d966ac1c6",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": "'KiwiLean.R033.finite_window_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.actual_window_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

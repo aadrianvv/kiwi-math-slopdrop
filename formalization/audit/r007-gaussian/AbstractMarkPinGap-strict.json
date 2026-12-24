@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.AbstractMarkPinGap",
+  "scope": "Unmarked near-barrier probability loss controls every internal event, without a positivity or convexity condition on the mark.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/AbstractMarkPinGap.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkSetGap": "642f9493ab72e1992628a56610db25ab580215f2338574de54aa9aacc6ebbba4",
+    "KiwiLean.R007.PinStability": "79b72845f781c679092b89449cf79f701007619d58bf9c2caecbbc587d7fc815",
+    "KiwiLean.R007.PinBoxOrder": "9e614b45e8ebc176e3061721c03a2f2498c509834c1479768b9d31803dbc4b9c"
+  },
+  "source_sha256": "8fbcf7d8ed371eb05c866de56b637445afe0706881d996eba1e3353ec942d922",
+  "object_sha256": "1d203c0a96e794bff45463cd707d87729e31fdfed34abef7a516a5eb49021579",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.AbstractMarkPinGap\t8fbcf7d8ed371eb05c866de56b637445afe0706881d996eba1e3353ec942d922\t1d203c0a96e794bff45463cd707d87729e31fdfed34abef7a516a5eb49021579\t3.637",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pin_gap_of_joint_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

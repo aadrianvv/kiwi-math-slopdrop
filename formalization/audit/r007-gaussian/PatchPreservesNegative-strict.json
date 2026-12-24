@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.PatchPreservesNegative",
+  "scope": "Every moving observation remains below -1 when the unit interior is below -1 and both independent extra noises are nonpositive.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PatchPreservesNegative.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.UnitPatchObservation": "7f0b2d167eb6614a60a5c9d10ca8181cf07045c830fe7d1ff74c6bb9bd7256bd",
+    "KiwiLean.R007.PinBoxes": "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf"
+  },
+  "source_sha256": "fa03b2f8db9d1a8e9aa95d77198242f587108c047e887ba299ea86869bcfee31",
+  "object_sha256": "80f1f66ba80f52eec9cabea562fbf712b06c8f4d537ffce660b83afb82af7d30",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PatchPreservesNegative\tfa03b2f8db9d1a8e9aa95d77198242f587108c047e887ba299ea86869bcfee31\t80f1f66ba80f52eec9cabea562fbf712b06c8f4d537ffce660b83afb82af7d30\t3.732",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.patch_preserves_negative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

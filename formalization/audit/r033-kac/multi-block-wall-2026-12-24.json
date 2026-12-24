@@ -1,0 +1,51 @@
+{
+  "base": "de4e7ffba38b7dbcdf2d5ce7bf03ceda04d83471",
+  "scope": "The negative-unit margin and telescoped relative price now remove the rare-event denominator, uniformly over window length; exponential wall price is polynomial, not an absolute error. The second module proves the true unconditional frequency of useful iid coefficient pairs. No full sharp polynomial persistence equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "external_reuse": {
+    "source": "d308a1efb9c3aa0cb179be3d4420539269384e69",
+    "blobs": [
+      {
+        "path": "formalization/KiwiLean/R007/GaussianManyBlocks.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b3e6023e4e6d0f2f134872073e27b1242f887e3"
+      },
+      {
+        "path": "formalization/KiwiLean/R007/ClippedGeometricBudget.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "067206526f23dcd6a17578b2e71b8b6a78750c7d"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.WindowManyPrices",
+      "sha256": "30bbcac623c0c59bc5405e6f26c4721e8d69a2979a1af33411f83adb406a6115",
+      "strict_native_exit": 0,
+      "olean_sha256": "af449922055717137e590ac0a1f904774c96faf228ffff9a03e89816d4f335bf",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowBarrierPrice": "e16cbc3931615def3c7a1a0b17c9e11c1a2b5b0181ef5023d32a5d0b0cf0fa30",
+        "KiwiLean.R007.GaussianManyBlocks": "a9d07c5cf14eaa46f4107741d54d171d3a9157d6c5b4d9c45fa12a3186dbe705",
+        "KiwiLean.R007.ClippedGeometricBudget": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+      },
+      "axioms_output": "'KiwiLean.R033.window_grouped_prices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_soft_wall_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GoodSiteCount",
+      "sha256": "fd86db00b79a14658317dec521803e268a316c54445464a37664fb6a8595f924",
+      "strict_native_exit": 0,
+      "olean_sha256": "471292b72a670c12b35438e6201b926aef9f8a9a8f7130c36974495b68cb9e6c",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.good_sites_chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

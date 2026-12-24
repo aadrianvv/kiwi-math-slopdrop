@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchForestSerialIndex",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestSerialIndex.lean",
+  "source_sha256": "d87f3031199fa953c1145fc98a7fea21b114409ffccd27d32e02bdcf5434302a",
+  "object_sha256": "9ceafc95346e7cd444393d6b5b6f49c8ed213a779ee554a3f9a35f0a3b8e4fb0",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestSerialIndex\td87f3031199fa953c1145fc98a7fea21b114409ffccd27d32e02bdcf5434302a\t9ceafc95346e7cd444393d6b5b6f49c8ed213a779ee554a3f9a35f0a3b8e4fb0\t7.660",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.true_serial_reads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.true_serial_reads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

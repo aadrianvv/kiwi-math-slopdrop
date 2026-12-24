@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeExpectedPorts",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeExpectedPorts.lean",
+  "source_sha256": "d6a929595a1ccd269273c15bb299b59b6d1fc0de9e8139e39919b1f571982897",
+  "object_sha256": "7fe0c5db730bf175df7da46fcb5057a6ef7c2010015771cf6f30c01bc6fbdce8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeExpectedPorts\td6a929595a1ccd269273c15bb299b59b6d1fc0de9e8139e39919b1f571982897\t7fe0c5db730bf175df7da46fcb5057a6ef7c2010015771cf6f30c01bc6fbdce8\t9.537",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originPorts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originPorts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,42 @@
+{
+  "module": "KiwiLean.R007.StandardPulse",
+  "scope": "Checked Gaussian kernel or process component of the fixed-size graphical partition estimates. Does not by itself certify a positive partition persistence equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/StandardPulse.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RepeatedPole": "5d702600fbc4e3a89b084f23ccaf7a392358b3a736899102c960a52afbd9b5ca",
+    "KiwiLean.P4a.ChannelPairing": "7f425655486c0cb184793bea95cc404d12f79f2208e0c6c4097af65d64a84633"
+  },
+  "source_sha256": "d28dbed2d1f075e0e30d21d9216e1d385f43cf8978e9cdb0b7931a511110f4d3",
+  "object_sha256": "31f51d70c32fe374b530ef387059556176bf21aadcabad95cc5ef475c6a942d9",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.StandardPulse\td28dbed2d1f075e0e30d21d9216e1d385f43cf8978e9cdb0b7931a511110f4d3\t31f51d70c32fe374b530ef387059556176bf21aadcabad95cc5ef475c6a942d9\t3.431",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pulse_orthonormal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pulse_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pair_propagator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R007.Gaussian.pulse_orthonormal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.pulse_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.pair_propagator' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

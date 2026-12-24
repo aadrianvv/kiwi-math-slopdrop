@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeVerifiedReport",
+  "scope": "Checked graph-program postprocessing component: exact value, cost, or provenance of the report on the stored original page. Does not by itself certify the whole Las Vegas approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeVerifiedReport.lean",
+  "source_sha256": "63b9e830242ce0c5f509a36a7de46bad30e1b1b47d3aa74566f6d866896b540a",
+  "object_sha256": "9e49d47368d55d77cc4bd068edd3d46f02f394218c188b70a7ce804c085db38b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeVerifiedReport\t63b9e830242ce0c5f509a36a7de46bad30e1b1b47d3aa74566f6d866896b540a\t9e49d47368d55d77cc4bd068edd3d46f02f394218c188b70a7ce804c085db38b\t2.836",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.ReportDevice.values_from_paid_rails",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.ReportDevice.values_from_paid_rails' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

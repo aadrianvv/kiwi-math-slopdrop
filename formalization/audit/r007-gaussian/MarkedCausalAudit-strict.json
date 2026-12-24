@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.MarkedCausalAudit",
+  "scope": "Native stationary causal Gaussian persistence with measurable arbitrary past-state and countably many future observations; true rank-one endpoint limit, no positivity assumption on either mark.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedCausalAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkedCausalLimit": "c97635266dc329231971eb4deab4d3c62a10e80d7125acdf4d373f9cb4158549"
+  },
+  "source_sha256": "e9036660eea3b6bbe0f60690c56d50991b019cbf32873943c638a90630e12b6b",
+  "object_sha256": "6138a944b76f263f0877423c6877e9da07307d59997508d4addfff5c67609ad4",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedCausalAudit\te9036660eea3b6bbe0f60690c56d50991b019cbf32873943c638a90630e12b6b\t6138a944b76f263f0877423c6877e9da07307d59997508d4addfff5c67609ad4\t3.137",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_mark_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

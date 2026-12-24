@@ -1,0 +1,15 @@
+CHECK KiwiLean/S0006/VariableGauge.lean
+CHECK KiwiLean/S0006/ShallowSection.lean
+CHECK KiwiLean/S0006/ShallowBody.lean
+CHECK KiwiLean/S0006/NearSpan.lean
+CHECK KiwiLean/S0006/RotationAverage.lean
+CHECK KiwiLean/S0006/UniformCompare.lean
+CHECK KiwiLean/S0006/ShallowDetection.lean
+CHECK KiwiLean/S0006/FixedDistance.lean
+'KiwiLean.S0006.ambient_shallow_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0006/FixedRadial.lean
+'KiwiLean.S0006.shallow_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0006/FixedLipschitz.lean
+'KiwiLean.S0006.shallow_radius_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK KiwiLean/S0006/FixedComplete.lean
+'KiwiLean.S0006.fixed_euclidean_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

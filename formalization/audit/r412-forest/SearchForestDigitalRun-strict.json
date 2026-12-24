@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchForestDigitalRun",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestDigitalRun.lean",
+  "source_sha256": "0d96c8a928dc29c6afad1982141f6a7808802c81843c0f365b1ec1365240b01c",
+  "object_sha256": "489ce18c78f77b94607fc0497780820609e548e55bb112de2932ea1f9beba097",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestDigitalRun\t0d96c8a928dc29c6afad1982141f6a7808802c81843c0f365b1ec1365240b01c\t489ce18c78f77b94607fc0497780820609e548e55bb112de2932ea1f9beba097\t4.259",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binaryRounds_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.digitalForest_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binaryRounds_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.digitalForest_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

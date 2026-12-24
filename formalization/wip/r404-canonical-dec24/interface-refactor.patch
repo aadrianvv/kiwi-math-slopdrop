@@ -1,0 +1,459 @@
+--- a/formalization/KiwiLean/R404/TriangularActualGoodRecordRow.lean
++++ b/formalization/KiwiLean/R404/TriangularActualGoodRecordRow.lean
+@@ -1,6 +1,6 @@
+ import KiwiLean.R404.TriangularOrdinaryRecordRow
+ import KiwiLean.R404.TriangularReservoirRecordMarkov
+-import KiwiLean.R404.TriangularPositiveRecordGlue
++import KiwiLean.R404.Dec24ReservoirMarginalCore
+ 
+ /-! Audit (18) against the actual record marginals, and build the exact
+ §9 row from that score, ordinary tails, and finite-law characteristic
+--- a/formalization/KiwiLean/R404/TriangularCanonicalLocalMass.lean
++++ b/formalization/KiwiLean/R404/TriangularCanonicalLocalMass.lean
+@@ -1,6 +1,7 @@
+ import KiwiLean.R404.TriangularFixedCircuitLargeMassRSW
+ import KiwiLean.R404.TriangularFixedCircuitEq15
+ import KiwiLean.R404.TriangularOrdinaryRecordRow
++import KiwiLean.R404.Dec24CanonicalFrequencyCore
+ 
+ /-! The two §7 exact local-law suppliers, in the uniform bounded-window
+ form consumed by the ordinary canonical record construction of §9. -/
+@@ -62,24 +63,6 @@
+     (fun y => hLower y (3*t) (by omega) (Nat.mul_le_mul_left 3 ht))
+   exact (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top _ _)).mpr J
+ 
+-theorem exists_canonical_marginal_frequency {K b c c₁ c₂ c₃ : ℝ}
+-    (hK : 0 ≤ K) (hb : 0 < b) (hc : 0 < c)
+-    (h₁ : 0 < c₁) (h₂ : 0 < c₂) (h₃ : 0 < c₃) :
+-    ∃ α > 0, ∃ D ≥ 1, ∀ {l : ℕ}, 24000 ≤ l → ∀ (p : Set.Icc (0:ℝ) 1),
+-      (1/4:ℝ) ≤ (p:ℝ) → (1/4:ℝ) ≤ 1-(p:ℝ) →
+-      ∀ {center : Site} (C : AnnularCandidate center l) {seed : Site}, seed ∈ C.recenter.boundary →
+-        FixedCircuitEq15Inputs C.recenter p K b c c₁ c₂ c₃ →
+-        ∀ u, |u| ≤ Real.pi*(l:ℝ)^volumeExponent →
+-          ‖∫ ω, latticePhase (u/(l:ℝ)^volumeExponent) (C.recenter.fixedInteriorCount seed ω) ∂siteLaw p‖ ≤
+-            1-α*min (u^2) 1 ∧
+-          ‖∫ ω, latticePhase (u/(l:ℝ)^volumeExponent) (C.recenter.fixedInteriorCount seed ω) ∂siteLaw p‖ ≤
+-            recordDecay α D u := by
+-  obtain ⟨α,hα,D,hD,H⟩ := exists_fixedInterior_eq15 hK hb hc
+-    (show (0:ℝ) < 1/4 by norm_num) h₁ h₂ h₃
+-  refine ⟨α,hα,D,hD,?_⟩
+-  intro l hl p hp hp' center C seed hs hEq u hu
+-  exact H hl C.recenter hs p hp hp' hEq u hu
+-
+ #print axioms exists_canonical_marginal_tail
+ #print axioms exists_canonical_marginal_frequency
+ end KiwiLean.R404.Triangular
+--- a/formalization/KiwiLean/R404/TriangularCompactProfiles.lean
++++ b/formalization/KiwiLean/R404/TriangularCompactProfiles.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.R404.Dec24JointSpatialFourierCore
+ import KiwiLean.R404.TriangularCardinalityProfiles
+ import KiwiLean.R404.TriangularVolumeDensity
+ import KiwiLean.R404.TriangularWindowDyadic
+@@ -15,13 +16,6 @@
+ open scoped ENNReal Topology ContDiff CompactlySupported
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-def JointSpatialFourierInputs : Prop :=
+-  ∀ (lam : ℝ) (P : Bool → NearCriticalSpatialPath lam), ∃ (A B c : ℝ),
+-    0 ≤ A ∧ 0 ≤ B ∧ 0 < c ∧
+-    (∀ s, ∀ᶠ R : ℝ in atTop, FiniteRadiusPowerInputs ((P s).p R) A B c) ∧
+-    (∀ L : ℝ, ∃ K ≥ L, GoodSpatialCutoff P K) ∧
+-    ∀ s, HasWindowShellEstimates (P s)
+ 
+ theorem jointWindowInputs_of_spatial_fourier (h : JointSpatialFourierInputs) : JointWindowInputs := by
+   intro lam P
+--- a/formalization/KiwiLean/R404/TriangularConditionalProfileTheorem.lean
++++ b/formalization/KiwiLean/R404/TriangularConditionalProfileTheorem.lean
+@@ -1,4 +1,5 @@
+ import KiwiLean.R404.TriangularPositiveRecordGlue
++import KiwiLean.R404.Dec24PositiveRecordInputsCore
+ 
+ /-! R404: all asserted conclusions from the checked reductions,
+ with the remaining spatial, shell, rectangle, cumulative and
+@@ -10,20 +11,6 @@
+ open scoped ENNReal Topology ContDiff
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-/-- This final supplier is the genuinely geometric / analytic
+-reservoir construction. The record atom and record mass are
+-ordinary probabilities under the actual coloring law. -/
+-def PositiveRecordInputs : Prop :=
+-  ∀ x : ℝ, ∃ (s a c : ℝ), 0 < s ∧ 0 < a ∧ 0 < c ∧
+-    ∀ᶠ R : ℝ in atTop,
+-      let l := ⌊R/s⌋₊
+-      let p := nearCriticalProbability x R
+-      let n := ⌊R^volumeExponent⌋₊
+-      ∃ (ι : Type) (S : Set Config) (Q : ReservoirPartition (siteLaw p) S clusterVolume ι) (I : Finset ι),
+-        a*(l:ℝ)^(-armExponent) ≤ ∑ i ∈ I, (siteLaw p).real (Q.record i) ∧
+-        ∀ i ∈ I, siteLaw p (Q.record i) ≠ 0 ∧ Q.exteriorMass i ≤ n ∧
+-          c/(l:ℝ)^volumeExponent ≤ reservoirProductMass (Q.marginal i) (n-Q.exteriorMass i)
+ 
+ /-- The absolute normalized Eq. (1) is a relative equivalent on
+ compact scaling windows when the continuous profile is positive. -/
+--- a/formalization/KiwiLean/R404/TriangularFixedReservoirArithmetic.lean
++++ b/formalization/KiwiLean/R404/TriangularFixedReservoirArithmetic.lean
+@@ -1,4 +1,4 @@
+-import KiwiLean.R404.TriangularFixedReservoirTransfer
++import KiwiLean.R404.Dec23BiasMeshProbability
+ 
+ /-! R404 §§8–9: exact floor-scale arithmetic for fixed k and R→∞.
+ A sufficiently large fixed k also brings the actual parameter into
+@@ -64,7 +64,7 @@
+     (hx : |x| ≤ s^(3/4:ℝ)) :
+     ∀ᶠ R : ℝ in atTop,
+       |(nearCriticalProbability x R:ℝ)-1/2| *(⌊R/s⌋₊:ℝ)^(3/4:ℝ) ≤ 1 := by
+-  filter_upwards [eventually_gt_atTop (0:ℝ),(constantNearCriticalPath x).parameter_eq] with R hR he
++  filter_upwards [eventually_gt_atTop (0:ℝ),nearCriticalProbability_eventually_eq x] with R hR he
+   change (nearCriticalProbability x R:ℝ) = 1/2+x*R^(-(3/4:ℝ)) at he
+   rw [he,add_sub_cancel_left,abs_mul,abs_of_nonneg (Real.rpow_nonneg hR.le _)]
+   have hFloor : (⌊R/s⌋₊:ℝ) ≤ R/s := Nat.floor_le (div_nonneg hR.le hs.le)
+--- a/formalization/KiwiLean/R404/TriangularOutsideDyadic.lean
++++ b/formalization/KiwiLean/R404/TriangularOutsideDyadic.lean
+@@ -1,4 +1,5 @@
+ import KiwiLean.R404.TriangularReferenceTails
++import KiwiLean.R404.Dec24ShellInputCore
+ import KiwiLean.R404.TriangularClippedTail
+ import KiwiLean.R404.TriangularDyadicBounds
+ 
+@@ -11,23 +12,6 @@
+ open scoped ENNReal Topology
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-def shellVolumePower (j : ℕ) : ℝ := armExponent+volumeExponent*(1+(j:ℝ))
+-
+-/-- The two Fourier estimates used at the canonical parameters ±1.
+-The finite shells have the full power envelope for every D; the
+-terminal shell only has the unweighted estimate. -/
+-def ReferenceFourierInputs : Prop :=
+-  ∀ s : ℝ, s = 1 ∨ s = -1 → ∀ (j : ℕ) (D : ℝ), 0 ≤ D →
+-    ∃ C U : ℝ, 0 ≤ C ∧ 0 ≤ U ∧
+-    ∀ᶠ T : ℝ in atTop, ∀ N : ℕ, (2:ℝ)^N ≤ T → T < (2:ℝ)^(N+1) →
+-    ∀ n : ℕ, 2 ≤ n →
+-      (∀ k < N,
+-        |diff j (shellMass (nearCriticalProbability s T) ((2:ℝ)^k)) n| ≤
+-          C * ((2:ℝ)^k)^(-shellVolumePower j) *
+-            min 1 ((((2:ℝ)^k)^volumeExponent/(n:ℝ))^D)) ∧
+-      |diff j (lastShellMass (nearCriticalProbability s T) ((2:ℝ)^N)) n| ≤
+-        U * ((2:ℝ)^N)^(-shellVolumePower j)
+ 
+ theorem referenceFourierInputs_uniform_levels (h : ReferenceFourierInputs)
+     (j : ℕ) {D : ℝ} (hD : 0 ≤ D) :
+--- a/formalization/KiwiLean/R404/TriangularPositiveCanonicalRecords.lean
++++ b/formalization/KiwiLean/R404/TriangularPositiveCanonicalRecords.lean
+@@ -1,4 +1,4 @@
+-import KiwiLean.R404.TriangularConditionalProfileTheorem
++import KiwiLean.R404.Dec24PositiveRecordInputsCore
+ import KiwiLean.R404.TriangularShieldRowFamily
+ 
+ /-! No positivity hypothesis on any actual lattice atom is needed
+--- a/formalization/KiwiLean/R404/TriangularPositiveRecordGlue.lean
++++ b/formalization/KiwiLean/R404/TriangularPositiveRecordGlue.lean
+@@ -1,5 +1,6 @@
+ import KiwiLean.R404.ReservoirProductInversion
+ import KiwiLean.R404.TriangularFixedReservoirTransfer
++import KiwiLean.R404.Dec24ReservoirMarginalCore
+ 
+ /-! R404 §§8–9: from actual exterior record laws to a positive
+ whole-plane finite-cluster atom. The conditional product law is
+@@ -15,14 +16,6 @@
+ 
+ variable {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+     {S : Set Ω} {V : Ω → ℕ∞} (R : ReservoirPartition μ S V ι)
+-
+-def marginal (i : ι) (k : Fin (R.count i)) : Measure ℕ :=
+-  (μ[|R.record i]).map (R.hiddenMass i k)
+-
+-theorem isProbabilityMeasure_marginal (i : ι) (hi : μ (R.record i) ≠ 0) (k : Fin (R.count i)) :
+-    IsProbabilityMeasure (R.marginal i k) := by
+-  let : IsProbabilityMeasure (μ[|R.record i]) := cond_isProbabilityMeasure hi
+-  exact (Measure.isProbabilityMeasure_map_iff (R.measurable_hidden i k).aemeasurable).mpr inferInstance
+ 
+ omit [IsFiniteMeasure μ] in
+ theorem conditional_sum_eq_reservoirProductMass (i : ι) (hi : μ (R.record i) ≠ 0) (n : ℕ) :
+--- a/formalization/KiwiLean/R404/TriangularPositiveRowsAssembly.lean
++++ b/formalization/KiwiLean/R404/TriangularPositiveRowsAssembly.lean
+@@ -1,6 +1,6 @@
+ import KiwiLean.R404.ReservoirRecordRowsCount
+ import KiwiLean.R404.ReservoirProductReindex
+-import KiwiLean.R404.TriangularPositiveRecordGlue
++import KiwiLean.R404.Dec24PositiveRecordInputsCore
+ 
+ /-! Feed the actual good exterior records to the uniform lattice
+ local limit, then choose a single large reservoir count k. No atom
+--- a/formalization/KiwiLean/R404/TriangularPublishedFiniteTail.lean
++++ b/formalization/KiwiLean/R404/TriangularPublishedFiniteTail.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.R404.Dec24FiniteRadiusPowerCore
+ import KiwiLean.R404.TriangularFullVagueLimit
+ import KiwiLean.R404.TriangularSubcriticalLargeTail
+ import KiwiLean.R404.TriangularSupercriticalLargeTail
+@@ -85,13 +86,6 @@
+   rw [HE,mul_assoc,mul_comm (κ⁻¹)]
+   exact mul_le_mul_of_nonneg_left hE (by positivity)
+ 
+-/-- Ordinary small-scale arm or rectangle estimates, in the exact
+-published lattice geometry. One of the three alternatives is
+-supplied at each parameter. -/
+-def FiniteRadiusPowerInputs (p : Set.Icc (0:ℝ) 1) (A B c : ℝ) : Prop :=
+-  (∀ L : ℕ, 0 < L → (siteLaw p).real (fullPlaneArm 0 L) ≤ A*(L:ℝ)^(-armExponent)) ∨
+-  ∃ T ≥ 1, SubcriticalTailInputs p T A B c ∨ SupercriticalTailInputs p T A B c
+-
+ def finiteRadiusPowerConstant (A B c : ℝ) : ℝ :=
+   A*2^armExponent+
+     max (subcriticalLargeTailConstant A B c) (supercriticalLargeTailConstant A B c)/(c/8)
+--- a/formalization/KiwiLean/R404/TriangularReferenceTails.lean
++++ b/formalization/KiwiLean/R404/TriangularReferenceTails.lean
+@@ -1,5 +1,6 @@
+ import KiwiLean.R404.TriangularCardinalityProfiles
+ import KiwiLean.R404.TriangularPublishedFiniteTail
++import KiwiLean.R404.Dec24ReferenceRectangleCore
+ 
+ /-! R404 §6: the explicit characteristic reference scale T and
+ ordinary radius estimates at its last dyadic scale. -/
+@@ -10,35 +11,6 @@
+ open scoped ENNReal Topology
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-def referenceRadius (p : Set.Icc (0:ℝ) 1) : ℝ := |(p:ℝ)-1/2|^(-(4/3:ℝ))
+-def referenceParameter (p : Set.Icc (0:ℝ) 1) : ℝ := if (1/2:ℝ) ≤ p.val then 1 else -1
+-
+-theorem referenceParameter_cases (p : Set.Icc (0:ℝ) 1) :
+-    referenceParameter p = 1 ∨ referenceParameter p = -1 := by
+-  unfold referenceParameter
+-  split <;> simp
+-
+-theorem referenceRadius_ge_one (p : Set.Icc (0:ℝ) 1) (hp : (p:ℝ) ≠ 1/2) :
+-    1 ≤ referenceRadius p := by
+-  have H : 0 < |(p:ℝ)-1/2| := abs_pos.mpr (sub_ne_zero.mpr hp)
+-  have J : |(p:ℝ)-1/2| ≤ 1 := abs_le.mpr ⟨by linarith [p.property.1],by linarith [p.property.2]⟩
+-  simpa only [referenceRadius,Real.one_rpow] using
+-    Real.rpow_le_rpow_of_nonpos H J (by norm_num : -(4/3:ℝ) ≤ 0)
+-
+-theorem probability_reference_eq (p : Set.Icc (0:ℝ) 1) :
+-    nearCriticalProbability (referenceParameter p) (referenceRadius p) = p := by
+-  have h : (referenceRadius p)^(-(3/4:ℝ)) = |(p:ℝ)-1/2| := by
+-    rw [referenceRadius,← Real.rpow_mul (abs_nonneg _),show (-(4/3:ℝ))*(-(3/4:ℝ))=1 by norm_num,
+-      Real.rpow_one]
+-  have E : (1/2:ℝ) + referenceParameter p * (referenceRadius p)^(-(3/4:ℝ)) = p.val := by
+-    rw [h,referenceParameter]
+-    split
+-    · rw [abs_of_nonneg (by linarith),one_mul]
+-      ring
+-    · rw [abs_of_nonpos (by linarith)]
+-      ring
+-  exact Subtype.ext (E ▸ nearCriticalProbability_eq (E.symm ▸ p.property))
+ 
+ theorem abs_cardinalityParameter_eq_ratio (p : Set.Icc (0:ℝ) 1) (hp : (p:ℝ) ≠ 1/2) (n : ℕ) :
+     |cardinalityParameter n p| = ((n:ℝ)/(referenceRadius p)^volumeExponent)^parameterExponent := by
+@@ -67,12 +39,6 @@
+   outer : ∀ u : ℝ, T ≤ u →
+     (siteLaw p).real (terminalShell clusterRadius u) ≤
+       B*T^(-armExponent)*Real.exp (-(c*(u/T)))
+-
+-def ReferenceRectangleInputs : Prop :=
+-  ∃ A B c : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < c ∧
+-    ∀ p : Set.Icc (0:ℝ) 1, (p:ℝ) ≠ 1/2 →
+-      SubcriticalTailInputs p (referenceRadius p) A B c ∨
+-      SupercriticalTailInputs p (referenceRadius p) A B c
+ 
+ theorem reference_tails_of_rectangle (h : ReferenceRectangleInputs) :
+     ∃ K C c : ℝ, 0 ≤ K ∧ 0 ≤ C ∧ 0 < c ∧
+--- a/formalization/KiwiLean/R404/TriangularRemoveVolumeCutoff.lean
++++ b/formalization/KiwiLean/R404/TriangularRemoveVolumeCutoff.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.R404.Dec24GoodSpatialCutoffCore
+ import KiwiLean.R404.TriangularCutoffVagueLimit
+ 
+ /-! R404 §4: removing the cutoff counts only finite clusters.
+@@ -64,14 +65,6 @@
+   ∀ j K, 1 ≤ K → ∀ᶠ R : ℝ in atTop,
+     (siteLaw ((P j).p R)).real (finiteEuclideanOuterArm R K) ≤ B*(K*R)^(-armExponent)
+ 
+-def GoodSpatialCutoff {σ : Type*} {lam : ℝ} (P : σ → NearCriticalSpatialPath lam) (K : ℝ) : Prop :=
+-  ∃ A ≥ 0,
+-    (∀ j, ∀ᶠ R : ℝ in atTop,
+-      ∀ L : ℕ, 0 < L → (L:ℝ) ≤ (euclideanCutoffBoxScale K*R)/2 →
+-        (siteLaw ((P j).p R)).real {ω | (L : ℝ≥0∞) ≤ clusterRadius ω} ≤ A*(L:ℝ)^(-armExponent)) ∧
+-    (∀ (m : ℕ), 0 < m → ∀ y : Fin m → ℝ×ℝ,
+-      spatialInterior K y → SpatialEq6Inputs P K y)
+-
+ theorem finiteClusterVolume_test_common_limit {σ : Type*} [Nonempty σ] {lam : ℝ}
+     (P : σ → NearCriticalSpatialPath lam) {B : ℝ} (hTail : SpatialFiniteTailBound P B)
+     (hGood : ∀ L : ℝ, ∃ K ≥ L, GoodSpatialCutoff P K)
+--- a/formalization/KiwiLean/R404/TriangularReservoirGridRSW.lean
++++ b/formalization/KiwiLean/R404/TriangularReservoirGridRSW.lean
+@@ -1,6 +1,6 @@
+ 
+ import KiwiLean.R404.TriangularReservoirGridRSWGeometry
+-import KiwiLean.R404.TriangularRectRSWCircuits
++import KiwiLean.R404.Dec23StripCircuitCore
+ 
+ /-! A single literal strip window supplies every finite test of the
+ many-box grid. The start and link support sets are constructed
+--- a/formalization/KiwiLean/R404/TriangularReservoirGridRSWGeometry.lean
++++ b/formalization/KiwiLean/R404/TriangularReservoirGridRSWGeometry.lean
+@@ -1,6 +1,6 @@
+ 
+ import KiwiLean.R404.TriangularReservoirGridEvents
+-import KiwiLean.R404.TriangularRectRSWGlue
++import KiwiLean.R398.RSWStripGeometry
+ 
+ /-! Exact finite rectangle supports for the many-box grid in FISHER
+ §7(i). Each bridge lies in the central square; the start extends
+--- a/formalization/KiwiLean/R404/TriangularReservoirGridRSWScale.lean
++++ b/formalization/KiwiLean/R404/TriangularReservoirGridRSWScale.lean
+@@ -1,5 +1,6 @@
+ 
+ import KiwiLean.R404.TriangularReservoirGridRSW
++import KiwiLean.R404.Dec24CanonicalGridFloor
+ import KiwiLean.R404.TriangularRectRSWWindow
+ import KiwiLean.R404.TriangularFixedCircuitTranslatedGeometry
+ 
+@@ -13,33 +14,6 @@
+ open Set Real MeasureTheory
+ open scoped ENNReal Classical
+ noncomputable section
+-
+-theorem gridFloorEstimates (m : ℕ) {l : ℕ} (hl : 4000*(m+1)≤l) :
+-    let t := ⌊(l:ℝ)/(100*((m+1:ℕ):ℝ))⌋₊
+-    20≤t ∧ 100*(m+1)*t≤l ∧ 2*l≤2000*(m+1)*(t/4) := by
+-  let t := ⌊(l:ℝ)/(100*((m+1:ℕ):ℝ))⌋₊
+-  have n0 : 0<m+1 := Nat.succ_pos _
+-  have n0R : 0<((m+1:ℕ):ℝ) := by exact_mod_cast n0
+-  have hL : 200*(m+1)≤l := (Nat.mul_le_mul_right _ (by norm_num : (200:ℕ)≤4000)).trans hl
+-  have hlow : (l:ℝ)/(200*((m+1:ℕ):ℝ))≤(t:ℝ) := floor_small_reservoir_scale n0 hL
+-  have h20r : (20:ℝ)≤(l:ℝ)/(200*((m+1:ℕ):ℝ)) := by
+-    apply (le_div_iff₀ (by positivity)).mpr
+-    have H : (4000:ℝ)*((m+1:ℕ):ℝ)≤(l:ℝ) := by exact_mod_cast hl
+-    linarith only [H]
+-  have h20 : 20≤t := by exact_mod_cast h20r.trans hlow
+-  have hupper : (t:ℝ)≤(l:ℝ)/(100*((m+1:ℕ):ℝ)) := Nat.floor_le (by positivity)
+-  have ul : 100*(m+1)*t≤l := by
+-    have H := (le_div_iff₀ (by positivity : 0<100*((m+1:ℕ):ℝ))).mp hupper
+-    exact_mod_cast (show (100:ℝ)*((m+1:ℕ):ℝ)*(t:ℝ)≤l by simpa only [mul_comm] using H)
+-  have lu : l≤200*(m+1)*t := by
+-    have H := (div_le_iff₀ (by positivity : 0<200*((m+1:ℕ):ℝ))).mp hlow
+-    exact_mod_cast (show (l:ℝ)≤(200:ℝ)*((m+1:ℕ):ℝ)*(t:ℝ) by simpa only [mul_comm] using H)
+-  refine ⟨h20,ul,?_⟩
+-  calc
+-    2*l ≤ 2*(200*(m+1)*t) := Nat.mul_le_mul_left 2 lu
+-    _ = (400*(m+1))*t := by ring
+-    _ ≤ (400*(m+1))*(5*(t/4)) := Nat.mul_le_mul_left _ (by omega)
+-    _ = 2000*(m+1)*(t/4) := by ring
+ 
+ theorem exists_gridOrdinary_of_armWindow (m : ℕ)
+     {Λ K B A : ℝ} (Λ0 : 0≤Λ) (K1 : 1≤K) (B0 : 0<B) (_A0 : 0<A) :
+--- a/formalization/KiwiLean/R404/TriangularSpatialMomentLimit.lean
++++ b/formalization/KiwiLean/R404/TriangularSpatialMomentLimit.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.R404.Dec24SpatialEq6Core
+ import KiwiLean.R404.TriangularCutoffDensityDomination
+ import KiwiLean.R404.Dec24SpatialPathCore
+ import KiwiLean.R404.TriangularMultipointCutoffLimit
+@@ -15,9 +16,6 @@
+ open scoped ENNReal NNReal Classical Real BigOperators Topology
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-def spatialInterior {m : ℕ} (K : ℝ) (y : Fin m → ℝ×ℝ) : Prop :=
+-  Injective (Fin.cons (0:ℝ×ℝ) y) ∧ ∀ i, ‖equilateralCoordinates (y i)‖ < K
+ 
+ theorem eventually_cutoffDensity_zero_of_outside {m : ℕ} (p : ℝ → Set.Icc (0:ℝ) 1)
+     {K : ℝ} {y : Fin m → ℝ×ℝ} {i : Fin m} (h : K < ‖equilateralCoordinates (y i)‖) :
+@@ -83,37 +81,6 @@
+   filter_upwards [eventually_gt_atTop (0:ℝ)] with R hR
+   exact integral_euclideanCutoffDensity (p j R) hR K hm
+ 
+-def spatialPhysicalMarks {m : ℕ} (y : Fin m → ℝ×ℝ) (i : Fin (m+1)) : PhysicalPlane :=
+-  equilateralCoordinates (Fin.cons (α := fun _ => ℝ×ℝ) 0 y i)
+-
+-def NearCriticalSpatialPath.rounded {lam : ℝ} (P : NearCriticalSpatialPath lam)
+-    {m : ℕ} (y : Fin m → ℝ×ℝ) : NearCriticalMultipointPath (spatialPhysicalMarks y) 0 lam where
+-  p := P.p
+-  points R := Fin.cons 0 (fun i => latticeFloorSite R (y i))
+-  anchored R := Fin.cons_zero _ _
+-  boundedRounding := by
+-    refine ⟨2,by norm_num,?_⟩
+-    filter_upwards [eventually_gt_atTop (0:ℝ)] with R hR i
+-    refine Fin.cases ?_ (fun j => ?_) i
+-    · have h := dist_scaledEquilateral_floor_le hR (0:ℝ×ℝ)
+-      simpa only [spatialPhysicalMarks,Fin.cons_zero,latticeFloorSite_zero] using h
+-    · simpa only [spatialPhysicalMarks,Fin.cons_succ] using dist_scaledEquilateral_floor_le hR (y j)
+-  parameter := P.parameter
+-  parameter_limit := P.parameter_limit
+-  parameter_eq := P.parameter_eq
+-
+-/-- Only the explicit prior/coupling inputs to Eq. (6) are required
+-at each distinct interior tuple. The normalization, bounded lattice
+-rounding, null sets and dominated convergence are discharged here. -/
+-def SpatialEq6Inputs {σ : Type*} {lam : ℝ} (P : σ → NearCriticalSpatialPath lam)
+-    {m : ℕ} (K : ℝ) (y : Fin m → ℝ×ℝ) : Prop :=
+-  ∃ (b c C : ℝ) (q Karm : ℝ≥0), 0 < b ∧ 0 < c ∧ 0 ≤ C ∧
+-    Pairwise (fun i j => 4*b < dist (spatialPhysicalMarks y i) (spatialPhysicalMarks y j)) ∧
+-    (∀ i, dist (spatialPhysicalMarks y i) 0 + b < K) ∧ 0 < q ∧ q < 1 ∧ 1 ≤ Karm ∧
+-    LocatedMicroscopicArmBound (fun j => (P j).rounded y) b c C ∧
+-    MultipointOrdinaryInputs (fun j => (P j).rounded y) b q Karm ∧
+-    MultipointMacroDiskLimits (fun j => (P j).rounded y) K
+-
+ theorem nearCritical_spatialMoment_eq5 {σ : Type*} [Nonempty σ] {lam : ℝ}
+     (P : σ → NearCriticalSpatialPath lam) {K A : ℝ} (hA : 0 ≤ A) {m : ℕ} (hm : 0 < m)
+     (hArm : ∀ j, ∀ᶠ R : ℝ in atTop,
+--- a/formalization/KiwiLean/R404/TriangularWindowDyadic.lean
++++ b/formalization/KiwiLean/R404/TriangularWindowDyadic.lean
+@@ -1,4 +1,5 @@
+ import KiwiLean.R404.TriangularWindowProfile
++import KiwiLean.R404.Dec24ShellInputCore
+ import KiwiLean.R404.TriangularDyadicBounds
+ 
+ /-! R404 §5: use the last dyadic scale below the actual real scale R
+@@ -10,21 +11,6 @@
+ open scoped Topology BoundedContinuousFunction
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-/-- The two Fourier inputs of §5, stated for actual shell probabilities.
+-The terminal estimate intentionally does not assume the small-shell power
+-cutoff. Constants may depend on the path and derivative order. -/
+-def HasWindowShellEstimates {lam : ℝ} (P : NearCriticalSpatialPath lam) : Prop :=
+-  ∀ j : ℕ, ∃ D C Ctop : ℝ, 0 ≤ D ∧ 0 ≤ C ∧ 0 ≤ Ctop ∧
+-    0 < volumeExponent*D-(armExponent+volumeExponent*(1+(j:ℝ))) ∧
+-    ∀ᶠ R : ℝ in atTop, ∀ N : ℕ, (2:ℝ)^N ≤ R → R < (2:ℝ)^(N+1) →
+-    ∀ n : ℕ, 2 ≤ n →
+-      (∀ k < N,
+-        |diff j (shellMass (P.p R) ((2:ℝ)^k)) n| ≤
+-          C * ((2:ℝ)^k)^(-(armExponent+volumeExponent*(1+(j:ℝ)))) *
+-            min 1 ((((2:ℝ)^k)^volumeExponent/(n:ℝ))^D)) ∧
+-      |diff j (lastShellMass (P.p R) ((2:ℝ)^N)) n| ≤
+-        Ctop * ((2:ℝ)^N)^(-(armExponent+volumeExponent*(1+(j:ℝ))))
+ 
+ theorem hasWindowEq10_of_shellEstimates {lam a b : ℝ} (ha : 0 < a)
+     (P : NearCriticalSpatialPath lam) (h : HasWindowShellEstimates P) :
+--- a/formalization/KiwiLean/R404/TriangularWindowPaths.lean
++++ b/formalization/KiwiLean/R404/TriangularWindowPaths.lean
+@@ -1,4 +1,5 @@
+ import KiwiLean.R404.TriangularPositiveProfile
++import KiwiLean.R404.Dec23BiasMeshProbability
+ 
+ /-! Literal near-critical paths with arbitrary limiting parameter, and
+ an extension of any strictly increasing scale sequence to such a path. -/
+@@ -9,15 +10,6 @@
+ open scoped Topology
+ 
+ namespace KiwiLean.R404.Triangular
+-
+-def nearCriticalProbability (lam R : ℝ) : Set.Icc (0:ℝ) 1 :=
+-  ⟨max 0 (min 1 (1/2+lam*R^(-(3/4:ℝ)))),
+-   le_max_left ..,max_le zero_le_one (min_le_left _ _)⟩
+-
+-theorem nearCriticalProbability_eq {lam R : ℝ} (h : 1/2+lam*R^(-(3/4:ℝ)) ∈ Icc (0:ℝ) 1) :
+-    (nearCriticalProbability lam R : ℝ) = 1/2+lam*R^(-(3/4:ℝ)) := by
+-  show max 0 (min 1 (1/2+lam*R^(-(3/4:ℝ)))) = _
+-  rw [min_eq_right h.2,max_eq_right h.1]
+ 
+ def nearCriticalPath {lam : ℝ} (par : ℝ → ℝ) (h : Tendsto par atTop (𝓝 lam)) :
+     NearCriticalSpatialPath lam where

@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRecordState",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRecordState.lean",
+  "source_sha256": "cbb47ac0539e0d39d8367a3e02e2454ae1fb63b36b2410e2f524a12377736531",
+  "object_sha256": "5a15624a210da35c81bb19e6f64113470629408fdd17a5a59e950acd9a58a63c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRecordState\tcbb47ac0539e0d39d8367a3e02e2454ae1fb63b36b2410e2f524a12377736531\t5a15624a210da35c81bb19e6f64113470629408fdd17a5a59e950acd9a58a63c\t3.038",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitted_state",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitted_state' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

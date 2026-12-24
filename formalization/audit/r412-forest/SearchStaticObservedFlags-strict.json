@@ -1,0 +1,21 @@
+{
+  "module": "KiwiLean.R412.SearchStaticObservedFlags",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticObservedFlags.lean",
+  "source_sha256": "160dbd8327f8ae7d7cb1871fa75e2a2a69911c998534d569934683c6e17d3fd1",
+  "object_sha256": "3fa32ea9226c396b42cbe41831a2c1c3a7900d2c75d51a2dc0155ef26bade9b8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticObservedFlags\t160dbd8327f8ae7d7cb1871fa75e2a2a69911c998534d569934683c6e17d3fd1\t3fa32ea9226c396b42cbe41831a2c1c3a7900d2c75d51a2dc0155ef26bade9b8\t3.048",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.orderedObservations",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.orderedObservations' depends on axioms: [propext, Quot.sound]\n"
+}

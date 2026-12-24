@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPhysicalCapacity",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPhysicalCapacity.lean",
+  "source_sha256": "1d520dbb4fbebac04137be9c868f756b3928aa1f3d67970f5d43adac895a5b62",
+  "object_sha256": "2570a65ff88765959e344ca44b4e30d0782ac5cecda8866454ccbda4673e2f6f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPhysicalCapacity\t1d520dbb4fbebac04137be9c868f756b3928aa1f3d67970f5d43adac895a5b62\t2570a65ff88765959e344ca44b4e30d0782ac5cecda8866454ccbda4673e2f6f\t2.939",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_capacity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_gate_register_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_coin_capacity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.bareCode_gate_register_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

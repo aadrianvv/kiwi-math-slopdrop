@@ -1,0 +1,4 @@
+Strict exit 0 post-reset.
+source SHA256 6c5405236db8dc040a701f6e5866bcd2d9cfdf05f134b67778cb7fc597d59294
+object SHA256 6d46da4c225d2cac41b25fc23ba91c7b8fe5e3243eb3d694b5ebafaae8cd623f
+'KiwiLean.S0012.iid_power_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+{
+  "base": "5baeebe718b3fcd417f370a3e9722508008ffebb",
+  "scope": "For each sufficiently large dyadic size N=2^i there is an honest coupling of the entire N-vector of original iid real coefficients of arbitrary law (atoms allowed) and the entire iid standard Gaussian vector, with E[max_{j<=N}|sum_{k<j}(a_k-G_k)|^2] <= C*N/(1+i)^gamma whenever E[a^2 log^gamma(2+|a|)] is finite. Thus every prefix is controlled on the correct original marginal; no Berry–Esseen or coupling axiom. Does not assert any persistence prefactor, or yet the simultaneous physical Brownian-sign version.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.DyadicOriginalPath",
+      "sha256": "8503c8f4db294d9d653391d1a668b845a4fd7adbcc9c138222419dd56588d464",
+      "strict_native_exit": 0,
+      "olean_sha256": "678198439026424b4e56c5b2afa74f192db75478038a65175802778ff11ecacf",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ActualDyadicGroup": "3e93cde296469266eff718b3020cc09f245e565492f97e4f37314d3929164f04",
+        "KiwiLean.R033.StitchedVector": "2766e46dedfa9746db4bfd05810d55402143c40a0a45d770b2daee38760a2c3f",
+        "KiwiLean.R033.BlockSqrtPrice": "9626f4d457a840dc6da858e4566d0581576f4fdc48a1491fcae4aaa34b682760"
+      },
+      "axioms_output": "'KiwiLean.R033.dyadic_original_path' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.SoftWindowBound",
+  "scope": "Actual hard-to-soft relative polynomial price for exponentially decaying two-sided walls of every size and decay eta>0 and any countable nonnegative baseline. Formal equation (4), uniform in finite physical Gaussian horizon.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SoftWindowBound.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ShellSupport": "5c3f1cac96f41d1ba27363fe4e7f7d51ae9c7a9dd6d847259bcc22ac3aec9deb",
+    "KiwiLean.R007.GeometricZonePrice": "7bf93599fd795715c84951fa6b8066041608e83e56194b0852a8bbf3ee46da91",
+    "KiwiLean.R007.ClippedGeometricBudget": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+  },
+  "source_sha256": "f5ef629db542c26a01e27a88b415a9d59a31a9305960cf54630e645cf4b6cf02",
+  "object_sha256": "07c32338f89d0277755bd4c130abf86c08ee97b3888b5f1953e09003646d07da",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SoftWindowBound\tf5ef629db542c26a01e27a88b415a9d59a31a9305960cf54630e645cf4b6cf02\t07c32338f89d0277755bd4c130abf86c08ee97b3888b5f1953e09003646d07da\t3.258",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_soft_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

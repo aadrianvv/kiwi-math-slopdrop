@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.EndpointIndicator",
+  "scope": "Actual nonnegative endpoint-set indicator in Gaussian L² and positivity of its inner product against strictly positive left and right eigenfunctions; no density chosen on null sets.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndpointIndicator.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.PerronOrder": "b84ec9ea0ff4fd728e99c794969ad7b2f686988f286807a4c5220c75952c5aea"
+  },
+  "source_sha256": "2469375d17c61ff0c544e51e40ad3469ccbe976f7bf5d43d952e8ba7b0c591cf",
+  "object_sha256": "3e9b49878ef594d1dfda16f1ca402f1f19ce114117966fe2586f6826542abff7",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndpointIndicator\t2469375d17c61ff0c544e51e40ad3469ccbe976f7bf5d43d952e8ba7b0c591cf\t3e9b49878ef594d1dfda16f1ca402f1f19ce114117966fe2586f6826542abff7\t3.849",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.endpointIndicator_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

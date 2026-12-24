@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.MarkedPinLimit",
+  "scope": "Vanishing uniformly priced pin approximants transfer existence and the four-term factorization, even for zero-mass endpoint marks.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedPinLimit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WindowLimit": "7f2e7e202baeb4119b40d506a851b7ab8ee847e4e7d631563839e482dbe97bc2"
+  },
+  "source_sha256": "11a64176ab8b3ba6f1d50c79bbab75741495cadce750caeebb61434e3acf5330",
+  "object_sha256": "220d81e79c952aeb8a98d06af1ad1b2b3da9f38b37c09ef6d7a98ccac966adbc",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedPinLimit\t11a64176ab8b3ba6f1d50c79bbab75741495cadce750caeebb61434e3acf5330\t220d81e79c952aeb8a98d06af1ad1b2b3da9f38b37c09ef6d7a98ccac966adbc\t3.662",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_pin_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_rank_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

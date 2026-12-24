@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.PhysicalGridTransfer",
+  "scope": "Consecutive transfer from the actual finite monitored log sheet to all real physical cutoffs, including two independent physical difference fields.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalGridTransfer.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.NonnegativeGridTransfer": "0a3570f8580bf41ef49268457c364a88c43530c7edf8b6419c1fdf8f74844a0f",
+    "KiwiLean.R007.PhysicalHardLaw": "6bfeb0edafc248d270311020730246831525383fae8ec5691161cd70fdf38b76",
+    "KiwiLean.R007.PhysicalPowerPair": "9e3b9c67bf9041b7f054e7854c13bb150da9ea129a39e585e762fd296b6833fd"
+  },
+  "source_sha256": "37d57d406aed28863b8c7b8e9cffedc927eda576b5b96a7db8b563febf12aa76",
+  "object_sha256": "377eeabd496fca538e1de5e4417004f777b35bfc496ddb66975a155d7dbce972",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalGridTransfer\t37d57d406aed28863b8c7b8e9cffedc927eda576b5b96a7db8b563febf12aa76\t377eeabd496fca538e1de5e4417004f777b35bfc496ddb66975a155d7dbce972\t3.474",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_of_positive_grid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

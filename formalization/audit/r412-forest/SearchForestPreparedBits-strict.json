@@ -1,0 +1,46 @@
+{
+  "module": "KiwiLean.R412.SearchForestPreparedBits",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestPreparedBits.lean",
+  "source_sha256": "9cc79a1ee73b99ae4dfb55871ed69ecfb7d7d656fbec5faa7975e8350b7758db",
+  "object_sha256": "90937dd7521d81a357098d3d5858b27f7237727ae8875828ba89d7ebe1bc8156",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestPreparedBits\t9cc79a1ee73b99ae4dfb55871ed69ecfb7d7d656fbec5faa7975e8350b7758db\t90937dd7521d81a357098d3d5858b27f7237727ae8875828ba89d7ebe1bc8156\t4.199",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.row_width_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.augmented_primitive_words",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.actual_row_addresses",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_emitted_row_bit_charge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.row_width_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.augmented_primitive_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.actual_row_addresses' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_emitted_row_bit_charge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

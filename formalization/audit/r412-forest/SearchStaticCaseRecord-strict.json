@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticCaseRecord",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticCaseRecord.lean",
+  "source_sha256": "a4c1e855ee38ebc515028178618296fd5e516e664a5d0f80e41b7bfe36dd38d2",
+  "object_sha256": "845c80fd04fc3a3e9b3db5a1158b2a2c7e9236e8fa83b8b8b9209ad0570dad33",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticCaseRecord\ta4c1e855ee38ebc515028178618296fd5e516e664a5d0f80e41b7bfe36dd38d2\t845c80fd04fc3a3e9b3db5a1158b2a2c7e9236e8fa83b8b8b9209ad0570dad33\t2.517",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recordCase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.recordCase' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.AllPinLevels",
+  "scope": "From finite pin-box spectral data, simultaneously derive a strictly positive increasing log-concave leading amplitude at every signed real endpoint-wall height, all at the same decay exponent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/AllPinLevels.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinRectangleLimit": "9b54f8c8f340d1f01399982324e7182be104e6b602dffb7cc887f48465ad8ab1"
+  },
+  "source_sha256": "ee77fb07ccf310a8d7eebe70ed8c94c4eb855c3118737df80e8eae7a9f29b97f",
+  "object_sha256": "3e5acd61f26eda08da1616f8ebf389bdee1e6b878d6bc83164a93b3721249c46",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.AllPinLevels\tee77fb07ccf310a8d7eebe70ed8c94c4eb855c3118737df80e8eae7a9f29b97f\t3e5acd61f26eda08da1616f8ebf389bdee1e6b878d6bc83164a93b3721249c46\t3.036",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.all_pin_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

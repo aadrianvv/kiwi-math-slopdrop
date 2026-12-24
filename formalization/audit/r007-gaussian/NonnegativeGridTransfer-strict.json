@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.NonnegativeGridTransfer",
+  "scope": "All real nonnegative monitoring and the independent product on the same continuous modification once the true positive (negative-grid) finite cutoff equivalent is known. Exponents θ and 2θ; amplitudes C and C².",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/NonnegativeGridTransfer.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CoupledReference": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08",
+    "KiwiLean.R007.FiniteSigns": "14968ccb916286687460c3aa848dd36449918bd35df182addce1765138948007"
+  },
+  "source_sha256": "acdd77de51fbd840e09d1ef376a4967476bef22ca302eeda8aae59db28fb22e6",
+  "object_sha256": "0a3570f8580bf41ef49268457c364a88c43530c7edf8b6419c1fdf8f74844a0f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.NonnegativeGridTransfer\tacdd77de51fbd840e09d1ef376a4967476bef22ca302eeda8aae59db28fb22e6\t0a3570f8580bf41ef49268457c364a88c43530c7edf8b6419c1fdf8f74844a0f\t3.320",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.nonnegative_of_positive_grid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

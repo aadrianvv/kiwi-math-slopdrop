@@ -1,0 +1,45 @@
+{
+  "base": "38363487d1e2023f32b969899ce033b17dd9da0b",
+  "scope": "A genuine fourth-moment Kolmogorov-to-quantile mean-square estimate, with exact atoms, and a continuous linear Kac pulse on one physical Brownian path. Native integration by parts evaluates the repeated integral against the min covariance. This is not yet a full persistence equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.QuantileTransport",
+      "sha256": "86eb96df7cafc6134a77251f51c610c07126ae1063db940b74e38c1eab24c272",
+      "strict_native_exit": 0,
+      "olean_sha256": "a33bad7135f353d1b30d2490295052d3928575c456d1ef5ca528c00428f071c2",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.QuantileMoment": "36c4ca7aee7d14d1764a8b4177e301d31641c7f41eccc3b5bd1b63a9ddfa37ce"
+      },
+      "axioms_output": "'KiwiLean.R033.quantile_grid_transport' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BrownianTransfer",
+      "sha256": "ed3be91057835293bc43a929ac4a1d416ffec2fded8acad9fef3d220a2f9a57d",
+      "strict_native_exit": 0,
+      "olean_sha256": "00e764b31397622c72402e75e481ce775e7fed40e61c0085d309a191281d868d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824"
+      },
+      "axioms_output": "'KiwiLean.R033.primitiveOutput_min' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.primitiveOutput_twice' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BrownianPath",
+      "sha256": "0fa0e44b1bc192452d3c0b901e0430e909e5bce89560e0e12e38afa235e308cc",
+      "strict_native_exit": 0,
+      "olean_sha256": "6177ed800f442e9abb1417a8751f46ab6366432d753c1488644ef5bb059dfb15",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824",
+        "KiwiLean.P4b.FBMProcess": "4c9fc0d9bc58d218cfad353667046257e9e197dfd73ffe4b37706708d5aefb49"
+      },
+      "axioms_output": "'KiwiLean.R033.brownianPulse_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.brownianPulse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

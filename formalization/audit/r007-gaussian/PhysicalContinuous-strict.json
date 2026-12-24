@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.PhysicalContinuous",
+  "scope": "The two actual independent physical white-noise sheets admit an everywhere-continuous difference process with the prescribed finite-interval marginals, with checked signed increment control.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalContinuous.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalWhitePair": "9bb1eb01c99a8bb2f846d4ce3d0b39ab2327d72dddd57b0c940a13a5ae86f741",
+    "KiwiLean.R007.ContinuousReference": "be19317de41526c339e2ee2fac8b0a3d3367178f5a1a1999c50b3c8c9fa609cb"
+  },
+  "source_sha256": "1c1aaa5d9c5260602f9d184be1ac996c380822a07ee1f5434057ca318b8797cd",
+  "object_sha256": "6979ea77c48d65f02dd3f9f3f5ed22eda80df19aaa45c9080eff9a7b115b8111",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalContinuous\t1c1aaa5d9c5260602f9d184be1ac996c380822a07ee1f5434057ca318b8797cd\t6979ea77c48d65f02dd3f9f3f5ed22eda80df19aaa45c9080eff9a7b115b8111\t4.447",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.interior_increment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_continuous_reference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

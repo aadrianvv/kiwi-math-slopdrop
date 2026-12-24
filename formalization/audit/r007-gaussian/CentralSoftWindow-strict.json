@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.CentralSoftWindow",
+  "scope": "Honest uniform polynomial price for any central exponentially decaying wall, any finite reference horizon, any center and any nonnegative countable baseline. Used to localize actual conditional white-noise marks.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CentralSoftWindow.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CentralShellSupport": "8f3b28a02c3b46d8a884b1808bc2c23f75b44ebda470ca6acc8e7e372707f54b",
+    "KiwiLean.R007.GeometricZonePrice": "7bf93599fd795715c84951fa6b8066041608e83e56194b0852a8bbf3ee46da91",
+    "KiwiLean.R007.ClippedGeometricBudget": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+  },
+  "source_sha256": "413262cf09da9abbeecbe1a24ceb14b584b37b6020f70bdc8a3f97a0b4a9e17b",
+  "object_sha256": "11b356376ed1093b65fd185c09c604d5f44dada9ac6955f9dab36dc7b5da7f2a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CentralSoftWindow\t413262cf09da9abbeecbe1a24ceb14b584b37b6020f70bdc8a3f97a0b4a9e17b\t11b356376ed1093b65fd185c09c604d5f44dada9ac6955f9dab36dc7b5da7f2a\t3.126",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.central_soft_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

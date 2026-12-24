@@ -1,0 +1,43 @@
+{
+  "module": "KiwiLean.R412.SearchForestPegWords",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestPegWords.lean",
+  "source_sha256": "2b41258359ea2ec42f622c4ddc182001709ea978c0ebffeef7b78cbbde4e785c",
+  "object_sha256": "97e30b87b73b185b6d2252292bc695d758992130bdf84dcc838d95fb9816cbff",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestPegWords\t2b41258359ea2ec42f622c4ddc182001709ea978c0ebffeef7b78cbbde4e785c\t97e30b87b73b185b6d2252292bc695d758992130bdf84dcc838d95fb9816cbff\t3.305",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.writtenWords_read",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.writtenWords_keys",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.writtenWords_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.compiled_owner_words",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.writtenWords_read' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.writtenWords_keys' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.writtenWords_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.compiled_owner_words' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

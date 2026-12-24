@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticRulerCap",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticRulerCap.lean",
+  "source_sha256": "7ebab8fdd568e8c958180a3fbd3a8b2d601cec1dce6483257e9465da1b2ed230",
+  "object_sha256": "38a76af28f32795d556b0a63b60e5b3ea789d70c2eda59d110264997025e8d93",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticRulerCap\t7ebab8fdd568e8c958180a3fbd3a8b2d601cec1dce6483257e9465da1b2ed230\t38a76af28f32795d556b0a63b60e5b3ea789d70c2eda59d110264997025e8d93\t4.130",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.ruler_cap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.site_trip_cap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.ruler_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.site_trip_cap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

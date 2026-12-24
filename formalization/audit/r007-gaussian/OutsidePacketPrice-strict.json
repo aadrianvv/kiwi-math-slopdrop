@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R007.OutsidePacketPrice",
+  "scope": "Actual external unit deletion and varying Gaussian barrier, uniform in horizon, observations, and nonnegative baseline.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/OutsidePacketPrice.lean",
+  "source_sha256": "3b62035561e43683329ecd30c6cbbcba719218d0514f4e2bf47a3469d4356ff1",
+  "object_sha256": "c7c3e3e5e96979686e42dedc0493369fe491e92d11fc67a39a0482572f0f6abd",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.OutsidePacketPriceCore": "6f1ac1d0207d20a9c9f41fb18e1700d10a7ad7463300792ef5a15c8a77b2b1e5",
+    "KiwiLean.R007.DeletedUnitPrice": "c4a43c82c7c3379690ecf90efbd3a5de45cd4c2c9afae5e82d99c037bdf0548e",
+    "KiwiLean.R007.CentralSoftWindow": "11b356376ed1093b65fd185c09c604d5f44dada9ac6955f9dab36dc7b5da7f2a"
+  },
+  "receipt_line": "KiwiLean.R007.OutsidePacketPrice\t3b62035561e43683329ecd30c6cbbcba719218d0514f4e2bf47a3469d4356ff1\tc7c3e3e5e96979686e42dedc0493369fe491e92d11fc67a39a0482572f0f6abd\t3.429",
+  "axiom_audit_module": "KiwiLean.R007.OutsidePacketPriceAudit",
+  "axiom_audit_object_sha256": "4af5d8829b24f14220760296d7509b4860f6a788168b8a20bc720bcf572f57c9",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.outside_packet_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

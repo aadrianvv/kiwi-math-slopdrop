@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.RawObservableSpan",
+  "scope": "All L2 loads with an almost-sure measurable decoder on a fixed position record form a closed real subspace, without independence assumptions.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawObservableSpan.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawBorelDecoder": "07edc6e8975f1bc4dec82af3c12c4bb8dcdb3b61a73af721ee68a19afd6300fd"
+  },
+  "source_sha256": "f283bc3d9349fcf7a42b4042d68a5007207dffc3c8a3e8db4aa72bff6b290fa5",
+  "object_sha256": "d6e4b35145e9427faedc460b3a54f67c01f6cbece33540f2aecf5d277a7e1b19",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawObservableSpan\tf283bc3d9349fcf7a42b4042d68a5007207dffc3c8a3e8db4aa72bff6b290fa5\td6e4b35145e9427faedc460b3a54f67c01f6cbece33540f2aecf5d277a7e1b19\t3.839",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.observed_loads_closed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.read_closed_span",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

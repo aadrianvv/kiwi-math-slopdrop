@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchTapeTrueSystem",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeTrueSystem.lean",
+  "source_sha256": "77f276b976b04d5fd919c9d3462eddde7de2d809315d74300105a5a0de48a24d",
+  "object_sha256": "0a8527a09db46c6977d49d6e22ce95e533c35f9f10857224e2ff05b248642cb8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeTrueSystem\t77f276b976b04d5fd919c9d3462eddde7de2d809315d74300105a5a0de48a24d\t0a8527a09db46c6977d49d6e22ce95e533c35f9f10857224e2ff05b248642cb8\t2.913",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.true_system",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.true_system' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

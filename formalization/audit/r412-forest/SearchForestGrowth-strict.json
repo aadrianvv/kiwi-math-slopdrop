@@ -1,0 +1,21 @@
+{
+  "module": "KiwiLean.R412.SearchForestGrowth",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestGrowth.lean",
+  "source_sha256": "ae6063b8d85b1b30d0ec02bcb265c12be9c1bae277bc15724318d74ead08da33",
+  "object_sha256": "d2c45ce8cd726721abb07ae795672e4b47700c0f3c8066ddf69032606e24e735",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestGrowth\tae6063b8d85b1b30d0ec02bcb265c12be9c1bae277bc15724318d74ead08da33\td2c45ce8cd726721abb07ae795672e4b47700c0f3c8066ddf69032606e24e735\t3.069",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.VisitGrowth.trans",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.VisitGrowth.trans' depends on axioms: [propext, Quot.sound]\n"
+}

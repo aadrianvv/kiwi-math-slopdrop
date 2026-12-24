@@ -1,0 +1,65 @@
+{
+  "base": "1f6e1be5f1a7f5b4ec9a41896dee69a5d9fa75c4",
+  "scope": "The original adaptive-switch Sperner method now gives a C/sqrt(N) continuum minimum band for every nonconstant real iid law, integrates arbitrary unrelated independent background coordinates, and derives the positive two-site mark even for atomic laws from positive variance. The sharper lacunary patch remains separate. These are parts of the small-end argument, not the persistence asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.FiniteKacWitness",
+      "sha256": "d84b7641db386d46c8ea6d0b56d6aced4220f5f6be24d48a7558048eeb6ff213",
+      "strict_native_exit": 0,
+      "olean_sha256": "871fbe8e9a69b44c1a6b74f4fc381930a4744e317e70c026367bd416fbf39471",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.AdaptiveSmallEnd": "c12b1199aa7dde91d1b1017e0c64ba43eec42b6f494c0284ae82dfdcdec1d6a4"
+      },
+      "axioms_output": "'KiwiLean.R033.kacNear_closed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.IIDSmallEnd",
+      "sha256": "cde50ea607cc5743d04b20d25943538ccc546451dee19cfc2b017f4fb215387d",
+      "strict_native_exit": 0,
+      "olean_sha256": "acca3208bcbdc3af5ac8d85847063a8a4eb679548b34d4e45479dc22dcafc5df",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.AdaptiveSmallEnd": "c12b1199aa7dde91d1b1017e0c64ba43eec42b6f494c0284ae82dfdcdec1d6a4"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_small_end_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PairSeparation",
+      "sha256": "21e343cf87b285685b3546ad82245f385daf71854d471006e5cd4687f8d59c8c",
+      "strict_native_exit": 0,
+      "olean_sha256": "3686ef57f321d4c5f6aa789d5782d8da83f95350fab32b933cc8f96962af8f19",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.AdaptiveSmallEnd": "c12b1199aa7dde91d1b1017e0c64ba43eec42b6f494c0284ae82dfdcdec1d6a4"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_pair_separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.iid_pair_separation_of_variance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.IIDSmallEndRate",
+      "sha256": "4fde5cf51e5c612cdc58a3b9422ebbfd2befb28c453d0b92f97df67e8001e86b",
+      "strict_native_exit": 0,
+      "olean_sha256": "3f2dc5f0e25a8555fbf74a0a23233a8e805cbd3082cb2f8ce7808ce046dc3c00",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.IIDSmallEnd": "acca3208bcbdc3af5ac8d85847063a8a4eb679548b34d4e45479dc22dcafc5df",
+        "KiwiLean.R033.PairSeparation": "3686ef57f321d4c5f6aa789d5782d8da83f95350fab32b933cc8f96962af8f19"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_small_end_inverse_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.IIDBackground",
+      "sha256": "e8756235a73344286243dffb4b7ad2d18f174f3224cd771e611a829485239fb6",
+      "strict_native_exit": 0,
+      "olean_sha256": "016357e6c0168068900569da103dd310a7ed114ef6dc9379b837ffe94f9cac63",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.IIDSmallEndRate": "3f2dc5f0e25a8555fbf74a0a23233a8e805cbd3082cb2f8ce7808ce046dc3c00"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_background_rate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

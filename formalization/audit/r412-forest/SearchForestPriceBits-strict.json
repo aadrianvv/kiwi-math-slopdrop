@@ -1,0 +1,52 @@
+{
+  "module": "KiwiLean.R412.SearchForestPriceBits",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestPriceBits.lean",
+  "source_sha256": "bdc2462ec7ea7cd0c7e25c85c9bb6de7926147bd58a4fa71812e2e75b9092446",
+  "object_sha256": "7a35b211a34d211e33491f72af11ce0a6dfa33bf7d14fb713cb9867600732628",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestPriceBits\tbdc2462ec7ea7cd0c7e25c85c9bb6de7926147bd58a4fa71812e2e75b9092446\t7a35b211a34d211e33491f72af11ce0a6dfa33bf7d14fb713cb9867600732628\t6.712",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.evalBinary_width",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.evalBinary_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.evalBinary_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.couponBits_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.couponBits_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.evalBinary_width' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.evalBinary_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.evalBinary_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.couponBits_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.couponBits_work' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

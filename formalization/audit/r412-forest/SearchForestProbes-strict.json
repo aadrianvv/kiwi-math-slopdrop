@@ -1,0 +1,52 @@
+{
+  "module": "KiwiLean.R412.SearchForestProbes",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestProbes.lean",
+  "source_sha256": "eae75b38d7a4c6a616eed2bd37958df8216edfe62fecef6d67744b9d12bcffc5",
+  "object_sha256": "749f58f6846e6fc2aff6523973357a446e85ef5e36bdeed4bb4c279ad328b717",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestProbes\teae75b38d7a4c6a616eed2bd37958df8216edfe62fecef6d67744b9d12bcffc5\t749f58f6846e6fc2aff6523973357a446e85ef5e36bdeed4bb4c279ad328b717\t2.852",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.firstQ_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.allQ_iff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.anyQ_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.firstQ_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.allQ_iff' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.anyQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.maskQ_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

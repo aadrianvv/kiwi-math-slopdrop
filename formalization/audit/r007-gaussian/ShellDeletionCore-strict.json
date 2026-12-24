@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ShellDeletionCore",
+  "scope": "Under countable positive Gaussian association, removing n shells costs at most p to power minus n, including an empty center.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ShellDeletionCore.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.AccumulatedShellSupport": "949af24b0a11ed2c036b0ca8ed605ae94118c7975c24c8d09119487a4e09ae04",
+    "KiwiLean.R007.DeletedUnitPrice": "c4a43c82c7c3379690ecf90efbd3a5de45cd4c2c9afae5e82d99c037bdf0548e"
+  },
+  "source_sha256": "e4d15f92a8a58dd0cc7a8ce4b2301b835e5e511410efaa6d1076bd29f383f2aa",
+  "object_sha256": "999cef2b1a1b8709c0944a627bb551d97d2df29dd5ecd383d8946c28156d041d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ShellDeletionCore\te4d15f92a8a58dd0cc7a8ce4b2301b835e5e511410efaa6d1076bd29f383f2aa\t999cef2b1a1b8709c0944a627bb551d97d2df29dd5ecd383d8946c28156d041d\t3.041",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shell_deletion_core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

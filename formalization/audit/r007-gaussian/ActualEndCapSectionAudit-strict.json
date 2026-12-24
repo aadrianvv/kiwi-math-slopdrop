@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ActualEndCapSectionAudit",
+  "scope": "Independent kernel audit for the actual unconditioned finite Gaussian white-noise section estimate with arbitrary jointly observed cap records.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualEndCapSectionAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualEndCapSection": "34a083ee88e147f5372579c25b3d7aa37e18788094c1fc4f0c0fdd4ee4902e9c"
+  },
+  "source_sha256": "47552fb7fc67fc1b4f8116b4b7b41d9a6f751b705aec6de9f5fb4afa70fb5afa",
+  "object_sha256": "c92f828d9c65e366483fa51b69954e204f592843272ed1990b6e0dfe4001002a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualEndCapSectionAudit\t47552fb7fc67fc1b4f8116b4b7b41d9a6f751b705aec6de9f5fb4afa70fb5afa\tc92f828d9c65e366483fa51b69954e204f592843272ed1990b6e0dfe4001002a\t4.232",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_endcap_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

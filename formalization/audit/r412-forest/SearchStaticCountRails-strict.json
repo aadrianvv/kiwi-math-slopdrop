@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticCountRails",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticCountRails.lean",
+  "source_sha256": "f543ee73d24aa21294004dbb8908c59d54c0617031fb080336c891739fac95cc",
+  "object_sha256": "d31a3ca010c1e7380a8ee3f1f2c360050775e5955b87c87bafbb5aeea27f4b77",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticCountRails\tf543ee73d24aa21294004dbb8908c59d54c0617031fb080336c891739fac95cc\td31a3ca010c1e7380a8ee3f1f2c360050775e5955b87c87bafbb5aeea27f4b77\t4.041",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.actual_name_cap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.actual_name_cap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

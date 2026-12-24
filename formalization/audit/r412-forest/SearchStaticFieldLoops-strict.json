@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchStaticFieldLoops",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticFieldLoops.lean",
+  "source_sha256": "5cfddfdb5a63bedc158cd72a18f99772fc4c870e9e3431c8a1b841b497447f98",
+  "object_sha256": "5deb9bacd01038008962f441c8b14102d2b060877f911ef2765b1ea08ce0bc8a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticFieldLoops\t5cfddfdb5a63bedc158cd72a18f99772fc4c870e9e3431c8a1b841b497447f98\t5deb9bacd01038008962f441c8b14102d2b060877f911ef2765b1ea08ce0bc8a\t3.074",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fieldMap_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fieldFlat_work",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fieldMap_work' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fieldFlat_work' depends on axioms: [propext, Quot.sound]\n"
+}

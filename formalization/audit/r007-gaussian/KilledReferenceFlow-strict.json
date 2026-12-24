@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.KilledReferenceFlow",
+  "scope": "Actual two-coordinate stationary Gaussian realization of the cusp covariance, continuously killed at readout zero: for all positive real times, the genuine endpoint-pair laws equal positive-reference kernel densities and the rescaled operator converges exponentially in norm to a nonzero rank-one projection. This is the stationary causal input, not yet the unpadded finite physical white-noise probability or the partition theorem.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/KilledReferenceFlow.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.KilledReference": "d86527c5593aa85756111019b0b1f34b9546663f0134e2158ed7dc1b0607ae59",
+    "KiwiLean.P4a.PerronWindow": "9fa8d1ebe81157dd24473cdaf7421bf6d8c253dc0d45a6870cb73c33363507db",
+    "KiwiLean.P4a.PerronAsymptotic": "53c0a3c017efbf9237e32cf46a392464945efa662cace00df31eb8ea78a3b71e"
+  },
+  "source_sha256": "5e27e17b95069a5150c04fb99fa1fcef7874861be044031906b155b99f5e14dd",
+  "object_sha256": "32f9812ffd759bbd8d1fa22e2505e2999060f2f96f46cce037fdeab721977f80",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.KilledReferenceFlow\t5e27e17b95069a5150c04fb99fa1fcef7874861be044031906b155b99f5e14dd\t32f9812ffd759bbd8d1fa22e2505e2999060f2f96f46cce037fdeab721977f80\t3.621",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.causal_killed_asymptotic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

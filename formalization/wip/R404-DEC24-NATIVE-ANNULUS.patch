@@ -1,0 +1,197 @@
+# Unchecked R404 native GPS integration. Not part of the default Lean build or badge.
+# Apply formalization/wip/R404-DEC24-SIGNED-AREA.patch first; then git apply this patch.
+# Requires the checked Dec24GPS{FiniteAreaMetric,NativeAreaCell,NativeAtomicLaw} modules on this branch.
+diff --git a/formalization/KiwiLean/R404/Dec24GPSLiteralAnnularSource.lean b/formalization/KiwiLean/R404/Dec24GPSLiteralAnnularSource.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24GPSLiteralAnnularSource.lean
+@@ -0,0 +1,106 @@
++import KiwiLean.R404.Dec24ActualGPSWeightFields
++import KiwiLean.R404.Dec24GPSActualTileFrontier
++import KiwiLean.R404.Dec24GPSNativeAtomicLaw
++
++/-! Literal GPS per-annulus provider for the finite signed occupation stencil.
++The microscopic measure is the original critical Dirac count, in Euclidean
++coordinates, on the same IID labels. One weak state/finite-area law is needed
++for each deck centre, not each window, family, or near-critical field. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter Real Metric MeasureTheory ProbabilityTheory KiwiLean.R398.Arm Pivotal KiwiLean.R404.UnmarkedArea
++open scoped ENNReal NNReal Topology
++
++variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
++local instance sourceJointBorelMeasurable : MeasurableSpace (X × FiniteMeasure (ℝ × ℝ)) := borel _
++local instance sourceJointBorel : BorelSpace (X × FiniteMeasure (ℝ × ℝ)) := ⟨rfl⟩
++
++def cartesianAnnulusRecord (S : SignedAreaStencil) (state : ArmLabels → X) {R den : ℝ}
++    (rp : 0 < R) (dp : 0 < den) (i : S.V) (v : ArmLabels) : X × FiniteMeasure (ℝ × ℝ) :=
++  (state v,(gpsPhysicalArea R (2*S.armScale/3) (S.cs i) (gpsCount rp dp)
++    (shortcutThresholdConfig critical v)).map planarAxial.symm)
++
++theorem measurable_cartesianAnnulusRecord (S : SignedAreaStencil) (state : ArmLabels → X)
++    (ms : Measurable state) {R den : ℝ} (rp : 0 < R) (dp : 0 < den) (i : S.V) :
++    Measurable (S.cartesianAnnulusRecord state rp dp i) := by
++  let b := 2*S.armScale/3
++  let c := S.cs i
++  let vertices (v : ArmLabels) := gpsAreaSites R b c (shortcutThresholdConfig critical v)
++  have hits (z : Site) : MeasurableSet {v | z ∈ vertices v} := by
++    let B := (finite_circleReadBoard (R • asComplex c) (R*b/4-1)).toFinset
++    by_cases h : z ∈ B
++    · have eq : {v | z ∈ vertices v} =
++          {v | occupiedCircleGate (R • asComplex c) (R*b) (shortcutThresholdConfig critical v) z} := by
++        ext v
++        change z ∈ B.filter _ ↔ _
++        simp only [Finset.mem_filter,h,true_and]
++        rfl
++      rw [eq]
++      exact (measurable_occupied_circle _ _ _).preimage (measurePreserving_shortcutThresholdConfig critical).measurable
++    · have eq : {v | z ∈ vertices v} = ∅ := by
++        ext v
++        change z ∈ B.filter _ ↔ False
++        simpa only [Finset.mem_filter,h,false_and]
++      rw [eq]
++      exact MeasurableSet.empty
++  exact original_state_and_atomic_area_measurable state ms vertices hits
++    (fun C => (areaClusterMeasure R (gpsCount rp dp) C).map planarAxial.symm)
++
++private theorem read_cartesianAnnulus (S : SignedAreaStencil) (state : ArmLabels → X)
++    {R den : ℝ} (rp : 0 < R) (dp : 0 < den) (k : S.V × Bool) (v : ArmLabels) :
++    (((S.cartesianAnnulusRecord state rp dp k.1 v).2 : FiniteMeasure (ℝ × ℝ)) : Measure (ℝ × ℝ)).real
++      (planarAxial ⁻¹' fixedGpsTile (if k.2 then S.rootScale else S.outerScale) S.spacing k.1) =
++      S.singleAreaCellValue rp dp k v := by
++  let tile := fixedGpsTile (if k.2 then S.rootScale else S.outerScale) S.spacing k.1
++  let A := gpsPhysicalArea R (2*S.armScale/3) (S.cs k.1) (gpsCount rp dp) (shortcutThresholdConfig critical v)
++  have mt : MeasurableSet tile := measurable_fixedGpsTile _ _ _
++  have E : planarAxial.symm ⁻¹' (planarAxial ⁻¹' tile) = tile := by
++    ext z
++    simp
++  change (((A.map planarAxial.symm : FiniteMeasure (ℝ × ℝ)) : Measure (ℝ × ℝ))
++    (planarAxial ⁻¹' tile)).toReal = ((A : Measure (ℝ × ℝ)) tile).toReal
++  rw [A.map_apply' planarAxial.symm.continuous.measurable.aemeasurable (mt.preimage planarAxial.continuous.measurable),E]
++
++def recordedCell (S : SignedAreaStencil) (k : S.V × Bool) : Set (ℝ × ℝ) :=
++  planarAxial ⁻¹' fixedGpsTile (if k.2 then S.rootScale else S.outerScale) S.spacing k.1
++
++theorem single_cells_from_native_annuli [SecondCountableTopology X] (S : SignedAreaStencil)
++    (state : ℕ → ArmLabels → X) (ms : ∀ n, Measurable (state n)) (Q : ProbabilityMeasure X)
++    {R den : ℕ → ℝ} (rp : ∀ n, 0 < R n) (dp : ∀ n, 0 < den n)
++    (pos : 0 < S.spacing) (area : S.V → X → FiniteMeasure (ℝ × ℝ))
++    (ma : ∀ i, Measurable (fun x => (x,area i x)))
++    (rot : ∀ i, ∀ n : ℕ, IdentDistrib
++       (fun x => (area i x).map (rotationAbout (cartesianDeckCentre S.spacing i) n)) (area i)
++       (Q : Measure X) Q)
++    (off : ∀ k : S.V × Bool, ∀ i : Fin 4, 2 ≤ i →
++      let b := (if k.2 then S.rootScale else S.outerScale)/20
++      linearRead (deckNormals i) (cartesianDeckCentre S.spacing k.1) ≠ -b ∧
++      linearRead (deckNormals i) (cartesianDeckCentre S.spacing k.1) ≠ b)
++    (native : ∀ i, Tendsto (fun n => physicalLabels.map (S.cartesianAnnulusRecord (state n) (rp n) (dp n) i))
++      atTop (𝓝 (Q.map (fun x => (x,area i x))))) :
++    ∀ k : S.V × Bool, Tendsto (fun n => physicalLabels.map (fun v =>
++      (state n v,S.singleAreaCellValue (rp n) (dp n) k v))) atTop
++      (𝓝 (Q.map (fun x => (x,(area k.1 x : Measure (ℝ × ℝ)).real (S.recordedCell k))))) := by
++  intro k
++  have asnd : Measurable (fun p : X × FiniteMeasure (ℝ × ℝ) => p.2) :=
++    finite_area_measurable_of_continuous continuous_snd
++  have clear : ∀ᵐ x ∂(Q : Measure X), (area k.1 x : Measure (ℝ × ℝ)) (frontier (S.recordedCell k)) = 0 := by
++    unfold recordedCell
++    rw [fixedGpsTile_physical_preimage]
++    exact clipped_deck_cell_frontier (Q : Measure X) (area k.1) (asnd.comp (ma k.1)) pos _
++      (fun i => (k.1 i : ℝ)) (fun i hi => (off k i hi).1) (fun i hi => (off k i hi).2) (rot k.1)
++  have measCell : MeasurableSet (S.recordedCell k) :=
++    (measurable_fixedGpsTile _ _ _).preimage planarAxial.continuous.measurable
++  have H := observed_cell_from_original_annulus physicalLabels Q _ (fun n =>
++    S.measurable_cartesianAnnulusRecord _ (ms n) (rp n) (dp n) k.1) _ (ma k.1)
++    (native k.1) (S.recordedCell k) measCell clear
++  apply H.congr
++  intro n
++  apply congrArg (fun f => physicalLabels.map f)
++  funext v
++  exact Prod.ext rfl (S.read_cartesianAnnulus (state n) (rp n) (dp n) k v)
++
++#print axioms measurable_cartesianAnnulusRecord
++#print axioms single_cells_from_native_annuli
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end
+diff --git a/formalization/KiwiLean/R404/Dec24GPSOriginalFiniteStencil.lean b/formalization/KiwiLean/R404/Dec24GPSOriginalFiniteStencil.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/R404/Dec24GPSOriginalFiniteStencil.lean
+@@ -0,0 +1,78 @@
++import KiwiLean.R404.Dec24GPSLiteralAnnularSource
++import KiwiLean.R404.Dec24GPSActualStencilBridge
++
++/-! A single physically admissible padding radius suffices for the actual
++critical/signed cluster stencil. Its occupation part is obtained from
++one native finite-area law per annulus, *not* from assuming a joint
++near-critical occupation or a continuum cluster-size limit. -/
++noncomputable section
++namespace KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++open Set Filter Real Metric MeasureTheory ProbabilityTheory GPSPlane KiwiLean.R398.Arm Pivotal KiwiLean.R404.UnmarkedArea
++open scoped ENNReal NNReal Topology
++local instance finiteSCount : SecondCountableTopology State :=
++  (GPSQuad.quad_state_compact_metric (X := GPSPlane.Plane)).2.2
++local instance bPair : MeasurableSpace (State × FiniteMeasure (ℝ × ℝ)) := borel _
++local instance bPairBorel : BorelSpace (State × FiniteMeasure (ℝ × ℝ)) := ⟨rfl⟩
++
++private theorem pushAgain {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
++    (Q : ProbabilityMeasure A) (f : A → B) (g : B → C) (mf : Measurable f) (mg : Measurable g) :
++    (Q.map f).map g = Q.map (fun x => g (f x)) := by
++  apply Subtype.ext
++  exact Measure.map_map mg mf
++
++set_option synthInstance.maxSize 1024 in
++theorem finite_stencil_from_unmarked_annuli (S : SignedAreaStencil)
++    {R den : ℕ → ℝ} (rp : ∀ n, 0 < R n) (dp : ∀ n, 0 < den n) (grow : Tendsto R atTop atTop)
++    {p : ℝ → Icc (0:ℝ) 1} (chart : GPSArc.InteriorArcCharts PhysicalPlane)
++    {q C β : ℝ} (qp : 0 < q) (q1 : q ≤ 1) (C0 : 0 ≤ C) (bp : 0 < β)
++    (physical : ShortcutUnitPublishedInputs p q C β) (Q : ProbabilityMeasure (State × State))
++    (joint : Tendsto (fun n => physicalLabels.map (fun v =>
++      (labelState (R n) critical v,labelState (R n) (p (R n)) v))) atTop (𝓝 Q))
++    {k A H : ℝ} (cal : Tendsto (fun n => (R n)^armExponent * den n) atTop (𝓝 k))
++    (hp : 0 < S.spacing) (root : 0 ≤ S.rootScale) (outer : 0 ≤ S.outerScale)
++    (arm : 0 < S.armScale) (room : (S.rootScale+S.radiusBound)+2*S.radiusBound < 16*S.rootScale)
++    (A0 : 0 ≤ A) (size : A/(2*S.spacing)+1 ≤ (S.grid:ℝ)) (hH : 2*S.spacing < H)
++    (Hbound : H ≤ S.radiusBound) (Harm : H ≤ (2*S.armScale/3)/4)
++    (inO : ∀ n, ∀z∈S.crop (R n), ‖scaledEquilateral (R n) z‖ ≤ A)
++    (inI : ∀ n, ∀z∈S.roots (R n), ‖scaledEquilateral (R n) z‖ ≤ A)
++    (area : S.V → State → FiniteMeasure (ℝ × ℝ))
++    (ma : ∀ i, Measurable (fun x => (x,area i x)))
++    (rot : ∀ i, ∀ n : ℕ, IdentDistrib
++       (fun x => (area i x).map (rotationAbout (cartesianDeckCentre S.spacing i) n)) (area i)
++       (Q.map Prod.fst : Measure State) (Q.map Prod.fst))
++    (off : ∀ j : S.V × Bool, ∀ i : Fin 4, 2 ≤ i →
++      let b := (if j.2 then S.rootScale else S.outerScale)/20
++      linearRead (deckNormals i) (cartesianDeckCentre S.spacing j.1) ≠ -b ∧
++      linearRead (deckNormals i) (cartesianDeckCentre S.spacing j.1) ≠ b)
++    (native : ∀ i, Tendsto (fun n => physicalLabels.map
++      (S.cartesianAnnulusRecord (labelState (R n) critical) (rp n) (dp n) i)) atTop
++      (𝓝 ((Q.map Prod.fst).map (fun x => (x,area i x))))) :
++    let F (x : State) (j : S.V × Bool) := (area j.1 x : Measure (ℝ × ℝ)).real (S.recordedCell j)
++    ∃ r ∈ Ioo (2*S.spacing) H,
++      Tendsto (fun n => S.law r (R n) (p (R n))) atTop (𝓝 (Q.map (fun u =>
++        (diskEdgesLimit r S.sourceCenter S.targetCenter u.2,
++          (fun i => k*F u.1 (i,false)), (fun i => k*F u.1 (i,true)))))) := by
++  let F (x : State) (j : S.V × Bool) := (area j.1 x : Measure (ℝ × ℝ)).real (S.recordedCell j)
++  have mArea (i : S.V) : Measurable (area i) :=
++    (finite_area_measurable_of_continuous (E := ℝ×ℝ) (Z := State × FiniteMeasure (ℝ×ℝ)) continuous_snd).comp (ma i)
++  have mF (j) : Measurable (fun x => F x j) :=
++    ENNReal.measurable_toReal.comp ((Measure.measurable_coe
++      ((measurable_fixedGpsTile _ _ _).preimage planarAxial.continuous.measurable)).comp
++      (measurable_subtype_coe.comp (mArea j.1)))
++  obtain ⟨r,rr,good⟩ := exists_good_finite_disk_radius (Q.map Prod.snd) S.sourceCenter S.targetCenter hH
++  have pos : 0 < r := (mul_pos (by norm_num) hp).trans rr.1
++  have sep (j : S.edges) : 2*r < dist (S.sourceCenter j) (S.targetCenter j) := by
++    have e := sparse_uses_only_regular_pairs S.cs arm room j.1 j.2
++    exact (mul_le_mul_of_nonneg_left (rr.2.le.trans Hbound) (by norm_num : (0:ℝ)≤2)).trans_lt e
++  have coords := S.single_cells_from_native_annuli (fun n => labelState (R n) critical)
++      (fun n => measurable_labelState (rp n) critical) (Q.map Prod.fst) rp dp hp area ma rot off native
++  refine ⟨r,rr,S.finite_stencil_from_separate_area_tests rp dp grow chart qp q1 C0 bp physical Q joint
++    pos sep good cal hp root outer A0 size rr.1.le (rr.2.le.trans Harm) inO inI F mF ?_⟩
++  intro j
++  have E := pushAgain Q Prod.fst (fun x => (x,F x j)) measurable_fst (measurable_id.prodMk (mF j))
++  rw [←E]
++  exact coords j
++
++#print axioms finite_stencil_from_unmarked_annuli
++end KiwiLean.R404.Triangular.RecordCross.SignedAreaStencil
++end

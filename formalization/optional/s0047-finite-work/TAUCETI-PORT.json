@@ -1,0 +1,905 @@
+{
+  "authority": "https://github.com/TauCetiProject/TauCeti",
+  "license": "Apache-2.0",
+  "pin": "cd41bffcb343151b3e58c89392e206b11fe78c1c",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Only the original source dependency closure of the two named genuine Specht character theorems.",
+  "roots": [
+    "TauCeti.RepresentationTheory.Symmetric.Specht.MurnaghanNakayama",
+    "TauCeti.RepresentationTheory.Symmetric.Specht.HookLength"
+  ],
+  "files": {
+    "TauCeti/Algebra/Algebra/Pi.lean": {
+      "upstream": "19826629cbfbd14ae0196a68cb2cd6e21434d7c2e8ca03d4fa7ea8f1cc9b65f3",
+      "ported": "19826629cbfbd14ae0196a68cb2cd6e21434d7c2e8ca03d4fa7ea8f1cc9b65f3"
+    },
+    "TauCeti/Algebra/BigOperators/Finset/Range.lean": {
+      "upstream": "0251949c9399c59bf81675b35d01612c5cab4320cb2d848f08a6911a4582b041",
+      "ported": "0251949c9399c59bf81675b35d01612c5cab4320cb2d848f08a6911a4582b041"
+    },
+    "TauCeti/Algebra/BigOperators/Finset/Swap.lean": {
+      "upstream": "5b46b09474adcec8d644b6ca9e4e993de9bf1c2142455871e301e4ebb7db444d",
+      "ported": "5b46b09474adcec8d644b6ca9e4e993de9bf1c2142455871e301e4ebb7db444d"
+    },
+    "TauCeti/Algebra/BigOperators/Group/List.lean": {
+      "upstream": "60cbf36b8c25f332fd2c85d259fa37f023db886cd49bcee1afeeae012bdbb4ad",
+      "ported": "60cbf36b8c25f332fd2c85d259fa37f023db886cd49bcee1afeeae012bdbb4ad"
+    },
+    "TauCeti/Algebra/Category/FGModuleCat/Basic.lean": {
+      "upstream": "2a78db82c7ada50196b9fa55d77a68945f257fa9fb1f8ab44a0115a7b54c6546",
+      "ported": "2a78db82c7ada50196b9fa55d77a68945f257fa9fb1f8ab44a0115a7b54c6546"
+    },
+    "TauCeti/Algebra/Group/Conj.lean": {
+      "upstream": "9dbdde5afab0e0f8f482b9931c2758b59e7a800c214a97e88ba9cddef8c5af80",
+      "ported": "9dbdde5afab0e0f8f482b9931c2758b59e7a800c214a97e88ba9cddef8c5af80"
+    },
+    "TauCeti/Algebra/Group/ConjFinite.lean": {
+      "upstream": "7df9b24957fc64468937b82424f7916e0af98066492519f8ecdf4b305ab0d65d",
+      "ported": "7df9b24957fc64468937b82424f7916e0af98066492519f8ecdf4b305ab0d65d"
+    },
+    "TauCeti/Algebra/Group/NormalizerQuotient/Basic.lean": {
+      "upstream": "bd219c8fdf0b187abc4eeecf7e8ba3d0ba8ea01279f370f4a51f2e57c8968d51",
+      "ported": "bd219c8fdf0b187abc4eeecf7e8ba3d0ba8ea01279f370f4a51f2e57c8968d51"
+    },
+    "TauCeti/Algebra/Group/Subgroup/Finite.lean": {
+      "upstream": "1c1738dacfa6786fedfb01a89683d71083479e28b6a198aa87332f174caa396b",
+      "ported": "1c1738dacfa6786fedfb01a89683d71083479e28b6a198aa87332f174caa396b"
+    },
+    "TauCeti/Algebra/Group/Subgroup/Pointwise.lean": {
+      "upstream": "d8254d40561b3b5333e3740d8432d55db377b1cefa6851331232e266f47a88d0",
+      "ported": "d8254d40561b3b5333e3740d8432d55db377b1cefa6851331232e266f47a88d0"
+    },
+    "TauCeti/Algebra/GroupAction/OrbitRelQuotient.lean": {
+      "upstream": "cab45ed6adec3f2b5336dfa23c84e405658fcbd0b22f7020461211ac24103595",
+      "ported": "cab45ed6adec3f2b5336dfa23c84e405658fcbd0b22f7020461211ac24103595"
+    },
+    "TauCeti/Algebra/Matrix/Pi.lean": {
+      "upstream": "6d63668a7ed4e82bebbec3112dcc1334351971c7ddcb34386e9ff41e2b5922b9",
+      "ported": "6d63668a7ed4e82bebbec3112dcc1334351971c7ddcb34386e9ff41e2b5922b9"
+    },
+    "TauCeti/Algebra/Module/Equiv/Basic.lean": {
+      "upstream": "68d9c7da276778cd7f2086186626fb7186fff1d0cf5fa0c3788a1780e8f942c3",
+      "ported": "68d9c7da276778cd7f2086186626fb7186fff1d0cf5fa0c3788a1780e8f942c3"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/Antipode.lean": {
+      "upstream": "14f59fdf2d64f9d4f45bf0bc4bd3fe66a988cf62ed4c8d01d69b358988f2c3c5",
+      "ported": "14f59fdf2d64f9d4f45bf0bc4bd3fe66a988cf62ed4c8d01d69b358988f2c3c5"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/Basic.lean": {
+      "upstream": "d2ad3dd16d7b17a600df943fd685131e02b05fd87694470578ec95117a44767b",
+      "ported": "d2ad3dd16d7b17a600df943fd685131e02b05fd87694470578ec95117a44767b"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/CharacterTwist.lean": {
+      "upstream": "cb9735553a1f7469b33d41b4f02f279ae42aaab877cfaa25904f21acd262553e",
+      "ported": "cb9735553a1f7469b33d41b4f02f279ae42aaab877cfaa25904f21acd262553e"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/MapDomain.lean": {
+      "upstream": "f68f8cea92b2f89bdd12fe5af759458f213333aed8c21bf4ceae308b4fc2240a",
+      "ported": "f68f8cea92b2f89bdd12fe5af759458f213333aed8c21bf4ceae308b4fc2240a"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/SubgroupCharSum.lean": {
+      "upstream": "c31b566542c6a4055331ac31853ed2ac756892fee0a5169a3c6c5520a1a4e1bf",
+      "ported": "c31b566542c6a4055331ac31853ed2ac756892fee0a5169a3c6c5520a1a4e1bf"
+    },
+    "TauCeti/Algebra/MvPolynomial/Monomial.lean": {
+      "upstream": "88114369aeaa5ef7a0f5ba1be63126dc8b234bbed4ccef3090eea47ad95245a8",
+      "ported": "88114369aeaa5ef7a0f5ba1be63126dc8b234bbed4ccef3090eea47ad95245a8"
+    },
+    "TauCeti/Algebra/Order/BigOperators/Sum/LtSum.lean": {
+      "upstream": "7277b3750dcdd64451d5d7c8ed669efb59b29033be6a91d86aa8e709d3e7ed6c",
+      "ported": "7277b3750dcdd64451d5d7c8ed669efb59b29033be6a91d86aa8e709d3e7ed6c"
+    },
+    "TauCeti/Algebra/Polynomial/BigOperators.lean": {
+      "upstream": "a75dc173b3a7fe71b7114ce17df4fd65c96ee2d1642df23ded5b61697a3f1cd6",
+      "ported": "a75dc173b3a7fe71b7114ce17df4fd65c96ee2d1642df23ded5b61697a3f1cd6"
+    },
+    "TauCeti/Algebra/Polynomial/Degree/Operations.lean": {
+      "upstream": "4a7ecee86aff58202c2c7d3c510407fb8d2f12fffb1606bdf857bb4e0b1c8557",
+      "ported": "4a7ecee86aff58202c2c7d3c510407fb8d2f12fffb1606bdf857bb4e0b1c8557"
+    },
+    "TauCeti/Algebra/Polynomial/Reverse.lean": {
+      "upstream": "4985909c404bec8334a84ccc29026e6a04a2003611270a466377952938e9f3b3",
+      "ported": "4985909c404bec8334a84ccc29026e6a04a2003611270a466377952938e9f3b3"
+    },
+    "TauCeti/Algebra/Polynomial/Taylor.lean": {
+      "upstream": "9b6def02fcf5d8112ae0b87e60ad0edd4f6e1cc0827b23f7a612cd6e74dbf076",
+      "ported": "9b6def02fcf5d8112ae0b87e60ad0edd4f6e1cc0827b23f7a612cd6e74dbf076"
+    },
+    "TauCeti/Algebra/Subalgebra/Center.lean": {
+      "upstream": "5cc52b801dfc68d52be32b4517a5b86cbe88d731fba7a1bd7a3e8f9e8645b7d9",
+      "ported": "5cc52b801dfc68d52be32b4517a5b86cbe88d731fba7a1bd7a3e8f9e8645b7d9"
+    },
+    "TauCeti/Analysis/RCLike/Sum.lean": {
+      "upstream": "d6e09e6256229582f78e2259b053a17d63502d985f3f5a95167aa03baa1cf6cd",
+      "ported": "d6e09e6256229582f78e2259b053a17d63502d985f3f5a95167aa03baa1cf6cd"
+    },
+    "TauCeti/CategoryTheory/Action/Restriction.lean": {
+      "upstream": "4ba88adc78b1ac453b6c82b6742592c145233fa041b79be93e5ff25a939ec733",
+      "ported": "4ba88adc78b1ac453b6c82b6742592c145233fa041b79be93e5ff25a939ec733"
+    },
+    "TauCeti/CategoryTheory/Linear/FullyFaithful.lean": {
+      "upstream": "a9e2e840f951a10cacbf575c3f749554bd2596fd67a3055cca293fb782226d6e",
+      "ported": "a9e2e840f951a10cacbf575c3f749554bd2596fd67a3055cca293fb782226d6e"
+    },
+    "TauCeti/CategoryTheory/ObjectProperty.lean": {
+      "upstream": "5df46c37f343a8ea2ca1d3a26f6ac60993c6d39e4f4511e87474c81b1da5762a",
+      "ported": "5df46c37f343a8ea2ca1d3a26f6ac60993c6d39e4f4511e87474c81b1da5762a"
+    },
+    "TauCeti/CategoryTheory/Skeletal.lean": {
+      "upstream": "e00c4b78e4ef2388b86dcd7e0e4d0f9c46c800658d6b7cc964ab6227b8edb931",
+      "ported": "e00c4b78e4ef2388b86dcd7e0e4d0f9c46c800658d6b7cc964ab6227b8edb931"
+    },
+    "TauCeti/Combinatorics/Enumerative/Partition/Basic.lean": {
+      "upstream": "5682174af161536cd16631ea367e7e3577af43a8e0146f24af51b8751707f038",
+      "ported": "5682174af161536cd16631ea367e7e3577af43a8e0146f24af51b8751707f038"
+    },
+    "TauCeti/Combinatorics/Enumerative/Partition/Conjugate.lean": {
+      "upstream": "386518c39fa46cc33006cfe852b7586cb220281542f406a45d372e80527e39a5",
+      "ported": "386518c39fa46cc33006cfe852b7586cb220281542f406a45d372e80527e39a5"
+    },
+    "TauCeti/Combinatorics/Enumerative/Partition/Dominance.lean": {
+      "upstream": "d8b622d0d527ae55f22f3b45bef8b0d614b1a08ebcc76360925d388f2bc033d0",
+      "ported": "d8b622d0d527ae55f22f3b45bef8b0d614b1a08ebcc76360925d388f2bc033d0"
+    },
+    "TauCeti/Combinatorics/Young/BenderKnuth.lean": {
+      "upstream": "5b4d13ef2d7d39097ae0c3570b7c39598f42ba0cf8aa0886e46b021925fc639d",
+      "ported": "5b4d13ef2d7d39097ae0c3570b7c39598f42ba0cf8aa0886e46b021925fc639d"
+    },
+    "TauCeti/Combinatorics/Young/BetaNumbers.lean": {
+      "upstream": "7bb0445f4b3cddd8f84b07be75acab39040df34a9147162de6db9ddeca83698c",
+      "ported": "7bb0445f4b3cddd8f84b07be75acab39040df34a9147162de6db9ddeca83698c"
+    },
+    "TauCeti/Combinatorics/Young/Corner.lean": {
+      "upstream": "a488aee5bbe9e994996b05ad57c38c8e44c2230531c84c3c347fcf67bf721bca",
+      "ported": "a488aee5bbe9e994996b05ad57c38c8e44c2230531c84c3c347fcf67bf721bca"
+    },
+    "TauCeti/Combinatorics/Young/Diagram.lean": {
+      "upstream": "66400cb76d2bc02d0a2ae6baac8636c4f24ff9cb10e0d41c65425f0382df4e72",
+      "ported": "66400cb76d2bc02d0a2ae6baac8636c4f24ff9cb10e0d41c65425f0382df4e72"
+    },
+    "TauCeti/Combinatorics/Young/Dominance.lean": {
+      "upstream": "7f93f4a437777be9fa0712b04e55193819cb1d012fe08e93d2ca6fd53a854924",
+      "ported": "7f93f4a437777be9fa0712b04e55193819cb1d012fe08e93d2ca6fd53a854924"
+    },
+    "TauCeti/Combinatorics/Young/HookLength/Basic.lean": {
+      "upstream": "8dccc877f2c4f0efdf4052b77eb2c150723954fd7dd9c6b950821148df86c953",
+      "ported": "8dccc877f2c4f0efdf4052b77eb2c150723954fd7dd9c6b950821148df86c953"
+    },
+    "TauCeti/Combinatorics/Young/HookLength/BetaNumbers.lean": {
+      "upstream": "70375eb1bce49ad9a11e11be27b566d7768687ed25cb33866fe43901167a6d39",
+      "ported": "70375eb1bce49ad9a11e11be27b566d7768687ed25cb33866fe43901167a6d39"
+    },
+    "TauCeti/Combinatorics/Young/HookLength/Formula.lean": {
+      "upstream": "7e08fa9433f59d482959b732358af4772ae930e069f0ee8e0134bb78487ef98d",
+      "ported": "7e08fa9433f59d482959b732358af4772ae930e069f0ee8e0134bb78487ef98d"
+    },
+    "TauCeti/Combinatorics/Young/Interlacing.lean": {
+      "upstream": "d7a7fd7533c537ddfe350b6dcc351d64ee2e23562141db064111cd8be30e3a7b",
+      "ported": "d7a7fd7533c537ddfe350b6dcc351d64ee2e23562141db064111cd8be30e3a7b"
+    },
+    "TauCeti/Combinatorics/Young/Kostka.lean": {
+      "upstream": "fed5f350a8ef68ccd34af7d65c3cb2d668bc96c6457ebef09facd80ec24beecf",
+      "ported": "fed5f350a8ef68ccd34af7d65c3cb2d668bc96c6457ebef09facd80ec24beecf"
+    },
+    "TauCeti/Combinatorics/Young/OfRowLens.lean": {
+      "upstream": "449716fab705d624f27cdb6376c094a9e3109b1b0881f436577b123a8b49a1ad",
+      "ported": "449716fab705d624f27cdb6376c094a9e3109b1b0881f436577b123a8b49a1ad"
+    },
+    "TauCeti/Combinatorics/Young/Partitions.lean": {
+      "upstream": "141332f14bd6e94ec4b72852dff51e97e199998594d6f99a994a4cd51dbf2c32",
+      "ported": "141332f14bd6e94ec4b72852dff51e97e199998594d6f99a994a4cd51dbf2c32"
+    },
+    "TauCeti/Combinatorics/Young/RimHook.lean": {
+      "upstream": "788f2fb0738b91caea79afa82739ab86f2e1a17641e00f4752c03c7571e886a7",
+      "ported": "788f2fb0738b91caea79afa82739ab86f2e1a17641e00f4752c03c7571e886a7"
+    },
+    "TauCeti/Combinatorics/Young/SemistandardTableau.lean": {
+      "upstream": "0495e9d1cf56e7da50ffcd8e738052a4a219879bb737fff9eb563c3b330e2880",
+      "ported": "0495e9d1cf56e7da50ffcd8e738052a4a219879bb737fff9eb563c3b330e2880"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Basic.lean": {
+      "upstream": "94de5bdc0978a21cba6a0c0b8ad58967c4f42d741561ec6ebed1f028eccd590b",
+      "ported": "94de5bdc0978a21cba6a0c0b8ad58967c4f42d741561ec6ebed1f028eccd590b"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Corner.lean": {
+      "upstream": "f93568ad4a5cb480f189918050e393030e981c01ed9b2c8ec501f5ef646a4299",
+      "ported": "f93568ad4a5cb480f189918050e393030e981c01ed9b2c8ec501f5ef646a4299"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Order.lean": {
+      "upstream": "919a07e5c3f56a457c6d9f60e18cb863d2b9d1c307ea9354a31779aabfbb05c5",
+      "ported": "919a07e5c3f56a457c6d9f60e18cb863d2b9d1c307ea9354a31779aabfbb05c5"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Reading.lean": {
+      "upstream": "d0452dc75de51aa8465b32fae3f081a7b1fa143250d49de33376e1340ca67877",
+      "ported": "d0452dc75de51aa8465b32fae3f081a7b1fa143250d49de33376e1340ca67877"
+    },
+    "TauCeti/Combinatorics/Young/Tableau.lean": {
+      "upstream": "7b97462e374e24e83eee7713c3e4db0c27132b0adc9e4aa836d2a25ae94ee283",
+      "ported": "7b97462e374e24e83eee7713c3e4db0c27132b0adc9e4aa836d2a25ae94ee283"
+    },
+    "TauCeti/Combinatorics/Young/VerticalStrip.lean": {
+      "upstream": "111a0a1a633c22711431b7db3005dd4e114dd15ea05db8c2664031526c9cced9",
+      "ported": "111a0a1a633c22711431b7db3005dd4e114dd15ea05db8c2664031526c9cced9"
+    },
+    "TauCeti/Data/Fin/Basic.lean": {
+      "upstream": "2e1c1c4f885cde269988d8fc2ffb9dadff1fa3856bc9b33b4514d9a0bb34a4fd",
+      "ported": "eaf682ac9a3f4010b44d116d1cac537652d30e8ae70b42116dd49a7d4ebd6075",
+      "patch": "tauceti-patches/TauCeti.Data.Fin.Basic.patch"
+    },
+    "TauCeti/Data/Fin/StrictAnti.lean": {
+      "upstream": "2e57ea248ec7f6bd521df708f13cb6cd8d687fb789cd4bd50ac7d55a5dc39d4c",
+      "ported": "45e119f1aad2c8c4e51672dc3f9b5bf54d59c22a999da51c888795667083abb5",
+      "patch": "tauceti-patches/TauCeti.Data.Fin.StrictAnti.patch"
+    },
+    "TauCeti/Data/Finsupp/Multiset.lean": {
+      "upstream": "7d8defc292ae6f62e475b1595101259f45236ba7b3c7a417edbe162b95769af7",
+      "ported": "7d8defc292ae6f62e475b1595101259f45236ba7b3c7a417edbe162b95769af7"
+    },
+    "TauCeti/Data/Int/Cast/Basic.lean": {
+      "upstream": "eb4c1ec6ea087b9815fc8bbf99405882b1d265d0c8bbf594ddaf5e13777adb92",
+      "ported": "eb4c1ec6ea087b9815fc8bbf99405882b1d265d0c8bbf594ddaf5e13777adb92"
+    },
+    "TauCeti/Data/List/Lex.lean": {
+      "upstream": "29c3241ab71eeb900c2d4d10610a1d6a13367ff6fa05f08bfcc5980690124c9d",
+      "ported": "29c3241ab71eeb900c2d4d10610a1d6a13367ff6fa05f08bfcc5980690124c9d"
+    },
+    "TauCeti/Data/Setoid/Basic.lean": {
+      "upstream": "5dd20d1e7edb5125a7af92363300aba11dfaf865faf2a8d4f70d05355f2e12fa",
+      "ported": "5dd20d1e7edb5125a7af92363300aba11dfaf865faf2a8d4f70d05355f2e12fa"
+    },
+    "TauCeti/Data/Sym/Basic.lean": {
+      "upstream": "192910bfada97af07b76ae8e2e7b7d42c1988a21cd521ba124a6d4db56630606",
+      "ported": "52ab625aa61de197c26a817131d7ef100287a5a0acb53f41019770c9aa44b8de",
+      "patch": "tauceti-patches/TauCeti.Data.Sym.Basic.patch"
+    },
+    "TauCeti/GroupTheory/GroupAction/Closure.lean": {
+      "upstream": "0e1b3f5ad37f14a24fbc4d57b8bcf402a87a046eff893680f8e08c2801fe6b78",
+      "ported": "0e1b3f5ad37f14a24fbc4d57b8bcf402a87a046eff893680f8e08c2801fe6b78"
+    },
+    "TauCeti/GroupTheory/GroupAction/Free.lean": {
+      "upstream": "bb9e0df84aa89b251a23112aeb6d8ffe769eeac5532af3384bc253066d0c8ea6",
+      "ported": "bb9e0df84aa89b251a23112aeb6d8ffe769eeac5532af3384bc253066d0c8ea6"
+    },
+    "TauCeti/GroupTheory/GroupAction/PiTransport.lean": {
+      "upstream": "5486f02a47ab439723945ba2a00553a2c741aaa901dd828e246be9f8b3ea5aad",
+      "ported": "5486f02a47ab439723945ba2a00553a2c741aaa901dd828e246be9f8b3ea5aad"
+    },
+    "TauCeti/GroupTheory/Perm/Basic.lean": {
+      "upstream": "6d1eb95e80febce631fb3b80d4c160f9d15ac3d1d7f2201b10a2ff30f9e02268",
+      "ported": "96d0f0969e610a8dc4df4ae9c093498795799d2f63e85aaa73c72b31d2418863",
+      "patch": "tauceti-patches/TauCeti.GroupTheory.Perm.Basic.patch"
+    },
+    "TauCeti/GroupTheory/Perm/FiberSubgroup.lean": {
+      "upstream": "7399a4c6d7e5d2f884062d89343d7596e875188ce7160ffcb9b2e45f2331689f",
+      "ported": "7399a4c6d7e5d2f884062d89343d7596e875188ce7160ffcb9b2e45f2331689f"
+    },
+    "TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean": {
+      "upstream": "cd63807c0c0e51b2843de5084e0f793eb6ba822ef773fb2b3530aeaa3a7828a2",
+      "ported": "cd63807c0c0e51b2843de5084e0f793eb6ba822ef773fb2b3530aeaa3a7828a2"
+    },
+    "TauCeti/GroupTheory/Perm/Partition.lean": {
+      "upstream": "ff25cb4e5b0032cae39d42d3e623efe1d6a144023b1e42fe759294643e3be915",
+      "ported": "ff25cb4e5b0032cae39d42d3e623efe1d6a144023b1e42fe759294643e3be915"
+    },
+    "TauCeti/GroupTheory/Perm/SignedDomination.lean": {
+      "upstream": "6032b2437140ebd53af51dc61bea2b386a32855b0848669a06a5f31ffa776a6b",
+      "ported": "6032b2437140ebd53af51dc61bea2b386a32855b0848669a06a5f31ffa776a6b"
+    },
+    "TauCeti/GroupTheory/Perm/SumCongr.lean": {
+      "upstream": "09f0864e68f8395331e5d7b9b1b5cdbe790379645494eaa1e5388cc0797acb37",
+      "ported": "09f0864e68f8395331e5d7b9b1b5cdbe790379645494eaa1e5388cc0797acb37"
+    },
+    "TauCeti/GroupTheory/Perm/SwapFactors.lean": {
+      "upstream": "2157edda8d20f4e78f6bcef9f45caef1ba1bd643656f0d5368f7d88fe5382731",
+      "ported": "2157edda8d20f4e78f6bcef9f45caef1ba1bd643656f0d5368f7d88fe5382731"
+    },
+    "TauCeti/GroupTheory/QuotientGroup/Basic.lean": {
+      "upstream": "9db6cb9c07f41766e9f1be59b0f8fe82c99a007ca355880701e16c2e4d4185f3",
+      "ported": "9db6cb9c07f41766e9f1be59b0f8fe82c99a007ca355880701e16c2e4d4185f3"
+    },
+    "TauCeti/LinearAlgebra/BilinearForm/Basic.lean": {
+      "upstream": "f9dc30ce55f3c9ab30336e5596c4a4986aa787b3e47594fd0d7ccdb11ac2d554",
+      "ported": "f9dc30ce55f3c9ab30336e5596c4a4986aa787b3e47594fd0d7ccdb11ac2d554"
+    },
+    "TauCeti/LinearAlgebra/BilinearForm/BasisToDual.lean": {
+      "upstream": "982ab79a1b6e971d93ce93b9428b0efc0b9406bdb7b7abc2f98d64248ff2914e",
+      "ported": "982ab79a1b6e971d93ce93b9428b0efc0b9406bdb7b7abc2f98d64248ff2914e"
+    },
+    "TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean": {
+      "upstream": "65f39cc7aff99bb69873951ddfca3d8949c47588439a5fdcdc2793578cd71d30",
+      "ported": "731f6992bfcfb07787073f078c01e4ed76303e6071c891d1c0badb179592212e",
+      "patch": "tauceti-patches/TauCeti.LinearAlgebra.BilinearMap.Multilinear.patch"
+    },
+    "TauCeti/LinearAlgebra/Determinant/Basic.lean": {
+      "upstream": "893c64601663ce332bf587a7703a5c01dd383560efba3bb8de0878a97cdc671e",
+      "ported": "893c64601663ce332bf587a7703a5c01dd383560efba3bb8de0878a97cdc671e"
+    },
+    "TauCeti/LinearAlgebra/Determinant/Prod.lean": {
+      "upstream": "7776d91cc0a79b3446d6a5916c754b8227c77ddcabdc32ceb10f17863fefcf8c",
+      "ported": "7776d91cc0a79b3446d6a5916c754b8227c77ddcabdc32ceb10f17863fefcf8c"
+    },
+    "TauCeti/LinearAlgebra/Dual/Divisibility.lean": {
+      "upstream": "29298ce6a4901602ff0ef4d4c25e4372d6c266dd34ada4ed49d1e3ac0a7c174d",
+      "ported": "29298ce6a4901602ff0ef4d4c25e4372d6c266dd34ada4ed49d1e3ac0a7c174d"
+    },
+    "TauCeti/LinearAlgebra/End/Aeval.lean": {
+      "upstream": "de84eff138a18c41c05c2190b35a8da00f5a47186a42dd4aec31b85ea91a603d",
+      "ported": "de84eff138a18c41c05c2190b35a8da00f5a47186a42dd4aec31b85ea91a603d"
+    },
+    "TauCeti/LinearAlgebra/End/Basic.lean": {
+      "upstream": "7b85af8dfc369e163529801b2c1b2d5a2ea96712cbb06850689e4fb6da6a9d72",
+      "ported": "0d9e2cfce38c937c5ee73788f77ce334b00f463ec454dfcff5099f7e7b573570",
+      "patch": "tauceti-patches/TauCeti.LinearAlgebra.End.Basic.patch"
+    },
+    "TauCeti/LinearAlgebra/End/Centralizer.lean": {
+      "upstream": "e0ec3dc93896874fbd402d2799636408816892ea430ceb0375c5b1e9071fb115",
+      "ported": "e0ec3dc93896874fbd402d2799636408816892ea430ceb0375c5b1e9071fb115"
+    },
+    "TauCeti/LinearAlgebra/End/FiniteOrder.lean": {
+      "upstream": "8a66357d579efc805d0f4a467a003e86fd57d17759fe747e364457418f201352",
+      "ported": "f70a8e2a3d6595711ad534ce7ff28c5f9db6c5440db72f56b0bc99df09d5daed",
+      "patch": "tauceti-patches/TauCeti.LinearAlgebra.End.FiniteOrder.patch"
+    },
+    "TauCeti/LinearAlgebra/LinearMap/Comp.lean": {
+      "upstream": "ebc728b29d8d2f5b64ffd88fa79d42524597b486344461eafd93f7f00200b3bf",
+      "ported": "ebc728b29d8d2f5b64ffd88fa79d42524597b486344461eafd93f7f00200b3bf"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Block.lean": {
+      "upstream": "186e170595d37205b71951b38607a739637292f4033e47553f124f83647d7af3",
+      "ported": "186e170595d37205b71951b38607a739637292f4033e47553f124f83647d7af3"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Charpoly/Resultant.lean": {
+      "upstream": "02184bf1d1f311e1f045cbebfbc2e7631dd5cf3da064ff1308221505ea5146fa",
+      "ported": "02184bf1d1f311e1f045cbebfbc2e7631dd5cf3da064ff1308221505ea5146fa"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Charpoly/Reverse.lean": {
+      "upstream": "8d2f2665fd9d295569651b94c87a511b92e09a7003d3c39d442d5850e81a2fc7",
+      "ported": "8d2f2665fd9d295569651b94c87a511b92e09a7003d3c39d442d5850e81a2fc7"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Charpoly/Roots.lean": {
+      "upstream": "a2ac9093a8396e86487c1a43168e31d6489f2bd59ca00fe9e1ac315ada9758ef",
+      "ported": "a2ac9093a8396e86487c1a43168e31d6489f2bd59ca00fe9e1ac315ada9758ef"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Cholesky/Unitriangular.lean": {
+      "upstream": "97af8e73197fa6cff71a7b0bd38cc669446a536ba36f5eef53bfc7e042a42246",
+      "ported": "97af8e73197fa6cff71a7b0bd38cc669446a536ba36f5eef53bfc7e042a42246"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Determinant/Basic.lean": {
+      "upstream": "e84d5ad8b9ca1a13e3507ae7e9e8963f9feb2b32483414160df0f24cc1c72132",
+      "ported": "0e029b0a3c0910d6eb0dfa7842f86d053463b32f8e12355ae5c3eaac8c27d74f",
+      "patch": "tauceti-patches/TauCeti.LinearAlgebra.Matrix.Determinant.Basic.patch"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Diagonal.lean": {
+      "upstream": "ead0310b8492fce08dac8ac9f627a90178a44867160ca51c6dd32ee872328b15",
+      "ported": "ead0310b8492fce08dac8ac9f627a90178a44867160ca51c6dd32ee872328b15"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Polynomial.lean": {
+      "upstream": "93208a06100be5390657ab9ff7f81eb7ec7c96fc5c537f97491be34d662042d3",
+      "ported": "93208a06100be5390657ab9ff7f81eb7ec7c96fc5c537f97491be34d662042d3"
+    },
+    "TauCeti/LinearAlgebra/Multilinear/Span.lean": {
+      "upstream": "4103940ecc94f19a6c921161d1ed4e1e6dd41a65c41eece82d6bc9200c1162b8",
+      "ported": "87d501e28adef09c3c9ffb8a27cbf2133b26d470726c4450342cf92a4447f645",
+      "patch": "tauceti-patches/TauCeti.LinearAlgebra.Multilinear.Span.patch"
+    },
+    "TauCeti/LinearAlgebra/QuadraticForm/Basic.lean": {
+      "upstream": "0bcccfe919ed8f058e341bd9ed1eee22ec66ca48c27d9cd6e66d7ae80e7b7586",
+      "ported": "0bcccfe919ed8f058e341bd9ed1eee22ec66ca48c27d9cd6e66d7ae80e7b7586"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Basic.lean": {
+      "upstream": "6feb65d948edad336833b3571134288165f3a1f61e854147fdc1e25f569601e2",
+      "ported": "6feb65d948edad336833b3571134288165f3a1f61e854147fdc1e25f569601e2"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Basis.lean": {
+      "upstream": "1377bf5a167973fb3602ef3cf0c3decb949f7124d44818142b912f61ec7e7c4b",
+      "ported": "1377bf5a167973fb3602ef3cf0c3decb949f7124d44818142b912f61ec7e7c4b"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Hom.lean": {
+      "upstream": "c727d71c6caabf1ec74b256b29fe46bcabfc42c8580ce54b835ddaddf0560389",
+      "ported": "c727d71c6caabf1ec74b256b29fe46bcabfc42c8580ce54b835ddaddf0560389"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Quotient.lean": {
+      "upstream": "9be35988d73f7367c84a6fa1794217accc95727dab3bc839525a2d4e4afae337",
+      "ported": "9be35988d73f7367c84a6fa1794217accc95727dab3bc839525a2d4e4afae337"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Separation.lean": {
+      "upstream": "0b1841421fabd92347938c09eecdacd2bdbb216ba88cccadb31f2e5e8f7af3fa",
+      "ported": "0b1841421fabd92347938c09eecdacd2bdbb216ba88cccadb31f2e5e8f7af3fa"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Submodule.lean": {
+      "upstream": "18617758306fe4a3edeaf1cc4fa9f4fa138353e423f2a4452be58d457298fc79",
+      "ported": "18617758306fe4a3edeaf1cc4fa9f4fa138353e423f2a4452be58d457298fc79"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Tower.lean": {
+      "upstream": "488f39c7755bfc8b683a5a9f7d654b5c7e23efab143a01ddd1288d4f3f67be46",
+      "ported": "488f39c7755bfc8b683a5a9f7d654b5c7e23efab143a01ddd1288d4f3f67be46"
+    },
+    "TauCeti/LinearAlgebra/Trace/Basic.lean": {
+      "upstream": "a1fc17c5f980f6000941185bbf6c679867f8c92f79e3ef2a56d4923845e6b6cd",
+      "ported": "a1fc17c5f980f6000941185bbf6c679867f8c92f79e3ef2a56d4923845e6b6cd"
+    },
+    "TauCeti/LinearAlgebra/Trace/Pi.lean": {
+      "upstream": "28bb68d67994bf36e10189cc80bba453ffcce01e465cda890dde56726f433372",
+      "ported": "28bb68d67994bf36e10189cc80bba453ffcce01e465cda890dde56726f433372"
+    },
+    "TauCeti/LinearAlgebra/Vandermonde.lean": {
+      "upstream": "008d0fd33970f334dab204d7bbb013dc2e2568b471c73c3cacec375c0c39e81f",
+      "ported": "008d0fd33970f334dab204d7bbb013dc2e2568b471c73c3cacec375c0c39e81f"
+    },
+    "TauCeti/Logic/Function/Basic.lean": {
+      "upstream": "183fe0dd451bcbf005dca18154768cf9c9e04db36197ba228a5dc4a4e78bb68e",
+      "ported": "183fe0dd451bcbf005dca18154768cf9c9e04db36197ba228a5dc4a4e78bb68e"
+    },
+    "TauCeti/RepresentationTheory/AsAlgebraHom.lean": {
+      "upstream": "75354e2e2ca9533af0c824159bb46a768e040118b9e4dbe560ab55cb722303dc",
+      "ported": "d63f8b2e716c12f303b862f98df196f60cf085e62d4c83602403c5ec0b590332",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.AsAlgebraHom.patch"
+    },
+    "TauCeti/RepresentationTheory/AsModule.lean": {
+      "upstream": "b2c2849c4d0ed0c07a8958d97b1dc010a27138055aa9db280f7c49ce31752b37",
+      "ported": "b2c2849c4d0ed0c07a8958d97b1dc010a27138055aa9db280f7c49ce31752b37"
+    },
+    "TauCeti/RepresentationTheory/BaseChange.lean": {
+      "upstream": "32ac1502fd0555a428f44f77ac918f2ced16f5ddbd84e3c0883525c7fc4194ea",
+      "ported": "32ac1502fd0555a428f44f77ac918f2ced16f5ddbd84e3c0883525c7fc4194ea"
+    },
+    "TauCeti/RepresentationTheory/Character/Basic.lean": {
+      "upstream": "2562bdc7bb25f8552e7710cef2d27b8cb61970cc24585b16cbd61336c08a28e0",
+      "ported": "2562bdc7bb25f8552e7710cef2d27b8cb61970cc24585b16cbd61336c08a28e0"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/BlockRepresentation.lean": {
+      "upstream": "dd65aebc59844eff702471ed8a8d6afab1b2256e56a2a2b1fa7c9024683f66db",
+      "ported": "dd65aebc59844eff702471ed8a8d6afab1b2256e56a2a2b1fa7c9024683f66db"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/CentralCharacter.lean": {
+      "upstream": "bf820371802f22964e5f94b34947aac277b3169eade198e5058cc73866f8d17a",
+      "ported": "bf820371802f22964e5f94b34947aac277b3169eade198e5058cc73866f8d17a"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassFunction.lean": {
+      "upstream": "e6af03f1fedd007ef5bb5dad17efc177c8bedbf0f15d83deed2c4246f053f779",
+      "ported": "e6af03f1fedd007ef5bb5dad17efc177c8bedbf0f15d83deed2c4246f053f779"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Basic.lean": {
+      "upstream": "15a7c10cd0fdc36c11914cb15ba1e1523a574f2b332c7624ab87011c078ad317",
+      "ported": "15a7c10cd0fdc36c11914cb15ba1e1523a574f2b332c7624ab87011c078ad317"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Basis.lean": {
+      "upstream": "2dc424ce3825c1c46f7bf9e7f2d5426e3f55fa42ccdb9398e89e506153e94a96",
+      "ported": "2dc424ce3825c1c46f7bf9e7f2d5426e3f55fa42ccdb9398e89e506153e94a96"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Eigenrow.lean": {
+      "upstream": "c959fbd982e0b6df7cbbe0a28e4e89be414a2e3de41cca5d961bfb4e2cc791eb",
+      "ported": "c959fbd982e0b6df7cbbe0a28e4e89be414a2e3de41cca5d961bfb4e2cc791eb"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Integral.lean": {
+      "upstream": "3b4a5a771273b30d01e65ad3b159cea9f4753531c6e46dfa6a198db451d1524e",
+      "ported": "3b4a5a771273b30d01e65ad3b159cea9f4753531c6e46dfa6a198db451d1524e"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/MultiplicationMatrix.lean": {
+      "upstream": "2218a07c6649ca3a5028d64269214e11c8cbe23aeec893133017cfa255de5f3f",
+      "ported": "2218a07c6649ca3a5028d64269214e11c8cbe23aeec893133017cfa255de5f3f"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Representation.lean": {
+      "upstream": "91f97fb2e84d361f2a67c4a2de2eee90e45bcb37c3ca6d44d2c0bad7021eba90",
+      "ported": "91f97fb2e84d361f2a67c4a2de2eee90e45bcb37c3ca6d44d2c0bad7021eba90"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/StructureConstants.lean": {
+      "upstream": "73646385e2633936573fda791afb379fec09bf37da1640931704dbc5a146bda6",
+      "ported": "73646385e2633936573fda791afb379fec09bf37da1640931704dbc5a146bda6"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Completeness.lean": {
+      "upstream": "ec7939c790d060d3a5c76a4a684b775c13a5220fd72c9945d7a7fa200fa9cb74",
+      "ported": "061a618e9c5166212d2dc362cc9217bb5d00b1d862374455ddda0f112dc69919",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.CharacterTable.Completeness.patch"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Degree.lean": {
+      "upstream": "8df5da9ab7bb38951b068ea704c6b5e02c2875038be332ceebff1231a7e84b9c",
+      "ported": "ef25847e1333c77920f2339d44d2b1e4c79c561e14fe0f6a6a675c5af6a1f4c9",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.CharacterTable.Degree.patch"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Eigenrow.lean": {
+      "upstream": "2a2bcc2ed689ba6b1f32f38ac9856990df7f42fb0fc30a5fb580e6c52408a44f",
+      "ported": "2a2bcc2ed689ba6b1f32f38ac9856990df7f42fb0fc30a5fb580e6c52408a44f"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Independence.lean": {
+      "upstream": "ba1ce13e9decbf3d4c2307d46889a4a746aeda79ef9ff15fb946387bcae20a29",
+      "ported": "ba1ce13e9decbf3d4c2307d46889a4a746aeda79ef9ff15fb946387bcae20a29"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Pairing.lean": {
+      "upstream": "e89632eb38368a9a66a2763a255a129743bc4c50d31de1d518fd6738e1024940",
+      "ported": "6d66f1a83ce4e3be1c7a61cffdb39a095e178722ac667bd3fd950bd077ebc719",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.CharacterTable.Pairing.patch"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/SimpleModuleCount.lean": {
+      "upstream": "d80d13404d8b39c5077c4b446d30c04891a868ed6bc6a7e1eeaeaeb43c864d93",
+      "ported": "d80d13404d8b39c5077c4b446d30c04891a868ed6bc6a7e1eeaeaeb43c864d93"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Specification.lean": {
+      "upstream": "0fe0329c2a3da1463e0855e23876eeb9fbc874ec34936c0625deaee6dca09756",
+      "ported": "0fe0329c2a3da1463e0855e23876eeb9fbc874ec34936c0625deaee6dca09756"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Table.lean": {
+      "upstream": "0b4bb00e2a9e51f0590117be977737a26a3d81d99286d5cbe751d4e9f0061c60",
+      "ported": "0b4bb00e2a9e51f0590117be977737a26a3d81d99286d5cbe751d4e9f0061c60"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Values.lean": {
+      "upstream": "489cd47b38bd8f09b44a5234127e8b0fd79f0374087ba307ed7eefa4f3433889",
+      "ported": "489cd47b38bd8f09b44a5234127e8b0fd79f0374087ba307ed7eefa4f3433889"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Wedderburn.lean": {
+      "upstream": "d2f58bc7e5be2136b082e190d016899c2b8f1fe366ad7778ef6bc1ed95c939c0",
+      "ported": "1405220e4f8b0f5bba44383834007c10a7c6ebb17905cc71818394d8004140ce",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.CharacterTable.Wedderburn.patch"
+    },
+    "TauCeti/RepresentationTheory/Coinduced.lean": {
+      "upstream": "d0e1b01254e5d911793ef3c5ebc9da600ba7d91cb75515a6eb4808eac844b907",
+      "ported": "d0e1b01254e5d911793ef3c5ebc9da600ba7d91cb75515a6eb4808eac844b907"
+    },
+    "TauCeti/RepresentationTheory/FDRep/Basic.lean": {
+      "upstream": "05a9b3c8e7d8bb2ebde62b93e8ea299cb4013f71a51e0ceef10d88bcd0aa9662",
+      "ported": "af4c8719d9bb1f86c5443361f13731ff7453f00ae50f63758175dbc0d5ab96ce",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.FDRep.Basic.patch"
+    },
+    "TauCeti/RepresentationTheory/FreeOfBasis.lean": {
+      "upstream": "83a9821eb18822075ae8889d14d7347b0e3a606d17ebc4dadb646672d2910c3b",
+      "ported": "83a9821eb18822075ae8889d14d7347b0e3a606d17ebc4dadb646672d2910c3b"
+    },
+    "TauCeti/RepresentationTheory/Induction/Permutation.lean": {
+      "upstream": "b4c75c1b102a0bc6f2687a84555de2afcc96cb799ced2b15f978df204efdc4ef",
+      "ported": "b4c75c1b102a0bc6f2687a84555de2afcc96cb799ced2b15f978df204efdc4ef"
+    },
+    "TauCeti/RepresentationTheory/Induction/Projection.lean": {
+      "upstream": "eefa1700589fcf220dacb04ab09365b2ba3f2e9fa0ca438f5b89d88eca8a5533",
+      "ported": "f3eb4a245e69dfb38a6f62d8b263aefd10821395aa7cad6f214cc2418667f352",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.Induction.Projection.patch"
+    },
+    "TauCeti/RepresentationTheory/Induction/Restriction.lean": {
+      "upstream": "38a8ff9169945a4092f55b3b54ccc93ab991accd0c156eb7e0b69fdbebac4f66",
+      "ported": "38a8ff9169945a4092f55b3b54ccc93ab991accd0c156eb7e0b69fdbebac4f66"
+    },
+    "TauCeti/RepresentationTheory/Induction/Transitivity.lean": {
+      "upstream": "a4b76f0ce1d071e0e0165b35346e70bc381b5868c69ff057e270c8246cf2c664",
+      "ported": "a4b76f0ce1d071e0e0165b35346e70bc381b5868c69ff057e270c8246cf2c664"
+    },
+    "TauCeti/RepresentationTheory/Intertwining.lean": {
+      "upstream": "df507302512029f6437768c1df900e29bb5fd0a6e880fc0a550bce29b6767728",
+      "ported": "df507302512029f6437768c1df900e29bb5fd0a6e880fc0a550bce29b6767728"
+    },
+    "TauCeti/RepresentationTheory/Invariants.lean": {
+      "upstream": "823e643b5b9cb9f101cc5f48afe1aa5d6b2dc8a0ef0f65870ed421511179f1f2",
+      "ported": "37e28ce2766b3ecf9ff3854faebb35afe9f8724b4501ef92d6205741dd0d1fe9",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.Invariants.patch"
+    },
+    "TauCeti/RepresentationTheory/Irreducible.lean": {
+      "upstream": "e59141d139f9f04aeef6ffef488fa35d339778b58b6fcf2fe1e47169355fb90b",
+      "ported": "3c75c1b8e7ec725955525c3f274827f127533101829a2d707c485320b24136a8",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.Irreducible.patch"
+    },
+    "TauCeti/RepresentationTheory/OfModule.lean": {
+      "upstream": "af809c7517add7ff49a970a56e332c953012fc76510a46f7a0d3c64cb55e0933",
+      "ported": "af809c7517add7ff49a970a56e332c953012fc76510a46f7a0d3c64cb55e0933"
+    },
+    "TauCeti/RepresentationTheory/OfMulAction.lean": {
+      "upstream": "89a03021c9d258afa4bd9e3145e1ab9d0031bdaf7bf887266701b4b5df1884fa",
+      "ported": "89a03021c9d258afa4bd9e3145e1ab9d0031bdaf7bf887266701b4b5df1884fa"
+    },
+    "TauCeti/RepresentationTheory/PermutationForm.lean": {
+      "upstream": "f9f8086a06c298dc010bc0dc445040236ee3a215de21791f440fb35f424a85c0",
+      "ported": "f9f8086a06c298dc010bc0dc445040236ee3a215de21791f440fb35f424a85c0"
+    },
+    "TauCeti/RepresentationTheory/PermutationModule.lean": {
+      "upstream": "62807dda3d50c98292c2ec49a480559fccbd9772b6d50385016853a28eda5d52",
+      "ported": "62807dda3d50c98292c2ec49a480559fccbd9772b6d50385016853a28eda5d52"
+    },
+    "TauCeti/RepresentationTheory/QuotSMulTop.lean": {
+      "upstream": "e7135c030381d32e603904b49d73e8cd4c8e2a4b88bb424f0507daa6036a43ac",
+      "ported": "e7135c030381d32e603904b49d73e8cd4c8e2a4b88bb424f0507daa6036a43ac"
+    },
+    "TauCeti/RepresentationTheory/Quotient.lean": {
+      "upstream": "8565695090054fc18e948351fd0ec235d9c19cd46d33c83460e9a3d498ef3e0a",
+      "ported": "8565695090054fc18e948351fd0ec235d9c19cd46d33c83460e9a3d498ef3e0a"
+    },
+    "TauCeti/RepresentationTheory/Rep/ChangeOfGroup.lean": {
+      "upstream": "c49a10e0710bd1966e6010ad0f9a08107f4448d51f87e3706d51b30e5d6cb8aa",
+      "ported": "c49a10e0710bd1966e6010ad0f9a08107f4448d51f87e3706d51b30e5d6cb8aa"
+    },
+    "TauCeti/RepresentationTheory/Rep/OfMulAction.lean": {
+      "upstream": "c3e47bd58722c903538614056c24a2558806b0e796a12b67fafcf7f15fe37302",
+      "ported": "c3e47bd58722c903538614056c24a2558806b0e796a12b67fafcf7f15fe37302"
+    },
+    "TauCeti/RepresentationTheory/Rep/Subrepresentation.lean": {
+      "upstream": "8b05e9e601ecae68272336d596118ea0dd4ad70fd7eae4703ea5b7a02787e4f5",
+      "ported": "8b05e9e601ecae68272336d596118ea0dd4ad70fd7eae4703ea5b7a02787e4f5"
+    },
+    "TauCeti/RepresentationTheory/RestrictScalars.lean": {
+      "upstream": "b63523ef279606ad35057ca84b13095cf28b1fcf5f6b2e9d7f8aca1b05f24f70",
+      "ported": "b63523ef279606ad35057ca84b13095cf28b1fcf5f6b2e9d7f8aca1b05f24f70"
+    },
+    "TauCeti/RepresentationTheory/Simple/Basic.lean": {
+      "upstream": "9937d221a1f4713222a2757ef1a4ee7b204c6db37461e22167bfa9be899d36de",
+      "ported": "9937d221a1f4713222a2757ef1a4ee7b204c6db37461e22167bfa9be899d36de"
+    },
+    "TauCeti/RepresentationTheory/Simple/FDRepClasses.lean": {
+      "upstream": "1b5e3d656b83a4b4a996803dd02e12b084ef98a70e047669628babb339abb5b0",
+      "ported": "1b5e3d656b83a4b4a996803dd02e12b084ef98a70e047669628babb339abb5b0"
+    },
+    "TauCeti/RepresentationTheory/SubgroupCharSum.lean": {
+      "upstream": "65b69b7f239eb22f2ddf6857f12b6897f4e0039903737aefab2c75949ccee8ca",
+      "ported": "65b69b7f239eb22f2ddf6857f12b6897f4e0039903737aefab2c75949ccee8ca"
+    },
+    "TauCeti/RepresentationTheory/Subrepresentation.lean": {
+      "upstream": "49b39488f4520bc506e8f8c234ba13e801d89af0b84f4c1ef3450cb5b5398fe6",
+      "ported": "49b39488f4520bc506e8f8c234ba13e801d89af0b84f4c1ef3450cb5b5398fe6"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/ClassSize.lean": {
+      "upstream": "22c05486f2e2b959f5b24b21d89772f312bd75ac2fc89b4867a6aa5b8f8c2f92",
+      "ported": "22c05486f2e2b959f5b24b21d89772f312bd75ac2fc89b4867a6aa5b8f8c2f92"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Dominance.lean": {
+      "upstream": "735b92ee237cdbbaac969e39e7abc900940c44d9136773dcb19a6c92e365158e",
+      "ported": "735b92ee237cdbbaac969e39e7abc900940c44d9136773dcb19a6c92e365158e"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Factorization.lean": {
+      "upstream": "7aa65535cf91098ef68f87712b173cf7acb69895371939218c457a38102ad648",
+      "ported": "7aa65535cf91098ef68f87712b173cf7acb69895371939218c457a38102ad648"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/FrobeniusCharacteristic.lean": {
+      "upstream": "c3b19435f32941ac5b39dfae305cae23485c666358e1600fbfeacc0a35ec7a10",
+      "ported": "c3b19435f32941ac5b39dfae305cae23485c666358e1600fbfeacc0a35ec7a10"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Partitions.lean": {
+      "upstream": "0b1436e13622bdea17148109f56d13192ab205408a3c3fed94d3329b97065dae",
+      "ported": "0b1436e13622bdea17148109f56d13192ab205408a3c3fed94d3329b97065dae"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/Basic.lean": {
+      "upstream": "5da9ca80c2d1c3b15439e22082df32bfb71359e9dcb386f1e13d90694e3428f0",
+      "ported": "5da9ca80c2d1c3b15439e22082df32bfb71359e9dcb386f1e13d90694e3428f0"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/Form.lean": {
+      "upstream": "daa040a690172942d4af1dbc2025b833f3621585831a0ea2fcd91f8c3c2d0e24",
+      "ported": "daa040a690172942d4af1dbc2025b833f3621585831a0ea2fcd91f8c3c2d0e24"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/Multiplicity.lean": {
+      "upstream": "cafdb48a5a1197549cc6282db4aaef5c33c5a61d8b6eed7419f00da9d1ae36b8",
+      "ported": "cafdb48a5a1197549cc6282db4aaef5c33c5a61d8b6eed7419f00da9d1ae36b8"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/PowerSum.lean": {
+      "upstream": "fa33845944b8ef14acd59ea081259ce53d2dc9ea40e5c0824217ac53d7ce19ef",
+      "ported": "fa33845944b8ef14acd59ea081259ce53d2dc9ea40e5c0824217ac53d7ce19ef"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/YoungRule.lean": {
+      "upstream": "f6b546d2677e071bab463dcf7c5683705f59e0d275321b59d20fe83e69ef915e",
+      "ported": "f6b546d2677e071bab463dcf7c5683705f59e0d275321b59d20fe83e69ef915e"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Relabel.lean": {
+      "upstream": "1ff5098e77273623745a874c65becbf01c340f4c5e920bf9dd528dc3eafb3a56",
+      "ported": "1ff5098e77273623745a874c65becbf01c340f4c5e920bf9dd528dc3eafb3a56"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/RowColumnSubgroup.lean": {
+      "upstream": "bbc1101298b00b09a7d69253f9714ade9363079f9f95431915a0f2332cf41722",
+      "ported": "bbc1101298b00b09a7d69253f9714ade9363079f9f95431915a0f2332cf41722"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/SignCharacter.lean": {
+      "upstream": "7dd59254970eaaa4ca7c8f77b9ed6203cd5d8fa02f5224bfde835656d0885385",
+      "ported": "7dd59254970eaaa4ca7c8f77b9ed6203cd5d8fa02f5224bfde835656d0885385"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/AbsoluteIrreducibility.lean": {
+      "upstream": "dc3a01a0aba70068d95063854b54ea08f5afafb04d858e204c53eb0cae6bd958",
+      "ported": "dc3a01a0aba70068d95063854b54ea08f5afafb04d858e204c53eb0cae6bd958"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Basis.lean": {
+      "upstream": "10757ca3504cd3104ce526477df61f8d9f340b203bae9d108ce1e4a34c022e14",
+      "ported": "10757ca3504cd3104ce526477df61f8d9f340b203bae9d108ce1e4a34c022e14"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean": {
+      "upstream": "d0918c0d9338768be60ad14ceaea4a5a35aedc69899873dff26c8c69c6f87198",
+      "ported": "d0918c0d9338768be60ad14ceaea4a5a35aedc69899873dff26c8c69c6f87198"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Completeness.lean": {
+      "upstream": "343e63eccb48553e063d57e496fab1a58ee60e43227daa200c5b7ec387032ff8",
+      "ported": "343e63eccb48553e063d57e496fab1a58ee60e43227daa200c5b7ec387032ff8"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean": {
+      "upstream": "bcab5ff53fb630df46da3565c3a78991be0fe30d2f97bb7c48a5141750a2e9bf",
+      "ported": "bcab5ff53fb630df46da3565c3a78991be0fe30d2f97bb7c48a5141750a2e9bf"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Distinctness.lean": {
+      "upstream": "ac59091f7599defb0086cb4b2266133110e79a4b0073f7dbf084b115459d964c",
+      "ported": "ac59091f7599defb0086cb4b2266133110e79a4b0073f7dbf084b115459d964c"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Dominance.lean": {
+      "upstream": "4ceb2c152319c5eab4a398f36af34a191e6b7e6b3bad49f601859f2ec73fe7e2",
+      "ported": "4ceb2c152319c5eab4a398f36af34a191e6b7e6b3bad49f601859f2ec73fe7e2"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Garnir.lean": {
+      "upstream": "f588210092e8c0156a3fa60c879bcc47c7c2b9935eefe586a2ec4d0b3f7c778c",
+      "ported": "f588210092e8c0156a3fa60c879bcc47c7c2b9935eefe586a2ec4d0b3f7c778c"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/HookLength.lean": {
+      "upstream": "6c91c24b4203e45cd1339c58d4eaf149dfe60152c5a56c9bd91268b8a619d1dd",
+      "ported": "6c91c24b4203e45cd1339c58d4eaf149dfe60152c5a56c9bd91268b8a619d1dd"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Ideal/Basic.lean": {
+      "upstream": "fdbc80e809c18c59bb156a9cb9f3b6692d530d40a26be7ae1c1243d80ef9f276",
+      "ported": "fdbc80e809c18c59bb156a9cb9f3b6692d530d40a26be7ae1c1243d80ef9f276"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Module.lean": {
+      "upstream": "955920766700eade12f000a8084865b2680ad1ca0f67f941af11576ba6c72aff",
+      "ported": "1168fc3c235a685f91d7e2c2ad02ecf51a5bdd052e182b54bb615cb066b314fe",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.Symmetric.Specht.Module.patch"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/MurnaghanNakayama.lean": {
+      "upstream": "62e39c1898acbf3484ebc439fdd6b999c2633ef9111c9081d55005c8534b16ad",
+      "ported": "62e39c1898acbf3484ebc439fdd6b999c2633ef9111c9081d55005c8534b16ad"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Orthogonality.lean": {
+      "upstream": "23032cc61ab72a6def4a996bca77d4e1bc0e3c6f4d05641c711ac7edf4ae0657",
+      "ported": "23032cc61ab72a6def4a996bca77d4e1bc0e3c6f4d05641c711ac7edf4ae0657"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/StandardBasis.lean": {
+      "upstream": "8d5067de2d7f9751313adee7c8a308d8383358734e734ddfd8bf5cbd525194bb",
+      "ported": "8d5067de2d7f9751313adee7c8a308d8383358734e734ddfd8bf5cbd525194bb"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Straightening.lean": {
+      "upstream": "ae260b0b9802988ba936c3399be040e8bf659a977663b5bd13ee5cdf94dc78fb",
+      "ported": "ae260b0b9802988ba936c3399be040e8bf659a977663b5bd13ee5cdf94dc78fb"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/SubmoduleTheorem.lean": {
+      "upstream": "9589efd4dc0539d069e97f646a5746c14945da88ee01f6598739dba802641b39",
+      "ported": "930feb123edb29d17f3b465102668efb4413c3b22ff46260b8a2a9141948f802",
+      "patch": "tauceti-patches/TauCeti.RepresentationTheory.Symmetric.Specht.SubmoduleTheorem.patch"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Symmetrizer.lean": {
+      "upstream": "129be9ee364702be1bd544e2647cd7af72557c7db166317cbbc4ace81ef94b65",
+      "ported": "129be9ee364702be1bd544e2647cd7af72557c7db166317cbbc4ace81ef94b65"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/TableauSubgroupConjugacy.lean": {
+      "upstream": "bcaa561b345d1bc9afd1d034a6cfba5a3d9dc90d538d97ed8fcfcb0cd246a0f2",
+      "ported": "bcaa561b345d1bc9afd1d034a6cfba5a3d9dc90d538d97ed8fcfcb0cd246a0f2"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Vanishing.lean": {
+      "upstream": "ac711dff6265c7e93dbafe4e9eee4b3ce84049e5e500a9353f4fc9e46aea47b6",
+      "ported": "ac711dff6265c7e93dbafe4e9eee4b3ce84049e5e500a9353f4fc9e46aea47b6"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/YoungSubgroup.lean": {
+      "upstream": "4bb383c9b0b64323cdf69fbf6fe1b2703ddf134a75dbd1d751df3667b7cdcf4f",
+      "ported": "4bb383c9b0b64323cdf69fbf6fe1b2703ddf134a75dbd1d751df3667b7cdcf4f"
+    },
+    "TauCeti/RingTheory/IntegralClosure/Rat.lean": {
+      "upstream": "d7a28e65f84d5dba365748955f39c92a0d4b0ebf91219850e10a1ddec63ab94d",
+      "ported": "d7a28e65f84d5dba365748955f39c92a0d4b0ebf91219850e10a1ddec63ab94d"
+    },
+    "TauCeti/RingTheory/KrullSchmidt/Indecomposable.lean": {
+      "upstream": "7d131e7daf1b8d6ad33d0d54720a303fd64e0e70b4108586a03adee9278e3024",
+      "ported": "7d131e7daf1b8d6ad33d0d54720a303fd64e0e70b4108586a03adee9278e3024"
+    },
+    "TauCeti/RingTheory/LocalRing/Basic.lean": {
+      "upstream": "f435dc44d1b34e4c38a36590ecae616dd8864fb56f31cbcdc67a91a7275729c7",
+      "ported": "f435dc44d1b34e4c38a36590ecae616dd8864fb56f31cbcdc67a91a7275729c7"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Homogeneous.lean": {
+      "upstream": "04238b21216f18daa645ebb0f884214f6444e4b3c36830b52443781f69210d5b",
+      "ported": "203c3e628f1144c2469e32da2843fd256acf05b74a85c67485411337601b7f4d",
+      "patch": "tauceti-patches/TauCeti.RingTheory.MvPolynomial.Homogeneous.patch"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Initial/Weight.lean": {
+      "upstream": "ac9d3d196422c72fc1bc4cc5d6985f6732b3caab78602991865c559c17d53743",
+      "ported": "ac9d3d196422c72fc1bc4cc5d6985f6732b3caab78602991865c559c17d53743"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Rescale.lean": {
+      "upstream": "85bea9b2f4f6e4c757d1c45ea7dcf08aaca912bdcf05dd70854d1669672cf420",
+      "ported": "85bea9b2f4f6e4c757d1c45ea7dcf08aaca912bdcf05dd70854d1669672cf420"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean": {
+      "upstream": "f6c86f429f751bdd1cb51c61d9025972db30f67690c5ca66a6b04b9958249885",
+      "ported": "f6c86f429f751bdd1cb51c61d9025972db30f67690c5ca66a6b04b9958249885"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Complete/Basic.lean": {
+      "upstream": "dcaddad40c187ec2e3f1b66a0c4b27aa65fa2e679b41f57a416db3d467f25edd",
+      "ported": "dcaddad40c187ec2e3f1b66a0c4b27aa65fa2e679b41f57a416db3d467f25edd"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Homogeneous.lean": {
+      "upstream": "4e704faf495cc28fba49e670dae46848494cf7b49cee3f612d5f97645b14bbd2",
+      "ported": "4e704faf495cc28fba49e670dae46848494cf7b49cee3f612d5f97645b14bbd2"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/PowerSum/Basic.lean": {
+      "upstream": "6107ec61006a2e1b6f9902539e776d62df6bb5dec27dd81fc8d6560b4ed3b027",
+      "ported": "6107ec61006a2e1b6f9902539e776d62df6bb5dec27dd81fc8d6560b4ed3b027"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basic.lean": {
+      "upstream": "9380a4b4fe9958a8640f89a642234dd1293965519bff697bcdd326fc67dbbbdd",
+      "ported": "9380a4b4fe9958a8640f89a642234dd1293965519bff697bcdd326fc67dbbbdd"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basis.lean": {
+      "upstream": "28a86f361a6913a4988e1210f3adc073b667794b40f9734987646b1f9c484814",
+      "ported": "28a86f361a6913a4988e1210f3adc073b667794b40f9734987646b1f9c484814"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean": {
+      "upstream": "c3f67047f1a0ba4154db1ea8fc59662da85900d5f685d41bc4d9cd02c57bdcd5",
+      "ported": "c3f67047f1a0ba4154db1ea8fc59662da85900d5f685d41bc4d9cd02c57bdcd5"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Branching.lean": {
+      "upstream": "9278467f3e5b2ebfa51a817f301b9c7f4305b9174f64b0da8bb52414656d5a25",
+      "ported": "9278467f3e5b2ebfa51a817f301b9c7f4305b9174f64b0da8bb52414656d5a25"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/HallInner.lean": {
+      "upstream": "0624b523368ac37484558d9d558c1be84c206bfd90ac2036c0799159e42f33aa",
+      "ported": "0624b523368ac37484558d9d558c1be84c206bfd90ac2036c0799159e42f33aa"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/HsymmPart.lean": {
+      "upstream": "e87c506f6f61124c230d35807c4ecece1c85fc3475034545fd52469b746ac866",
+      "ported": "e87c506f6f61124c230d35807c4ecece1c85fc3475034545fd52469b746ac866"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Monomial.lean": {
+      "upstream": "e46908fb83e5554a653fb21b1de338226364e3e19ef74a91a7c8e1b60a0717c2",
+      "ported": "e46908fb83e5554a653fb21b1de338226364e3e19ef74a91a7c8e1b60a0717c2"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/MurnaghanNakayama.lean": {
+      "upstream": "d0a00df9eb10ddbb1c3b6bf7ff013d3766175a67e86c702651e49eb647d395a7",
+      "ported": "d0a00df9eb10ddbb1c3b6bf7ff013d3766175a67e86c702651e49eb647d395a7"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Pieri.lean": {
+      "upstream": "768b4803bde8db5fe7a376a91f893dc6d0ab1347370200aa91c17217d0adb802",
+      "ported": "768b4803bde8db5fe7a376a91f893dc6d0ab1347370200aa91c17217d0adb802"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Symmetric.lean": {
+      "upstream": "f9844ee881f889469652312e352a695fb307287aac9faaf7bdb993795b99dd23",
+      "ported": "f9844ee881f889469652312e352a695fb307287aac9faaf7bdb993795b99dd23"
+    },
+    "TauCeti/RingTheory/MvPolynomial/WeightedHomogeneous.lean": {
+      "upstream": "d1a11de99c6bedb7a7a6a76b70676ba4c4daf1d7a74f0da091126fd96b977f16",
+      "ported": "d1a11de99c6bedb7a7a6a76b70676ba4c4daf1d7a74f0da091126fd96b977f16"
+    },
+    "TauCeti/RingTheory/Polynomial/Pochhammer.lean": {
+      "upstream": "7d5046560becd7937b700978b6e3898df28126461443464f3313556a75e20e6b",
+      "ported": "7d5046560becd7937b700978b6e3898df28126461443464f3313556a75e20e6b"
+    },
+    "TauCeti/RingTheory/Polynomial/Resultant/Basic.lean": {
+      "upstream": "0546cf9bbfd83a968e7e5490e491f197f3fcd390ac3eef5544e7190c6e16b5e2",
+      "ported": "6bf423181dd430e38b7845ee9139b85076dabadb3fc34785d98ac31ba56ac3da",
+      "patch": "tauceti-patches/TauCeti.RingTheory.Polynomial.Resultant.Basic.patch"
+    },
+    "TauCeti/RingTheory/PowerBasis.lean": {
+      "upstream": "20ee972e4fa3c400cab14807aa953682fbf41af4626151dec332f01fa150acef",
+      "ported": "20ee972e4fa3c400cab14807aa953682fbf41af4626151dec332f01fa150acef"
+    },
+    "TauCeti/RingTheory/RootsOfUnity/Adjoin.lean": {
+      "upstream": "8469da0c105dbafe4c986298d858f11df92b16761ae03e2ca1e5adbcdeb407f6",
+      "ported": "8469da0c105dbafe4c986298d858f11df92b16761ae03e2ca1e5adbcdeb407f6"
+    },
+    "TauCeti/RingTheory/RootsOfUnity/Basic.lean": {
+      "upstream": "4bdadcd74a827b0f38bd0b5c05a18703f67e0b6adc6de9733e2b28d52833be64",
+      "ported": "4bdadcd74a827b0f38bd0b5c05a18703f67e0b6adc6de9733e2b28d52833be64"
+    },
+    "TauCeti/RingTheory/Semisimple/CenterDimension.lean": {
+      "upstream": "a2dc5ac8f907ba544baca98522371f52844bceff95af6e751bbc2f6fdb23b390",
+      "ported": "a2dc5ac8f907ba544baca98522371f52844bceff95af6e751bbc2f6fdb23b390"
+    },
+    "TauCeti/RingTheory/Semisimple/CentralCharacter.lean": {
+      "upstream": "290fb1c30a9be75343027e359f188a6c70cdd1512378200b11eab31487b42983",
+      "ported": "290fb1c30a9be75343027e359f188a6c70cdd1512378200b11eab31487b42983"
+    },
+    "TauCeti/RingTheory/Semisimple/DoubleCentralizer.lean": {
+      "upstream": "33a833d9a15a9a8e773130dc7f9962ec295959078f46d1428e21c3e799689d52",
+      "ported": "0fd4ba1ede4917d2c2795ebd3bbbce6aeadd201e9997deec78cd0aba3006beec",
+      "patch": "tauceti-patches/TauCeti.RingTheory.Semisimple.DoubleCentralizer.patch"
+    },
+    "TauCeti/RingTheory/Semisimple/RegularIsotypicComponent.lean": {
+      "upstream": "daac95473e81831b296ab3c119e9d2bdff9021632d74932e61bfc5cd5d343f52",
+      "ported": "daac95473e81831b296ab3c119e9d2bdff9021632d74932e61bfc5cd5d343f52"
+    },
+    "TauCeti/RingTheory/Semisimple/Schur.lean": {
+      "upstream": "d950e23a7ce0ce3db3f04ae48d2605055f8aeeb601d9d105a620dd55017d5845",
+      "ported": "d950e23a7ce0ce3db3f04ae48d2605055f8aeeb601d9d105a620dd55017d5845"
+    },
+    "TauCeti/RingTheory/SimpleModule/Basic.lean": {
+      "upstream": "2b3c329bdca5df9eafd2ba342262533213b11700299cb59dfbcea9e959705283",
+      "ported": "2b3c329bdca5df9eafd2ba342262533213b11700299cb59dfbcea9e959705283"
+    },
+    "TauCeti/SetTheory/Cardinal/Finite.lean": {
+      "upstream": "084bb974c7be97eb837c19ab9b3353d779d1f89a8a404a5f31f27518fb44480f",
+      "ported": "084bb974c7be97eb837c19ab9b3353d779d1f89a8a404a5f31f27518fb44480f"
+    }
+  }
+}

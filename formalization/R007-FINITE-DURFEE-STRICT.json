@@ -1,0 +1,300 @@
+{
+  "claim": "Actual finite graphical-partition/Durfee and fixed-size multiplicity results only. The positive-constant persistence asymptotics are unproved by this packet.",
+  "checker": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "modules": [
+    {
+      "module": "KiwiLean/R007/Durfee",
+      "source_sha256": "36076bb21dfa3d37fc48787eb2c255527c75db2bc09b5160df8f71fc0f2cf196",
+      "object_sha256": "e6c004fea4ee06f12c5849508cb07822a2d2e513d61371b282074cb93e7351c5",
+      "log_sha256": "9a38865239dfb9070d39909dee82ea2b68c50e00a26c31bb28de95557cf365ec",
+      "audit": "'KiwiLean.R007.diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.below_or_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.side_of_partition_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.strip_mem' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DurfeeAssembly",
+      "source_sha256": "3c1dd8b6a9930ae8831d28e8e0dbe239d9bb75a1d14dcce12e3107b185f72668",
+      "object_sha256": "0986b4a1218f8f6856246a4721b52852552cba92d5960f61a9f3f9be18b9bc84",
+      "log_sha256": "01f1028cb9e407bb185e626e3a8c29f4e55e0f0ec6d4e0ad12fb11e76541a179",
+      "audit": "'KiwiLean.R007.glue_as_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.strip_glue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.glue_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.side_glue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DurfeeEquiv",
+      "source_sha256": "91e3f6826da284fc52827af114cd80d71e7fb64f28b2210a3ae374078cc1688c",
+      "object_sha256": "186e325df19bd4cca539f103d3b341bcfb6c82a65f62618a7d572b3b5fbb640e",
+      "log_sha256": "7f322b25411604457c455c98df2d2192285be4a4a60d5a4b298181a3b0b0c9b4",
+      "audit": "'KiwiLean.R007.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.fixedSideEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DurfeeArea",
+      "source_sha256": "8f38f0fac10c06fab367f9af253f9d479c8c7693f8062e68089df2f4a79681e6",
+      "object_sha256": "d4fa3752f3347e59d1161827f17dbcc12b99379042803da38d3bc09f464776ec",
+      "log_sha256": "81cda3cf55f154ff2551f218dc0dd4fdec024c7b217cfc5909808bf96a92fb37",
+      "audit": "'KiwiLean.R007.glue_card' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/Histogram",
+      "source_sha256": "adcfe47dea342296f6c3a9ede4299f50a2eaf6d1719c9a694d211c160e4e8c38",
+      "object_sha256": "ac81fc81cd5878b74ae4d07c520223c62426716fd03889fd4c236e78cf3d4b52",
+      "log_sha256": "bee732c05bb0377309721b7ab3738ceea24f0a8ae2601ff2a6e224e299018818",
+      "audit": "'KiwiLean.R007.histogram_bag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.bag_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.bag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ColumnParts",
+      "source_sha256": "2e579c7a6383bfa55a5dec9e00ab01817ce694e0322d6050ffa32df97b99cf21",
+      "object_sha256": "c1818e891e034d12cc6df3f56080105cf98ae5a24f510f8ccc2d40455ba5529b",
+      "log_sha256": "df3fe3560b3e9f1a3064a236841442026df45a14168054bad97e6f9a8f769a56",
+      "audit": "'KiwiLean.R007.columnParts_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.shape_heights' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.columnParts_injective' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ThinArrays",
+      "source_sha256": "dc3a87e5a2720983f2782e21b6ff0eeee25215c6c593556a394464f5ddc9476d",
+      "object_sha256": "6efd5beadf964df57765a7216b4a414adcf2acaf1df1e28db6d235b2c504ac09",
+      "log_sha256": "53753a504c45e33e562569dbc71dcca8ab015772101af91bebb19c8fc1d2e848",
+      "audit": "'KiwiLean.R007.thinArrayEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.arrayShape_card' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/FixedSizeArrays",
+      "source_sha256": "4a9c0d2dec09479e83b93b25f44bd405a37a2bb9fdd850cd6316831875d5adc7",
+      "object_sha256": "beb2b24b193b641258c14e478f6b0d2fe633d6c00b4473453ac24ecd9710bb58",
+      "log_sha256": "3d3d5959e2ac6f92a2161a5712c4c41ceafc4d82fe80e63af9e0c077f4e72d30",
+      "audit": "'KiwiLean.R007.sizedSideArrays' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.partitionArrays' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/GeometricArrays",
+      "source_sha256": "3903ccd9b6ce66f9df4042f5fe8de276eea053a843f32f4c299ba5004a529e64",
+      "object_sha256": "fbc6d28c1d7468b765b196b74395ad464e9efc9f1125a2ca525625a4cbeb1630",
+      "log_sha256": "6c3bb9de356ff426ec7b61416e84dee3a2a4969544e2e1ec775a1407bbb2e823",
+      "audit": "'KiwiLean.R007.scalarAtom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.wingLaw_atom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.pairLaw_atom' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/CellSums",
+      "source_sha256": "2fb601d97b16609c4f20669b3d7a7ece3f81003b40ac2c3031adf6c4d3b54935",
+      "object_sha256": "e161f72612fa1c55870834916c4f35d5e622241847302b2f28b18100b883223b",
+      "log_sha256": "85de9164662d7bd48cd8750b30a6cdce9fee16b0d6467af20b85d3aedd9f114a",
+      "audit": "'KiwiLean.R007.rowPrefix_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.colPrefix_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.prefix_dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.prefix_dual_contact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PartitionDominance",
+      "source_sha256": "e821c3e38884042991edff06339bd7ef8e2588d9bf19b58940500fa82b819a41",
+      "object_sha256": "9d450b1fa381cbf71c49ea53e3cf100fdedc5d257ba4cdbd6663b6db825432f4",
+      "log_sha256": "e21676914fb3aabcbec0e5d542edd9b8a373ea884d1986b9e9de22cb56195d9f",
+      "audit": "'KiwiLean.R007.dominates_dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.dominates_at_durfee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.partition_dominance_rows_cols' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/FiberMeasure",
+      "source_sha256": "b437c4db8c4bf509830a476efd136ae9105b56862f5142bc7c9ce4534fc48f01",
+      "object_sha256": "acf9769f4597d64ecbd56e8ed10e45a10b977bbc8dde1fa4b893363ec8f679d5",
+      "log_sha256": "5f1989b0554cea96084984549c2454ccd412949da335a36584797f014a40db59",
+      "audit": "'KiwiLean.R007.cond_constant_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/BoltzmannFibers",
+      "source_sha256": "8e0a25778cfc24b26be12b204ced8066b3b65a2eb87605750327f5c8b097467b",
+      "object_sha256": "84490ba0d11469533a3ebe8460138932094cbdd1091b5a46bb9f5a3476ced367",
+      "log_sha256": "530b7409452a1425ad7f6fce74d82539a00d591e71d1d0825bbc0a8c2ac6d56a",
+      "audit": "'KiwiLean.R007.sizeFiber_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.conditioned_wings' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ArrayCuts",
+      "source_sha256": "bfc36eb6b2a4c7c35ef2eb1f247878ea9cd2bde81feb3e8612c4b59565a7def1",
+      "object_sha256": "6c1c9d424e1deda17c1cb3cf69cdf2a814269963c8ca324bdb460421a015f086",
+      "log_sha256": "e24c0d2a9f184822daab84442c6f05522a1ebc7a025ef0ede4553f53e57beb58",
+      "audit": "'KiwiLean.R007.cut_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.array_prefix_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.array_prefix_columns' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PartitionShapes",
+      "source_sha256": "f5038a24478e52f05b7fd08f3b9abdc32934d3efb8e49d23530b6ee9f3344175",
+      "object_sha256": "8ece8bf16a42e9d674b56983bdceb914e34cc67ca39da0615d3fe404a28e62e2",
+      "log_sha256": "7209acbad90c755594d0d4902815dd8d97954eb6f20ecd421d862ca78f396fbc",
+      "audit": "'KiwiLean.R007.codesAtSize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.finite_atArea' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideWeights",
+      "source_sha256": "c6554b3a0f560923681fe3fa9f6a6af7c8212cb39b7e8e6d20c013ea897e157c",
+      "object_sha256": "5c475b1baff67b9f0f0e2ceb3f4450fe47905ed294d2c8621b9eb31a0327c5f7",
+      "log_sha256": "e228c48a92fdf96b67e140aad2b7b8f9128465c2b7ec140c56244153bb5364b6",
+      "audit": "'KiwiLean.R007.sideWeight_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.sideWeight_summable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.normalizer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/GeometricSide",
+      "source_sha256": "fbc198533aad9d63ffaab144569478f44e1e18f3b2581ed7032d7c09d43f8b90",
+      "object_sha256": "e2b69987d7193c6cc3f77b580aeda8a277db5c794745bb3a429495c7de5708ee",
+      "log_sha256": "9cd2737216af8d78aea371a2c237a34355543c6813895aa8fc83da99f6cdc3eb",
+      "audit": "'KiwiLean.R007.boltz_side' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.boltz_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.boltz_conditioned_size' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/HistogramLaws",
+      "source_sha256": "4fd4dee1ed954dcbadc8e31b0f1fd68fa333d6dd0c4e523c059340d64289f391",
+      "object_sha256": "b7b0450bcdca0bad7fd4a982ac7f7099696c6aa23de110922d167103a0c6e616",
+      "log_sha256": "aebbe0f486017487648ef7a8206f328ca6e96255f004b4531dea985a0e6ad31f",
+      "audit": "'KiwiLean.R007.wing_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.wings_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.wing_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.geometric_exp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DurfeeDominance",
+      "source_sha256": "864541bc14709f2524cb85ec62f813b885396ae6831189226e63fe2bb46a2189",
+      "object_sha256": "b4802909358e9fa9ff0bad041cb5a5eb3dbc23b8cb7b800ded10323610d7fae1",
+      "log_sha256": "c0128e7222e8df88e1ba017da870e94fd48069767b7b7878b3ef26b949b90a30",
+      "audit": "'KiwiLean.R007.pair_array_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.conjugate_array_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphic_cuts_in_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideConditioned",
+      "source_sha256": "4d5fcd0410f09fa3bef1f8c83cd4d6a8316a39c3cb4afd80d1e65e7fdd90942d",
+      "object_sha256": "5dabca88375d7cfeb25762bae44cb4b3bcdc9842dc35fd4930781f5914a921d4",
+      "log_sha256": "cfa3a84dc6f7cf6780618e9e35ab0eb28f5ea2286e66cbec3a066d45ed3142ff",
+      "audit": "'KiwiLean.R007.boltz_conditioned_side' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/NeighborSwitch",
+      "source_sha256": "aca0412ec48c704f7d384dfe90d6f4a7b05cc4d7f8aaae1a5c5e35c7c26df209",
+      "object_sha256": "880e730b27f3687bd0189ffca14245b6cc1aaa11a16d626ec30e89e2c7f8a8a3",
+      "log_sha256": "8ba6ee231c9d57673cad1930fa00871a933cbbc85b30417c93db312d36972886",
+      "audit": "'KiwiLean.R007.high_has_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.unit_degree_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PrefixTransfers",
+      "source_sha256": "ab53ab1ac51b21da55806e595d791b5707acd410d4debe43a581d24391c54ace",
+      "object_sha256": "b5b3d7fb3f6f9a0a09c8eb6b664e76bca32975c474f14a3ad47123ff5393b2f8",
+      "log_sha256": "8541abeea0fb15988eebb997fd76a7c1c21a21535f21508075cdd69c0316e5e4",
+      "audit": "'KiwiLean.R007.prefix_move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.deficit_move' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.raise_before_first_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DegreeDeficit",
+      "source_sha256": "5f3217130b37fadef7a9269ff5b0f062e7038265861fcc8124603455718d4b81",
+      "object_sha256": "6b224ef4f2acf8ed8d07986a7c12841b063692d0783aa20fe0a541b8642738b5",
+      "log_sha256": "37d8a910d9f4893b29d03bdcb13b8c1d0eec911caabc32b1a21655be1f352c2e",
+      "audit": "'KiwiLean.R007.reached_by_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/FrobeniusCells",
+      "source_sha256": "1ad76d9087ab809518a4f2d603111ba0916f2f67b25f0ab9999b17e95ad0fe05",
+      "object_sha256": "302f81fb08539d80362a2457e321841e3f38fbd84d4ee72e3f1ff3b7fe5ce388",
+      "log_sha256": "8ccdba2250e649798a623d2f795d513999421c06d38c0df3d786c6fe929ae145",
+      "audit": "'KiwiLean.R007.frobenius_area' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphic_iff_hook_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/StrictMiddle",
+      "source_sha256": "a95a2f57d8dace74ee585b01f9727ad13357e54cbcac577fec1d306bdb3cc10c",
+      "object_sha256": "6dd61f0205b7d0ffe0ebc64c0c6bb5968f7e25a6ba83bccf08151ceb636c7c76",
+      "log_sha256": "5f3dfc29e7707dad1e8617d931bb2cb865e1dc22f69f5bb6a29f1a0c59acf5dc",
+      "audit": "'KiwiLean.R007.lift_strict_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/StrictMiddleExists",
+      "source_sha256": "c89d7dd3acb8318027feeaf7ea4a27f0f64484920037281fcba1e3f768dc8175",
+      "object_sha256": "bf29958b32ca33eac347d9ff4d33046815a298acc646ed6b7cdce75c47807923",
+      "log_sha256": "1b713bddb4ad9b59a2c1cd70a6b89977588819d3cf713d103cd66f4b46e368e7",
+      "audit": "'KiwiLean.R007.middle_at_total' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/AtomicUniform",
+      "source_sha256": "c45c33e461922564b797d4d510d0b32f0f865c63f824327dc5d8e42ab97d34d6",
+      "object_sha256": "1de7a4d8426d83372f49f33d080443c5e841ebf41cbf4505e31cccd4e9336fac",
+      "log_sha256": "45a452763a3e93fc3cdae828c85a80e46af3121327346617dc4186a79e2bcab4",
+      "audit": "'KiwiLean.R007.map_uniform_range' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PivotNeighbours",
+      "source_sha256": "e3c145bb5f60b1f0585d85196383b4d0f7a6c81972e1a04b065ee16322bae6c0",
+      "object_sha256": "6b446f873f1b6858ea841d36429eb85c014c27e148e424f6dea0899219e8f62b",
+      "log_sha256": "c0013b1be7192fbc43c51eab3bc4729b2619f831b85962925e3ee71c3ec1b6b7",
+      "audit": "'KiwiLean.R007.cut_degree_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.top_cut' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/GraphMajorization",
+      "source_sha256": "679463a8370057533c8ce21f16414a6c0227a7b1cc7b4d4ba71404c39e2dedda",
+      "object_sha256": "50bac329a43fcad97f1192456f4b41b0856000e2bb0f6262eff5f7657eac60be",
+      "log_sha256": "a69402f79855d3aba1856eab88d0489593397a1796ff9f89e1612c843aa025d8",
+      "audit": "'KiwiLean.R007.realize_majorized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/CoupledUniform",
+      "source_sha256": "8b097b2152576a47d35794e9fcf5c6203cad508666891582881457297f8c709a",
+      "object_sha256": "d93edd015aac5af38d7dcc1dae515c0a3ff68f5f2e0cb094b82c394316a9d422",
+      "log_sha256": "e48bdafe37f9a4697d1320e3f6f8a91595d13a59bc87f79edac25b875a7ef728",
+      "audit": "'KiwiLean.R007.partition_uniform_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ThresholdShape",
+      "source_sha256": "c982fbeab47eca79347c722e26724152f04888e50308449163ca9ed7d5edecd6",
+      "object_sha256": "e6135b3e0adb846909394376aa3d6df3a27c3e990687efab96a6816fea88a75d",
+      "log_sha256": "8ff2bd0374fd22547d5a73e011246df3566951115fbb54a37d3b9857cf631d1c",
+      "audit": "'KiwiLean.R007.Shelf.side_shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Shelf.area_shape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/ThresholdGraph",
+      "source_sha256": "813918a6fa42b4dc237b5ff2555e22a0cd1d2f9d9284d3d1bf2c4a4977248ab3",
+      "object_sha256": "dcd0c551c154349e5b5842a19b8c06b6749bbf7e4546d0899f56e8abf69dab31",
+      "log_sha256": "36c7fe17666af3d8a4a8f12c51ca981a195d180abcf25ef965252c7fd70acbc0",
+      "audit": "'KiwiLean.R007.Shelf.degree_shape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/DiagramDegrees",
+      "source_sha256": "a2a0255e653199071f56d9667c254cfc87b4f688e7dd119a3bd662f79c389ed0",
+      "object_sha256": "fb0f9be763f91338e4b59fbefe1a31ebef5fb82a0cbf3c278561c3a6539d59e4",
+      "log_sha256": "38667e3cfd9f682bb8c766eedf637a92ad41d63f8860c7f211a70ef80e8655b2",
+      "audit": "'KiwiLean.R007.total_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphic_of_dominating' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/EGNecessary",
+      "source_sha256": "70759b64e98d07809bf690dcedbe74ec4bfd8cbc59b0d2291f8987aa31aa2912",
+      "object_sha256": "83ff7ad2e10014c0c231b3dcbbd93e4320855e57f9bdaa7902bf638659494ab2",
+      "log_sha256": "445938851093a349d20f7337ad1f866b454436308c6f229db1f0ed259a2a310a",
+      "audit": "'KiwiLean.R007.even_cuts_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/EGSufficient",
+      "source_sha256": "bc733e24cb6aeb843fbece0400bf01a265395b712f707e9ffe0e99d5fe6af57f",
+      "object_sha256": "0ed37ad938fa3fb90850aedeb5a0fa73dcd3a692057841bae4e19934f2ac6e31",
+      "log_sha256": "ff6037c584afc6ff021903aa34dfc384e89b5f96d1b71741fc1910c735e506c6",
+      "audit": "'KiwiLean.R007.graph_of_even_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/GraphicalCharacterization",
+      "source_sha256": "4ffb819886fad239bbcb7b22c9718fecd54c130563be7306d87892c7955084a4",
+      "object_sha256": "6f64be3d0652eb6a4c8aa580e9c1574721d796603b1cd0b40ce3b1e70af01673",
+      "log_sha256": "69844476419d5d1d384ec6c226d75c3f35628c6e78b7bd9368e1bebf7bfc4d00",
+      "audit": "'KiwiLean.R007.graphical_iff_even_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.graphical_code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/NormalizedEndpoints",
+      "source_sha256": "1e77d9922155c5728368e5711b8e877d38b7dcb8d470f43238d8e30da83ec9bd",
+      "object_sha256": "7d2b4c52efff7b7295f33ad1f46a54e4125219158a1f3a50dd0d58d9b9579a51",
+      "log_sha256": "9dc605056c8cb600de49fdad79eef237210ccbce5cd454086a8e6a586b3b7a31",
+      "audit": "'KiwiLean.R007.graphical_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.conjugate_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PairComparison",
+      "source_sha256": "98450ced0336ac58d2b3174d90bfe9c470456a7d6c7e12b61096f8824ef9bd13",
+      "object_sha256": "6c628d1a26ed389d34755155838a6c841ed0e20598a9e8a8c1fe35f47a639d2d",
+      "log_sha256": "6704d331f82b30a8e6c1b37cabf95c3cf44aac31e62f19b0ad1903da732191b7",
+      "audit": "'KiwiLean.R007.dominates_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.comparison_tie_correction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/PositiveScale",
+      "source_sha256": "376db54345297c80f129895647875e2252d7546c9a4469ee056356aa0273bd02",
+      "object_sha256": "a6a1b70c1b3940d7e172136371813bc20b028ca02e140247f75b38fc3b4b57b7",
+      "log_sha256": "b3f74cf2c7f8f6ec026b681157158a1332b1015a00e6a5023f520982feb54795",
+      "audit": "'KiwiLean.R007.sideRatio_contract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.upper_side_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideModeLocation",
+      "source_sha256": "be92a2b51c80368b5c312cd4c046cd4b2ba5ee000b651d225c9125b11a059ca3",
+      "object_sha256": "b8107734767a85c6632897a1d9c09d0d110eb66b3f13797bf9747648beb788f2",
+      "log_sha256": "b28a8d64359992fdc786519c7722fc2bdf44f42e992dcd7069b44aa329e1134c",
+      "audit": "'KiwiLean.R007.mode_half_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.durfee_mode_location' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideLowerEnvelope",
+      "source_sha256": "44d777219239ca24d657f45211e93f54a65d306593443dec6c18ef98d9a9b7d2",
+      "object_sha256": "fc62eda5da2e1dcd42d06ced324c873d445625264d0c11a4c80212fd8006b189",
+      "log_sha256": "ded6352e82cc438d05d4c45505664548d140d1c1666011c1970e539a800bf930",
+      "audit": "'KiwiLean.R007.lower_side_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean/R007/SideGaussianTails",
+      "source_sha256": "587604e3b119f7a779236e39f35af242514e5c337a0048be4516cf70b93b1ebb",
+      "object_sha256": "022fe957882ab97f6c4fe92207cac03ce4142ba81836a9f636bae77200bb9da8",
+      "log_sha256": "e4c73ce6847d7d75479649aa01fb8283f9066419acf848ca69ce777dea97885f",
+      "audit": "'KiwiLean.R007.sideLaw_atom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.side_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

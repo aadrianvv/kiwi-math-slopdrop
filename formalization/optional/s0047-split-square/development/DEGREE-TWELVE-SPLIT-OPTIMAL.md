@@ -1,0 +1,7 @@
+# All 77 labels in degree 12
+
+For every literal complex Specht tableau on the self-conjugate partition (5,3,2,1,1), `KiwiLean.S0047.Twelve.degree_twelve_optimal` proves `OptimalSplitSource` in degree 12. All 73 nonexceptional labels occur in both eigenspaces of tensor swap. The three exceptional near-row types occur only in the symmetric square; sign occurs once in its prescribed eigenspace and not the other. The ordinary square contains every label. This is a whole finite degree, not the all-degree theorem.
+
+The 27 checked blocks cover the exact enumeration of 77 partitions. The published degree-12 source hints and per-target prefix bounds are tested against the existing sound small Specht character procedure. Two literal signed weighted squared norms, 3,522,754,038,988,800 (exterior; doubled character) and 3,525,790,909,132,800 (symmetric; doubled character), are proved on the real class catalogue. The complement estimates use character orthogonality and integer Cauchy–Schwarz. This does not trust the hints or the offline generator. The public prefix theorem now imports its existing, identical shared definitions, to avoid duplicate declarations on this join.
+
+Strict Lean 4.35.0, mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`: 365/365 exact source/object receipts, all 365 dependency-bound, manifest SHA-256 `e3d55ac51e146b0fe2c1e83c5130fd3aa125b895e519eb962d5a020829f6851e`. Endpoint axioms: propext, Classical.choice, Quot.sound. No native_decide, sorry or extra axiom. Does not close the whole ranked S0047 entry.

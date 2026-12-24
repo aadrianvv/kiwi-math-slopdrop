@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ActualPinAmplitudes",
+  "scope": "Genuine finite-window continuous, monotone, log-concave positive amplitude C(d) for every signed endpoint deformation, with the same rate and every moving pin converging to d.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualPinAmplitudes.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.StationaryWhiteBoxes": "106f6eada9a2ab1bee1a50b71e13be2fbe103dc56a8885cce373d061ab833b65",
+    "KiwiLean.R007.FinitePinAmplitudesAt": "004cdd5afa4e8568e78fd68265440c6d1b4ebeca19559e1801ac7e5d8b87f6d1"
+  },
+  "source_sha256": "0fe21fe018247d18db61195301c08d12a05bf478a0749740ab7557f774dd3c84",
+  "object_sha256": "dd7e63ea2cdff2b4092ce68fa0b7c063dcdcb30ad57d7a902f459f4d628dd0d3",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualPinAmplitudes\t0fe21fe018247d18db61195301c08d12a05bf478a0749740ab7557f774dd3c84\tdd7e63ea2cdff2b4092ce68fa0b7c063dcdcb30ad57d7a902f459f4d628dd0d3\t3.122",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_pin_amplitudes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

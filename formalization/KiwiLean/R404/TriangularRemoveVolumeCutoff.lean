@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24GoodSpatialCutoffCore
 import KiwiLean.R404.TriangularCutoffVagueLimit
 
 /-! R404 §4: removing the cutoff counts only finite clusters.
@@ -63,14 +64,6 @@ def SpatialFiniteTailBound {σ : Type*} {lam : ℝ} (P : σ → NearCriticalSpat
     (B : ℝ) : Prop :=
   ∀ j K, 1 ≤ K → ∀ᶠ R : ℝ in atTop,
     (siteLaw ((P j).p R)).real (finiteEuclideanOuterArm R K) ≤ B*(K*R)^(-armExponent)
-
-def GoodSpatialCutoff {σ : Type*} {lam : ℝ} (P : σ → NearCriticalSpatialPath lam) (K : ℝ) : Prop :=
-  ∃ A ≥ 0,
-    (∀ j, ∀ᶠ R : ℝ in atTop,
-      ∀ L : ℕ, 0 < L → (L:ℝ) ≤ (euclideanCutoffBoxScale K*R)/2 →
-        (siteLaw ((P j).p R)).real {ω | (L : ℝ≥0∞) ≤ clusterRadius ω} ≤ A*(L:ℝ)^(-armExponent)) ∧
-    (∀ (m : ℕ), 0 < m → ∀ y : Fin m → ℝ×ℝ,
-      spatialInterior K y → SpatialEq6Inputs P K y)
 
 theorem finiteClusterVolume_test_common_limit {σ : Type*} [Nonempty σ] {lam : ℝ}
     (P : σ → NearCriticalSpatialPath lam) {B : ℝ} (hTail : SpatialFiniteTailBound P B)

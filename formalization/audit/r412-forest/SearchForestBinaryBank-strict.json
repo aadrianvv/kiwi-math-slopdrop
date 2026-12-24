@@ -1,0 +1,36 @@
+{
+  "module": "KiwiLean.R412.SearchForestBinaryBank",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestBinaryBank.lean",
+  "source_sha256": "e1b6bdd916ec1d478412ad5f772b04015d6ad705e754c5faf739e255c4b7186c",
+  "object_sha256": "68cc0e1e17f3342ccc4c1b4e808348b991c4943057f441042f08c0d3bf045202",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestBinaryBank\te1b6bdd916ec1d478412ad5f772b04015d6ad705e754c5faf739e255c4b7186c\t68cc0e1e17f3342ccc4c1b4e808348b991c4943057f441042f08c0d3bf045202\t3.011",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.repeatBits_val",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binaryRows_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binaryDemandBank_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.repeatBits_val' depends on axioms: [propext]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binaryRows_val' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.binaryDemandBank_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

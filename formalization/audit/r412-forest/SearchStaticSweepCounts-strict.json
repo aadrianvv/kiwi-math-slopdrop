@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchStaticSweepCounts",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticSweepCounts.lean",
+  "source_sha256": "42a6fd0c3fc8182bde96a7f909acd025add2851e3cb04a6e1b9e1638ee2971ec",
+  "object_sha256": "d6b0c07714e3f7ed619e543a661a8bdc6b9fdec93fdd81df7c004d51358e68df",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticSweepCounts\t42a6fd0c3fc8182bde96a7f909acd025add2851e3cb04a6e1b9e1638ee2971ec\td6b0c07714e3f7ed619e543a661a8bdc6b9fdec93fdd81df7c004d51358e68df\t7.986",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.sweep_code",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.sweep_code' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

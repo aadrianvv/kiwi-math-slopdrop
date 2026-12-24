@@ -1,6 +1,6 @@
 import KiwiLean.R404.ReservoirRecordRowsCount
 import KiwiLean.R404.ReservoirProductReindex
-import KiwiLean.R404.TriangularPositiveRecordGlue
+import KiwiLean.R404.Dec24PositiveRecordInputsCore
 
 /-! Feed the actual good exterior records to the uniform lattice
 local limit, then choose a single large reservoir count k. No atom

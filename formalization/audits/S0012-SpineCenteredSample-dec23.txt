@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 7af509c2d791a4727c8bb1582d6383c067e37a7eb1a18b4e11774c8d3685cc4b
+object SHA256 680f79865f06f70f3eb19adb3d8b56dbdab46d5e4e1ebea8c1404f0196901d62
+'KiwiLean.S0012.centered_quotient_sample' depends on axioms: [propext, Classical.choice, Quot.sound]

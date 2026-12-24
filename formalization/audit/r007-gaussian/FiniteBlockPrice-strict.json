@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.FiniteBlockPrice",
+  "scope": "A relative barrier cost for the genuine finite white-noise field on any moving unit, stable under arbitrary disjoint outside tests.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteBlockPrice.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinUnitSupport": "66e85aabd40f37f3252ad9e70d37c416e343d0fb21ca2513c201f18abb55dcce",
+    "KiwiLean.R007.GaussianBlockPrice": "36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802"
+  },
+  "source_sha256": "d1b6596aa12a527d501214046cf8485919546e90e531379fd197cccf4ccbc1c2",
+  "object_sha256": "f4e1bf291324a5ee912fc2161b4a513d7144bd3851a6742b22c1cb5fc30c09b1",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteBlockPrice\td1b6596aa12a527d501214046cf8485919546e90e531379fd197cccf4ccbc1c2\tf4e1bf291324a5ee912fc2161b4a513d7144bd3851a6742b22c1cb5fc30c09b1\t3.750",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_covariance_nonnegative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_interval_block_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

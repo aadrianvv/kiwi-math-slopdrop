@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.WeightedPerronCaps",
+  "scope": "Two bounded nonnegative state weights factor asymptotically under the true killed semigroup.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WeightedPerronCaps.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.BoundedPricePair": "2eb19367c5720c5d4fe7f0922e8cf39b7b2c99d25ca365d6e4caf799366aaef4",
+    "KiwiLean.P4a.PerronAsymptotic": "53c0a3c017efbf9237e32cf46a392464945efa662cace00df31eb8ea78a3b71e",
+    "KiwiLean.P4a.ShiftKilling": "e0a59680d92b581de656f7227196e2d1c91490961e8433ebf1e0c468e080aa66"
+  },
+  "source_sha256": "1098cd6ba12d87f792e409d60d7a61fc26e75c8e2666fd00f5aaf6d56d60f281",
+  "object_sha256": "2e3cdeb676b4bc47fad13b9756e32d43bda9e09663f67a40b0c09cfc4ba1f4a6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WeightedPerronCaps\t1098cd6ba12d87f792e409d60d7a61fc26e75c8e2666fd00f5aaf6d56d60f281\t2e3cdeb676b4bc47fad13b9756e32d43bda9e09663f67a40b0c09cfc4ba1f4a6\t3.346",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.weighted_perron_caps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

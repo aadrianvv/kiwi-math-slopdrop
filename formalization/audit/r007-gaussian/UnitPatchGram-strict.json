@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.UnitPatchGram",
+  "scope": "Exact covariance of an arbitrarily positioned unit subwindow inside genuine finite white noise: the translated unit kernel plus two independent scalar boundary loads, with the exact square-root variance deficits.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UnitPatchGram.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualGaussian": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954",
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6"
+  },
+  "source_sha256": "fe5126fdb973b5464fc7534f9f3d36385263dc994c54ab976acf60c5df0200d1",
+  "object_sha256": "508730844b149e5e66f83097941bf25da83cc3a9f67431c021a9051f50d70097",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UnitPatchGram\tfe5126fdb973b5464fc7534f9f3d36385263dc994c54ab976acf60c5df0200d1\t508730844b149e5e66f83097941bf25da83cc3a9f67431c021a9051f50d70097\t4.159",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.window_patch_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

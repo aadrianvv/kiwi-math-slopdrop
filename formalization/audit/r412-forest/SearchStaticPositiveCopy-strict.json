@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R412.SearchStaticPositiveCopy",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticPositiveCopy.lean",
+  "source_sha256": "c113c48abd84826f529539a7677450bd2536a50234b8601e6750bde60afe4499",
+  "object_sha256": "70cb8d908fe776c574067f0d64bb38fd9dc74805c763c4645c6f8f0341c79070",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticPositiveCopy\tc113c48abd84826f529539a7677450bd2536a50234b8601e6750bde60afe4499\t70cb8d908fe776c574067f0d64bb38fd9dc74805c763c4645c6f8f0341c79070\t3.933",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitLine_shape",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_shape",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.emitLine_shape' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.intoRaw_shape' depends on axioms: [propext, Quot.sound]\n"
+}

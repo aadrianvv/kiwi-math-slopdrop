@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.EndCapDeletion",
+  "scope": "All observations in the first n logarithmic layers at both ends may be deleted at multiplicative cost at most p^(-n), uniformly in time and all nonnegative barriers, for the real finite Gaussian sheet.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapDeletion.lean",
+  "source_sha256": "a57b40a86a356e5048626203cf8a6af1de406132bace4eaab6f5d75e3b1a1165",
+  "object_sha256": "1a21d4f83dee482b5a13627179f3a47b4188b8081abec161bbb915ca92e8cf1f",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.ShellDeletionCore": "999cef2b1a1b8709c0944a627bb551d97d2df29dd5ecd383d8946c28156d041d",
+    "KiwiLean.R007.ShellSupport": "5c3f1cac96f41d1ba27363fe4e7f7d51ae9c7a9dd6d847259bcc22ac3aec9deb"
+  },
+  "receipt_line": "KiwiLean.R007.EndCapDeletion\ta57b40a86a356e5048626203cf8a6af1de406132bace4eaab6f5d75e3b1a1165\t1a21d4f83dee482b5a13627179f3a47b4188b8081abec161bbb915ca92e8cf1f\t3.442",
+  "axiom_audit_module": "KiwiLean.R007.EndCapDeletionAudit",
+  "axiom_audit_object_sha256": "018bd31dc25d084c43f72cb927cccf0a002d6456641ebf9139afe4cd8992c89c",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_end_cap_deletion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

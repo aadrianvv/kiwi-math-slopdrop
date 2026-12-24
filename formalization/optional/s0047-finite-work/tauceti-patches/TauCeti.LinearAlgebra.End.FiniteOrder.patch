@@ -1,0 +1,11 @@
+--- a/TauCeti/LinearAlgebra/End/FiniteOrder.lean
++++ b/TauCeti/LinearAlgebra/End/FiniteOrder.lean
+@@ -108,7 +108,7 @@
+     {μ : R} (hμ : f.HasEigenvalue μ) : μ ^ n = 1 := by
+   obtain ⟨x, hx⟩ := hμ.exists_hasEigenvector
+   have h := hx.pow_apply n
+-  rw [hf, one_apply_eq_self] at h
++  rw [hf, Module.End.one_apply] at h
+   exact smul_left_injective R hx.2 (h.symm.trans (one_smul R x).symm)
+ 
+ /-- Every root of the characteristic polynomial of an endomorphism `f` with `f ^ n = 1` is an

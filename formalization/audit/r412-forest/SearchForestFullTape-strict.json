@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R412.SearchForestFullTape",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestFullTape.lean",
+  "source_sha256": "9d2174136222f02c33df600bd3c05efa1c4adecd28edcc7dc727ce33c2407d31",
+  "object_sha256": "106b6dbfc33c0d2efd8eb0fdcc4e943fabc1c1de71c0d7dfe12ff3bfa0ab765d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestFullTape\t9d2174136222f02c33df600bd3c05efa1c4adecd28edcc7dc727ce33c2407d31\t106b6dbfc33c0d2efd8eb0fdcc4e943fabc1c1de71c0d7dfe12ff3bfa0ab765d\t26.190",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_serial_tree_records",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.all_serial_tree_records' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

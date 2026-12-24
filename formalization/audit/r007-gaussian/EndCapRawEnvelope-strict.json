@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.EndCapRawEnvelope",
+  "scope": "Pointwise deterministic exponentially decaying comparison on changing both boundary exports.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapRawEnvelope.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ShellGeometry": "8741aae53c507f0ab6db3e32ba6802372a99978fc79b03a4e1a621af1c2ad984"
+  },
+  "source_sha256": "d93ffa5f15c8471f0980049297b7eeda393d11223af97f336a8470eed046f806",
+  "object_sha256": "265dbec42319394745f2206210fbfbb3747e2fd9cf59ff27936373d5dfaf76bb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapRawEnvelope\td93ffa5f15c8471f0980049297b7eeda393d11223af97f336a8470eed046f806\t265dbec42319394745f2206210fbfbb3747e2fd9cf59ff27936373d5dfaf76bb\t3.438",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cap_replace_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

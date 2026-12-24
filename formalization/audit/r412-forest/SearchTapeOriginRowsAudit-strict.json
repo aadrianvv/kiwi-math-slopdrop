@@ -1,0 +1,21 @@
+{
+  "module": "KiwiLean.R412.SearchTapeOriginRowsAudit",
+  "source_sha256": "ec5e7bc2538dacfbcacdd6941d6d86ca38161b16a066f47f2ad84c3e6ab51b25",
+  "object_sha256": "1d531e997f07eb3fe6888fc83268743526918376fd7d99be951e1bdbc2e38752",
+  "dependencies": {
+    "KiwiLean.R412.SearchTapeExpectedRows": "b2c297b99d76cd77e04bb390f887966969e454761a2b745adaeb65517178e700"
+  },
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeOriginRowsAudit\tec5e7bc2538dacfbcacdd6941d6d86ca38161b16a066f47f2ad84c3e6ab51b25\t1d531e997f07eb3fe6888fc83268743526918376fd7d99be951e1bdbc2e38752\t3.786",
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originRows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "axiom_audit_module": "KiwiLean.R412.SearchTapeOriginRowsAudit",
+  "axiom_audit_source_sha256": "ec5e7bc2538dacfbcacdd6941d6d86ca38161b16a066f47f2ad84c3e6ab51b25",
+  "axiom_audit_native_receipt": "KiwiLean.R412.SearchTapeOriginRowsAudit\tec5e7bc2538dacfbcacdd6941d6d86ca38161b16a066f47f2ad84c3e6ab51b25\t1d531e997f07eb3fe6888fc83268743526918376fd7d99be951e1bdbc2e38752\t3.786",
+  "axiom_audit_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originRows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "reported_theorem": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.PriceCase.originRows",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

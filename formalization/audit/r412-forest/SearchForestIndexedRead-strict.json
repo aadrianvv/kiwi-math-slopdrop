@@ -1,0 +1,29 @@
+{
+  "module": "KiwiLean.R412.SearchForestIndexedRead",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchForestIndexedRead.lean",
+  "source_sha256": "9e7a5d97535584c54beb8bbbb54015af2440ad66335742e1c3e2a77c54c5d453",
+  "object_sha256": "b477aadff3483230505e5a03996f9cdbce924cc0f25b17de1673c7ede29da7f9",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchForestIndexedRead\t9e7a5d97535584c54beb8bbbb54015af2440ad66335742e1c3e2a77c54c5d453\tb477aadff3483230505e5a03996f9cdbce924cc0f25b17de1673c7ede29da7f9\t3.798",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.literal_indexed_lookup",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.ForestMeter.copyTree_ok",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.literal_indexed_lookup' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.ForestMeter.copyTree_ok' depends on axioms: [propext, Quot.sound]\n"
+}

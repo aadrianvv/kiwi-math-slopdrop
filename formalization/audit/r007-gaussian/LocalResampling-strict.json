@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.LocalResampling",
+  "scope": "Resampling comparison for a local noise piece with equal complement interfaces.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LocalResampling.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "2f61dd662c52b396ce144aa5dc7ee86a8ece689b0792746c4db5819eb3738a95",
+  "object_sha256": "904dc0f029b3a9d3846ca939556edf68b8a04066cd64d01345bdb805672fc442",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LocalResampling\t2f61dd662c52b396ce144aa5dc7ee86a8ece689b0792746c4db5819eb3738a95\t904dc0f029b3a9d3846ca939556edf68b8a04066cd64d01345bdb805672fc442\t3.236",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.resampled_section_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.resampled_local_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

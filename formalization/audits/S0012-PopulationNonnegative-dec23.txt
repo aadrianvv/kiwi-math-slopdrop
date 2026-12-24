@@ -1,0 +1,4 @@
+Strict exit 0.
+source SHA256 f15ea8991cefd2214a5771e12a75b34782b4e2ff0a1ded94040ad5e840debe93
+object SHA256 cb16a101d92a5ff86ef3c29b43a0896614d767589c36820eddb6cb35cbf9e6fa
+'KiwiLean.S0012.popLimit_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]

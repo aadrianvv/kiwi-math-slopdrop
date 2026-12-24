@@ -1,0 +1,185 @@
+{
+  "policy": "All extracted declarations are verbatim; these per-body digests refer to originally saved bytes up to trailing whitespace. Public compatibility modules preserve names and expose extracted declarations. This identity is not a native replay receipt.",
+  "slices": [
+    {
+      "original": "Dec23GPSPhysicalClockArms",
+      "destination": "Dec23GPSProtectedPhysicalArms",
+      "first_line": "namespace KiwiLean.R404.Triangular.GPSLocal",
+      "body_sha256": "8eb68e11caf3121f087c0471d8cf6ab999f57005fda64264951f4d6997050e1e",
+      "length": 3789
+    },
+    {
+      "original": "Dec23GPSPhysicalClockArms",
+      "destination": "Dec23GPSPhysicalClockArms",
+      "first_line": "namespace KiwiLean.R404.Triangular.GPSPlane",
+      "body_sha256": "e869af928b8f25572c199073d95957bbd1be46d3244036d64951815eb836d1f4",
+      "length": 1108
+    },
+    {
+      "original": "Dec23GPSQuadRusso",
+      "destination": "Dec23GPSFiniteReadCore",
+      "first_line": "def fill (T : Finset Site) (b : T \u2192 Bool) (x : Site) : Bool := if h : x \u2208 T then b \u27e8x,h\u27e9 else false",
+      "body_sha256": "5af55b0bbe9369ebac3f45e07c0050e6adfba2eb6dfd472bb4c772c07bb34733",
+      "length": 107
+    },
+    {
+      "original": "Dec23GPSQuadRusso",
+      "destination": "Dec23GPSFiniteReadCore",
+      "first_line": "theorem restrict_law (T : Finset Site) (p : GPSMarks.Bias) :",
+      "body_sha256": "a47bacb248221eac311ac952cf57a7cbda1b3a0553b2207fccd85b959f17a539",
+      "length": 226
+    },
+    {
+      "original": "Dec23GPSSwitchNetwork",
+      "destination": "Dec23GPSNetworkSyntax",
+      "first_line": "def paths (V A B : Set Site) : Prop := \u2203a\u2208A, \u2203b\u2208B,Walk V a b",
+      "body_sha256": "f2515fe55ce53855585df00f032ae0e252ab30c1c11be734d861cc5678b188fe",
+      "length": 68
+    },
+    {
+      "original": "Dec23GPSSwitchNetwork",
+      "destination": "Dec23GPSNetworkSyntax",
+      "first_line": "structure Net (v : Type*) where",
+      "body_sha256": "988f87a822c672ce1e2ee3f77648d843a54f9c4728f0cd92e82f12abe3385b21",
+      "length": 106
+    },
+    {
+      "original": "Dec23GPSSwitchNetwork",
+      "destination": "Dec23GPSNetworkSyntax",
+      "first_line": "def Net.accepts {v : Type*} (N : Net v) (enabled : v\u2192Bool) : Prop := N.direct=true \u2228",
+      "body_sha256": "860d79f36676261140c441fcc8678e7fae296d25749a03f9ed91d3b035441bad",
+      "length": 222
+    },
+    {
+      "original": "Dec23GPSLocalActivation",
+      "destination": "Dec23GPSOwnBitCore",
+      "first_line": "theorem own_bit_factor (i : Site) (q : GPSMarks.Bias) (E : Set Config) (mE : MeasurableSet E)",
+      "body_sha256": "547bf6c8003f94c20606cd4afc415a2757c9a1799451c8c05d8c08b4ef0ec3a9",
+      "length": 2258
+    },
+    {
+      "original": "Dec23GPSAlternatingWindow",
+      "destination": "Dec23GPSAngularRiskCore",
+      "first_line": "def angularRisk (i : Site) (t : \u2115) (keep : Config \u2192 Set Site) : Set (Config \u00d7 Config) :=",
+      "body_sha256": "4003b4496ae8df34441068cc3410b9ec0fcd4dec065732ef065eef8cd69b0e73",
+      "length": 367
+    },
+    {
+      "original": "Dec23GPSCenteredDeveloping",
+      "destination": "Dec23GPSCenteredRiskCore",
+      "first_line": "theorem physical_shift (x i : Site) (t : \u2115) (u : Config) :",
+      "body_sha256": "7449c35b64878dee93611caab5aac042d870dbd690b583cdaa25d953b8312d60",
+      "length": 1146
+    },
+    {
+      "original": "Dec23GPSCenteredDeveloping",
+      "destination": "Dec23GPSCenteredRiskCore",
+      "first_line": "def originRisk (k t : \u2115) (q : Bias) : \u211d := ((siteLaw half).prod (siteLaw q)).real (angularRisk 0 t (importantSites k))",
+      "body_sha256": "6d344f53a59ca9293c9d3b687674e634e94efc466853c607acfd1a89fc90946d",
+      "length": 1661
+    },
+    {
+      "original": "Dec23GPSLocalImportant",
+      "destination": "Dec23GPSLocalImportant",
+      "first_line": "/-! Literal GPS importance and developing-importance events. Scale is",
+      "body_sha256": "f2fc8da49f3e2daf24d09ef14bac50b82a15c5846fda96d91b14d46f3640abd9",
+      "length": 5204
+    },
+    {
+      "original": "Dec23GPSArmSeparation",
+      "destination": "Dec23GPSArmSeparation",
+      "first_line": "/-! The two same-color rays of alternating single-hex arms are in distinct",
+      "body_sha256": "a30188093a2773728c32cfa0b1e35ce96b671f33557d5582cea54dde022c8820",
+      "length": 9417
+    },
+    {
+      "original": "Dec23GPSIndependentAnnuli",
+      "destination": "Dec23GPSIndependentAnnuli",
+      "first_line": "/-! Exact independence on disjoint finite site sets for the *two-field*",
+      "body_sha256": "e98389e04021844ff535dfb1721303f15f21ae7dc0ef0c12ff91cc7d2a2dbd98",
+      "length": 4027
+    },
+    {
+      "original": "Dec23GPSMonotoneBalls",
+      "destination": "Dec23GPSMonotoneBalls",
+      "first_line": "/-! A true monotone crossing after filling connected marked balls is read from",
+      "body_sha256": "32c0ad15504999996cb8107acbb32f5d8c059644f8292c4d18570a8a3aad38b8",
+      "length": 6793
+    },
+    {
+      "original": "Dec23GPSFourFanGeometry",
+      "destination": "Dec23GPSFourFanGeometry",
+      "first_line": "/-! No-five-arm annuli at a genuine four-arm pivotal. Every",
+      "body_sha256": "67a81011cf53e11a8fce8a49a745e819ac74d5539863a8333d621a72ab1a7694",
+      "length": 3765
+    },
+    {
+      "original": "Dec23GPSFourAnnularChannels",
+      "destination": "Dec23GPSFourAnnularChannels",
+      "first_line": "/-! Every crossing of the annulus belongs to an honest rooted sector in the absence of a fifth arm. -/",
+      "body_sha256": "5ddd0d827a2b33cad4dad6f01b9f421110e66fead3b47bff80cc6ef01a88260b",
+      "length": 3736
+    },
+    {
+      "original": "Dec23GPSLocalArmExposure",
+      "destination": "Dec23GPSLocalArmExposure",
+      "first_line": "/-! Localized one-bit exposure in GPS, Lemma 8.5. If an initially non-k-important",
+      "body_sha256": "e9d5dbcc7a9f30013d91d44439560f040a68525c665f01f0911da78abba5792d",
+      "length": 6736
+    }
+  ],
+  "files": {
+    "Dec23GPSAlternatingWindow": {
+      "old_sha256": "807f3bfa0380674a54f7355035c079cf38cb6962ec4c6f61ec5dfbaaf742cb53",
+      "new_sha256": "b441b57cf8cefe1509215bae1e5d6488fe1b7462e19c914649f36b9b8d49b723"
+    },
+    "Dec23GPSArmSeparation": {
+      "old_sha256": "a13773eb0affb9ec385827d2ec90fd85b1dcf060a1403bed0abdc6a4a8b3ca2c",
+      "new_sha256": "4dca2c0f2dab08e8e3cc1b508f09914cb69dd7c549c25b593ee6eb4d357f77ef"
+    },
+    "Dec23GPSCenteredDeveloping": {
+      "old_sha256": "80d5ee7d09a4826f22a8719e23ac8b3b8945f57c8e44ccfc04a5841a2f6119d1",
+      "new_sha256": "4f7c0731bdd731fc5addf74ca8130673ed782302f691f0a92d9374d082051dd8"
+    },
+    "Dec23GPSFourAnnularChannels": {
+      "old_sha256": "53fefa67e9cf47d88f8c93fc73a662bd434b9634d36deb9fc0c82efaea70fc16",
+      "new_sha256": "3712b03bb6203de3eada4f8d9b11893a5161e4c416b29ea4bdc243c3c71257c1"
+    },
+    "Dec23GPSFourFanGeometry": {
+      "old_sha256": "813ee658d0427588d322bbcf26def22c97b0bbb18aa34072a2bdad86bb0c7fe2",
+      "new_sha256": "7dd379fb06f3a3468ae7c570c86dda6cd66ac806e746250d5b67d1738125d2fa"
+    },
+    "Dec23GPSIndependentAnnuli": {
+      "old_sha256": "6e823d5b465490ffa878fdae29c10848df79fddb00a3bce8dd94e2b58c2cc301",
+      "new_sha256": "869546cc8e136282caa60c31dff3296d6d13f26667d02efe3ef1f18f4ce407bb"
+    },
+    "Dec23GPSLocalActivation": {
+      "old_sha256": "301c6a327cdd4bb84d699277b56b13049abd96487e56eb875ce481845d6e5fb1",
+      "new_sha256": "a30f6b1d62eef3e4c78b9cee37d21e05bea7caedfcba3a593c5af6552fd7e8b1"
+    },
+    "Dec23GPSLocalArmExposure": {
+      "old_sha256": "31e8e09bc5438a9697150a393395d33d1737358b7fb0573113ff6832848e9eda",
+      "new_sha256": "8b1ee6333d29bcdf4f188bfae93a6327ee7a9d31ad51c03311701e2e8ecadaf4"
+    },
+    "Dec23GPSLocalImportant": {
+      "old_sha256": "b99b33a55cd2035a5e1305e8c763f4c785341f8706fe06b18c98ba95855b2be2",
+      "new_sha256": "e73538103e014569f838d39d82e573c7c1fb28da4df4cf95603fcc01b6a2cb9d"
+    },
+    "Dec23GPSMonotoneBalls": {
+      "old_sha256": "cbdce69f0595002bb95bed580f306d725d109319c17dadd1dd36a787f7943306",
+      "new_sha256": "4b0807d1e361c9c2a2a7e015c3b266a15e243293d29b1c13d91b5a4199457595"
+    },
+    "Dec23GPSPhysicalClockArms": {
+      "old_sha256": "f74d8e1be50731a3926b465758bd6e057841433169ce2e08f101b2bf625f2108",
+      "new_sha256": "07deea85713188dd4ce690683c3a20d65626a403566c89628bf0769f3f5dcd90"
+    },
+    "Dec23GPSQuadRusso": {
+      "old_sha256": "296cb9df638a67ece29924844cf15d2392a54c7fe300daba82704347c2b26384",
+      "new_sha256": "d878359eb590fdce5bd2a449bb0dc4886202a1519647fbc39a22ef7440110913"
+    },
+    "Dec23GPSSwitchNetwork": {
+      "old_sha256": "03be7e23d256329636a2ce29b9f23739d3b7797c45a94f2c9eee506a21039caa",
+      "new_sha256": "6453f7abe99bf3a876f797b0144e38a9eacbc090f28f40c4fbeee764673a9865"
+    }
+  }
+}

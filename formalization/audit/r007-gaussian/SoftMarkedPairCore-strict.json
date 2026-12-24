@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.SoftMarkedPairCore",
+  "scope": "True two fixed soft cap windows with arbitrary endpoint position tests.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SoftMarkedPairCore.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CappedBarrierMarks": "152ca9b6f2939fa9dede4671424e6104467262e37b160b7f49b7ed401c8897aa"
+  },
+  "source_sha256": "8dee5dd0db31bafd3ca1dadf73b6a649b8594890a4e325204bfd40ba30be895f",
+  "object_sha256": "1475f500c16e87420d51c7be297279a5ba0c9114e2a7224dad7027ee67653019",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SoftMarkedPairCore\t8dee5dd0db31bafd3ca1dadf73b6a649b8594890a4e325204bfd40ba30be895f\t1475f500c16e87420d51c7be297279a5ba0c9114e2a7224dad7027ee67653019\t3.850",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.soft_marked_pair_of_past_future",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

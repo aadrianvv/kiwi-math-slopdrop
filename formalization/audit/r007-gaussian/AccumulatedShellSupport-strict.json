@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.AccumulatedShellSupport",
+  "scope": "Genuine positive association multiplies lower support on any finite collection of shells.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/AccumulatedShellSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CountableAssociation": "d5938c057feb018e071e5162f236632e79ba06e24915ae738a6e0664fd2bc552"
+  },
+  "source_sha256": "58c5769bd38cc38809c85989784656a93aeb09a162250606d9935ad34cccbce1",
+  "object_sha256": "949af24b0a11ed2c036b0ca8ed605ae94118c7975c24c8d09119487a4e09ae04",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.AccumulatedShellSupport\t58c5769bd38cc38809c85989784656a93aeb09a162250606d9935ad34cccbce1\t949af24b0a11ed2c036b0ca8ed605ae94118c7975c24c8d09119487a4e09ae04\t2.621",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.accumulated_shell_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

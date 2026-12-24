@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.StationarySurvivalVanishes",
+  "scope": "Unconditional continuous-monitoring stationary survival tends to zero; not assumed from the Perron exponent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/StationarySurvivalVanishes.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.SparseSurvivalCriterion": "9325f99a6d2b07c63a138978d857ffc58ed57919f6f6f8c3851e9948aa9688ad",
+    "KiwiLean.R007.SparseObservationLaw": "f3b25d51a9e594114812aaa219f7138ddf5db97ec4bc5f54ee982b842f52b23e"
+  },
+  "source_sha256": "e6208a6fe113c712e11718b9dc4a69e3e9c19a1e5d1565e30963eec5ae2e4dcf",
+  "object_sha256": "ad6fd4f795edd239703745ccb44e0f52bc275f864b2dadc0c7f73b59304a0659",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.StationarySurvivalVanishes\te6208a6fe113c712e11718b9dc4a69e3e9c19a1e5d1565e30963eec5ae2e4dcf\tad6fd4f795edd239703745ccb44e0f52bc275f864b2dadc0c7f73b59304a0659\t4.358",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_survival_vanishes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

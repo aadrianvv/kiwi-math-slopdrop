@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PositiveGridReferenceAudit",
+  "scope": "Independent transitive three-axiom audit of the actual finite monitored reference with strictly positive exponential rate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PositiveGridReferenceAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PositiveGridReference": "716173a23d9c507455f10f65f6bf5d3893b719519cc7c356a548aa1c50e3652f"
+  },
+  "source_sha256": "7d42d1d11c996dc36c3449bdd89ec2143a0ad3db4fc7d7feec9fa5d1e0f83674",
+  "object_sha256": "446603ae9a302c35937b3c110365d1f1916e46cf39edebe15014a1f50cf8d71e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PositiveGridReferenceAudit\t7d42d1d11c996dc36c3449bdd89ec2143a0ad3db4fc7d7feec9fa5d1e0f83674\t446603ae9a302c35937b3c110365d1f1916e46cf39edebe15014a1f50cf8d71e\t2.936",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.positive_grid_reference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

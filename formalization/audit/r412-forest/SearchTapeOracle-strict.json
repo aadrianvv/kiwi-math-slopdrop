@@ -1,0 +1,37 @@
+{
+  "module": "KiwiLean.R412.SearchTapeOracle",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapeOracle.lean",
+  "source_sha256": "14cbc232df859747bd2d458dd6c5cec406f48f4ad982493020038ec519bb563b",
+  "object_sha256": "34d86fd6bd0aa9f14be2c4d8c07ec5030c422bdb68d93818833ed32b49be972a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapeOracle\t14cbc232df859747bd2d458dd6c5cec406f48f4ad982493020038ec519bb563b\t34d86fd6bd0aa9f14be2c4d8c07ec5030c422bdb68d93818833ed32b49be972a\t2.832",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.oracleWords_work",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.oracleWords_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.oracleCost_growth",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.oracleWords_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.oracleWords_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.oracleCost_growth' depends on axioms: [propext, Quot.sound]\n"
+}

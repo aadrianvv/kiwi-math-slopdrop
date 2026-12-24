@@ -1,0 +1,102 @@
+[
+  {
+    "source": "KiwiLean/R404/ShortcutFixedQuad.lean",
+    "sourceSHA": "66087deeddee313f80901c3a149dc880414cac704ad817218ccc811f384834d4",
+    "bytesFrom": 493,
+    "length": 637,
+    "sha": "2f4bd6a6ab97ac1024f03b6535dc84ef2f138073671bf1eec6fb34c78d0d8e6f",
+    "header": "structure ShortcutQuad (X : Type*) [TopologicalSpace X] where"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutCompactRealize.lean",
+    "sourceSHA": "f2271fbca2148406339f7bc526153f6967cdc4b3e54608ab2f8342dbfdd5234c",
+    "bytesFrom": 662,
+    "length": 261,
+    "sha": "869066aad0cd0fbe49be25d72b0f43a78160ba2b91646050068bebb9c503af59",
+    "header": "def ShortcutQuad.crossedByCompact {X : Type*} [TopologicalSpace X] (Q : ShortcutQuad X)"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularEuclideanMultipointCutoff.lean",
+    "sourceSHA": "67652d3fb19755a2171a60845404231f9efe23f6226cdd9c5d352d13e763e436",
+    "bytesFrom": 522,
+    "length": 139,
+    "sha": "82b6458619f2992f88fa0821512bafbfc6c5d3f418a79724abb6b67eff3f95c4",
+    "header": "abbrev PhysicalPlane := EuclideanSpace \u211d (Fin 2)"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutVoronoiPaths.lean",
+    "sourceSHA": "688ae7935ae65379b80857cbc8ca202239e9de77fde728fb48ddc08b6a59432a",
+    "bytesFrom": 559,
+    "length": 285,
+    "sha": "85b04d3977ea4bc8256ea238dbf86396a982080d21bf8126fecca76b7abb78db",
+    "header": "def equilateralVoronoiTile (R : \u211d) (x : Site) : Set PhysicalPlane :="
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutQuadTopology.lean",
+    "sourceSHA": "e8013d7c46481a8cf1aff0fe623dad31fd522d2b31006acb56c1381c4c3bfea1",
+    "bytesFrom": 1974,
+    "length": 332,
+    "sha": "d48557d921a0c3bb55d40a809e8bcf50c06f42635c76a9b88551fb7b07e009e6",
+    "header": "structure ShortcutQuadTopology (State : Type*) [TopologicalSpace State] where"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutCompactRealize.lean",
+    "sourceSHA": "f2271fbca2148406339f7bc526153f6967cdc4b3e54608ab2f8342dbfdd5234c",
+    "bytesFrom": 1672,
+    "length": 564,
+    "sha": "cd9b119f67e290de501557f88a8a8f58030d5d6ffaefda0a11e74656d97c30fd",
+    "header": "def ShortcutQuadTopology.realizesCompact {State : Type*} [TopologicalSpace State]"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutWeakJoint.lean",
+    "sourceSHA": "f3c28e4b54e6ff168863bcaf6dc74f274faf36602bb567b45d0d1c24672c47a3",
+    "bytesFrom": 445,
+    "length": 394,
+    "sha": "a849d0eacbbaa134f932935da7494859fd5f915c0cf27c1e76a05d39e989f77a",
+    "header": "def ShortcutCompactQuadStateEncoding.probabilityLaw {S : Type*}"
+  },
+  {
+    "source": "KiwiLean/R404/TriangularGPSLiteralTimeNormalization.lean",
+    "sourceSHA": "91bfa6edd82410932eb4c08308e964efd82b6e711185e3878f1a07b04b67eb9e",
+    "bytesFrom": 564,
+    "length": 87,
+    "sha": "0cec2b182c5f5edd56b7fc8c60a03b5e8308be44b6d6ef26e8d5e8970ba36400",
+    "header": "def gpsParameterSign (x : \u211d) : \u211d :="
+  },
+  {
+    "source": "KiwiLean/R404/TriangularGPSLiteralTimeNormalization.lean",
+    "sourceSHA": "91bfa6edd82410932eb4c08308e964efd82b6e711185e3878f1a07b04b67eb9e",
+    "bytesFrom": 2064,
+    "length": 90,
+    "sha": "4683d2008f327222321945ebc7147427fe37c925c50fdb7dbbda5ec19d87790e",
+    "header": "def gpsFourArmClock (fourArm : \u211d \u2192 \u211d) (R : \u211d) : \u211d :="
+  },
+  {
+    "source": "KiwiLean/R404/TriangularGPSStateLimitAdapter.lean",
+    "sourceSHA": "88cedc6c5ecd482beba48ea4da1d1ad77ce258fd20ed3b7a5186fcf63226a820",
+    "bytesFrom": 532,
+    "length": 198,
+    "sha": "1e413bc107e0bc69d928ddd7fc21ba16694deb85b0d71211ca43965f7daa6a4f",
+    "header": "def gpsPhysicalTime (fourArm : \u211d \u2192 \u211d) (p : \u211d \u2192 Set.Icc (0 : \u211d) 1) (R : \u211d) : \u211d :="
+  },
+  {
+    "source": "KiwiLean/R404/TriangularShortcutWeakMacro.lean",
+    "sourceSHA": "c0a014f57555f3505f8940f3f0f37869638bf18e1a0a8e18bb882f572e8411e0",
+    "bytesFrom": 901,
+    "length": 622,
+    "sha": "27a2718a15f69fe178489140f0c82b0006a787e5da83eaa2f96c722d03c79cb9",
+    "header": "def GPSWeakStateLimitInput {State : Type u} [PseudoMetricSpace State]"
+  },
+  {
+    "adapter": "Dec23GPSNativeEncoding",
+    "original": "814f644dd6a11b988cb51561b4e9abf22c5f405121d9324ecc4436d48f94abbf",
+    "splitSource": "043019c81f77ad78840255b8e5b48ddfe7644e9c15c3a1d05ec7d187bde30afa",
+    "identicalEntireNonimportBody": "7ca574ed05a0f6d9155d899cd17e4e3373ff97e8e616c7f1a98e6e913fc95c62"
+  },
+  {
+    "adapter": "Dec23GPSCofinalTrajectory",
+    "original": "bfcca9c2a863da13d8e04de9bc924b1808b65bb2d19dcf502468bc51d12cdd15",
+    "splitSource": "67f885ffc26b3c54d3807ac98cef92f9a1b5d42f9fa39767dbcbd4680ed241c2",
+    "identicalEntireNonimportBody": "4e7799e3a6274831b70d2c5d36be8f60a0b8c61fe171a9907d2169643a9f2918"
+  }
+]

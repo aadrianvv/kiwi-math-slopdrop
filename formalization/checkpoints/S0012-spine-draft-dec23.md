@@ -1,0 +1,3 @@
+# Source-only checkpoint, 07:00 UTC
+
+Not a full proof or audited build. The separate dimension branch has exact verified receipts. Most of the actual spine path proof (normalization, high visits, actual uniform centered contraction, block tilt, fixed offset rate, finite residue union) is now native strict. The actual small-weight CDF, expected cover summability, deterministic dimension endpoint are also strict on the local replay. Final all-depth rate, full avoidance/affinity, actual universal wrapper still need strict replay/repair. The distinct heavy witness must also pass before a ranked green. No new badge.

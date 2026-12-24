@@ -1,0 +1,38 @@
+{
+  "module": "KiwiLean.R007.CuspTentPartition",
+  "scope": "Exact hyperbolic partition bound and uniform two-node continuous interpolation error.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CuspTentPartition.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "896b197d2a65e20aa70efd03656db404bab591682f2ca2e297146e1aa5a994cf",
+  "object_sha256": "beb4493daf51237f9f58e93592e1b2f79943b4ce7a4e3063c71cf38a439bdc9c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CuspTentPartition\t896b197d2a65e20aa70efd03656db404bab591682f2ca2e297146e1aa5a994cf\tbeb4493daf51237f9f58e93592e1b2f79943b4ce7a4e3063c71cf38a439bdc9c\t4.346",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hat_partition_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hat_partition_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hat_interpolation_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

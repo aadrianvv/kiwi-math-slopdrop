@@ -1,0 +1,86 @@
+'KiwiLean.R404.ExposureEntropy.fair_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.ExposureEntropy.record_hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.atom_eq_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.atom_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.score_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.expected_explored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.moving_arm_same_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.disk_arm_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.disk_exposure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.moving_arm_hellinger_from_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.disk_observable_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.all_disk_readouts_from_critical_arm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.stopped_exact_of_no_arm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.localization_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.rare_critical_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.rare_finite_size_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.finite_tail_at_moving_sets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.uniform_tail_total_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+<stdin>:763:109: error: unsolved goals
+case e_s
+B A : Finset Site
+F : Site → Finset (Leaf B A) := fun x => {a | x ∈ ↑a}
+incl : ∀ (a : Leaf B A), ↑a ⊆ B
+one : ∀ (a : Leaf B A), fair a * ↑(↑a).card = ∑ x ∈ B, if x ∈ ↑a then fair a else 0
+x : Site
+ω : Config
+⊢ ⟨reached B A ω, ⋯⟩ ∈ {a | x ∈ ↑a} ↔ x ∈ reached B A ω
+<stdin>:830:12: error(lean.unknownIdentifier): Unknown constant `Real.rpow_one_add_le_one_add_mul_self`
+'KiwiLean.R404.Triangular.BoardExposure.expectation_by_sites' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.across_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.reached_column_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:865:74: error: unexpected token '('; expected ')', ',' or ':'
+<stdin>:865:19: error: Type mismatch: After simplification, term
+  mul_le_mul (le_max_left 1 K)
+ has type
+  ?m.124 ≤ ?m.125 → 0 ≤ ?m.124 → 0 ≤ max 1 K → ?m.124 ≤ max 1 K * ?m.125
+but is expected to have type
+  1 ≤ C
+<stdin>:860:95: error: unsolved goals
+K : ℝ
+kp : 0 < K
+arms : ∀ (r : ℕ), 0 < r → (siteLaw critical).real {ω | ↑r ≤ clusterRadius ω} ≤ K * ↑r ^ (-armExponent)
+e : ℝ := 1 - armExponent
+ep : 0 < e
+ap : 0 < armExponent
+C : ℝ := max 1 K * 2 ^ armExponent
+C1 : 1 ≤ C
+⊢ ∃ M,
+    0 < M ∧
+      ∀ (s : ℕ),
+        1 ≤ s →
+          let w := 803 * s;
+          ∑ a, fair a * ↑(↑a).card ≤ M * ↑s ^ volumeExponent
+'KiwiLean.R404.Triangular.BoardExposure.side_susceptibility' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+<stdin>:976:30: error(lean.unknownIdentifier): Unknown identifier `half_nonneg`
+'KiwiLean.R404.Triangular.BoardExposure.strip_hellinger_from_disk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.BoardExposure.log_free_two_color_strip_windows' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

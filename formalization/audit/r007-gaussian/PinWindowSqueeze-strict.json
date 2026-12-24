@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.PinWindowSqueeze",
+  "scope": "For a log-concave pin family with two bounded macroscopic anchors and positive-probability pin boxes with limits, the actual unpinned rescaled mass converges to a strictly positive constant. The Gaussian realization and the pinbox spectral limits are separate obligations, not claimed in this module.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinWindowSqueeze.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WindowLimit": "7f2e7e202baeb4119b40d506a851b7ab8ee847e4e7d631563839e482dbe97bc2"
+  },
+  "source_sha256": "b2f412b9c4db501c5932326e85a2508044021d324f706c0442f7524c0a5e8b45",
+  "object_sha256": "60594b6a59194bbdcbc94be3522dc352745f103e72ea9dcfab89a3491aeff1d0",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinWindowSqueeze\tb2f412b9c4db501c5932326e85a2508044021d324f706c0442f7524c0a5e8b45\t60594b6a59194bbdcbc94be3522dc352745f103e72ea9dcfab89a3491aeff1d0\t3.122",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.two_anchor_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.macro_anchor_transfer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

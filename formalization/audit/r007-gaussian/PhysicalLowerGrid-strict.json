@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PhysicalLowerGrid",
+  "scope": "Any continuous lower noise barrier on all physical times agrees with its lower finite logarithmic grid event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalLowerGrid.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalHardLaw": "6bfeb0edafc248d270311020730246831525383fae8ec5691161cd70fdf38b76"
+  },
+  "source_sha256": "8da8a181eeeac6655cf4fd64c8dfe3edec6090b7bd2b910924c815f21f6308f9",
+  "object_sha256": "be8d46c3785ac223f5709610c6996db6832e55df81fa41bcbd97766dcc83ea1c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalLowerGrid\t8da8a181eeeac6655cf4fd64c8dfe3edec6090b7bd2b910924c815f21f6308f9\tbe8d46c3785ac223f5709610c6996db6832e55df81fa41bcbd97766dcc83ea1c\t3.340",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_lower_grid_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

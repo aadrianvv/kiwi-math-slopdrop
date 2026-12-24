@@ -1,0 +1,40 @@
+{
+  "module": "KiwiLean.R007.LocalWhiteInversion",
+  "scope": "Literal local cusp-derivative inversion recovers every Brownian interval white-noise increment on a compact support.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/LocalWhiteInversion.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CuspKernel": "a2a68a610c372afdd07744fe3385430f7c81df7409ef2d747024a78e6cd05c87"
+  },
+  "source_sha256": "62991e3faf54c544e0c06a4e5bb8c50bf788c2d35085f38f9d4c8d3821ddc68b",
+  "object_sha256": "f86bf53a5d220f8865c5d0a8dc11f36fc8c3bee7dcfaa5d5f2e14b6b04bd7070",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.LocalWhiteInversion\t62991e3faf54c544e0c06a4e5bb8c50bf788c2d35085f38f9d4c8d3821ddc68b\tf86bf53a5d220f8865c5d0a8dc11f36fc8c3bee7dcfaa5d5f2e14b6b04bd7070\t3.419",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.exterior_intervals_vanish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_interval_inversion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_interval_scale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

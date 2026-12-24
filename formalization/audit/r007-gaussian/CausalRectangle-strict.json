@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.CausalRectangle",
+  "scope": "All positive-mass endpoint rectangles of the stationary continuously killed causal Gaussian process have positive prefactors with one common exponential rate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CausalRectangle.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.KilledReferenceFlow": "32f9812ffd759bbd8d1fa22e2505e2999060f2f96f46cce037fdeab721977f80",
+    "KiwiLean.R007.EndpointRectanglePair": "dbc92ce339dbc47986e4f24fae43507bf3c84b7bb238282a9fd72c6f0467b0e4"
+  },
+  "source_sha256": "befe047a3ee7a336809d51b55edffd469cdac0a4d47e09eda9b2e004e76f0266",
+  "object_sha256": "ab098d72384650b0dde2180ba68966f81d789b36d3d76059a2593cb6adc270b1",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CausalRectangle\tbefe047a3ee7a336809d51b55edffd469cdac0a4d47e09eda9b2e004e76f0266\tab098d72384650b0dde2180ba68966f81d789b36d3d76059a2593cb6adc270b1\t4.536",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_rectangle_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

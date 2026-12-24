@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.PacketCoordinates",
+  "scope": "Actual interior raw sheet records versus the exterior have independent product law; the tested positions are recovered by the true packet predictors.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PacketCoordinates.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.LocalPacketCut": "b80850c5547f4cbe229982d90f70cc48322b371181fc480fde95b025603d4024",
+    "KiwiLean.R007.WhiteSheetProduct": "1645a829a15f5d59583a4d05ef477ff4beea59fe734e955989e9a614b394bafa"
+  },
+  "source_sha256": "7f96261539339b18012edde6e32d167ec9d78046d898655599b9353b8e33692a",
+  "object_sha256": "6cdd9c74e36d5fc51c36002f1c28fde67a537638a6c4ae117d36505bece1db8d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PacketCoordinates\t7f96261539339b18012edde6e32d167ec9d78046d898655599b9353b8e33692a\t6cdd9c74e36d5fc51c36002f1c28fde67a537638a6c4ae117d36505bece1db8d\t4.448",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_joint_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_predict_ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

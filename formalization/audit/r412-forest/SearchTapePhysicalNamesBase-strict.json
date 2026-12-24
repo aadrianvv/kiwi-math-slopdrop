@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchTapePhysicalNamesBase",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchTapePhysicalNamesBase.lean",
+  "source_sha256": "7286a30df21bf25048bbb3f837a60c1c6aded72dceda353ae78b5a6861dcc38b",
+  "object_sha256": "d001f605ede0d67579b1b9b8d6cc0043740e22e09ee36502ca31ffc903168f77",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchTapePhysicalNamesBase\t7286a30df21bf25048bbb3f837a60c1c6aded72dceda353ae78b5a6861dcc38b\td001f605ede0d67579b1b9b8d6cc0043740e22e09ee36502ca31ffc903168f77\t2.721",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.BitWork.physical_names",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.BitWork.occ_region",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.BitWork.physical_names' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R412.BitWork.occ_region' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

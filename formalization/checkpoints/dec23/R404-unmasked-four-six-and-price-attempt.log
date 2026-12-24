@@ -1,0 +1,112 @@
+'KiwiLean.R404.VertexMenger.hall_from_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.tracks_from_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.small_vertex_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.avoids_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.single_site_pivot_after_deleting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.VertexMenger.avoid_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.routes_of_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.bundle_of_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.four_iff_two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.positive_pivot_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.real_alternating_arms_after_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.real_pivot_in_one_defect_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.two_pairs_force_local_arms_with_one_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.two_arms_of_transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.recut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.annularJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.dualTransit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outer_four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.outward_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.inward_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.spatial_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:876:79: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ d ≤ 3
+  b ≥ 0
+  a ≥ 4
+  a - b ≤ 0
+where
+ a := ↑(pow (J + 2))
+ b := ↑(pow (J + 3))
+ d := ↑2 ^ (J + 2)
+<stdin>:876:90: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 1
+  d - e ≤ -2
+  b ≥ 0
+  a ≥ 4
+  a - b ≤ 0
+where
+ a := ↑(pow (J + 2))
+ b := ↑(pow (J + 3))
+ d := ↑2 ^ (J + 3)
+ e := ↑2 ^ (J + 2)
+'KiwiLean.R404.Triangular.ArmMenger.separate_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.dyadic_pivot_price' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+<stdin>:907:27: error: Ambiguous term
+  Ico
+Possible interpretations:
+  Finset.Ico 2 (J + 2) : Finset ℕ
+  
+  Set.Ico 2 (J + 2) : Set ℕ
+<stdin>:908:11: error: Ambiguous term
+  Ico
+Possible interpretations:
+  Finset.Ico 2 (J + 2) : Finset ℕ
+  
+  Set.Ico 2 (J + 2) : Set ℕ
+<stdin>:908:40: error: Ambiguous term
+  Ico
+Possible interpretations:
+  Finset.Ico 2 (J + 2) : Finset ℕ
+  
+  Set.Ico 2 (J + 2) : Set ℕ
+<stdin>:910:9: error: Ambiguous term
+  Ico
+Possible interpretations:
+  Finset.Ico 2 (J + 2) : Finset ℕ
+  
+  Set.Ico 2 (J + 2) : Set ℕ
+<stdin>:912:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑U
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:912:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑U
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:918:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑U
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:935:11: error: Ambiguous term
+  Ico
+Possible interpretations:
+  Finset.Ico 2 (J + 2) : Finset ℕ
+  
+  Set.Ico 2 (J + 2) : Set ℕ
+<stdin>:936:11: error: Ambiguous term
+  Ico
+Possible interpretations:
+  Finset.Ico 2 (J + 2) : Finset ℕ
+  
+  Set.Ico 2 (J + 2) : Set ℕ
+'KiwiLean.R404.Triangular.ArmMenger.dyadic_cost_convolution' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.ArmMenger.pivot_four_cost_from_six_gap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

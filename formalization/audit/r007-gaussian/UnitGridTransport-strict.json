@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.UnitGridTransport",
+  "scope": "Exact change from dense grid to translated compact local monitors on the continuous output.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UnitGridTransport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CoupledReference": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "376a91056092d207e28c1d115bed34f1f015d93867f14d1875ca6ed033ef4c96",
+  "object_sha256": "481d3462055aa6adadab16adc37a5d7e909628ae597830a3d131b10b1ce718ad",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UnitGridTransport\t376a91056092d207e28c1d115bed34f1f015d93867f14d1875ca6ed033ef4c96\t481d3462055aa6adadab16adc37a5d7e909628ae597830a3d131b10b1ce718ad\t3.390",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.unit_grid_transport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

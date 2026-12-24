@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.PinIdentification",
+  "scope": "The two-sided white Gaussian cusp field and the causal Markov state model have the same complete monitored law including the signed exterior endpoint observations.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinIdentification.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinFamilyGram": "e0e4a09b9d8a79a85a8fb3872c3196a6927ae1dbd4580e7b0e40dd39defbb12a",
+    "KiwiLean.R007.JointGramLaw": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+  },
+  "source_sha256": "d4c92644a33d44bcc5752dd94f0d17c7269b09046845f35b846976eafd567837",
+  "object_sha256": "2515b15db0245612e72f5ec5be5445fd71db9b68da482ffcad00d272a62937f8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinIdentification\td4c92644a33d44bcc5752dd94f0d17c7269b09046845f35b846976eafd567837\t2515b15db0245612e72f5ec5be5445fd71db9b68da482ffcad00d272a62937f8\t3.437",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_causal_joint_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

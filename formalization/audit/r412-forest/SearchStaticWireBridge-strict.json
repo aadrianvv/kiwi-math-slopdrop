@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R412.SearchStaticWireBridge",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticWireBridge.lean",
+  "source_sha256": "5ad86ca97c19aa7dd46bbfaffe0b9c2dec49860997a93a484c3ffa1386948a26",
+  "object_sha256": "fd2d60364d316ee6ae30953d2e50c8de811e7b7ad79237bf76fd54f96e6a9fcd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticWireBridge\t5ad86ca97c19aa7dd46bbfaffe0b9c2dec49860997a93a484c3ffa1386948a26\tfd2d60364d316ee6ae30953d2e50c8de811e7b7ad79237bf76fd54f96e6a9fcd\t5.237",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.WireQ.fraction_read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_width",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.WireQ.fraction_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.makeRHS_width' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

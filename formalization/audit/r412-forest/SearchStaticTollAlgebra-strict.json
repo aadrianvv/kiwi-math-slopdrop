@@ -1,0 +1,21 @@
+{
+  "module": "KiwiLean.R412.SearchStaticTollAlgebra",
+  "scope": "Checked constituent of deterministic low-stretch preprocessing; not by itself a complete embedding solver or top-50 closure.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R412/SearchStaticTollAlgebra.lean",
+  "source_sha256": "fb1599d90e130b267bd7a9901b316d3913bfebe3cc0b97be4099186d69c305d5",
+  "object_sha256": "51c2f633c74cf49edbbe76ba322b6ea4727a4b5e5c4fa3f5482c5efe7f6e4f57",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R412.SearchStaticTollAlgebra\tfb1599d90e130b267bd7a9901b316d3913bfebe3cc0b97be4099186d69c305d5\t51c2f633c74cf49edbbe76ba322b6ea4727a4b5e5c4fa3f5482c5efe7f6e4f57\t3.037",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fixed_word_polynomial",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiler_stdout": "'KiwiLean.R412.Routing.Diagram.Search.StaticMeter.fixed_word_polynomial' depends on axioms: [propext, Quot.sound]\n"
+}

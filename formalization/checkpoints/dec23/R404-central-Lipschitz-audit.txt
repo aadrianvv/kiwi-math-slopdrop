@@ -1,0 +1,45 @@
+'KiwiLean.R404.Triangular.RecordCross.critical_finite_tail_two_sided_from_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.AnimalJoin.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.AnimalJoin.unique_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.AnimalJoin.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.AnimalJoin.boundary_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.AnimalJoin.cluster_supermultiplicative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.IntervalSmoothing.interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.IntervalSmoothing.bounded_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.IntervalSmoothing.eventual_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.central_ratio_of_polynomial_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.positive_exact_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.central_unregularized_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.central_unregularized_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.finite_size_positive_in_every_late_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.critical_polynomial_of_disk_and_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.central_relative_of_disk_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.critical_polynomial_from_eventual_tail_and_first_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.true_central_of_eventual_tail_and_first_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.critical_polynomial_floor_from_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.central_relative_from_actual_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.critical_polynomial_floor_all_sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.central_relative_uniform_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.AnimalTilt.ratio_relative_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KiwiLean.R404.Triangular.central_weighted_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.central_relative_lipschitz_from_actual_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

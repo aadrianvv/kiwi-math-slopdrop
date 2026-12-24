@@ -1,0 +1,2 @@
+'KiwiLean.R404.Triangular.SchoenfliesGraph.edgeArc_polygonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.Triangular.SchoenfliesGraph.draw_isDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]

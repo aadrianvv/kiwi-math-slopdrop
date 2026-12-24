@@ -1,0 +1,36 @@
+{
+  "module": "KiwiLean.R007.KilledReference",
+  "scope": "At every positive duration, the actual continuously monitored two-coordinate repeated-pole OU survival endpoint-pair law is equivalent to independent Gaussian endpoints restricted to the negative readout region, with a square-integrable density.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/KilledReference.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.InvisibleSteering": "f63fe5e3c4f8844b5928641b63520d27f02dbd7615d89024bf951e0c9e96abcc",
+    "KiwiLean.R007.FiniteEndpointLaw": "cd05eb6c41bd9c7a86646811813825003502ec1d8468653ff807cd10f7150182",
+    "KiwiLean.R007.ContinuousReference": "be19317de41526c339e2ee2fac8b0a3d3367178f5a1a1999c50b3c8c9fa609cb",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85",
+    "KiwiLean.P4a.ShiftKilling": "e0a59680d92b581de656f7227196e2d1c91490961e8433ebf1e0c468e080aa66"
+  },
+  "source_sha256": "033d89f43b3e59c5f924f5df81087ed4046b6370c024a186a4f9e0124c25a156",
+  "object_sha256": "d86527c5593aa85756111019b0b1f34b9546663f0134e2158ed7dc1b0607ae59",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.KilledReference\t033d89f43b3e59c5f924f5df81087ed4046b6370c024a186a4f9e0124c25a156\td86527c5593aa85756111019b0b1f34b9546663f0134e2158ed7dc1b0607ae59\t4.352",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hidden_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.hidden_killed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

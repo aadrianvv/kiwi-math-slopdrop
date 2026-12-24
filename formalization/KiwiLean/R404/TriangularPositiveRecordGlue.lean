@@ -1,5 +1,6 @@
 import KiwiLean.R404.ReservoirProductInversion
 import KiwiLean.R404.TriangularFixedReservoirTransfer
+import KiwiLean.R404.Dec24ReservoirMarginalCore
 
 /-! R404 §§8–9: from actual exterior record laws to a positive
 whole-plane finite-cluster atom. The conditional product law is
@@ -15,14 +16,6 @@ namespace ReservoirPartition
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     {S : Set Ω} {V : Ω → ℕ∞} (R : ReservoirPartition μ S V ι)
-
-def marginal (i : ι) (k : Fin (R.count i)) : Measure ℕ :=
-  (μ[|R.record i]).map (R.hiddenMass i k)
-
-theorem isProbabilityMeasure_marginal (i : ι) (hi : μ (R.record i) ≠ 0) (k : Fin (R.count i)) :
-    IsProbabilityMeasure (R.marginal i k) := by
-  let : IsProbabilityMeasure (μ[|R.record i]) := cond_isProbabilityMeasure hi
-  exact (Measure.isProbabilityMeasure_map_iff (R.measurable_hidden i k).aemeasurable).mpr inferInstance
 
 omit [IsFiniteMeasure μ] in
 theorem conditional_sum_eq_reservoirProductMass (i : ι) (hi : μ (R.record i) ≠ 0) (n : ℕ) :

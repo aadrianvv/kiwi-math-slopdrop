@@ -1,0 +1,11 @@
+--- a/TauCeti/RepresentationTheory/FDRep/Basic.lean
++++ b/TauCeti/RepresentationTheory/FDRep/Basic.lean
+@@ -117,7 +117,7 @@
+     [Module k V] [FiniteDimensional k V] (g : G) :
+     (trivial k G V).character g = Module.finrank k V := by
+   have hone : trivial k G V g = 1 :=
+-    LinearMap.ext fun v => by rw [trivial_apply, _root_.one_apply_eq_self]
++    LinearMap.ext fun v => by rw [trivial_apply, _root_.Module.End.one_apply]
+   rw [character, hone, LinearMap.trace_one]
+ 
+ /-- **The character is additive on products of representations.** This is the unbundled counterpart

@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.WhiteSoftCapLaw",
+  "scope": "True white-noise fixed-cap event with both pins equals actual stationary cap Markov probability",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteSoftCapLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ArbitraryPinnedEvent": "fab4c7fe1abbae7543e5d05683a09d3dba3e9e79c93aaef5676def90fdeaa915",
+    "KiwiLean.R007.ShiftedCapEvent": "78f24dad5afbbf7c3da0f345478c269f8efbb57fd8d9d1329328f56f31e4d90b"
+  },
+  "source_sha256": "fecc01e632fa3b0f89abeb0cd26672187ed60270fe413b73b320fc136c904b20",
+  "object_sha256": "587fae4be7998dcc093192423ad8361d59263f8e0f8436b8c50c33e3a7364f4e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteSoftCapLaw\tfecc01e632fa3b0f89abeb0cd26672187ed60270fe413b73b320fc136c904b20\t587fae4be7998dcc093192423ad8361d59263f8e0f8436b8c50c33e3a7364f4e\t3.429",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_cap_is_causal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
