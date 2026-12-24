@@ -2,11 +2,20 @@
 
 The [joint theorem](KiwiLean/R404/RankedFromCriticalArms.lean) uses the [rank-16 proof](../r398/README.md) to supply a positive one-arm prefactor and power saving on the same triangular-lattice product space for both the cluster-size and shape conclusions. Both optional adapters and the two rank-16 bridge modules passed strict compilation and kernel replay.
 
-The result is **conditional**. The weakest inputs so far suffice for
-`KiwiLean.R404.Triangular.Shape.ranked_from_bounded_snapshot`.
+The joint conclusion is **conditional**. The two-sided estimate for
+the critical alternating four-arm probability in disks now follows
+from the checked charts in `proved_disk_four_arms`. Thus
+`ranked_from_one_limit` requires only weak convergence of the one-time
+quad-state laws at scaled tilt −1 along the integer meshes.
 
-1. For all sufficiently large disk radii R, the critical one-site alternating four-arm probability multiplied by R^(5/4) stays between two fixed positive constants. [ClockPowerOrder](../../KiwiLean/R404/ClockPowerOrder.lean) supplies the scale and translation estimates without requiring that this quantity converge.
-2. On successive integer meshes, one sequence of one-time quad-state laws converges weakly, with the scaled biases converging to a strictly negative value.
+An alternative, `ranked_from_open_disks`, reduces the problem to two
+critical inputs. The first is a positive limit of the four-arm probability
+times R^(5/4). The second is the comparison in
+[OpenDiskTests](../../KiwiLean/R404/FillLimit.lean), for arbitrarily small
+positive cutoffs. The annuli have positive inner radii in macroscopic
+units before either mesh goes to zero. This uses
+[disk mixing](../../KiwiLean/R404/MixDiskLimit.lean) and
+[simultaneous comparison](../../KiwiLean/R404/MixAnnularScale.lean).
 
 The previous routes are retained. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
@@ -39,7 +48,7 @@ color exchange through a second weak limit by choosing a diagonal sequence
 of actual meshes. The monotone coupling between opposite tilts then
 squeezes every path of scaled bias approaching zero.
 
-[FourShells](../../KiwiLean/R404/FourShells.lean) derives a uniform bound K(s/t)^(5/4) for the balanced four-arm event from item 1 alone. [GateSharp](../../KiwiLean/R404/GateSharp.lean) supplies the prescribed critical gates. [ExteriorSharp](../../KiwiLean/R404/ExteriorSharp.lean) and [the fan estimate](../../KiwiLean/R404/RimFanLoss.lean) control the separated paths. The [iteration](../../KiwiLean/R404/ShellIteration.lean) absorbs the losses on both cuts.
+[FourShells](../../KiwiLean/R404/FourShells.lean) derives a uniform bound K(s/t)^(5/4) for the balanced four-arm event from the two-sided four-arm bound alone. [GateSharp](../../KiwiLean/R404/GateSharp.lean) supplies the prescribed critical gates. [ExteriorSharp](../../KiwiLean/R404/ExteriorSharp.lean) and [the fan estimate](../../KiwiLean/R404/RimFanLoss.lean) control the separated paths. The [iteration](../../KiwiLean/R404/ShellIteration.lean) absorbs the losses on both cuts.
 
 [SwitchPrices](../../KiwiLean/R404/SwitchPrices.lean) also recovers the six-arm test from the older moving-radius literature input. For four arms starting at a small radius, [four disjoint wires](../../KiwiLean/R404/HexWires.lean) and [local recoloring](../../KiwiLean/R404/SwitchMicro.lean) move the starts to consecutive neighbors. [Color switching](../../KiwiLean/R404/SwitchComparison.lean) then bounds these events by the single-site alternating probability. This removes the separate fixed-radius input.
 

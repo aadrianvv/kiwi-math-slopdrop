@@ -51,6 +51,29 @@ coordinates, with no algebraic independence hypothesis. That part remains
 open in Lean. In particular, the generic theorem does not specialize to
 a fixed nongeneric configuration by continuity. The ranked row is partial.
 
+## Natural coordinates
+
+[Closure](KiwiLean/R420/Closure.lean) proves the multiplication law (9)
+of §2. The hypotheses on the finite-dimensional reduction are socle
+duality, the missing-face bound, injectivity of ℓ² in degree s−1 and
+injectivity of ℓ on each vertex image in degree s. Under these hypotheses
+the invisible forms carry a commutative associative product with unit ℓ,
+satisfying xy = ℓ(x ∗ y).
+
+[FaceSum](KiwiLean/R420/FaceSum.lean) and
+[Symmetry](KiwiLean/R420/Symmetry.lean) give an identity summed over
+omitted factors. [Balance](KiwiLean/R420/Balance.lean) inserts repeated
+copies of a single factor and cancels the summands by induction.
+[Divide](KiwiLean/R420/Divide.lean) then descends to degree zero.
+
+[Lift](KiwiLean/R420/Lift.lean) proves uniqueness of a quadratic
+correction by moving the origin. [Crease](KiwiLean/R420/Crease.lean)
+deduces a separating hyperplane from a nontrivial
+[lift](KiwiLean/R420/Lifted.lean) with the
+[graph hypotheses](KiwiLean/R420/PolyGraph.lean). The geometric
+hypotheses, the construction of the lift from the products, and the
+exclusion of a separating hyperplane remain to be verified.
+
 ## Replay
 
 From the repository root with the pinned toolchain, run

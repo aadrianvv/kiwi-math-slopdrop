@@ -25,7 +25,7 @@ theorem prefix_ext {m w : ℕ} (x : ArrayPair m) (t : ArrayPair w) :
     rw [countX,dite_eq_left hi]
     exact Fin.append_left x.2 t.2 i
 
-private theorem packet_cap (M : ℝ) (P : 0 < M) (m w N : ℕ) (hn : 0 < N)
+theorem packet_cap (M : ℝ) (P : 0 < M) (m w N : ℕ) (hn : 0 < N)
     (hf : 2*N ≤ w) (hl : ((m+2*N:ℕ):ℝ) ≤ 1*M) (s : ℕ) :
     (packetLaw (boltzTilt M P) m w).real {s} ≤ reservationConstant 1 / ((N:ℝ)*sqrt N) := by
   let q := boltzTilt M P

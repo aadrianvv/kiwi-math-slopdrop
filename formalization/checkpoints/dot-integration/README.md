@@ -364,6 +364,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [MixAnnularScale](../../KiwiLean/R404/MixAnnularScale.lean) transfers the conditional laws at a bounded number of separated marked sites to laws conditioned on annuli. It retains the mark bits and remote observations.
 * **12.** [FullCuts](../../KiwiLean/R007/FullCuts.lean) combines the central event with two weighted ballot estimates to cover the full range of geometric cuts.
 
+### Open disks, partition lower bounds and multiplication on invisible forms
+
+* **7.** [FillLimit](../../KiwiLean/R404/FillLimit.lean) reduces the negative-tilt weak limit to comparisons in open disks at arbitrarily small cutoffs and convergence of the rescaled four-arm probability to a positive constant. The [optional adapter](../../optional/r404-absolute-arm/README.md) carries these two hypotheses to the joint conclusion. The two-sided estimate already proved does not imply convergence on its own.
+* **12.** [LowSurvivalLower](../../KiwiLean/R007/LowSurvivalLower.lean) proves a buffered lower bound across the low blocks at each exponent above the stationary rate. [JointBallot](../../KiwiLean/R007/JointBallot.lean) retains the exact total size while imposing the tail ballot and slope constraints, with an explicit error. Combining the blocks and obtaining sharp asymptotics remain open.
+* **34.** [Closure](../../KiwiLean/R420/Closure.lean) proves the multiplication law for invisible forms under the socle and injectivity hypotheses. [Crease](../../KiwiLean/R420/Crease.lean) proves a geometric consequence of a nontrivial lift. See [P26b scope](../../P26b-SCOPE.md) for what separates these results from reconstruction in the given coordinates.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
