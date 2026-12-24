@@ -58,3 +58,10 @@ import KiwiLean.S0333.RankChain
 #print axioms KiwiLean.S0333.rankStep_weighted_top
 #print axioms KiwiLean.S0333.rankStep_weighted_interior
 #print axioms KiwiLean.S0333.rankStep_total
+#print axioms KiwiLean.S0333.rank_martingale_identity
+#print axioms KiwiLean.S0333.hitBeforeProb_rank_le_of_martingale
+#print axioms KiwiLean.S0333.hitBeforeProb_rank_le
+#print axioms KiwiLean.S0333.hitProb_rank_le_hitBefore_add_top
+#print axioms KiwiLean.S0333.hitProb_rankTop_succ_le
+#print axioms KiwiLean.S0333.hitProb_rankTop_le_mul
+#print axioms KiwiLean.S0333.hitProb_rankTop_le_mul_power
