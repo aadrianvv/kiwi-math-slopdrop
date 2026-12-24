@@ -7,13 +7,22 @@ The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_criti
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.
 2. `DiskThreshold.Published98` for the GPS trajectory law.
 
-The alternative theorem `ranked_from_static_anchor` replaces item 2 by
-[`StaticAnchor`](../../KiwiLean/R404/StaticAnchor.lean). It requires a sequence of
-biases on the integer meshes with scaled bias tending to one strictly negative
-number, weak convergence of the one-time quad-state laws along that sequence,
-and a sequence of dilations of the limiting law with a color-invariant weak
-limit. These conditions are explicit assumptions. The two routes give the
-same `JointConclusion`.
+The weaker spatial input in `ranked_from_negative_snapshot` replaces
+item 2 by a single convergent sequence of one-time quad-state laws on
+integer meshes. The sequence of scaled biases must converge to a
+strictly negative number. [Guard stability](../../KiwiLean/R404/VariableArmStability.lean)
+and the [uniform window](../../KiwiLean/R404/VariableArmWindow.lean) now
+supply the self-dual zoom limit from the same critical estimates. The
+older [static anchor](../../KiwiLean/R404/StaticAnchor.lean) interface
+is also available. All routes have the same `JointConclusion`.
+
+[GuardNet](../../KiwiLean/R404/VariableArmNet.lean) covers interior
+tiles by a bounded number of squares and extracts four arms from every
+pivotal in them. The [sum over the squares](../../KiwiLean/R404/VariableArmUnion.lean)
+uses [Russo's formula](../../KiwiLean/R404/VariableRusso.lean) with fixed
+inhomogeneous probabilities off the squares. Together with the
+[mismatch bound](../../KiwiLean/R404/VariableArmMismatch.lean), this gives
+continuity at zero tilt for each fixed guarded comparison.
 
 [FiveArea](../../KiwiLean/R404/FiveArea.lean) deduces the five-arm area bound from item 1. The proof uses the [two disjoint continuations](../../KiwiLean/R404/FiveTwin.lean) of a horizontal pivotal and the [counting bound](../../KiwiLean/R404/TwinCount.lean) for boxes carrying such pivotals. [SixPower](../../KiwiLean/R404/SixPower.lean) pays for an extra open path using the one-arm bound from rank 16. The resulting six-arm exponent 33/16 is strictly larger than 2, which suffices for the shortcut estimates.
 

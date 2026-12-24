@@ -178,6 +178,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinFirstQuarter](../../KiwiLean/R411/KarlinFirstQuarter.lean) adds 6,444 pairs below n = 256 to the earlier large-order result. All conclusions apply to every nonnegative cap.
 
+### Single-snapshot reduction and formulas on guarded regions
+
+* **7.** [The joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now follows from the sharp critical four-arm disk law and a single convergent sequence at strictly negative tilt on integer meshes. [VariableArmWindow](../../KiwiLean/R404/VariableArmWindow.lean) proves guard stability, discharging the self-dual zoom hypothesis.
+* **28.** [SampleBound](../../KiwiLean/P25a/SampleBound.lean) rules out shattering in a coloured structure with the splitting property by bounding the number of responses on each finite sample. [CountableModels](../../KiwiLean/P25a/CountableModels.lean) shows how to extend a finite tuple match between models.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

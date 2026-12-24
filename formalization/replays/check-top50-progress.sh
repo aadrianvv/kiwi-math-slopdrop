@@ -52,6 +52,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{FiveOrder,FiveLayout,FiveFan,FiveTrials,FiveFirstPrice,SixPower})
       modules+=(KiwiLean.R404.{FiveAngular,FiveCurves,FiveExterior,FiveMaintain,FiveMesh,FiveRoutes,FiveLanding,FiveTwin,VariableRusso})
       modules+=(KiwiLean.R404.{FiveWall,FivePayment,FiveLoss,FiveArea,VariableArmBK,VariableArmPrice})
+      modules+=(KiwiLean.R404.{VariableArmSum,VariableArmUnion,VariableArmMismatch,VariableArmNet,VariableArmGuard,VariableArmStability,VariableArmWindow})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -147,6 +148,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{PairCoding,WindowCoding,TupleSwitches,PairedSwitches})
       modules+=(KiwiLean.P25a.{LateMarkers,MarkerCoding,CodingCriteria,OrbitTypes,TypeTransport,FormulaCoding,MonadicNIP})
       modules+=(KiwiLean.P25a.{GridScale,PairGap,GuardedRegions})
+      modules+=(KiwiLean.P25a.{Rectangular,Projections,FormulaRegions,TraceCodes,TraceAssembly,SampleBound,CountableModels})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

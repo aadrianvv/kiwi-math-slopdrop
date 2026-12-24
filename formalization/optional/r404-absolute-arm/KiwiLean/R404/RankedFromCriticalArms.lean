@@ -2,6 +2,7 @@ import KiwiLean.R404.ShapeFromCriticalArms
 import KiwiLean.R404.GateFromCriticalArms
 import KiwiLean.R404.FiveArea
 import KiwiLean.R404.StaticAnchor
+import KiwiLean.R404.VariableArmWindow
 import KiwiLean.R404.Dec24R398AbsoluteDisk
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
@@ -9,7 +10,7 @@ import KiwiLean.R404.Dec24R398AbsoluteDisk
 Both conclusions use the same one-time laws and critical disk four-arm
 asymptotic. The gate comparison follows from first-failure and block estimates.
 Rank 16 supplies the one-arm prefactor and power saving on the same site
-space. Either a single static anchor with a self-dual zoom limit or the
+space. Either a single negative snapshot on integer meshes or the
 printed path law supplies the required one-time laws.
 -/
 noncomputable section
@@ -38,9 +39,9 @@ def JointConclusion : Prop :=
       ∀ j x, F j x = iteratedDeriv j (fun v => v^(-(1+sizeExponent)) * F 0 (x*v^parameterExponent)) 1) ∧
       (∃ Q : ShapeParameter→ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q)
 
-theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
+private theorem ranked_core {c : ℝ} (hc : 0 < c)
     (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
-    (path : SpatialLaws) : JointConclusion := by
+    (supply : GuardStability → SpatialLaws) : JointConclusion := by
   obtain ⟨d,η,hd,hη,disk⟩ := proved_disk_one_arm
   obtain ⟨e,ep,eh,scalar⟩ := nearCritical_profile_from_critical_arms
   obtain ⟨b,bp,_,shape⟩ := shape_companion_from_critical_arms
@@ -54,10 +55,27 @@ theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
       (lt_add_one d))).mono fun _ a => ⟨a.1.le,a.2.le⟩
   obtain ⟨_,_,env⟩ := Pivotal.critical_envelope_from_two_sided_order (half_pos hd) one
   have prices := Switch.critical_prices sharp (Five.tests_of_sharp hc sharp env)
+  have path := supply (guard_stability_of_prices env prices)
   have gate := Nolin.Gates.gate_from_critical_arms prices hc sharp env hp
     (le.trans_lt eh)
   exact ⟨scalar hp le hc hd sharp hη disk prices gate path,
     shape hp (min_le_right _ _) hc hd sharp hη disk prices gate path⟩
+
+theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
+    (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
+    (path : SpatialLaws) : JointConclusion :=
+  ranked_core hc sharp (fun _ => path)
+
+/-- One convergent sequence at a strictly negative tilt suffices. -/
+theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
+    (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
+    (ap : 0 < a) (base : Tendsto (natBiasLaw q) atTop (𝓝 v))
+    (raw : Tendsto (fun n : ℕ => ((q n:ℝ)-1/2)*((n+1:ℕ):ℝ)^(3/4:ℝ)) atTop (𝓝 (-a))) :
+    JointConclusion := by
+  apply ranked_core hc sharp
+  intro stable
+  have source : StaticAnchor := ⟨q,v,a,ap,base,raw,stable.zoom ap base raw⟩
+  exact source.spatial
 
 theorem ranked_from_static_anchor {c : ℝ} (hc : 0 < c)
     (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -70,6 +88,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
   ranked_from_spatial_laws hc sharp
     (path.signed_from_circle_clock canonical_boundary_circles hc (canonical_annular_sharp sharp))
 
+#print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor
 #print axioms ranked_from_critical_arms
 end KiwiLean.R404.Triangular.Shape
