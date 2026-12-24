@@ -1,5 +1,5 @@
 import itertools, random
-from math import prod
+from math import prod, comb
 
 def box(V):
     return itertools.product(*[range(v + 1) for v in V])
@@ -142,9 +142,36 @@ for _ in range(400):
             if D(C, l) * D(A, k) > D(C, k) * D(A, l):
                 note("D_ratio_pair", R, a, (k, l))
 
+# Explicit type-three sharpness witness  [rankDrop_sharpE_802/803, rankDrop3_sharp_802/803]
+# A=x^804 y^413 Z, B=x^413 y^804 Z, E=(z1...z5)^248, |Z|=23.
+# On the flat range the three-box drop is D_E(k)-2^23.  With t=1240-k,
+# D_E(k)=rank5(t)-rank5(t-1), where the bounded five-chain rank has only
+# the zero and one upper-bound-violation terms for these t.
+def rank5(t):
+    if t < 0:
+        return 0
+    return comb(t + 4, 4) - 5 * comb(t - 248 + 3, 4)
+
+def drop5(t):
+    return rank5(t) - rank5(t - 1)
+
+sharp_drops = []
+for k, expected_E, expected_h in [(802, 8390860, 2252), (803, 8385005, -3603)]:
+    t = 1240 - k
+    dE = drop5(t)
+    direct = comb(t + 3, 3) - 5 * comb(t - 248 + 2, 3)
+    if dE != expected_E or direct != expected_E:
+        note("rankDrop_sharpE", [804, 413] + [1] * 23, 248, k, f"{dE}, {direct} vs {expected_E}")
+    dh = dE - 2**23
+    if dh != expected_h:
+        note("rankDrop3_sharp", [804, 413] + [1] * 23, 248, k, f"{dh} vs {expected_h}")
+    sharp_drops.append(dh)
+if not (sharp_drops[0] > 0 and sharp_drops[1] < 0):
+    note("ranked_type_three_nonunimodal", [804, 413] + [1] * 23, 248, (802, 803), str(sharp_drops))
+
 print(f"boxes tested: {trials}")
 if bad:
     for k, v in bad.items():
         print("FAIL", k, len(v), v[:3])
 else:
-    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas, the S-steps, F_mul_shift_Icc and Lemma 4 (4) for single-coordinate pairs")
+    print("all statement cross-checks passed: equation (1), D_nonneg, D_pos_iff, D_lc, D_mono, F_mul_S1, F_mul_S2, box_inter, equation (5), the gain formulas, the S-steps, F_mul_shift_Icc, Lemma 4 (4), and the explicit type-three sharpness drops")

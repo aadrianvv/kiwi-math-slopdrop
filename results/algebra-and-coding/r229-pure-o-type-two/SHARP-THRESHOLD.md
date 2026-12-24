@@ -35,3 +35,25 @@ D_E(792)=8\,420\,425>8\,388\,608=2^{23}>8\,329\,936=D_E(810).
 $$
 
 Hence $h_{792}>h_{793}$ but $h_{810}<h_{811}$. For any higher type, add one degree-$1240$ pure power in a fresh variable for each additional maximal monomial. Each such addition increases every positive-degree entry by exactly one and preserves both inequalities. $\square$
+
+## Formalized variant
+
+The Lean closure uses the same construction with the smaller largest exponent $804$ and adjacent indices. Explicitly, in 25 variables put $Z=z_1\cdots z_{23}$ and
+
+$$
+A=x^{804}y^{413}Z,\qquad B=x^{413}y^{804}Z,\qquad E=(z_1z_2z_3z_4z_5)^{248}.
+$$
+
+All three have degree $1240$. Their pairwise intersection $C=x^{413}y^{413}Z$ has $D_C(k)=2^{23}$ at $k=802,803$, while $A,B$ are flat at both steps and all intersections with $E$ vanish there. The five-chain formula gives
+
+$$
+D_E(802)=8\,390\,860,\qquad D_E(803)=8\,385\,005,
+$$
+
+so the union drops are
+
+$$
+h_{802}-h_{803}=2\,252>0,\qquad h_{803}-h_{804}=-3\,603<0.
+$$
+
+Thus $h_{803}<h_{802}$ and $h_{803}<h_{804}$. This variant is proved in `KiwiLean/R229/Sharp.lean` and combined with the positive theorem as `KiwiLean/R229.r229_ranked_closure`; see the [formalization scope](../../../formalization/R229-SCOPE.md).

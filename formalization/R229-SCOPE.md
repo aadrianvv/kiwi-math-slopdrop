@@ -157,12 +157,28 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 - **`hseq_eq_hrank`** identifies that integer sequence with the actual natural-number `hrank` of the union of the two boxes, including the cast through inclusion–exclusion subtraction.
 - **`ranked_type_two_unimodal`** is the full positive ranked statement: for equal-degree `A,B` with `deg (A ⊓ B) < deg A`, there are `m ≤ n ≤ deg A` such that every rank is at most `hrank A B m`, every entry between `m` and `n` equals that maximum, steps before `m` are strictly increasing, steps inside the plateau are flat, and steps after `n` are strictly decreasing.
 
-Replay: `bash replays/check-r229.sh` checks source hashes and builds all seventeen modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 126 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all seventeen modules, all 126 reports, and all 600 numerical cross-checks.
+`KiwiLean/R229/Composition.lean` — finite composition and exact rank formulas:
 
-## Not claimed
+- **`card_antidiagonalTuple`** proves stars and bars by an explicit equivalence between fixed-cardinality multisets and exponent vectors, using `Sym.card_sym_eq_choose`; no large finite enumeration is used.
+- `rank_const_eq_filter` and **`rank_one_eq_choose`** connect constant boxes to filtered antidiagonal tuples and binary boxes to `powersetCard`.
+- For `c < t < 2(c+1)`, `rank_const_add_violations` partitions tuples into the bounded set and disjoint single-coordinate violation sets. Subtracting `c+1` from a violating coordinate gives the shifted-tuple cardinality exactly.
+- **`drop_const_five`** derives the five-chain drop `rank(t)-rank(t-1) = choose(t+3,3) - 5*choose(t-c+2,3)` from two consecutive bounded-rank formulas and binomial recurrences.
+- Flat-middle rank lemmas compute `rank (cons a R) k = |box R|` when `deg R ≤ k ≤ a`. Their consequences compute the second generator's rank and prove the constant intersection drop without expanding any large box. Zero-suffix and zero-head rank reductions are also verified.
 
-**Sharpness of the type threshold** remains open. The ranked row also requires an explicit nonunimodal type-three example; that companion is not yet formalized. Consequently R229 remains 🟡 and is not counted as a full closure, even though the complete positive type-two obligation is now proved without weakened hypotheses.
+`KiwiLean/R229/Sharp.lean` — **explicit type-three sharpness and the combined closure**:
 
-Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and both inequalities (3) and (4) of Lemma 4 are complete. Nothing in the positive theorem is weakened: the statements are the manuscript's.
+- The formalized witness uses 25 variables and common degree 1240:
+  `A = x^804 y^413 Z`, `B = x^413 y^804 Z`, and `E = (z1...z5)^248`, where `Z = z1...z23`.
+  Their pairwise intersection `C = x^413 y^413 Z` has degree 849; every intersection with `E` has degree five and therefore vanishes in the degrees used below.
+- On `436 ≤ k ≤ 804`, both `A` and `B` have rank `414 * 2^23`. On `436 ≤ k ≤ 826`, the rank drop of `C` is exactly `2^23 = 8,388,608`.
+- `hrank3` is the actual rank of the union of the three boxes. An addition-only three-set inclusion–exclusion theorem avoids truncated natural subtraction. On the flat range, **`rankDrop3_sharp_eq_sub`** proves `Δh3(k) = ΔhE(k) - 2^23`.
+- The five-chain formula gives `ΔhE(802) = 8,390,860` and `ΔhE(803) = 8,385,005`. Consequently **`rankDrop3_sharp_802 = 2252`** and **`rankDrop3_sharp_803 = -3603`**, so `h803 < h802` and `h803 < h804`.
+- **`ranked_type_three_nonunimodal`** records the common degrees, pairwise incomparability, and both strict inequalities. **`r229_ranked_closure`** conjoins this witness with the arbitrary-codimension positive type-two theorem, discharging the complete ranked row.
 
-No `sorry`, `admit` or added axiom appears in the checked files.
+Replay: `bash replays/check-r229.sh` checks source hashes and builds all nineteen modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 137 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the statements on 600 random boxes and evaluates the exact type-three drops, including `8,390,860 - 2^23 = 2252` and `8,385,005 - 2^23 = -3603`. The strict replay passed all nineteen modules, all 137 reports, and every numerical cross-check.
+
+## Closure status
+
+✅ **R229 is fully closed.** Both ranked obligations are proved with their original quantifiers and scope: arbitrary type-two pure `O`-sequences are unimodal with flat steps only at the maximum, and the explicit type-three example proves the universal type threshold sharp. No hypothesis is weakened and no part of the statement is assumed.
+
+No `sorry`, `admit`, `native_decide`, or added axiom appears in the checked files.
