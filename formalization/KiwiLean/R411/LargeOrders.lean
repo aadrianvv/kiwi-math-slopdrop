@@ -21,7 +21,7 @@ theorem rationalFactor_large (hk : 207 ≤ k) (hr : 4 ≤ r) :
   refine le_trans (b := (36/25:ℝ) * (1/(1+(1+1/207)*(1+1/4)/2)-1/3)) (by norm_num) ?_
   gcongr
 
-private theorem scale_exponential (hr : r ≤ 49) :
+theorem large_scale_exponential (hr : r ≤ 49) :
     0.35 * Real.exp (-0.156 * r) < 0.4 * 0.854^r := by
   have he : Real.exp (-0.156) ≤ 0.856 := by
     rw [Real.exp_neg, inv_le_iff_one_le_mul₀ (by positivity)]
@@ -53,7 +53,15 @@ theorem large_orders_exponential (hn : 256 ≤ n) (hl : 4 ≤ n-k) (hu : n-k ≤
       |iteratedDeriv k f 0| /
         iteratedDeriv k (fun x => (Polynomial.Chebyshev.T ℝ n).eval x) 1 := by
   obtain ⟨f,hf,he⟩ := large_orders_rational hn hl hu
-  exact ⟨f,hf,(scale_exponential hu).trans_le he⟩
+  exact ⟨f,hf,(large_scale_exponential hu).trans_le he⟩
+
+theorem large_scale_central (hn : 256 ≤ n) (hu : n-k ≤ 25) :
+    3 / ((2*k+1:ℕ):ℝ) < 0.4 * 0.854^(n-k) := by
+  have hc : (415:ℝ) ≤ ((2*k+1:ℕ):ℝ) := by exact_mod_cast (show 415 ≤ 2*k+1 by omega)
+  exact lt_of_le_of_lt (div_le_div_of_nonneg_left (by norm_num) (by norm_num) hc)
+    (lt_of_lt_of_le (b := 0.4 * (0.854:ℝ)^25) (by norm_num)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by norm_num) (by norm_num) hu)
+        (by norm_num)))
 
 /-- The central estimate in (6) suffices up to complementary order 25. -/
 theorem large_orders_central (hn : 256 ≤ n) (hl : 4 ≤ n-k) (hu : n-k ≤ 25) :
@@ -61,12 +69,7 @@ theorem large_orders_central (hn : 256 ≤ n) (hl : 4 ≤ n-k) (hu : n-k ≤ 25)
       |iteratedDeriv k f 0| /
         iteratedDeriv k (fun x => (Polynomial.Chebyshev.T ℝ n).eval x) 1 := by
   obtain ⟨f,hf,he⟩ := large_orders_rational hn hl (by omega : n-k ≤ 49)
-  refine ⟨f,hf,lt_of_lt_of_le ?_ he⟩
-  have hc : (415:ℝ) ≤ ((2*k+1:ℕ):ℝ) := by exact_mod_cast (show 415 ≤ 2*k+1 by omega)
-  exact lt_of_le_of_lt (div_le_div_of_nonneg_left (by norm_num) (by norm_num) hc)
-    (lt_of_lt_of_le (b := 0.4 * (0.854:ℝ)^25) (by norm_num)
-      (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by norm_num) (by norm_num) hu)
-        (by norm_num)))
+  exact ⟨f,hf,(large_scale_central hn hu).trans_le he⟩
 
 #print axioms large_orders_exponential
 #print axioms large_orders_central

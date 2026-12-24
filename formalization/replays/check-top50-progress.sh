@@ -18,6 +18,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{NolinMarkerFromFour,NolinProfileInputs,CriticalProfileInputs,CriticalShortcutInputs})
       modules+=(KiwiLean.R404.{PartialHarris,CrossGates,CrossGateExtension,LandedFromGates,NormalizedGate})
       modules+=(KiwiLean.R404.{Dec24GPSCofinalSpatialEq6,LogarithmicRusso,GateLogarithmic,GateAreaExtension})
+      modules+=(KiwiLean.R404.{GateCriticalTransfer,GateSeparation})
       ;;
     R419|P26a)
       modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
@@ -29,6 +30,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P26a.{ExtendSpaces,ExtendIdeal,ExtendRegular})
       modules+=(KiwiLean.P26a.{ExtendGrading,ExtendDuality,ExtendReduction,BaseFieldInput})
       modules+=(KiwiLean.P26a.{CanonicalQuotient,CanonicalTrace,CanonicalDuality,CanonicalInput})
+      modules+=(KiwiLean.P26a.{ParameterRank,Squarefree,Ridges,FacetPropagation,TopDegree,RigidityInputs})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -47,6 +49,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{RationalSine,RationalReference,RationalFractional,SecondCertificate,SmallRatios,SmallReference})
       modules+=(KiwiLean.R411.{SmallFractional,SmallOrders,LargeSigma,LargeReference,LargeOrders})
       modules+=(KiwiLean.R411.{MiddleTrig,MiddleSteps,MiddleProduct,MiddleSigma,MiddleExponent,MiddleOrders,NearLarge})
+      modules+=(KiwiLean.R411.{NearMiddle,CentralBounds,CentralGrid,CentralOrders,OrderComparison})
+      modules+=(KiwiLean.R411.{StationaryNodes,NearNodal,NodeProducts,CentralInterpolation})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

@@ -28,6 +28,12 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 * **34.** [CanonicalInput](../../KiwiLean/P26a/CanonicalInput.lean) constructs the reduction data over the generic parameter field. The ranked conclusions now follow from two explicit hypotheses on the actual face ring, the face-ring theorem and Karu–Xiao anisotropy for the sum of the variables.
 * **41.** [MiddleOrders](../../KiwiLean/R411/MiddleOrders.lean) proves the endpoint bound in §6.1 for k and n−k at least 50, improving the leading factor to 0.22. [NearLarge](../../KiwiLean/R411/NearLarge.lean) constructs a single admissible test beating the sum of the first estimate in (9) and the second in (10) throughout §6.3, for every first node beyond the cutoff.
 
+### Joint comparisons and remaining inputs
+
+* **7.** [GateCriticalTransfer](../../KiwiLean/R404/GateCriticalTransfer.lean) gives a second route to the gate estimate via a critical lower bound and a signed derivative comparison. [GateSeparation](../../KiwiLean/R404/GateSeparation.lean) excludes extra four-arm events at prescribed boundary balls while retaining a positive fraction of the critical mass.
+* **34.** [Squarefree](../../KiwiLean/P26a/Squarefree.lean) derives finite dimensionality by reducing monomials to faces. [TopDegree](../../KiwiLean/P26a/TopDegree.lean) uses ridge relations and propagation through the facets to bound the top degree. [RigidityInputs](../../KiwiLean/P26a/RigidityInputs.lean) states exactly what remains for the generic quotient of a four-dimensional sphere. The hypotheses are regularity, absence of lower socle and Karu–Xiao anisotropy.
+* **41.** [OrderComparison](../../KiwiLean/R411/OrderComparison.lean) proves that a single admissible test beats the near and central estimates for all n ≥ 256, all 7 ≤ n ≤ 16, and all k, n−k ≥ 50. Throughout, 3 ≤ k ≤ n−4. [NearMiddle](../../KiwiLean/R411/NearMiddle.lean) uses the weaker cutoff in both §§6.1 and 6.2. [NearNodal](../../KiwiLean/R411/NearNodal.lean) proves the nodal contribution at stationarity and [CentralInterpolation](../../KiwiLean/R411/CentralInterpolation.lean) bounds the central interpolation formula. The finite comparisons for 17 ≤ n ≤ 255 with min(k,n−k) < 50 and the full analytic reduction for the original function class remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
