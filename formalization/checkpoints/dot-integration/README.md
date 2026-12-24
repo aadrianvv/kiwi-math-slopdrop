@@ -224,6 +224,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [PivotalUniform](../../KiwiLean/R404/PivotalUniform.lean) reduces the marked quadrilateral estimate to the bounded-radius and narrow-angle cases under the chart and marked Cardy hypotheses. [PivotalSwap](../../KiwiLean/R404/PivotalSwap.lean) chooses the driving corner using cyclic symmetry.
 * **48.** [Gauges](../../KiwiLean/P25b/Gauges.lean) obtains finite right-unit representatives for path transfers on the actual strong colours. [DecodeRead](../../KiwiLean/P25b/DecodeRead.lean) uses the priority tree theorem to compare two properly marked diagrams, preserving the selected colour at every length and increasing the leaf labels in order. Constructing such diagrams for arbitrary configurations remains open.
 
+### Third-last order and guarded operation palettes
+
+* **41.** [KarlinThird](../../KiwiLean/R411/KarlinThird.lean) covers k = n−3 for n ≥ 18 and all caps. [ThirdData](../../KiwiLean/R411/ThirdData.lean) checks the finite comparisons directly in the kernel. The remaining range has 4,574 pairs.
+* **48.** [NodeFiniteness](../../KiwiLean/P25b/NodeFiniteness.lean) gives finite representatives up to changes of child coordinates for the simple operations. [StageCount](../../KiwiLean/P25b/StageCount.lean) proves the counter recurrence and preservation under projection. [StageTag](../../KiwiLean/P25b/StageTag.lean) constructs the finite priorities and exact counters used for decoding.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

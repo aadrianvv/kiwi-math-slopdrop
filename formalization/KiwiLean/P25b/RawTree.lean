@@ -13,9 +13,9 @@ variable {α : Type*} [DecidableEq α] {G : GroupOn α} {b k m : ℕ}
 
 inductive Decomposed (G : GroupOn α) (k : ℕ) : Finset α → Finset α → Prop
   | leaf {F V : Finset α} (guardSize : F.card ≤ k) (small : V.card ≤ k) : Decomposed G k F V
-  | fork {F V E U D W : Finset α} {e f : α → α} (guardSize : F.card ≤ k)
+  | fork {F V E U D W : Finset α} {f : α → α} (guardSize : F.card ≤ k)
       (partition : V = U ∪ W) (disjoint : Disjoint U W)
-      (left : Raw G F E e) (right : Raw G F D f) (op : Joint G F V E U D W e f)
+      (right : Raw G F D f) (window : Window G F E U D f) (op : Joint G F V E U D W id f)
       (first : Decomposed G k E U) (second : Decomposed G k D W) : Decomposed G k F V
 
 theorem decompose [Countable α] (cl : Closed G) (o : Oligo G Set.univ) (laws : RowLaws G)
@@ -55,9 +55,9 @@ theorem decompose [Countable α] (cl : Closed G) (o : Oligo G Set.univ) (laws : 
     split
     · exact Set.subset_union_left
     exact Set.subset_union_right
-  obtain ⟨f,rf,j⟩ := raw_joint cl o laws sup name shape ((coe_subset.mpr a).trans sub)
+  obtain ⟨f,rf,window,j⟩ := raw_joint cl o laws sup name shape ((coe_subset.mpr a).trans sub)
     ((coe_subset.mpr d).trans sub)
-  exact .fork hf (side_union V X) dis (.inl rfl) rf j
+  exact .fork hf (side_union V X) dis rf window j
     (decompose cl o laws cuts E (side V X) es)
     (decompose cl o laws cuts D (side V Xᶜ) ds)
 termination_by budget (b+m) V.card F.card

@@ -71,12 +71,23 @@ def Raw (G : GroupOn α) (F D : Finset α) (e : α → α) :=
     (D : Set α) ⊆ Xᶜ ∧ Agree (strong G D) Set.univ id e ∧ (∀ z, e z ∉ X) ∧
       Agree (strong G F) Xᶜ id e
 
+/-- A common realization of both inputs, with only a boundedly
+named restriction on the right input. -/
+def Window (G : GroupOn α) (F E U D : Finset α) (e : α → α) :=
+  ∃ (Y : Set α) (N : Finset α), N.card ≤ 5 ∧ Stable (guard G N) Y ∧
+    Avoids (strong G D) Y ∧ Agree (P25a.fix (strong G F) (Scope G E U)) Y id e
+
+omit [DecidableEq α] in
+theorem Window.id (G : GroupOn α) (F E U D : Finset α) : Window G F E U D id :=
+  ⟨Set.univ,∅,by simp,fun _ _ _ _ => Set.mem_univ _,
+    fun _ _ _ => ⟨1,Subgroup.one_mem _,Set.mapsTo_univ ..⟩,Agree.refl _ _ _⟩
+
 theorem raw_joint [Countable α] (cl : Closed G) (o : Oligo G Set.univ) (laws : RowLaws G)
     (sup : Supported G X) (s : Stable (guard G A) X) (shape : A = B ∨ Cell G X A B)
     (sa : (A : Set α) ⊆ (F : Set α) ∪ V) (sb : (B : Set α) ⊆ (F : Set α) ∪ V) :
     let E := side F X ∪ A
     let D := side F Xᶜ ∪ B
-    ∃ e, Raw G F D e ∧ Joint G F V E (side V X) D (side V Xᶜ) id e := by
+    ∃ e, Raw G F D e ∧ Window G F E (side V X) D e ∧ Joint G F V E (side V X) D (side V Xᶜ) id e := by
   intro E D
   have names : Stable (guard G E) X := enlarged_stable s _
   have small (Y : Set α) (C : Finset α) (sc : (C : Set α) ⊆ (F : Set α) ∪ V) :
@@ -98,7 +109,7 @@ theorem raw_joint [Countable α] (cl : Closed G) (o : Oligo G Set.univ) (laws : 
     have right : Arm G F V D (side V Xᶜ) Xᶜ id :=
       arm cl (ext.independent cl nd keep) (small Xᶜ A sb) (Agree.refl _ _ _) (fun _ _ => rfl)
         (fun _ k => Scope.bound cl nd (side_sub _ _) k)
-    exact ⟨id,.inl rfl,arms_joint cl left right (fun _ h =>
+    exact ⟨id,.inl rfl,Window.id _ _ _ _ _,arms_joint cl left right (fun _ h =>
       (share Xᶜ A h).imp_right (fun k => mem_union_right _ k)) (fun _ h =>
       (share X A h).imp_right (fun k => mem_union_right _ k))⟩
   obtain ⟨K,a,row,aa,rfl,rfl,size,sub,out⟩ := cell
@@ -111,23 +122,32 @@ theorem raw_joint [Countable α] (cl : Closed G) (o : Oligo G Set.univ) (laws : 
   have right : Arm G F V D (side V Yᶜ) Yᶜ e :=
     arm cl (p.independent fresh ext keep) (small Yᶜ B sb) mv unchanged
       (fun z _ => Or.inl (away z))
-  refine ⟨e,.inr ⟨Y,insert a B,B,⟨K,a,row,aa,rfl,rfl,size,sub,out⟩,sup,
-    fun z hz => fresh.2 z hz,mv,away,?_⟩,arms_joint cl left right ?_ ?_⟩
-  · intro T ht
+  have extra : (E : Set α) ⊆ Y ∪ D := by
+    intro z hz
+    rcases share Y (insert a B) hz with k|k
+    · exact .inl k
+    rcases mem_insert.mp k with rfl|u
+    · exact .inl (row.self aa)
+    exact .inr (mem_union_right _ u)
+  have both : Agree (P25a.fix (strong G F) (Scope G E (side V Y))) Yᶜ id e := by
+    intro T ht
     obtain ⟨g,hg,b⟩ := mv T (Set.subset_univ _)
-    obtain ⟨f,hf,w,_⟩ := p.independent fresh ext keep T g hg (fun _ hz => ht hz) (by
-      intro z hz
-      have ez : g z = e z := b z hz
-      rw [ez]
-      exact away z)
-    exact ⟨f,hf,fun z hz => (w z hz).trans (b z hz)⟩
-  · exact fun _ h => (share Yᶜ B h).imp_right (fun k => mem_union_right _ (mem_insert_of_mem k))
-  intro z hz
-  rcases share Y (insert a B) hz with k|k
-  · exact .inl k
-  rcases mem_insert.mp k with rfl|u
-  · exact .inl (row.self aa)
-  exact .inr (mem_union_right _ u)
+    obtain ⟨f,hf,w⟩ := lift_named cl (p.independent fresh ext keep) T
+      (fun _ hz => Or.inl (ht hz)) g hg (by
+        intro z hz
+        have ez : g z = e z := b z hz
+        rw [ez]
+        exact .inl (away z))
+    refine ⟨f,⟨hf.1,?_⟩,fun z hz => (w z hz).trans (b z hz)⟩
+    intro z hz
+    apply hf.2
+    rw [compl_compl]
+    exact (left.bound hz).elim Or.inl (fun h => extra h)
+  refine ⟨e,.inr ⟨Y,insert a B,B,⟨K,a,row,aa,rfl,rfl,size,sub,out⟩,sup,
+    fun z hz => fresh.2 z hz,mv,away,both.weaken (fun _ h => h.1)⟩,
+    ⟨Yᶜ,insert a B,(card_insert_le ..).trans (by omega),s.compl,avoids_cell p o fresh,both⟩,
+    arms_joint cl left right ?_ extra⟩
+  exact fun _ h => (share Yᶜ B h).imp_right (fun k => mem_union_right _ (mem_insert_of_mem k))
 
 #print axioms tight_cell
 #print axioms raw_joint

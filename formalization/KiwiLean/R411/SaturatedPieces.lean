@@ -58,8 +58,9 @@ theorem full_saturation (h : Support n L b (Objective n F) μ u) (hf : Frozen n 
   rw [closure_Ioo hz.ne] at hh
   exact (hh (left_mem_Icc.mpr hz.le)).symm
 
-theorem saturated_contacts (h : Support n L b (Objective n F) μ u) (hf : Frozen n L b F)
-    (hn : 100 ≤ n) (hb : b ∈ Ioc (0:ℝ) (7/15)) (hL : 2 ≤ L) :
+theorem saturated_contacts_of_radius (h : Support n L b (Objective n F) μ u) (hf : Frozen n L b F)
+    (hn : 2 ≤ n)
+    (hradius : (n:ℝ)*(2*b)^(n-1) < 1) (hb : b ∈ Ioc (0:ℝ) (7/15)) (hL : 2 ≤ L) :
     ∃ (l : ℝ) (m : ℕ), l ∈ Icc b L ∧ Contacts F l ((-1:ℝ)^(n-1)) (n+m) ∧
       ∃ J : ℝ → ℕ, MonotoneOn J (Icc b l) ∧ (∀ t ∈ Icc b l, J t ≤ m) ∧
       ∀ x ∈ Icc b l, ∀ y ∈ Icc b l, x ≤ y → J x = J y →
@@ -69,7 +70,7 @@ theorem saturated_contacts (h : Support n L b (Objective n F) μ u) (hf : Frozen
   have hh := kernel_limited (by linarith) h hf hn'
   obtain ⟨l,hl,hr,hz⟩ := hh.gap (b := b) (kernel_continuous μ n) (by linarith [hb.2])
     (fun _ ht => kernel_right hn' μ ht)
-  obtain ⟨J,hJ,hk,hs⟩ := hh.partition (fun _ ht => kernel_pos hn hL hb h hf ht) hl
+  obtain ⟨J,hJ,hk,hs⟩ := hh.partition (fun _ ht => kernel_pos_of_radius hn hradius hL hb h hf ht) hl
   refine ⟨l,J l,hl,kernel_contacts h hf hn' (hb.1.le.trans hl.1) hr hk,
     J,hJ,fun t ht => hJ ht (right_mem_Icc.mpr hl.1) ht.2,?_⟩
   intro x hx y hy hxy he
@@ -78,6 +79,15 @@ theorem saturated_contacts (h : Support n L b (Objective n F) μ u) (hf : Frozen
     (fun t h => hz t ⟨hx.1.trans h.1,h.2.trans_le hy.2⟩)
   unfold excess at ht
   linarith only [ht]
+
+theorem saturated_contacts (h : Support n L b (Objective n F) μ u) (hf : Frozen n L b F)
+    (hn : 100 ≤ n) (hb : b ∈ Ioc (0:ℝ) (7/15)) (hL : 2 ≤ L) :
+    ∃ (l : ℝ) (m : ℕ), l ∈ Icc b L ∧ Contacts F l ((-1:ℝ)^(n-1)) (n+m) ∧
+      ∃ J : ℝ → ℕ, MonotoneOn J (Icc b l) ∧ (∀ t ∈ Icc b l, J t ≤ m) ∧
+      ∀ x ∈ Icc b l, ∀ y ∈ Icc b l, x ≤ y → J x = J y →
+        (-1:ℝ)^(J x)*(iteratedDeriv (n-1) F y - iteratedDeriv (n-1) F x) =
+          -(sigma n*(y-x)) :=
+  saturated_contacts_of_radius h hf (by omega) (radius_test hn hb) hb hL
 
 #print axioms saturated_contacts
 end KiwiLean.R411.Collar

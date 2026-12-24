@@ -6,8 +6,9 @@ are proved for real functions and every finite cap τ ≥ 0.
 * [All orders](KiwiLean/R411/KarlinHundred.lean) for n ≥ 100 and 1 ≤ k < n.
 * [The order k = n−1](KiwiLean/R411/KarlinPenultimateAll.lean) for every n ≥ 2.
 * [The order k = n−2](KiwiLean/R411/KarlinSecondLastAll.lean) for every n ≥ 3.
+* [The order k = n−3](KiwiLean/R411/KarlinThird.lean) for n ≥ 18.
 
-All three theorems prove that the supremum at 1 is the greatest of the
+All four theorems prove that the supremum at 1 is the greatest of the
 pointwise suprema on [−1, 1] and that the value at −1 is the same.
 
 For k = n−1 the [shifted Taylor splice](KiwiLean/R411/ShiftedSplice.lean)
@@ -78,9 +79,15 @@ also give k = n−4 when the cap is at least the Chebyshev threshold.
 orders for n ≥ 100. The [stationary quadrature](KiwiLean/R411/TerminalQuadrature.lean)
 cancels the cubic coefficient in the integral estimate.
 
-For 2 ≤ n < 256 the combined results cover 27,729 of 32,385 pairs
-(n,k) for every nonnegative cap. The 4,656 remaining pairs have
-4 ≤ n < 100 and 1 ≤ k ≤ n−3.
+For the third-last order [ThirdData](KiwiLean/R411/ThirdData.lean)
+checks 82 sets of rational inequalities in the kernel, one per n from 18
+to 99. [ThirdNumeric](KiwiLean/R411/ThirdNumeric.lean) converts the rounded
+barrier sum to a real bound. [KarlinThird](KiwiLean/R411/KarlinThird.lean)
+combines it with the stationary and endpoint comparisons.
+
+For 2 ≤ n < 256 the combined results cover 27,811 of 32,385 pairs
+(n,k) for every nonnegative cap. The 4,574 remaining pairs have
+4 ≤ n < 18 and 1 ≤ k ≤ n−3, or 18 ≤ n < 100 and 1 ≤ k ≤ n−4.
 The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -91,13 +98,14 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll KiwiLean.R411.KarlinSecondLastAll
+lake build KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll KiwiLean.R411.KarlinSecondLastAll KiwiLean.R411.KarlinThird
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinHundred.lean
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinPenultimateAll.lean
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinSecondLastAll.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll KiwiLean.R411.KarlinSecondLastAll
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinThird.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll KiwiLean.R411.KarlinSecondLastAll KiwiLean.R411.KarlinThird
 ```
 
-All three theorems report only `propext`, `Classical.choice` and `Quot.sound`.
+All four theorems report only `propext`, `Classical.choice` and `Quot.sound`.
 The [progress replay](replays/check-top50-progress.sh) accepts `R411` for
 a wider check of the Karlin development.

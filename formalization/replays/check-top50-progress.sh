@@ -114,6 +114,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{TerminalCenters,TerminalQuadrature,KarlinHundred})
       modules+=(KiwiLean.R411.{ShiftedSplice,ExactQuadraticMean,MixedPower,TerminalTest,MiddlePenultimate,KarlinPenultimateAll})
       modules+=(KiwiLean.R411.{SecondHalf,SecondLimit,KarlinSecondLastAll})
+      modules+=(KiwiLean.R411.{ThirdData,ThirdNumeric,ThirdNear,ThirdCenters,ThirdOuter,KarlinThird})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -173,6 +174,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{RepeatHops,RepeatInterval})
       modules+=(KiwiLean.P25b.{DecodeGap,DecodePlan,DecodeLinks,DecodeRead})
       modules+=(KiwiLean.P25b.{Branch,Colours,Gauges,Fork})
+      modules+=(KiwiLean.P25b.{Templates,NodeFiniteness})
+      modules+=(KiwiLean.P25b.{StageCount,StageTag})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

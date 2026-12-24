@@ -11,11 +11,12 @@ noncomputable section
 namespace KiwiLean.R411
 open Set Spline Collar
 
-theorem Collar.alternant_exists {n : ℕ} {L b : ℝ} (hn : 100 ≤ n) (hL : 2 ≤ L)
+theorem Collar.alternant_of_radius {n : ℕ} {L b : ℝ} (hn : 2 ≤ n)
+    (hradius : (n:ℝ)*(2*b)^(n-1) < 1) (hL : 2 ≤ L)
     (hb : b ∈ Ioc (0:ℝ) (7/15)) : Alternant n L b := by
   obtain ⟨F,hf⟩ := maximizer_exists (by omega : 0 < n) hL ⟨hb.1.le,by linarith [hb.2]⟩
   obtain ⟨μ,u,h⟩ := support_exists hf
-  obtain ⟨l,m,hl,⟨Y,hm,ho,hv⟩,J,hJ,hbound,hs⟩ := saturated_contacts h hf.1 hn hb hL
+  obtain ⟨l,m,hl,⟨Y,hm,ho,hv⟩,J,hJ,hbound,hs⟩ := saturated_contacts_of_radius h hf.1 hn hradius hb hL
   let c := (-1:ℝ)^(n-1)
   let G := fun t => c*F t
   have hc : |c| = 1 := by simp [c]
@@ -47,6 +48,10 @@ theorem Collar.alternant_exists {n : ℕ} {L b : ℝ} (hn : 100 ≤ n) (hL : 2 �
   · intro i hi
     have he : F (Y i) = c*(-1)^i := hv i hi
     rw [show G (Y i) = c*F (Y i) from rfl,he,←mul_assoc,hc',one_mul]
+
+theorem Collar.alternant_exists {n : ℕ} {L b : ℝ} (hn : 100 ≤ n) (hL : 2 ≤ L)
+    (hb : b ∈ Ioc (0:ℝ) (7/15)) : Alternant n L b :=
+  Collar.alternant_of_radius (by omega) (radius_test hn hb) hL hb
 
 theorem small_neighborhood {n k : ℕ} {L : ℝ} (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hL : 2 ≤ L) :

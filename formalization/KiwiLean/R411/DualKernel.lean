@@ -84,7 +84,8 @@ theorem radius_test (hn : 100 ≤ n) (hb : b ∈ Ioc (0:ℝ) (7/15)) :
     have h' : ((n:ℝ)+1)*(14/15) ≤ n := by linarith [show (100:ℝ) ≤ n by exact_mod_cast hn]
     linarith only [ih,mul_le_mul_of_nonneg_right h' (by positivity : 0 ≤ (14/15:ℝ)^(n-1))]
 
-theorem kernel_pos (hn : 100 ≤ n) (hL : 2 ≤ L) (hb : b ∈ Ioc (0:ℝ) (7/15))
+theorem kernel_pos_of_radius (hn : 2 ≤ n)
+    (hradius : (n:ℝ)*(2*b)^(n-1) < 1) (hL : 2 ≤ L) (hb : b ∈ Ioc (0:ℝ) (7/15))
     (h : Support n L b (Objective n F) μ u) (hf : Frozen n L b F)
     (ht : t ≤ b) : 0 < kernel n μ t := by
   let c := (n:ℝ)*2^(n-1)
@@ -110,7 +111,7 @@ theorem kernel_pos (hn : 100 ≤ n) (hL : 2 ≤ L) (hb : b ∈ Ioc (0:ℝ) (7/15
   have hd : b^(n-1)*u < μ (entire L (n-1) t) := by
     apply lt_of_mul_lt_mul_left _ hc.le
     rw [←mul_assoc,show c*b^(n-1) = (n:ℝ)*(2*b)^(n-1) by unfold c; rw [mul_pow,mul_assoc]]
-    exact (mul_lt_of_lt_one_left h.pos (radius_test hn hb)).trans_le hh
+    exact (mul_lt_of_lt_one_left h.pos hradius).trans_le hh
   have he := h.test_bound (entire L (n-1) t - truncated L (n-1) t)
     (pow_pos hb.1 (n-1)) (by
       intro x
@@ -124,6 +125,11 @@ theorem kernel_pos (hn : 100 ≤ n) (hL : 2 ≤ L) (hb : b ∈ Ioc (0:ℝ) (7/15
   rw [map_sub] at he
   unfold kernel
   linarith only [hd,he]
+
+theorem kernel_pos (hn : 100 ≤ n) (hL : 2 ≤ L) (hb : b ∈ Ioc (0:ℝ) (7/15))
+    (h : Support n L b (Objective n F) μ u) (hf : Frozen n L b F)
+    (ht : t ≤ b) : 0 < kernel n μ t :=
+  kernel_pos_of_radius (by omega) (radius_test hn hb) hL hb h hf ht
 
 #print axioms kernel_pos
 #print axioms kernel_left
