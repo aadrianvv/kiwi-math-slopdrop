@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PinBoxOrder",
+  "scope": "Actual pathwise two-sided pin box event inclusions on all rational observations.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinBoxOrder.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinBoxes": "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf"
+  },
+  "source_sha256": "310e5ecfc10d6cba96e9d1bb452d3c88ee4d3941badca4e531de7a39c2ada40f",
+  "object_sha256": "9e614b45e8ebc176e3061721c03a2f2498c509834c1479768b9d31803dbc4b9c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinBoxOrder\t310e5ecfc10d6cba96e9d1bb452d3c88ee4d3941badca4e531de7a39c2ada40f\t9e614b45e8ebc176e3061721c03a2f2498c509834c1479768b9d31803dbc4b9c\t3.749",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pin_box_event_order",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

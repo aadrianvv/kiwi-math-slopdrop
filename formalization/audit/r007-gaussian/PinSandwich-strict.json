@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.PinSandwich",
+  "scope": "The two exterior pin intervals sandwich the literal finite white-window survival probability at every nonnegative time.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinSandwich.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinBoxOrder": "9e614b45e8ebc176e3061721c03a2f2498c509834c1479768b9d31803dbc4b9c",
+    "KiwiLean.R007.PinBoxFactors": "abde969c90ba95dd440e8334b29c208b420c653c4aa3ebf554140f29c0aa1f9e"
+  },
+  "source_sha256": "21227ae9cced3134cabbaf003d530f0aa82a8863ccc4f21c8cc49a2d0285f78e",
+  "object_sha256": "15647bfec2b8e0cc4610319d710d7159966b531e131fe7a53b71f85adbaa4f95",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinSandwich\t21227ae9cced3134cabbaf003d530f0aa82a8863ccc4f21c8cc49a2d0285f78e\t15647bfec2b8e0cc4610319d710d7159966b531e131fe7a53b71f85adbaa4f95\t3.370",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pin_box_sandwich",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
