@@ -7,6 +7,7 @@ import KiwiLean.S0282.Random
 import KiwiLean.S0282.ShortVectors
 import KiwiLean.S0282.Pairs
 import KiwiLean.S0282.Sphere
+import KiwiLean.S0282.Sign
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -75,3 +76,24 @@ import KiwiLean.S0282.Sphere
 #print axioms KiwiLean.S0282.norm_sq_vec_eq_energy
 #print axioms KiwiLean.S0282.vec_injective
 #print axioms KiwiLean.S0282.constant_of_integer_sphere_threeAP
+#print axioms KiwiLean.S0282.mem_box_of_abs_le
+#print axioms KiwiLean.S0282.mem_box_iff_abs_le
+#print axioms KiwiLean.S0282.flip_apply_same
+#print axioms KiwiLean.S0282.flip_apply_of_ne
+#print axioms KiwiLean.S0282.flip_involutive
+#print axioms KiwiLean.S0282.flip_ne_self
+#print axioms KiwiLean.S0282.sign_flip_same
+#print axioms KiwiLean.S0282.sign_sq
+#print axioms KiwiLean.S0282.sum_sign_pair_eq_zero_of_ne
+#print axioms KiwiLean.S0282.applySign_involutive
+#print axioms KiwiLean.S0282.energy_applySign
+#print axioms KiwiLean.S0282.applySign_mem_box
+#print axioms KiwiLean.S0282.applySign_mem_sphere
+#print axioms KiwiLean.S0282.inner_applySign
+#print axioms KiwiLean.S0282.inner_sq_applySign
+#print axioms KiwiLean.S0282.sum_signTerm
+#print axioms KiwiLean.S0282.sum_inner_sq_applySign
+#print axioms KiwiLean.S0282.card_signPairs
+#print axioms KiwiLean.S0282.card_signBad_mul_w_sq_le
+#print axioms KiwiLean.S0282.sum_mul_sq_le_of_mem_box
+#print axioms KiwiLean.S0282.card_signBad_mul_w_sq_le_box

@@ -130,6 +130,26 @@ lemma abs_le_of_mem_box {m d : ℕ} {x : Fin d → ℤ} (hx : x ∈ box m d) (j 
   obtain ⟨y, _, rfl⟩ := Finset.mem_image.mp hx
   exact abs_boxVec_le y j
 
+lemma mem_box_of_abs_le {m d : ℕ} {x : Fin d → ℤ}
+    (hx : ∀ j, |x j| ≤ (m : ℤ)) : x ∈ box m d := by
+  classical
+  let y : Fin d → Fin (2 * m + 1) := fun j ↦
+    ⟨(x j + (m : ℤ)).toNat, by
+      have h := abs_le.mp (hx j)
+      omega⟩
+  apply Finset.mem_image.mpr
+  refine ⟨y, Finset.mem_univ _, ?_⟩
+  funext j
+  have h := abs_le.mp (hx j)
+  have hnonneg : 0 ≤ x j + (m : ℤ) := by linarith
+  dsimp [boxVec, y]
+  rw [Int.toNat_of_nonneg hnonneg]
+  ring
+
+lemma mem_box_iff_abs_le {m d : ℕ} {x : Fin d → ℤ} :
+    x ∈ box m d ↔ ∀ j, |x j| ≤ (m : ℤ) := by
+  exact ⟨abs_le_of_mem_box, mem_box_of_abs_le⟩
+
 lemma abs_sub_lt_of_mem_sphere {q m d R : ℕ} {x y : Fin d → ℤ}
     (hx : x ∈ sphere m d R) (hy : y ∈ sphere m d R)
     (hq : 2 * (m : ℤ) < (q : ℤ)) (j : Fin d) : |x j - y j| < (q : ℤ) := by
