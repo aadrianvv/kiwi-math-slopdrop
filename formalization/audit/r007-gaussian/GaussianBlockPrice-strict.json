@@ -1,0 +1,42 @@
+{
+  "module": "KiwiLean.R007.GaussianBlockPrice",
+  "scope": "For an actual countable nonnegatively correlated Gaussian process, a block with unit-barrier probability at least p has conditional shifted survival bridge, near-contact band, and relative log-price uniformly in arbitrary outside constraints.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/GaussianBlockPrice.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.LocalLogPrice": "8307ceaeee223be6e0a743a973e1d5db1602f716fbe9c1f0d20ffc91bbc94f1b",
+    "KiwiLean.R007.CountableAssociation": "d5938c057feb018e071e5162f236632e79ba06e24915ae738a6e0664fd2bc552",
+    "KiwiLean.R007.PinConcavity": "80675cdd39f11ea8f73e2618636d9db0a447b37cbccf824476fda223154b6940"
+  },
+  "source_sha256": "85b55e0aaeaee6c34b0a5de98a1e1f7e94e0d884a4ab4a4d91c6c83edd0e823f",
+  "object_sha256": "36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.GaussianBlockPrice\t85b55e0aaeaee6c34b0a5de98a1e1f7e94e0d884a4ab4a4d91c6c83edd0e823f\t36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802\t4.184",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.gaussian_block_bridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.gaussian_block_band",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.gaussian_block_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
