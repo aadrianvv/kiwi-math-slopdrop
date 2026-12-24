@@ -6,7 +6,8 @@ lake build Mathlib.Data.ZMod.Basic Mathlib.Data.Finset.Lattice.Basic \
   Mathlib.Basic.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith \
   Mathlib.Tactic.LinearCombination Mathlib.Algebra.Module.Submodule.Union \
   Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.FieldSimp \
-  Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+  Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset \
+  Mathlib.Algebra.BigOperators.Field
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -18,7 +19,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0125-source.sha256
 mkdir -p "$cold/KiwiLean/S0125"
-for module in Flow Balancing PositiveRelation Design; do
+for module in Flow Balancing PositiveRelation Design Coordinate; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0125/$module.olean" "KiwiLean/S0125/$module.lean"
 done
