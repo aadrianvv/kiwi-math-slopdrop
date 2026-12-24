@@ -1,0 +1,56 @@
+{
+  "base": "4ba947af421a2f8233c4bd1e6b91e9aa8c420389",
+  "scope": "All sufficiently long even iid finite product vectors have a positive-probability cylinder positive on a fixed neighborhood of [-1,1], majorizing the even geometric series uniformly. Native single-channel heterogeneous prices, exact centered per-letter residual energy, and every-prefix grouped path inequality. Neither the full stationary prefactor nor the non-Gaussian equivalent is asserted.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.AsymmetricWallPrice",
+      "sha256": "7b1799d281f704aa93879ac43c513a823117be85d6bcd8192e1f3a7eef84366b",
+      "strict_native_exit": 0,
+      "olean_sha256": "2a72be705200caf6f2c403c03d1792262e3b46756d63838f1ed1192c10906d25",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.AsymmetricClip": "4b2df7a05b48694ae5467bece8b5b98543fb3815e3d5504699578592af201a20",
+        "KiwiLean.R033.CoreRatePrice": "28fab808cad2d7d4844b50d371be2bf15872a89a92e5a48b94739c2e4f7eba0e"
+      },
+      "axioms_output": "'KiwiLean.R033.heterogeneous_kac_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GroupResidual",
+      "sha256": "a19ffa0ba5c07aabf4cc00d3b34ac96659884681ef19f7c594fb729edf00ae29",
+      "strict_native_exit": 0,
+      "olean_sha256": "d0990a7e87d47d05ecf9f4ccc192acc32ea0686d6cdacc03d03bc836db5b9780",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltInput": "187702f921e113573dda587e92cd6901ce30b5a9355ad2bebdba4c4faa4c4d8f"
+      },
+      "axioms_output": "'KiwiLean.R033.raw_group_residual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GroupStitch",
+      "sha256": "a4370d900ac2134f213bbe13e1da469b7755eecdbb43d5939ad3dc66475662ba",
+      "strict_native_exit": 0,
+      "olean_sha256": "caef9bd5ebda13a6fa8b6b14d73b2c90a80ef5f59e3778ff0432c9641fd92277",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalPath": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e"
+      },
+      "axioms_output": "'KiwiLean.R033.stitched_path' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WordCylinder",
+      "sha256": "719fa9621fc1080760de9deba78ba15d3706fc45bbe2561f96122eb6e17f49db",
+      "strict_native_exit": 0,
+      "olean_sha256": "777abe29b330253bd8a94c180a132136a94fb2947346d828bd47a79191d521c5",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WordStrings": "7d904f9872008f619d5b762117d73c9390be21b14399c365c908d3bbfdc555f0",
+        "KiwiLean.R033.FiniteKacWitness": "871fbe8e9a69b44c1a6b74f4fc381930a4744e317e70c026367bd416fbf39471"
+      },
+      "axioms_output": "'KiwiLean.R033.positive_iid_prefix_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
