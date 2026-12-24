@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export PATH="$HOME/.elan/bin:$PATH"
+lake build Mathlib.Data.Finset.Pi Mathlib.Data.Fintype.Card \
+  Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Tactic
+log="$(mktemp)"
+cold="$(mktemp -d)"
+trap 'rm -f "$log"; rm -rf "$cold"' EXIT
+old=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$cold"
+IFS=: read -ra paths <<< "$old"
+for path in "${paths[@]}"; do
+  [[ "$path" == "$PWD/.lake/build/lib/lean" || "$path" == ".lake/build/lib/lean" ]] && continue
+  export LEAN_PATH="$LEAN_PATH:$path"
+done
+sha256sum -c replays/r229-source.sha256
+mkdir -p "$cold/KiwiLean/R229"
+for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio; do
+  lean -j1 -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true \
+    -o "$cold/KiwiLean/R229/$f.olean" "KiwiLean/R229/$f.lean" | tee -a "$log"
+done
+python3 - "$log" <<'PY'
+import re
+import sys
+from pathlib import Path
+pairs = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
+reports = dict(pairs)
+required = {
+    "KiwiLean.R229.card_box", "KiwiLean.R229.rank_compl", "KiwiLean.R229.p_cons",
+    "KiwiLean.R229.p_symm", "KiwiLean.R229.D_cons", "KiwiLean.R229.D_cons_Icc",
+    "KiwiLean.R229.D_nonneg", "KiwiLean.R229.D_mono", "KiwiLean.R229.F_mul_S1",
+    "KiwiLean.R229.F_mul_S2", "KiwiLean.R229.F_mul_shift", "KiwiLean.R229.F_mul_left2",
+    "KiwiLean.R229.D_adjacent_cons", "KiwiLean.R229.D_ratio_cons",
+    "KiwiLean.R229.D_pos_iff", "KiwiLean.R229.D_lc", "KiwiLean.R229.D_ratio_pair",
+    "KiwiLean.R229.D_perm", "KiwiLean.R229.D_ratio_step", "KiwiLean.R229.box_inter",
+    "KiwiLean.R229.hrank_eq", "KiwiLean.R229.p_gain_upper", "KiwiLean.R229.p_gain_lower",
+    "KiwiLean.R229.S_strict_lower", "KiwiLean.R229.S_strict_upper",
+    "KiwiLean.R229.S_flat_upper",
+}
+if missing := required - reports.keys():
+    sys.exit(f"Missing axiom reports: {sorted(missing)}")
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+for name, raw in pairs:
+    if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
+        sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
+print(f"Checked the partial R229 foundation ({len(pairs)} axiom reports); unimodality is not claimed.")
+PY
+python3 replays/check-r229-statements.py

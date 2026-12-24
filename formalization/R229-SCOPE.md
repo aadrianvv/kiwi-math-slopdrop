@@ -1,0 +1,139 @@
+# R229: type-two pure `O`-sequences — scope
+
+The ranked statement (Theorem 1 of the [manuscript](../results/algebra-and-coding/r229-pure-o-type-two/PROOF.md))
+is that **every pure `O`-sequence of type two is unimodal**, in arbitrary codimension and socle degree:
+it increases strictly up to its interval of maxima and decreases strictly thereafter. Two maximal
+monomials of common degree `e` give the rank numbers
+
+    h k = # { v : v ≤ A or v ≤ B,  |v| = k } = rank A k + rank B k - rank (A ⊓ B) k,
+
+where `rank V k` counts the exponent vectors below `V` of total degree `k`.
+
+## What is checked
+
+`KiwiLean/R229/Basic.lean` — the box model:
+
+- `box V` is the exponent box `{v : ∀ i, v i ≤ V i}`, with `mem_box` and `card_box : |box V| = ∏ i, (V i + 1)`;
+- `deg V` is the total degree, `rank V k` the number of box points of total degree `k`;
+- `rank_eq_zero_of_lt`, and the complement symmetry `rank_compl : rank V k = rank V (deg V - k)` for
+  `k ≤ deg V`, from the involution `compl`.
+
+`KiwiLean/R229/Drops.lean` — the truncated drops of §2:
+
+- the integer rank numbers `p V k` with `p_cons` (the chain convolution `p_(R,a) k = ∑ j ∈ [0,a], p_R (k-j)`),
+  `p_eq_rank`, `p_zero_of_neg`, `p_zero_of_deg_lt`, the total degree `nint V` and the symmetry
+  **`p_symm : p V k = p V (nint V - k)`**;
+- the right drop `rdrop V k = p V k - p V (k+1)`, its descent `rdrop_cons` and the telescoping
+  `isum_rdrop`, plus `telescope` and `rdrop_cons_eq : rdrop (cons a R) k = p R (k-a) - p R (k+1)`;
+- the truncated drops `D V k` (`rdrop` on `2k ≥ nint V`, zero below) and **equation (1) of the
+  manuscript in both forms**: `D_cons` as the range sum and `D_cons_Icc` as
+  `D_(R,a) k = ∑ s ∈ [max (k-a) (n_R+a-k), k], D_R s`, with the helpers `lo`, `lo_le`,
+  `lo_ge_half`, `p_lo` and the interval-to-range bridge `Icc_eq_image_range`, `sum_Icc_range`;
+- **Lemma 3, nonnegativity**: `D_nonneg : 0 ≤ D V k` in every dimension, by induction on the number
+  of coordinates from the unit mass `p_zero_dim`.
+
+`KiwiLean/R229/Nested.lean` — the nested-box comparison of §3:
+
+- the one-coordinate step **`D_step : D_(R,a) k ≤ D_(R,a+1) (k+1)`** (the sums in (1) start at the same
+  place and the second extends one term), its iteration `D_step_iter`, and the common-head comparison
+  `D_cons_le_cons`, whose engine is the segment-sum monotonicity `sum_range_le`
+  (`∑ t < k-c+1, f (c+t) ≤ ∑ t < k'-L+1, f (L+t)` for `L ≤ c ≤ k ≤ k'` and `f ≥ 0`);
+- **Lemma 4, inequality (3)**: `D_mono : D C k ≤ D A (k + (nint A - nint C))` whenever `C ≤ A`
+  coordinatewise, by induction on the number of coordinates.
+
+`KiwiLean/R229/LogConcave.lean` — the beginning of Lemma 3's log-concavity:
+
+- the segment sums `F f i j` over `[i, j]` and the shifted sums `G f i n` over `n` consecutive integers,
+  with the bridge `F_eq_G`, the decompositions `F_succ_top`, `F_pred_bot`, and monotonicity in the segment
+  (`F_le`);
+- the endpoint decompositions without arithmetic in the endpoints (`F_bot_gen`, `F_top_gen`) and the
+  relative ones (`F_bot`, `F_succ_top`, `F_pred_bot`);
+- the two summed log-concavity bounds, both by induction: **`F_mul_left_Icc`**
+  (`f (i-1) F f (i+1) (j+1) ≤ f i F f i j`) and **`F_mul_right_Icc`**
+  (`f (j+1) F f i j ≤ f j F f (i+1) (j+1)`), together with the shifted right-endpoint form
+  `F_mul_right_shift` and `F_mul_left_shift`;
+- **the two interval-sum comparisons of Lemma 3**, `F_mul_S1`
+  (`F(i+1,j-1) F(i-1,j+1) ≤ F(i,j)²`) and `F_mul_S2` (`F(i-1,j-1) F(i+1,j+1) ≤ F(i,j)²`), derived
+  exactly as in the manuscript from the endpoint decompositions and the summed bounds;
+- `F_mul_desc`, the descending summed bound `f(i-1) F(i,j) ≤ f(i) F(i-1,j-1)`, which is the input for
+  the ratio comparison of Lemma 4 (4);
+- **`F_mul_shift` and `F_mul_shift_Icc`**, the sliding bound of Lemma 4: `f i F(i+1,j+1) ≤ f(i+1) F(i,j)`,
+  which is what the manuscript's case `2k ≥ n+2a+2` needs, and **`F_mul_left2`**, the expanding bound
+  `f(i-1) F(i+1,j) ≤ f i F(i,j+1)`, which is the input for the case `2k ≤ n+2a`.
+
+`KiwiLean/R229/Drops2.lean` — the induction step of Lemma 3's log-concavity:
+
+- `D_cons_F` writes equation (1) as the interval sum `D_(cons a R) m = F (D R) (lo a R m) m`;
+- the two regime forms of equation (1): `D_cons_lo_sliding(_succ)` (the window `[m-a, m]`, respectively
+  `[m-a-1, m]`) and `D_cons_lo_expanding(_succ)` (the window `[n_R+a-m, m]`, respectively
+  `[n_R+a+1-m, m]`);
+- **the ratio comparison of Lemma 4 (4) for a single-coordinate pair across adjacent degrees, complete**:
+  `D_ratio_sliding` (`2k ≥ n_R+2a+2`, from `F_mul_shift_Icc`), `D_ratio_expanding`
+  (`2(k+1) ≤ n_R+2a`, from `F_mul_left2`), the three transition values `D_ratio_transition_lo`
+  (`2k = n_R+2a-1`), `D_ratio_transition_mid` (`2k = n_R+2a`) and `D_ratio_transition_hi`
+  (`2k = n_R+2a+1`, where the two windows of `D_A` agree), and their combination `D_ratio_cons`,
+  which covers every degree `k`; and **`D_ratio_pair`**, the complete inequality (4) for the
+  single-coordinate pair `C = cons a R ≤ A = cons (a+1) R` and all degrees `k ≤ ℓ`, by induction on the
+  degree difference: the positive case multiplies the adjacent inequality with the induction hypothesis
+  and cancels, and the two vanishing cases use `D_pos_iff` (the support of `D_A` is the interval
+  `[max ⌈n_A/2⌉ M_A, n_A]`, and `n_C ≤ n_A` forces `D_C ℓ = 0` when `ℓ > n_A`);
+- **`D_adjacent_cons`**: if the drops of `R` are nonnegative and log-concave, then the adjacent drops of
+  `cons a R` satisfy `D(k-1) D(k+1) ≤ D(k)²` for every `k`. Below the support both sides vanish; in the
+  sliding regime `2k ≥ n_R + 2a` the neighbouring sums are bounded by `F(k-a-1, k-1)` and
+  `F(k-a+1, k+1)` and `F_mul_S2` applies; in the expanding regime `2k ≤ n_R + 2a` they are bounded by
+  `F(i+1,j-1)` and `F(i-1,j+1)` with `i = n_R+a-k`, `j = k`, and `F_mul_S1` applies.
+
+`KiwiLean/R229/Support.lean` and `KiwiLean/R229/Lemma3.lean` — **Lemma 3, complete**:
+
+- `F_pos`: a nonnegative sequence has a positive interval sum exactly when one of its terms is positive;
+- **`D_pos_iff`**: `D_V k > 0` exactly when `2k ≥ n_V`, `k ≤ n_V` and `k` dominates every coordinate of
+  `V` (the unrolled form of `D_V k > 0 ↔ max{⌈n_V/2⌉, M_V} ≤ k ≤ n_V`), by induction on the number of
+  coordinates on the interval sum of (1), with `coord_le_nint`;
+- `lc_of_adjacent`: a nonnegative adjacent-log-concave sequence whose positivity set is an interval is
+  log-concave, by a cross-multiplied induction that cancels the positive middle term;
+- **`D_lc`**: the truncated drops satisfy `D_V (x-1) D_V y ≤ D_V x D_V (y-1)` for `x ≤ y`, in every
+  dimension, combining `D_adjacent_cons` with `D_pos_iff` and `lc_of_adjacent`.
+
+`KiwiLean/R229/Assembly.lean` — the inputs of the §4 assembly:
+
+- `box_inter`: `box A ∩ box B = box (A ⊓ B)` for the coordinatewise minimum, hence the degree-`k`
+  slices intersect in the degree-`k` slice of the box of the minimum;
+- **`hrank_eq`, equation (5) of the manuscript for `r = 2`**: the rank numbers of the union of the
+  two boxes satisfy `h_k = rank A k + rank B k - rank (A ⊓ B) k`, by inclusion–exclusion;
+- `p_gain_upper` and `p_gain_lower`, the two halves of the successive differences of the rank numbers:
+  `p_V k - p_V (k+1) = D_V k` above the middle degree and `p_V (k+1) - p_V k = D_V (n_V - k - 1)` below it;
+- the §4 shape of the sum `S k = p_A k + p_B k` of two rank-number sequences of a common degree `e`,
+  in unrolled form: `S_step_lower` and `S_step_upper` (the steps of `S` are the summed drops
+  `D_A + D_B` at the reflected, respectively the original, degree), `D_add_pos` (a sum of two drops is
+  positive iff one of them is), `D_lower_pos_iff` and `D_upper_pos_iff` (which read the support of a drop
+  off the box), and the resulting **`S_strict_lower`, `S_strict_upper`, `S_flat_upper`**: `S` gains
+  strictly below the middle degree exactly when one maximal monomial is dominated by the reflected
+  degree, and above the middle degree it drops strictly, respectively is constant, exactly when one,
+  respectively neither, of the maximal monomials is dominated by the degree.  This is the manuscript's
+  "`S` increases strictly for `0 ≤ k < T`, stays constant for `T ≤ k < b` and decreases strictly for
+  `b ≤ k < e`", with `T = e - b` and `b` the smallest degree dominating a maximal monomial.
+
+Replay: `bash replays/check-r229.sh` checks source hashes and builds all nine modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 66 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes: equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, `F_mul_S1`, `F_mul_S2`, `box_inter`, equation (5), `p_gain_upper`, `p_gain_lower`, `S_step_lower`, `S_step_upper`, `S_strict_lower`, `S_strict_upper` and `S_flat_upper` hold numerically for the box model of the manuscript's §2, so none of the formalized statements is vacuous or mis-stated. The strict replay passed all nine modules, all 66 reports, and all 600 numerical cross-checks.
+
+## Not claimed
+
+The unimodality theorem itself. The remaining obligations are exactly the manuscript's:
+
+1. **Lemma 4, inequality (4)**: monotonicity of the ratio `D_C k / D_A k` for nested boxes, i.e.
+   `D_C k · D_A ℓ ≥ D_C ℓ · D_A k` for `k < ℓ` and `C ≤ A`. For a single-coordinate step
+   `C = (R, a)`, `A = (R, a+1)` inequality (4) is **complete** (`D_ratio_cons`, `D_ratio_pair`), in all
+   three regimes and at all degrees, and the one-coordinate step is available at an arbitrary coordinate
+   (`D_ratio_step`, via the permutation symmetry `D_perm`). What remains is the chaining of these steps
+   through the intermediate boxes `C = V_0 ≤ … ≤ V_s = A` of a general `C ≤ A`: it is a purely algebraic
+   composition, and `D_pos_iff` provides the positivity of every intermediate drop at the two indices as
+   soon as `D_C ℓ · D_A k > 0` (the case `D_C ℓ · D_A k = 0` is trivial).
+2. **The assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing,
+   then flat, then strictly decreasing, including the odd middle-degree case analysis.  The shape of
+   `S` itself (its strict-increase, constant and strict-decrease ranges) is checked in
+   `Assembly.lean`; what is missing is the comparison of the `p_C` term against the gains of `S`, which
+   uses (4) in the upper half, and the odd middle-degree case analysis at the single central step.
+
+Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and
+inequality (3) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.
+
+No `sorry`, `admit` or added axiom appears in the checked files.

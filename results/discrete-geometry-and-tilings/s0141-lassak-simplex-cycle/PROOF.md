@@ -16,3 +16,17 @@ M_d(K)\ \ge\ \operatorname{vol}_d(\operatorname{conv}\{u_i\})
 Writing \(L=\sum_i\ell_i\) and using \(\prod_i\ell_i\le (L/(d+1))^{d+1}\) proves the result. Equality requires equal gauge lengths and that the normalized edge simplex itself be volume-maximal; these conditions suffice. The Euclidean unit disk and its regular maximum-area triangle meet both conditions in \(d=2\). \(\square\)
 
 For a symmetric norm and \(d\ge2\), averaging the inequality over Hamiltonian cycles (each unordered edge is included with probability \(2/d\)) gives the total edge-length bound \(\tfrac d2(d+1)^{(d+1)/d}\) for maximum-volume simplices. For \(d=2\) the full inequality can also be read as \( \operatorname{area}(S)\le (M_2(K)/27)\operatorname{perim}_N(S)^2\), with oriented perimeter for a nonsymmetric gauge.
+
+## Formalization
+
+The Lean 4 development is in `formalization/KiwiLean/S0141/`. The ranked statement, including the
+ambient-dimension freedom, is
+[`KiwiLean.S0141.lassak_simplex_cycle_ambient`](../../../formalization/KiwiLean/S0141/Ambient.lean),
+with the ambient root form `lassak_simplex_cycle_ambient_rpow` and the planar corollary
+`triangle_perimeter_ge_three_sqrt_three` in
+[`KiwiLean/S0141/Ambient.lean`](../../../formalization/KiwiLean/S0141/Ambient.lean) and
+[`KiwiLean/S0141/Main.lean`](../../../formalization/KiwiLean/S0141/Main.lean). Volumes there are the
+intrinsic Gram-determinant volumes, the gauge is arbitrary (not necessarily symmetric), and no
+isoperimetric input is assumed. Exact scope and replay:
+[`formalization/S0141-SCOPE.md`](../../../formalization/S0141-SCOPE.md) and
+[`formalization/replays/check-s0141.sh`](../../../formalization/replays/check-s0141.sh).

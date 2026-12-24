@@ -869,3 +869,15 @@ The [permutation-vector development](S0696-SCOPE.md) verifies manuscript §2 end
 ## S0714: sharp block-dimension gap on polynomial grids (✅ full closure)
 
 The [complete ranked development](S0714-SCOPE.md) proves `s0714_ranked_closure` for every `d ≥ 2`: the explicit diamond-attached grid has cover-graph block dimension at most `d`, exact dimension `d+2`, and exactly `4(4d²+7)^d` vertices. The upper bound uses `d` coordinate orders and two explicit reverse-block orders. The lower bound formalizes threshold palettes, plus/minus diagonal propagation, entrance-face injectivity, and the contradiction `m^d ≤ 2d²m^(d-1)` for `m = 2d²+1`. Cover blocks are analyzed directly using mathlib's Hasse graph and connectedness after vertex deletion: every biconnected set is base-contained or diamond-contained, with respective realizer bounds `d` and `2`. No Product Ramsey theorem or external block upper bound is assumed. Run `./replays/check-s0714.sh` for the strict seventeen-module cold replay and 184 allowed-axiom reports.
+
+## S0141: Lassak's simplex-cycle inequality (✅ full ranked closure)
+
+The [ambient development](S0141-SCOPE.md) proves `lassak_simplex_cycle_ambient` and `lassak_simplex_cycle_ambient_rpow` in an arbitrary real inner product space, using intrinsic Gram-determinant volumes and an arbitrary positive upper bound for simplex volumes in the gauge unit ball. This includes the ranked largest-volume formulation whenever that maximum exists, without assuming an existence theorem. `triangle_perimeter_ge_three_sqrt_three` proves the maximum-area planar corollary. Run `./replays/check-s0141.sh` for the strict four-module cold replay and 12 allowed-axiom reports.
+
+## S0369: distinct-summands Balog–Szemerédi (partial; imported closure claim rejected)
+
+The [digit-box and aspect-ratio developments](S0369-SCOPE.md) verify the explicit counterexamples, Chebyshev lower estimates in terms of `n/q`, the direct-density negative answers, and the arbitrarily-slow aspect-ratio refinement. `Closure.lean` additionally proves `s0369_arbitrary_triple_upper` for arbitrary finite triples. The complete ranked lower half remains open: `example_rectangle_lower` assumes `εq ≤ 1`, while digit-graph admissibility at density `1-ε` requires `εq ≥ 1`. Thus the imported claim of a complete minimax closure was incorrect and is not carried into this branch. Run `./replays/check-s0369.sh` for the strict three-module cold replay and 25 allowed-axiom reports.
+
+## R229: type-two pure O-sequences (partial)
+
+The [nine-module R229 development](R229-SCOPE.md) verifies the box model, rank-number symmetry, drop recursion, nonnegativity, nested-box comparison, Lemma 3 support and log-concavity, single-coordinate ratio comparison at every coordinate, and the §4 assembly inputs. General nested-box chaining and the final h-sign/odd-middle-degree assembly remain open; unimodality is not claimed. Run `./replays/check-r229.sh` for the strict nine-module cold replay, 66 allowed-axiom reports, and 600 numerical statement cross-checks.
