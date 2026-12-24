@@ -1,7 +1,7 @@
 > **ID:** `Wave 10.4` · **Category:** Result on Externally Posed Problem
 > **Field:** Algebra and coding · **Source Year:** 2016
 > **Target / Source:** [Thomassé, Barbados 2016 Open Problems, Question 25](https://web.math.princeton.edu/~pds/barbados2016/openproblems.html)
-> **Verification Status:** ✅ Lean 4 checked. Invertible binary matrices with minimum degree n−3 resist every single edit of the permanent modulo 3. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ `KiwiLean.Wave10_4.wave10_4_ranked_closure` proves the full balanced binary counterexample with exact degree `3m−3`, nonzero determinant and zero permanent modulo 3 after every single-entry residue edit, plus arbitrarily large strict-density examples. The strict two-module cold replay passed with 4 allowed-axiom reports. [Lean scope and replay](../../../formalization/WAVE10-4-SCOPE.md).
 > **Scope & Prior-Work Credit:** [Hold resolved: Cleared] Full counterexample to Thomassé’s exact Barbados 2016 Q25: balanced bipartition with min degree n-3, biadjacency matrix invertible mod 3, and no single-entry edit making permanent nonzero mod 3.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-10-4.md)

@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 10.4 | ✅ Full ranked closure: balanced binary biadjacency matrices have exact degree `3m−3`, nonzero determinant mod 3, zero permanent after every single-entry residue edit, and arbitrarily large strict-density examples. | [`wave10_4_ranked_closure`](KiwiLean/Wave10_4Closure.lean); [scope and strict two-module replay](WAVE10-4-SCOPE.md), 4 allowed-axiom reports |
 | Wave 52.8 | ✅ Full ranked closure: uniform triangular prisms have minimum integer-lattice dimension exactly five, with the same rational height-ratio norm criterion in dimensions three and four. | [`wave52_8_ranked_closure`](KiwiLean/Wave52_8Closure.lean); [scope and strict two-module replay](WAVE52-8-SCOPE.md), 3 allowed-axiom reports |
 | Wave 33.1 | ✅ Full ranked closure: the printed per-`n` period equivalence fails in both directions, with a coprime-to-six witness, all checked by Lean kernel reduction. | [`wave33_1_ranked_closure`](KiwiLean/Wave33_1Closure.lean); [scope and strict two-module replay](WAVE33-1-SCOPE.md), 3 allowed-axiom reports |
 | Wave 22.7 | ✅ Full ranked closure: every nonempty convex induced subgraph inherits a unique closest-point gate and medico vertex, with all rooted medians preserved. | [`wave22_7_ranked_closure`](KiwiLean/Wave22_7Closure.lean); [scope and strict two-module replay](WAVE22-7-SCOPE.md), 3 allowed-axiom reports |

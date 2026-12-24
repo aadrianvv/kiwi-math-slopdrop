@@ -67,6 +67,8 @@ permanent not multiple of 3"; arXiv API `abs:permanent AND abs:"modulo 3" AND ab
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave10_4Closure.lean` packages the exact degree, determinant, permanent, arbitrary-residue edit, and arbitrary-density statements. `formalization/replays/check-wave10-4.sh` rebuilds both modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 4 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE10-4-SCOPE.md`.
+
 `python3 checks/replay_dense_permanent.py`: exit 0, 0.1 s, output
 `n=18: full rank, zero permanent, all cofactors zero via 18 block-orbit representatives`. Code
 read: subset-DP permanent mod 3, Gaussian elimination mod 3; the 18 representatives are justified by
