@@ -1,6 +1,6 @@
 import KiwiLean.R007.PhysicalLogIsometry
 import KiwiLean.P4a.IsonormalLaw
-import KiwiLean.P4a.CountableBarrier
+import KiwiLean.R007.JointGramLaw
 /-! The exact change of the index from the physical size k to log k,
 on all countable observation grids with arbitrary thresholds and signed
 tests. The physical and logarithmic white noises need not share a space.
@@ -22,12 +22,12 @@ theorem physical_white_law
     Q {w | ∀ i, J' (a i • interior T (t i)) w ≤ b i} := by
   let v := fun i => a i • physicalLoad T (t i)
   let v' := fun i => a i • interior T (t i)
-  apply KiwiLean.P4a.countable_barrier_eq (eval_process law v) (eval_process law' v')
-    (fun _ => eval_meas J _) (fun _ => eval_meas J' _)
-    (fun _ => eval_mean law _) (fun _ => eval_mean law' _)
-  intro x y
-  rw [eval_cov law,eval_cov law']
-  simp [v,v',real_inner_smul_left,real_inner_smul_right,physical_log_gram]
+  have H := joint_gram_law law law' v v' (fun x y => by
+    simp only [v,v',real_inner_smul_left,real_inner_smul_right,physical_log_gram])
+  let A : Set (ι → ℝ) := {y | ∀ i, y i≤b i}
+  have mA : MeasurableSet A := by
+    simp only [A,ofPred_forall]; exact MeasurableSet.iInter fun i => measurableSet_le (measurable_pi_apply i) measurable_const
+  exact H.measure_mem_eq mA
 
 #print axioms physical_white_law
 end KiwiLean.R007.Gaussian

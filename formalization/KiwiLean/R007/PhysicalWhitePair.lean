@@ -54,21 +54,33 @@ theorem physical_difference_eval (J : Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T s 
   change ((sqrt 2)⁻¹ • (A-B)) w=_
   rw [h₁];change (sqrt 2)⁻¹*(A-B) w=_
   rw [h₂];ring
+theorem physical_difference_joint [IsProbabilityMeasure P]
+    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
+    (law' : ∀ u, HasLaw ⇑(J' u) (gaussianReal 0 (‖u‖₊^2)) Q)
+    {ι : Type} (T : ℝ) (t : ι → ℝ) :
+    IdentDistrib (fun w i => (J (physicalLoad T (t i)) w-J (whiteMirror (physicalLoad T (t i))) w)/sqrt 2)
+      (fun w i => J' (interior T (t i)) w) P Q := by
+  let X := fun i w => (J (physicalLoad T (t i)) w-J (whiteMirror (physicalLoad T (t i))) w)/sqrt 2
+  let Y := fun i => ⇑(J (diffWeight T (t i)))
+  have mx : Measurable (fun w i => X i w) := Measurable.of_eval fun i => ((eval_meas J _).sub (eval_meas J _)).div_const _
+  have my : Measurable (fun w i => Y i w) := Measurable.of_eval fun i => eval_meas J _
+  have E := map_eq_of_forall_ae_eq (X:=X) (Y:=Y) mx.aemeasurable my.aemeasurable (fun i => (physical_difference_eval J T (t i)).symm)
+  have H := joint_gram_law law law' (fun i => diffWeight T (t i)) (fun i => interior T (t i))
+    (fun i j => (diff_gram _ _ _).trans (physical_log_gram _ _ _))
+  exact ⟨mx.aemeasurable,H.aemeasurable_snd,E.trans H.map_eq⟩
+
 theorem physical_difference_law [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (law' : ∀ u, HasLaw ⇑(J' u) (gaussianReal 0 (‖u‖₊^2)) Q)
     {ι : Type} [Countable ι] (T : ℝ) (t b : ι → ℝ) :
     P {w | ∀ i, (J (physicalLoad T (t i)) w - J (whiteMirror (physicalLoad T (t i))) w)/sqrt 2 ≤ b i} =
       Q {w | ∀ i, J' (interior T (t i)) w ≤ b i} := by
-  refine (measure_congr (t:={w | ∀ i, J (diffWeight T (t i)) w ≤ b i}) ?_).trans ?_
-  · filter_upwards [ae_all_iff.mpr (fun i => physical_difference_eval J T (t i))] with w all
-    apply propext; exact forall_congr' (fun i => by rw [all i])
-  apply KiwiLean.P4a.countable_barrier_eq (eval_process law (fun i=>diffWeight T (t i)))
-    (eval_process law' (fun i=>interior T (t i))) (fun _=>eval_meas J _) (fun _=>eval_meas J' _)
-    (fun _=>eval_mean law _) (fun _=>eval_mean law' _)
-  intro x y
-  rw [eval_cov law,eval_cov law',diff_gram,physical_log_gram]
+  let A : Set (ι → ℝ) := {y | ∀ i, y i≤b i}
+  have mA : MeasurableSet A := by
+    simp only [A,ofPred_forall]; exact MeasurableSet.iInter fun i => measurableSet_le (measurable_pi_apply i) measurable_const
+  exact (physical_difference_joint law law' T t).measure_mem_eq mA
 
+#print axioms physical_difference_joint
 #print axioms actual_noise_pair
 #print axioms physical_difference_law
 end KiwiLean.R007.Gaussian

@@ -8,7 +8,7 @@ noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
 open scoped ENNReal
-variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
 def whiteBox (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T a b : ℝ) : Set Ω :=
   {w | ∀ i : Bool, J (exterior T i) w ∈ Icc a b}

@@ -35,32 +35,12 @@ private theorem rpin_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   rw [K]
   ring
 
-private abbrev Test := ℚ ⊕ (Bool × Bool)
-private def pick : Test → ℚ ⊕ Bool := Sum.elim Sum.inl (fun p => Sum.inr p.1)
-private def sign : Test → ℝ := Sum.elim (fun _ => 1) (fun p => if p.2 then 1 else -1)
-private def wall (a b : ℝ) : Test → ℝ := Sum.elim (fun _ => 0) (fun p => if p.2 then b else -a)
-private theorem set_of_tests {H Ω : Type} [NormedAddCommGroup H] [NormedSpace ℝ H] [MeasurableSpace Ω]
-    {P : Measure Ω} (J : H →ₗᵢ[ℝ] (Lp ℝ 2 P)) (v : ℚ ⊕ Bool → H) (a b : ℝ) :
-    {w | ∀ i, J (sign i • v (pick i)) w ≤ wall a b i} =ᵐ[P]
-    {w | (∀ q : ℚ, J (v (.inl q)) w ≤ 0) ∧ ∀ e : Bool, J (v (.inr e)) w ∈ Icc a b} := by
-  have K (i : Test) : ⇑(J (sign i • v (pick i))) =ᵐ[P] fun w => sign i * J (v (pick i)) w := by
-    rw [map_smul]
-    exact Lp.coeFn_smul _ _
-  filter_upwards [ae_all_iff.mpr K] with w hw
-  change (∀ i, J (sign i • v (pick i)) w ≤ wall a b i) = _
-  simp_rw [hw]
-  apply propext
-  constructor
-  · intro h
-    refine ⟨fun q => ?_,fun e => ⟨?_,?_⟩⟩
-    · simpa [pick,sign,wall] using h (.inl q)
-    · simpa [pick,sign,wall] using h (.inr (e,false))
-    · simpa [pick,sign,wall] using h (.inr (e,true))
-  · rintro ⟨h,h'⟩ (i | ⟨e,j⟩)
-    · simpa [pick,sign,wall] using h i
-    · cases j
-      · simpa [pick,sign,wall] using (h' e).1
-      · simpa [pick,sign,wall] using (h' e).2
+private def boxTests (a b : ℝ) : Set ((ℚ ⊕ Bool) → ℝ) :=
+  {y | ∀ q : ℚ, y (.inl q) ≤ 0} ∩ {y | ∀ e : Bool, y (.inr e) ∈ Icc a b}
+private theorem measurable_boxTests (a b : ℝ) : MeasurableSet (boxTests a b) := by
+  apply MeasurableSet.inter
+  · simp only [ofPred_forall];exact MeasurableSet.iInter fun q => measurableSet_le (measurable_pi_apply _) measurable_const
+  · simp only [ofPred_forall];exact MeasurableSet.iInter fun e => (measurable_pi_apply _) measurableSet_Icc
 
 theorem equal_rectangle {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -79,8 +59,7 @@ theorem equal_rectangle {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω
     exact ((l.comp (state_meas J' hidden 0)) measurableSet_Icc).inter ((r.comp (state_meas J' hidden T)) measurableSet_Icc)
   rw [measureReal_restrict_apply hm]
   apply congrArg ENNReal.toReal
-  have H := signed_grid_tests law law' hT pick sign (wall a b)
-  rw [measure_congr (set_of_tests J (whiteFamily T) a b),measure_congr (set_of_tests J' (causalFamily T) a b)] at H
+  have H := (white_causal_joint_law law law' hT).measure_mem_eq (s:=boxTests a b) (measurable_boxTests a b)
   refine H.trans (measure_congr ?_)
   filter_upwards [lpin_ae J' 0,rpin_ae J' T] with w L R
   change ((∀ q, J' ((hidden 0).load (grid T q)) w ≤ 0) ∧
