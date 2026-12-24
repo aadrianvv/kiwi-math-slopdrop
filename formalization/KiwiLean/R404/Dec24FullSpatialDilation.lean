@@ -9,9 +9,10 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.DiskThreshold
 open Set Filter Topology TopologicalSpace MeasureTheory GPSPlane GPSBoundary GPSHereditary
 open scoped ENNReal
-def dilateBound (c:Factor)(s:Bound):Bound := push (scaleTests c) (fun h=>strict_changeAmbient (invFactor c) h) s
-theorem continuous_dilateBound_fixed (c:Factor):Continuous (dilateBound c) :=
-  fixed_push_continuous (r:=boundOrder) (scaleTests c) (fun h=>strict_changeAmbient (invFactor c) h)
+def dilateBound (c:Factor)(s:Bound):Bound := push (r:=boundOrder) (scaleTests c) (fun h=>strict_changeAmbient (invFactor c) h) s
+theorem continuous_dilateBound_fixed (c:Factor):Continuous (dilateBound c) := by
+  unfold dilateBound
+  apply fixed_push_continuous
 theorem continuous_dilateBound_orbit (s:Bound):Continuous (fun c=>dilateBound c s) :=
   orbit_push_continuous (r:=boundOrder) scaleTests (fun c {_ _} h=>strict_changeAmbient (invFactor c) h) orbit_test_cont inv_orbit_test_cont s
 theorem one_dilateBound (s:Bound) : dilateBound ⟨1,zero_lt_one⟩ s=s := by
@@ -42,6 +43,7 @@ theorem cofinal_dilateBound (c:ℕ→Factor)(cs:Tendsto c atTop (𝓝 ⟨1,zero_
   intro g
   apply tendsto_subtype_rng.mpr
   have h:=((continuous_subtype_val.tendsto _).comp cs).const_mul g.val
-  simpa only [one_mul,mul_one] using h
+  change Tendsto (fun n=>g.val*(c n).val) atTop (𝓝 g.val)
+  simpa only [Function.comp_apply,one_mul,mul_one] using h
 #print axioms cofinal_dilateBound
 end KiwiLean.R404.Triangular.DiskThreshold

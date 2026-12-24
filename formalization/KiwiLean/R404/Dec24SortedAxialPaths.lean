@@ -45,7 +45,7 @@ order and require disjointness only strictly inside. Thus cyclic shifts
 of the word and conventions about touching the two uncolored endpoints
 cannot invalidate the comparison. -/
 def relaxedGroup (c:Site)(r t:ℕ)(word:Fin 6→Bool) : Set Config :=
- {ω| ∃ (V:Fin 6→Set Site)(P:∀ i,AxialPath c r t (V i)),
+ {ω| ∃ (V:Fin 6→Set Site)(_P:∀ i,AxialPath c r t (V i)),
    Pairwise (Disjoint on (fun i=>V i∩axialInterior c r t)) ∧
    ∀ i z, z∈V i ∩ axialInterior c r t → ω z=word i}
 def polyWord (s:Fin 6→Bool):Prop := (∃ i,s i=true) ∧ (∃ i,s i=false)
@@ -61,19 +61,22 @@ theorem clip_axial {c:Site}{r t:ℕ}{S:Set Site}{x y:Site}
     (fun x y h=> by exact_mod_cast lattice_step c h) room w
     (show (latticeDist c x:ℝ)≤r by exact_mod_cast low)
     (show (t:ℝ)≤latticeDist c y by exact_mod_cast high) zero_le_one
+  change (latticeDist c a:ℝ)≤(r:ℝ) at al
+  change (t:ℝ)≤(latticeDist c b:ℝ) at bh
+  change Walk (S ∩ {z | (r:ℝ) < (latticeDist c z:ℝ) ∧ (latticeDist c z:ℝ) < (t:ℝ)}) u v at walk
   have a1:latticeDist c a≤r:=by exact_mod_cast al
   have b1:t≤latticeDist c b:=by exact_mod_cast bh
-  have u1:r<latticeDist c u:=by exact_mod_cast walk.source_mem.2.1
-  have v1:latticeDist c v<t:=by exact_mod_cast walk.target_mem.2.2
+  have u1:r<latticeDist c u:=by exact_mod_cast (show (r:ℝ)<(latticeDist c u:ℝ) from walk.1.2.1)
+  have v1:latticeDist c v<t:=by exact_mod_cast (show (latticeDist c v:ℝ)<(t:ℝ) from (Walk.target_mem walk).2.2)
   have a2:=lattice_step c au;have b2:=lattice_step c vb
   refine ⟨⟨a,u,v,b,am,bm,by omega,by omega,au,vb,walk.mono ?_⟩⟩
   intro z hz
-  exact ⟨hz.1,by exact_mod_cast hz.2.1,by exact_mod_cast hz.2.2⟩
+  exact ⟨hz.1,by exact_mod_cast (show (r:ℝ)<(latticeDist c z:ℝ) from hz.2.1),by exact_mod_cast (show (latticeDist c z:ℝ)<(t:ℝ) from hz.2.2)⟩
 
 theorem CrossBand.full {d:Site→ℝ}{u v:ℝ}{S:Set Site}(p:CrossBand d u v S):
     ∃ a b:Site,d a≤u ∧ v≤d b ∧ Walk S a b := by
   obtain ⟨a,x,y,b,am,bm,low,high,ax,yb,path⟩:=p
-  exact ⟨a,b,low,high,((Walk.refl am).tail ax path.source_mem.1).trans ((path.mono inter_subset_left).tail yb bm)⟩
+  exact ⟨a,b,low,high,((Walk.refl am).tail ax path.1.1).trans ((path.mono inter_subset_left).tail yb bm)⟩
 
 theorem round_to_words {R u v:ℝ} (rp:0<R) (c:Site) {r t:ℕ}(gap:r+1<t)
     (inner:2*(R*u)≤(r:ℝ))(outer:2*(t:ℝ)≤R*v) :

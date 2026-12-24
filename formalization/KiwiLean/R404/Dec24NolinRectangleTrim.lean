@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec24OrdinaryRectBlocking
+import KiwiLean.R404.Dec23StripWindowCore
 import KiwiLean.R404.TriangularAttachmentCrossing
 /-! Nolin (2008), §2.1: on the two end sides the sites of a
 crossing need not have the requested color; all remaining vertices lie

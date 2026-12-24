@@ -1,4 +1,5 @@
-import KiwiLean.R404.Dec24PublishedNolinWindows
+import KiwiLean.R404.Dec24OpenStripWindow
+import KiwiLean.R404.Dec23StripCircuitCore
 /-! Multipoint open circuit supplier with a single lower bound for an
 arbitrary family of paths converging to the same scaled tilt. This is the
 quantifier order needed in the microscopic arm-coupling theorem. Only
@@ -9,16 +10,6 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Filter MeasureTheory Clock RectPivotal
 open scoped ENNReal Topology
-private theorem strips_open {p:ℝ→Bias}{d q:ℝ}(dp:0<d)
-    (H:∀ᶠ R:ℝ in atTop,∀ n:ℕ,3≤n→(n:ℝ)≤d*R →
-       q≤(siteLaw (p R)).real (relaxedHorizontal (-1) (-1) (803*n) n)) :
-    ∀ᶠ R:ℝ in atTop,∀ n:ℕ,1≤n→(n:ℝ)≤(d/2)*R →
-       q≤(siteLaw (p R)).real (horizontalRect 0 0 (803*n) n) := by
-  filter_upwards [H,eventually_ge_atTop (4/d)] with R prior big n hn hi
-  have large := (div_le_iff₀ dp).mp big
-  have : ((n+2:ℕ):ℝ)≤d*R := by push_cast;linarith only [large,hi]
-  exact (prior _ (by omega) this).trans (measureReal_mono (strip_trim hn))
-
 /-- The probability does not depend on the center, path, intermediate
 lattice scale, or its mesh. `A` can exceed the near-critical window:
 only the narrow strips used in the gluing must fit inside that window. -/
@@ -48,8 +39,8 @@ theorem uniform_circuit_from_height {d A q:ℝ}(dp:0<d) (A0:0<A)(qp:0<q) :
 
 /-- The open-circuit input of `ordinaryCircuit_of_rect_arms`, now from
 literal published inputs instead of an all-intermediate-pivotal bound. -/
-theorem multipoint_ordinary_circuits {ι σ:Type*} {z:ι→PhysicalPlane}{o:ι}{lam c K q g η ε b₀:ℝ}
-    (f:σ→NearCriticalMultipointPath z o lam)(qprior:PublishedNolin ε K q g η)(bp:0<b₀)
+theorem multipoint_ordinary_circuits {ι σ:Type*} {z:ι→PhysicalPlane}{o:ι}{lam c q g η ε b₀:ℝ}
+    (f:σ→NearCriticalMultipointPath z o lam)(qprior:PublishedStrips ε q g η)(bp:0<b₀)
     (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c) :
     ∃ q:ℝ≥0,0<q ∧ ∀ j b,0<b→b<b₀→∀ᶠ R:ℝ in atTop,∀ (i:ι)(t:ℕ),
        20≤t→(t:ℝ)≤b*R/8→(q:ℝ≥0∞)≤siteLaw ((f j).p R) (openSurroundingCircuit ((f j).points R i) t) := by

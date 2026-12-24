@@ -10,8 +10,8 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.DiskThreshold
 open Set Filter TopologicalSpace MeasureTheory GPSMarks GPSPlane KiwiLean.R398.Arm
 open scoped ENNReal Topology
-abbrev SepBound := GPSHereditary.State (GPSBoundary.separatedGPSOrder (X:=Plane))
-def separatedToRaw : SepBound ≃ₜ Bound := (GPSBoundary.separatedGPSStates (X:=Plane)).symm
+abbrev SepBound := GPSHereditary.State (GPSHereditary.quotientOrder boundOrder (show IsOpen {p:_×_|boundOrder p.1 p.2} from isOpen_interior))
+def separatedToRaw : SepBound ≃ₜ Bound := (GPSHereditary.separatedStateHomeomorph (r:=boundOrder) (show IsOpen {p:_×_|boundOrder p.1 p.2} from isOpen_interior)).symm
 instance : MeasurableSpace SepBound := borel _
 instance : BorelSpace SepBound := ⟨rfl⟩
 variable [MetrizableSpace SepBound]

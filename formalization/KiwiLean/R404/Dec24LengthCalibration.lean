@@ -18,7 +18,7 @@ theorem characteristic_uniform {L:Bias→ℕ}{c Λ g:ℝ}
     (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g) :
     ∃ d:ℝ,0<d ∧ ∀ (p:ℝ→Bias),
     (∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ))) →
-    (∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2|*(L (p R):ℝ)^2*axialFour (L (p R))) →
+    (∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2| * (L (p R):ℝ)^2*axialFour (L (p R))) →
     ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R) := by
   obtain ⟨U,up,Ubd⟩:=axial_upper sharp
   have lu:0<Λ*U:=mul_pos lp up
@@ -31,7 +31,7 @@ theorem characteristic_uniform {L:Bias→ℕ}{c Λ g:ℝ}
   · exact Or.inl pc
   · right
     let n:=L (p R)
-    have bd:g≤|(p R:ℝ)-1/2|*(n:ℝ)^2*axialFour n:=lower pc
+    have bd:g≤|(p R:ℝ)-1/2| * (n:ℝ)^2*axialFour n:=lower pc
     have np:0<(n:ℝ):=by
       by_contra! h
       have z:(n:ℝ)=0:=le_antisymm h (Nat.cast_nonneg n)
@@ -51,11 +51,11 @@ theorem characteristic_uniform {L:Bias→ℕ}{c Λ g:ℝ}
            _ = _ := by ring
     apply (le_div_iff₀ rp).mp
     apply (Real.rpow_inv_le_iff_of_pos (div_nonneg gp.le lu.le) (div_nonneg np.le rp.le) (by norm_num : (0:ℝ)<3/4)).mpr
-    exact (div_le_iff₀ lu).mpr (by linarith only [cap])
+    exact (div_le_iff₀ lu).mpr (by nlinarith only [cap])
 theorem characteristic_window {p:ℝ→Bias}{L:Bias→ℕ}{c Λ g:ℝ}
     (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g)
     (near:∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ)))
-    (prod:∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2|*(L (p R):ℝ)^2*axialFour (L (p R))) :
+    (prod:∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2| * (L (p R):ℝ)^2*axialFour (L (p R))) :
     ∃ d:ℝ,0<d ∧ ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R) := by
   obtain ⟨d,dp,uniform⟩:=characteristic_uniform (L:=L) sharp lp gp
   exact ⟨d,dp,uniform p near prod⟩

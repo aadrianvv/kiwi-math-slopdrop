@@ -5,7 +5,7 @@ choice of positive cofinal real meshes and of the realization of the
 critical cluster measure as a function of its *full* critical state. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.DiskThreshold
-open Set Filter Topology MeasureTheory GPSPlane GPSBoundary GPSQuad GPSMarks KiwiLean.R398.Arm
+open TopologicalSpace Set Filter Topology MeasureTheory GPSPlane GPSBoundary GPSQuad GPSMarks KiwiLean.R398.Arm
 open scoped ENNReal
 variable [MetrizableSpace Bound]
 local instance mixEndMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound

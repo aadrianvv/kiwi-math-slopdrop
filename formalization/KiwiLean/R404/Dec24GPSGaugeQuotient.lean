@@ -13,7 +13,9 @@ theorem within_symm {F G:BoundaryTest X}{r:ℝ}(h:within F G r) : within G F r :
     a.homeo.injective ((a.homeo.apply_symm_apply _).trans (a.fixes i j).symm)
   refine ⟨ofCornerFixed a.homeo.symm corners,fun z hz=>?_⟩
   have t : a.homeo.symm z ∈ frame := frame_preimage a.homeo ((a.homeo.apply_symm_apply z).symm ▸ hz)
-  simpa only [a.homeo.apply_symm_apply,dist_comm] using close _ t
+  change dist (G.raw.val z) (F.raw.val (a.homeo.symm z)) < r
+  rw [dist_comm]
+  simpa only [a.homeo.apply_symm_apply] using close _ t
 
 theorem gauge_nonneg (F G:BoundaryTest X) : 0 ≤ gauge F G := by
   apply le_ciInf
