@@ -16,11 +16,13 @@ theorem packet_cylinder_law {Ω ι κ:Type} [MeasurableSpace Ω] [Countable ι] 
     P.real {w|(L w,(fun i=>J (interior T (t i)) w))∈S} =
       ((P.map L).prod (P.map R)).real {z|(z.1,(fun i=>packetPredict t a b i z.1+z.2 i))∈S} := by
   intro L R
+  have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
+  have mr:Measurable R:=Measurable.of_eval (fun _=>eval_meas J _)
   let V:=fun z:(((κ⊕(ι⊕Bool))→ℝ)×(ι→ℝ))=>(z.1,fun i=>packetPredict t a b i z.1+z.2 i)
   have mv:Measurable V:=measurable_fst.prodMk (Measurable.of_eval (fun i=>
     ((packetPredict_meas t a b i).comp measurable_fst).add ((measurable_pi_apply i).comp measurable_snd)))
   rw [←packet_joint_law law T a b t u hu,measureReal_def,measureReal_def,
-    Measure.map_apply ((Measurable.of_eval (fun _=>eval_meas J _)).prodMk (Measurable.of_eval (fun _=>eval_meas J _))) (mv ms)]
+    Measure.map_apply (ml.prodMk mr) (mv ms)]
   apply congrArg ENNReal.toReal;apply measure_congr
   filter_upwards [ae_all_iff.mpr (packet_sum_ae J t u ha hb)] with w h
   have E:(fun i=>packetPredict t a b i (L w)+R w i)=(fun i=>J (interior T (t i)) w):=funext h

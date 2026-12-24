@@ -1,3 +1,4 @@
+import KiwiLean.R007.PinIdentification
 import KiwiLean.R007.CuspStateDecode
 import KiwiLean.R007.PinBoxes
 /-! Exact equality of hard-killed expectations of arbitrary endpoint

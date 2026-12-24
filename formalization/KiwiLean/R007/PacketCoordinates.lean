@@ -42,7 +42,7 @@ theorem packet_predict_ae {Ω ι κ:Type} [MeasurableSpace Ω] {P:Measure Ω}
   by_cases h:t i≤a
   · rw [packet_to_left h,map_smul]
     filter_upwards [Lp.coeFn_smul (exp (-(a-t i)/2)) (J (packetLoad a b a))] with w eq
-    simpa only [packetPredict,ite_eq_left h,sheetRead,packetArgs,Sum.elim_inr,if_neg (by decide : ¬ false=true),Pi.smul_apply,smul_eq_mul] using eq.symm
+    simpa only [packetPredict,ite_eq_left h,sheetRead,packetArgs,Sum.elim_inr,ite_eq_right (by decide : ¬ false=true),Pi.smul_apply,smul_eq_mul] using eq.symm
   · by_cases k:b≤t i
     · rw [packet_to_right k,map_smul]
       filter_upwards [Lp.coeFn_smul (exp (-(t i-b)/2)) (J (packetLoad a b b))] with w eq

@@ -22,9 +22,11 @@ theorem marked_cap_test_law {Ω ι κ:Type} [MeasurableSpace Ω] [Countable ι] 
     P ((L ⁻¹' S) ∩ {w|∀i,J (interior T (t i)) w≤k i}) =
       ((P.map L).prod (P.map R)) ((Prod.fst ⁻¹' S) ∩ capTest T r t k) := by
   intro L R
-  rw [←cap_joint_law law T r t u hu,Measure.map_apply
-    ((Measurable.of_eval (fun _=>eval_meas J _)).prodMk (Measurable.of_eval (fun _=>eval_meas J _)))
-    ((measurable_fst ms).inter (measurable_cap_test T r t k))]
+  have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
+  have mr:Measurable R:=Measurable.of_eval (fun _=>eval_meas J _)
+  rw [←cap_joint_law law T r t u hu]
+  change _=((P.map (fun w=>(L w,R w))) _)
+  rw [Measure.map_apply (ml.prodMk mr) ((measurable_fst ms).inter (measurable_cap_test T r t k))]
   apply measure_congr
   filter_upwards [ae_all_iff.mpr (fun i=>cap_coordinates_ae J u hr (ht i).1 (ht i).2)] with w h
   apply propext

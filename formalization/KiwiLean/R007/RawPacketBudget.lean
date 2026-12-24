@@ -35,7 +35,7 @@ theorem bounded_energy_tail (u : Driving) (hu : ⟪u,u⟫ ≤ 1/2) :
   rw [eval_mean law] at H
   simp only [sub_zero] at H
   have A := ENNReal.toReal_mono (ENNReal.ofReal_ne_top) H
-  rw [ENNReal.toReal_ofReal (by positivity),v] at A
+  rw [ENNReal.toReal_ofReal (div_nonneg (variance_nonneg _ _) (sq_nonneg _)),v] at A
   change P.real {w | 2≤|J u w|} ≤ _ at A
   linarith
 
@@ -46,10 +46,10 @@ theorem packet_replacement_mass (a b : ℝ) :
   let R := packetLoad a b b
   let A := {w | 2≤|J L w|}
   let B := {w | 2≤|J R w|}
-  have m (u : Driving) : MeasurableSet {w | 2≤|J u w|} := measurableSet_le measurable_const (eval_meas J u).abs
+  have m (u : Driving) : MeasurableSet {w | 2≤|J u w|} := measurableSet_le measurable_const (continuous_abs.measurable.comp (eval_meas J u))
   have E : {w | |J L w|<2 ∧ |J R w|<2} = (A ∪ B)ᶜ := by
     ext w
-    change (_ ∧ _) ↔ ¬(_ ∨ _)
+    change (|J L w|<2 ∧ |J R w|<2) ↔ ¬(2≤|J L w| ∨ 2≤|J R w|)
     simp only [not_or,not_le]
   change 3/4 ≤ P.real {w | |J L w|<2 ∧ |J R w|<2}
   rw [E,measureReal_compl ((m L).union (m R)),probReal_univ]

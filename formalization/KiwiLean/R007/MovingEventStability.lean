@@ -7,7 +7,7 @@ No independence or convergence of the events under the rare laws is assumed. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
-open Set ProbabilityTheory MeasureTheory Filter Real
+open Set MeasureTheory Filter Real
 open scoped symmDiff Topology
 theorem moving_cap_event_stability {I X:Type*} [MeasurableSpace X] {l:Filter I}
     {Q:I→Measure X} [∀i,IsFiniteMeasure (Q i)] {W:Measure X}

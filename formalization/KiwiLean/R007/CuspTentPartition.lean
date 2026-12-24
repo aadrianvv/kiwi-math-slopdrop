@@ -22,7 +22,7 @@ theorem hat_partition_identity {h:ℝ} (hh:0<h) (r:ℝ) :
     show r/2=a+b by dsimp [a,b];ring,show h/2=2*a by dsimp [a];ring,
     sinh_sub,sinh_add,sinh_two_mul]
   field_simp [hs.ne',hc.ne']
-  <;> ring
+  ring
 
 theorem hat_partition_bounds {h r:ℝ} (hh:0<h) (hr:0≤r) (rh:r≤h):
     0≤hatRatio h (h-r) ∧ 0≤hatRatio h r ∧
@@ -55,7 +55,7 @@ theorem hat_interpolation_error {h r a b f ω M:ℝ} (hh:0<h) (hr:0≤r) (rh:r�
   calc
     _ = |(l*(a-f)+q*(b-f))+(l+q-1)*f| := by change |l*a+q*b-f|=_;congr 1;ring
     _ ≤ (|l*(a-f)|+|q*(b-f)|)+|(l+q-1)*f| :=
-      (abs_add_le ..).trans (add_le_add_right (abs_add_le ..) _)
+      (abs_add_le ..).trans (add_le_add (abs_add_le ..) le_rfl)
     _ ≤ (l*ω+q*ω)+(1-1/cosh (h/4))*M:=add_le_add (add_le_add L Q) Z
     _ ≤ _:=by nlinarith only [mul_nonneg (sub_nonneg.mpr zo) hω]
 #print axioms hat_partition_identity

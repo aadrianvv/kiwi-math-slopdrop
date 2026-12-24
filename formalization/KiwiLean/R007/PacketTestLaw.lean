@@ -33,8 +33,10 @@ theorem marked_packet_test_law {Ω ι κ:Type} [MeasurableSpace Ω] [Countable �
     P.real ((L ⁻¹' S) ∩ {w|∀i,J (interior T (t i)) w≤k i}) =
       ((P.map L).prod (P.map R)).real ((Prod.fst ⁻¹' S) ∩ packetTest t a b k) := by
   intro L R
+  have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
+  have mr:Measurable R:=Measurable.of_eval (fun _=>eval_meas J _)
   rw [←packet_joint_law law T a b t u hu,measureReal_def,measureReal_def,Measure.map_apply
-    ((Measurable.of_eval (fun _=>eval_meas J _)).prodMk (Measurable.of_eval (fun _=>eval_meas J _)))
+    (ml.prodMk mr)
     ((measurable_fst ms).inter (packet_test_meas t a b k))]
   apply congrArg ENNReal.toReal;apply measure_congr
   filter_upwards [ae_all_iff.mpr (packet_sum_ae J t u ha hb)] with w h
