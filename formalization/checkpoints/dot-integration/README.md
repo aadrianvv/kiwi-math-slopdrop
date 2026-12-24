@@ -337,6 +337,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [MomentSplice](../../KiwiLean/R404/MomentSplice.lean) shows when four arms can be joined across two annuli. [MomentAnnularPrice](../../KiwiLean/R404/MomentAnnularPrice.lean) bounds the error from replacing the interior by an arbitrary filling. The [annular criterion](../../KiwiLean/R404/MomentAnnularLimit.lean) still requires comparisons under conditioning and a sharp single-disk law.
 * **12.** [PrefixTransfer](../../KiwiLean/R007/PrefixTransfer.lean) bounds probabilities of events depending on the initial partition coordinates using independent geometric counts. [LowDyadicUpper](../../KiwiLean/R007/LowDyadicUpper.lean) then bounds conjugate dominance by a discrete Gaussian survival probability with explicit error terms.
 
+### Gluing separated arm tests and comparing stationary survival
+
+* **7.** [MixBridge](../../KiwiLean/R404/MixBridge.lean) bounds the joint mass of inner and outer tests from below after accounting for the loss at the two cuts. The gluing cost is uniform at large scales. Convergence of the critical tests remains open.
+* **12.** [LogCellTilt](../../KiwiLean/R007/LogCellTilt.lean) controls a moving threshold by a Gaussian shift of uniformly bounded cost. [LogCellRate](../../KiwiLean/R007/LogCellRate.lean) identifies the zero-threshold interval law with stationary persistence and bounds the shifted tests at every smaller positive exponential rate.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

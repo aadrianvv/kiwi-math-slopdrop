@@ -79,6 +79,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{MomentDominated,MomentFixed})
       modules+=(KiwiLean.R404.{MomentExits,MomentCondition,MomentConditionalLimit})
       modules+=(KiwiLean.R404.{MomentPassage,MomentSpokes,MomentSplice,MomentUnsafe,MomentBadBands,MomentRare,MomentAnnular,MomentAnnularPrice,MomentAnnularLimit})
+      modules+=(KiwiLean.R404.{MixSplit,MixOrder,MixEnds,MixBase,MixCrown,MixRoutes,MixTrack,MixJoin,MixMaintains,MixPay,MixRelative,MixBridge})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -224,6 +225,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{TiltedPrices,TiltedSpread})
       modules+=(KiwiLean.R007.{TiltedMoment,TiltedMGF,TentScales,TentFunction,TentLoss,TentAccumulation,PeakPenalty,DominanceBudget,DominanceUpper})
       modules+=(KiwiLean.R007.{PrefixReserve,PrefixTransfer,PrefixSlope,LowSurvivalTransfer,LowDyadicScales,LowDyadicBlock,LowDyadicTransfer,LowDyadicSampler,LowDyadicUpper})
+      modules+=(KiwiLean.R007.{LogCell,LogCellEnergy,LogCellPair,LogCellField,LogCellTail,LogCellGuard,LogCellInterval,LogCellTilt,LogCellRate})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})
