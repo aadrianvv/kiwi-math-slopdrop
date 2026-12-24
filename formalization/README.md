@@ -560,6 +560,7 @@ lake env lean -j1 -DwarningAsError=true KiwiLean/Wave2_5Local.lean
 |---|---|---|
 | Wave 36.5 | ✅ Full ranked closure: exact permutohedron distortion for every `N ≥ 2`, universal minimality, attainment, and optimal-map uniqueness up to similarity. | [`wave36_5_ranked_closure`](KiwiLean/Wave36_5Closure.lean); [scope and strict thirteen-module replay](WAVE36-5-SCOPE.md), 66 allowed-axiom reports |
 | Wave 54.6 | ✅ Full ranked closure: both exposed-red greedy conjectures in score-difference and own-reward forms, plus the arbitrary-type weighted value/loss bounds. | [`wave54_6_ranked_closure`](KiwiLean/Wave54_6Closure.lean); [scope and strict two-module replay](WAVE54-6-SCOPE.md), 10 allowed-axiom reports |
+| Wave 55.6 | ✅ Full ranked closure: every positive-order spectrum containing `1` is realized by a strictly decreasing sequence in the fixed group `ℤ`, with nonempty intersection and repeated summands allowed. | [`wave55_6_ranked_closure`](KiwiLean/Wave55_6Closure.lean); [scope and strict two-module replay](WAVE55-6-SCOPE.md), 8 allowed-axiom reports |
 | Wave 51.7 | Lean proves the matching upper bound, the exact interval threshold $I(4)=41$, and the strict gap from the integer threshold. The prior lower bound is witnessed directly. | [`four_colour_interval_threshold`](KiwiLean/Wave51_7Full.lean) |
 
 To fetch the extra prebuilt imports before compiling the results:
@@ -632,15 +633,15 @@ and 123-avoider surjection are not formalized. Source:
 [Stankova (2006), §6.3](https://arxiv.org/pdf/math/0609644#page=24).
 
 **Full Lean proof: Nathanson’s fixed-integer sumset problem (Wave 55.6).**
-[`integer_sumset_spectrum`](KiwiLean/Wave55_6.lean) constructs, for every
-set of positive orders containing 1, a strictly decreasing sequence of
-subsets of ℤ with nonempty intersection and exactly the prescribed
-sumset-intersection equality orders. The proof uses a simpler equivalent
-packet encoding: one escape digit per order and label, with `h−1`
-positive copies canceling one negative token. Lean checks the signed-digit
-separation and support cutoff, every order included and excluded, and
-strict descent. There is no external computation. Cache extra imports
-with `lake exe cache get Mathlib.Data.Nat.Pairing Mathlib.Data.List.OfFn Mathlib.Algebra.BigOperators.Finsupp.Basic`.
+[`wave55_6_ranked_closure`](KiwiLean/Wave55_6Closure.lean) constructs, for
+every `X : Set ℕ` with `1 ∈ X`, a strictly decreasing sequence of subsets of
+ℤ with nonempty intersection and exactly the prescribed positive-order
+sumset-intersection equalities. `sumset` uses actual `k`-term sums with
+repetitions allowed. The proof checks cancellation packets, signed-digit
+separation and support cutoff, every included and excluded order, and strict
+descent, all without external computation. From this directory, run
+`./replays/check-wave55-6.sh`; the strict two-module cold replay has 8
+allowed-axiom reports. See [the full scope](WAVE55-6-SCOPE.md).
 
 **Full exact sign theorem for Wave 44.1 (MathOverflow 486510).**
 [Lean proves](KiwiLean/Wave44_1.lean) the rectangle-partition Wronskian is strictly

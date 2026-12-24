@@ -54,6 +54,8 @@ Closest: VDMT Theorem 1.1 proves the same classification over all semigroups usi
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave55_6Closure.lean` exposes `wave55_6_ranked_closure` with the complete positive-order spectrum quantifiers and actual repeated-summand `sumset` semantics. `formalization/replays/check-wave55-6.sh` rebuilds both local modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 8 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE55-6-SCOPE.md`.
+
 Proof is pure. Bundled `checks/sumset-intersection-spectra-replay.py` is SANITY-ONLY (bounded checks of facts 1–3 for $h\le33$, packet multiplicities, sample digit inequalities); it does not check the theorem itself and nothing in the proof depends on it. Ran from clean worktree: `python3 checks/sumset-intersection-spectra-replay.py` → `Passed 1344 collapsed-order checks, 1360 packet multiplicity checks, and all test digit inequalities.` (11 s wall on a loaded machine, 4.7 s CPU). Replay section added to the proof file. Facts 1–3 and the digit inequalities were also verified by hand for all $h$ (§2), which is what the proof needs.
 
 ## 7. Changes made

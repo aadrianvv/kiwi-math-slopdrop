@@ -1,7 +1,7 @@
 > **ID:** `Wave 55.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Number theory and additive combinatorics · **Source Year:** 2025
 > **Target / Source:** [Nathanson, Bull. Aust. Math. Soc. 114 (2026) 228–236, §4 Problem 4.1 (arXiv:2512.23574v3 §4 Problem 3)](https://doi.org/10.1017/S0004972726101270)
-> **Verification Status:** ✅ Lean 4 checked. Every set of sumset-intersection orders containing 1 is realizable in the fixed ambient group ℤ. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ `KiwiLean.Wave55_6.wave55_6_ranked_closure` proves that every set of positive sumset-intersection orders containing 1 is realizable in the fixed ambient group ℤ, with strict descent, nonempty intersection, and repeated summands allowed. The strict two-module cold replay passed with 8 allowed-axiom reports. [Lean scope and replay](../../../formalization/WAVE55-6-SCOPE.md).
 > **Scope & Prior-Work Credit:** The journal §4 numbers this Problem 4.1; arXiv v3 §4 numbers it Problem 3. In semigroups depending on X (products of non-commutative concatenation semigroups) every X ∋ 1 was already realized by van Doorn–Monticone–Tang (arXiv:2604.18869, Thm 1.1); Marques–Nathanson (arXiv:2603.14510, Thms 4–5) realized special spectra in Z. Retained contribution: every X ∋ 1 in the fixed ambient group Z.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-55-6.md)
