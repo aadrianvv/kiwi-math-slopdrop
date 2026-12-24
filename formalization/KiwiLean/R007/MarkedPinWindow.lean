@@ -1,3 +1,4 @@
+import KiwiLean.R007.PinStability
 import KiwiLean.R007.PinBoxOrder
 /-! The finite pin approximation is uniform over all measurable internal
 marks. The mark need not be a convex event (in particular no log-concavity

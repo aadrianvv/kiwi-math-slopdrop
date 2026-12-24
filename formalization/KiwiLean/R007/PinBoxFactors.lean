@@ -9,8 +9,8 @@ variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
 theorem pin_factor (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (T d a b : ℝ) : P.real (finiteGrid J T d ∩ whiteBox J T a b) =
-      pinMass P J T d * P.real (whiteBox J T a b) := by
-  let U := {y : ℝ → ℝ | ∀ i : ℚ, y (grid T i) ≤ d*pinWall T (grid T i)}
+      P.real (finiteGrid J T d) * P.real (whiteBox J T a b) := by
+  let U := {y : ℝ → ℝ | ∀ i : ℚ, y (grid T i) ≤ d*boxWall T (grid T i)}
   let W := {y : Bool → ℝ | ∀ i : Bool, y i ∈ Icc a b}
   have Um : MeasurableSet U := by
     simp only [U,ofPred_forall]

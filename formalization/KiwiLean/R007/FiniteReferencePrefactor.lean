@@ -1,3 +1,4 @@
+import KiwiLean.R007.PinStability
 import KiwiLean.R007.PinRectangleLimit
 import KiwiLean.R007.PinRectangles
 import KiwiLean.R007.PinSandwich

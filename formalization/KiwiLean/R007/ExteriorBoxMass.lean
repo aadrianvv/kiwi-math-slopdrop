@@ -1,4 +1,5 @@
 import KiwiLean.R007.PinBoxes
+import KiwiLean.R007.CoupledReference
 /-! The exact independent exterior-pair box mass. -/
 set_option autoImplicit false
 noncomputable section

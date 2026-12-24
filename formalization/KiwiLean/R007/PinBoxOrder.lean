@@ -1,4 +1,4 @@
-import KiwiLean.R007.PinBoxFactors
+import KiwiLean.R007.PinBoxes
 /-! An actual almost-sure inclusion in each direction for a finite pin box.
 All comparisons are made before taking probabilities. -/
 set_option autoImplicit false

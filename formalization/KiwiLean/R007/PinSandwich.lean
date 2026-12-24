@@ -1,4 +1,5 @@
 import KiwiLean.R007.PinBoxOrder
+import KiwiLean.R007.PinBoxFactors
 /-! An actual almost-sure inclusion in each direction for a finite pin box.
 All comparisons are made before taking probabilities. -/
 set_option autoImplicit false
@@ -10,8 +11,8 @@ variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
 theorem pin_box_sandwich [IsProbabilityMeasure P] (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     {T : ℝ} (hT : 0 ≤ T) (a b : ℝ) :
-    pinMass P J T (-b) * P.real (whiteBox J T a b) ≤ P.real (freeGrid J T ∩ whiteBox J T a b) ∧
-    P.real (freeGrid J T ∩ whiteBox J T a b) ≤ pinMass P J T (-a) * P.real (whiteBox J T a b) := by
+    P.real (finiteGrid J T (-b)) * P.real (whiteBox J T a b) ≤ P.real (freeGrid J T ∩ whiteBox J T a b) ∧
+    P.real (freeGrid J T ∩ whiteBox J T a b) ≤ P.real (finiteGrid J T (-a)) * P.real (whiteBox J T a b) := by
   obtain ⟨l,r⟩ := pin_box_event_order (J:=J) hT a b
   constructor
   · exact (pin_factor law T (-b) a b).symm.le.trans

@@ -1,4 +1,5 @@
-import KiwiLean.R007.PinStability
+import KiwiLean.R007.ActualGaussian
+import KiwiLean.P4a.WindowGrid
 /-! An actual pin box in the two independent exterior noises squeezes the
 finite-interval reference probability without ever evaluating a conditional
 density on a single pin. -/
@@ -13,8 +14,9 @@ def whiteBox (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T a b : ℝ) : 
   {w | ∀ i : Bool, J (exterior T i) w ∈ Icc a b}
 def freeGrid (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T : ℝ) : Set Ω :=
   {w | ∀ i : ℚ, J (load (grid T i)) w ≤ 0}
+def boxWall (T t : ℝ) : ℝ := exp (-t/2) + exp (-(T-t)/2)
 def finiteGrid (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T d : ℝ) : Set Ω :=
-  {w | ∀ i : ℚ, J (interior T (grid T i)) w ≤ d*pinWall T (grid T i)}
+  {w | ∀ i : ℚ, J (interior T (grid T i)) w ≤ d*boxWall T (grid T i)}
 
 theorem measurable_whiteBox (T a b : ℝ) : MeasurableSet (whiteBox J T a b) := by
   simp only [whiteBox,ofPred_forall]

@@ -24,7 +24,7 @@ theorem shrinking_trace_price {Ω ι : Type} [MeasurableSpace Ω] {P : Measure �
     rw [←real_inner_self_eq_norm_sq,L2.inner_def,←integral_indicator (ma i)]
     apply integral_congr_ae
     filter_upwards [ez i] with w ew
-    by_cases hw : w ∈ A i <;> simp [ew,hw,Real.inner_apply,pow_two]
+    by_cases hw : w ∈ A i <;> simp [ew,hw,pow_two]
   have hn : Tendsto (fun i => ‖Z i‖) l (𝓝 0) := by
     have H := ((Lp.memLp X).integrable_sq).tendsto_setIntegral_nhds_zero small
     have E := Real.continuous_sqrt.continuousAt.tendsto.comp H
@@ -33,7 +33,7 @@ theorem shrinking_trace_price {Ω ι : Type} [MeasurableSpace Ω] {P : Measure �
     rw [L2.inner_def,←integral_indicator (ma i)]
     apply integral_congr_ae
     filter_upwards [ez i] with w ew
-    by_cases hw : w ∈ A i <;> simp [ew,hw,Real.inner_apply,mul_comm]
+    by_cases hw : w ∈ A i <;> simp [ew,hw,mul_comm]
   rw [tendsto_zero_iff_norm_tendsto_zero]
   apply squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)
     (Eventually.of_forall fun i => ?_) (by simpa using hn.mul_const B)
