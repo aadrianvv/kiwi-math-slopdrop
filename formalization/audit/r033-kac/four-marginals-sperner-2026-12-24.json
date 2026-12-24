@@ -1,0 +1,46 @@
+{
+  "base": "851f1750739f668bdca16321703cd6970a8bd53d",
+  "scope": "Every one of the four physical bulk charts of the centered finite Gaussian Kac polynomial dominates stationary sech persistence on its matching window. Separately, after exposing coefficients outside b selected fair bits, the small-interval minimum near-boundary selections form a Sperner antichain even for both signs of the argument: for b=2k, probability <=1/sqrt(k+1), uniformly over all backgrounds. This is the ordinary anti-concentration estimate, not the conditioned transfer or a leading equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.GaussianTransforms",
+      "sha256": "422ef6074f3e71f4fc0d91bbf64505389220da46b4561d814eedd9a0f3ec2f9d",
+      "strict_native_exit": 0,
+      "olean_sha256": "718a1613d9ab443c037b4b1396646d2fcd9bd53b9524c9d74bac03f822ace99f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianReadout": "0dd0561d302ebc15a1e534eb71b72fd41e4727658737cd9f05323976c421629a",
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49"
+      },
+      "axioms_output": "'KiwiLean.R033.NormalCoeffs.transform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianFourBulk",
+      "sha256": "0078c0d1562e43594dfb6d671cd1f58700edf2ee5f493bc7116349bf79f83d51",
+      "strict_native_exit": 0,
+      "olean_sha256": "a0a58cc099106c66f57bcaf145faf45d115a72d7d0db0522fcacdf90a3dcaed9",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianGlobalGluing": "53614c4c7700e5dd195d43bdde7535e6f667840a68539b2911263012da887010",
+        "KiwiLean.R033.PolynomialPersistence": "e254283592b0bc0eb40055f9b6b67c42e8284dbfe538f7968d1b094ae14e55f0",
+        "KiwiLean.R033.KacChartGeometry": "748ead3f11fadda8d8293b203f92ec659bb159ca85f6bb615b67c6652685b53f",
+        "KiwiLean.R033.GaussianTransforms": "718a1613d9ab443c037b4b1396646d2fcd9bd53b9524c9d74bac03f822ace99f"
+      },
+      "axioms_output": "'KiwiLean.R033.chart_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SmallEndBits",
+      "sha256": "78b92c229041999abf54928505cdba9b0436c987ea8abfce46d0e0549723d4eb",
+      "strict_native_exit": 0,
+      "olean_sha256": "41c6e0544e05ee987fdfe50fbfaf28a295a888eca9465aaab74b33a70b175c54",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.even_monomial_nearMin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.nearMin_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
