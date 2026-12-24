@@ -6,7 +6,7 @@ noncomputable section
 namespace KiwiLean.R007.Switch
 open Filter Real SideCLT
 
-private theorem scale_budget {n m : ℕ} (hn : 0 < n) (ha : continuumArea b ≤ √(n:ℝ))
+theorem scale_budget {n m : ℕ} (hn : 0 < n) (ha : continuumArea b ≤ √(n:ℝ))
     (hm : 0 < m) (hm' : (m:ℝ) ≤ √(log n)/10) :
     reach (4^m) m ≤ n.sqrt ∧
     ((2*reach (4^m) m+1+(reach (4^m) m+1)*4^m:ℕ):ℝ) ≤ temperature n := by

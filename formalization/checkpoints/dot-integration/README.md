@@ -309,6 +309,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [MomentNetPrice](../../KiwiLean/R404/MomentNetPrice.lean) bounds the probability that a finite set of distinct sites is important using a product of distance-dependent costs. [MomentRows](../../KiwiLean/R404/MomentRows.lean) sums the cost of inserting one site.
 * **25.** [EndReduction](../../KiwiLean/S0005/EndReduction.lean) proves Borel recovery of the terminal point assuming simple cut points and cut times accumulating at one. [EndCompact](../../KiwiLean/S0005/EndCompact.lean) constructs the decoder via compact subsets of the path law. Both cut properties remain to be established for Brownian motion. [CutSegments](../../KiwiLean/S0005/CutSegments.lean) gives rescaled segments and time reversal.
 
+### Separated critical probes and independent partitions
+
+* **7.** [MomentWindow](../../KiwiLean/R404/MomentWindow.lean) bounds the weighted moment of order k by Cᵏ k! and the contribution from pairs closer than η by 9 k² η^(3/4) Cᵏ k!. [MomentSnapshot](../../KiwiLean/R404/MomentSnapshot.lean) uses these estimates to reduce convergence to comparisons of the separated sums. The [ranked reduction](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) still requires those comparisons.
+* **12.** [ComparisonUpper](../../KiwiLean/R007/ComparisonUpper.lean) proves that, for two independent uniform partitions of n, both the probability of dominance in a specified direction and the probability of comparability tend to zero. The upper bounds are constant multiples of exp(−c √log n). The [iteration](../../KiwiLean/R007/ProbeIteration.lean) is shared with the graphical bound.
+* **25.** [CutBarrier](../../KiwiLean/S0005/CutBarrier.lean) proves a lower bound proportional to a for staying to the right of −a and ending with real coordinate in [3,4], for 0 ≤ a ≤ 1. [CutPotential](../../KiwiLean/S0005/CutPotential.lean) proves the conditional evolution of a truncated heat potential, with [logarithmic bounds](../../KiwiLean/S0005/CutEstimate.lean). These estimates are steps toward the two open Brownian cut properties.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
