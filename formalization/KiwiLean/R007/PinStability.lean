@@ -20,7 +20,7 @@ def pinMass {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
 theorem pinMass_mono {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
     (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T : ℝ) : Monotone (pinMass P J T) := by
   intro a b hab
-  apply measureReal_mono
+  refine measureReal_mono ?_ (measure_ne_top P _)
   intro w h i
   exact (h i).trans (mul_le_mul_of_nonneg_right hab (add_nonneg (exp_pos _).le (exp_pos _).le))
 
