@@ -30,7 +30,7 @@ theorem pin_strip_marginals {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 
 theorem restricted_strip_le {X : State → ℝ} (mX : Measurable X)
     (l : HasLaw X (gaussianReal 0 (1/2)) (noise (Fin 2))) (e : ℝ) :
-    ((noise (Fin 2)).restrict (negative readout)).real (X ⁻¹' Icc 0 e)≤(gaussianReal 0 (1/2)).real (Icc 0 e) := by
+    ((noise (Fin 2)).restrict ({z : State | z 0 < 0})).real (X ⁻¹' Icc 0 e)≤(gaussianReal 0 (1/2)).real (Icc 0 e) := by
   rw [measureReal_restrict_apply (mX measurableSet_Icc)]
   exact (measureReal_mono inter_subset_left (measure_ne_top (noise (Fin 2)) _)).trans_eq (l.measureReal_eq measurableSet_Icc)
 #print axioms pin_strip_marginals

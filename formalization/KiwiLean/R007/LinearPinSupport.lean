@@ -1,5 +1,5 @@
 import KiwiLean.P4a.Isonormal
-import Mathlib.Data.Matrix.Notation
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 /-! Lightweight Gaussian open-support calculation. Kept separate from the OU operator and moving-average state reconstruction. -/
