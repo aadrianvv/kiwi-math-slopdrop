@@ -88,7 +88,7 @@ private theorem probability_preimage_le {X Y:Type*} [MeasurableSpace X] [Measura
     {μ:Measure X}{ν:Measure Y}[IsFiniteMeasure ν]{f:X→Y}(H:MeasurePreserving f μ ν)(E:Set Y):
     μ.real (f ⁻¹' E)≤ν.real E:=by
   apply ENNReal.toReal_mono (measure_ne_top ν E)
-  have raw:=Measure.le_map_apply H.measurable.aemeasurable E
+  have raw:=Measure.le_map_apply (μ:=μ) H.measurable.aemeasurable E
   rwa [H.map_eq] at raw
 
 theorem paired_padded_bounds (p:Set.Icc (0:ℝ) 1)(s:ℕ):

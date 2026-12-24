@@ -48,12 +48,16 @@ theorem nolin_scaled_square {ε q g η:ℝ}(P:PublishedStrips ε q g η)(p:Bias)
   have A:StripWindow (minority p) q (L-2):=by
     refine ⟨P.positive_q,?_⟩
     intro k hk room
-    have rr:k+2≤L:=by dsimp [L] at *;omega
+    have rr:k+2≤L:=by omega
     have w:embeddedWindow p (nolinLength ε) ((k+2:ℕ):ℝ):=Or.inr (Nat.cast_le.mpr rr)
     have src:q≤(siteLaw (minority p)).real (relaxedHorizontal (-1) (-1) (803*(k+2)) (k+2)) := by
       by_cases sub:(p:ℝ)<1/2
-      · simpa only [minority,if_pos sub,ite_true] using P.rsw p true (k+2) (by omega) w
-      · simpa only [minority,if_neg sub,ite_false] using P.rsw p false (k+2) (by omega) w
+      · have HH:=P.rsw p true (k+2) (by omega) w
+        change q≤(siteLaw p).real _ at HH
+        simpa only [minority,if_pos sub] using HH
+      · have HH:=P.rsw p false (k+2) (by omega) w
+        change q≤(siteLaw (unitInterval.symm p)).real _ at HH
+        simpa only [minority,if_neg sub] using HH
     exact src.trans (measureReal_mono (strip_trim hk))
   have L4':4≤L:=L4
   have wn:n≤j*L:=width

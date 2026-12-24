@@ -1,4 +1,4 @@
-import KiwiLean.R404.Dec24NolinRoundAdapters
+import KiwiLean.R404.Dec24CriticalSixLaw
 import KiwiLean.R404.TriangularArmTranslation
 /-! It is enough to quote the ordinary critical six-arm estimate at a single
 center. Every threshold in the union over lattice sites is uniform by the
@@ -40,7 +40,7 @@ theorem critical_six_of_origin {C β:ℝ} (one:∀u v:ℝ,0<u→u<v→∀ᶠ R:�
   filter_upwards [one u v up vp] with R ok c
   apply le_trans _ ok
   have H:=measurePreserving_shiftConfig KiwiLean.R398.Arm.critical c
-  have raw:=Measure.le_map_apply H.measurable.aemeasurable (mixedRound R (scaledEquilateral R 0) u v)
+  have raw:=Measure.le_map_apply (μ:=siteLaw KiwiLean.R398.Arm.critical) H.measurable.aemeasurable (mixedRound R (scaledEquilateral R 0) u v)
   rw [H.map_eq] at raw
   apply ENNReal.toReal_mono (measure_ne_top _ _)
   exact (measure_mono (shift_to_origin R u v c)).trans raw

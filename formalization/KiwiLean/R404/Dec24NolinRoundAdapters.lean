@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24CriticalSixLaw
 import KiwiLean.R404.Dec24SortedAxialPaths
 import KiwiLean.R404.Dec24PublishedRoundLaw
 import KiwiLean.R404.Dec24LengthCalibration
@@ -18,8 +19,6 @@ def WindowComparison (p:ℝ→Bias)(L:Bias→ℕ)(K:ℝ) : Prop :=
   ∀ᶠ R:ℝ in atTop, ∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow (p R) L t →
     ∀ s : {s:Fin 6→Bool//polyWord s}, (siteLaw (p R)).real (wordEvent c r t s.val) ≤
       K * (siteLaw KiwiLean.R398.Arm.critical).real (relaxedGroup c r t s.val)
-def CriticalSix (C β:ℝ):Prop := ∀ u v:ℝ,0<u→u<v→∀ᶠ R:ℝ in atTop,∀ c:Site,
-    (siteLaw KiwiLean.R398.Arm.critical).real (mixedRound R (scaledEquilateral R c) u v) ≤ C*(u/v)^(2+β)
 abbrev WordSet := {s:Fin 6→Bool//polyWord s}
 noncomputable local instance : Fintype WordSet := Fintype.ofFinite _
 

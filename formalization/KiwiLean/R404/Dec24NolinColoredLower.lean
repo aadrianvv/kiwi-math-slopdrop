@@ -25,7 +25,8 @@ theorem colored_word_lower {p:Set.Icc (0:ℝ) 1}{a B k K:ℝ}{n:ℕ}
   have pow: 2^(-armExponent)*(n:ℝ)^(-armExponent) ≤ ((n+1:ℕ):ℝ)^(-armExponent) := by
     rw [←Real.mul_rpow (by norm_num:0≤(2:ℝ)) np.le]
     apply Real.rpow_le_rpow_of_nonpos (by positivity)
-    · push_cast;linarith
+    · push_cast
+      linarith only [show (1:ℝ)≤n by exact_mod_cast (show 1≤n by omega)]
     · exact neg_nonpos.mpr E.le
   calc
     _ = ((1/4:ℝ)*a*k)*(2^(-armExponent)*(n:ℝ)^(-armExponent)) := by ring

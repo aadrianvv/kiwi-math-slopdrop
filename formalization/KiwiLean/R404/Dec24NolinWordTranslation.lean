@@ -64,7 +64,7 @@ theorem cyclic_probability_at_origin (p:Bias)(free:Bool)(c:Site)(r t:ℕ)(s:Fin 
     (siteLaw p).real (cyclicArmEvent free c r t s)=(siteLaw p).real (cyclicArmEvent free 0 r t s) := by
   have le (a z:Site): (siteLaw p).real (cyclicArmEvent free z r t s) ≤ (siteLaw p).real (cyclicArmEvent free (-a+z) r t s) := by
     have H:=measurePreserving_shiftConfig p a
-    have raw:=Measure.le_map_apply H.measurable.aemeasurable (cyclicArmEvent free (-a+z) r t s)
+    have raw:=Measure.le_map_apply (μ:=siteLaw p) H.measurable.aemeasurable (cyclicArmEvent free (-a+z) r t s)
     rw [H.map_eq] at raw
     exact ENNReal.toReal_mono (measure_ne_top _ _) ((measure_mono (cyclic_shift a z free r t s)).trans raw)
   exact le_antisymm (by simpa only [neg_add_cancel] using le c c) (by simpa only [neg_neg,add_zero] using le (-c) 0)
