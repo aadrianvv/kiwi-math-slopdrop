@@ -56,7 +56,7 @@ theorem power_ratio (a:ℝ):Tendsto (fun n:ℕ=>((n+1:ℕ):ℝ)^a/(n:ℝ)^a) atT
   rw [Real.one_rpow] at P
   apply P.congr';filter_upwards [eventually_ge_atTop 1] with n hn
   have np:0<(n:ℝ):=by exact_mod_cast (show 0<n by omega)
-  have q:1+1/(n:ℝ)=((n+1:ℕ):ℝ)/(n:ℝ):=by push_cast;field_simp;ring
+  have q:1+1/(n:ℝ)=((n+1:ℕ):ℝ)/(n:ℝ):=by push_cast;field_simp
   rw [q,Real.div_rpow (by positivity) np.le]
 #print axioms interpolate_weighted
 end KiwiLean.R007.PartitionSmooth

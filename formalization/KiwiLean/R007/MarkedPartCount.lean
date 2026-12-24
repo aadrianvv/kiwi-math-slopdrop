@@ -58,7 +58,8 @@ theorem markRank_injective (n K:ℕ):Function.Injective (fun w:Rich n K×Fin K=>
   let a:Fin (Fintype.card (↑(support p.val))) :=⟨i.val,by simpa using i.isLt.trans_le p.property.2⟩
   let b:Fin (Fintype.card (↑(support p.val))) :=⟨j.val,by simpa using j.isLt.trans_le p.property.2⟩
   have ab:e a=e b:=Subtype.ext E
-  have ij:i=j:=Fin.ext (congrArg Fin.val (e.injective ab))
+  have ijv:i.val=j.val:=congrArg (fun q:Fin (Fintype.card (↑(support p.val)))=>q.val) (e.injective ab)
+  have ij:i=j:=Fin.ext ijv
   subst j;rfl
 
 theorem rich_weight (n K:ℕ):Nat.card (Rich n K)*K≤Nat.card (Nat.Partition n):=by

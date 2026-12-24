@@ -6,8 +6,8 @@ noncomputable section
 namespace KiwiLean.R007
 open MeasureTheory ProbabilityTheory YoungDiagram Set Finset
 open scoped ENNReal
-local instance (n:ℕ):MeasurableSpace (Nat.Partition n):=⊤
-local instance (n:ℕ):DiscreteMeasurableSpace (Nat.Partition n) := inferInstanceAs (@DiscreteMeasurableSpace (Nat.Partition n) ⊤)
+local instance instPairCompareMs (n:ℕ):MeasurableSpace (Nat.Partition n):=⊤
+local instance instPairCompareDiscrete (n:ℕ):DiscreteMeasurableSpace (Nat.Partition n) := inferInstanceAs (@DiscreteMeasurableSpace (Nat.Partition n) ⊤)
 theorem dominates_antisymm {A B:YoungDiagram}(h:Dominates A B)(k:Dominates B A):A=B := by
   have E (i:ℕ):rowPrefix A i=rowPrefix B i:=le_antisymm (k i) (h i)
   apply SetLike.ext
@@ -40,7 +40,8 @@ theorem comparison_tie_correction (n:ℕ):
     have K (x:Nat.Partition n):U (Prod.mk x ⁻¹' {z:Nat.Partition n×Nat.Partition n|z.1=z.2})=(Fintype.card (Nat.Partition n):ℝ≥0∞)⁻¹ := by
       have E:Prod.mk x ⁻¹' {z:Nat.Partition n×Nat.Partition n|z.1=z.2}={x}:=by ext y; exact eq_comm
       rw [E,uniformOn_univ,Measure.count_singleton,one_div]
-    simp [K]
+    calc _ = ∫⁻ _ : Nat.Partition n, (Fintype.card (Nat.Partition n):ℝ≥0∞)⁻¹ ∂U := lintegral_congr K
+         _ = _ := by simp [U]
   have M:=measure_union_add_inter (μ:=U.prod U) A (MeasurableSet.of_discrete : MeasurableSet B)
   rw [flip,collision] at M
   change (U.prod U) (A∪B)+_ = 2*(U.prod U) A

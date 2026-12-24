@@ -9,3 +9,5 @@ The main target is the asymptotic equivalents for the actual uniform partition p
 - `PhysicalJointPrice` and `AllPairedCharge`: locate the genuine one- and two-charge lattice constraints; separate the Gaussian endpoint limits from the integer conditioning.
 - `PhysicalChunkCoupling`, `LeftStableChunk`, `ActualRosenthalRows`: genuine independent-vector lifts preserving arbitrary standard Borel marks, physical normalization and all-even-order moment concentration. These are parts of, not substitutes for, the full weighted persistence comparison.
 - `DurfeeLocalGaussian` and `PhysicalSideSlope`: scalar physical side local limit and deterministic shift in the conditioned macroscopic limiting barrier.
+
+`PhysicalCellScale` identifies the exact cell variance in the Brownian comparison and `WeightedPrefix` reduces every decreasing physical test weight on a block to its maximum centered prefix error. Native receipts, not source presence, determine checked scope.

@@ -18,7 +18,6 @@ theorem half_mode_root (m:ℕ) (hm:0<m) :
   congr 1
   push_cast
   field_simp [(Real.log_pos (by norm_num : 1<(2:ℝ))).ne',show (m:ℝ)≠0 by exact_mod_cast hm.ne']
-  <;> ring
 
 def middleSides (m:ℕ):Finset ℕ:=Finset.Icc m (3*m)
 theorem bad_side_exponential (m:ℕ) (hm:0<m):

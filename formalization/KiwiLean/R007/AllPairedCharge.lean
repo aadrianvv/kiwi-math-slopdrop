@@ -1,5 +1,4 @@
 import KiwiLean.R007.FullPairedCharge
-import KiwiLean.R007.PairComparison
 import Mathlib.MeasureTheory.Measure.WithDensity
 /-! Globalize the charged unequal-side ballot identity to the original
 two independent uniform partitions, allowing *either* order of their

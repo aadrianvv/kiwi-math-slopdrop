@@ -32,7 +32,7 @@ theorem restrict_actual_wing {r d:ℕ} (q:Tilt) (e:Fin r ↪ Fin d):
     MeasurePreserving (fun x:Fin d→ℕ=>((fun i:Fin r=>x (e i)),fun j:OffSites e=>x j.val))
       (wingLaw q d) ((insideLaw q e).prod (outsideLaw q e)) := by
   classical
-  letI : Fintype (Set.range e):=Subtype.fintype (fun i:Fin d=>i∈Set.range e)
+  let : Fintype (Set.range e):=Subtype.fintype (fun i:Fin d=>i∈Set.range e)
   let en:=Equiv.ofInjective e e.injective
   let μ(i:Fin d):Measure ℕ:=geometricMeasure (geomSuccess q i.val)
   have E:=measurePreserving_piCongrLeft (fun i:Set.range e=>μ i.val) en

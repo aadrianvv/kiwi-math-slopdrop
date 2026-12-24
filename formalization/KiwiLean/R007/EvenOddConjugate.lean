@@ -35,7 +35,7 @@ theorem conjugate_even_to_all (a C:ℝ)
     have K:=(power_ratio a).mul adjacent_count_ratio
     simp only [one_mul] at K
     apply K.congr';filter_upwards [eventually_ge_atTop 1] with n hn
-    dsimp [g];simp only [div_div_eq_mul_div,div_mul_div_comm];ring
+    dsimp [g];simp only [div_eq_mul_inv,mul_inv_rev,inv_inv];ring
   have countform (n:ℕ):g n*good n=(n:ℝ)^a*(conjugateProbability n).toReal:=by
     rw [good_eq_price];dsimp [g];ring
   apply (interpolate_weighted g good pos mono J (even.congr (fun n=>(countform (2*n)).symm))).congr countform
