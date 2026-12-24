@@ -1,0 +1,47 @@
+{
+  "base": "c26a645ab9d357d089a25c0387de985bcfd8c1c8",
+  "scope": "Window positivity has a physical inhabitant. Fresh Gaussian resampling has zero wall contact for arbitrary prescribed countable constraints sharing a positive Cameron–Martin direction. Markov level estimates apply to the real modulus without assuming atomlessness. No Kac leading equivalent is claimed.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.WindowPositiveBridge",
+      "sha256": "c0adcd63a48d8481877856c270ff6fe64e072c9e718585ce41a7fbd3527b601c",
+      "strict_native_exit": 0,
+      "olean_sha256": "d09459a296fc74d677d69b6f15a94a5dbad7c9e4cce70e599ec95321bba796ff",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowPositiveInput": "c2389dd9640305d75bf834d9ed68dad2e1d5a70fc8b66de9ead97df7003c374a",
+        "KiwiLean.R033.WindowExcision": "ad90282b6be4eeb899e9b34ea757ef7797882fbd00605b1653747fd1bd552bdc",
+        "KiwiLean.R033.SechCompact": "9bea7c4f65a2438f026b22c6dd21f849ddc32862e7bc7fa34dec64aee6833f2b"
+      },
+      "axioms_output": "'KiwiLean.R033.window_positive_ready' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FreshContact",
+      "sha256": "b821369a4443dad1963f8cca200c6679af44cbee005100383c1b022dd4a6c382",
+      "strict_native_exit": 0,
+      "olean_sha256": "a62bc6754e84a3351286a80db61809a46eefbffa209098b7cd60eaf37291f5eb",
+      "local_import_object_sha256": {
+        "KiwiLean.P4a.IsonormalBand": "9bb4c999594682215debc53ab1940351711b3a0907094383ccf07d3f717ee7df"
+      },
+      "axioms_output": "'KiwiLean.R033.fresh_wall_null' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MarkedLevels",
+      "sha256": "1a7bd8348ba505b1570a466b04a37f3b3deada0e965b005d7cfd503a8deebeac",
+      "strict_native_exit": 0,
+      "olean_sha256": "f66b15ac17ab8019177931a21f3c71233f47e895ee54d2abdb00c452c5d5dcf2",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ConfigProbability": "3afe881e44326a415659905b6ac2713c574e6b64447537116bd8d504bc7dfe1a",
+        "KiwiLean.R033.MarkHolder": "89d2a3775b998138b1b275cc8c701e10a584d644bc65c7fa4c7d1fbddafe8ca4"
+      },
+      "axioms_output": "'KiwiLean.R033.level_square_markov' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.marked_level_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_level_factor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
