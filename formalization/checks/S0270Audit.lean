@@ -28,3 +28,5 @@ import KiwiLean.S0270.Summability
 #print axioms KiwiLean.S0270.traceKernel_diagonal_mono
 #print axioms KiwiLean.S0270.summable_avoid_mul_of_geometric
 #print axioms KiwiLean.S0270.hitOutside_eq_traceKernel_of_geometric
+#print axioms KiwiLean.S0270.tsum_avoid_mul_le_of_geometric
+#print axioms KiwiLean.S0270.hitOutside_le_of_geometric

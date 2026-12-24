@@ -52,7 +52,7 @@ The proof first compares `killed P W` with `killed P W'` and then every avoided 
 
 ### Geometric summability interface
 
-`KiwiLean/S0270/Summability.lean` proves `summable_avoid_mul_of_geometric`: if `0 ≤ q < 1`, `P` is nonnegative, and every avoided term is bounded by `C * q^n`, then every series `avoid P W n u z * P z y` is summable by nonnegative comparison with the geometric series. `hitOutside_eq_traceKernel_of_geometric` feeds this directly into `hitOutside_eq_traceKernel_of_summable`, yielding the first-step identity under the geometric estimate. This is an interface only; proving the required geometric estimate for an actual finite irreducible chain remains open.
+`KiwiLean/S0270/Summability.lean` proves `summable_avoid_mul_of_geometric`: if `0 ≤ q < 1`, `P` is nonnegative, and every avoided term is bounded by `C * q^n`, then every series `avoid P W n u z * P z y` is summable by nonnegative comparison with the geometric series. `hitOutside_eq_traceKernel_of_geometric` feeds this directly into `hitOutside_eq_traceKernel_of_summable`, yielding the first-step identity under the geometric estimate. `tsum_avoid_mul_le_of_geometric` bounds each avoided sum by `C * (1-q)⁻¹`, and `hitOutside_le_of_geometric` bounds `hitOutside P W x y` by `Fintype.card V * (C * (1-q)⁻¹)`. This is an interface only; proving the required geometric estimate for an actual finite irreducible chain remains open.
 
 ## Reproducible verification
 
@@ -63,7 +63,7 @@ lake build KiwiLean.S0270.Summability
 ./replays/check-s0270.sh
 ```
 
-The replay builds the pinned dependencies, checks source hashes, compiles `Trace.lean`, `Recurrence.lean`, `Refinement.lean`, and `Summability.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and runs 25 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay builds the pinned dependencies, checks source hashes, compiles `Trace.lean`, `Recurrence.lean`, `Refinement.lean`, and `Summability.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and runs 27 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
