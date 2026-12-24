@@ -56,7 +56,7 @@ theorem cutoffTime_le (hk : k < n) : cutoffTime n k ≤ scale n k := by
   · exact mul_le_of_le_one_right hp.le (by unfold cutoff; linarith)
   · exact mul_le_of_le_one_right hp.le (by unfold NearMiddle.d; linarith)
 
-theorem stationary_interval_of_nodal (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem stationary_interval_of_nodal (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (nodes : NodalComparison n k) :
     ∃ f : ℝ → ℝ, Admissible n f ∧
     ∀ (L d : ℝ) (F : ℝ → ℝ), 2 ≤ L → 0 < d → d ≤ L/2 →

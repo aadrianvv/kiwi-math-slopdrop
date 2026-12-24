@@ -4,7 +4,7 @@ import KiwiLean.R411.NodalInterpolation
 namespace KiwiLean.R411
 open Central NearLarge Set
 
-theorem stationary_nodal {n k : ℕ} (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem stationary_nodal {n k : ℕ} (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) :
     ∃ f : ℝ → ℝ, Admissible n f ∧
     ∀ Y : ℝ → ℝ, ContDiff ℝ (n-k-1:ℕ) Y → NormalizedLip n k Y → |Y 0| ≤ 1 →

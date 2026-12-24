@@ -81,7 +81,7 @@ theorem barrier_width (hk : 0 < k) (hkn : k < n) :
   rw [h₂,h₃]
   linarith only [hh]
 
-theorem barrier_lt (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem barrier_lt (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) :
     (start n k + distance n k / 2) * barrier n (start n k) (width n k) < k := by
   have hn : 0 < n := by omega

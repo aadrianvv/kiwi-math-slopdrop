@@ -20,7 +20,7 @@ def Pairs (n : ℕ) (L b : ℝ) :=
 
 variable {n k : ℕ} {d L b : ℝ} {F G : ℝ → ℝ}
 
-theorem InitialCone.control (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem InitialCone.control (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hd : d ∈ Ioc 0 (distance n k))
     (hf : ContDiff ℝ k F) (hc : InitialCone n (adjustedWidth n k d) F) :
     |iteratedDeriv k F d| ≤ (-1:ℝ)^k * iteratedDeriv k F 0 := by
@@ -56,7 +56,7 @@ private theorem abs_pair {x y u v s : ℝ} (hs : |s| = 1)
   have hw : 2*r*|y| = |u|+|y| := by unfold r; field_simp
   linarith only [h',hw,he,hu,hh,hh']
 
-theorem Pairs.dominance (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem Pairs.dominance (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hd : d ∈ Ioc 0 (distance n k))
     (h : Pairs n L (adjustedWidth n k d)) :
     FrozenDominance n k L (adjustedWidth n k d) d := by
@@ -74,7 +74,7 @@ theorem Pairs.dominance (hk : 38 ≤ k) (hr : 26 ≤ n-k)
     iteratedDeriv_add hg'.contDiffAt hh.contDiffAt,iteratedDeriv_const_mul_field] at he
   exact he
 
-theorem karlin_of_pairs {τ : ℝ} (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem karlin_of_pairs {τ : ℝ} (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hτ : Spline.sigma n ≤ τ)
     (h : ∀ L : ℝ, 2 ≤ L → ∀ b ∈ Ioc (0:ℝ) (7/15), Pairs n L b) :
     Karlin n k τ := by

@@ -61,7 +61,7 @@ theorem Capped.phi_le (hc : Capped n (a*b) m z) (ha : a ∈ Set.Ioc (0:ℝ) 1) (
   rw [←mul_div_assoc,mul_one,div_le_div_iff₀ hz (hp i)]
   linarith
 
-theorem term_bound (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem term_bound (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hd : d ∈ Set.Ioc 0 (distance n k))
     (hc : Capped n (adjustedWidth n k d) m z) :
     |(derivative^[k] (term m z)).eval d| ≤ |(derivative^[k] (term m z)).eval 0| := by

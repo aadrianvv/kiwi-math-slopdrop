@@ -81,7 +81,7 @@ theorem karlin_of_dominates (hk : k < n) (hs : 1 ≤ s) (he : s^n*sigma n = τ)
   rintro _ ⟨x,hx,rfl⟩
   exact pointSup_le_endpoint hk hs he hd hx abs_one
 
-theorem karlin_of_small (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem karlin_of_small (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hτ : sigma n ≤ τ)
     (small : ∀ L : ℝ, 2 ≤ L → SmallNeighborhood n k L) : Karlin n k τ := by
   obtain ⟨s,hs,he⟩ := stretch_exists (by omega) hτ

@@ -74,7 +74,7 @@ theorem left_peak (hk : k < n) (hL : 0 ≤ L) (hf : IntervalAdmissible n 0 L F) 
     rw [reflected_abs,sub_sub_cancel]
     exact hp ht
 
-theorem stationary_interval (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem stationary_interval (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) :
     ∃ f : ℝ → ℝ, Admissible n f ∧
     ∀ (L d : ℝ) (F : ℝ → ℝ), 2 ≤ L → 0 < d → d ≤ L/2 →
@@ -93,7 +93,7 @@ def SmallNeighborhood (n k : ℕ) (L : ℝ) :=
     IsMaxOn (fun t => |iteratedDeriv k F t|) (Icc 0 L) d →
     ∃ G : ℝ → ℝ, IntervalAdmissible n 0 L G ∧ |iteratedDeriv k F d| ≤ |iteratedDeriv k G 0|
 
-theorem endpoint_of_small (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem endpoint_of_small (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hL : 2 ≤ L) (hs : SmallNeighborhood n k L) :
     EndpointDominates n k L := by
   intro F hf

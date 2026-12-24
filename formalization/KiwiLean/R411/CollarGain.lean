@@ -34,13 +34,13 @@ theorem width_bounds (hk : 0 < k) (hkn : k < n) :
     field_simp
     linarith
 
-theorem ratio_lower (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+theorem ratio_lower (hk : 38 ≤ k) (hr : 4 ≤ n-k) :
     1 ≤ ((n-k:ℕ):ℝ) * (distance n k / width n k) := by
   have hn : 0 < n := by omega
   have hw : 0 < width n k := by unfold width; positivity
   have hk' : (38:ℝ) ≤ k := by exact_mod_cast hk
-  have hr' : 26 ≤ (n:ℝ)-k := by
-    exact (le_sub_iff_add_le.mpr (by exact_mod_cast (show 26+k ≤ n by omega)))
+  have hr' : 4 ≤ (n:ℝ)-k := by
+    exact (le_sub_iff_add_le.mpr (by exact_mod_cast (show 4+k ≤ n by omega)))
   have ht : 3*(n:ℝ) ≤ ((n:ℝ)-k)*k := by nlinarith
   rw [←mul_div_assoc,le_div_iff₀ hw,one_mul]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (distance_bounds n k).1 (by positivity))
@@ -59,7 +59,7 @@ theorem adjusted_bounds (hk : 0 < k) (hkn : k < n) (hd : d ∈ Ioc 0 (distance n
     exact mul_lt_mul_of_pos_left hl hd.1
   · exact mul_le_of_le_one_left (hp.trans hl).le ((div_le_one hp).mpr hd.2)
 
-theorem gain (hk : 38 ≤ k) (hr : 26 ≤ n-k) (hd : d ∈ Ioc 0 (distance n k)) :
+theorem gain (hk : 38 ≤ k) (hr : 4 ≤ n-k) (hd : d ∈ Ioc 0 (distance n k)) :
     Gain n k (adjustedWidth n k d) d := by
   have hn : 0 < n := by omega
   have hp := (width_bounds (n := n) (k := k) (by omega) (by omega)).1
@@ -92,7 +92,7 @@ theorem gain (hk : 38 ≤ k) (hr : 26 ≤ n-k) (hd : d ∈ Ioc 0 (distance n k))
   rw [mul_assoc (2:ℝ),mul_assoc (2:ℝ),mul_div_assoc (2:ℝ)]
   linarith only [hh,he']
 
-theorem small_of_adjusted (hk : 38 ≤ k) (hr : 26 ≤ n-k) (hL : 2 ≤ L)
+theorem small_of_adjusted (hk : 38 ≤ k) (hr : 4 ≤ n-k) (hL : 2 ≤ L)
     (h : ∀ d ∈ Ioc 0 (distance n k), FrozenDominance n k L (adjustedWidth n k d) d) :
     SmallNeighborhood n k L := by
   apply small_of_frozen (by omega) hL

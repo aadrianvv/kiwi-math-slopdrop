@@ -24,7 +24,7 @@ structure RootData (n k : ℕ) (u : Fin (n-k-1) → ℝ) (i : Fin (n-k-1)) : Pro
   mean : ∑ j, u j = ((n-k-1:ℕ):ℝ)*scale n k
   equation : ∀ x, Central.Equation u k (scale n k) (Central.speed n k) x
 
-theorem stationary_comparison {n k : ℕ} (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem stationary_comparison {n k : ℕ} (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) :
     ∃ f : ℝ → ℝ, Admissible n f ∧
     ∀ (u : Fin (n-k-1) → ℝ) (i : Fin (n-k-1)), RootData n k u i →
@@ -55,10 +55,7 @@ theorem stationary_comparison {n k : ℕ} (hk : 38 ≤ k) (hr : 26 ≤ n-k)
   have central := Central.central_grid (n := n) (k := k) (by omega) (by omega)
     grid.pos grid.upper i grid.first grid.equation ⟨ht,tb⟩ (after ht)
   apply central.trans_lt
-  split at beats
-  · have h := beats.1
-    rwa [ite_eq_right (by omega : ¬ n-k ≤ 25)] at h
-  · exact beats.1
+  split at beats <;> exact beats.1
 
 #print axioms stationary_comparison
 end KiwiLean.R411

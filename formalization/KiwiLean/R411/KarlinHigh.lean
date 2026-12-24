@@ -48,7 +48,7 @@ theorem Collar.alternant_exists {n : ℕ} {L b : ℝ} (hn : 100 ≤ n) (hL : 2 �
     have he : F (Y i) = c*(-1)^i := hv i hi
     rw [show G (Y i) = c*F (Y i) from rfl,he,←mul_assoc,hc',one_mul]
 
-theorem small_neighborhood {n k : ℕ} {L : ℝ} (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem small_neighborhood {n k : ℕ} {L : ℝ} (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hL : 2 ≤ L) :
     SmallNeighborhood n k L := by
   apply small_of_adjusted hk hr hL
@@ -59,7 +59,7 @@ theorem small_neighborhood {n k : ℕ} {L : ℝ} (hk : 38 ≤ k) (hr : 26 ≤ n-
     ⟨hd.1.trans hl,hu.trans (width_bounds (by omega) (by omega)).2.2⟩
   exact (alternant_exists (by omega : 100 ≤ n) hL hb).pairs (by omega) hL hb
 
-theorem karlin_high {n k : ℕ} {τ : ℝ} (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem karlin_high {n k : ℕ} {τ : ℝ} (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hτ : sigma n ≤ τ) :
     IsGreatest (pointSup n k τ '' Icc (-1:ℝ) 1) (pointSup n k τ 1) ∧
       pointSup n k τ 1 = pointSup n k τ (-1) :=

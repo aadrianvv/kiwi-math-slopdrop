@@ -86,6 +86,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{JetCompactness,FrozenMaximizer,FrozenSeparation,DualContacts,DualKernel,DifferenceKernel,DifferenceSigns})
       modules+=(KiwiLean.R411.{DifferencePasses,ContactTransfer,KernelSignals,LimitedSignals,KernelPartition,SmoothRamp})
       modules+=(KiwiLean.R411.{JetSlack,KernelSaturation,SaturatedPieces,KarlinHigh})
+      modules+=(KiwiLean.R411.{CentralShort,NodeGaps,NodeAmplitudes,NodeDilation,NearLow,KarlinLow,KarlinLarge})
+      modules+=(KiwiLean.R411.{PolynomialCap,KarlinLowCaps})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})

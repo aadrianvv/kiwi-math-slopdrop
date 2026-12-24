@@ -53,7 +53,7 @@ theorem derivative_add' (p q : ℝ[X]) (k : ℕ) :
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply',ih,map_add]
 
-theorem Cone.control (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem Cone.control (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hd : d ∈ Set.Ioc 0 (distance n k))
     (hc : Cone n (adjustedWidth n k d) p) :
     |(derivative^[k] p).eval d| ≤ (-1:ℝ)^k * (derivative^[k] p).eval 0 := by

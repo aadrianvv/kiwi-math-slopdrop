@@ -38,7 +38,7 @@ theorem Alternant.pairs (hn : 2 ≤ n) (hL : 2 ≤ L) (hb : b ∈ Ioc (0:ℝ) (7
   intro F hf
   exact ⟨G,hg,fun _ hr => perturb_initial hg hf hb.1.le hl hr loc sat hc⟩
 
-theorem karlin_of_alternant (hk : 38 ≤ k) (hr : 26 ≤ n-k)
+theorem karlin_of_alternant (hk : 38 ≤ k) (hr : 4 ≤ n-k)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hτ : Spline.sigma n ≤ τ)
     (h : ∀ L : ℝ, 2 ≤ L → ∀ b ∈ Ioc (0:ℝ) (7/15), Alternant n L b) :
     Karlin n k τ := by

@@ -1,4 +1,5 @@
 import KiwiLean.R411.CentralOrders
+import KiwiLean.R411.CentralShort
 import KiwiLean.R411.NearMiddle
 
 /-! # One admissible endpoint witness for both interior estimates
@@ -18,7 +19,7 @@ nodes beyond the cutoff. The coarser estimates in (6) require no node. -/
 def BeatsInterior (n k : ℕ) (v : ℝ) : Prop :=
   if n ≤ 16 ∨ k ≤ 37 then Four.coarse n k < v
   else if n-k ≤ 49 then
-    (if n-k ≤ 25 then 3 / ((2*k+1:ℕ):ℝ) else Central.bound n k) < v ∧
+    Central.bound n k < v ∧
     ∀ t : ℝ, NearLarge.scale n k * NearLarge.cutoff n k < t →
       NearLarge.nodalTerm n k t + NearLarge.residualTerm n k < v
   else Central.bound n k < v ∧
@@ -51,8 +52,8 @@ theorem order_comparison {n k : ℕ} (hk : 3 ≤ k) (hr : k+4 ≤ n)
     refine ⟨f,hf,?_⟩
     rw [BeatsInterior,ite_eq_right large,ite_eq_left short]
     refine ⟨?_,fun _ ht => (NearLarge.sum_lt_test hn hl short ht).trans_le lb⟩
-    split
-    · exact (Central.large_coarse hn hl (by omega)).trans_le lb
+    by_cases h : n-k ≤ 25
+    · exact (Central.short_rational hn hl h).trans_le lb
     · exact (Central.large_rational hn (by omega) short).trans_le lb
   have long : 50 ≤ n-k := by omega
   by_cases mid : 50 ≤ k

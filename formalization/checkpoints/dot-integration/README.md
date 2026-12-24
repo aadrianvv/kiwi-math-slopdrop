@@ -108,7 +108,7 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 ### Karlin’s endpoint theorem in high orders
 
-* **41.** [KarlinHigh](../../KiwiLean/R411/KarlinHigh.lean) proves both endpoint identities without additional analytic hypotheses in the [high-order ranges](../../R411-SCOPE.md). Lower caps and the remaining derivative orders remain open.
+* **41.** [KarlinHigh](../../KiwiLean/R411/KarlinHigh.lean) proves both endpoint identities without additional analytic hypotheses in a range of high derivative orders. The [scope](../../R411-SCOPE.md) includes later extensions.
 
 ### Boundary separation and orbit growth
 
@@ -119,6 +119,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [GateSharp](../../KiwiLean/R404/GateSharp.lean) uses the single-site sharp asymptotic to bound the probability of four prescribed gates from below. [SquareWires](../../KiwiLean/R404/SquareWires.lean) connects four separated patches to prescribed neighbours. [ExteriorToggle](../../KiwiLean/R404/ExteriorToggle.lean) allows colour switching with a fixed interior.
 * **28.** [FrameTheorem](../../KiwiLean/P25a/FrameTheorem.lean) proves the uniform framing theorem, including the case of one exceptional index.
+
+### Karlin’s endpoint theorem for large n
+
+* **41.** [KarlinLarge](../../KiwiLean/R411/KarlinLarge.lean) covers 3 ≤ k ≤ n−4 for n ≥ 256 and caps τ ≥ 2^(n−1) n!. [KarlinLowCaps](../../KiwiLean/R411/KarlinLowCaps.lean) covers every nonnegative cap when n ≥ 256 and 3 ≤ k ≤ 37.
 
 ## Initial snapshot replay
 
