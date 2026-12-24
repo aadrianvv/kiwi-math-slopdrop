@@ -173,6 +173,13 @@ lemma hitProb_succ [Fintype V] {P : V → V → ℝ} (hP : ∀ x, ∑ y, P x y =
     intro xs _
     by_cases h : Hits A xs <;> simp [h]
 
+lemma hitProb_eq_one [Fintype V] {P : V → V → ℝ}
+    (hP1 : ∀ x, ∑ y, P x y = 1) (A : V → Prop) (x : V) (hA : A x) (n : ℕ) :
+    hitProb P A x n = 1 := by
+  cases n with
+  | zero => simp [hA]
+  | succ n => rw [hitProb_succ hP1, ite_eq_left hA]
+
 lemma hitBeforeProb_succ [Fintype V] {P : V → V → ℝ} (hP : ∀ x, ∑ y, P x y = 1)
     (A B : V → Prop) (x : V) (n : ℕ) :
     hitBeforeProb P A B x (n + 1) =

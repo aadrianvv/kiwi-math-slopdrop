@@ -4,6 +4,7 @@ import KiwiLean.S0333.Flow
 import KiwiLean.S0333.Routing
 import KiwiLean.S0333.FinPath
 import KiwiLean.S0333.RankChain
+import KiwiLean.S0333.Projection
 
 #print axioms KiwiLean.S0333.rankExcursionSuccess_eq_geometric
 #print axioms KiwiLean.S0333.rankExcursionSuccess_le
@@ -76,3 +77,23 @@ import KiwiLean.S0333.RankChain
 #print axioms KiwiLean.S0333.FinPath.expectedHitAge_lower
 #print axioms KiwiLean.S0333.FinPath.expectedHitAge_lower_of_hitProb_le_quarter
 #print axioms KiwiLean.S0333.expectedHitAge_rankTop_lower
+#print axioms KiwiLean.S0333.FinPath.hitProb_eq_one
+#print axioms KiwiLean.S0333.stateRank
+#print axioms KiwiLean.S0333.stateRank_eq_zero_iff
+#print axioms KiwiLean.S0333.stateRank_some_ne_zero
+#print axioms KiwiLean.S0333.stateRank_empty
+#print axioms KiwiLean.S0333.stateRank_append_val
+#print axioms KiwiLean.S0333.stateRank_erase_val
+#print axioms KiwiLean.S0333.sum_ite_mul_sigma
+#print axioms KiwiLean.S0333.sum_stepMass_leaf
+#print axioms KiwiLean.S0333.sum_stepMass_ordinary
+#print axioms KiwiLean.S0333.stateRank_eq_top_of_length_eq_zero
+#print axioms KiwiLean.S0333.stateRank_leaf_val
+#print axioms KiwiLean.S0333.stateRank_append_eq_rankDown
+#print axioms KiwiLean.S0333.stateRank_erase_eq_rankUp
+#print axioms KiwiLean.S0333.stateRank_erase_eq_self_of_length_eq_zero
+#print axioms KiwiLean.S0333.stateRank_countdownPred
+#print axioms KiwiLean.S0333.sum_stepMass_stateRank
+#print axioms KiwiLean.S0333.stateLabel_eq_pred_of_stepMass_pos
+#print axioms KiwiLean.S0333.hitProb_state_le_rank
+#print axioms KiwiLean.S0333.stateRank_none

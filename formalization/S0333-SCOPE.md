@@ -1,6 +1,6 @@
 # S0333 formalization scope
 
-Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract excursion, hitting, and capped-age expectation bounds are proved; actual-countdown coupling, actual absorption lower bounds, and asymptotic families remain open.
+Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract excursion, hitting, and capped-age expectation bounds and the actual pre-countdown hitting comparison are proved; actual absorption lower bounds and asymptotic families remain open.
 
 ## Checked statements
 
@@ -64,6 +64,12 @@ Consequently `rawOutwardWeight_lower` proves, for every `A` omitting the sink,
 
 `cutRatio` implements the literal raw-cut ratio and `cutKappa` its supremum over all nonempty sink-omitting subsets. `cutRatio_le_two_div` and `cutKappa_le_two_div` prove `κ ≤ 2/p`; `cutKappa_le_six` specializes this to `κ ≤ 6` at `p = 1/3`. This completes the cut half of the ranked counterexample, but says nothing yet about expected absorption time.
 
+### Actual rank projection before countdown expiry
+
+`KiwiLean/S0333/Projection.lean` defines `stateRank`, sending the sink to rank zero and a word state to `K - |w|`. It proves the exact append/erase rank formulas and the weighted projection identity `sum_stepMass_stateRank`: at every non-forced layer, the actual transition sum of any rank-dependent function equals the abstract `rankStep` sum. Leaf, empty-word, and interior cases are all included. An exact successor-layer theorem identifies every positive-mass nonsink transition with the countdown predecessor.
+
+`hitProb_state_le_rank` then proves by horizon induction that the actual sink-hitting probability is at most the abstract rank-zero hitting probability whenever `n < t.val + 1`. Zero-mass successors are discharged trivially and positive-mass successors use the exact layer formula. This is a direct dynamic-programming comparison, not an asserted pathwise coupling. It applies only before the forced layer-zero transition; the actual top-root expectation bound and asymptotic families remain open.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -72,8 +78,8 @@ From `formalization` run:
 ./replays/check-s0333.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, and `RankChain.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 71 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
+The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, `RankChain.lean`, and `Projection.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 91 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
 
 ## Outstanding ranked scope
 
-The coupling of the abstract gambler’s-ruin bounds to the actual countdown chain, expected absorption lower bounds, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.
+The top-root actual expected absorption lower bound and its asymptotic packaging, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.
