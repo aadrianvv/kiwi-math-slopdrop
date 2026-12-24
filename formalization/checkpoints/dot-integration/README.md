@@ -325,6 +325,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [MomentFixed](../../KiwiLean/R404/MomentFixed.lean) applies a [dominated convergence argument](../../KiwiLean/R404/MomentDominated.lean) to the positive part of the difference between two meshes. The [ranked reduction](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now needs critical probability comparisons at almost every fixed tuple of distinct positions. Those comparisons remain open.
 
+### Polynomial upper bounds for all four partition probabilities
+
+* **12.** [DominanceUpper](../../KiwiLean/R007/DominanceUpper.lean) proves that the graphical, conjugate, ordered and comparable probabilities are each bounded above by A n^(−c) for some A,c > 0 and all sufficiently large n. [PeakPenalty](../../KiwiLean/R007/PeakPenalty.lean) combines disjoint contrasts with exponential moment bounds. Identifying the exponents and proving the asymptotic equivalents remain open.
+* **25.** [CutAnnulus](../../KiwiLean/S0005/CutAnnulus.lean) gives logarithmic upper and lower bounds on the chance of avoiding a small disk after a past event. [CutLayer](../../KiwiLean/S0005/CutLayer.lean) computes the probability of the two-sided constraints at one scale of a prospective cut.
+* **7.** [MomentConditionalLimit](../../KiwiLean/R404/MomentConditionalLimit.lean) gives a separate route to the fixed-position criterion by conditioning on independent four-arm events in small disks. This route assumes a sharp single-disk asymptotic and comparisons of conditional probabilities. Both assumptions remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
