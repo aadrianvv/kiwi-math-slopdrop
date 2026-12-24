@@ -1,0 +1,222 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "native_verified": {
+    "KiwiLean.S0047.BaseGeo8Join000": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Part000": "9d93da7aa7571ac87149fd0cb0985fe7531aee9e2e0e7dc883c7f4a680bd6fc3",
+        "KiwiLean.S0047.BaseGeo8Part001": "07c08e4973cf9f46d532ffe2307c1d87a9e985b70cfa023e752fa5fc2011b673"
+      },
+      "exit": 0,
+      "object": "46e366da2371e8a39a0d73d11b85c9ca76a1ea5f8fedaab5b9c7c540e4755eb0",
+      "source": "ca9c6a628561217817104486ab1d650c0066e488c49ea2e33adb850c415665fc"
+    },
+    "KiwiLean.S0047.BaseGeo8Join001": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Part001": "07c08e4973cf9f46d532ffe2307c1d87a9e985b70cfa023e752fa5fc2011b673",
+        "KiwiLean.S0047.BaseGeo8Part002": "6d5eef738f389701290b0bf2f7e65fee488ceccaf53651951007233d4a40ead5"
+      },
+      "exit": 0,
+      "object": "9f33bff5819aa924e9942f9d081429b04b4f1cd9ad69c4dd1ea1e8ad26cbf24b",
+      "source": "981c6f88d2cac45c8e5bbbc0f2f9ae12e76dd79108685ab486e29fc31c886a97"
+    },
+    "KiwiLean.S0047.BaseGeo8Join002": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join000": "46e366da2371e8a39a0d73d11b85c9ca76a1ea5f8fedaab5b9c7c540e4755eb0",
+        "KiwiLean.S0047.BaseGeo8Join001": "9f33bff5819aa924e9942f9d081429b04b4f1cd9ad69c4dd1ea1e8ad26cbf24b",
+        "KiwiLean.S0047.BaseGeo8Part002": "6d5eef738f389701290b0bf2f7e65fee488ceccaf53651951007233d4a40ead5",
+        "KiwiLean.S0047.BaseGeo8Part003": "bbadab4b92ab4ecca6933c9936c26ce443119ba5953feed177d22c3bd11a4bd4"
+      },
+      "exit": 0,
+      "object": "92b687445ea41211372cfce15e747be230118c103c520c0d2c4f910f50a32746",
+      "source": "c0bfa5c57b273377b0d88bb4dcc15ac93384082e39a09f6d5130cab8337a19fa"
+    },
+    "KiwiLean.S0047.BaseGeo8Join003": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join002": "92b687445ea41211372cfce15e747be230118c103c520c0d2c4f910f50a32746",
+        "KiwiLean.S0047.BaseGeo8Part003": "bbadab4b92ab4ecca6933c9936c26ce443119ba5953feed177d22c3bd11a4bd4",
+        "KiwiLean.S0047.BaseGeo8Part004": "4e117338610cb1054a8cdfa5be7d7a5b65732529d3150ef916d4f4197c6bc112",
+        "KiwiLean.S0047.BaseGeo8Part005": "c6dedb3c55bf5d1341f069f033cfd4b46817e8dcd27eb61df33709de075e9740"
+      },
+      "exit": 0,
+      "object": "bed713eb574cd1f2ed4b52c225e3eab41738987d0f9a64b95b3946414e16d2ec",
+      "source": "f76b1c7fc14045501f06bcfcc9153a850944e01304fc82dbc525aee8f638fbe0"
+    },
+    "KiwiLean.S0047.BaseGeo8Join004": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join003": "bed713eb574cd1f2ed4b52c225e3eab41738987d0f9a64b95b3946414e16d2ec",
+        "KiwiLean.S0047.BaseGeo8Part005": "c6dedb3c55bf5d1341f069f033cfd4b46817e8dcd27eb61df33709de075e9740",
+        "KiwiLean.S0047.BaseGeo8Part006": "34d01d5c8e98570dc0306cd6cd5b126c2a595274508bbc6a47c43a374e0fd6c7"
+      },
+      "exit": 0,
+      "object": "65135bbc38aa1aaa187f39403e7389dc2a55607cec79de10e77a4f393f66db8f",
+      "source": "ed7891380871fc3de20c1baabc7835e39b51bb36e500c131938d7a2517690329"
+    },
+    "KiwiLean.S0047.BaseGeo8Join005": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join003": "bed713eb574cd1f2ed4b52c225e3eab41738987d0f9a64b95b3946414e16d2ec",
+        "KiwiLean.S0047.BaseGeo8Join004": "65135bbc38aa1aaa187f39403e7389dc2a55607cec79de10e77a4f393f66db8f",
+        "KiwiLean.S0047.BaseGeo8Part006": "34d01d5c8e98570dc0306cd6cd5b126c2a595274508bbc6a47c43a374e0fd6c7",
+        "KiwiLean.S0047.BaseGeo8Part007": "fdc3b5fb02cf433404099da6d01dea72ad4d0362eae45d5d1a91626eb8f4b72a"
+      },
+      "exit": 0,
+      "object": "29590a775a746d003c59bc4456d55633d054b6b2ed6179713916beac2e658acc",
+      "source": "4fb623df51062b464b822950e221438befcebd627fc795c6c67b229058af87ad"
+    },
+    "KiwiLean.S0047.BaseGeo8Join006": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join005": "29590a775a746d003c59bc4456d55633d054b6b2ed6179713916beac2e658acc",
+        "KiwiLean.S0047.BaseGeo8Part007": "fdc3b5fb02cf433404099da6d01dea72ad4d0362eae45d5d1a91626eb8f4b72a",
+        "KiwiLean.S0047.BaseGeo8Part008": "12eb62341a6fca08db19f2fdc76f30d5ba0f5a095a2205828b05c14e20d1a2c3"
+      },
+      "exit": 0,
+      "object": "0d1e0cec678439b1681577306e707bd1d0557b27056f95d185e8d86faaaf6e2d",
+      "source": "fdd24960ea019ec2502d5049c3176464fbe90e2ffc90be8757660b65c8caa475"
+    },
+    "KiwiLean.S0047.BaseGeo8Join007": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join005": "29590a775a746d003c59bc4456d55633d054b6b2ed6179713916beac2e658acc",
+        "KiwiLean.S0047.BaseGeo8Join006": "0d1e0cec678439b1681577306e707bd1d0557b27056f95d185e8d86faaaf6e2d",
+        "KiwiLean.S0047.BaseGeo8Part008": "12eb62341a6fca08db19f2fdc76f30d5ba0f5a095a2205828b05c14e20d1a2c3",
+        "KiwiLean.S0047.BaseGeo8Part009": "3e17c4301089eeac1c45f0403813f3b6ab0a5c387c9219536b51c01a872d7b1e",
+        "KiwiLean.S0047.BaseGeo8Part010": "fcec9b45337c26ccf5535db3fedc955bf16ea2c05a70bb3f6766cce24866dd79"
+      },
+      "exit": 0,
+      "object": "e3dc8eaa17760836c1ca0b225006a2fd3b6e22af7e37290af6b822b3ea895d89",
+      "source": "af789f38526af0186657cdbc8d0c73777c4ea6671f88de94b95e4a8ccc339614"
+    },
+    "KiwiLean.S0047.BaseGeo8Join008": {
+      "dependencies": {
+        "KiwiLean.S0047.BaseGeo8Join002": "92b687445ea41211372cfce15e747be230118c103c520c0d2c4f910f50a32746",
+        "KiwiLean.S0047.BaseGeo8Join005": "29590a775a746d003c59bc4456d55633d054b6b2ed6179713916beac2e658acc",
+        "KiwiLean.S0047.BaseGeo8Join007": "e3dc8eaa17760836c1ca0b225006a2fd3b6e22af7e37290af6b822b3ea895d89",
+        "KiwiLean.S0047.BaseGeo8Part010": "fcec9b45337c26ccf5535db3fedc955bf16ea2c05a70bb3f6766cce24866dd79",
+        "KiwiLean.S0047.BaseGeo8Part011": "5095794c10820a6c4a2442d1b1d74986598ab473d8dc518aaa13b88a0be41476"
+      },
+      "exit": 0,
+      "object": "29124b3b24a70004de3c5d1fb0316750a12d0659526679ec46d7ada7e588886e",
+      "source": "f0504c5f3d1e202eb3b269d2c2f9af27ec90a3059815125d3f1a6cb174512c17"
+    },
+    "KiwiLean.S0047.BaseGeo8Part000": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "9d93da7aa7571ac87149fd0cb0985fe7531aee9e2e0e7dc883c7f4a680bd6fc3",
+      "source": "d7ad8919f0cda549884271455565e8d2f0546b56b4c60808bae30c0d8d1dc6d2"
+    },
+    "KiwiLean.S0047.BaseGeo8Part001": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "07c08e4973cf9f46d532ffe2307c1d87a9e985b70cfa023e752fa5fc2011b673",
+      "source": "99e288bbd09c2bcc005ce2b41f3dcfffe10ee9ee94587b60d634433c665ed44a"
+    },
+    "KiwiLean.S0047.BaseGeo8Part002": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "6d5eef738f389701290b0bf2f7e65fee488ceccaf53651951007233d4a40ead5",
+      "source": "c6293e811df8dbfed4bb5006ea09302a7ac3bb493b02cc2ef93ab6d0c2b72593"
+    },
+    "KiwiLean.S0047.BaseGeo8Part003": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "bbadab4b92ab4ecca6933c9936c26ce443119ba5953feed177d22c3bd11a4bd4",
+      "source": "4900a635dbae811432b35e0a937d9ecb20cb6660ceec3df7a70261e0e1040fca"
+    },
+    "KiwiLean.S0047.BaseGeo8Part004": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "4e117338610cb1054a8cdfa5be7d7a5b65732529d3150ef916d4f4197c6bc112",
+      "source": "db720ab938c3c2167926bb3f62b44e9244defb533f9d8dedf365c98bb96368e7"
+    },
+    "KiwiLean.S0047.BaseGeo8Part005": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "c6dedb3c55bf5d1341f069f033cfd4b46817e8dcd27eb61df33709de075e9740",
+      "source": "9aba5a57e9b6b2c066bc431df79a4d6ba73eda3809b80a7dfb7201a17dc48348"
+    },
+    "KiwiLean.S0047.BaseGeo8Part006": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "34d01d5c8e98570dc0306cd6cd5b126c2a595274508bbc6a47c43a374e0fd6c7",
+      "source": "041878b7bc685557fe457809e3f1baac05ec8a280a59deb8c31306aff7143c8b"
+    },
+    "KiwiLean.S0047.BaseGeo8Part007": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "fdc3b5fb02cf433404099da6d01dea72ad4d0362eae45d5d1a91626eb8f4b72a",
+      "source": "5b229a819500f34a5f56d028f7276d3aa36907f78ad0585e58f86174a8ac9e4f"
+    },
+    "KiwiLean.S0047.BaseGeo8Part008": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "12eb62341a6fca08db19f2fdc76f30d5ba0f5a095a2205828b05c14e20d1a2c3",
+      "source": "ef39a5dd268f07c8bb80aac98f6e3229044ba9504eca23b19210a92aac48a8e7"
+    },
+    "KiwiLean.S0047.BaseGeo8Part009": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "3e17c4301089eeac1c45f0403813f3b6ab0a5c387c9219536b51c01a872d7b1e",
+      "source": "037f865bbdc13230833e4efa93b4a5807cf808f1f807b41844edd4de7fb84a3c"
+    },
+    "KiwiLean.S0047.BaseGeo8Part010": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "fcec9b45337c26ccf5535db3fedc955bf16ea2c05a70bb3f6766cce24866dd79",
+      "source": "7cd67159c28965e90709a04f116a109678d0d0acf53d1282c324d7746c2a10c6"
+    },
+    "KiwiLean.S0047.BaseGeo8Part011": {
+      "dependencies": {
+        "KiwiLean.S0047.CyclicNumericCore": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56"
+      },
+      "exit": 0,
+      "object": "5095794c10820a6c4a2442d1b1d74986598ab473d8dc518aaa13b88a0be41476",
+      "source": "b24d8da406912bfe6d9dc3f2b1c162f4a0fec66fb0ca24808a2041ef0493042a"
+    },
+    "KiwiLean.S0047.CyclicNumericCore": {
+      "dependencies": {
+        "KiwiLean.S0047.RimRows": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638"
+      },
+      "exit": 0,
+      "object": "066ebd5ff4599efd26d14c0f113f0f1f2be6f757c6578a1601faf57174faac56",
+      "source": "f4efedb50b8b3892b6d39e7607132d1afb1ee817fdc0158faa4954adca419b93"
+    },
+    "KiwiLean.S0047.PartitionCodes": {
+      "dependencies": {},
+      "exit": 0,
+      "object": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0",
+      "source": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b"
+    },
+    "KiwiLean.S0047.RimRows": {
+      "dependencies": {
+        "KiwiLean.S0047.PartitionCodes": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0"
+      },
+      "exit": 0,
+      "object": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+      "source": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890"
+    }
+  },
+  "reproduce": "Run the adjacent emit-signed-replay.py with defaults; replay the named root with --error=hasSorry and -DwarningAsError=true.",
+  "root": "KiwiLean.S0047.BaseGeo8Join008",
+  "scope": "Complete m=8 geometric/interval certificate ONLY; signed predecessor and end theorem are distinct checks."
+}
