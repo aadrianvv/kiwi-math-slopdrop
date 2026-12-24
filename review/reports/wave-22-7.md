@@ -67,9 +67,11 @@ compared (GitHub is not reachable from this environment). Classification NEW-EXT
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave22_7Closure.lean` exposes the complete nearest-point, gating, induced-medico, and rooted-median statement. `formalization/replays/check-wave22-7.sh` rebuilds both modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 3 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE22-7-SCOPE.md`.
+
 Proof needs no computation. `python3 checks/check_convex_kmedian_projection.py`: exit 0, 0.3 s,
 "PASS 89342 medico/convex-set projection checks, 50453 with the medico outside the set, 1900
-graphs screened" (matches baseline). SANITY-ONLY; added a reproducibility note. Lean not built.
+graphs screened" (matches baseline). SANITY-ONLY; added a reproducibility note.
 
 ## 7. Changes made
 

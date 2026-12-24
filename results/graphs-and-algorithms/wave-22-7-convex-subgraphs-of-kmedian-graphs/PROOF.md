@@ -1,7 +1,7 @@
 > **ID:** `Wave 22.7` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2023
 > **Target / Source:** [arXiv:2304.06453 Problem 3](https://arxiv.org/abs/2304.06453)
-> **Verification Status:** ✅ Lean 4 checked. Every nonempty convex induced subgraph of a graph with a medico vertex inherits one via closest-point projection. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ `KiwiLean.Wave22_7.wave22_7_ranked_closure` proves that every nonempty convex induced subgraph inherits a unique closest-point gate and medico vertex, with every rooted median preserved. The strict two-module cold replay passed with 3 allowed-axiom reports. [Lean scope and replay](../../../formalization/WAVE22-7-SCOPE.md).
 > **Parallel Work Notice:** Parallel independent work with FlareZ123/sniper (Dec 8, 2026; our private draft dated Dec 7). No claim of first public disclosure.
 > **Scope & Prior-Work Credit:** [Parallel with FlareZ123/sniper, Dec 8 2026] Private draft dated Dec 7; dated private draft is not proof of first public disclosure. Original 2023 Propositions 5.3/5.19 do not cover full convex inheritance; the gate step (closest vertex lies on a geodesic from the medico vertex) is already in the source's proof of Proposition 5.19 and does not use modularity there.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
