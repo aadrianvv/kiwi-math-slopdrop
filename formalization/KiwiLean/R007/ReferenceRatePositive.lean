@@ -1,3 +1,4 @@
+import KiwiLean.R007.PositiveRateAlgebra
 import KiwiLean.R007.ReferenceRatio
 import KiwiLean.R007.StationarySurvivalVanishes
 /-! The shared exponent in the stationary/finite pin-transfer theorem is
@@ -21,12 +22,5 @@ theorem matched_positive_prefactors {Ω Ω' : Type} [MeasurableSpace Ω] [Measur
       Tendsto (fun t => exp (θ*t)*F t) atTop (𝓝 C) ∧
       Tendsto (fun t => exp (θ*t)*G t) atTop (𝓝 D) ∧
       Tendsto (fun t => F t/G t) atTop (𝓝 (C/D)) := by
-  obtain ⟨θ,C,D,hθ,hC,hD,f,g,z⟩ := finite_to_stationary_ratio law law'
-  refine ⟨θ,C,D,lt_of_le_of_ne hθ ?_,hC,hD,f,g,z⟩
-  rintro rfl
-  simp only [zero_mul,exp_zero,one_mul] at g
-  exact hD.ne' (tendsto_nhds_unique g (stationary_survival_vanishes law'))
-
-#print axioms matched_positive_prefactors
-#print axioms stationary_survival_vanishes
+  exact matched_positive_of_vanish (finite_to_stationary_ratio law law') (stationary_survival_vanishes law')
 end KiwiLean.R007.Gaussian
