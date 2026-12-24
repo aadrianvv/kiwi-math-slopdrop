@@ -1,0 +1,67 @@
+{
+  "base": "74d023af9d0669ba4386009d389a7125d8dd615d",
+  "scope": "Genuine iid continuum small-ball upper bound (1-p/2)^N for any continuous background and geometrically spaced monomials, including atoms. The cost for arbitrary finite cut-off window barriers after deleting one core is bounded by the actual stationary survival probability on that interval. Does not assert a full Kac persistence equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.LacunaryCount",
+      "sha256": "deffdb03cec163a62c13293ce2aa862c4cd56023ca77382809af11eb7b4b7bbc",
+      "strict_native_exit": 0,
+      "olean_sha256": "1edd7ed502956479b34f9c7352247a501f939831e094c02609cf647a7d8ec8dd",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.LacunaryMask": "f600f61cb5598c59eb5e3d0df5bca27dc86d3188f3ee323f7f02fe75ce23c5d9"
+      },
+      "axioms_output": "'KiwiLean.R033.sparse_mask_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.LacunaryAverage",
+      "sha256": "207f11bce0183a8319df720255bfa6f6b863a0f3210c91b5979e1d84ae44434e",
+      "strict_native_exit": 0,
+      "olean_sha256": "db945318ac76de3462cd5b93aca2079fd571245ee42e1f584eae58a82b98e1ee",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GoodSiteCount": "471292b72a670c12b35438e6201b926aef9f8a9a8f7130c36974495b68cb9e6c",
+        "KiwiLean.R033.CopyChoiceLaw": "2b65a94ed1bf0e276830915bd5ac8fed35987a640b2f2eaf900e71912935d127"
+      },
+      "axioms_output": "'KiwiLean.R033.average_sparse_mask' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.LacunaryBand",
+      "sha256": "24481915914e7f093de06a9f39a0aeb27a35aac46275d5d3508bb9482a0850da",
+      "strict_native_exit": 0,
+      "olean_sha256": "9a54492697ae10991eab390560239a4838d26df5f36515bfa22c031cc0d92f51",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.LacunaryCount": "1edd7ed502956479b34f9c7352247a501f939831e094c02609cf647a7d8ec8dd",
+        "KiwiLean.R033.LacunaryAverage": "db945318ac76de3462cd5b93aca2079fd571245ee42e1f584eae58a82b98e1ee"
+      },
+      "axioms_output": "'KiwiLean.R033.bounded_pair_separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.iid_lacunary_min_band' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.TwoTailPrice",
+      "sha256": "bdc7052e46a888c991602796ae93eb51634584eddc235c2b1301d39edca19d4c",
+      "strict_native_exit": 0,
+      "olean_sha256": "c459d67629a37e4f672af5b57092b8455e1b90b275fe246c5e28063529f1de98",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ContinuousWallPrice": "5172c247f52121d7b03932a16d2b7b0416e6437834ac4bf762fc78b4b3f1b383"
+      },
+      "axioms_output": "'KiwiLean.R033.two_tail_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.TrueCorePrice",
+      "sha256": "81b525801fde143458c494e0dd2b83890d7b76506ce3a13b762ea1b8382fbcb4",
+      "strict_native_exit": 0,
+      "olean_sha256": "d8bd8e8a955f682a91dfe49e3bca182e58352dccddbca33ae16da4a3f6b4015f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.TwoTailPrice": "c459d67629a37e4f672af5b57092b8455e1b90b275fe246c5e28063529f1de98",
+        "KiwiLean.R033.WindowRestore": "4010b0a51333bb1383a6f5ecd9e6b61a8c99001d5bec8b89ba4e4b93bbfab664"
+      },
+      "axioms_output": "'KiwiLean.R033.true_core_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
