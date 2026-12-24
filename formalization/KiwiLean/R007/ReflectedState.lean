@@ -18,6 +18,7 @@ theorem reflected_grid_law {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   have H := joint_gram_law law law x y (fun j k => by
     simp only [x,y,real_inner_smul_left,real_inner_smul_right]
     rw [reflected_gram c (t k) (t j) (i j) (i k)]
+    simp only [real_inner_smul_left,real_inner_smul_right]
     ring)
   let A : Set (ι → ℝ) := {y | ∀ k, y k≤b k}
   have ma : MeasurableSet A := by
