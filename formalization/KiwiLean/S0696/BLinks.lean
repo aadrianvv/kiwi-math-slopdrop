@@ -218,6 +218,68 @@ lemma bLinkGraph_connected (d : ℕ) (hd : 3 ≤ d) (hodd : Odd d) :
     (BLinkGraph d).Connected :=
   (bLinkWalk_isHamiltonianCycle d hd hodd).connected
 
+lemma neighborSet_bLinkGraph_inl {d : ℕ} (hd : 3 ≤ d) (i : Fin d) :
+    (BLinkGraph d).neighborSet (Sum.inl i) =
+      ({Sum.inr (next i), Sum.inr (cycPrev i)} : Set (Fin d ⊕ Fin d)) := by
+  ext v
+  cases v with
+  | inl j => simp [BLinkGraph, SimpleGraph.mem_neighborSet]
+  | inr j =>
+      change (next i = j ∨ next j = i) ↔
+        (Sum.inr j = Sum.inr (next i) ∨ Sum.inr j = Sum.inr (cycPrev i))
+      simp only [Sum.inr.injEq]
+      constructor
+      · rintro (h | h)
+        · exact Or.inl h.symm
+        · have hj := congrArg cycPrev h
+          rw [cycPrev_next hd j] at hj
+          exact Or.inr hj
+      · rintro (h | h)
+        · exact Or.inl h.symm
+        · exact Or.inr (by rw [h, next_cycPrev hd])
+
+lemma neighborSet_bLinkGraph_inr {d : ℕ} (hd : 3 ≤ d) (i : Fin d) :
+    (BLinkGraph d).neighborSet (Sum.inr i) =
+      ({Sum.inl (cycPrev i), Sum.inl (next i)} : Set (Fin d ⊕ Fin d)) := by
+  ext v
+  cases v with
+  | inl j =>
+      change (next j = i ∨ next i = j) ↔
+        (Sum.inl j = Sum.inl (cycPrev i) ∨ Sum.inl j = Sum.inl (next i))
+      simp only [Sum.inl.injEq]
+      constructor
+      · rintro (h | h)
+        · have hj := congrArg cycPrev h
+          rw [cycPrev_next hd j] at hj
+          exact Or.inl hj
+        · exact Or.inr h.symm
+      · rintro (h | h)
+        · exact Or.inl (by rw [h, next_cycPrev hd])
+        · exact Or.inr h.symm
+  | inr j => simp [BLinkGraph, SimpleGraph.mem_neighborSet]
+
+lemma isCycles_bLinkGraph {d : ℕ} (hd : 3 ≤ d) : (BLinkGraph d).IsCycles := by
+  intro v _hv
+  cases v with
+  | inl i =>
+      rw [neighborSet_bLinkGraph_inl hd]
+      apply Set.ncard_pair
+      intro h
+      have hi : next i = cycPrev i := Sum.inr.inj h
+      apply next_next_ne_self hd i
+      calc
+        next (next i) = next (cycPrev i) := congrArg next hi
+        _ = i := next_cycPrev hd i
+  | inr i =>
+      rw [neighborSet_bLinkGraph_inr hd]
+      apply Set.ncard_pair
+      intro h
+      have hi : cycPrev i = next i := Sum.inl.inj h
+      apply next_next_ne_self hd i
+      calc
+        next (next i) = next (cycPrev i) := congrArg next hi.symm
+        _ = i := next_cycPrev hd i
+
 lemma sum_eq_of_add_eq_add_sub {G : Type*} [AddCommGroup G] {y bi bj c : G}
     (h : y + bj = (y - bi) + c) : c = bi + bj := by
   have h0 : ((y - bi) + c) - (y + bj) = 0 := sub_eq_zero.mpr h.symm
@@ -446,6 +508,12 @@ lemma induced_bNeighborGraph_connected (D : ℕ) (y : Fin D → ZMod (2 * D + 1)
     ((s0696Graph D).induce ((s0696Graph D).neighborSet (bRoot D y hy))).Connected :=
   (actualBLinkWalk_isHamiltonianCycle D y hy hD).connected
 
+lemma induced_bNeighborGraph_isCycles (D : ℕ) (y : Fin D → ZMod (2 * D + 1))
+    (hy : coordSum y = permSum D (2 * D + 1)) (hD : 3 ≤ D) :
+    ((s0696Graph D).induce ((s0696Graph D).neighborSet (bRoot D y hy))).IsCycles :=
+  isCycles_of_graphIso (bLinkIso D y hy hD)
+    (isCycles_bLinkGraph (three_le_length_deletedGrayVectors D hD))
+
 local instance vertexNeighborDecidableEq (D : ℕ) (v : Vertex D (2 * D + 1)) :
     DecidableEq ((s0696Graph D).neighborSet v) :=
   Classical.decEq _
@@ -496,6 +564,42 @@ lemma s0696_induced_neighborSet_hamiltonianCycle (D : ℕ) (hD : 3 ≤ D)
         actualDLinkWalk_length D x hx0 hD⟩
     rw [hv]
     exact h
+
+lemma s0696_induced_neighborSet_isCycles (D : ℕ) (hD : 3 ≤ D)
+    (v : Vertex D (2 * D + 1)) :
+    ((s0696Graph D).induce ((s0696Graph D).neighborSet v)).IsCycles := by
+  rcases v with ⟨tag, x, hx⟩
+  cases tag with
+  | A =>
+      let hx0 : coordSum x = 0 := by simpa [layerSum] using hx
+      have hv : (⟨.A, x, hx⟩ : Vertex D (2 * D + 1)) = aRoot D x hx0 := by
+        rw [aRoot, Vertex.mk.injEq]
+        exact ⟨rfl, rfl⟩
+      have h : ((s0696Graph D).induce
+          ((s0696Graph D).neighborSet (aRoot D x hx0))).IsCycles :=
+        induced_aNeighborGraph_isCycles D x hx0 hD
+      rw [hv]
+      exact h
+  | B =>
+      let hx0 : coordSum x = permSum D (2 * D + 1) := by simpa [layerSum] using hx
+      have hv : (⟨.B, x, hx⟩ : Vertex D (2 * D + 1)) = bRoot D x hx0 := by
+        rw [bRoot, Vertex.mk.injEq]
+        exact ⟨rfl, rfl⟩
+      have h : ((s0696Graph D).induce
+          ((s0696Graph D).neighborSet (bRoot D x hx0))).IsCycles :=
+        induced_bNeighborGraph_isCycles D x hx0 hD
+      rw [hv]
+      exact h
+  | D =>
+      let hx0 : coordSum x = 2 * permSum D (2 * D + 1) := by simpa [layerSum] using hx
+      have hv : (⟨.D, x, hx⟩ : Vertex D (2 * D + 1)) = dRoot D x hx0 := by
+        rw [dRoot, Vertex.mk.injEq]
+        exact ⟨rfl, rfl⟩
+      have h : ((s0696Graph D).induce
+          ((s0696Graph D).neighborSet (dRoot D x hx0))).IsCycles :=
+        induced_dNeighborGraph_isCycles D x hx0 hD
+      rw [hv]
+      exact h
 
 end
 

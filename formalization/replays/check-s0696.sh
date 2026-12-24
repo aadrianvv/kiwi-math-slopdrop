@@ -10,6 +10,7 @@ lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.List.NodupEquivFin \
   Mathlib.Data.List.FinRange Mathlib.Data.Finset.Card \
   Mathlib.Combinatorics.SimpleGraph.Hamiltonian Mathlib.Combinatorics.SimpleGraph.Matching \
+  Mathlib.Logic.Equiv.Option \
   Mathlib.Data.List.Interleave \
   Mathlib.Tactic.Abel Mathlib.Data.List.ChainOfFn \
   Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Pi \

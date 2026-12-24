@@ -3,6 +3,7 @@ module
 public import KiwiLean.S0696.Surface
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Data.List.Interleave
+public import Mathlib.Combinatorics.SimpleGraph.Matching
 
 @[expose] public section
 
@@ -202,6 +203,119 @@ lemma aLinkWalk_isHamiltonianCycle (d : ℕ) (hd : 2 ≤ d) :
 lemma aLinkGraph_connected (d : ℕ) (hd : 2 ≤ d) : (ALinkGraph d).Connected :=
   (aLinkWalk_isHamiltonianCycle d hd).connected
 
+def cycPrev {d : ℕ} (i : Fin d) : Fin d :=
+  if i.val = 0 then ⟨d - 1, by have := i.isLt; omega⟩
+  else ⟨i.val - 1, by have := i.isLt; omega⟩
+
+lemma next_cycPrev {d : ℕ} (hd : 3 ≤ d) (i : Fin d) : next (cycPrev i) = i := by
+  by_cases hi : i.val = 0
+  · rw [cycPrev, ite_eq_left hi]
+    have hnot : ¬d - 1 + 1 < d := by have := i.isLt; omega
+    rw [next_eq_zero_of_not_lt hnot]
+    apply Fin.ext
+    exact hi.symm
+  · rw [cycPrev, ite_eq_right hi]
+    have hlt : i.val - 1 + 1 < d := by have := i.isLt; omega
+    rw [next_eq_of_lt hlt]
+    apply Fin.ext
+    simp
+    omega
+
+lemma cycPrev_next {d : ℕ} (hd : 3 ≤ d) (i : Fin d) : cycPrev (next i) = i := by
+  by_cases hi : i.val + 1 < d
+  · rw [next_eq_of_lt hi]
+    have hne : ¬i.val + 1 = 0 := by omega
+    rw [cycPrev, ite_eq_right hne]
+    apply Fin.ext
+    simp
+  · rw [next_eq_zero_of_not_lt hi]
+    rw [cycPrev, ite_eq_left rfl]
+    apply Fin.ext
+    change d - 1 = i.val
+    have := i.isLt
+    omega
+
+lemma next_ne_self_early {d : ℕ} (hd : 3 ≤ d) (i : Fin d) : next i ≠ i := by
+  intro h
+  exact next_next_ne_self hd i ((congrArg next h).trans h)
+
+lemma neighborSet_aLinkGraph_inl {d : ℕ} (hd : 3 ≤ d) (i : Fin d) :
+    (ALinkGraph d).neighborSet (.inl i) =
+      ({Sum.inr i, Sum.inr (cycPrev i)} : Set (Fin d ⊕ Fin d)) := by
+  ext v
+  cases v with
+  | inl j => simp [ALinkGraph, SimpleGraph.mem_neighborSet]
+  | inr j =>
+      change (i = j ∨ i = next j) ↔
+        (Sum.inr j = Sum.inr i ∨ Sum.inr j = Sum.inr (cycPrev i))
+      simp only [Sum.inr.injEq]
+      constructor
+      · rintro (h | h)
+        · exact Or.inl h.symm
+        · have hj := congrArg cycPrev h
+          rw [cycPrev_next hd j] at hj
+          exact Or.inr hj.symm
+      · rintro (h | h)
+        · exact Or.inl h.symm
+        · exact Or.inr (by rw [h, next_cycPrev hd])
+
+lemma neighborSet_aLinkGraph_inr {d : ℕ} (i : Fin d) :
+    (ALinkGraph d).neighborSet (.inr i) =
+      ({Sum.inl i, Sum.inl (next i)} : Set (Fin d ⊕ Fin d)) := by
+  ext v
+  cases v with
+  | inl j =>
+      change (j = i ∨ j = next i) ↔
+        (Sum.inl j = Sum.inl i ∨ Sum.inl j = Sum.inl (next i))
+      simp only [Sum.inl.injEq]
+  | inr j => simp [ALinkGraph, SimpleGraph.mem_neighborSet]
+
+lemma isCycles_aLinkGraph {d : ℕ} (hd : 3 ≤ d) : (ALinkGraph d).IsCycles := by
+  intro v _hv
+  cases v with
+  | inl i =>
+      rw [neighborSet_aLinkGraph_inl hd]
+      apply Set.ncard_pair
+      intro h
+      have hi : i = cycPrev i := Sum.inr.inj h
+      apply next_ne_self_early hd i
+      calc
+        next i = next (cycPrev i) := congrArg next hi
+        _ = i := next_cycPrev hd i
+  | inr i =>
+      rw [neighborSet_aLinkGraph_inr]
+      apply Set.ncard_pair
+      intro h
+      exact next_ne_self_early hd i (Sum.inl.inj h).symm
+
+lemma isCycles_of_graphIso {α β : Type*} {G : SimpleGraph α} {H : SimpleGraph β}
+    (e : G ≃g H) (hG : G.IsCycles) : H.IsCycles := by
+  intro v hv
+  obtain ⟨u, rfl⟩ := e.toEquiv.surjective v
+  have hu : (G.neighborSet u).Nonempty := by
+    rcases hv with ⟨w, hw⟩
+    obtain ⟨z, rfl⟩ := e.toEquiv.surjective w
+    exact ⟨z, e.map_rel_iff.mp hw⟩
+  have hset : H.neighborSet (e.toEquiv u) = e.toEquiv '' G.neighborSet u := by
+    ext w
+    obtain ⟨z, rfl⟩ := e.toEquiv.surjective w
+    constructor
+    · intro hw
+      exact ⟨z, e.map_rel_iff.mp hw, rfl⟩
+    · rintro ⟨z', hz', heq⟩
+      have hzz : z' = z := e.toEquiv.injective heq
+      subst z'
+      exact e.map_rel_iff.mpr hz'
+  rw [hset, Set.ncard_image_of_injective _ e.toEquiv.injective]
+  exact hG hu
+
+lemma three_le_length_deletedGrayVectors_early (D : ℕ) (hD : 3 ≤ D) :
+    3 ≤ (deletedGrayVectors D).length := by
+  rw [length_deletedGrayVectors D hD]
+  have hfac : 6 ≤ D.factorial := by
+    simpa [Nat.factorial] using (Nat.factorial_le hD)
+  omega
+
 def aRoot (D : ℕ) (x : Fin D → ZMod (2 * D + 1)) (hx : coordSum x = 0) :
     Vertex D (2 * D + 1) :=
   ⟨.A, x, hx⟩
@@ -357,6 +471,12 @@ lemma induced_aNeighborGraph_connected (D : ℕ) (x : Fin D → ZMod (2 * D + 1)
     (hx : coordSum x = 0) (hD : 3 ≤ D) :
     ((s0696Graph D).induce ((s0696Graph D).neighborSet (aRoot D x hx))).Connected :=
   (actualALinkWalk_isHamiltonianCycle D x hx hD).connected
+
+lemma induced_aNeighborGraph_isCycles (D : ℕ) (x : Fin D → ZMod (2 * D + 1))
+    (hx : coordSum x = 0) (hD : 3 ≤ D) :
+    ((s0696Graph D).induce ((s0696Graph D).neighborSet (aRoot D x hx))).IsCycles :=
+  isCycles_of_graphIso (aLinkIso D x hx hD)
+    (isCycles_aLinkGraph (three_le_length_deletedGrayVectors_early D hD))
 
 end
 

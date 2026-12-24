@@ -227,6 +227,12 @@ lemma induced_dNeighborGraph_connected (D : ℕ) (y : Fin D → ZMod (2 * D + 1)
     ((s0696Graph D).induce ((s0696Graph D).neighborSet (dRoot D y hy))).Connected :=
   (actualDLinkWalk_isHamiltonianCycle D y hy hD).connected
 
+lemma induced_dNeighborGraph_isCycles (D : ℕ) (y : Fin D → ZMod (2 * D + 1))
+    (hy : coordSum y = 2 * permSum D (2 * D + 1)) (hD : 3 ≤ D) :
+    ((s0696Graph D).induce ((s0696Graph D).neighborSet (dRoot D y hy))).IsCycles :=
+  isCycles_of_graphIso (dLinkIso D y hy hD)
+    (isCycles_aLinkGraph (three_le_length_deletedGrayVectors_early D hD))
+
 end
 
 end KiwiLean.S0696

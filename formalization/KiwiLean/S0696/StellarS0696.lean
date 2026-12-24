@@ -1,6 +1,7 @@
 import KiwiLean.S0696.Stellar
 import KiwiLean.S0696.Flag
 import KiwiLean.S0696.PaddingDensity
+import KiwiLean.S0696.StellarLinks
 
 @[expose] public section
 
@@ -156,10 +157,24 @@ lemma s0696_nestGraph_counts {u v : Vertex D (2 * D + 1)}
   obtain ⟨x, y, h⟩ := s0696_stellarEdgeData huv hD
   exact nestGraph_spec (s0696Graph D) (s0696_cliqueFree_four D) h k
 
+lemma s0696_allLinkCycles (D : ℕ) (hD : 3 ≤ D) :
+    AllLinkCycles (s0696Graph D) := by
+  intro v
+  rcases s0696_induced_neighborSet_hamiltonianCycle D hD v with ⟨a, p, hp, _⟩
+  exact ⟨a, p, hamiltonianCycle_of_isHamiltonianCycle hp,
+    s0696_induced_neighborSet_isCycles D hD v⟩
+
+lemma s0696_nestGraph_allLinkCycles {u v : Vertex D (2 * D + 1)}
+    (huv : (s0696Graph D).Adj u v) (hD : 3 ≤ D) (k : ℕ) :
+    AllLinkCycles (nestGraph (s0696Graph D) u v k) := by
+  obtain ⟨x, y, h⟩ := s0696_stellarEdgeData huv hD
+  exact allLinkCycles_nestGraph _ h (s0696_allLinkCycles D hD) k
+
 lemma s0696_all_order_flag_density {n : ℕ} (hn : s0696N 8 ≤ n) :
     ∃ (d k : ℕ) (u v : Vertex d (2 * d + 1)),
       (s0696Graph d).Adj u v ∧
       Fintype.card (Nest (Vertex d (2 * d + 1)) k) = n ∧
+      AllLinkCycles (nestGraph (s0696Graph d) u v k) ∧
       (nestGraph (s0696Graph d) u v k).Connected ∧
       (nestGraph (s0696Graph d) u v k).CliqueFree 4 ∧
       (n : ℝ) ^ 2 * Real.exp (-(8 * (1 + Real.log 3) + 16) *
@@ -190,6 +205,7 @@ lemma s0696_all_order_flag_density {n : ℕ} (hn : s0696N 8 ≤ n) :
       ((nestGraph (s0696Graph d) t.a t.b k).edgeFinset.card : ℝ) := by
     exact_mod_cast hedgeNat
   exact ⟨d, k, t.a, t.b, huv, hcard,
+    s0696_nestGraph_allLinkCycles huv (by omega) k,
     connected_nestGraph _ _ _ (s0696Graph_connected d (by omega)) k,
     hcounts.2.2, hpadded.trans (hbase.trans hedge)⟩
 
