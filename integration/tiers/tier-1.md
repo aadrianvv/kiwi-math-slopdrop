@@ -42,7 +42,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ✅ | [✓](../../review/reports/s0007.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
 | **33.** | [Bessenrodt–Bowman split Kronecker squares](../../results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/PROOF.md) | S0047 | 🖥️ | [✓](../../review/reports/s0047.md#5-prior-work) |
-| **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](../../review/reports/r419.md#5-prior-work) |
+| **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ✅ | [✓](../../review/reports/r419.md#5-prior-work) |
 | **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ⬜ | [✓](../../review/reports/r420.md#5-prior-work) |
 | **36.** | [Three rays for the zeros and one-points of an entire function](../../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) | R406 | ⬜ | [✓](../../review/reports/r406.md#5-prior-work) |
 | **37.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |
@@ -54,7 +54,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **43.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |
 | **44.** | [Infinite-time Wiener-sausage intersection](../../results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](../../review/reports/s0010.md#5-prior-work) |
 | **45.** | [A power-saving asymptotic for one-sided fractional Brownian survival](../../projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](../../review/reports/r020.md#5-prior-work) |
-| **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ⬜ | [✓](../../review/reports/r418.md#5-prior-work) |
+| **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ✅ | [✓](../../review/reports/r418.md#5-prior-work) |
 | **47.** | [The critical summability spectrum for Eremenko’s deficiencies](../../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) | R417 | ⬜ | [✓](../../review/reports/r417.md#5-prior-work) |
 | **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |
 | **49.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](../../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ✅ | [✓](../../review/reports/s0012.md#5-prior-work) |
