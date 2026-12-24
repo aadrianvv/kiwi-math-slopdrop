@@ -31,8 +31,8 @@ theorem patch_gram (l r x y : ℝ) :
 theorem window_patch_gram {T s x y : ℝ} (hs : 0 ≤ s) (hT : s+1 ≤ T)
     (hx : x∈Icc 0 1) (hy : y∈Icc 0 1) :
     ⟪interior T (s+x),interior T (s+y)⟫ = ⟪patchLoad s (T-s-1) x,patchLoad s (T-s-1) y⟫ := by
-  have cx : s+x∈Icc 0 T := ⟨add_nonneg hs hx.1,(add_le_add_left hx.2 s).trans hT⟩
-  have cy : s+y∈Icc 0 T := ⟨add_nonneg hs hy.1,(add_le_add_left hy.2 s).trans hT⟩
+  have cx : s+x∈Icc 0 T := ⟨add_nonneg hs hx.1,(add_le_add_right hx.2 s).trans hT⟩
+  have cy : s+y∈Icc 0 T := ⟨add_nonneg hs hy.1,(add_le_add_right hy.2 s).trans hT⟩
   have l : shrink s^2=1-exp (-s) := Real.sq_sqrt (sub_nonneg.mpr (exp_le_one_iff.mpr (neg_nonpos.mpr hs)))
   have r : shrink (T-s-1)^2=1-exp (-(T-s-1)) := Real.sq_sqrt (sub_nonneg.mpr (exp_le_one_iff.mpr (by linarith)))
   have L : exp (-(s+x+(s+y))/2) = exp (-s)*exp (-(x+y)/2) := by rw [←exp_add];congr 1;ring

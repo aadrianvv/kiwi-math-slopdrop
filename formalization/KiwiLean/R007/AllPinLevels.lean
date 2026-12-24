@@ -1,4 +1,5 @@
 import KiwiLean.R007.PinRectangleLimit
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 /-! A fixed pin displacement is not a new spectral problem. Translating every pin
 box in the comparison by minus this displacement leaves the field, its normalization
 and the required estimates untouched. Thus the same exponent works simultaneously at

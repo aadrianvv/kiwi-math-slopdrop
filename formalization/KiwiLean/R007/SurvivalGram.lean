@@ -20,9 +20,9 @@ private theorem coordinate_bias {A : Set Ω} (mA : MeasurableSet A) (X : Lp ℝ 
     {ε : ℝ} (he : 0 < ε) :
     ⟪indicatorConstLp 2 mA (measure_ne_top P _) (1:ℝ),X⟫ ≤ -ε*(P.real A-ε) := by
   let B := X ⁻¹' Icc (-ε) 0
-  have mB : MeasurableSet B := X.stronglyMeasurable.measurable measurableSet_Icc
+  have mB : MeasurableSet B := (Lp.stronglyMeasurable X).measurable measurableSet_Icc
   have pb : P.real B ≤ ε := (std.measureReal_eq (p := (· ∈ Icc (-ε) 0)) measurableSet_Icc).trans_le
-    (by simpa using standard_interval (neg_nonpos.mpr he.le))
+    (by change (gaussianReal 0 1).real (Icc (-ε) 0) ≤ ε; simpa only [zero_sub,neg_neg] using standard_interval (neg_nonpos.mpr he.le))
   have bnd : ∀ᵐ w ∂P.restrict A, X w ≤ -ε + B.indicator (fun _ => ε) w := by
     filter_upwards [ae_restrict_mem mA] with w hw
     by_cases h : w ∈ B
@@ -32,6 +32,7 @@ private theorem coordinate_bias {A : Set Ω} (mA : MeasurableSet A) (X : Lp ℝ 
   have bint : IntegrableOn (B.indicator (fun _ => ε)) A P := ((integrable_const ε).indicator mB).integrableOn
   have H := integral_mono_ae ((Lp.memLp X).integrable (by norm_num)).integrableOn
     ((integrable_const (-ε)).add bint) bnd
+  change (∫ w in A, X w ∂P) ≤ (∫ w in A, -ε + B.indicator (fun _ => ε) w ∂P) at H
   rw [L2.inner_indicatorConstLp_one]
   rw [integral_add (integrable_const _) bint,setIntegral_const,setIntegral_indicator mB,setIntegral_const,
     smul_eq_mul,smul_eq_mul] at H

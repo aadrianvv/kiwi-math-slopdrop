@@ -23,7 +23,7 @@ theorem sign_barriers {E Ω ι : Type} [NormedAddCommGroup E] [InnerProductSpace
   refine (measure_congr (t := {w | ∀ i, J (u i) w ≤ b i}) ?_).trans ?_
   · filter_upwards [ae_all_iff.mpr h] with w H
     apply propext
-    exact forall_congr' fun i => by rw [H i]; exact neg_le_comm
+    exact forall_congr' fun i => by rw [H i]; constructor <;> intro hi <;> linarith
   apply countable_barrier_eq (eval_process law u) (eval_process law v)
     (fun _ => eval_meas J _) (fun _ => eval_meas J _) (fun _ => eval_mean law _) (fun _ => eval_mean law _)
   intro i j
@@ -33,7 +33,6 @@ theorem independent_survival_pair {Ω : Type} [MeasurableSpace Ω] {P : Measure 
     (A : ℝ → Set Ω) {θ C : ℝ} (p : Tendsto (fun t => exp (θ*t)*P.real (A t)) atTop (𝓝 C)) :
     Tendsto (fun t => exp (2*θ*t)*(P.prod P).real (A t ×ˢ A t)) atTop (𝓝 (C^2)) := by
   refine (p.pow 2).congr' (Eventually.of_forall fun t => ?_)
-  change (exp (θ*t)*P.real (A t))^2 = _
   simp only [measureReal_def,Measure.prod_prod,ENNReal.toReal_mul, mul_pow]
   rw [←Real.exp_nat_mul,show (2:ℕ)*(θ*t)=2*θ*t by push_cast;ring,pow_two ((P (A t)).toReal)]
 
