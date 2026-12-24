@@ -11,6 +11,7 @@ open scoped Topology
 def total (n:ℕ):ℝ:=Nat.card (Nat.Partition n)
 def missing (n:ℕ):ℝ:=Nat.card {p:Nat.Partition n // NoOne p}
 theorem total_pos (n:ℕ):0<total n:=by
+  unfold total
   exact_mod_cast (Nat.card_pos (α:=Nat.Partition n))
 
 def divide (n K:ℕ) (u:{p:Nat.Partition n//NoOne p}):Poor n K⊕Rich n K:=
@@ -26,6 +27,7 @@ theorem small_cover (n K:ℕ):
     rw [←restore_divide n K x,←restore_divide n K y,he]
   have C:=Nat.card_le_card_of_injective _ I
   rw [Nat.card_sum] at C
+  unfold missing
   exact_mod_cast C
 
 theorem small_enough (n K:ℕ) (h:(4*K+2)*(4*K+3)≤n.sqrt):
@@ -39,7 +41,7 @@ theorem small_enough (n K:ℕ) (h:(4*K+2)*(4*K+3)≤n.sqrt):
     calc (n+1)^(2*K)≤(t^2)^(2*K):=Nat.pow_le_pow_left degree _
          _=t^(4*K):=by rw [←pow_mul];congr 1;omega
   have V:t^(4*K+2)≤Nat.card (Nat.Partition n):=
-    dense_count (4*K+2) n (by convert h using 1 <;>omega)
+    dense_count (4*K+2) n h
   have Y:Nat.card (Poor n K)*t≤Nat.card (Nat.Partition n):=by
     calc _≤t^(4*K)*t:=Nat.mul_le_mul_right _ U
          _=t^(4*K+1):=(pow_succ _ _).symm
@@ -65,6 +67,7 @@ theorem missing_fraction_zero:Tendsto (fun n=>missing n/total n) atTop (𝓝 0):
   have rich:(Nat.card (Rich n K):ℝ)/total n≤1/(K:ℝ):=by
     apply (div_le_div_iff₀ (total_pos n) kp).mpr
     rw [one_mul]
+    unfold total
     exact_mod_cast rich_weight n K
   have U:=div_le_div_of_nonneg_right (small_cover n K) (total_pos n).le
   rw [add_div] at U
@@ -82,9 +85,9 @@ theorem adjacent_count_ratio :
     Tendsto (fun n=>total n/total (n+1)) atTop (𝓝 1):=by
   have H:=missing_fraction_zero.comp (tendsto_add_atTop_nat 1)
   have J: Tendsto (fun n:ℕ=>1-missing (n+1)/total (n+1)) atTop (𝓝 1):=by
-    simpa only [sub_zero] using (tendsto_const_nhds (x:=(1:ℝ))).sub H
+    simpa only [Function.comp_apply,sub_zero] using (tendsto_const_nhds (x:=(1:ℝ))).sub H
   apply J.congr';filter_upwards with n
-  have E:missing (n+1)+total n=total (n+1):=by exact_mod_cast one_split n
+  have E:missing (n+1)+total n=total (n+1):=by unfold missing total;exact_mod_cast one_split n
   field_simp [(total_pos (n+1)).ne']
   linarith only [E]
 #print axioms adjacent_count_ratio

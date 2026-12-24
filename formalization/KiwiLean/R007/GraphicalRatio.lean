@@ -72,7 +72,7 @@ theorem all_shifted_price_ratio :
   change c≤(m:ℝ)^7*C at hn
   change (m:ℝ)^7*winError e m<ε*c/3 at hs
   have E:C-G≤64*e*C+winError e m:=by
-    simpa only [winError,←add_assoc] using mode_window_deficit n m (liveHalf_pos n) e0 es hl
+    simpa only [C,G,m,baseMass,graphMass,liveTilt,allCuts,winError,←add_assoc] using mode_window_deficit n m (liveHalf_pos n) e0 es hl
   have W:winError e m<ε/3*C:=by
     apply (lt_of_mul_lt_mul_left (a:=(m:ℝ)^7) _ m7.le)
     have k:=mul_le_mul_of_nonneg_left hn (show 0≤ε/3 by positivity)

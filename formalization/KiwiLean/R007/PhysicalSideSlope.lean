@@ -36,6 +36,7 @@ theorem target_true (M:ℝ) (p:0<M) (d:ℕ):
   have tp:0<t:=by dsimp [t];positivity
   have e:(exp t)≠0:=(exp_pos _).ne'
   have e1:exp t≠1:=ne_of_gt (one_lt_exp_iff.mpr tp)
+  simp only [Nat.cast_one,geoMean,expSuccess]
   change ((i:ℝ)+1)/(exp t-1)=(1+(i:ℝ))*((1-(1-exp (-t)))/(1-exp (-t)))
   rw [sub_sub_cancel,Real.exp_neg]
   have z:1-(exp t)⁻¹≠0:=by intro H;apply e1;field_simp [e] at H;linarith

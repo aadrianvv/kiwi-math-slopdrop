@@ -70,7 +70,7 @@ theorem normalized_side_halves (M:ℕ→ℝ) (P:∀n,0<M n) (large:Tendsto M atT
   · apply LL.congr';filter_upwards [ok] with n hn
     change (sideLaw (q n)).real {l n}/(sideLaw (q n)).real {m n}=_;rw [sideLaw_atom,sideLaw_atom,div_div_div_cancel_right₀ (normalizer_pos _).ne']
     change _=if j n+1≤m n then _ else 0
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
 
 #print axioms normalized_side_halves
 end KiwiLean.R007.SideCLT

@@ -59,10 +59,10 @@ theorem mode_split_sum (q:Tilt) :
   intro m
   let w:=fun j=>sideWeight q j/sideWeight q m
   have fin:(∑'j:ℕ,if j<m then w (m-(j+1)) else 0)=∑ j∈range m,w j:=by
-    rw [tsum_eq_sum (s:=range m) (fun j hj=>if_neg (by simpa only [mem_range] using hj))]
+    rw [tsum_eq_sum (s:=range m) (fun j hj=>ite_eq_right (by simpa only [mem_range] using hj))]
     calc _=∑j∈range m,w (m-1-j):=by
            apply sum_congr rfl;intro j hj
-           rw [if_pos (mem_range.mp hj),show m-(j+1)=m-1-j by omega]
+           rw [ite_eq_left (mem_range.mp hj),show m-(j+1)=m-1-j by omega]
          _=_:=Finset.sum_range_reflect w m
   change (∑'j:ℕ,w (m+j))+(∑'j:ℕ,if j<m then w (m-(j+1)) else 0)=_
   rw [fin,add_comm]

@@ -17,7 +17,7 @@ def areaIntegrand (x:ℝ):ℝ:=if x=0 then 1 else x/(exp x-1)
 theorem areaIntegrand_nonneg {x:ℝ} (h:0≤x):0≤areaIntegrand x:=by
   rcases h.eq_or_lt with rfl|p
   · simp [areaIntegrand]
-  · simp only [areaIntegrand,if_neg p.ne'];exact div_nonneg p.le (sub_nonneg.mpr (one_le_exp_iff.mpr p.le))
+  · simp only [areaIntegrand,ite_eq_right p.ne'];exact div_nonneg p.le (sub_nonneg.mpr (one_le_exp_iff.mpr p.le))
 theorem areaIntegrand_anti:AntitoneOn areaIntegrand (Ici 0):=by
   intro x hx y _ hxy
   change 0≤x at hx
@@ -25,7 +25,7 @@ theorem areaIntegrand_anti:AntitoneOn areaIntegrand (Ici 0):=by
   · by_cases y0:y=0
     · simp [y0]
     · have py:0<y:=lt_of_le_of_ne hxy y0.symm
-      simp only [areaIntegrand,if_neg y0,if_pos rfl]
+      simp only [areaIntegrand,ite_eq_right y0,ite_eq_left rfl]
       apply (div_le_one (sub_pos.mpr (one_lt_exp_iff.mpr py))).mpr
       linarith only [add_one_le_exp y]
   · have py:0<y:=px.trans_le hxy
@@ -33,7 +33,7 @@ theorem areaIntegrand_anti:AntitoneOn areaIntegrand (Ici 0):=by
       px.ne' py.ne' hxy
     simp only [sub_zero,exp_zero] at H
     have B:0<(exp x-1)/x:=div_pos (sub_pos.mpr (one_lt_exp_iff.mpr px)) px
-    simpa only [areaIntegrand,if_neg px.ne',if_neg py.ne',inv_div] using inv_anti₀ B H
+    simpa only [areaIntegrand,ite_eq_right px.ne',ite_eq_right py.ne',inv_div] using inv_anti₀ B H
 
 def continuumArea (x:ℝ):ℝ:=x^2+2*(∫z in 0..x,areaIntegrand z)
 
@@ -61,12 +61,12 @@ theorem true_area_centering {M:ℝ} (hp:0<M) (d:ℕ):
     have Z:=ant.integral_le_sum (a:=d)
     simpa only [zero_add,f,intervalIntegral.integral_comp_div areaIntegrand hp.ne',zero_div,smul_eq_mul] using Z
   have T:U+f d=1+S:=by
-    simpa only [Nat.cast_succ, Nat.cast_zero, f, zero_div, areaIntegrand, if_pos rfl] using shifted_telescope (fun j=>f j) d
+    simpa only [Nat.cast_succ, Nat.cast_zero, f, zero_div, areaIntegrand, ite_eq_left rfl] using shifted_telescope (fun j=>f j) d
   have N:0≤f d:=areaIntegrand_nonneg (div_nonneg (Nat.cast_nonneg _) hp.le)
   have O: (d:ℝ)^2+2*M*S=targetArea M d:=by
     have K(i:ℕ):M*f ((i:ℝ)+1)=((i:ℝ)+1)/(exp (((i:ℝ)+1)/M)-1):=by
       have P:0<((i:ℝ)+1)/M:=div_pos (by positivity) hp
-      simp only [f,areaIntegrand,if_neg P.ne'];field_simp [hp.ne']
+      simp only [f,areaIntegrand,ite_eq_right P.ne'];field_simp [hp.ne']
     change (d:ℝ)^2+2*M*(∑i∈range d,f ((i:ℝ)+1))=_
     rw [mul_assoc,Finset.mul_sum];simp only [K,targetArea]
   have R:M^2*continuumArea ((d:ℝ)/M)=(d:ℝ)^2+2*M*(M*I):=by

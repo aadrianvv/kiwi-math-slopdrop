@@ -61,8 +61,8 @@ theorem actual_geometric_chunk_lift {Y:Type*} [MeasurableSpace Y] [StandardBorel
   have even:Even (4:ℕ):=by decide
   have T:=quantile_grid_transport S G k kp (geometric_window_cdf p w d nz std r rp)
     (V.mono_exponent (by norm_num)) (Hv.mono_exponent (by norm_num))
-    (by simpa only [Real.norm_eq_abs,even.pow_abs] using V.integrable_norm_pow' (n:=4))
-    (by simpa only [Real.norm_eq_abs,even.pow_abs] using Hv.integrable_norm_pow' (n:=4))
+    (by simpa only [Real.norm_eq_abs,even.pow_abs] using V.integrable_norm_pow' (p:=4))
+    (by simpa only [Real.norm_eq_abs,even.pow_abs] using Hv.integrable_norm_pow' (p:=4))
   refine ⟨Q,hQ,h1,h2,?_⟩
   let F:=fun t:ℝ=>(u t-v t)^2
   have H:(∫z,(f z.1.2-g z.2)^2 ∂Q)=∫z,F z.1.1 ∂Q:=by

@@ -15,7 +15,7 @@ theorem payload_count {H t:ℕ} (v:Fin H→Fin (t+1)) (j:Fin H):
   unfold payload
   rw [Multiset.count_sum',sum_eq_single j]
   · simp
-  · intro b _ q;rw [Multiset.count_replicate, if_neg]
+  · intro b _ q;rw [Multiset.count_replicate, ite_eq_right]
     exact fun h=>q (Fin.ext (by omega))
   · simp
 
@@ -32,11 +32,11 @@ theorem payload_bound {H t:ℕ} (v:Fin H→Fin (t+1)):
     (payload v).sum≤(H*(H+1))*t:=by
   have S:(payload v).sum=∑i:Fin H,(v i).val*(i.val+2):=by
     change Multiset.sumAddMonoidHom (∑i:Fin H,Multiset.replicate (v i).val (i.val+2))=_
-    rw [map_sum];simp [Multiset.coe_sumAddMonoidHom,nsmul_eq_mul]
+    rw [map_sum];simp [Multiset.coe_sumAddMonoidHom]
   rw [S]
   calc
     _ ≤∑_i:Fin H,t*(H+1) :=sum_le_sum fun i _=>Nat.mul_le_mul (Nat.le_of_lt_succ (v i).isLt) (by omega)
-    _ = _ :=by simp [Nat.mul_comm,Nat.mul_assoc,Nat.mul_left_comm]
+    _ = _ :=by simp [Nat.mul_comm,Nat.mul_left_comm]
 
 def box (H n:ℕ) (h:H*(H+1)≤n.sqrt) (v:Fin H→Fin (n.sqrt+1)):Nat.Partition n where
   parts:=payload v+Multiset.replicate (n-(payload v).sum) 1
@@ -52,7 +52,7 @@ theorem box_injective (H n:ℕ) (h:H*(H+1)≤n.sqrt):Function.Injective (box H n
   intro v w eq;funext i;apply Fin.ext
   have F:=congrArg (fun p:Nat.Partition n=>p.parts.count (i.val+2)) eq
   simpa only [box,Multiset.count_add,payload_count,Multiset.count_replicate,
-    if_neg (by omega : (1:ℕ)≠i.val+2),Nat.add_zero] using F
+    ite_eq_right (by omega : (1:ℕ)≠i.val+2),Nat.add_zero] using F
 
 theorem dense_count (H n:ℕ) (h:H*(H+1)≤n.sqrt):
     (n.sqrt+1)^H≤Nat.card (Nat.Partition n):=by

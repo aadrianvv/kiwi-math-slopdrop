@@ -38,8 +38,11 @@ theorem physical_geometric_fourth (h:ℕ→ℝ) (hp:∀j,0<h j) (s:ℝ) (sp:0<s)
     change (∫z,(h j*centeredGeo (p j) (z i))^4 ∂A)=_ at F
     rw [F]
     have U:=uniform_scaled_geom_moment (h j) (hp j) 4
-    norm_num [(show Even (4:ℕ) by decide).pow_abs] at U
-    exact (mul_le_mul_of_nonneg_left U (by positivity : 0≤1/s^4)).trans_eq (by ring)
+    simp only [(show Even (4:ℕ) by decide).pow_abs] at U
+    norm_num at U
+    have bound:(∫z,(h j*centeredGeo (p j) z)^4 ∂G i)≤25:=U
+    calc (1/s^4)*(∫z,(h j*centeredGeo (p j) z)^4 ∂G i)≤(1/s^4)*25:=mul_le_mul_of_nonneg_left bound (by positivity)
+         _=25/s^4:=by ring
   have K:=Moments.finite_fourth_bound I (fun i=>measurable_of_countable _) L
     (fun i=>(H i).integral_eq.trans (m i).2.2.2.1) univ
   simp_rw [V] at K
@@ -48,7 +51,7 @@ theorem physical_geometric_fourth (h:ℕ→ℝ) (hp:∀j,0<h j) (s:ℝ) (sp:0<s)
   have C:=P.hasLaw.integral_comp (f:=fun x:ℝ=>x^4) (by fun_prop)
   change (∫z,(∑j:Fin d,X j z)^4 ∂A)=_ at C
   rw [←C]
-  exact K.trans (add_le_add_right T _)
+  exact K.trans (add_le_add T (le_refl _))
 
 #print axioms physical_geometric_fourth
 end KiwiLean.R007.BlockFourier

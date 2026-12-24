@@ -46,6 +46,7 @@ theorem physical_two_charge_price {r s d f:ℕ} (q:Tilt) (e:Fin r ↪ Fin d) (b:
     have Q:=actual_two_sizes e b g h u v c E B G H x
     change (S (M x).1 (integerCharge u (M x).2.1) ∧ _ ∧ _) ↔ S (M x).1 (integerCharge u (M x).2.1) ∧ _ ∧ _
     rw [Q.1,Q.2]
+    rfl
   rw [CC]
   have P:MeasurePreserving M W (R.prod (X.prod Y)):=independent_physical_reserves q e b g h
   rw [P.measure_preimage ((Set.to_countable C).measurableSet.nullMeasurableSet)]

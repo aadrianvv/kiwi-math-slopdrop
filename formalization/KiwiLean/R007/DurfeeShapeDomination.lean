@@ -12,7 +12,9 @@ theorem floor_quadratic (z:ℝ) (hz:0≤z) {j:ℕ} (hj:z≤(j:ℝ)+1):
     z^2/4-1≤((j*(j-1):ℕ):ℝ) := by
   have H:=pow_le_pow_left₀ hz hj 2
   cases j with
-  | zero=>norm_num at H ⊢;linarith
+  | zero=>
+    norm_num at H ⊢
+    nlinarith only [mul_nonneg (sub_nonneg.mpr (abs_le.mp H).2) (show 0≤1+z by linarith)]
   | succ j=>
     simp only [Nat.succ_sub_one,Nat.cast_mul,Nat.cast_succ] at H ⊢
     nlinarith only [H,sq_nonneg (j:ℝ)]
@@ -51,13 +53,13 @@ theorem left_dom {M x:ℝ} (p:0<M) (h:1≤M) (hx:0≤x):
   let q:=expTilt M p;let j:=⌊x*sqrt M⌋₊+1
   change 0≤(if j≤sideMode q then _ else 0) ∧ (if j≤sideMode q then _ else 0)≤_
   by_cases J:j≤sideMode q
-  · rw [if_pos J]
+  · rw [ite_eq_left J]
     refine ⟨div_nonneg (sideWeight_pos _ _).le (sideWeight_pos _ _).le,?_⟩
     have H:x*sqrt M≤(j:ℝ)+1:=by dsimp [j];push_cast;linarith only [Nat.lt_floor_add_one (x*sqrt M)]
     apply le_trans _ (exp_floor_dom p h hx H)
     apply (div_le_iff₀ (sideWeight_pos _ _)).mpr
     simpa only [mul_comm (sideWeight q (sideMode q))] using lower_side_envelope q j J
-  · rw [if_neg J];exact ⟨le_rfl,by positivity⟩
+  · rw [ite_eq_right J];exact ⟨le_rfl,by positivity⟩
 
 #print axioms right_dom
 #print axioms left_dom
