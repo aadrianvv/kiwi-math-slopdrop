@@ -40,6 +40,9 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{SwitchJoin,SwitchMicro,SwitchAnnuli,SwitchPrices})
       modules+=(KiwiLean.R404.{Dec23NegativeAnchorSqueeze,Dec23MovingOppositeStates,Dec23AllMovingStatesFromOneNegative,ZeroAnchor,StaticAnchor})
       modules+=(KiwiLean.R404.{MonotoneSwap,MonotoneSwapBK,GuardContinuity,GuardZero})
+      modules+=(KiwiLean.R404.{HalfArm,HalfCap,HalfAnchor,HalfCount,HalfExpectation,HalfPrice,HalfDefect})
+      modules+=(KiwiLean.R404.{CutPrefixes,CutCollision,CutEvents})
+      modules+=(KiwiLean.R404.{VariableLaw,VariableHarris})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -116,6 +119,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{JointOrbits,Residual,Classes,GuardActions,SupportedGluing})
       modules+=(KiwiLean.P25a.{TreeCode,SetGluing,GuardPalette,GuardTrees,Exponential,RowContacts})
       modules+=(KiwiLean.P25a.{FreshTransport,MarkerClasses,FreshMarker,CutCriteria,PatchUnion})
+      modules+=(KiwiLean.P25a.{DenseEM,SeparatedRows,CellPalette,RetainedRows,CarrierFamilies,OrderedCuts})
+      modules+=(KiwiLean.P25a.{GrowthFromPatches,OrderTests,FourPointExclusion,UniformOrder,MutualRows})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

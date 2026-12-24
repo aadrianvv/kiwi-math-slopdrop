@@ -110,6 +110,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinHigh](../../KiwiLean/R411/KarlinHigh.lean) proves both endpoint identities without additional analytic hypotheses in the [high-order ranges](../../R411-SCOPE.md). Lower caps and the remaining derivative orders remain open.
 
+### Boundary separation and orbit growth
+
+* **7.** [HalfPrice](../../KiwiLean/R404/HalfPrice.lean) bounds a mixed pair of arms starting from a short boundary interval. [CutEvents](../../KiwiLean/R404/CutEvents.lean) localizes the possible collisions to a band. [VariableHarris](../../KiwiLean/R404/VariableHarris.lean) proves the opposite-monotonicity inequality for independent site colours with arbitrary site probabilities.
+* **28.** [GrowthFromPatches](../../KiwiLean/P25a/GrowthFromPatches.lean) reduces exponential orbit growth to the stated sequence and patch conditions, including a separate conclusion when no carriers are present.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
