@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.CanonicalPersistenceRate",
+  "scope": "Exact logarithmic decay from a positive finite prefactor, with uniqueness of the associated exponent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CanonicalPersistenceRate.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "63636be85e4594ecd391672f14979e22cc1ddcfaee265dc5959df9862152fa4c",
+  "object_sha256": "d14e073a5902613b4d3212a2340b980f92709969cba3520f49d13799139a2b65",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CanonicalPersistenceRate\t63636be85e4594ecd391672f14979e22cc1ddcfaee265dc5959df9862152fa4c\td14e073a5902613b4d3212a2340b980f92709969cba3520f49d13799139a2b65\t2.927",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.log_rate_of_positive_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.positive_prefactor_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

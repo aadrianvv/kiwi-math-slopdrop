@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PhysicalSoftLawAudit",
+  "scope": "Transitive axiom report for the genuine sign-oriented physical barrier event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalSoftLawAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalSoftLaw": "f0d24deff986d932cacc6d87916e72c6d189245531be65b76689a243668db9cf"
+  },
+  "source_sha256": "e1de4b6505bbaa42f1d3aa2d0bf7d35ba0bf07c201346dce6b1a510adde87cab",
+  "object_sha256": "27b88cdee216bf85c1dad88f967f3bfeb4e1c335a57cfc55b1c866862106aeec",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalSoftLawAudit\te1de4b6505bbaa42f1d3aa2d0bf7d35ba0bf07c201346dce6b1a510adde87cab\t27b88cdee216bf85c1dad88f967f3bfeb4e1c335a57cfc55b1c866862106aeec\t3.122",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_shifted_path_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

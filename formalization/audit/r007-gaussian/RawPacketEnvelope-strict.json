@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.RawPacketEnvelope",
+  "scope": "A raw white-noise packet contributes an exponential multiple of one boundary load on either complementary half-line.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawPacketEnvelope.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteLoads": "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787"
+  },
+  "source_sha256": "1453a73014df422162f3c987b32dbb2aab9b2c88bc9fc8612b801201bc28324a",
+  "object_sha256": "b67644de196d856f8606ba7e9f5eae564cb37c89e3b63d0428f3b2991863e0f1",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawPacketEnvelope\t1453a73014df422162f3c987b32dbb2aab9b2c88bc9fc8612b801201bc28324a\tb67644de196d856f8606ba7e9f5eae564cb37c89e3b63d0428f3b2991863e0f1\t3.790",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_to_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_to_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
