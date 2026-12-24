@@ -1,0 +1,45 @@
+{
+  "base": "0dd0bfb5474bb180b8e926ff2fb0c75ba37a1769",
+  "scope": "The paired product has exact finite iid vector marginals, and its maximum error over every raw-versus-Gaussian prefix is priced by actual row-total, clipped and discarded-tail moment terms. Ordinary prefix-null sections stay null under square marginal domination. No persistence equivalent yet.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PrefixNull",
+      "sha256": "dd08c88bb6737aa1de1943afbd445f0c04de1d68311004ab3e20cd609810781d",
+      "strict_native_exit": 0,
+      "olean_sha256": "934745757777b5f749437440a920821b2c07a616b7c9355b738cfa0a18964a3c",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixResampling": "12cb38f1fb5727f96bd24c6b21dd8e3ba9907f5ddc1ba9a62f60183592b187bb"
+      },
+      "axioms_output": "'KiwiLean.R033.prefix_section_null' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.RestoreFinite",
+      "sha256": "28b5fee525305f8d350f24e3f1cb7c594312ba28f48764b462c85bf4f43fe307",
+      "strict_native_exit": 0,
+      "olean_sha256": "76118dc6f9627c0bcd7f58970868fa624a12dfd87cca1ffb6d716b4c92a534f6",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GroupResidualMax": "f2ad5d6998cb1c29b1895c97c7d91b2b0fe3cc1753fc72408f7dca59ad23a055"
+      },
+      "axioms_output": "'KiwiLean.R033.restore_finite_raw' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.StitchedVector",
+      "sha256": "b271ee158a811d426433085a42085588e19126325ae050b10a2945b3fca56dd0",
+      "strict_native_exit": 0,
+      "olean_sha256": "2766e46dedfa9746db4bfd05810d55402143c40a0a45d770b2daee38760a2c3f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PairedRowPrice": "aeb3ecaab168208c3a0e9f8ffc9e0fc23c7577830a1f82c8d1f264de51a587ee",
+        "KiwiLean.R033.RestoreFinite": "76118dc6f9627c0bcd7f58970868fa624a12dfd87cca1ffb6d716b4c92a534f6"
+      },
+      "axioms_output": "'KiwiLean.R033.stitched_vector_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
