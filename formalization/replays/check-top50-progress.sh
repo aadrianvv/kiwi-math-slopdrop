@@ -8,6 +8,7 @@ modules=()
 for result in "$@"; do
   case "$result" in
     R404)
+      bash optional/r404-schoenflies/prepare.sh
       modules+=(KiwiLean.R398.Dec23CriticalStripWindows)
       modules+=(KiwiLean.R404.{RSWIncrement,StrictBoardLines,InnerBoardGluing,FiniteRSWEquivalence,NarrowStep,ThreeProjection})
       modules+=(KiwiLean.R404.{ProjectionBK,ProjectionCrossing,LargeWalkBarrier,TiltedBound})
@@ -19,6 +20,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PartialHarris,CrossGates,CrossGateExtension,LandedFromGates,NormalizedGate})
       modules+=(KiwiLean.R404.{Dec24GPSCofinalSpatialEq6,LogarithmicRusso,GateLogarithmic,GateAreaExtension})
       modules+=(KiwiLean.R404.{GateCriticalTransfer,GateSeparation})
+      modules+=(KiwiLean.R404.{GateCutGrid,GateSimpleArms})
+      modules+=(KiwiLean.R404.{ProfileFromFourWords,ProfileFromCriticalArms,ShapeFromCriticalArms})
       ;;
     R419|P26a)
       modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})

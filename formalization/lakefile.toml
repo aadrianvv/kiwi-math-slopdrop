@@ -36,3 +36,10 @@ roots = ["Crypto", "CryptoDefs", "CryptoMeta"]
 globs = ["Crypto.+", "CryptoDefs.+", "CryptoMeta.+"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, warningAsError = true, maxHeartbeats = 50000 }
 moreLeanArgs = ["--error=hasSorry", "-j1", "-M4200"]
+
+# Pinned optional topology library for R404. See optional/r404-schoenflies.
+[[lean_lib]]
+name = "Schoenflies"
+srcDir = ".lake/schoenflies"
+globs = ["Schoenflies.+"]
+moreLeanArgs = ["--error=hasSorry", "-j1"]

@@ -2,6 +2,16 @@
 
 The local arc core is strictly checked: `KiwiLean.R404.GPSArc.genuineArc` and `genuineLoop` map the actual Kiwi compact interval arc/double arc to the upstream Jordan-curve definitions; only `propext`, `Classical.choice`, `Quot.sound` occur. All 7 local imports/objects checked; exact receipt `core-native-closure.tsv`, SHA256 `3b3aa150011e4560d4b79f324ce1c13ea2abbea5e9ae8f276ac8ab769516d524`. The remaining ambient extension adapter in `Dec23SchoenfliesRelativeAdapter.lean` is now strictly verified, and no full R404 badge is claimed.
 
+## Local setup for the profile replay
+
+From the repository root, run `bash formalization/optional/r404-schoenflies/prepare.sh`.
+The [setup script](prepare.sh) verifies the archive, all 130 source hashes and
+the license, applies the compatibility patch and verifies the 128 imported
+modules against the recorded source hashes. The local Lake library reads
+these sources from the ignored `formalization/.lake/schoenflies` directory.
+The [focused replay](../../replays/check-top50-progress.sh) runs this setup
+for R404. Repeated runs check the existing port and leave it in place.
+
 ## External library
 
 Credit: Álvaro Begué, [schoenflies-lean](https://github.com/alonamaloh/schoenflies-lean), Apache-2.0, immutable commit `05a43d29cde026618777db3d4e4316204ccca237`. The source archive from `https://codeload.github.com/alonamaloh/schoenflies-lean/tar.gz/05a43d29cde026618777db3d4e4316204ccca237` has SHA256 `b88257d11decc0e82a7073d25c41eecf2f07c4796fe85cd1935f203d858d40d5`. Original Apache license and per-source SHA256 manifest are provided. Fetch that exact archive, extract the `Schoenflies/` tree into a separate copy of `formalization/`, and apply `lean435-port.patch` with `patch -p1` from that directory. The patch adapts deprecated names and simp normal forms for the current pinned Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The entire actual ambient chart dependency cone (134 local modules including imported donor modules) was strictly checked; the updated patch was dry-run applied to a pristine extraction and all 130 donor Lean source bytes matched. No vendored external sources or default build changes.
