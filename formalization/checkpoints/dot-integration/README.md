@@ -281,6 +281,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **12.** [GraphicalPower](../../KiwiLean/R007/GraphicalPower.lean) gives an unconditional lower bound of c n^(−1/4) for the conjugate comparison at every sufficiently large size and for graphicality at every sufficiently large even size. [AverageBallot](../../KiwiLean/R007/AverageBallot.lean) averages the ballot bound at fixed area, and [RobustCount](../../KiwiLean/R007/RobustCount.lean) injects the resulting partitions into the desired event. This does not yield the conjectured sharp exponents or leading constants.
 * **7.** [CutoffProtected](../../KiwiLean/R404/CutoffProtected.lean) replaces a single-site deletion by a detour around a small disk for a protected crossing. [CutoffFifthCost](../../KiwiLean/R404/CutoffFifthCost.lean) bounds the probability of the exceptional arm event.
 
+### Scalar occupation and coarse crossing comparisons
+
+* **25.** [AxisRecovery](../../KiwiLean/S0005/AxisRecovery.lean) extracts the next weighted radial level from integer frequencies of the scalar projection. [AxisUnweight](../../KiwiLean/S0005/AxisUnweight.lean) removes the angular variance weight by regularized division. [AxisReadout](../../KiwiLean/S0005/AxisReadout.lean) gives a Borel map to the joint occupation of squared radius and scalar direction, assuming the [moment identities](../../KiwiLean/S0005/Axis.lean) and zero time at the poles. Deriving these hypotheses from general-dimensional Brownian motion remains open.
+* **7.** [CutoffCoarseApprox](../../KiwiLean/R404/CutoffCoarseApprox.lean) bounds the loss in replacing marked sites by entire cells for crossings with positive padding. [CutoffCover](../../KiwiLean/R404/CutoffCover.lean) gives a finite set of cell indices independent of the mesh.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

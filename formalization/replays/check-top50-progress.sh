@@ -69,6 +69,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{Dec23GPSOriginScaleLimit,Dec23GPSPhysicalOmittedPrice,CutoffDyadic,CutoffNeutral,CutoffRisk,CutoffBias,CutoffLimit})
       modules+=(KiwiLean.R404.{CutoffPairPrice,CutoffCollisions,CutoffClose,CutoffResponse,CutoffAtoms,CutoffCritical,CutoffFrames,CutoffSnapshot})
       modules+=(KiwiLean.R404.{CutoffFan,CutoffBypass,CutoffDisks,CutoffProtected,CutoffFifth,CutoffFifthCost})
+      modules+=(KiwiLean.R404.{CutoffCoarse,CutoffCoarseGuard,CutoffCoarseApprox,CutoffCellFrame,CutoffCover})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -218,6 +219,8 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{ModeJet,ModeCompensation,ModeDerivation,Variation,VariationPath,ScaledTest,RawGenerator})
       modules+=(KiwiLean.S0005.{Angular,Trace,Ranked,Uniform})
       modules+=(KiwiLean.S0005.{EvenPairs,EvenRecovery,FoldLaw,FoldDecoder,ScalarAngle,ScalarPlane})
+      modules+=(KiwiLean.S0005.{Axis,AxisNorms,AxisBounds,AxisDecay,AxisL2,AxisRecovery})
+      modules+=(KiwiLean.S0005.{AxisApprox,AxisObserve,AxisUnweight,AxisBox,AxisLaw,AxisReadout})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
