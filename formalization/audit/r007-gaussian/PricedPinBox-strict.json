@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.PricedPinBox",
+  "scope": "Actual normalized stationary pin rectangle squeezed between the two finite-cutoff survival masses at signed endpoint heights.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PricedPinBox.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinSandwich": "15647bfec2b8e0cc4610319d710d7159966b531e131fe7a53b71f85adbaa4f95",
+    "KiwiLean.R007.ExteriorBoxMass": "43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b"
+  },
+  "source_sha256": "371b0530679bac555c1008079350f3b0eed42758c195cdd9c9a4b3aa4f22e5b1",
+  "object_sha256": "464faa45cf318eeabb8a0c570b91134d6c85c262e751cb4b4b2ba5ba8860c4f8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PricedPinBox\t371b0530679bac555c1008079350f3b0eed42758c195cdd9c9a4b3aa4f22e5b1\t464faa45cf318eeabb8a0c570b91134d6c85c262e751cb4b4b2ba5ba8860c4f8\t3.033",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.priced_pin_box",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

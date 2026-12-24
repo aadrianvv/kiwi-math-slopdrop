@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.FinitePinTransfer",
+  "scope": "Finite white-noise survival has a strictly positive prefactor at any rate admitting true stationary pin-rectangle limits; this theorem does not posit a partition approximation.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FinitePinTransfer.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinStability": "79b72845f781c679092b89449cf79f701007619d58bf9c2caecbbc587d7fc815",
+    "KiwiLean.R007.PinRectangleLimit": "9b54f8c8f340d1f01399982324e7182be104e6b602dffb7cc887f48465ad8ab1",
+    "KiwiLean.R007.PricedPinBox": "464faa45cf318eeabb8a0c570b91134d6c85c262e751cb4b4b2ba5ba8860c4f8"
+  },
+  "source_sha256": "1644323ddcd0b4ed7c8381c6bf5dfe133f8e17f876873b2a09739d9f7e0615de",
+  "object_sha256": "934301a2f477e15fb3f4967f0942718f0142f00b5341311393332003faccb535",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FinitePinTransfer\t1644323ddcd0b4ed7c8381c6bf5dfe133f8e17f876873b2a09739d9f7e0615de\t934301a2f477e15fb3f4967f0942718f0142f00b5341311393332003faccb535\t3.471",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_reference_prefactor_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
