@@ -50,6 +50,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{GateMoment,GateOpen,GatePair,GatePairCost,GatePositive})
       modules+=(KiwiLean.R404.{SquareFive,FiveGuard,FiveSwitch,FiveToggle,FiveCut,TwinCount})
       modules+=(KiwiLean.R404.{FiveOrder,FiveLayout,FiveFan,FiveTrials,FiveFirstPrice,SixPower})
+      modules+=(KiwiLean.R404.{FiveAngular,FiveCurves,FiveExterior,FiveMaintain,FiveMesh,FiveRoutes,FiveLanding,FiveTwin,VariableRusso})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do

@@ -158,6 +158,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinSecondLast](../../KiwiLean/R411/KarlinSecondLast.lean) proves both endpoint identities at k = n−2 for every n ≥ 256 and τ ≥ 0. Only order n−3 remains in that range of n.
 
+### Routing to a common pivotal
+
+* **7.** [FiveCurves](../../KiwiLean/R404/FiveCurves.lean) interpolates five ordered contacts across a square annulus. [FiveMaintain](../../KiwiLean/R404/FiveMaintain.lean) protects the exterior arms and central spokes under two rounds of monotone resampling. [FiveTwin](../../KiwiLean/R404/FiveTwin.lean) retains disjoint continuations from a single pivotal. [VariableRusso](../../KiwiLean/R404/VariableRusso.lean) proves the finite difference form of the Margulis–Russo formula with position-dependent probabilities outside the varying sites.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

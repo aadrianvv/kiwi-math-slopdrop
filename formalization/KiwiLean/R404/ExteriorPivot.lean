@@ -13,14 +13,14 @@ variable {n R m h N : ℕ} {z : Site} {u : Bool → Bool → Site} {ω : Config}
 private def forcedSites (n : ℕ) (z : Site) (ω : Config) (s : Bool) : Set Site :=
   {x | update ω z (!s) x = !s} ∩ axisRectangle 0 0 n n
 
-private theorem paint_colour {s : Bool} {x : Site} :
+theorem paint_colour {s : Bool} {x : Site} :
     x ∈ openSites (paint s ω) ↔ ω x = !s := by
   change paint s ω x = true ↔ _
   cases s <;> simp [paint,KiwiLean.R398.flipColors]
 
-private theorem central_stop (s t : Bool) (board : boxAround z (35*h) ⊆ axisRectangle 0 0 n n)
+theorem central_stop_in {U : Set Site} (s t : Bool) (board : boxAround z (35*h) ⊆ U)
     (yes : ω ∈ centre z h) :
-    ∃ x ∈ boxAround (stop z h s t) h, Walk (forcedSites n z ω s) z x := by
+    ∃ x ∈ boxAround (stop z h s t) h, Walk (({w | update ω z (!s) w = !s} ∩ U)) z x := by
   have arm : orientConfig s t (paint s (shiftConfig z ω)) ∈ spoke h (34*h) := by
     cases s <;> cases t
     · exact yes.1.1
@@ -28,7 +28,7 @@ private theorem central_stop (s t : Bool) (board : boxAround z (35*h) ⊆ axisRe
     · exact yes.2.1
     exact yes.2.2
   obtain ⟨a,b,step,endpt,P⟩ := arm
-  let V := {q | z+q ∈ forcedSites n z ω s}
+  let V := {q | z+q ∈ ({w | update ω z (!s) w = !s} ∩ U)}
   have way : Walk V (orientSite s t a) (orientSite s t b) := by
     apply P.orient_of_mapsTo
     rintro q ⟨⟨col,l,b,r,e⟩,ne⟩
@@ -46,7 +46,7 @@ private theorem central_stop (s t : Bool) (board : boxAround z (35*h) ⊆ axisRe
   have start : adjacent 0 (orientSite s t a) := by
     simpa only [orientSite_zero] using adjacent_orientSite step s t
   have zero : (0 : Site) ∈ V := by
-    change z+0 ∈ forcedSites n z ω s
+    change z+0 ∈ ({w | update ω z (!s) w = !s} ∩ U)
     rw [add_zero]
     exact ⟨update_self _ _ _,board (by simp [boxAround,latticeDist_self])⟩
   have full := ((Walk.refl zero).tail start way.1).trans way
@@ -56,7 +56,7 @@ private theorem central_stop (s t : Bool) (board : boxAround z (35*h) ⊆ axisRe
     rw [latticeDist_add_left,latticeDist_orientSite]
     simp only [latticeDist,siteRadius,Prod.fst_sub,Prod.snd_sub]
     omega
-  simpa only [add_zero] using full.add_left (V:=forcedSites n z ω s) z (fun _ hx => hx)
+  simpa only [add_zero] using full.add_left (V:=({w | update ω z (!s) w = !s} ∩ U)) z (fun _ hx => hx)
 
 namespace Inward
 variable (P : Inward n z R m h N u)
@@ -92,7 +92,7 @@ private theorem side_arm (rp : 0 < R) (hp : 3 ≤ h)
     exact far (by simp [boxAround,latticeDist_self])
   have off : a ∉ tube (P.nodes s t) h := P.away s t a (A.side s t)
   obtain ⟨y,hy,toY⟩ := linked_transfer hp (P.room s t) off (P.way s t) (near s t) init ok
-  obtain ⟨x,hx,toX⟩ := central_stop s (P.slot s t) board yes.2
+  obtain ⟨x,hx,toX⟩ := central_stop_in s (P.slot s t) board yes.2
   have hopC := mem_iInter₂.mp ok c (P.last s t)
   obtain ⟨Q,openQ⟩ := hopC.1
   have big : 20 ≤ 8*h := by omega
