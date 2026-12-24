@@ -149,6 +149,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [GatePositive](../../KiwiLean/R404/GatePositive.lean) uses a second moment to give uniformly positive probability of an open pivotal with long gates. [SquareFive](../../KiwiLean/R404/SquareFive.lean) wires five separated contacts. [TwinCount](../../KiwiLean/R404/TwinCount.lean) bounds the probability of two disjoint continuations from a pivotal box.
 * **28.** [RowCriteria](../../KiwiLean/P25a/RowCriteria.lean) proves at most exponential orbit growth for closed oligomorphic groups on countably infinite sets under the two [tuple laws](../../KiwiLean/P25a/TupleLaws.lean).
 
+### Five-arm reduction and coding tests
+
+* **7.** [SixPower](../../KiwiLean/R404/SixPower.lean) deduces an annular six-arm test at exponent 33/16 from the critical one-arm envelope and the five-arm area bound. The latter remains a hypothesis. [FiveTrials](../../KiwiLean/R404/FiveTrials.lean) supplies a two-colour gluing estimate.
+* **28.** [PairedSwitches](../../KiwiLean/P25a/PairedSwitches.lean) extracts paired changes on separated tuple intervals for the coding argument.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

@@ -49,6 +49,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{RimFanLoss,ShellStep,ShellIteration,FourShells,SixToFive})
       modules+=(KiwiLean.R404.{GateMoment,GateOpen,GatePair,GatePairCost,GatePositive})
       modules+=(KiwiLean.R404.{SquareFive,FiveGuard,FiveSwitch,FiveToggle,FiveCut,TwinCount})
+      modules+=(KiwiLean.R404.{FiveOrder,FiveLayout,FiveFan,FiveTrials,FiveFirstPrice,SixPower})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -137,6 +138,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{SharedPatch,UniformCuts})
       modules+=(KiwiLean.P25a.{TupleLaws,TupleIntervals,ColumnTests,ColumnLemma,BadPalette,UniformPalette})
       modules+=(KiwiLean.P25a.{SequenceCriteria,RowExchange,RowCriteria})
+      modules+=(KiwiLean.P25a.{PairCoding,WindowCoding,TupleSwitches,PairedSwitches})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
