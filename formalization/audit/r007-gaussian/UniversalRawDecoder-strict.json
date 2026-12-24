@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.UniversalRawDecoder",
+  "scope": "Borel decoder simultaneous across arbitrary changing raw Gaussian realizations, without horizon-dependent null-set substitution",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UniversalRawDecoder.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawBorelDecoder": "07edc6e8975f1bc4dec82af3c12c4bb8dcdb3b61a73af721ee68a19afd6300fd"
+  },
+  "source_sha256": "d470aa78daf6629dd1a2171ad513f2abc2b73b600be7e0ad293818e9b10594ea",
+  "object_sha256": "a62e0772a466c22fb9794c07c32fdfcecc3db9394e858702fdb44dd5a9ddccb6",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UniversalRawDecoder\td470aa78daf6629dd1a2171ad513f2abc2b73b600be7e0ad293818e9b10594ea\ta62e0772a466c22fb9794c07c32fdfcecc3db9394e858702fdb44dd5a9ddccb6\t2.929",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.universal_raw_decoder_ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

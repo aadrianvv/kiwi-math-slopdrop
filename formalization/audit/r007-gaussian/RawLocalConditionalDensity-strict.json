@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.RawLocalConditionalDensity",
+  "scope": "Actual surviving packet marginal bounded in relative density by a polynomial of two Gaussian exported coordinates",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawLocalConditionalDensity.lean",
+  "source_sha256": "58af7312a994c09bd1bb36c85ec2725ea853e6fe25f498d264b1ebd297823d96",
+  "object_sha256": "964a31ce87ff61ce91535aee47d855194a25659f54dc3ed3fed8ab635fbdcc67",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawLocalConditionalDensityCore": "ef7fcbc2c61d9b2db0e58c6aadb6a72f97480bb1124205f1206d89037ee01a2d",
+    "KiwiLean.R007.ActualPacketSection": "260f593a6c0196d6d8933ae031696e0f3a75733a129b78d350a697246c4551be"
+  },
+  "receipt_line": "KiwiLean.R007.RawLocalConditionalDensity\t58af7312a994c09bd1bb36c85ec2725ea853e6fe25f498d264b1ebd297823d96\t964a31ce87ff61ce91535aee47d855194a25659f54dc3ed3fed8ab635fbdcc67\t3.332",
+  "axiom_audit_module": "KiwiLean.R007.RawLocalConditionalDensityAudit",
+  "axiom_audit_object_sha256": "ba60d04aac329368ef0969f82d6e82ea94609f74cd89736b721f3946ed15ee75",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_raw_local_density",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

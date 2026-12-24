@@ -1,0 +1,49 @@
+{
+  "module": "KiwiLean.R007.RawWhiteTranslation",
+  "scope": "True white-noise driving shifts as isometries, preserving all translated joint laws",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawWhiteTranslation.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteResidualCap": "b7a7148b0b592699d607b564534b129c1b2144ddd06b81a84c78618a4af2022a",
+    "KiwiLean.R007.JointGramLaw": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+  },
+  "source_sha256": "284fdedc77b863da42664ebbdb69b6061eff7ca96630d16217e7b7fe6004ec3b",
+  "object_sha256": "bdc19a46931a54217f2205d09550b3becf1a0aa8b1500d0545985ceeb58b7ce4",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawWhiteTranslation\t284fdedc77b863da42664ebbdb69b6061eff7ca96630d16217e7b7fe6004ec3b\tbdc19a46931a54217f2205d09550b3becf1a0aa8b1500d0545985ceeb58b7ce4\t5.016",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shifted_past_flux",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shifted_future_flux",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shifted_residual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.translated_raw_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

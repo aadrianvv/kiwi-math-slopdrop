@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.AbsoluteLocalBound",
+  "scope": "A pointwise density-section upper bound controls the entire two-end marginal measure",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/AbsoluteLocalBound.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.LocalResampling": "904dc0f029b3a9d3846ca939556edf68b8a04066cd64d01345bdb805672fc442"
+  },
+  "source_sha256": "8445ddb0995b9c5b4bd9e95739cf1054130958071eb6fe81dd020046580d7450",
+  "object_sha256": "68f44330c408ebc757fe1577c3550fc39d738f0bd776bb9c282a6207c272747f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.AbsoluteLocalBound\t8445ddb0995b9c5b4bd9e95739cf1054130958071eb6fe81dd020046580d7450\t68f44330c408ebc757fe1577c3550fc39d738f0bd776bb9c282a6207c272747f\t3.896",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.absolute_local_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

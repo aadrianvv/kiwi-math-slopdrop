@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.UniversalRawSpan",
+  "scope": "Common observable loads form a closed subspace and the same Borel readout recovers every closed-span load across all realizations",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UniversalRawSpan.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.UniversalRawDecoder": "a62e0772a466c22fb9794c07c32fdfcecc3db9394e858702fdb44dd5a9ddccb6"
+  },
+  "source_sha256": "13d884dd1d3c44edf9e725008a5e45b5525bd301bf4088a3d73beef7cf9fb84b",
+  "object_sha256": "602129ac7c232695aff16102b9f3eaf86447b1a1bd8d7efbfd5b143c03b40e56",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UniversalRawSpan\t13d884dd1d3c44edf9e725008a5e45b5525bd301bf4088a3d73beef7cf9fb84b\t602129ac7c232695aff16102b9f3eaf86447b1a1bd8d7efbfd5b143c03b40e56\t3.938",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.common_observables_closed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.read_closed_span_simultaneously",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

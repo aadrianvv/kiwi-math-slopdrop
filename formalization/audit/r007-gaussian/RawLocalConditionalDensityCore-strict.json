@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.RawLocalConditionalDensityCore",
+  "scope": "The section upper bound controls the literal local packet marginal for arbitrary Borel observations",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawLocalConditionalDensityCore.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PacketReplacementEnvelope": "48cf561658b14ef5eea26520b89efbe04410fbac906a8ae81ab5f93edc375a90",
+    "KiwiLean.R007.PacketTestLaw": "c2b7ed1bda12d0161ea47dabfbedfe569255be372405c230ad8be68f28c15004",
+    "KiwiLean.R007.LocalResampling": "904dc0f029b3a9d3846ca939556edf68b8a04066cd64d01345bdb805672fc442",
+    "KiwiLean.R007.RawPacketBudget": "a44fdbfebcec5b3e3bcf4fb9af485fbb1c3b1282bffb2586c7f3e54cca9c359d"
+  },
+  "source_sha256": "d394bcc001e422f512ff17af7485d7c8d9f390e9c807683289c0bda3eeda3316",
+  "object_sha256": "ef7fcbc2c61d9b2db0e58c6aadb6a72f97480bb1124205f1206d89037ee01a2d",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawLocalConditionalDensityCore\td394bcc001e422f512ff17af7485d7c8d9f390e9c807683289c0bda3eeda3316\tef7fcbc2c61d9b2db0e58c6aadb6a72f97480bb1124205f1206d89037ee01a2d\t3.526",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.raw_local_density_of_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.WhiteSoftCapProxy",
+  "scope": "Actual pinned soft two-end Gaussian cap proxy has a nonnegative finite limit after a fixed exponential renormalization",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteSoftCapProxy.lean",
+  "source_sha256": "02e1af2b395e043d6d7b5d6f06467d4d30c851ef087cf1d4050fdf8b84e849ea",
+  "object_sha256": "6dca8fe6ce829394482a3fe9574aab2a11d1f6b3871793bfe110342df1280ea3",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteSoftCapLaw": "587fae4be7998dcc093192423ad8361d59263f8e0f8436b8c50c33e3a7364f4e",
+    "KiwiLean.R007.ActualSoftCapProxy": "8197a0b3fd9350be256941e42a67d2c7fa9c39767bd039f1863b80b7cb269cd8"
+  },
+  "receipt_line": "KiwiLean.R007.WhiteSoftCapProxy\t02e1af2b395e043d6d7b5d6f06467d4d30c851ef087cf1d4050fdf8b84e849ea\t6dca8fe6ce829394482a3fe9574aab2a11d1f6b3871793bfe110342df1280ea3\t4.066",
+  "axiom_audit_module": "KiwiLean.R007.WhiteSoftCapAudit",
+  "axiom_audit_object_sha256": "038db786a3f15c4127a8e76d00143cd1c8d0308da44cace8507dd4caef5ec00b",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_soft_cap_proxy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

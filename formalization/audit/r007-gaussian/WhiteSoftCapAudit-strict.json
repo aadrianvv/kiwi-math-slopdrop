@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.WhiteSoftCapAudit",
+  "scope": "Independent complete axiom audit of true fixed-pin fixed-cap relative exponential stabilization",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/WhiteSoftCapAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.WhiteSoftCapProxy": "6dca8fe6ce829394482a3fe9574aab2a11d1f6b3871793bfe110342df1280ea3"
+  },
+  "source_sha256": "e1d2791a704b88022358b2047fa176a79d205571dd6188cc544e873944fe15cd",
+  "object_sha256": "038db786a3f15c4127a8e76d00143cd1c8d0308da44cace8507dd4caef5ec00b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.WhiteSoftCapAudit\te1d2791a704b88022358b2047fa176a79d205571dd6188cc544e873944fe15cd\t038db786a3f15c4127a8e76d00143cd1c8d0308da44cace8507dd4caef5ec00b\t3.045",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.white_soft_cap_proxy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
