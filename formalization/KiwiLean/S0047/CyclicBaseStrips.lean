@@ -1,3 +1,4 @@
+import KiwiLean.S0047.CyclicNumericCore
 import KiwiLean.S0047.ProtectedStripCapacity
 import KiwiLean.S0047.CyclicBaseIntervals
 import KiwiLean.S0047.SignedTwoBandCut
@@ -6,10 +7,6 @@ namespace KiwiLean.S0047.BaseCert
 open OAI.Saxl Cut
 noncomputable section
 
-def needLow (n q:ℕ)(l u:ℕ→ℕ)(i k:ℕ):Bool:=
-  decide (k≤l i) || decide (mass n (upperCut u i (k-1))<q)
-def needHigh (n q:ℕ)(l u:ℕ→ℕ)(i k:ℕ):Bool:=
-  decide (u i≤k) || decide (q<mass n (lowerCut l i (k+1)))
 theorem needLow_sound {n q i k:ℕ}{f l u:ℕ→ℕ} (mono:Antitone f)(tot:mass n f=q)(b:Between n f l u)
     (hi:i<n) (check:needLow n q l u i k=true):k≤f i:=by
   simp only [needLow,Bool.or_eq_true,decide_eq_true_eq] at check
@@ -26,10 +23,6 @@ theorem needHigh_sound {n q i k:ℕ}{f l u:ℕ→ℕ} (mono:Antitone f)(tot:mass
   · by_contra! no
     have H:=lower_between mono b (i:=i) (k:=k+1) (by omega)
     have :=mass_mono (fun j hj=>(H j hj).1);omega
-
-def stripFits (n d:ℕ) (l u:ℕ→ℕ) (v:List ℕ):Bool:=
-  (List.range n).all fun i=>needLow n n l u i (readRow v i) &&
-    (decide (n≤ i+d) || needHigh n n l u (i+d) (readRow v i))
 
 theorem stripFits_sound {μ ν:YoungDiagram}{n d:ℕ}(hn:μ.card=n)(hv:ν.card≤n)
     {l u:ℕ→ℕ}(b:Between n μ.rowLen l u) (ok:stripFits n d l u ν.rowLens=true):
@@ -55,9 +48,6 @@ theorem stripFits_sound {μ ν:YoungDiagram}{n d:ℕ}(hn:μ.card=n)(hv:ν.card�
     by_cases H:i<n
     · exact YoungDiagram.mem_iff_lt_rowLen.mpr (S.trans_le (E i H).2)
     · rw [physical_zero μ hn.le _ (by omega)] at S;omega
-
-def validCode (q:ℕ) (v:List ℕ):Bool:=decide (v.SortedGE ∧ (∀i∈v,0< i) ∧ v.sum=q)
-def tri (m:ℕ):ℕ:=m*(m+1)/2
 
 def CodeSupport (m:ℕ) (v:List ℕ) (p:Bool):Prop:=
   validCode (tri m) v=true ∧ ∀μ:YoungDiagram,μ.rowLens=v→∀t:Tableau (staircase m).card μ,HasSignedCyclic t p

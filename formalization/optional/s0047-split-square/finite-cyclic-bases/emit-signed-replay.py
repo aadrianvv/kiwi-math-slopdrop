@@ -35,7 +35,7 @@ for m,vs in sorted(levels.items()):
   P[k]=label(m,i);F[k]=cert(m,i//opt.deck_block)
 for m,vs in sorted(levels.items()):
  for offset in range(0,len(vs),opt.deck_block):
-  im={'CyclicBaseSeeds'}; body=''
+  im={'CyclicBaseBasicSeeds'}; body=''
   for i,(v,p,r) in enumerate(vs[offset:offset+opt.deck_block],offset):
    rid=label(m,i);pv=rows(v);sg=bit(p);rule=r[0];more=r[1:]
    def use(j,old,s):
@@ -46,6 +46,7 @@ for m,vs in sorted(levels.items()):
    elif rule=='C':
     term=f'columnCode (m:={m}) (by decide) (by decide +kernel) (by decide +kernel)'
    elif rule=='K':
+    im.add('CyclicBaseSeeds')
     term=f'kernelCode (m:={m}) (j:={more[0]}) (by decide +kernel) (by decide +kernel) {sg}'
    elif rule=='H':
     term=f'horizontalCode (m:={m-1}) (by decide +kernel) {use(m-1,more[0],p)} (by decide +kernel)'

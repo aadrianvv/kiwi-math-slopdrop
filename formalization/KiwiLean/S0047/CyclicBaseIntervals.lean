@@ -1,3 +1,4 @@
+import KiwiLean.S0047.CyclicNumericCore
 import KiwiLean.S0047.NarrowLeadingCapacity
 import KiwiLean.S0047.RimRows
 import OAI.RepresentationTheory.Saxl.HorizontalRemoval
@@ -9,7 +10,6 @@ namespace KiwiLean.S0047.BaseCert
 open Finset OAI.Saxl
 open scoped BigOperators
 
-def mass (n:ℕ) (f:ℕ→ℕ):ℕ:=((List.range n).map f).sum
 theorem mass_eq (n:ℕ) (f:ℕ→ℕ):mass n f=∑i∈range n,f i:=by
   induction n with
   | zero=>simp [mass]
@@ -17,8 +17,6 @@ theorem mass_eq (n:ℕ) (f:ℕ→ℕ):mass n f=∑i∈range n,f i:=by
 theorem mass_mono {n:ℕ}{f g:ℕ→ℕ}(H:∀i,i<n→f i≤g i):mass n f≤mass n g:=by
   rw [mass_eq,mass_eq];exact sum_le_sum (fun i hi=>H i (mem_range.mp hi))
 
-def lowerCut (l:ℕ→ℕ) (i k y:ℕ):ℕ:=if y ≤ i then max (l y) k else l y
-def upperCut (u:ℕ→ℕ) (i k y:ℕ):ℕ:=if i≤y then min (u y) k else u y
 def Between (n:ℕ) (f l u:ℕ→ℕ):Prop:=∀i,i<n→l i≤f i ∧ f i≤u i
 
 theorem upper_between {n:ℕ} {f l u:ℕ→ℕ} (mono:Antitone f) (b:Between n f l u)
@@ -34,11 +32,6 @@ theorem lower_between {n:ℕ} {f l u:ℕ→ℕ} (mono:Antitone f) (b:Between n f
   refine ⟨?_,hu⟩;unfold lowerCut;split
   next h=>exact max_le hl (hit.trans (mono h))
   next _=>exact hl
-
-def fitsLower (n q:ℕ)(l u x:ℕ→ℕ):Bool:=
-  (List.range n).all fun i=>decide (x i≤l i) || decide (mass n (upperCut u i (x i-1))<q)
-def fitsUpper (n q:ℕ)(l u y:ℕ→ℕ):Bool:=
-  (List.range n).all fun i=>decide (u i≤y i) || decide (q<mass n (lowerCut l i (y i+1)))
 
 theorem tighten {n q:ℕ} {f l u x y:ℕ→ℕ} (mono:Antitone f) (tot:mass n f=q) (bounds:Between n f l u)
     (lo:fitsLower n q l u x=true)(hi:fitsUpper n q l u y=true):Between n f x y:=by
