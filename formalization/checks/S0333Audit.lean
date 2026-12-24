@@ -5,6 +5,7 @@ import KiwiLean.S0333.Routing
 import KiwiLean.S0333.FinPath
 import KiwiLean.S0333.RankChain
 import KiwiLean.S0333.Projection
+import KiwiLean.S0333.Family
 
 #print axioms KiwiLean.S0333.rankExcursionSuccess_eq_geometric
 #print axioms KiwiLean.S0333.rankExcursionSuccess_le
@@ -111,3 +112,9 @@ import KiwiLean.S0333.Projection
 #print axioms KiwiLean.S0333.stateLabel_topRoot
 #print axioms KiwiLean.S0333.hits_of_mass_pos_of_stateLabel_le
 #print axioms KiwiLean.S0333.hits_topRoot_of_mass_pos
+#print axioms KiwiLean.S0333.two_pow_mul_half_pow
+#print axioms KiwiLean.S0333.halfN_mul_half_pow
+#print axioms KiwiLean.S0333.s0333_one_third_sqrt_family
+#print axioms KiwiLean.S0333.halfN_le_card
+#print axioms KiwiLean.S0333.exists_large_half_family
+#print axioms KiwiLean.S0333.s0333_one_third_counterexample_family

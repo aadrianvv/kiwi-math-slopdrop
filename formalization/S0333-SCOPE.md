@@ -1,6 +1,6 @@
 # S0333 formalization scope
 
-Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract and actual pre-countdown hitting bounds and the actual top-root absorption-expectation lower bound are proved; explicit asymptotic families remain open.
+Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract and actual hitting bounds, the actual absorption-expectation lower bound, and the explicit `p = 1/3` `Ω(√N)` family with `κ ≤ 6` are proved; the general `Ω(n^η)` family remains open.
 
 ## Checked statements
 
@@ -72,6 +72,10 @@ Consequently `rawOutwardWeight_lower` proves, for every `A` omitting the sink,
 
 `topRoot` packages the manuscript’s initial state `(T, ∅)`. `hitProb_topRoot_le_mul_power` specializes the comparison and abstract top bound to `Hₙ ≤ nρ^(K-1)` for `n < T`. The generic capped-age identity `expectedHitAge_succ_eq` proves `Eₙ₊₁ = Eₙ + 1 - Hₙ`. Combined with the earlier expectation lower bound, `expectedHitAge_topRoot_succ_lower` proves the actual top-root bound `3(n+1)/4 ≤ E[age]` whenever `nρ^(K-1) ≤ 1/4`. Finally, `hits_topRoot_of_mass_pos` proves that every positive-mass length-`T` path from the top root hits the sink, so this is the genuine absorption expectation on every nonzero-probability path, not merely a capped surrogate. Explicit parameter choices and the `Ω(√n)` and `Ω(n^η)` asymptotic families remain open.
 
+### Explicit `p = 1/3` square-root family
+
+`KiwiLean/S0333/Family.lean` takes `n = 2^(K-3)` and `T = n+1` for `K ≥ 3`. It proves `n(1/2)^(K-1) = 1/4`, so the actual expectation theorem applies. Writing `N = |State T K|`, elementary power estimates give `sqrt N ≤ 2^K` and hence `s0333_one_third_sqrt_family` proves `(1/16)sqrt N ≤ E[age]`. `s0333_one_third_counterexample_family` joins this to `cutKappa_le_six`, giving `κ ≤ 6`. `halfN_le_card` and `exists_large_half_family` prove that these state spaces are arbitrarily large. The general fixed-`p` exponent and every-`η < 1` asymptotic package are not yet formalized.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -80,8 +84,8 @@ From `formalization` run:
 ./replays/check-s0333.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, `RankChain.lean`, and `Projection.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 105 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
+The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, `RankChain.lean`, `Projection.lean`, and `Family.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 111 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
 
 ## Outstanding ranked scope
 
-The explicit parameter choices and asymptotic packaging of the actual absorption lower bound, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.
+The general fixed-`p` exponent and every-`η < 1` asymptotic packaging, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.
