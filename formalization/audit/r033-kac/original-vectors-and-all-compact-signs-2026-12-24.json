@@ -1,0 +1,36 @@
+{
+  "base": "76a96a7d8872ca58e69faf01a008cb718545ec3c",
+  "scope": "Both full vector marginals, original iid coefficient vectors and iid Gaussian vectors, are exact, with an explicit dyadic mean-square price on standardized group totals. All compact small-end sign tests include the true origin atom. No leading equivalent is asserted.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.CompactSmallSign",
+      "sha256": "bb25b5fab61647720d34d829536ccc3252cc8891fac69b7f83a6aa098a95900a",
+      "strict_native_exit": 0,
+      "olean_sha256": "b02607b3e1e178a1b64c9e28383e333e4fbb7d9492caa13194b4a30ff57871a5",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ConditionalSeriesContact": "fb653e1e9ff4c455d4f2f9d32fc22eeccdcdb0b724473bd03e7f30d18d6c0f4f"
+      },
+      "axioms_output": "'KiwiLean.R033.compact_small_end_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.ordinary_compact_small_end' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltVectorPrice",
+      "sha256": "29cba2097aad8a2f7cb588028538329a84f9657752ca2cce62a54cad66e82835",
+      "strict_native_exit": 0,
+      "olean_sha256": "271903e9c47299ed27f038c34fbb0729035a70619039c63fa6cba325b39b527f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltGridPrice": "be683d6897457cb25e16331c61d79509e0bbfa505cc7a2c76516936eeffecba5",
+        "KiwiLean.R033.CltNormalizedFourth": "ea894f4e123030a14c26310274d55bd6947079b6d9773d53e079bb28e84619d0",
+        "KiwiLean.R033.CltLift": "22911f80eb289aa4ea320f00705bb9a23891434605fe7afacfb264d4c5df24b8"
+      },
+      "axioms_output": "'KiwiLean.R033.original_vector_dyadic_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
