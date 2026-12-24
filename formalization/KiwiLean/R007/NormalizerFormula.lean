@@ -20,7 +20,8 @@ theorem joint_weight_shape (x:ℝ):sideDensity x*conditionalPrice x=
     neg_zero,exp_zero,E,e];ring
 
 theorem normalizer_eq : normalizerPrice=(sideDensity 0*conditionalPrice 0)*sqrt (Real.pi/priceSlope):=by
-  unfold normalizerPrice;simp_rw [joint_weight_shape]
+  unfold normalizerPrice
+  rw [funext joint_weight_shape]
   rw [integral_const_mul,integral_gaussian]
 theorem normalizer_pos : 0<normalizerPrice:=by
   rw [normalizer_eq];have PS:=conditionalPrice_pos 0;have S:=priceSlope_pos
