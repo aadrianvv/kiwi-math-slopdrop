@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.MarkedFuture",
+  "scope": "The terminal mark on a countable future family has a time-independent state density against every measurable past event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedFuture.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.MovingJensen": "dbe7f4235cf92b86d9fe8a1d7ab02621924ee80047cfa640fc8697835921a61c",
+    "KiwiLean.P4a.KernelPrice": "cb72c246f2345d441a67c837365f8ca143d8485e987aa49ace2d4dd697dcf23c"
+  },
+  "source_sha256": "226c82703215fbd0c04deb947083b01fc19da7e9cff91e9a500916eefeb34402",
+  "object_sha256": "669a0f0caccfec9321042b1b5ffb89d1c6caff72f7b650be31fb15d05373d435",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedFuture\t226c82703215fbd0c04deb947083b01fc19da7e9cff91e9a500916eefeb34402\t669a0f0caccfec9321042b1b5ffb89d1c6caff72f7b650be31fb15d05373d435\t3.996",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_future_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.MarkCoordinates",
+  "scope": "Countable coordinate projections of a stopped-to-future path fit both cut filtrations.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkCoordinates.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.MarkovFuture": "9fa421c027b15c8fadce06527f2c9a9377a3c1b8f2059afc2665d5d830178374"
+  },
+  "source_sha256": "6c3e0d8b89ec4367ce80f87795dff43571aebbc87f5246c3c1557964ab51eb11",
+  "object_sha256": "cb98180f39cddbc69c6469bc15bde6866edc5d9077a5c63edf38ab1700de8eea",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkCoordinates\t6c3e0d8b89ec4367ce80f87795dff43571aebbc87f5246c3c1557964ab51eb11\tcb98180f39cddbc69c6469bc15bde6866edc5d9077a5c63edf38ab1700de8eea\t3.696",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.earlierPrior_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cutCoordinates_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

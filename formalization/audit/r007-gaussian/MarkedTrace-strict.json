@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.MarkedTrace",
+  "scope": "A past event compresses to its actual state density against arbitrary countable future measurements.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedTrace.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.MovingJensen": "dbe7f4235cf92b86d9fe8a1d7ab02621924ee80047cfa640fc8697835921a61c",
+    "KiwiLean.P4a.MarkovFuture": "9fa421c027b15c8fadce06527f2c9a9377a3c1b8f2059afc2665d5d830178374"
+  },
+  "source_sha256": "8535ac15e47e7b2c586197da963ff131878119326b29bc25bffdecface42ae41",
+  "object_sha256": "1f2cc3d2d1445c27335d2dc10196c4e45d81c23ab198a01515315f2b9e3363f2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedTrace\t8535ac15e47e7b2c586197da963ff131878119326b29bc25bffdecface42ae41\t1f2cc3d2d1445c27335d2dc10196c4e45d81c23ab198a01515315f2b9e3363f2\t4.018",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.marked_past_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
