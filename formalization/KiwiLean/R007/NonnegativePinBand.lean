@@ -39,7 +39,7 @@ theorem nonnegative_pin_band {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [
   have sub : B ⊆ K := by
     intro x h i
     have f := h i
-    rw [if_pos (inside i)] at f
+    rw [ite_eq_left (inside i)] at f
     have m := mul_le_mul_of_nonneg_left (pin_shell_envelope (ht i)) he.1
     dsimp [w,j] at f
     linarith only [f,m]

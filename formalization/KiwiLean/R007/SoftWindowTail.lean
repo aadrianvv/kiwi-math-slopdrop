@@ -64,9 +64,9 @@ theorem finite_soft_tail {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsPr
       _ ≤ c*(D*q^L/(1-q)) := mul_le_mul_of_nonneg_left sum hc
       _ = _ := by dsimp [q];ring
   · intro w hw i
-    rw [if_pos (inside i)]
+    rw [ite_eq_left (inside i)]
     by_cases z : j i < L
-    · simpa only [v,e,if_pos z,if_neg (Nat.not_le.mpr z),add_zero,h] using hw i
+    · simpa only [v,e,ite_eq_left z,ite_eq_right (Nat.not_le.mpr z),add_zero,h] using hw i
     · have heq : v i + e (j i)=k i+D*q^(j i) := by simp [v,e,z,Nat.le_of_not_gt z]
       rw [heq]
       exact (hw i).trans (add_le_add_left (price i) _)

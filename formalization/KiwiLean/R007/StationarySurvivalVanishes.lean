@@ -1,4 +1,5 @@
 import KiwiLean.R007.SparseStationaryGram
+import KiwiLean.R007.SurvivalGram
 import KiwiLean.R007.FiniteEndpointLaw
 import KiwiLean.P4a.WindowGrid
 /-! Literal stationary survival tends to zero, by a sparse independent-of-horizon monitoring bound. -/

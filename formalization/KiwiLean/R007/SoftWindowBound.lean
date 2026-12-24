@@ -49,7 +49,7 @@ theorem finite_soft_polynomial {η : ℝ} (hη : 0<η) :
         rw [Real.rpow_def_of_pos (by positivity : 0<1+D),←exp_add]
         dsimp [L];congr 1;ring
   · intro w hw i
-    rw [if_pos (inside i)]
+    rw [ite_eq_left (inside i)]
     exact (hw i).trans ((by linarith only [scalar i] : k i+D*exp (-η*endDepth T (t i)) ≤ k i+e (zone i)))
 
 #print axioms finite_soft_polynomial
