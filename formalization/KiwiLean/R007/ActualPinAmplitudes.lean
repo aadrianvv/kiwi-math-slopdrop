@@ -1,11 +1,6 @@
-import KiwiLean.R007.PinRectangles
-import KiwiLean.R007.PinStability
-import KiwiLean.R007.PricedPinBox
-import KiwiLean.R007.AllPinLevels
-import KiwiLean.R007.PinAmplitudeRegularity
-/-! A single exponent and a positive, log-concave, continuous response
-function for the actual finite white window, including every convergent
-time-dependent signed boundary displacement. -/
+import KiwiLean.R007.StationaryWhiteBoxes
+import KiwiLean.R007.FinitePinAmplitudesAt
+/-! Actual two-sided white-noise pin response, including all convergent moving heights. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
@@ -18,24 +13,6 @@ theorem actual_pin_amplitudes {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     ∃ (θ : ℝ) (C : ℝ → ℝ), 0≤θ ∧ (∀ d,0<C d) ∧ Monotone C ∧
       ConcaveOn ℝ univ (log ∘ C) ∧ Continuous C ∧
       ∀ {D : ℝ → ℝ} {d : ℝ}, Tendsto D atTop (𝓝 d) →
-         Tendsto (fun t => exp (θ*t)*pinMass P J t (D t)) atTop (𝓝 (C d)) := by
-  obtain ⟨Ω',m,P',hP',J',L'⟩ := exists_family KiwiLean.P4a.Driving
-  obtain ⟨θ,hθ,R⟩ := white_rectangle_prefactor law L'
-  let a := fun t => exp (θ*t)
-  let B := fun l r t => a t * P.real (freeGrid J t ∩ whiteBox J t l r) / independentPinMass l r
-  have P₁ (t x y u : ℝ) (hu : 0 ≤ u) (hu' : u ≤ 1) :
-      pinMass P J t x ^ u * pinMass P J t y ^ (1-u) ≤ pinMass P J t (u*x+(1-u)*y) :=
-    pinMass_pl law t hu (sub_nonneg.mpr hu') (by ring) x y
-  have sa (l r : ℝ) (h : l<r) : ∀ᶠ t in atTop, a t * pinMass P J t (-r) ≤ B l r t ∧
-        B l r t ≤ a t * pinMass P J t (-l) := by
-    filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
-    exact priced_pin_box law ht θ l r h
-  obtain ⟨C,pos,mon,h,pl⟩ := all_pin_prefactors (a:=a) (F:=pinMass P J) (B:=B)
-    (fun _ => exp_pos _) (pinMass_mono J) P₁ sa R
-  obtain ⟨conc,cont⟩ := pin_amplitude_continuous pos pl
-  refine ⟨θ,C,hθ,pos,mon,conc,cont,?_⟩
-  intro D d hd
-  exact moving_pin_limit (F:=fun t x => a t*pinMass P J t x) cont (Eventually.of_forall (fun t => fun _ _ hab =>
-    mul_le_mul_of_nonneg_left (pinMass_mono J t hab) (exp_pos (θ*t)).le)) h hd
+         Tendsto (fun t => exp (θ*t)*pinMass P J t (D t)) atTop (𝓝 (C d)) := finite_pin_amplitudes_from_boxes law (stationary_white_boxes law)
 #print axioms actual_pin_amplitudes
 end KiwiLean.R007.Gaussian

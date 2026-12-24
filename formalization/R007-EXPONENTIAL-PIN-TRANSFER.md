@@ -36,3 +36,15 @@ Let the threshold be D exp(−η min(s,T−s)), for fixed D≥0 and η>0. Fix a 
 ```
 
 Take α=δ/[2(θ+δ+η)], L=αT, and e=exp(−ηαT). Then L≥R and 2L<T for all large T, and p_e≥ce, giving an O_{D,R}(exp(−βT)) error with β=ηδ/[2(θ+δ+η)]>0. Dividing by the unmarked acceptance gives the product approximation in total variation for the data from both true finite boundary sheets conditioned on acceptance. This statement concerns fixed-width raw Gaussian boundaries, not the entire growing pair of half-sheets. The Hilbert–Schmidt smoothing in Step 3 is essential: a bound for separated tests *by itself* would not justify total variation over arbitrary joint events.
+
+### A direct test bound for the smoothing step
+
+The Hilbert–Schmidt step in (3) can alternatively be checked entirely with ordinary Cauchy–Schwarz. For a finite end-state partition, the joint test has rows w_E(x,·) in H=L²(ν); write k₁(x,·) for the corresponding time-one killed density rows, and A=Q_{s−1}−P. After the semigroup composition, the joint test is bounded by
+
+    |∫ ⟨k₁(x,·), A w_E(x,·)⟩ ν(dx)| ≤ ‖k₁‖_{L²(ν²)} ‖A‖_{op} ‖w_E‖_{L²(ν²)}.
+
+This is the L²(ν;H) Cauchy–Schwarz inequality followed by the norm bound for the pointwise action of A. Rectangular simple functions give the identity directly by Fubini; their span is dense in L²(ν²), so the inequality extends to every bounded measurable joint test. In particular w_E can depend on both actual raw boundary sheets and on T. Its cap/pin domination by u(x)v(y) gives ‖w_E‖≤p_e without any independence of the *two endpoint states*. The native target for this general row estimate is JointEndpointSmoothing. This observation does not remove any Gaussian pin, compact-support or discrete-coupling hypothesis in the statement above.
+
+### Separate clipped grids at the two interfaces
+
+For the unmarked fixed-cap proxy no raw-sheet disintegration is required. Write the total interval as L+S+L and shift its central left endpoint to zero. On the past side retain every readout at grid(L,q)−L against D exp(−η grid(L,q)), together with the actual left pin readout at −L. On the future side after S retain all readouts at S+grid(L,q) against D exp(−η(L−grid(L,q))), and the right pin readout at S+L. These are one Borel past mark and one fixed Borel future mark, so the exact killed process's marked Perron theorem handles them across the entire hard middle [0,S]. Their shapes are independent of S. Use three clipped rational grids rather than coercing the two interfaces to rational times. On the smooth soft barrier each component is a dense test for its whole interval; on the truncated barrier the hard middle includes both interfaces and hence supplies the correct (smaller) value there. The arbitrary-monitor joint Gaussian Gram identity justifies both endpoint pins with precisely these observation times. This gives the fixed-(L,e) convergence needed above without a tacit assertion that one clipped grid contains both interfaces.

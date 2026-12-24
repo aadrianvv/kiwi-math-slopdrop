@@ -1,7 +1,6 @@
-import KiwiLean.R007.FiniteReferenceScalar
-/-! Identifies the finite-interval rate as *the same* rate as that of the
-stationary causal cusp process. In fact the two pointwise-in-length survival
-probabilities are asymptotic up to one positive multiplicative constant. -/
+import KiwiLean.R007.StationaryPinAndWhole
+import KiwiLean.R007.MatchedPinAlgebra
+/-! The finite and stationary reference survival probabilities have a positive limiting ratio. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
@@ -17,17 +16,5 @@ theorem finite_to_stationary_ratio {Ω Ω' : Type} [MeasurableSpace Ω] [Measura
     ∃ θ C D : ℝ, 0 ≤ θ ∧ 0 < C ∧ 0 < D ∧
       Tendsto (fun t => exp (θ*t)*F t) atTop (𝓝 C) ∧
       Tendsto (fun t => exp (θ*t)*G t) atTop (𝓝 D) ∧
-      Tendsto (fun t => F t/G t) atTop (𝓝 (C/D)) := by
-  let F := fun t => P.real {w | ∀ q : ℚ, J (interior t (grid t q)) w ≤ 0}
-  let G := fun t => Q.real (window (state I hidden) readout (grid t) 0)
-  obtain ⟨θ,hθ,R⟩ := stationary_rectangle_prefactor law'
-  obtain ⟨C,hC,f⟩ := finite_reference_prefactor_at law (white_rectangle_prefactor_at law law' R)
-  have nz : 0 < ((noise (Fin 2)).restrict (negative readout)) univ :=
-    Measure.measure_univ_pos.mpr hidden_negative_nonzero
-  obtain ⟨D,hD,H⟩ := R MeasurableSet.univ MeasurableSet.univ nz nz
-  have g : Tendsto (fun t => exp (θ*t)*G t) atTop (𝓝 D) := by
-    simpa [G,measureReal_def] using H
-  refine ⟨θ,C,D,hθ,hC,hD,f,g,(f.div g hD.ne').congr' (Eventually.of_forall fun t => ?_)⟩
-  apply mul_div_mul_left _ _ (exp_ne_zero _)
-#print axioms finite_to_stationary_ratio
+      Tendsto (fun t => F t/G t) atTop (𝓝 (C/D)) := finite_ratio_of_pin_limits law (stationary_pin_and_whole law law')
 end KiwiLean.R007.Gaussian

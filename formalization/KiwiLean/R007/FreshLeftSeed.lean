@@ -24,17 +24,19 @@ theorem exp_seed_survival (x:ℝ) :
   have H := cdf_expMeasure_eq (r:=1) (by norm_num) x
   rw [cdf_eq_real,one_mul] at H
   have R := (congrArg ENNReal.toReal (measure_congr (μ:=expMeasure 1) (Iio_ae_eq_Iic (a:=x)))).trans H
+  change (expMeasure 1).real (Iio x) = _ at R
   rw [←ofReal_measureReal (μ:=expMeasure 1) (s:=Ici x),←compl_Iio,probReal_compl_eq_one_sub measurableSet_Iio,R]
   by_cases hx : 0≤x
-  · rw [if_pos hx,max_eq_left hx];simp
-  · rw [if_neg hx,max_eq_right (not_le.mp hx).le];simp
+  · rw [ite_eq_left hx,max_eq_left hx];simp
+  · rw [ite_eq_right hx,max_eq_right (not_le.mp hx).le];simp
 
 theorem seed_weight {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {B : Ω→ℝ} (m : Measurable B) :
     (μ.prod (expMeasure 1)) {z|B z.1≤z.2} =
       ∫⁻x,ENNReal.ofReal (exp (-(max (B x) 0))) ∂μ := by
   let : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure (by norm_num)
-  rw [Measure.prod_apply (measurableSet_le (m.comp measurable_fst) measurable_snd)]
+  have mb : MeasurableSet {z : Ω × ℝ | B z.1≤z.2} := measurableSet_le (m.comp measurable_fst) measurable_snd
+  rw [Measure.prod_apply mb]
   exact lintegral_congr (fun x => exp_seed_survival (B x))
 
 theorem all_cuts_one_threshold {ι:Type*} (s:Finset ι) (h:s.Nonempty)

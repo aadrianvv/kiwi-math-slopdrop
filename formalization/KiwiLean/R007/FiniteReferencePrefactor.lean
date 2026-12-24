@@ -1,8 +1,6 @@
 import KiwiLean.R007.FiniteReferenceScalar
-/-! Remove the independent padding from the stationary Gaussian moving
-average. The resulting limit is for the literal white-noise integral over
-[0,T], not the full-line field restricted to this interval or a logarithmic
-decay rate. -/
+import KiwiLean.R007.FiniteContinuousTransport
+/-! The finite physical white-noise integral monitored at every real time. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
@@ -15,17 +13,6 @@ theorem finite_reference_continuous_prefactor {Ω : Type} [MeasurableSpace Ω] {
     ∃ (θ C : ℝ) (U : ℝ → ℝ → Ω → ℝ), 0 ≤ θ ∧ 0 < C ∧
       (∀ T t, Measurable (U T t)) ∧ (∀ T w, Continuous (fun t => U T t w)) ∧
       (∀ T t, t ∈ Icc 0 T → ⇑(J (interior T t)) =ᵐ[P] U T t) ∧
-      Tendsto (fun t => exp (θ*t)*P.real {w | ∀ x ∈ Icc 0 t, U t x w ≤ 0}) atTop (𝓝 C) := by
-  choose B U hm hc he ht hsplit using coupled_continuous_reference law
-  obtain ⟨θ,C,hθ,hC,H⟩ := finite_reference_prefactor law
-  refine ⟨θ,C,U,hθ,hC,fun T t => (hm T t).2,fun T w => (hc T w).2,ht,H.congr' ?_⟩
-  filter_upwards [eventually_ge_atTop (0:ℝ)] with t h
-  apply congrArg (fun z : ℝ => exp (θ*t)*z)
-  apply congrArg ENNReal.toReal
-  apply measure_congr
-  filter_upwards [ae_all_iff.mpr (fun q : ℚ => ht t (grid t q) (grid_mem h q))] with w eq
-  apply propext
-  exact (forall_congr' (fun q => by rw [eq q])).trans (grid_test h (Y:=fun x => U t x w) ((hc t w).2))
+      Tendsto (fun t => exp (θ*t)*P.real {w | ∀ x ∈ Icc 0 t, U t x w ≤ 0}) atTop (𝓝 C) := finite_continuous_of_grid_limit law (finite_reference_prefactor law)
 
-#print axioms finite_reference_continuous_prefactor
 end KiwiLean.R007.Gaussian
