@@ -23,13 +23,13 @@ private theorem shift_to_origin (R u v:ℝ)(c:Site):
   refine ⟨col,W,a,b,fun i j ne=>Disjoint.preimage _ (dis ne),fun i x hx=>color i (c+x) hx,?_⟩
   intro i
   obtain ⟨a,x,y,b,am,bm,sm,la,e,f,path⟩:=arms i
-  refine ⟨-c+a,-c+x,-c+y,-c+b,?_,?_,by rwa [move],by rwa [move],
+  refine ⟨-c+a,-c+x,-c+y,-c+b,?_,?_,(move a).le.trans sm,la.trans (move b).ge,
     (adjacent_add_left_iff _ _ _).mpr e,(adjacent_add_left_iff _ _ _).mpr f,?_⟩
   · change c+(-c+a)∈V i;simpa only [add_neg_cancel_left] using am
   · change c+(-c+b)∈V i;simpa only [add_neg_cancel_left] using bm
   apply path.add_left
   intro z hz
-  change c+(-c+z)∈V i ∧ _
+  change c+(-c+z)∈V i ∧ u<dist (scaledEquilateral R (-c+z)) (scaledEquilateral R 0) ∧ dist (scaledEquilateral R (-c+z)) (scaledEquilateral R 0)<v
   rw [add_neg_cancel_left,move]
   exact hz
 

@@ -77,7 +77,7 @@ theorem uniform_cyclic_comparison_from_origin (L:Bias→ℕ)(free:Bool)(admissib
        ∀ s:{s:Fin 6→Bool//polyWord s},(siteLaw p).real (cyclicArmEvent free c r t s.val) ≤
          K*(siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free c r t s.val) := by
   classical
-  letI : Fintype {s:Fin 6→Bool//polyWord s}:=Fintype.ofFinite _
+  let : Fintype {s:Fin 6→Bool//polyWord s}:=Fintype.ofFinite _
   choose K pos bound using comparison
   refine ⟨∑ s,K s,Finset.sum_nonneg (fun s _=>pos s),?_⟩
   intro p c r t good inner outer win s

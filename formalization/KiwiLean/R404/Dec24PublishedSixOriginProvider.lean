@@ -22,10 +22,10 @@ theorem PublishedNolin.of_origin_words {ε q g η:ℝ} {free:Bool}
     (P:PublishedStrips ε q g η) (W:PublishedSixWordsAtOrigin ε free) :
     ∃ K:ℝ,PublishedNolin ε K q g η := by
   classical
-  letI : Fintype WordSet:=Fintype.ofFinite _
+  let : Fintype WordSet:=Fintype.ofFinite _
   let word:Fin 6→Bool:=fun i=>decide (i=0)
   have both:polyWord word:=⟨⟨0,by decide⟩,⟨1,by decide⟩⟩
-  letI : Nonempty WordSet:=⟨⟨word,both⟩⟩
+  let : Nonempty WordSet:=⟨⟨word,both⟩⟩
   choose v K vp kp hw using W
   let e:=Finset.univ.inf' (Finset.univ_nonempty: (Finset.univ:Finset WordSet).Nonempty) v
   have ep:0<e:=(Finset.lt_inf'_iff _ v).mpr fun i _=>vp i

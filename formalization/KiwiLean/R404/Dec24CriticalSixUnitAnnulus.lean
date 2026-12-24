@@ -10,7 +10,7 @@ open scoped ENNReal Topology
 private theorem round_radius (R:ℝ)(rp:0<R)(x:Site):dist (scaledEquilateral R x) (scaledEquilateral R 0) =
     R⁻¹*euclideanRadius x := by
   have h:equilateral 0=0:=norm_eq_zero.mp euclideanRadius_zero
-  simp [scaledEquilateral,h,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr rp),euclideanRadius]
+  simp [scaledEquilateral,h,norm_smul,Real.norm_eq_abs,abs_of_pos rp,euclideanRadius]
 private theorem divide_walk {d e:Site→ℝ}{u v:ℝ}{S:Set Site}(vp:0<v)(eq:∀ x,e x=d x/v)
     (w:CrossBand d u v S):CrossBand e (u/v) 1 S := by
   obtain ⟨a,x,y,b,am,bm,sm,la,l,r,path⟩:=w
@@ -32,7 +32,7 @@ theorem six_at_unit_disk {C β:ℝ}
   have map:Tendsto (fun R:ℝ=>v*R) atTop atTop := tendsto_id.const_mul_atTop vp
   filter_upwards [map.eventually (unit (u/v) (div_pos up vp) ((div_lt_one vp).mpr lt)),eventually_gt_atTop (0:ℝ)] with R est rp
   apply le_trans _ est
-  apply measureReal_mono
+  refine measureReal_mono ?_ (measure_ne_top _ _)
   rintro ω ⟨colors,V,ct,cf,dis,col,arms⟩
   refine ⟨colors,V,ct,cf,dis,col,fun i=>divide_walk vp (fun x=>?_) (arms i)⟩
   rw [round_radius _ (mul_pos vp rp),round_radius _ rp]
