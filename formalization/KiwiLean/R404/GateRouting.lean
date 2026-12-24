@@ -19,7 +19,7 @@ structure Seed (R m h : ℕ) (b : Bool) (u : Fin 4 → Site) (ω : Config) where
   apart : ∀ i j, i ≠ j → ∀ x ∈ A.region i, R ≤ latticeDist 0 x + m →
       ∀ y ∈ A.region j, 2*m < latticeDist x y
   land : ∀ i, ∃ z ∈ boxAround (u i) h, latticeDist 0 z = R ∧
-    Walk (A.region i) (neighbor (A.direction i)) z
+    Walk (A.region i ∩ insert z (boxAround 0 (R-1))) (neighbor (A.direction i)) z
 
 def seed (R m h : ℕ) (b : Bool) (u : Fin 4 → Site) : Set Config :=
   {ω | Nonempty (Seed R m h b u ω)}
@@ -70,7 +70,7 @@ theorem Seed.protected (S : Seed R m h b u ω) (P : Routing W R m h N b u)
   have eq : P.slot s t = i := by
     by_contra ne
     obtain ⟨x,hx,edge,path⟩ := S.land (P.slot s t)
-    have sep := S.apart _ _ ne x path.target_mem (by omega) z hz
+    have sep := S.apart _ _ ne x path.target_mem.1 (by omega) z hz
     have le := P.localize s t z inTube (S.inside i hz)
     have d := latticeDist_triangle x (u (P.slot s t)) z
     rw [latticeDist_comm x (u (P.slot s t))] at d
@@ -132,7 +132,7 @@ theorem Seed.through (S : Seed R m h b u ω) (P : Routing W R m h N b u)
     have all (i : Fin 6) : latticeDist 0 (neighbor i) = 1 := by fin_cases i <;> rfl
     exact (all _).le
   obtain ⟨z,hz,path⟩ := linked_transfer hp (P.space s t)
-    (fun h => disjoint_left.mp (P.away s t) near h) (P.way s t) hx (w.mono allowed) ok
+    (fun h => disjoint_left.mp (P.away s t) near h) (P.way s t) hx (w.mono (inter_subset_left.trans allowed)) ok
   exact reaches_spoke rp (neighbor_adjacent _) (P.finish s t z hz) path
 
 theorem Seed.cross_of_linked (S : Seed R m h b u ω) (P : Routing W R m h N b u)

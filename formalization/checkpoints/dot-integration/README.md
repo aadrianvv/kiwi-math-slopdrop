@@ -44,6 +44,12 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 * **34.** [RationalChains](../../KiwiLean/P26a/RationalChains.lean) transfers cochain exactness from mod two to characteristic zero. [StarExact](../../KiwiLean/P26a/StarExact.lean) proves the homogeneous cochain step for the stars of faces.
 * **41.** [NearInterpolation](../../KiwiLean/R411/NearInterpolation.lean) proves the first bound of (9) together with both options in (10), assuming the local expansion and monotonicity of the weighted remainders. [CentralTheorem](../../KiwiLean/R411/CentralTheorem.lean) proves (11) from the node equation and pointwise interpolation. [StationaryComparison](../../KiwiLean/R411/StationaryComparison.lean) excludes a stationary competitor under these hypotheses for k ≥ 38 and n−k ≥ 26 when n ≥ 256 or both orders are at least 50. The endpoint test is chosen before the nodes and competitor.
 
+### Critical gates, regularity and nodal interpolation
+
+* **7.** [GateCriticalLower](../../KiwiLean/R404/GateCriticalLower.lean) proves the critical lower bound for four prescribed gates using the critical disk inputs. The first rim contacts alternate. Separated contacts can be routed to the required sides. Extending the estimate to the full range before the first failed square still requires a comparison.
+* **34.** [Regularity](../../KiwiLean/P26a/Regularity.lean) proves regularity by eliminating an apex and applying the star complex argument to links. The rigidity conclusion now requires lower socle vanishing and the Karu–Xiao input. [FacetMonomial](../../KiwiLean/P26a/FacetMonomial.lean) proves spanning and nonvanishing for the top class.
+* **41.** [StationaryNodal](../../KiwiLean/R411/StationaryNodal.lean) uses the explicit Chebyshev grid and [nodal interpolation](../../KiwiLean/R411/NodalInterpolation.lean) to obtain the stationary comparison in the stated range. The nodal bound for arbitrary admissible competitors is still required.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
