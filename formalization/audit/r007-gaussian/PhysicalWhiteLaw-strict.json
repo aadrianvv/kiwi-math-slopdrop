@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.PhysicalWhiteLaw",
+  "scope": "Exact multitime equality of the physical weighted white-noise cutoff and the logarithmic finite cusp field under arbitrary signed observation tests.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalWhiteLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalLogIsometry": "fa8887d7b92b21967b04a153448b42d1ab6d6f8e26d7ae756b7d060bbcb825ad",
+    "KiwiLean.P4a.IsonormalLaw": "635ce62ed61a10c8bba342516edde6aa89cf3ffce4cf2f24ee6430f1bd350f48",
+    "KiwiLean.R007.JointGramLaw": "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+  },
+  "source_sha256": "e8a1945c9c6fc26728e4c13ff731d1248b1aebb9ee4950cf630ed4c6fa5b253b",
+  "object_sha256": "c2f167e2ee21acdb5f4da313f6d2d864de09499b864e56e1306f65bd05aeaaf2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalWhiteLaw\te8a1945c9c6fc26728e4c13ff731d1248b1aebb9ee4950cf630ed4c6fa5b253b\tc2f167e2ee21acdb5f4da313f6d2d864de09499b864e56e1306f65bd05aeaaf2\t3.628",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_white_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
