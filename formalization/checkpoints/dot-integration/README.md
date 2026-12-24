@@ -342,6 +342,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [MixBridge](../../KiwiLean/R404/MixBridge.lean) bounds the joint mass of inner and outer tests from below after accounting for the loss at the two cuts. The gluing cost is uniform at large scales. Convergence of the critical tests remains open.
 * **12.** [LogCellTilt](../../KiwiLean/R007/LogCellTilt.lean) controls a moving threshold by a Gaussian shift of uniformly bounded cost. [LogCellRate](../../KiwiLean/R007/LogCellRate.lean) identifies the zero-threshold interval law with stationary persistence and bounds the shifted tests at every smaller positive exponential rate.
 
+### Brownian endpoint recovery
+
+* **25.** [UniformEndpoint](../../KiwiLean/S0005/UniformEndpoint.lean) recovers the endpoint and its direction by Borel maps of angular occupation alone. [ConeDecoder](../../KiwiLean/S0005/ConeDecoder.lean) exploits terminal pieces lying inside a wedge, together with the almost sure absence of a return to the wedge vertex within it. This removes the last cut-point hypothesis. See the [complete scope](../../S0005-SCOPE.md).
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

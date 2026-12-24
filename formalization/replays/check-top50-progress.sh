@@ -251,6 +251,7 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{CutDrift,CutVisit,CutAnnulus,CutBlocks,CutDip,CutBounds,CutSeparation,CutPlan,CutLayer})
       modules+=(KiwiLean.S0005.{CutFuture,CutGerm,CutPile,CutPairs,CutLattice,CutCounting,CutUnion,CutHarmonic,CutWatch,CutFrequent,CutLimsup,CutTrial})
       modules+=(KiwiLean.S0005.{CutClock,CutAttempts,CutCompact,CutRadial,CutRecurrence,CutLocal,CutLaunch,CutInitial,CutTracks,CutAvoid,CutPrefix,CutCanonical,CutLocalProof,CutTerminal})
+      modules+=(KiwiLean.S0005.{CutWedge,ConeRecords,ConeNull,CutRecordTest,ConePair,ConePaths,ConeSeparate,CutRecordPulse,CutRecord,ConeForced,ConeTail,ConeLocal,ConeInitial,ConeDecoder,UniformEndpoint})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

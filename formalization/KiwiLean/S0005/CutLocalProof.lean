@@ -13,7 +13,7 @@ variable {Ω : Type*} {W : ℝ → Ω → ℂ}
 
 variable {p : ℝ → ℂ} {a K : ℝ}
 
-private theorem first_arc (hp : Continuous p) (hz : p 0 = 0)
+theorem first_arc (hp : Continuous p) (hz : p 0 = 0)
     (h : p ∈ block 0 (3/4) (tube 0 0 K)) {t : ℝ} (ht : t ∈ Icc (0:ℝ) (3/4)) :
     ‖p t‖ ≤ 2*K := by
   obtain ⟨s,hs,e⟩ := piece_value p (by norm_num) ht
@@ -45,7 +45,7 @@ private theorem final_arc (hp : Continuous p) (ha : 0 ≤ a)
   rw [min_eq_left (by positivity)] at k
   linarith
 
-private theorem terminal_bounds (hp : Continuous p) (hz : p 0 = 0) (hK : 0 ≤ K) (e : a = 2*K+2)
+theorem terminal_bounds (hp : Continuous p) (hz : p 0 = 0) (hK : 0 ≤ K) (e : a = 2*K+2)
     (first : p ∈ block 0 (3/4) (tube 0 0 K))
     (last : p ∈ block (3/4) 1 (tube (6*a) 0 (1/10))) :
     2*a ≤ ‖p 1‖ ∧ ‖p 1‖ ≤ 4*a := by
@@ -59,7 +59,7 @@ private theorem terminal_bounds (hp : Continuous p) (hz : p 0 = 0) (hK : 0 ≤ K
   rw [Complex.norm_real,Real.norm_of_nonneg (by positivity),abs_le] at f
   constructor <;> linarith
 
-private theorem preserves {P : Plan} {t : ℝ} (hp : Continuous p) (ht : t ∈ central)
+theorem preserves {P : Plan} {t : ℝ} (hp : Continuous p) (ht : t ∈ central)
     (h : ∀ n : ℕ, p ∈ P.trial coord t n) (ha : 0 ≤ a)
     (last : p ∈ block (3/4) 1 (tube (6*a) 0 (1/10))) :
     ∀ u ∈ Icc 0 t, ∀ v ∈ Icc t 1, p u = p v → u = t ∧ v = t := by

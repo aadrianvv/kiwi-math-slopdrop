@@ -31,8 +31,8 @@ theorem imagePath_cont : Continuous imagePath := by
 
 def Good (w : PathSpace) : Prop := w 0 = 0 ∧ SimpleCuts w ∧ TailCuts w
 
-theorem inverse {K : ℕ → Set PathSpace} (c : ∀ i, IsCompact (K i))
-    (ok : ∀ w ∈ ⋃ i, K i, Good w) :
+theorem inverse_on {K : ℕ → Set PathSpace} (c : ∀ i, IsCompact (K i))
+    (agree : ∀ w ∈ ⋃ i, K i, ∀ v ∈ ⋃ i, K i, range w = range v → v 1 = w 1) :
     ∃ D : Trace → ℂ, @Measurable _ _ (borel Trace) _ D ∧
       ∀ w ∈ ⋃ i, K i, D (imagePath w) = w 1 := by
   classical
@@ -41,9 +41,7 @@ theorem inverse {K : ℕ → Set PathSpace} (c : ∀ i, IsCompact (K i))
   have inv (w : PathSpace) (hw : w ∈ S) : D (imagePath w) = w 1 := by
     have e : ∃ v ∈ S, imagePath v = imagePath w := ⟨w,hw,rfl⟩
     rw [show D (imagePath w) = e.choose 1 from dite_eq_left e]
-    obtain ⟨a,_,b⟩ := ok w hw
-    obtain ⟨f,s,_⟩ := ok _ e.choose_spec.1
-    exact endpoint_unique b s (a.trans f.symm)
+    exact agree w hw _ e.choose_spec.1
       (congrArg (fun T : Trace => (T : Set ℂ)) e.choose_spec.2.symm)
   refine ⟨D,?_,inv⟩
   let : MeasurableSpace Trace := borel Trace
@@ -76,6 +74,16 @@ theorem inverse {K : ℕ → Set PathSpace} (c : ∀ i, IsCompact (K i))
   rw [eq]
   exact (m _ (cl.preimage (show Continuous (fun w : PathSpace => w 1) by fun_prop))).union
     (ms.compl.inter (measurable_const cl.measurableSet))
+
+theorem inverse {K : ℕ → Set PathSpace} (c : ∀ i, IsCompact (K i))
+    (ok : ∀ w ∈ ⋃ i, K i, Good w) :
+    ∃ D : Trace → ℂ, @Measurable _ _ (borel Trace) _ D ∧
+      ∀ w ∈ ⋃ i, K i, D (imagePath w) = w 1 := by
+  apply inverse_on c
+  intro w hw v hv eq
+  obtain ⟨a,_,b⟩ := ok w hw
+  obtain ⟨f,s,_⟩ := ok v hv
+  exact endpoint_unique b s (a.trans f.symm) eq
 
 #print axioms inverse
 end KiwiLean.S0005.Ends

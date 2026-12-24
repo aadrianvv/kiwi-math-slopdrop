@@ -27,20 +27,43 @@ probability space in a given universe.
   of the [scalar companion](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/pemantle-peres-pitman-yor-scalar-angular-occupation.md)
   in the plane with the first axis fixed.
 
-The row remains **partial** because the endpoint conclusion still depends
-on one of the two Brownian cut-point facts used in
-[§5 of the original paper](https://arxiv.org/pdf/math/0404097#page=16).
-[CutTerminal](KiwiLean/S0005/CutTerminal.lean) proves that cut times
-approach one almost surely. The remaining hypothesis is that each cut
-point has a unique visit almost surely.
+## Endpoint recovery
 
-[TraceEnds](KiwiLean/S0005/TraceEnds.lean) proves that paths with simple
-cuts and arbitrarily small terminal pieces separated by cuts agree on the
-endpoint when their traces and starting points agree.
-[EndCompact](KiwiLean/S0005/EndCompact.lean) constructs a Borel map on
-traces by restricting the path law to compact sets.
-[EndReduction](KiwiLean/S0005/EndReduction.lean) composes this map with
-the recovered trace. No claim concerns chronological order.
+[UniformEndpoint](KiwiLean/S0005/UniformEndpoint.lean) proves
+`uniform_endpoint` and `uniform_terminal_direction`. Borel maps of the
+angular law recover the terminal point and its unit direction almost
+surely. The proof uses the trace and the starting point. It makes no
+claim about recovering chronological order.
+
+Here is why the trace pins down the endpoint. Almost surely the path has
+arbitrarily small terminal pieces that meet the rest of the trace at a
+single point z. Each piece lies in a fixed-width wedge with vertex z.
+A path with the same trace and starting point must enter each piece. If
+it ended outside one of them, a portion of the path would have to go
+from z back to z inside the wedge. The proof excludes all such returns
+simultaneously on a set of full measure.
+
+1. [ConeInitial](KiwiLean/S0005/ConeInitial.lean) strengthens the cut
+   construction below by controlling the incoming path in a wedge.
+   [ConeTail](KiwiLean/S0005/ConeTail.lean) reverses time to produce
+   the small terminal pieces.
+2. [CutRecord](KiwiLean/S0005/CutRecord.lean) proves that a prescribed
+   negative horizontal level has probability zero of being reached with
+   the entire preceding path inside a wedge based at the hit. By Fubini,
+   the set of such record levels has length zero almost surely.
+3. Split a proposed return at two interior rational times. Looking
+   backward and forward from this gap would give a record on each
+   side. The [vertical coordinates](KiwiLean/S0005/ConeRecords.lean)
+   of records depend Lipschitz continuously on their horizontal levels.
+   Thus the [possible differences](KiwiLean/S0005/ConeNull.lean) form
+   a planar null set. The independent Gaussian increment across the gap
+   almost surely misses this set. [ConeSeparate](KiwiLean/S0005/ConeSeparate.lean)
+   takes a countable union over gaps.
+4. [ConeForced](KiwiLean/S0005/ConeForced.lean) proves endpoint uniqueness.
+   [ConeDecoder](KiwiLean/S0005/ConeDecoder.lean) uses a countable family
+   of compact sets of good paths to obtain a Borel map of the trace.
+   Uniqueness of the Brownian law on continuous paths then makes the
+   decoder independent of the underlying probability space.
 
 ## Cut times
 
@@ -114,5 +137,5 @@ From the repository root, with the pinned Lean and Mathlib versions, run
 bash formalization/replays/check-top50-progress.sh S0005
 ```
 
-The ranked and scalar theorems report only `propext`, `Classical.choice`
+The occupation, trace, endpoint and scalar theorems report only `propext`, `Classical.choice`
 and `Quot.sound`.
