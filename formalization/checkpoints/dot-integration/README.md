@@ -245,6 +245,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **48.** [LocalCopy](../../KiwiLean/P25b/LocalCopy.lean) cuts the number of branches before a gate while preserving the labelled diagram up to a common group action. [LabelledAge](../../KiwiLean/P25b/LabelledAge.lean) reduces the ranked statement to finding uniformly capped pictures.
 * **7.** [PivotalSquareHex](../../KiwiLean/R404/PivotalSquareHex.lean) and [PivotalOpposition](../../KiwiLean/R404/PivotalOpposition.lean) establish the finite crossing and duality steps for the pivotal event.
 
+### Small Karlin dimensions and the disk lower bound
+
+* **41.** [KarlinSixteen](../../KiwiLean/R411/KarlinSixteen.lean) proves both endpoint conclusions for every dimension through sixteen, every admissible order and every cap. This leaves 4,482 pairs for the unrestricted cap statement.
+* **7.** [PivotalDiskLower](../../KiwiLean/R404/PivotalDiskLower.lean) transfers the marked estimate to the actual disk four-arm weight. Given domain charts, the weight times R to the power 5/4 is eventually bounded below by a positive constant.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

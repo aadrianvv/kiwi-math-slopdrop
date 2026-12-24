@@ -1,14 +1,15 @@
-# R411 · Karlin’s endpoint conjecture for large n
+# R411 · Karlin’s endpoint conjecture in small and large dimensions
 
-[KarlinTerminal](KiwiLean/R411/KarlinTerminal.lean) combines the following cases of the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
+[KarlinTerminal](KiwiLean/R411/KarlinTerminal.lean) and [KarlinSixteen](KiwiLean/R411/KarlinSixteen.lean) combine the following cases of the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
 for real functions and every finite cap τ ≥ 0.
 
+* [All orders](KiwiLean/R411/KarlinSixteen.lean) for 2 ≤ n ≤ 16 and 1 ≤ k < n.
 * [All orders](KiwiLean/R411/KarlinHundred.lean) for n ≥ 100 and 1 ≤ k < n.
 * [The order k = n−1](KiwiLean/R411/KarlinPenultimateAll.lean) for every n ≥ 2.
 * [The order k = n−2](KiwiLean/R411/KarlinSecondLastAll.lean) for every n ≥ 3.
 * [The order k = n−3](KiwiLean/R411/KarlinThirdAll.lean) for every n ≥ 4.
 
-All four theorems prove that the supremum at 1 is the greatest of the
+These theorems prove that the supremum at 1 is the greatest of the
 pointwise suprema on [−1, 1] and that the value at −1 is the same.
 
 For k = n−1 the [shifted Taylor splice](KiwiLean/R411/ShiftedSplice.lean)
@@ -88,9 +89,16 @@ through 16 [ThirdSmallData](KiwiLean/R411/ThirdSmallData.lean) checks a
 second set of comparisons, with a [quartic argument](KiwiLean/R411/QuarticComparison.lean)
 at n = 4.
 
-For 2 ≤ n < 256 the combined results cover 27,825 of 32,385 pairs
-(n,k) for every nonnegative cap. The 4,560 remaining pairs have
-5 ≤ n < 100 and 1 ≤ k ≤ n−4.
+[Stationary comparison](KiwiLean/R411/RationalStationary.lean) and the
+[interval certificate](KiwiLean/R411/WindowSound.lean) bound interior
+maxima by rational Chebyshev comparisons on overlapping intervals.
+[WindowComparison](KiwiLean/R411/WindowComparison.lean) handles both
+cap ranges. The [small cases](KiwiLean/R411/TinyTest.lean) and
+[orders through sixteen](KiwiLean/R411/WindowData.lean) supply the data.
+
+For 2 ≤ n < 256 the combined results cover 27,903 of 32,385 pairs
+(n,k) for every nonnegative cap. The 4,482 remaining pairs have
+17 ≤ n < 100 and 1 ≤ k ≤ n−4.
 The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -101,11 +109,11 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinTerminal
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinTerminal.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinTerminal KiwiLean.R411.KarlinThirdAll KiwiLean.R411.KarlinHundred
+lake build KiwiLean.R411.KarlinSixteen
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinSixteen.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinSixteen KiwiLean.R411.KarlinTerminal KiwiLean.R411.KarlinThirdAll KiwiLean.R411.KarlinHundred
 ```
 
-All four theorems report only `propext`, `Classical.choice` and `Quot.sound`.
+These theorems report only `propext`, `Classical.choice` and `Quot.sound`.
 The [progress replay](replays/check-top50-progress.sh) accepts `R411` for
 a wider check of the Karlin development.

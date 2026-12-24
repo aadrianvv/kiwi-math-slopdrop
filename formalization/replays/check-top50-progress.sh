@@ -61,6 +61,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PivotalAnchor,PivotalAxis,PivotalChannel,PivotalLanding,PivotalLeg,PivotalLinear,PivotalTrace,PivotalTwins})
       modules+=(KiwiLean.R404.{PivotalPin,PivotalWindow,PivotalCollision,PivotalScales,PivotalSeed,PivotalComparisonWindow})
       modules+=(KiwiLean.R404.{PivotalSquare,PivotalSquareHex,PivotalBoundary,PivotalDuality,PivotalOpposition})
+      modules+=(KiwiLean.R404.{PivotalRegular,PivotalPassage,PivotalCorePrice,PivotalDiskLower})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -119,6 +120,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{SecondHalf,SecondLimit,KarlinSecondLastAll})
       modules+=(KiwiLean.R411.{ThirdData,ThirdNumeric,ThirdNear,ThirdCenters,ThirdOuter,KarlinThird})
       modules+=(KiwiLean.R411.{RootSamples,ThirdPerturbation,ThirdSmallData,ThirdSmallTest,ThirdSmallHigh,QuarticComparison,KarlinThirdAll,KarlinTerminal})
+      modules+=(KiwiLean.R411.{PhaseSamples,RationalJets,RationalStationary,RationalWindows,WindowData,WindowSound,WindowComparison,TinyTest,KarlinSixteen})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
