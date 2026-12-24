@@ -5,21 +5,21 @@ namespace KiwiLean.R404.Triangular.Switch
 open Set Function VertexMenger
 open Wire
 
-theorem read_tracks {D : Set Site} (x : Fin 4 → Site)
-    (pack : Packs 4 trackLink (trackEnds D start) (trackEnds D x)) :
-    ∃ (V : Fin 4 → Set Site) (a b : Equiv.Perm (Fin 4)),
+theorem read_tracks {D : Set Site} {N : ℕ} (start x : Fin N → Site)
+    (pack : Packs N trackLink (trackEnds D start) (trackEnds D x)) :
+    ∃ (V : Fin N → Set Site) (a b : Equiv.Perm (Fin N)),
       Pairwise (fun i j => Disjoint (V i) (V j)) ∧ (∀ i, V i ⊆ D) ∧
         ∀ i, Walk (V i) (start (a i)) (x (b i)) := by
   obtain ⟨P,dis⟩ := pack
-  let V (i : Fin 4) : Set Site := Subtype.val '' (P i).used
+  let V (i : Fin N) : Set Site := Subtype.val '' (P i).used
   have vd : Pairwise (fun i j => Disjoint (V i) (V j)) := by
     intro i j ne
     apply Set.disjoint_left.mpr
     rintro _ ⟨p,hp,rfl⟩ ⟨q,hq,e⟩
     exact Set.disjoint_left.mp (dis ne) hp ((Subtype.ext e : q = p) ▸ hq)
-  have mem (i : Fin 4) (l : ℕ) (h : l ≤ (P i).len) : ((P i).site l).val ∈ V i :=
+  have mem (i : Fin N) (l : ℕ) (h : l ≤ (P i).len) : ((P i).site l).val ∈ V i :=
     ⟨_,⟨l,h,rfl⟩,rfl⟩
-  have path (i : Fin 4) (l : ℕ) (h : l ≤ (P i).len) :
+  have path (i : Fin N) (l : ℕ) (h : l ≤ (P i).len) :
       Walk (V i) ((P i).site 0).val ((P i).site l).val := by
     induction l with
     | zero => exact Walk.refl (mem i 0 h)
@@ -30,7 +30,7 @@ theorem read_tracks {D : Set Site} (x : Fin 4 → Site)
       · exact prev.tail e (mem _ _ h)
   choose a ha using fun i => show ∃ j, start j = ((P i).site 0).val from (P i).first
   choose b hb using fun i => show ∃ j, x j = ((P i).site (P i).len).val from (P i).last
-  have perm (f : Fin 4 → Fin 4) (y : Fin 4 → Site) (hit : ∀ i, y (f i) ∈ V i) :
+  have perm (f : Fin N → Fin N) (y : Fin N → Site) (hit : ∀ i, y (f i) ∈ V i) :
       Bijective f := by
     apply (Fintype.bijective_iff_injective_and_card f).mpr
     refine ⟨?_,rfl⟩
@@ -52,7 +52,7 @@ theorem init_wires (x : Fin 4 → Site) (inj : Function.Injective x) (radius : �
       (∀ i, V i ⊆ {q | 0 < hexRad q ∧ hexRad q ≤ 12 ∧
         (hexRad q = 1 → q = Clock.neighbor (Fin.castLE (by decide : 4 ≤ 6) i))}) ∧
       ∀ i, Walk (V i) (Clock.neighbor (Fin.castLE (by decide : 4 ≤ 6) i)) (x (σ i)) := by
-  obtain ⟨V,a,b,dis,sub,path⟩ := read_tracks x (four_tracks x inj radius)
+  obtain ⟨V,a,b,dis,sub,path⟩ := read_tracks start x (four_tracks x inj radius)
   have w (i : Fin 4) : Walk (V (a.symm i)) (start i) (x (b (a.symm i))) := by
     simpa only [Equiv.apply_symm_apply] using path (a.symm i)
   refine ⟨a.symm.trans b,fun i => V (a.symm i),fun _ _ h => dis (a.symm.injective.ne h),?_,w⟩

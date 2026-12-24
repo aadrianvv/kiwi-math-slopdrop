@@ -1,7 +1,7 @@
 import KiwiLean.R404.SquareCut
 import KiwiLean.R404.TriangularMacroCompactTests
 
-/-! Disjoint connections to all possible exits on four separated patches.
+/-! Disjoint connections to all possible exits on separated patches.
 The contacts can be selected after the inner connections have been fixed. -/
 
 namespace KiwiLean.R404.Triangular.Switch
@@ -52,27 +52,28 @@ theorem rim_neighbor (pos : 1 ≤ h) {z : Site}
 
 end Square.Face
 
-theorem patch_wires {R h : ℕ} (a : Fin 4 → Site) (pos : 1 ≤ h)
+theorem patch_wires_general {R h N : ℕ} (hn : N ≤ 6) (a : Fin N → Site) (pos : 1 ≤ h)
     (radius : ∀ i, latticeDist 0 (a i) = R)
     (sep : Pairwise fun i j => 100*h < latticeDist (a i) (a j))
     (margin : ∀ i, min (a i).1.natAbs (a i).2.natAbs + 100*h < R) :
-    ∃ (σ : Equiv.Perm (Fin 4)) (V : Fin 4 → Set Site),
+    ∃ (σ : Equiv.Perm (Fin N)) (V : Fin N → Set Site),
       Pairwise (fun i j => Disjoint (V i) (V j)) ∧
       (∀ i, V i ⊆ {q | 0 < hexRad q ∧ latticeDist 0 q < R ∧
-        (hexRad q = 1 → q = Clock.neighbor (Fin.castLE (by decide : 4 ≤ 6) i))}) ∧
-      (∀ i q, q ∈ V i → Walk (V i) (Clock.neighbor (Fin.castLE (by decide : 4 ≤ 6) i)) q) ∧
+        (hexRad q = 1 → q = Clock.neighbor (Fin.castLE hn i))}) ∧
+      (∀ i q, q ∈ V i → Walk (V i) (Clock.neighbor (Fin.castLE hn i)) q) ∧
       ∀ i z, z ∈ boxAround (a (σ i)) h → latticeDist 0 z = R → ∃ t ∈ V i, adjacent t z := by
   choose b eq using fun i => Face.represent (radius i) (margin i)
   have gaps : Pairwise fun i j => 100*h < latticeDist (b i).center (b j).center := by
     intro i j ne
+    have size := margin i
     rw [eq,eq]
     exact sep ne
-  obtain ⟨σ,W,dis,sub,path⟩ := square_tracks b pos gaps
-  let U (i : Fin 4) := W i ∪ (b (σ i)).rim
-  let V (i : Fin 4) := U i ∩ {q | Walk (U i) (start i) q}
-  have size := margin 0
+  obtain ⟨σ,W,dis,sub,path⟩ := square_tracks hn b pos gaps
+  let U (i : Fin N) := W i ∪ (b (σ i)).rim
+  let V (i : Fin N) := U i ∩ {q | Walk (U i) (entry hn i) q}
   have off : Pairwise (fun i j => Disjoint (U i) (U j)) := by
     intro i j ne
+    have size := margin i
     apply Set.disjoint_left.mpr
     intro z hi hj
     rcases hi with hi|hi <;> rcases hj with hj|hj
@@ -90,6 +91,7 @@ theorem patch_wires {R h : ℕ} (a : Fin 4 → Site) (pos : 1 ≤ h)
   refine ⟨σ,V,fun _ _ ne => (off ne).mono inter_subset_left inter_subset_left,?_,
     fun i q hq => Walk.restrict_if_reachable hq.2 (fun _ hw => hw),?_⟩
   · intro i q hq
+    have size := margin i
     rcases hq.1 with hq|hq
     · obtain ⟨p,r,s⟩ := sub _ hq
       refine ⟨p,by omega,fun he => ?_⟩
@@ -106,6 +108,18 @@ theorem patch_wires {R h : ℕ} (a : Fin 4 → Site) (pos : 1 ≤ h)
     obtain ⟨t,mt,walk,adj⟩ := (b _).rim_neighbor pos near rad
     refine ⟨t,⟨Or.inr mt,(Walk.mono subset_union_left (path i)).trans (Walk.mono ?_ walk)⟩,adj⟩
     exact insert_subset (Or.inl (path i).target_mem) subset_union_right
+
+theorem patch_wires {R h : ℕ} (a : Fin 4 → Site) (pos : 1 ≤ h)
+    (radius : ∀ i, latticeDist 0 (a i) = R)
+    (sep : Pairwise fun i j => 100*h < latticeDist (a i) (a j))
+    (margin : ∀ i, min (a i).1.natAbs (a i).2.natAbs + 100*h < R) :
+    ∃ (σ : Equiv.Perm (Fin 4)) (V : Fin 4 → Set Site),
+      Pairwise (fun i j => Disjoint (V i) (V j)) ∧
+      (∀ i, V i ⊆ {q | 0 < hexRad q ∧ latticeDist 0 q < R ∧
+        (hexRad q = 1 → q = Clock.neighbor (Fin.castLE (by decide : 4 ≤ 6) i))}) ∧
+      (∀ i q, q ∈ V i → Walk (V i) (Clock.neighbor (Fin.castLE (by decide : 4 ≤ 6) i)) q) ∧
+      ∀ i z, z ∈ boxAround (a (σ i)) h → latticeDist 0 z = R → ∃ t ∈ V i, adjacent t z :=
+  patch_wires_general (by decide) a pos radius sep margin
 
 #print axioms patch_wires
 end KiwiLean.R404.Triangular.Switch

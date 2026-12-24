@@ -29,10 +29,11 @@ theorem uncut_walk (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, hex
   let m := 5+k.val
   have hm : 5 ≤ m := by unfold m; omega
   have hr : m ≤ 12 := by unfold m; omega
-  obtain ⟨i,left⟩ := uncut Z small _ (spoke_disjoint m)
+  obtain ⟨i,left⟩ := uncut Z small (fun i => spoke m (ray i))
+    (fun _ _ ne => spoke_disjoint m (fun e => ne (Fin.ext (congrArg (@Fin.val 6) e))))
   obtain ⟨V,z,dis,zone,hz,w⟩ := fan hm hr x inj radius
   obtain ⟨j,right⟩ := uncut Z small V dis
-  have sc : spoke m i ⊆ disk \ (Z : Set Site) := by
+  have sc : spoke m (ray i) ⊆ disk \ (Z : Set Site) := by
     intro q h
     refine ⟨?_,left q h⟩
     obtain ⟨t,ht,le,rfl⟩ := h
@@ -50,18 +51,18 @@ theorem uncut_walk (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, hex
     have low := (zone j h).1
     exact ⟨⟨by omega,(zone j h).2,fun _ => by omega⟩,right q h⟩
   have mid := walk_ring (r := m) (by omega) (side_rad (ray i) (Nat.zero_le m)) (hz j)
-  exact ⟨i,j,(Walk.mono sc (walk_spoke (by omega) i)).trans
+  exact ⟨i,j,(Walk.mono sc (walk_spoke (by omega) (ray i))).trans
     ((Walk.mono rc mid).trans (Walk.mono vc (w j)))⟩
 
 section
 variable {D : Set Site}
 
 def trackLink (u v : ↥D) := adjacent u.val v.val
-def trackEnds (D : Set Site) (x : Fin 4 → Site) : Set ↥D := {q | q.val ∈ Set.range x}
+def trackEnds {N : ℕ} (D : Set Site) (x : Fin N → Site) : Set ↥D := {q | q.val ∈ Set.range x}
 
-theorem tracks_of_uncut (x : Fin 4 → Site) (fin : D.Finite)
-    (survive : ∀ Z : Finset Site, Z.card < 4 → ∃ i j, Walk (D \ (Z : Set Site)) (start i) (x j)) :
-    Packs 4 trackLink (trackEnds D start) (trackEnds D x) := by
+theorem tracks_of_uncut {N : ℕ} (start x : Fin N → Site) (fin : D.Finite)
+    (survive : ∀ Z : Finset Site, Z.card < N → ∃ i j, Walk (D \ (Z : Set Site)) (start i) (x j)) :
+    Packs N trackLink (trackEnds D start) (trackEnds D x) := by
   classical
   let : Fintype ↥D := fin.fintype
   apply packs_of_survives
@@ -91,10 +92,10 @@ theorem tracks_of_uncut (x : Fin 4 → Site) (fin : D.Finite)
 end
 
 abbrev link (u v : ↥disk) := trackLink u v
-abbrev ends := trackEnds disk
+abbrev ends : (Fin 4 → Site) → Set ↥disk := trackEnds disk
 
 theorem four_tracks (x : Fin 4 → Site) (inj : Injective x) (radius : ∀ i, hexRad (x i) = 12) :
     Packs 4 link (ends start) (ends x) := by
-  exact tracks_of_uncut x disk_finite (uncut_walk x inj radius)
+  exact tracks_of_uncut start x disk_finite (uncut_walk x inj radius)
 
 end KiwiLean.R404.Triangular.Switch.Wire

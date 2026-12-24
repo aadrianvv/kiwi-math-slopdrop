@@ -2,9 +2,9 @@ import KiwiLean.R404.HexWires
 import KiwiLean.R404.TriangularGridOrient
 import KiwiLean.R404.TriangularContourBoxes
 
-/-! A square with four well-separated contacts. A cut of size at most three
+/-! A square with up to six well-separated contacts. A cut of size below the number of contacts
 misses a whole contact neighbourhood. A clear row and column then reach
-one of four complete hexagonal rings while staying away from the origin. -/
+one of six complete hexagonal rings while staying away from the origin. -/
 
 namespace KiwiLean.R404.Triangular.Switch.Square
 open Set Wire
@@ -54,16 +54,20 @@ theorem near_pin : a.pin ∈ boxAround a.center 2 := by
 
 end Face
 
+variable {N : ℕ} (hn : N ≤ 6)
+
+def entry (i : Fin N) := Clock.neighbor (Fin.castLE hn i)
+
 def inner (R : ℕ) : Set Site :=
-  {q | 0 < hexRad q ∧ latticeDist 0 q ≤ R-2 ∧ (hexRad q = 1 → q ∈ Set.range start)}
+  {q | 0 < hexRad q ∧ latticeDist 0 q ≤ R-2 ∧ (hexRad q = 1 → q ∈ Set.range (entry hn))}
 
 theorem inside {R : ℕ} {q : Site} (p : 2 ≤ hexRad q) (e : latticeDist 0 q ≤ R-2) :
-    q ∈ inner R := ⟨by omega,e,by omega⟩
+    q ∈ inner hn R := ⟨by omega,e,by omega⟩
 
-theorem access {R h m : ℕ} (a : Face R h) (pos : 1 ≤ h) (lo : 12 ≤ m) (hi : m ≤ 15)
-    (Z : Finset Site) (small : Z.card < 4)
-    (clear : ∀ q ∈ boxAround a.center 4, q ∉ Z) :
-    ∃ q, hexRad q = m ∧ Walk (inner R \ (Z : Set Site)) q a.pin := by
+theorem access {R h m : ℕ} (a : Face R h) (pos : 1 ≤ h) (lo : 12 ≤ m) (hi : m ≤ 17)
+    (Z : Finset Site) (small : Z.card < N)
+    (clear : ∀ q ∈ boxAround a.center 6, q ∉ Z) :
+    ∃ q, hexRad q = m ∧ Walk (inner hn R \ (Z : Set Site)) q a.pin := by
   have margin := a.margin
   obtain ⟨i,row⟩ := uncut Z small (fun i =>
     {q | ∃ u, q = a.atPt u (a.y + i.val)}) (by
@@ -81,8 +85,8 @@ theorem access {R h m : ℕ} (a : Face R h) (pos : 1 ≤ h) (lo : 12 ≤ m) (hi 
       exact ne (Fin.ext (by have := congrArg Prod.fst g; simp only at this; omega)))
   let x : ℤ := 3 + j.val
   let y : ℤ := a.y + i.val
-  have hx : 3 ≤ x ∧ x ≤ 6 := by unfold x; omega
-  have hy : a.y ≤ y ∧ y ≤ a.y + 3 := by unfold y; omega
+  have hx : 3 ≤ x ∧ x ≤ 8 := by unfold x; omega
+  have hy : a.y ≤ y ∧ y ≤ a.y + 5 := by unfold y; omega
   have c := walk_integer_column (T := {x}) (a := x) (l := 2-(R:ℤ)) (u := R-2)
     (b := m-x) (d := y) rfl (by constructor <;> omega) (by constructor <;> omega)
   have r := walk_integer_row (T := {y}) (b := y) (l := x) (u := R-2) (a := x)
@@ -97,20 +101,20 @@ theorem access {R h m : ℕ} (a : Face R h) (pos : 1 ≤ h) (lo : 12 ≤ m) (hi 
     change 2-(R:ℤ) ≤ v ∧ v ≤ R-2 at hv
     subst u
     change a.atPt x v ∈ _
-    exact ⟨inside (by rw [Face.hex]; omega) (by rw [Face.rad]; omega),col _ ⟨v,rfl⟩⟩
+    exact ⟨inside hn (by rw [Face.hex]; omega) (by rw [Face.rad]; omega),col _ ⟨v,rfl⟩⟩
   · rintro ⟨u,v⟩ ⟨hu,hv⟩
     change v = y at hv
     change x ≤ u ∧ u ≤ (R:ℤ)-2 at hu
     subst v
     change a.atPt u y ∈ _
-    exact ⟨inside (by rw [Face.hex]; omega) (by rw [Face.rad]; omega),row _ ⟨u,rfl⟩⟩
+    exact ⟨inside hn (by rw [Face.hex]; omega) (by rw [Face.rad]; omega),row _ ⟨u,rfl⟩⟩
   · rintro ⟨u,v⟩ ⟨hu,hv⟩
     change u = (R:ℤ)-2 at hu
     change a.y ≤ v ∧ v ≤ y at hv
     subst u
     change a.atPt (R-2) v ∈ _
-    refine ⟨inside (by rw [Face.hex]; omega) (by rw [Face.rad]; omega),clear _ ?_⟩
-    change latticeDist a.center _ ≤ 4
+    refine ⟨inside hn (by rw [Face.hex]; omega) (by rw [Face.rad]; omega),clear _ ?_⟩
+    change latticeDist a.center _ ≤ 6
     rw [Face.center,Face.dist]
     omega
 

@@ -39,8 +39,8 @@ theorem walk_ring {r : ℕ} (hr : 0 < r) {q p : Site} (h : hexRad q = r) (g : he
 
 abbrev ray (i : Fin 4) := Fin.castLE (by decide : 4 ≤ 6) i
 
-def spoke (r : ℕ) (i : Fin 4) :=
-  {q | ∃ t : ℕ, 1 ≤ t ∧ t ≤ r ∧ side (ray i) t 0 = q}
+def spoke (r : ℕ) (i : Fin 6) :=
+  {q | ∃ t : ℕ, 1 ≤ t ∧ t ≤ r ∧ side i t 0 = q}
 
 theorem spoke_disjoint (r : ℕ) : Pairwise (fun i j => Disjoint (spoke r i) (spoke r j)) := by
   intro i j ne
@@ -51,8 +51,8 @@ theorem spoke_disjoint (r : ℕ) : Pairwise (fun i j => Disjoint (spoke r i) (sp
   subst s
   exact ne (Fin.ext (congrArg (@Fin.val 6) (side_inj ht ht e.symm).1))
 
-theorem walk_spoke {r : ℕ} (hr : 1 ≤ r) (i : Fin 4) :
-    Walk (spoke r i) (Clock.neighbor (ray i)) (side (ray i) r 0) := by
+theorem walk_spoke {r : ℕ} (hr : 1 ≤ r) (i : Fin 6) :
+    Walk (spoke r i) (Clock.neighbor i) (side i r 0) := by
   induction r,hr using Nat.le_induction with
   | base =>
     rw [corner]
@@ -64,7 +64,7 @@ theorem walk_spoke {r : ℕ} (hr : 1 ≤ r) (i : Fin 4) :
     exact (Walk.mono inc ih).tail (adjacent_symm (side_in _ _ _ _ (Or.inl rfl)))
       ⟨_,by omega,le_rfl,rfl⟩
 
-theorem uncut (Z : Finset Site) (small : Z.card < 4) (V : Fin 4 → Set Site)
+theorem uncut {N : ℕ} (Z : Finset Site) (small : Z.card < N) (V : Fin N → Set Site)
     (dis : Pairwise fun i j => Disjoint (V i) (V j)) : ∃ i, ∀ q ∈ V i, q ∉ Z := by
   by_contra! h
   choose q mem hit using h

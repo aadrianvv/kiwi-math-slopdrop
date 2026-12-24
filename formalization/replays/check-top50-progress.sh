@@ -47,6 +47,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{CutPrice,CutSeparation,GateSharp})
       modules+=(KiwiLean.R404.{FirstRim,FirstRimPrice,RimFan,RimFanExterior,RimFanPayment,ExteriorSharp})
       modules+=(KiwiLean.R404.{RimFanLoss,ShellStep,ShellIteration,FourShells,SixToFive})
+      modules+=(KiwiLean.R404.{GateMoment,GateOpen,GatePair,GatePairCost,GatePositive})
+      modules+=(KiwiLean.R404.{SquareFive,FiveGuard,FiveSwitch,FiveToggle,FiveCut,TwinCount})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -133,6 +135,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{FramePlacement,FrameBreak,FrameTheorem})
       modules+=(KiwiLean.P25a.{BandTests,ShortCuts,ShiftData,LocalRows,PairedRows,PairedExtraction,LimitPairs})
       modules+=(KiwiLean.P25a.{SharedPatch,UniformCuts})
+      modules+=(KiwiLean.P25a.{TupleLaws,TupleIntervals,ColumnTests,ColumnLemma,BadPalette,UniformPalette})
+      modules+=(KiwiLean.P25a.{SequenceCriteria,RowExchange,RowCriteria})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
