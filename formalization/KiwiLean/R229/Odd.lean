@@ -116,7 +116,102 @@ theorem hseq_strict_after_flat_central_odd {A B : Fin r → ℕ} (hAB : nint A =
   change hseq A B (T + 1 + 1) < hseq A B (T + 1)
   linarith
 
+theorem upperResidual_pos_of_flat_central_odd {A B : Fin r → ℕ} (hAB : nint A = nint B)
+    (hC : nint (cap A B) < nint A) (hmax : maxCoord A < threshold A B)
+    (hgap : nint A - threshold A B < threshold A B)
+    (hc : nint (cap A B) < nint A - threshold A B) :
+    0 < upperResidual A B (nint A - threshold A B + 1) := by
+  let T := nint A - threshold A B
+  let C := cap A B
+  obtain ⟨heOdd, hT, hs⟩ := odd_central_data hAB hC hmax hgap
+  have hDsum : 0 < dropSum A B (T + 1) := by
+    apply (dropSum_pos_iff hAB _).mpr
+    constructor
+    · dsimp [T] at hT ⊢
+      omega
+    · have hTnonneg : 0 ≤ T := le_trans (supportStart_nonneg C) hs
+      dsimp [T] at hTnonneg ⊢
+      omega
+  have hDzero : D C (T + 1) = 0 := by
+    apply D_eq_zero_of_deg_lt
+    change nint (cap A B) < nint A - threshold A B + 1
+    omega
+  rw [upperResidual, hDzero]
+  simpa using hDsum
+
+theorem upperResidual_pos_of_flat_central_odd_later {A B : Fin r → ℕ}
+    (hAB : nint A = nint B) (hC : nint (cap A B) < nint A)
+    (hmax : maxCoord A < threshold A B)
+    (hgap : nint A - threshold A B < threshold A B)
+    (hc : nint (cap A B) < nint A - threshold A B) {ℓ : ℤ}
+    (hℓB : threshold A B ≤ ℓ) (hℓE : ℓ ≤ nint A) : 0 < upperResidual A B ℓ := by
+  have hbase := upperResidual_pos_of_flat_central_odd hAB hC hmax hgap hc
+  have hEq := (odd_central_data hAB hC hmax hgap).2.1
+  apply upperResidual_pos_of_pos_of_threshold
+    (k := nint A - threshold A B + 1) hAB ?_ ?_ hℓE hbase
+  · calc
+      nint A - threshold A B + 1 = threshold A B := hEq.symm
+      _ ≤ ℓ := hℓB
+  · exact hEq.le
+
+theorem nonincreasing_tail_of_odd {A B : Fin r → ℕ} (hAB : nint A = nint B)
+    (hC : nint (cap A B) < nint A) (hmax : maxCoord A < threshold A B)
+    (hgap : nint A - threshold A B < threshold A B) {k ℓ : ℤ}
+    (hk0 : 0 ≤ k) (hkℓ : k ≤ ℓ) (hℓE : ℓ ≤ nint A)
+    (hstep : hseq A B (k + 1) ≤ hseq A B k) : hseq A B (ℓ + 1) ≤ hseq A B ℓ := by
+  obtain ⟨heOdd, hT, hs⟩ := odd_central_data hAB hC hmax hgap
+  by_cases hkLower : k < nint A - threshold A B
+  · have ht := hseq_strict_lower_of_lt_threshold hAB hk0 hkLower
+    omega
+  · by_cases hkCentral : k < threshold A B
+    · have hkT : k = nint A - threshold A B := by omega
+      subst k
+      by_cases hc : nint A - threshold A B ≤ nint (cap A B)
+      · have ht := hseq_strict_central_odd hAB hC hmax hgap hc
+        omega
+      · have hc' : nint (cap A B) < nint A - threshold A B := by omega
+        by_cases hℓCentral : ℓ < threshold A B
+        · have hℓT : ℓ = nint A - threshold A B := by omega
+          subst ℓ
+          have hf := hseq_flat_central_odd hAB hC hmax hgap hc'
+          omega
+        · have hℓB : threshold A B ≤ ℓ := by omega
+          have hres := upperResidual_pos_of_flat_central_odd_later hAB hC hmax hgap hc' hℓB hℓE
+          have hh := halfCeil_le_threshold A B hAB
+          have huℓ : 2 * ℓ ≥ nint A :=
+            upper_of_halfCeil_le (nint_nonneg A) (le_trans hh hℓB)
+          have ht := hseq_strict_upper_of_residual_pos hAB huℓ hres
+          omega
+    · exact nonincreasing_tail_of_upper hAB (le_of_not_gt hkCentral) hkℓ hℓE hstep
+
 #print axioms KiwiLean.R229.odd_central_data
+theorem strict_tail_of_odd {A B : Fin r → ℕ} (hAB : nint A = nint B)
+    (hC : nint (cap A B) < nint A) (hmax : maxCoord A < threshold A B)
+    (hgap : nint A - threshold A B < threshold A B)
+    {k ℓ : ℤ} (hk0 : 0 ≤ k) (hkℓ : k ≤ ℓ) (hℓE : ℓ ≤ nint A)
+    (hstep : hseq A B (k + 1) < hseq A B k) : hseq A B (ℓ + 1) < hseq A B ℓ := by
+  obtain ⟨-, hT, -⟩ := odd_central_data hAB hC hmax hgap
+  let T := nint A - threshold A B
+  let b := threshold A B
+  by_cases hkLower : k < T
+  · have hs := hseq_strict_lower_of_lt_threshold hAB hk0 hkLower
+    omega
+  by_cases hkCentral : k < b
+  · have hkT : T ≤ k := by omega
+    have hkEq : k = T := by
+      dsimp [T, b]
+      omega
+    subst k
+    by_cases hc : T ≤ nint (cap A B)
+    · have hs := hseq_strict_central_odd hAB hC hmax hgap hc
+      have hs' : hseq A B T < hseq A B (T + 1) := by simpa [T] using hs
+      omega
+    · have hc' : nint (cap A B) < T := by omega
+      have hs := hseq_flat_central_odd hAB hC hmax hgap hc'
+      have hs' : hseq A B T = hseq A B (T + 1) := by simpa [T] using hs
+      omega
+  · exact strict_tail_of_upper hAB (by omega) hkℓ hℓE hstep
+
 #print axioms KiwiLean.R229.hseq_strict_central_odd
 #print axioms KiwiLean.R229.hseq_flat_central_odd
 #print axioms KiwiLean.R229.hseq_strict_after_flat_central_odd

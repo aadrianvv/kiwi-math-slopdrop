@@ -171,3 +171,7 @@ The [sharpness companion](SHARP-THRESHOLD.md) gives an explicit nonunimodal sequ
 The proof has had a separate mathematical read-through, including the odd middle-degree case. Run `node check_type_two.mjs` for a reproducible finite stress test: 217,056 coordinate increments and 1,062,853 unordered pairs of different equal-degree boxes. This computation is not part of the proof.
 
 A targeted search found known low-codimension cases, including the 2026 codimension-three log-concavity result above, but no proof of unimodality in arbitrary codimension in the papers and research collections checked. This is not a guarantee of priority.
+
+## Formalization status
+
+The complete positive type-two theorem is formalized as `KiwiLean.R229.ranked_type_two_unimodal` in [Closure.lean](../../../formalization/KiwiLean/R229/Closure.lean). It covers arbitrary codimension and socle degree and states the maximal plateau and strict outer ranges explicitly. The strict seventeen-module cold replay passes with 126 allowed-axiom reports and 600 independent statement cross-checks; see the [R229 scope](../../../formalization/R229-SCOPE.md). The explicit type-three sharpness companion is not yet formalized, so the combined ranked result remains partial.

@@ -273,6 +273,34 @@ theorem hseq_strict_upper_of_residual_pos {A B : Fin r → ℕ}
   rw [← hstep] at hres
   linarith
 
+theorem nonincreasing_tail_of_upper {A B : Fin r → ℕ} (hAB : nint A = nint B)
+    {k ℓ : ℤ} (hkB : threshold A B ≤ k) (hkℓ : k ≤ ℓ) (hℓE : ℓ ≤ nint A)
+    (hstep : hseq A B (k + 1) ≤ hseq A B k) : hseq A B (ℓ + 1) ≤ hseq A B ℓ := by
+  have hh := halfCeil_le_threshold A B hAB
+  have huK : 2 * k ≥ nint A := upper_of_halfCeil_le (nint_nonneg A) (le_trans hh hkB)
+  have hresK : 0 ≤ upperResidual A B k := by
+    have hs := hseq_upper_step hAB huK
+    rw [← hs]
+    omega
+  have hresℓ := upperResidual_nonneg_of_nonneg_of_threshold hAB hkℓ hkB hℓE hresK
+  have huℓ : 2 * ℓ ≥ nint A :=
+    upper_of_halfCeil_le (nint_nonneg A) (le_trans hh (le_trans hkB hkℓ))
+  exact hseq_upper_nonpos_of_residual_nonneg hAB huℓ hresℓ
+
+theorem strict_tail_of_upper {A B : Fin r → ℕ} (hAB : nint A = nint B)
+    {k ℓ : ℤ} (hkB : threshold A B ≤ k) (hkℓ : k ≤ ℓ) (hℓE : ℓ ≤ nint A)
+    (hstep : hseq A B (k + 1) < hseq A B k) : hseq A B (ℓ + 1) < hseq A B ℓ := by
+  have hh := halfCeil_le_threshold A B hAB
+  have huK : 2 * k ≥ nint A := upper_of_halfCeil_le (nint_nonneg A) (le_trans hh hkB)
+  have hresK : 0 < upperResidual A B k := by
+    have hs := hseq_upper_step hAB huK
+    rw [← hs]
+    omega
+  have hresℓ := upperResidual_pos_of_pos_of_threshold hAB hkℓ hkB hℓE hresK
+  have huℓ : 2 * ℓ ≥ nint A :=
+    upper_of_halfCeil_le (nint_nonneg A) (le_trans hh (le_trans hkB hkℓ))
+  exact hseq_strict_upper_of_residual_pos hAB huℓ hresℓ
+
 #print axioms KiwiLean.R229.D_pos_start
 #print axioms KiwiLean.R229.dropSum_pos_iff
 #print axioms KiwiLean.R229.Sseq_strict_lower_of_lt_threshold

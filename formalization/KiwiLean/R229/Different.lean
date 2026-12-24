@@ -140,7 +140,51 @@ theorem hseq_strict_upper_of_distinct_flat {A B : Fin r → ℕ} {i j : Fin r}
   have huℓ : 2 * ℓ ≥ nint A := by omega
   exact hseq_strict_upper_of_residual_pos h.hAB huℓ hres
 
+theorem nonincreasing_tail_of_distinct {A B : Fin r → ℕ} {i j : Fin r}
+    (h : DistinctHeads A B i j) {k ℓ : ℤ} (hk0 : 0 ≤ k) (hkℓ : k ≤ ℓ)
+    (hℓE : ℓ ≤ nint A) (hstep : hseq A B (k + 1) ≤ hseq A B k) :
+    hseq A B (ℓ + 1) ≤ hseq A B ℓ := by
+  by_cases hkLower : k < nint A - threshold A B
+  · have ht := hseq_strict_lower_of_lt_threshold h.hAB hk0 hkLower
+    omega
+  · by_cases hkCentral : k < threshold A B
+    · have hkT : nint A - threshold A B ≤ k := by omega
+      by_cases hkc : k ≤ nint (cap A B)
+      · have ht := hseq_strict_central_of_distinct h hkT hkCentral hkc
+        omega
+      · have hcK : nint (cap A B) < k := by omega
+        have hcB : nint (cap A B) < threshold A B := lt_trans hcK hkCentral
+        by_cases hℓCentral : ℓ < threshold A B
+        · have hℓT : nint A - threshold A B ≤ ℓ := by omega
+          have hcℓ : nint (cap A B) < ℓ := by omega
+          have hf := hseq_flat_central_of_distinct h hℓT hℓCentral hcℓ
+          omega
+        · have hℓB : threshold A B ≤ ℓ := by omega
+          have hres := upperResidual_pos_of_distinct_flat h hℓB hℓE hcB
+          have hh := halfCeil_le_threshold A B h.hAB
+          have huℓ : 2 * ℓ ≥ nint A :=
+            upper_of_halfCeil_le (nint_nonneg A) (le_trans hh hℓB)
+          have ht := hseq_strict_upper_of_residual_pos h.hAB huℓ hres
+          omega
+    · exact nonincreasing_tail_of_upper h.hAB (le_of_not_gt hkCentral) hkℓ hℓE hstep
+
 #print axioms KiwiLean.R229.distinct_central_data
+theorem strict_tail_of_distinct {A B : Fin r → ℕ} {i j : Fin r}
+    (h : DistinctHeads A B i j) {k ℓ : ℤ} (hk0 : 0 ≤ k) (hkℓ : k ≤ ℓ)
+    (hℓE : ℓ ≤ nint A) (hstep : hseq A B (k + 1) < hseq A B k) :
+    hseq A B (ℓ + 1) < hseq A B ℓ := by
+  let T := nint A - threshold A B
+  let b := threshold A B
+  by_cases hkLower : k < T
+  · have hs := hseq_strict_lower_of_lt_threshold h.hAB hk0 hkLower
+    omega
+  by_cases hkCentral : k < b
+  · have hkT : T ≤ k := by omega
+    have hs := hseq_central_step_eq_drop_of_distinct h hkT hkCentral
+    have hD := D_nonneg r (cap A B) k
+    omega
+  · exact strict_tail_of_upper h.hAB (by omega) hkℓ hℓE hstep
+
 #print axioms KiwiLean.R229.hseq_central_step_eq_drop_of_distinct
 #print axioms KiwiLean.R229.hseq_strict_central_of_distinct
 #print axioms KiwiLean.R229.hseq_flat_central_of_distinct

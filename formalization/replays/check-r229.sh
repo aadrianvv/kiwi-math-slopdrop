@@ -17,7 +17,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/r229-source.sha256
 mkdir -p "$cold/KiwiLean/R229"
-for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain Sign Central Odd Same Different; do
+for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain Sign Central Odd Same Different Unimodal Closure; do
   lean -j1 -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true \
     -o "$cold/KiwiLean/R229/$f.olean" "KiwiLean/R229/$f.lean" | tee -a "$log"
 done
@@ -58,6 +58,15 @@ required = {
     "KiwiLean.R229.distinct_central_data", "KiwiLean.R229.hseq_central_step_eq_drop_of_distinct",
     "KiwiLean.R229.hseq_strict_central_of_distinct", "KiwiLean.R229.hseq_flat_central_of_distinct",
     "KiwiLean.R229.hseq_strict_upper_of_distinct_flat",
+    "KiwiLean.R229.nonincreasing_tail_of_upper", "KiwiLean.R229.strict_tail_of_upper",
+    "KiwiLean.R229.nonincreasing_tail_of_odd", "KiwiLean.R229.strict_tail_of_odd",
+    "KiwiLean.R229.nonincreasing_tail_of_shared_head", "KiwiLean.R229.strict_tail_of_shared_head",
+    "KiwiLean.R229.nonincreasing_tail_of_distinct", "KiwiLean.R229.strict_tail_of_distinct",
+    "KiwiLean.R229.exists_unimodal_plateau", "KiwiLean.R229.max_plateau_of_strict_shape",
+    "KiwiLean.R229.tailLaws_hseq_of_no_gap", "KiwiLean.R229.exists_hseq_plateau_perm",
+    "KiwiLean.R229.exists_hseq_plateau_shared_at", "KiwiLean.R229.exists_hseq_plateau",
+    "KiwiLean.R229.hseq_eq_hrank", "KiwiLean.R229.exists_hrank_plateau",
+    "KiwiLean.R229.ranked_type_two_unimodal",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
@@ -65,6 +74,6 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in pairs:
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print(f"Checked the partial R229 foundation ({len(pairs)} axiom reports); unimodality is not claimed.")
+print(f"Checked the positive R229 unimodality proof ({len(pairs)} axiom reports); type-three sharpness is not claimed.")
 PY
 python3 replays/check-r229-statements.py

@@ -142,15 +142,27 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 
 `KiwiLean/R229/Different.lean` — the distinct-largest-coordinate case. Sums over all coordinates except the distinguished head prove `M_C ≤ T`, `c ≤ 2T`, and `B_C ≤ T`. Throughout the central interval the union step equals `D_C k`: it is strict for `k ≤ c` and flat for `c < k`. If a flat central step occurs, the upper residual is positive from `b` onward, giving strict decrease throughout the upper tail.
 
-Replay: `bash replays/check-r229.sh` checks source hashes and builds all fifteen modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 104 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all fifteen modules, all 104 reports, and all 600 numerical cross-checks.
+`KiwiLean/R229/Unimodal.lean` — propagation and finite-sequence assembly:
+
+- `TailLaws` requires both nonincreasing steps and strictly decreasing steps to propagate through the tail. The second law is essential: nonincreasing propagation alone would allow flat steps after the last maximum.
+- **`exists_unimodal_plateau`** constructs the first and last maxima with `Finset.min'` and `Finset.max'`, proving strict increase before the first maximum, equality throughout the maximal plateau, and strict decrease after the last maximum.
+- **`max_plateau_of_strict_shape`** additionally proves that every entry is bounded by the plateau value and every plateau entry equals it.
+- The odd, shared-head, distinct-head, and empty-central-gap cases are each instantiated as `TailLaws`, using the nonincreasing and strict tail theorems proved in the preceding modules.
+
+`KiwiLean/R229/Closure.lean` — **the complete positive type-two theorem**:
+
+- Coordinate permutations preserve `deg`, `maxCoord`, `supportStart`, `cap`, `threshold`, `hseq`, and `upperResidual`; `Equiv.swap 0 i` transfers the shared-head proof to an arbitrary largest coordinate. Commutation lemmas handle either ordering of the two generators.
+- Largest coordinates are attained and are unique in the nonempty central case. The global split covers the empty central gap, odd middle degree, shared largest coordinate, and distinct largest coordinates; the empty-dimensional case contradicts the distinct-generator hypothesis.
+- **`exists_hseq_plateau`** proves the strict plateau shape for the integer inclusion–exclusion sequence in arbitrary codimension and socle degree.
+- **`hseq_eq_hrank`** identifies that integer sequence with the actual natural-number `hrank` of the union of the two boxes, including the cast through inclusion–exclusion subtraction.
+- **`ranked_type_two_unimodal`** is the full positive ranked statement: for equal-degree `A,B` with `deg (A ⊓ B) < deg A`, there are `m ≤ n ≤ deg A` such that every rank is at most `hrank A B m`, every entry between `m` and `n` equals that maximum, steps before `m` are strictly increasing, steps inside the plateau are flat, and steps after `n` are strictly decreasing.
+
+Replay: `bash replays/check-r229.sh` checks source hashes and builds all seventeen modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 126 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all seventeen modules, all 126 reports, and all 600 numerical cross-checks.
 
 ## Not claimed
 
-The unimodality theorem itself and the ranked sharp-threshold companion remain open.
+**Sharpness of the type threshold** remains open. The ranked row also requires an explicit nonunimodal type-three example; that companion is not yet formalized. Consequently R229 remains 🟡 and is not counted as a full closure, even though the complete positive type-two obligation is now proved without weakened hypotheses.
 
-1. **The final assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing, then flat, then strictly decreasing. The lower range and all three central-case arguments are now checked in `Central.lean`, `Odd.lean`, `Same.lean`, and `Different.lean`. Transfer from head-coordinate form to arbitrary coordinate positions, the case split itself, and the final joining of the lower, central, and upper ranges remain unformalized. General inequality (4) is available through `D_ratio_nested`.
-2. **Sharpness of the type threshold**: the ranked row also includes an explicit nonunimodal type-three example. That companion is not formalized in the imported development.
-
-Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and both inequalities (3) and (4) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.
+Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and both inequalities (3) and (4) of Lemma 4 are complete. Nothing in the positive theorem is weakened: the statements are the manuscript's.
 
 No `sorry`, `admit` or added axiom appears in the checked files.

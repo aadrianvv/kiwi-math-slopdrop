@@ -199,6 +199,57 @@ theorem upperResidual_nonneg_of_shared_head {a b : ℕ} {R S : Fin r → ℕ}
     exact ⟨by rw [ha], haE⟩
   exact upperResidual_nonneg_of_nonneg hak hSk hbase
 
+theorem nonincreasing_tail_of_shared_head {a b : ℕ} {R S : Fin r → ℕ}
+    (hAB : nint (Fin.cons a R) = nint (Fin.cons b S))
+    (htailA : ∀ j, R j < a) (htailB : ∀ j, S j < b)
+    (hbA : threshold (Fin.cons a R) (Fin.cons b S) ≤ (a : ℤ))
+    (hbB : threshold (Fin.cons a R) (Fin.cons b S) ≤ (b : ℤ))
+    (hgap : nint (Fin.cons a R) - threshold (Fin.cons a R) (Fin.cons b S) <
+      threshold (Fin.cons a R) (Fin.cons b S))
+    (ha : (a : ℤ) = threshold (Fin.cons a R) (Fin.cons b S)) {k ℓ : ℤ}
+    (hk0 : 0 ≤ k) (hkℓ : k ≤ ℓ) (hℓE : ℓ ≤ nint (Fin.cons a R))
+    (hstep : hseq (Fin.cons a R) (Fin.cons b S) (k + 1) ≤
+      hseq (Fin.cons a R) (Fin.cons b S) k) :
+    hseq (Fin.cons a R) (Fin.cons b S) (ℓ + 1) ≤
+      hseq (Fin.cons a R) (Fin.cons b S) ℓ := by
+  by_cases hkLower : k < nint (Fin.cons a R) - threshold (Fin.cons a R) (Fin.cons b S)
+  · have ht := hseq_strict_lower_of_lt_threshold hAB hk0 hkLower
+    omega
+  · by_cases hkCentral : k < threshold (Fin.cons a R) (Fin.cons b S)
+    · by_cases hℓCentral : ℓ < threshold (Fin.cons a R) (Fin.cons b S)
+      · have hℓT : nint (Fin.cons a R) - threshold (Fin.cons a R) (Fin.cons b S) ≤ ℓ := by omega
+        have hf := hseq_flat_of_shared_head hAB htailA htailB hbA hbB hgap hℓT hℓCentral
+        omega
+      · have hℓB : threshold (Fin.cons a R) (Fin.cons b S) ≤ ℓ := by omega
+        have hres := upperResidual_nonneg_of_shared_head hAB htailA htailB hbA hbB hgap ha hℓB hℓE
+        have hh := halfCeil_le_threshold _ _ hAB
+        have huℓ : 2 * ℓ ≥ nint (Fin.cons a R) :=
+          upper_of_halfCeil_le (nint_nonneg _) (le_trans hh hℓB)
+        exact hseq_upper_nonpos_of_residual_nonneg hAB huℓ hres
+    · exact nonincreasing_tail_of_upper hAB (le_of_not_gt hkCentral) hkℓ hℓE hstep
+
+theorem strict_tail_of_shared_head {a b : ℕ} {R S : Fin r → ℕ}
+    (hAB : nint (Fin.cons a R) = nint (Fin.cons b S))
+    (htailA : ∀ j, R j < a) (htailB : ∀ j, S j < b)
+    (hbA : threshold (Fin.cons a R) (Fin.cons b S) ≤ (a : ℤ))
+    (hbB : threshold (Fin.cons a R) (Fin.cons b S) ≤ (b : ℤ))
+    (hgap : nint (Fin.cons a R) - threshold (Fin.cons a R) (Fin.cons b S) <
+      threshold (Fin.cons a R) (Fin.cons b S))
+    {k ℓ : ℤ} (hk0 : 0 ≤ k) (hkℓ : k ≤ ℓ)
+    (hℓE : ℓ ≤ nint (Fin.cons a R))
+    (hstep : hseq (Fin.cons a R) (Fin.cons b S) (k + 1) <
+      hseq (Fin.cons a R) (Fin.cons b S) k) :
+    hseq (Fin.cons a R) (Fin.cons b S) (ℓ + 1) <
+      hseq (Fin.cons a R) (Fin.cons b S) ℓ := by
+  by_cases hkLower : k < nint (Fin.cons a R) - threshold (Fin.cons a R) (Fin.cons b S)
+  · have hs := hseq_strict_lower_of_lt_threshold hAB hk0 hkLower
+    omega
+  by_cases hkCentral : k < threshold (Fin.cons a R) (Fin.cons b S)
+  · have hkT : nint (Fin.cons a R) - threshold (Fin.cons a R) (Fin.cons b S) ≤ k := by omega
+    have hs := hseq_flat_of_shared_head hAB htailA htailB hbA hbB hgap hkT hkCentral
+    omega
+  · exact strict_tail_of_upper hAB (le_of_not_gt hkCentral) hkℓ hℓE hstep
+
 #print axioms KiwiLean.R229.supportStart_cap_eq_threshold
 #print axioms KiwiLean.R229.hseq_flat_of_shared_head
 #print axioms KiwiLean.R229.upperResidual_nonneg_at_shared_head
