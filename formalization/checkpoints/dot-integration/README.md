@@ -124,6 +124,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinLarge](../../KiwiLean/R411/KarlinLarge.lean) covers 3 ≤ k ≤ n−4 for n ≥ 256 and caps τ ≥ 2^(n−1) n!. [KarlinLowCaps](../../KiwiLean/R411/KarlinLowCaps.lean) covers every nonnegative cap when n ≥ 256 and 3 ≤ k ≤ 37.
 
+### All nonnegative caps in Karlin’s theorem
+
+* **41.** [KarlinAllCaps](../../KiwiLean/R411/KarlinAllCaps.lean) extends the endpoint identity to every τ ≥ 0 throughout both [large-order ranges](../../R411-SCOPE.md). For n ≥ 256 this leaves the first two and last three derivative orders open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

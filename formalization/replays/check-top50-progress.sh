@@ -88,6 +88,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{JetSlack,KernelSaturation,SaturatedPieces,KarlinHigh})
       modules+=(KiwiLean.R411.{CentralShort,NodeGaps,NodeAmplitudes,NodeDilation,NearLow,KarlinLow,KarlinLarge})
       modules+=(KiwiLean.R411.{PolynomialCap,KarlinLowCaps})
+      modules+=(KiwiLean.R411.{CapWitness,CapInterpolation,CapComparisons,CapEnvelope,CapGrid,KarlinAllCaps})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
