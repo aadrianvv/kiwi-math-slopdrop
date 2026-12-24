@@ -74,6 +74,17 @@ deduces a separating hyperplane from a nontrivial
 hypotheses, the construction of the lift from the products, and the
 exclusion of a separating hyperplane remain to be verified.
 
+[Representatives](KiwiLean/R420/Representatives.lean) gives one bilinear
+choice of representatives for all products of extra rows.
+[MixedProduct](KiwiLean/R420/MixedProduct.lean) polarizes associativity
+from a neighborhood of one origin. [RowLift](KiwiLean/R420/RowLift.lean)
+combines the mixed identities and the edge equations to get a separating
+height. [Boundary](KiwiLean/R420/Boundary.lean) verifies the graph
+hypotheses using exposed faces. [OddGap](KiwiLean/R420/OddGap.lean)
+proves that all linear forms cannot be invisible in the odd section
+under the stated duality, interpolation, injectivity and missing-face
+hypotheses.
+
 ## Replay
 
 From the repository root with the pinned toolchain, run

@@ -12,6 +12,7 @@ import KiwiLean.R404.CutoffLaplaceLimit
 import KiwiLean.R404.MomentSnapshot
 import KiwiLean.R404.MomentFixed
 import KiwiLean.R404.FillLimit
+import KiwiLean.R404.AmplitudeLimit
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -183,6 +184,16 @@ theorem ranked_from_open_disks {c : ℝ} (hc : 0 < c)
     KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts input
   exact ranked_from_one_limit hv
 
+/-- Both remaining comparisons take place at positive macroscopic
+radii. Stability of the angular tests supplies the four-arm limit. -/
+theorem ranked_from_angular_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/10000)
+    (angular : PivotalAngle.Amplitude.Stable (PivotalAngle.Amplitude.angularTest ρ))
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.Moment.OpenDiskTests e) :
+    JointConclusion := by
+  obtain ⟨v,hv⟩ := Cutoff.Moment.snapshot_of_angular_tests
+    KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -215,6 +226,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_separated_tests
 #print axioms ranked_from_fixed_tests
 #print axioms ranked_from_open_disks
+#print axioms ranked_from_angular_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

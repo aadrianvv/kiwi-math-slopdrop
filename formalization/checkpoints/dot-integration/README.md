@@ -370,6 +370,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **12.** [LowSurvivalLower](../../KiwiLean/R007/LowSurvivalLower.lean) proves a buffered lower bound across the low blocks at each exponent above the stationary rate. [JointBallot](../../KiwiLean/R007/JointBallot.lean) retains the exact total size while imposing the tail ballot and slope constraints, with an explicit error. Combining the blocks and obtaining sharp asymptotics remain open.
 * **34.** [Closure](../../KiwiLean/R420/Closure.lean) proves the multiplication law for invisible forms under the socle and injectivity hypotheses. [Crease](../../KiwiLean/R420/Crease.lean) proves a geometric consequence of a nontrivial lift. See [P26b scope](../../P26b-SCOPE.md) for what separates these results from reconstruction in the given coordinates.
 
+### Partition exponents and two geometric reductions
+
+* **12.** [StationaryExponent](../../KiwiLean/R007/StationaryExponent.lean) proves that the negative logarithm of graphical probability divided by log size tends to θ/2 along even sizes. Dominance against the conjugate has the same limit at all sizes. The [scope](../../R007-SCOPE.md) distinguishes these results from comparability of independent partitions and the stronger equivalents.
+* **7.** [AmplitudeLimit](../../KiwiLean/R404/AmplitudeLimit.lean) derives the positive four-arm limit from stability of angular tests. The [optional adapter](../../optional/r404-absolute-arm/README.md) reduces the joint conclusion to this stability and the open-disk comparisons.
+* **34.** [RowLift](../../KiwiLean/R420/RowLift.lean) reduces the separating height to edge equations and associativity near one origin. [Boundary](../../KiwiLean/R420/Boundary.lean) derives the graph properties from exposed faces. [OddGap](../../KiwiLean/R420/OddGap.lean) gives a conditional obstruction in the odd section.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

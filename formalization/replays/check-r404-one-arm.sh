@@ -27,7 +27,7 @@ lake env bash -ec 'export LEAN_PATH="$TAU_STAGE:$LEAN_PATH"; python3 optional/r4
 lake build KiwiLean.R398.KSMarkedCardy KiwiLean.R398.HalfRingCardy KiwiLean.R398.PeelTileChart \
   KiwiLean.R404.ShapeFromCriticalArms KiwiLean.R404.GateFromCriticalArms KiwiLean.R404.GatePositive KiwiLean.R404.FiveArea KiwiLean.R404.StaticAnchor \
   KiwiLean.R404.VariableArmWindow KiwiLean.R404.PivotalDiskOrder KiwiLean.R404.FillLimit KiwiLean.R404.MomentFixed \
-  KiwiLean.R404.CutoffSnapshot
+  KiwiLean.R404.CutoffSnapshot KiwiLean.R404.AmplitudeLimit
 lake env bash -eu <<'REPLAY'
 export LEAN_PATH="$TAU_STAGE:$LEAN_PATH"
 modules=()

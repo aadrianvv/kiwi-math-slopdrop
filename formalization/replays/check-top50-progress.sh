@@ -84,6 +84,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{MixDiskClusters,MixDiskSplice,MixDiskTest,MixDiskNormalize,MixDiskLimit})
       modules+=(KiwiLean.R404.{MixMove,MixMarks,MixFreeBits,MixAnnularScale})
       modules+=(KiwiLean.R404.{FillRim,FillMove,FillArms,FillGuard,FillPatch,FillRestore,FillGeneric,FillCell,FillGap,FillPrice,FillLimit})
+      modules+=(KiwiLean.R404.{AmplitudeDescent,AmplitudeWindow,AmplitudeBase,AmplitudeCycle,AmplitudeCore,AmplitudeProbe,AmplitudeApprox,AmplitudeLimit})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -97,6 +98,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R420.{Exchange,Socle,ScalarTransfer,Transfer,Bidegree,Prolong})
       modules+=(KiwiLean.R420.{Descent,Detection,Generic})
       modules+=(KiwiLean.R420.{Powers,Balance,Primitive,Annihilator,Lifted,FaceSum,Divide,Symmetry,MinimalLift,ConeFlat,Squares,Product,Closure,PolyGraph,Separator,Crease})
+      modules+=(KiwiLean.R420.{Boundary,LocalQuadratic,MixedProduct,RowLift,OddGap,Representatives})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -241,6 +243,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{ArrayHarris,HarrisEvent,LowerTransfer,WeightedBallot,BallotMass,BallotEnergy})
       modules+=(KiwiLean.R007.{BallotCuts,FullCuts})
       modules+=(KiwiLean.R007.{LowSurvivalLower,AtomSmooth,PacketSmooth,LowCharge,TailTicket,TailReserve,TailBallot,TailAccepted,BitCorrelation,JointBallot})
+      modules+=(KiwiLean.R007.{HighCuts,LowerMixture,ReserveScales,ReserveLosses,ReserveTransfer,StartCharge,StartScale,StartPrice,StationaryExponent})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})

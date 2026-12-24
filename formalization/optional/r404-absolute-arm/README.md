@@ -17,6 +17,13 @@ units before either mesh goes to zero. This uses
 [disk mixing](../../KiwiLean/R404/MixDiskLimit.lean) and
 [simultaneous comparison](../../KiwiLean/R404/MixAnnularScale.lean).
 
+`ranked_from_angular_tests` replaces the four-arm limit by
+[stability](../../KiwiLean/R404/AmplitudeCycle.lean) of a family of
+[angular tests](../../KiwiLean/R404/AmplitudeApprox.lean) at fixed positive
+radii. [AmplitudeLimit](../../KiwiLean/R404/AmplitudeLimit.lean) deduces
+the positive limit by comparing lower bounds at successive scales.
+Both stability and the open-disk comparisons remain hypotheses.
+
 The previous routes are retained. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.
