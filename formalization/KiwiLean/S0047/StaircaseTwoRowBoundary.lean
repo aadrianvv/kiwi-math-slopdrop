@@ -1,6 +1,6 @@
 import KiwiLean.S0047.TwoRowFiniteInputs
 import KiwiLean.S0047.StaircaseFourBoundary
-import KiwiLean.S0047.RectangleTwelve
+import KiwiLean.S0047.RectTwelveActual
 
 /-! All two-row nonexceptional staircase targets in both physical exchange sectors,
 at every level ≥8. All four finite inputs use the exact class-sum/Specht bridge. -/
@@ -13,7 +13,7 @@ theorem staircase_two_row_boundary (m : ℕ) (hm : 8≤m) {μ : YoungDiagram}
     0 < signedMultiplicity a t true ∧ 0 < signedMultiplicity a t false :=
   Shape.boundary_with_finite_ranks (fun t hr a => staircase_four_two_row_signed t hr a)
     (fun a t ha ht => (rectangle_eight_ordinary a t ha ht).2.2.symm ▸ Nat.zero_lt_one)
-    (fun a t ha ht => (rectangle_twelve_ordinary a t ha ht).2.2.symm ▸ Nat.zero_lt_one)
+    (fun a t ha ht => rectangle_twelve_ordinary_pos a t ha ht)
     m hm t h₂ hj a
 
 #print axioms staircase_two_row_boundary
