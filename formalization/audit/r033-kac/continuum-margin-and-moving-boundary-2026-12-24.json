@@ -1,0 +1,44 @@
+{
+  "base": "9d745b84bef9bc94cb8c251f9b1aa996879d5614",
+  "scope": "The true finite-window Gaussian has a uniform linear relative unit-block barrier margin even with otherwise rare nonnegative constraints; moving selections preserve weak convergence if the discontinuity set and probability of mismatched decisions vanish. Neither is the final marked endpoint law.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SignBlockPriceDefs",
+      "sha256": "82324f0a8b4c09946bbad9701f7cd8bea8071c28b760f2cd37275da3a36b71e6",
+      "strict_native_exit": 0,
+      "olean_sha256": "370bf32653c6a97d620547f81a941301bc980b85341b9cec248a2b7db6ace869",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianCellEnvelope": "7741049362bb5e4c37943e721458f7948cf759b666c8d5336d9ad6d230d1d21b",
+        "KiwiLean.R033.StitchedVector": "2766e46dedfa9746db4bfd05810d55402143c40a0a45d770b2daee38760a2c3f"
+      },
+      "axioms_output": "'KiwiLean.R033.signBlockPrice_meas' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MovingDecisions",
+      "sha256": "8dc607eb5918c641507bd2729d7df1a30e381bab4ff9f0930c9dc33034aa2734",
+      "strict_native_exit": 0,
+      "olean_sha256": "dfa5bb46c4b6f242de02d58e311f1fd8f99dcb830975942389e29ee743f33898",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.weak_moving_decisions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.splice_continuous_off_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuumMargin",
+      "sha256": "547f625982d9c2195362fce29f918508023e41773338f027daf8356ed1f7d36a",
+      "strict_native_exit": 0,
+      "olean_sha256": "8ce79a9050aa6caf11d6c1f9125e3cb075771ea7a90e97c314f0d92ed86069f3",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WindowBarrierPrice": "e16cbc3931615def3c7a1a0b17c9e11c1a2b5b0181ef5023d32a5d0b0cf0fa30",
+        "KiwiLean.R033.SectionInput": "947a0ae6d282065040380871b56aacd127a156ce290a6871550e514addbe31df"
+      },
+      "axioms_output": "'KiwiLean.R033.physical_window_margin' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
