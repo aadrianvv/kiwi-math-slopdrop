@@ -17,14 +17,13 @@ theorem raw_cluster_weight_eq_cck {R den:ℝ} (rp:0<R) (dp:0<den) (n:ℕ):
     rw [←Real.rpow_add rp,show volumeExponent+armExponent=(2:ℝ) by norm_num [volumeExponent,armExponent],Real.rpow_two]
   dsimp only [cckCountingWeight]
   field_simp [rp.ne',dp.ne',(Real.rpow_pos_of_pos rp volumeExponent).ne']
-  linear_combination n*E
+  linear_combination -n*E
 
 theorem calibrated_cell_average {R den:ℝ} (rp:0<R) (dp:0<den) (A:Finset Site) (E:Set Config) (ω:Config):
     cellAverage den⁻¹ A E ω = (R^2/(A.card:ℝ))*(cckCountingWeight R den*spatialBandCount A E ω):=by
   dsimp only [cellAverage,cckCountingWeight]
   rw [inv_pow]
   field_simp [rp.ne']
-  <;> ring
 
 /-- At fixed aperture beta the reciprocal core-area factor has a positive
 ordinary limit, rather than only lying between two model-dependent constants. -/
