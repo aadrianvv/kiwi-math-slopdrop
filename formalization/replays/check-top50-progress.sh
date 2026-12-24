@@ -187,6 +187,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{Peel,ThreeBlocks,Duplicate,Picture,Graft,StageMass,PicturePaths,PictureCrop})
       modules+=(KiwiLean.P25b.{Strip,StripRules,StageReserve,TrimStrip,LocalCopy})
       modules+=(KiwiLean.P25b.{Slice,Semantics,Corridor,Document,ReadPicture,LabelledAge})
+      modules+=(KiwiLean.P25b.{SampleStrip,StretchBound,LongStrip,StageBest,Capping,Ranked})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

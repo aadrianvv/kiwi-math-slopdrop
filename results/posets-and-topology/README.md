@@ -14,7 +14,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **28.** | [Monadic NIP and exponential orbit growth](../../projects/monadic-nip-orbits/EXPONENTIAL.md) | P25a | ✅ | [✓](../../review/reports/r407.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
 | **46.** | [Existence of both exponential orbital-growth limits](../../results/posets-and-topology/r418-cameron-orbital-growth-limits/PROOF.md) | R418 | ✅ | [✓](../../review/reports/r418.md#5-prior-work) |
-| **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) |
+| **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ✅ | [✓](../../review/reports/r408.md#5-prior-work) |
 | | **Tier 2. Landmark results** (9) | | | |
 | **55.** | [Sharp maximum ordinary and fractional local dimension](../../results/posets-and-topology/s0022-local-dimension-sharp-maxima/PROOF.md) | S0022 | ⬜ | [✓](../../review/reports/s0022.md#5-prior-work) |
 | **63.** | [Trotter’s cube question and sharp fixed-polytope universality](../../results/posets-and-topology/s0024-trotter-fixed-polytope-universality/PROOF.md) | S0024 | ⬜ | [✓](../../review/reports/s0024.md#5-prior-work) |

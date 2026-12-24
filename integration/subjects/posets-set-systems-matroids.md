@@ -121,7 +121,7 @@ The following entries have a different primary field.
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ⬜ | [✓](../../review/reports/r408.md#5-prior-work) | 03C | 06A | assigned |
+| **48.** | [Labelled well-quasi-ordering for monadically NIP ages](../../projects/monadic-nip-orbits/UNBOUNDED.md) | P25b | ✅ | [✓](../../review/reports/r408.md#5-prior-work) | 03C | 06A | assigned |
 | **65.** | [All first-order reducts of generic finite interleaving families](../../results/graphs-and-algorithms/s0043-generic-interleaving-csp/PROOF.md) | P34a | ⬜ | [✓](../../review/reports/s0043.md#5-prior-work) | 03C | 68Q 06A | assigned |
 | **98.** | [CSP dichotomy for every reduct of the generic ordered poset](../../results/graphs-and-algorithms/s0040-generic-ordered-poset-csp/PROOF.md) | P35b | ⬜ | [✓](../../review/reports/s0040.md#5-prior-work) | 03C | 68Q 06A | assigned |
 | **110.** | [Pouzet’s polynomial profile conjecture in every binary signature](../../results/enumerative-combinatorics/s0055-pouzet-binary-profile-quasipolynomial/PROOF.md) | S0055 | ⬜ | [✓](../../review/reports/s0055.md#5-prior-work) | 05A15 | 03C13 06A | assigned |
