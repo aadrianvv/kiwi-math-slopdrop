@@ -41,7 +41,7 @@ private theorem fractionalG_scaled (hn : 100 ≤ n) :
   gcongr
   norm_num
 
-theorem small_power_bound (hn : 100 ≤ n) (hk : 4*k ≤ n) :
+theorem power_bound (hn : 100 ≤ n) (hk : k ≤ n) :
     let a := (k:ℝ)/n
     fractionalF n 0.1 ^ (1-a) * fractionalG n 0.1 ^ a * √(n:ℝ) ≤
       1.19 * 1.01^k * (√(n:ℝ))^a := by
@@ -68,6 +68,12 @@ theorem small_power_bound (hn : 100 ≤ n) (hk : 4*k ≤ n) :
     _ = _ := by
       rw [Real.mul_rpow (by positivity) (by positivity), he, ← mul_assoc,
         ← Real.rpow_add (by positivity), sub_add_cancel, Real.rpow_one]
+
+theorem small_power_bound (hn : 100 ≤ n) (hk : 4*k ≤ n) :
+    let a := (k:ℝ)/n
+    fractionalF n 0.1 ^ (1-a) * fractionalG n 0.1 ^ a * √(n:ℝ) ≤
+      1.19 * 1.01^k * (√(n:ℝ))^a :=
+  power_bound hn (by omega)
 
 private theorem small_ratio_power (hn : 100 ≤ n) (hk : 4*k ≤ n) (hp : 0 < k) :
     (1+0.1*(coeff n (k-1)/coeff n k))^(3/2:ℝ) ≤ (1+0.00171*(k:ℝ))^2 := by

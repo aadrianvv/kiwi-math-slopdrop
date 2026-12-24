@@ -189,6 +189,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **28.** [OrbitGap](../../KiwiLean/P25a/OrbitGap.lean) proves the full equivalence and quantitative gap. [CountableIso](../../KiwiLean/P25a/CountableIso.lean) and [AllModels](../../KiwiLean/P25a/AllModels.lean) transfer the no-shattering conclusion to unary expansions of every model.
 
+### Higher orders and labelled trees
+
+* **41.** [KarlinBackward](../../KiwiLean/R411/KarlinBackward.lean) covers every 1 ≤ k ≤ n−26 for n ≥ 100 and every nonnegative cap. Combined with all orders for n ≥ 256, this leaves 8,751 pairs below n = 256 outside the all-cap results.
+* **48.** [GapTree](../../KiwiLean/P25b/GapTree.lean) proves well-quasi-ordering for ordered binary trees with bounded priorities and well-quasi-ordered labels. The application to labelled ages is open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

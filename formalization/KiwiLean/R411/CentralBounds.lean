@@ -20,7 +20,7 @@ def energy (r : ℕ) (D β t d : ℝ) :=
 def envelope (r : ℕ) (B β K H d t D δ : ℝ) :=
   (1 + min B (4*H) * (1/r + √(δ*factor K β t d))) * energy r D β t d
 
-theorem factor_upper (hk : 38 ≤ K) (hp : 0 < H) (hu : H ≤ K)
+theorem factor_from26 (hk : 26 ≤ K) (hp : 0 < H) (hu : H ≤ K)
     (hb' : β ≤ 1) (ht : H/2 ≤ t*(2-d)) :
     factor K β t d * H ≤ 2.25*K := by
   have hk' : 0 < K := by linarith
@@ -40,7 +40,12 @@ theorem factor_upper (hk : 38 ≤ K) (hp : 0 < H) (hu : H ≤ K)
   unfold factor
   linarith only [mul_le_mul_of_nonneg_right h1 hp.le, h2,hu,hk]
 
-theorem sqrt_delta_upper (hk : 38 ≤ K) (hp : 0 < H) (hu : H ≤ K)
+theorem factor_upper (hk : 38 ≤ K) (hp : 0 < H) (hu : H ≤ K)
+    (hb' : β ≤ 1) (ht : H/2 ≤ t*(2-d)) :
+    factor K β t d * H ≤ 2.25*K :=
+  factor_from26 (by linarith) hp hu hb' ht
+
+theorem sqrt_delta_from26 (hk : 26 ≤ K) (hp : 0 < H) (hu : H ≤ K)
     (hb : 0.92 ≤ β) (hb' : β ≤ 1) (ht : H/2 ≤ t*(2-d)) (hδ : δ ≤ 1/K) :
     √(δ * factor K β t d) ≤ 1.5/√H := by
   have hk' : 0 < K := by linarith
@@ -48,11 +53,16 @@ theorem sqrt_delta_upper (hk : 38 ≤ K) (hp : 0 < H) (hu : H ≤ K)
   have hf : 0 ≤ factor K β t d := by unfold factor; positivity
   rw [Real.sqrt_le_iff,div_pow,Real.sq_sqrt hp.le,le_div_iff₀ hp]
   refine ⟨by positivity,?_⟩
-  have hh := factor_upper hk hp hu hb' ht
+  have hh := factor_from26 hk hp hu hb' ht
   rw [mul_assoc]
   refine (mul_le_mul hδ hh (mul_nonneg hf hp.le) (by positivity)).trans ?_
   field_simp
   norm_num
+
+theorem sqrt_delta_upper (hk : 38 ≤ K) (hp : 0 < H) (hu : H ≤ K)
+    (hb : 0.92 ≤ β) (hb' : β ≤ 1) (ht : H/2 ≤ t*(2-d)) (hδ : δ ≤ 1/K) :
+    √(δ * factor K β t d) ≤ 1.5/√H :=
+  sqrt_delta_from26 (by linarith) hp hu hb hb' ht hδ
 
 theorem energy_exp (hr : 26 ≤ r) (ht : β*t ≤ (r:ℝ)-1) :
     energy r D β t d ≤ √((2-d)/(d*D))*Real.exp (1-β*t) := by
@@ -76,11 +86,12 @@ theorem prefactor_upper (hk : 0 < K) (hp : 0 < H) (hd : 0 ≤ d)
     div_le_div_iff₀ h (by positivity)]
   exact ⟨by positivity,by linarith only [hdD,mul_nonneg hd (mul_pos hk hp).le,(mul_pos hk hp).le]⟩
 
-theorem envelope_upper (hk : 38 ≤ K) (hp : 36 ≤ H) (hu : H ≤ K)
+theorem envelope_flexible {A : ℝ} (hk : 26 ≤ K) (hp : 23 ≤ H) (hu : H ≤ K)
     (hr : 26 ≤ r) (hr' : H ≤ 2*r) (hb : 0.92 ≤ β) (hb' : β ≤ 1)
     (ht : H/2 ≤ t*(2-d)) (hδ : δ ≤ 1/K) (hv : β*t ≤ (r:ℝ)-1)
-    (hd : 0 ≤ d) (hdD : 0.475*K*H ≤ d*D) (ht' : H/4 ≤ t) :
-    envelope r B β K H d t D δ ≤ 16 / √K * Real.exp (1-0.23*H) := by
+    (hd : 0 ≤ d) (hdD : 0.475*K*H ≤ d*D) (ht' : H/4 ≤ t)
+    (hA : 2.1*(9+6*√H) ≤ A*√H) :
+    envelope r B β K H d t D δ ≤ A / √K * Real.exp (1-0.23*H) := by
   have hk0 : 0 < K := by linarith
   have hp0 : 0 < H := by linarith
   have hr0 : 0 < (r:ℝ) := by linarith
@@ -90,7 +101,7 @@ theorem envelope_upper (hk : 38 ≤ K) (hp : 36 ≤ H) (hu : H ≤ K)
     linarith
   have henergy : 0 ≤ energy r D β t d := by unfold energy; positivity
   have h1 : 1 + min B (4*H) * (1/r + √(δ*factor K β t d)) ≤ 9+6*√H := by
-    have hh := sqrt_delta_upper hk hp0 hu hb hb' ht hδ
+    have hh := sqrt_delta_from26 hk hp0 hu hb hb' ht hδ
     have hu1 : H*(1/r) ≤ 2 := by rw [← mul_div_assoc,div_le_iff₀ hr0]; linarith
     have hu2 : H*(1.5/√H) = 1.5*√H := by
       rw [← mul_div_assoc,div_eq_iff (by positivity)]
@@ -104,8 +115,16 @@ theorem envelope_upper (hk : 38 ≤ K) (hp : 36 ≤ H) (hu : H ≤ K)
   refine le_trans (mul_le_mul h1 h2 henergy (by positivity)) ?_
   rw [← mul_assoc]
   apply mul_le_mul_of_nonneg_right _ (by positivity)
-  have he : 6 ≤ √H := Real.le_sqrt_of_sq_le (by linarith)
   field_simp
+  linarith
+
+theorem envelope_upper (hk : 38 ≤ K) (hp : 36 ≤ H) (hu : H ≤ K)
+    (hr : 26 ≤ r) (hr' : H ≤ 2*r) (hb : 0.92 ≤ β) (hb' : β ≤ 1)
+    (ht : H/2 ≤ t*(2-d)) (hδ : δ ≤ 1/K) (hv : β*t ≤ (r:ℝ)-1)
+    (hd : 0 ≤ d) (hdD : 0.475*K*H ≤ d*D) (ht' : H/4 ≤ t) :
+    envelope r B β K H d t D δ ≤ 16 / √K * Real.exp (1-0.23*H) := by
+  refine envelope_flexible (by linarith) (by linarith) hu hr hr' hb hb' ht hδ hv hd hdD ht' ?_
+  have he : 6 ≤ √H := Real.le_sqrt_of_sq_le (by linarith)
   linarith
 
 #print axioms sqrt_delta_upper

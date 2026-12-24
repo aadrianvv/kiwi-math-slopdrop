@@ -18,13 +18,13 @@ def bound (n k : ℕ) :=
   envelope (n-k) (scale n k) (beta n k) k (H n k) (distance n k) (time n k)
     (gap n k) (1-beta n k-1/((n-k:ℕ):ℝ))
 
-theorem beta_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+theorem beta_from26 (hk : 26 ≤ k) (hr : 26 ≤ n-k) :
     0.92 ≤ beta n k ∧ beta n k ≤ 1 ∧ 1-beta n k-1/((n-k:ℕ):ℝ) ≤ 1/k := by
   let r : ℝ := ((n-k:ℕ):ℝ)
   let K : ℝ := k
   let N : ℝ := n
   have hr' : 26 ≤ r := by unfold r; exact_mod_cast hr
-  have hk' : 38 ≤ K := by unfold K; exact_mod_cast hk
+  have hk' : 26 ≤ K := by unfold K; exact_mod_cast hk
   have hr0 : 0 < r := by linarith
   have hk0 : 0 < K := by linarith
   have he : N = r+K := by unfold N r K; rw [Nat.cast_sub (by omega : k ≤ n)]; ring
@@ -37,7 +37,7 @@ theorem beta_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
     field_simp
     ring
   let q := (2*K+1)/(2*K+3)
-  have hq : 0.97 ≤ q := by unfold q; rw [le_div_iff₀ (by positivity)]; linarith
+  have hq : 0.96 ≤ q := by unfold q; rw [le_div_iff₀ (by positivity)]; linarith
   have hu : q ≤ 1 := by unfold q; rw [div_le_one (by positivity)]; linarith
   have hl : 1-1/r ≤ (N^2-(K+1)^2)/(N^2-K^2) := by
     rw [le_div_iff₀ hm,he]
@@ -47,7 +47,7 @@ theorem beta_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
   have hβ : (1-1/r)*q ≤ beta n k := by
     rw [eq]
     exact mul_le_mul_of_nonneg_right hl (by linarith : 0 ≤ q)
-  refine ⟨le_trans (by norm_num : (0.92:ℝ) ≤ 0.96*0.97)
+  refine ⟨le_trans (by norm_num : (0.92:ℝ) ≤ 0.96*0.96)
     ((mul_le_mul ht hq (by norm_num) (by linarith)).trans hβ),?_,?_⟩
   · rw [eq]
     exact (mul_le_of_le_one_left (by linarith : 0 ≤ q) ((div_le_one hm).mpr (by nlinarith))).trans hu
@@ -55,7 +55,11 @@ theorem beta_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
     change 1-beta n k-1/r ≤ 1/K
     linarith only [hβ,hs,mul_nonneg (show 0 ≤ 1/r by positivity) (sub_nonneg.mpr hu)]
 
-theorem distance_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+theorem beta_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+    0.92 ≤ beta n k ∧ beta n k ≤ 1 ∧ 1-beta n k-1/((n-k:ℕ):ℝ) ≤ 1/k :=
+  beta_from26 (by omega) hr
+
+theorem distance_from26 (hk : 26 ≤ k) (hr : 26 ≤ n-k) :
     0 ≤ distance n k ∧ distance n k ≤ 1 ∧
     distance n k * (2-distance n k) = (k:ℝ)*(k+1)/n^2 := by
   have hn : (k:ℝ)+26 ≤ n := by exact_mod_cast (show k+26 ≤ n by omega)
@@ -66,14 +70,19 @@ theorem distance_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
   unfold distance
   exact ⟨by nlinarith,by linarith [Real.sqrt_nonneg (1-(k:ℝ)*(k+1)/n^2)],by linarith⟩
 
-theorem time_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+theorem distance_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+    0 ≤ distance n k ∧ distance n k ≤ 1 ∧
+    distance n k * (2-distance n k) = (k:ℝ)*(k+1)/n^2 :=
+  distance_from26 (by omega) hr
+
+theorem time_from26 (hk : 26 ≤ k) (hr : 26 ≤ n-k) :
     H n k/2 ≤ time n k * (2-distance n k) ∧ H n k/4 ≤ time n k ∧
     beta n k * time n k ≤ ((n-k:ℕ):ℝ)-1 := by
   have hn : (k:ℝ)+26 ≤ n := by exact_mod_cast (show k+26 ≤ n by omega)
   have hn' : 0 < (n:ℝ) := by linarith
-  have hk' : (38:ℝ) ≤ k := by exact_mod_cast hk
+  have hk' : (26:ℝ) ≤ k := by exact_mod_cast hk
   have hp : 0 < scale n k := by unfold scale; exact div_pos (by nlinarith) (by positivity)
-  obtain ⟨hd,hu,he⟩ := distance_bounds hk hr
+  obtain ⟨hd,hu,he⟩ := distance_from26 hk hr
   have ht : H n k/2 ≤ time n k * (2-distance n k) := by
     rw [time,mul_assoc,he,H,scale]
     field_simp
@@ -94,11 +103,16 @@ theorem time_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
   field_simp
   nlinarith
 
-theorem distance_gap (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+theorem time_bounds (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+    H n k/2 ≤ time n k * (2-distance n k) ∧ H n k/4 ≤ time n k ∧
+    beta n k * time n k ≤ ((n-k:ℕ):ℝ)-1 :=
+  time_from26 (by omega) hr
+
+theorem distance_gap_from26 (hk : 26 ≤ k) (hr : 26 ≤ n-k) :
     0.475*k*H n k ≤ distance n k * gap n k := by
   have hn : (k:ℝ)+26 ≤ n := by exact_mod_cast (show k+26 ≤ n by omega)
   have hn' : 0 < (n:ℝ) := by linarith
-  obtain ⟨hd,_,he⟩ := distance_bounds hk hr
+  obtain ⟨hd,_,he⟩ := distance_from26 hk hr
   have hl : 0.95*((n:ℝ)^2-k^2) ≤ gap n k := by unfold gap; nlinarith
   have hu : (k:ℝ)^2/(2*n^2) ≤ distance n k := by
     refine le_trans (b := ((k:ℝ)*(k+1)/n^2)/2) ?_ ?_
@@ -108,6 +122,10 @@ theorem distance_gap (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
   unfold H
   field_simp
   ring
+
+theorem distance_gap (hk : 38 ≤ k) (hr : 26 ≤ n-k) :
+    0.475*k*H n k ≤ distance n k * gap n k :=
+  distance_gap_from26 (by omega) hr
 
 theorem H_upper (hk : k ≤ n) (hn : 0 < n) :
     H n k ≤ k ∧ H n k ≤ 2*((n-k:ℕ):ℝ) := by
@@ -130,6 +148,17 @@ theorem bound_upper (hk : 38 ≤ k) (hr : 26 ≤ n-k) (hp : 36 ≤ H n k) :
   exact envelope_upper (by exact_mod_cast hk) hp hu hr hr' hb hb' ht hδ hv
     (distance_bounds hk hr).1 (distance_gap hk hr) ht'
 
+theorem bound_from26 (hk : 26 ≤ k) (hr : 26 ≤ n-k) (hp : 23 ≤ H n k) :
+    bound n k ≤ 17 / √(k:ℝ) * Real.exp (1-0.23*H n k) := by
+  obtain ⟨hb,hb',hδ⟩ := beta_from26 hk hr
+  obtain ⟨ht,ht',hv⟩ := time_from26 hk hr
+  obtain ⟨hu,hr'⟩ := H_upper (show k ≤ n by omega) (by omega)
+  refine envelope_flexible (by exact_mod_cast hk) hp hu hr hr' hb hb' ht hδ hv
+    (distance_from26 hk hr).1 (distance_gap_from26 hk hr) ht' ?_
+  have he : 4.75 ≤ √(H n k) := Real.le_sqrt_of_sq_le (by linarith)
+  linarith
+
+#print axioms bound_from26
 #print axioms bound_upper
 
 end KiwiLean.R411.Central

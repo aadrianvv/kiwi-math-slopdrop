@@ -63,9 +63,19 @@ stationary comparisons. Orders [4 through 30](KiwiLean/R411/KarlinQuarter.lean)
 and [31 through 49](KiwiLean/R411/QuarterDecay.lean) use the fractional
 test with different bounds on the decay.
 
-Coverage remains partial for 2 ≤ n < 256. The union of these theorems
-covers 18,690 of the 32,385 pairs (n,k) in that range, counting overlapping
-cases once. The written proof uses a separate
+[KarlinHalf](KiwiLean/R411/KarlinHalf.lean) extends the comparison through
+the first half of the orders when n ≥ 100. Combining it with the middle
+orders gives `karlin_through_n_minus_fifty` for every 1 ≤ k ≤ n−50 in
+this range.
+
+[KarlinBackward](KiwiLean/R411/KarlinBackward.lean) treats the upper half
+by measuring the distance n−k from the last order. It extends the range
+through n−26 for n ≥ 100.
+
+For 2 ≤ n < 256 the combined results cover 23,634 of 32,385 pairs
+(n,k) for every nonnegative cap. The remaining cases for these theorems
+are 2 ≤ n < 100 and the last 25 derivative orders for 100 ≤ n < 256.
+The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
 
@@ -75,10 +85,10 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinFirstQuarter
+lake build KiwiLean.R411.KarlinBackward
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinAllOrders.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinFirstQuarter.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders KiwiLean.R411.KarlinFirstQuarter
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinBackward.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders KiwiLean.R411.KarlinBackward
 ```
 
 The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.

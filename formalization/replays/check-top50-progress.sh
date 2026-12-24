@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checked advances after the initial Dot snapshot. Pass one or more result IDs
-# for a smaller replay. With no arguments all five groups are checked.
+# for a smaller replay. With no arguments all six groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R404 R419 R411 R418 R407; fi
+if [[ $# == 0 ]]; then set -- R404 R419 R411 R418 R407 R408; fi
 modules=()
 for result in "$@"; do
   case "$result" in
@@ -103,6 +103,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{TerminalTrapezoid,ThirdBarrier,ThirdInterior,ThirdWitness,KarlinAllOrders})
       modules+=(KiwiLean.R411.{QuarterGaps,QuarterAmplitude,QuarterFractional,QuarterRatios,QuarterStationary,KarlinQuarter})
       modules+=(KiwiLean.R411.{NarrowGaps,NarrowCentral,NarrowSlope,KarlinNarrow,QuarterNear,QuarterDecay,QuarterCollar,KarlinFirstQuarter})
+      modules+=(KiwiLean.R411.{HalfReference,HalfRatios,HalfFractional,HalfComparisons,KarlinHalf})
+      modules+=(KiwiLean.R411.{BackwardReference,BackwardCollar,BackwardComparisons,KarlinBackward})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -150,6 +152,9 @@ for result in "$@"; do
       modules+=(KiwiLean.P25a.{GridScale,PairGap,GuardedRegions})
       modules+=(KiwiLean.P25a.{Rectangular,Projections,FormulaRegions,TraceCodes,TraceAssembly,SampleBound,CountableModels})
       modules+=(KiwiLean.P25a.{CountableIso,NIPTransfer,AllModels,OrbitGap})
+      ;;
+    R408|P25b)
+      modules+=(KiwiLean.P25b.{MinimalBad,GapTree})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
