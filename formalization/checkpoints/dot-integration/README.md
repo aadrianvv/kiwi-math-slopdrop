@@ -87,6 +87,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **28 · Monadic NIP and exponential orbit growth.** [JointOrbits](../../KiwiLean/P25a/JointOrbits.lean) gives the back-and-forth argument for joint orbits on a subset. [SupportedGluing](../../KiwiLean/P25a/SupportedGluing.lean) proves the gluing and complement results of §3 using the R418 orbit machinery. Replay this group with `R407`.
 * **41.** [ContactSpacing](../../KiwiLean/R411/ContactSpacing.lean) and [AlternantReduction](../../KiwiLean/R411/AlternantReduction.lean) reduce the remaining endpoint neighborhood in the large-order range to existence of an alternating function whose highest jet is constant on the initial interval. Existence remains open.
 
+### Counting with cuts and a variational construction
+
+* **28.** [Exponential](../../KiwiLean/P25a/Exponential.lean) proves exponential growth of the set orbit counts from uniformly bounded cuts. [RowContacts](../../KiwiLean/P25a/RowContacts.lean) starts the proof that cuts exist.
+* **41.** [FrozenMaximizer](../../KiwiLean/R411/FrozenMaximizer.lean) obtains a maximizer by compactness, [FrozenSeparation](../../KiwiLean/R411/FrozenSeparation.lean) supplies a supporting functional and [DifferenceKernel](../../KiwiLean/R411/DifferenceKernel.lean) recovers contacts from finite differences. Alternation still needs to be established.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

@@ -72,6 +72,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{CollarCone,CollarPairs,CollarSigns})
       modules+=(KiwiLean.R411.{CollarVariation,CollarTaylor,CollarPolynomial,CollarSplit,CollarAlternant})
       modules+=(KiwiLean.R411.{WeakVariation,ContactSpacing,AlternantReduction})
+      modules+=(KiwiLean.R411.{JetCompactness,FrozenMaximizer,FrozenSeparation,DualContacts,DualKernel,DifferenceKernel,DifferenceSigns})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -105,6 +106,7 @@ for result in "$@"; do
       ;;
     R407)
       modules+=(KiwiLean.P25a.{JointOrbits,Residual,Classes,GuardActions,SupportedGluing})
+      modules+=(KiwiLean.P25a.{TreeCode,SetGluing,GuardPalette,GuardTrees,Exponential,RowContacts})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
