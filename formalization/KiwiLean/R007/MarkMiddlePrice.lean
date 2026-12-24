@@ -33,9 +33,9 @@ private theorem left_middle_price {ι : Type} [Countable ι] (hm : MarkovState Z
   have eq (w : Ω) : F (fun i => Z (q i) w) = M.indicator (fun x => v (Z t x)) w := by
     by_cases hw : w∈M
     · have h' : (fun i => Z (q i) w) ∈ U := hw
-      exact (indicator_of_mem h' _).trans (indicator_of_mem hw _).symm
+      exact (indicator_of_mem h' _).trans (indicator_of_mem hw (fun x => v (Z t x))).symm
     · have h' : (fun i => Z (q i) w) ∉ U := hw
-      exact (indicator_of_notMem h' _).trans (indicator_of_notMem hw _).symm
+      exact (indicator_of_notMem h' _).trans (indicator_of_notMem hw (fun x => v (Z t x))).symm
   simp_rw [eq] at E
   rw [setLIntegral_indicator mM,inter_comm M] at E
   refine E.trans ?_
@@ -56,8 +56,8 @@ private theorem right_mark_inter {ι : Type} [Countable ι] (hm : MarkovState Z 
   have Xmeas : MeasurableSet X := (prior_meas hZ s) hY
   have val (w : Ω) : W (prior Z s w) = X.indicator (fun _ => (1:ℝ≥0∞)) w := by
     by_cases hw : prior Z s w∈Y
-    · exact (indicator_of_mem hw _).trans (indicator_of_mem (show w∈X from hw) _).symm
-    · exact (indicator_of_notMem hw _).trans (indicator_of_notMem (show w∉X from hw) _).symm
+    · exact (indicator_of_mem hw _).trans (indicator_of_mem (show w∈X from hw) (fun _ => (1:ℝ≥0∞))).symm
+    · exact (indicator_of_notMem hw _).trans (indicator_of_notMem (show w∉X from hw) (fun _ => (1:ℝ≥0∞))).symm
   have E := marked_future_price hm hs hZ hl q hq hB s (W:=W) (measurable_const.indicator hY)
   simp_rw [val] at E
   rw [lintegral_indicator_const Xmeas,one_mul,Measure.restrict_apply Xmeas] at E
