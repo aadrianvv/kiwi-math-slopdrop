@@ -71,12 +71,12 @@ theorem separated_spaced {R m : ℕ} (size : 3*m < R) : separated R m ⊆ spaced
   exact GPSLocal.opposite_clusters B ij same
     (((first.mono (allowed i rfl)).trans bridge).trans (second.mono (allowed j same.symm)).symm)
 
-theorem critical_spaced {D : ℝ → Set Site} {B d : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem critical_spaced {d : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ C : ℕ, 32 ≤ C ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ R : ℕ in atTop,
       a ≤ (siteLaw critical).real (spaced R (R/C)) * (R:ℝ)^(5/4:ℝ) := by
-  obtain ⟨C,Cp,a,ap,law⟩ := critical_separated disks papers dp sharp
+  obtain ⟨C,Cp,a,ap,law⟩ := critical_separated prices dp sharp
   refine ⟨max C 32,le_max_right _ _,a,ap,?_⟩
   filter_upwards [law,eventually_gt_atTop 0] with R low rp
   have mz : R/max C 32 ≤ R/C := Nat.div_le_div_left (le_max_left C 32) Cp

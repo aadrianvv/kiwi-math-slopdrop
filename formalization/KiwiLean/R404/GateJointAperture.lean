@@ -50,15 +50,14 @@ theorem shell_four_power {b L : ℝ} (control : shellUpper b L) (L1 : 1 ≤ L)
   push_cast
   ring
 
-theorem rect_and_annulus {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem rect_and_annulus {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ b K L : ℝ, 0 < b ∧ 1 ≤ K ∧ 1 ≤ L ∧ ∀ n : ℕ, 1 ≤ n → ∀ p : Icc (0:ℝ) 1,
       (p:ℝ) < 1/2 → (1/2-(p:ℝ)) * (n:ℝ)^(3/4:ℝ) ≤ b →
       ∀ q : Icc (0:ℝ) 1, (q:ℝ) ∈ Ioo (p:ℝ) (1/2:ℝ) →
         RectArmPower q (4*n) K ∧ annularUpper q n L := by
-  obtain ⟨a,L,ap,L1,control⟩ := full_phase_window_from_critical_orders disks
-    (critical_orders_from_literature papers) env
+  obtain ⟨a,L,ap,L1,control⟩ := full_phase_window_from_prices prices env
   let F := annFourCost L
   let K := tripleCoeff M H F
   let A := max 1 (pivotalSumConstant (completeCoeff M H K))

@@ -72,11 +72,11 @@ theorem selection (p : Icc (0:ℝ) 1) {R W m D N : ℕ} (dp : 1 ≤ D) (big : 3*
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast card) measureReal_nonneg
 
-theorem critical_lower_of_routing {D : ℝ → Set Site} {B d : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem critical_lower_of_routing {d : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (paths : routingProblem) : CriticalLower := by
-  obtain ⟨C,Cp,a,ap,law⟩ := critical_spaced disks papers dp sharp
+  obtain ⟨C,Cp,a,ap,law⟩ := critical_spaced prices dp sharp
   obtain ⟨M,N,cm,route⟩ := paths C Cp
   obtain ⟨k,kp,cost⟩ := uniform_route_price N
   obtain ⟨T,fromT⟩ := eventually_atTop.mp (law.and route)

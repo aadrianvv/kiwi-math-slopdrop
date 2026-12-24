@@ -14,15 +14,15 @@ theorem block_mono {B C : Set Site} (sub : B ⊆ C) (A : Set Config) :
   rintro ω ⟨⟨ν,hν,e⟩,⟨μ,hμ,f⟩⟩
   exact ⟨⟨ν,hν,e.mono (compl_subset_compl.mpr sub)⟩,⟨μ,hμ,f.mono (compl_subset_compl.mpr sub)⟩⟩
 
-theorem uniform_enlargement {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem uniform_enlargement {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ b K : ℝ, 0 < b ∧ 0 < K ∧ ∀ (n t : ℕ) (z : Site), 20 ≤ t → innerBlock n z t →
     ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ))*(t:ℝ)^(3/4:ℝ) ≤ b →
     ∀ (I : Finset Site) (E : Site → Set Site), boxAround z t ⊆ ⋃ i ∈ I, E i →
     (siteLaw p).real (blockPivot (horizontalRect 0 0 n n) (boxAround z (t/4))) ≤
       K * ∑ i ∈ I, (siteLaw p).real (blockPivot (horizontalRect 0 0 n n) (E i)) := by
-  obtain ⟨e,q,ep,qp,windows⟩ := local_windows disks papers env
+  obtain ⟨e,q,ep,qp,windows⟩ := local_windows prices env
   let c := (q^(2*20+1))^4
   have cp : 0 < c := by unfold c; positivity
   let L : ℝ := (804:ℝ)^(3/4:ℝ)

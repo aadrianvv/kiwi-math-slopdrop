@@ -80,14 +80,14 @@ theorem clear_bound (p : Icc (0:ℝ) 1) (r s : ℕ) (rp : 4 ≤ r) (L : Finset S
 
 /-- Uniform for all cuts with linearly many centres, even when both
 the location and the width of the cut depend on the target radius. -/
-theorem critical_clear {D : ℝ → Set Site} {B d : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem critical_clear {d : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (A : ℕ) :
     ∃ n : ℕ, 1 ≤ n ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ r : ℕ in atTop, ∀ s : ℕ, 1 ≤ s → s*n ≤ r →
       ∀ L : Finset Site, L.card ≤ A*n → (∀ z ∈ L, 6*r ≤ latticeDist 0 z) →
         a ≤ (siteLaw critical).real (clear r s L) * (r:ℝ)^(5/4:ℝ) := by
-  obtain ⟨K,K1,power⟩ := critical_four_on_cut disks papers
+  obtain ⟨K,K1,power⟩ := prices.four
   let a := (d / (40:ℝ)^(5/4:ℝ))/4
   have ap : 0 < a := by unfold a; positivity
   have small : Tendsto (fun n : ℕ => 2*d*((A:ℝ)*K) * (n:ℝ)^(-(1/8:ℝ))) atTop (𝓝 0) := by

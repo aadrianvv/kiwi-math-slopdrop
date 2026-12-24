@@ -76,11 +76,32 @@ theorem fixed_disk_to_small_box {D:ℝ→Set Site}{B:ℝ}(disks:DiskMasks D B) (
   rw [Real.div_rpow (zero_le_one.trans sr) tr.le,←mul_div_assoc,le_div_iff₀ (Real.rpow_pos_of_pos tr _)]
   exact raw.trans (le_mul_of_one_le_right A0 (Real.one_le_rpow sr (by norm_num)))
 
-theorem critical_anchor_initialization {D:ℝ→Set Site}{B:ℝ}(disks:DiskMasks D B) (orders:CriticalDiskOrders D)
-    (floor:ℝ):∃K:ℝ,floor≤K ∧ 1≤K ∧ ∀Q:ShellQuery,(siteLaw critical).real Q.event≤(K/2)*anchorWeight Q:=by
-  obtain ⟨H,_,h⟩:=fixed_disk_to_small_box disks orders
-  obtain ⟨C,_,c⟩:=coarse_disk_all disks orders 2 (Or.inl rfl)
-  obtain ⟨E,_,e⟩:=coarse_disk_all disks orders 4 (Or.inr rfl)
+/-- The actual critical estimates for balanced four arms and for
+the asymmetric six-arm shortcut event. The stronger exponent on
+macroscopic four arms pays for separation along a cut. -/
+structure CriticalPrices : Prop where
+  micro : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ 3 → s ≤ t →
+    phaseCost critical 2 x s t ≤ K*((s:ℝ)/t)^(5/4:ℝ)
+  four : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
+    phaseCost critical 2 x s t ≤ K*((s:ℝ)/t)^(9/8:ℝ)
+  six : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
+    phaseCost critical 4 x s t ≤ K*((s:ℝ)/t)^(5/2:ℝ)
+
+def AnchorInitialization : Prop :=
+  ∀ floor : ℝ, ∃ K : ℝ, floor ≤ K ∧ 1 ≤ K ∧
+    ∀ Q : ShellQuery, (siteLaw critical).real Q.event ≤ (K/2)*anchorWeight Q
+
+private theorem from_estimates
+    (micro : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ 3 → s ≤ t →
+      phaseCost critical 2 x s t ≤ K*((s:ℝ)/t)^(5/4:ℝ))
+    (four : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
+      phaseCost critical 2 x s t ≤ K*((s:ℝ)/t)^(1:ℝ))
+    (six : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
+      phaseCost critical 4 x s t ≤ K*((s:ℝ)/t)^(5/2:ℝ)) : AnchorInitialization := by
+  intro floor
+  obtain ⟨H,_,h⟩ := micro
+  obtain ⟨C,_,c⟩ := four
+  obtain ⟨E,_,e⟩ := six
   let M:=max 1 (max H (max C E))
   let K:=max floor (2*M)
   have upper:M≤K/2:=by have z:2*M≤K:=le_max_right _ _;linarith
@@ -104,6 +125,23 @@ theorem critical_anchor_initialization {D:ℝ→Set Site}{B:ℝ}(disks:DiskMasks
     calc _≤E*anchorWeight Q:=by rw [wh];exact e Q.center Q.inner Q.outer Q.pos Q.ordered
          _≤_:=factor E (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _))
 
+theorem CriticalPrices.anchor (prices : CriticalPrices) : AnchorInitialization := by
+  refine from_estimates prices.micro ?_ prices.six
+  obtain ⟨K,K1,pay⟩ := prices.four
+  refine ⟨K,K1,?_⟩
+  intro x s t sp st
+  apply (pay x s t sp st).trans
+  apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans K1)
+  have tp : 0 < (t:ℝ) := Nat.cast_pos.mpr (show 0 < t by omega)
+  exact Real.rpow_le_rpow_of_exponent_ge (by positivity)
+    ((div_le_one tp).mpr (by exact_mod_cast st)) (by norm_num)
+
+theorem critical_anchor_initialization {D:ℝ→Set Site}{B:ℝ}(disks:DiskMasks D B) (orders:CriticalDiskOrders D)
+    (floor:ℝ):∃K:ℝ,floor≤K ∧ 1≤K ∧ ∀Q:ShellQuery,(siteLaw critical).real Q.event≤(K/2)*anchorWeight Q:=by
+  exact from_estimates (fixed_disk_to_small_box disks orders)
+    (coarse_disk_all disks orders 2 (Or.inl rfl)) (coarse_disk_all disks orders 4 (Or.inr rfl)) floor
+
+#print axioms CriticalPrices.anchor
 #print axioms fixed_disk_to_small_box
 #print axioms critical_anchor_initialization
 end KiwiLean.R404.Triangular.ArmMenger

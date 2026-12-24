@@ -17,15 +17,15 @@ private theorem rail_from_window {q : ℝ} {h : ℕ} (hp : 0 < h) {p : Icc (0:�
     (rect_harris p (axisRectangle_finite ..) (axisRectangle_finite ..)
       (upper_horizontalRect ..) (upper_verticalRect ..) (local_horizontalRect ..) (local_verticalRect ..))
 
-theorem local_long_lower {D : ℝ → Set Site} {B d M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem local_long_lower {d M H : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : Pivotal.CriticalEnvelope M H) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ h : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 →
       (1/2-(p:ℝ)) * (h:ℝ)^(3/4:ℝ) ≤ b →
       a ≤ (siteLaw p).real (cross h (34*h) (34*h)) * (h:ℝ)^(5/4:ℝ) := by
-  obtain ⟨a,b,ap,bp,law⟩ := local_lower disks papers dp sharp env
-  obtain ⟨e,q,ep,qp,windows⟩ := local_windows disks papers env
+  obtain ⟨a,b,ap,bp,law⟩ := local_lower prices dp sharp env
+  obtain ⟨e,q,ep,qp,windows⟩ := local_windows prices env
   let L : ℝ := (804:ℝ)^(3/4:ℝ)
   let c := q^(2*32+1) * q^(2*2+1)
   have cp : 0 < c := by unfold c; positivity

@@ -21,14 +21,14 @@ theorem central_of_cross {n : ℕ} (np : 1 ≤ n) (p : Icc (0:ℝ) 1) :
   exact measureReal_mono (cross_lands_at np le_rfl (by omega)
     (by dsimp [hub];omega) (by dsimp [hub];omega) (by dsimp [hub];omega) (by dsimp [hub];omega))
 
-theorem central_lower {D : ℝ → Set Site} {B d M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem central_lower {d M H : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ n : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ)<1/2 →
       (1/2-(p:ℝ))*(n:ℝ)^(3/4:ℝ) ≤ b → a ≤ (siteLaw p).real (central n) * (n:ℝ)^(5/4:ℝ) := by
-  obtain ⟨a,ap,law⟩ := critical_lower disks papers dp sharp
-  obtain ⟨b,K,L,bp,_K1,L1,ready⟩ := rect_and_annulus disks papers env
+  obtain ⟨a,ap,law⟩ := critical_lower prices dp sharp
+  obtain ⟨b,K,L,bp,_K1,L1,ready⟩ := rect_and_annulus prices env
   let V := max 1 (jointBudget K L)
   have vp : 0 < V := zero_lt_one.trans_le (le_max_left _ _)
   have half : 0 < a/2 := by positivity
@@ -91,14 +91,14 @@ theorem pivot_to_clock {r : ℕ} (rp : 1 ≤ r) (p : Icc (0:ℝ) 1) :
   change 40*(r:ℝ) ≤ euclideanRadius z
   linarith only [high]
 
-theorem local_threads {D : ℝ → Set Site} {B d M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem local_threads {d M H : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ r : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ)<1/2 →
       (1/2-(p:ℝ))*(r:ℝ)^(3/4:ℝ) ≤ b →
         a ≤ (siteLaw p).real (alternating (diskExit (40*(r:ℝ)))) * (r:ℝ)^(5/4:ℝ) := by
-  obtain ⟨a,b,ap,bp,good⟩ := central_lower disks papers dp sharp env
+  obtain ⟨a,b,ap,bp,good⟩ := central_lower prices dp sharp env
   obtain ⟨T,fromT⟩ := eventually_atTop.mp good
   refine ⟨a/(80:ℝ)^(5/4:ℝ),b/(80:ℝ)^(3/4:ℝ),div_pos ap (by positivity),div_pos bp (by positivity),?_⟩
   filter_upwards [eventually_ge_atTop (T+1)] with r rp p pc small

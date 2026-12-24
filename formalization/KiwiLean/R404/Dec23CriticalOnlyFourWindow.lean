@@ -12,11 +12,10 @@ namespace KiwiLean.R404.Triangular.ArmMenger
 open Set MeasureTheory Real Pivotal PhysicalArm KiwiLean.R398.Arm
 open scoped ENNReal Classical BigOperators
 
-theorem positive_phase_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}(disks:DiskMasks D err)
-    (orders:CriticalDiskOrders D) (env:CriticalEnvelope M H):
+theorem positive_phase_window_of_init {M H : ℝ} (init : AnchorInitialization) (env:CriticalEnvelope M H):
     ∃b K:ℝ,0<b ∧ 1≤K ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,(critical:ℝ)≤p→((p:ℝ)-critical)*Q.scale≤b→
       (siteLaw p).real Q.event≤K*anchorWeight Q:=by
-  obtain ⟨K,large,K1,base⟩:=critical_anchor_initialization disks orders gateFactor
+  obtain ⟨K,large,K1,base⟩:=init gateFactor
   obtain ⟨z,zp,tri⟩:=small_rank_three_aperture K1 env
   let B:=tripleCoeff M H (annFourCost K)
   let L:=max 1 (totalSiteBudget K B)
@@ -32,13 +31,34 @@ theorem positive_phase_window_from_critical_orders {D:ℝ→Set Site}{err M H:�
          _=_:=by ring)
   exact ⟨b,K,bp,K1,good⟩
 
-theorem four_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}(disks:DiskMasks D err)
+theorem positive_phase_window_from_prices {M H : ℝ} (prices : CriticalPrices) (env:CriticalEnvelope M H):
+    ∃b K:ℝ,0<b ∧ 1≤K ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,(critical:ℝ)≤p→((p:ℝ)-critical)*Q.scale≤b→
+      (siteLaw p).real Q.event≤K*anchorWeight Q:=
+  positive_phase_window_of_init prices.anchor env
+
+theorem positive_phase_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}(disks:DiskMasks D err)
     (orders:CriticalDiskOrders D) (env:CriticalEnvelope M H):
+    ∃b K:ℝ,0<b ∧ 1≤K ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,(critical:ℝ)≤p→((p:ℝ)-critical)*Q.scale≤b→
+      (siteLaw p).real Q.event≤K*anchorWeight Q:=
+  positive_phase_window_of_init (critical_anchor_initialization disks orders) env
+
+theorem four_window_of_init {M H : ℝ} (init : AnchorInitialization) (env:CriticalEnvelope M H):
     ∃b K:ℝ,0<b ∧ 1≤K ∧ Clock.Window b K:=by
-  obtain ⟨b,K,bp,K1,good⟩:=positive_phase_window_from_critical_orders disks orders env
+  obtain ⟨b,K,bp,K1,good⟩:=positive_phase_window_of_init init env
   exact ⟨b,K*(2:ℝ)^(5/4:ℝ),bp,one_le_mul_of_one_le_of_one_le K1 (Real.one_le_rpow (by norm_num) (by norm_num)),
     balanced_window_from_positive_queries K1 good⟩
 
+theorem four_window_from_prices {M H : ℝ} (prices : CriticalPrices) (env:CriticalEnvelope M H):
+    ∃b K:ℝ,0<b ∧ 1≤K ∧ Clock.Window b K:=
+  four_window_of_init prices.anchor env
+
+theorem four_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}(disks:DiskMasks D err)
+    (orders:CriticalDiskOrders D) (env:CriticalEnvelope M H):
+    ∃b K:ℝ,0<b ∧ 1≤K ∧ Clock.Window b K:=
+  four_window_of_init (critical_anchor_initialization disks orders) env
+
+#print axioms positive_phase_window_from_prices
 #print axioms positive_phase_window_from_critical_orders
+#print axioms four_window_from_prices
 #print axioms four_window_from_critical_orders
 end KiwiLean.R404.Triangular.ArmMenger

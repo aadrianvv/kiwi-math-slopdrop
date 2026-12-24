@@ -21,15 +21,14 @@ private theorem phase_mirror (p : Icc (0:ℝ) 1) (z : Site) (s n : ℕ) :
   rw [eq] at pull
   exact pull
 
-theorem shell_drift {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem shell_drift {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ b C : ℝ, 0 < b ∧ 0 < C ∧ ∀ (z : Site) (s n : ℕ), 4 ≤ s → 64*s ≤ n →
       ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ))*(n:ℝ)^(3/4:ℝ) ≤ b →
         phaseCost p 2 z s n ≤ phaseCost critical 2 z s n +
           ((1/2-(p:ℝ)) * (n:ℝ)^(3/4:ℝ)) * C * ((s:ℝ)/n) := by
-  obtain ⟨a,K,ap,K1,control⟩ := positive_phase_window_from_critical_orders disks
-    (critical_orders_from_literature papers) env
+  obtain ⟨a,K,ap,K1,control⟩ := positive_phase_window_from_prices prices env
   obtain ⟨t,tp,tri⟩ := small_rank_three_aperture K1 env
   let T := tripleCoeff M H (annFourCost K)
   let C := max 1 (totalSiteBudget K T)

@@ -32,15 +32,17 @@ private theorem strips_block {p : ℝ → Bias} {c q g η ε Λ : ℝ}
   filter_upwards [len] with R length n nn nh
   exact prior.rsw _ false _ nn (length.imp id (fun h => nh.trans h))
 
-theorem critical_shortcuts {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
+private theorem critical_shortcuts_of_six {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
     (f : σ → NearCriticalMultipointPath z o lam)
-    {c q g η ε a A : ℝ} (strips : PublishedStrips ε q g η)
+    {c q g η ε : ℝ} (strips : PublishedStrips ε q g η)
     (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
-    (paper : CriticalPaperLimits centerDisk) (ap : 0 < a)
-    (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ A) :
+    (bound6 :
+    ∃K≥1,∀Λ:ℝ,0≤Λ→∃d:ℝ,0<d ∧ d≤1 ∧ ∀ᶠ R:ℝ in atTop,∀p:Icc (0:ℝ) 1,
+    |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ))→∀(z:Site)(s t:ℕ),0<s→s<t→(t:ℝ)≤d*R→
+      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(5/2:ℝ)) :
     ∀ j, ∃ b W β : ℝ, 0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧
       ShortcutUnitPublishedInputs (f j).p b W β := by
-  obtain ⟨K,K1,six⟩ := true_two_sided_six_from_critical_papers paper ap one
+  obtain ⟨K,K1,six⟩ := bound6
   obtain ⟨d,dp,d1,est⟩ := six (|lam|+1) (by positivity)
   have bound : MultipointShortcutSixPower f := by
     apply MultipointShortcutSixPower.of_local_window
@@ -52,5 +54,28 @@ theorem critical_shortcuts {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {
   exact bound.shortcutUnitOrdinary (fun j => strips_block strips (by positivity) sharp
     (bounded_parameter (f j)))
 
+theorem critical_shortcuts_from_prices {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
+    (f : σ → NearCriticalMultipointPath z o lam)
+    {c q g η ε a A : ℝ} (strips : PublishedStrips ε q g η)
+    (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (prices : CriticalPrices) (ap : 0 < a)
+    (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ A) :
+    ∀ j, ∃ b W β : ℝ, 0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧
+      ShortcutUnitPublishedInputs (f j).p b W β := by
+  obtain ⟨M,H,env⟩ := Pivotal.critical_envelope_from_two_sided_order ap one
+  obtain ⟨b,K,bp,K1,control⟩ := full_phase_window_from_prices prices env
+  exact critical_shortcuts_of_six f strips sharp ⟨K,K1,six_power_at_all_biases bp K1 control⟩
+
+theorem critical_shortcuts {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
+    (f : σ → NearCriticalMultipointPath z o lam)
+    {c q g η ε a A : ℝ} (strips : PublishedStrips ε q g η)
+    (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (paper : CriticalPaperLimits centerDisk) (ap : 0 < a)
+    (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ A) :
+    ∀ j, ∃ b W β : ℝ, 0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧
+      ShortcutUnitPublishedInputs (f j).p b W β := by
+  exact critical_shortcuts_of_six f strips sharp (true_two_sided_six_from_critical_papers paper ap one)
+
+#print axioms critical_shortcuts_from_prices
 #print axioms critical_shortcuts
 end KiwiLean.R404.Triangular.OrdinaryArms

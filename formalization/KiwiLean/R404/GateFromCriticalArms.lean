@@ -31,13 +31,13 @@ private theorem zone_square (p : Icc (0:ℝ) 1) {r d : ℕ} (safe : d < r) :
   exact (Finset.sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => measureReal_nonneg)).trans_eq
     (Finset.sum_subtype board mem (rectPivotalProbability p (4*r) (4*r)))
 
-variable {D : ℝ → Set Site} {B d M H ε : ℝ}
+variable {d M H ε : ℝ}
 
-theorem scale_response (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem scale_response (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) (ep : 0 < ε) (eh : ε < 1/2) : ScaleResponse ε := by
-  obtain ⟨k,L,kp,lp,a,b,ap,bp,good⟩ := exterior_sum_lower disks papers env ep eh
-  obtain ⟨e,c,pe,cp,law⟩ := exterior_price disks papers dp sharp env kp
+  obtain ⟨k,L,kp,lp,a,b,ap,bp,good⟩ := exterior_sum_lower prices env ep eh
+  obtain ⟨e,c,pe,cp,law⟩ := exterior_price prices dp sharp env kp
   refine ⟨L,c*a,min b e,lp,mul_pos cp ap,lt_min bp pe,?_⟩
   filter_upwards [good,law,eventually_gt_atTop 0] with t blocks price tp r big p pc guard dose
   obtain ⟨u,safe,lower⟩ := blocks r big p pc guard (dose.trans (min_le_left _ _))
@@ -58,11 +58,11 @@ theorem scale_response (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPap
     _ ≤ c * exteriorSum p r t u k := mul_le_mul_of_nonneg_left lower cp.le
     _ ≤ _ := sum.trans (mul_le_mul_of_nonneg_right (zone_square p (by omega)) (by positivity))
 
-theorem gate_from_critical_arms (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem gate_from_critical_arms (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) (ep : 0 < ε) (eh : ε < 1/2) : GateLower ε :=
-  gate_of_square ep eh (local_lower disks papers dp sharp env)
-    (square_of_response ep (scale_response disks papers dp sharp env ep eh))
+  gate_of_square ep eh (local_lower prices dp sharp env)
+    (square_of_response ep (scale_response prices dp sharp env ep eh))
 
 #print axioms scale_response
 #print axioms gate_from_critical_arms

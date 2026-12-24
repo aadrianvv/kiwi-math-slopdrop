@@ -28,15 +28,15 @@ private theorem scales {k t : ℕ} (kp : 64 ≤ k) (late : 16*k ≤ t) :
   rw [add_mul,one_mul,mul_left_comm,mul_comm m] at near
   omega
 
-theorem block_cut_sum {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem block_cut_sum {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ k : ℕ, 64 ≤ k ∧ ∃ b : ℝ, 0 < b ∧ ∀ᶠ t : ℕ in atTop, ∀ (r d : ℕ), d+104*t < r →
     ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ))*(t:ℝ)^(3/4:ℝ) ≤ b →
     blockSum p r t (d+104*t) ≤ 8*blockSum p r t d →
     blockSum p r t d ≤ 2*exteriorSum p r t d k := by
-  obtain ⟨e,J,ep,Jp,enlarge⟩ := zone_enlarge disks papers env
-  obtain ⟨K,Kp,ready⟩ := mesh_four disks papers env
+  obtain ⟨e,J,ep,Jp,enlarge⟩ := zone_enlarge prices env
+  obtain ⟨K,Kp,ready⟩ := mesh_four prices env
   have vanish : Tendsto (fun k : ℕ => 8*J*K * (k:ℝ)^(-(1/8:ℝ))) atTop (𝓝 0) := by
     simpa only [mul_zero,Function.comp_apply] using!
       (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1/8)).comp
@@ -67,14 +67,14 @@ theorem block_cut_sum {D : ℝ → Set Site} {B M H : ℝ}
   have price : 8*J*F ≤ 1/2 := by unfold F; rw [← mul_assoc]; exact small.le
   linarith only [total,mul_le_mul_of_nonneg_right big fp,mul_le_mul_of_nonneg_right price nn]
 
-theorem exterior_sum_lower {D : ℝ → Set Site} {B M H ε : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem exterior_sum_lower {M H ε : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) (ep : 0 < ε) (eh : ε < 1/2) :
     ∃ k L : ℕ, 1 ≤ k ∧ 1 ≤ L ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ t : ℕ in atTop,
     ∀ r : ℕ, L*t ≤ r → ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → NoEarlier ε p (4*r+1) →
     (1/2-(p:ℝ))*(t:ℝ)^(3/4:ℝ) ≤ b →
     ∃ d : ℕ, d+104*t < r ∧ a*(t:ℝ)^2 ≤ exteriorSum p r t d k := by
-  obtain ⟨k,kp,b,bp,cut⟩ := block_cut_sum disks papers env
+  obtain ⟨k,kp,b,bp,cut⟩ := block_cut_sum prices env
   obtain ⟨a,ap,law⟩ := zone_lower ep eh
   obtain ⟨L,lp,margin⟩ := doubling_margin ap
   refine ⟨k,L,by omega,lp,a/2,b,half_pos ap,bp,?_⟩

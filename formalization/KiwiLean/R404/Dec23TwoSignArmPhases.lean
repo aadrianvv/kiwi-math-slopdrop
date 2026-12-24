@@ -10,12 +10,11 @@ namespace KiwiLean.R404.Triangular.ArmMenger
 open Set MeasureTheory Real Pivotal PhysicalArm KiwiLean.R398.Arm
 open scoped ENNReal Classical BigOperators
 
-theorem full_phase_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}
-    (disks:DiskMasks D err)(orders:CriticalDiskOrders D)(env:CriticalEnvelope M H):
+theorem full_phase_window_of_init {M H : ℝ} (init : AnchorInitialization) (env:CriticalEnvelope M H):
     ∃b K:ℝ,0<b ∧ 1≤K ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,|(p:ℝ)-(critical:ℝ)| *Q.scale≤b→
       (siteLaw p).real Q.event≤K*anchorWeight Q:=by
-  obtain ⟨posb,C,bp,_C1,current⟩:=positive_phase_window_from_critical_orders disks orders env
-  obtain ⟨K,big,K1,base⟩:=critical_anchor_initialization disks orders (max gateFactor C)
+  obtain ⟨posb,C,bp,_C1,current⟩:=positive_phase_window_of_init init env
+  obtain ⟨K,big,K1,base⟩:=init (max gateFactor C)
   have CK:C≤K:=(le_max_right _ _).trans big
   have large:gateFactor≤K:=(le_max_left _ _).trans big
   obtain ⟨z,zp,tri⟩:=small_rank_three_aperture K1 env
@@ -53,5 +52,17 @@ theorem full_phase_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}
       ring
     simpa only [v,dual_dual] using neg Q v cq (gap.symm ▸ (dose.trans (min_le_right _ _)))
 
+theorem full_phase_window_from_prices {M H : ℝ} (prices : CriticalPrices) (env:CriticalEnvelope M H):
+    ∃b K:ℝ,0<b ∧ 1≤K ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,|(p:ℝ)-(critical:ℝ)| *Q.scale≤b→
+      (siteLaw p).real Q.event≤K*anchorWeight Q:=
+  full_phase_window_of_init prices.anchor env
+
+theorem full_phase_window_from_critical_orders {D:ℝ→Set Site}{err M H:ℝ}
+    (disks:DiskMasks D err)(orders:CriticalDiskOrders D)(env:CriticalEnvelope M H):
+    ∃b K:ℝ,0<b ∧ 1≤K ∧ ∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,|(p:ℝ)-(critical:ℝ)| *Q.scale≤b→
+      (siteLaw p).real Q.event≤K*anchorWeight Q:=
+  full_phase_window_of_init (critical_anchor_initialization disks orders) env
+
+#print axioms full_phase_window_from_prices
 #print axioms full_phase_window_from_critical_orders
 end KiwiLean.R404.Triangular.ArmMenger

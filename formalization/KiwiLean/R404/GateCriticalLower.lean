@@ -40,17 +40,17 @@ theorem square_routing : routingProblem := by
   rw [mul_assoc]
   omega
 
-theorem critical_lower {D : ℝ → Set Site} {B d : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem critical_lower {d : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
     CriticalLower :=
-  critical_lower_of_routing disks papers dp sharp square_routing
+  critical_lower_of_routing prices dp sharp square_routing
 
-theorem gate_of_signed_comparison {D : ℝ → Set Site} {B d ε : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem gate_of_signed_comparison {d ε : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (cap : SignedComparison ε) : GateLower ε :=
-  gate_of_signed (critical_lower disks papers dp sharp) cap
+  gate_of_signed (critical_lower prices dp sharp) cap
 
 #print axioms square_routing
 #print axioms critical_lower

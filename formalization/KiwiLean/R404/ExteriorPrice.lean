@@ -41,8 +41,8 @@ private theorem mesh_sizes {t k : ℕ} (kp : 1 ≤ k)
   change 2*(8*t) ≤ 1024*D*(h/32)
   rw [mul_assoc]; omega
 
-theorem exterior_price {D : ℝ → Set Site} {B d M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem exterior_price {d M H : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : Pivotal.CriticalEnvelope M H) {k : ℕ} (kp : 1 ≤ k) :
     ∃ b c : ℝ, 0 < b ∧ 0 < c ∧ ∀ᶠ t : ℕ in atTop, ∀ n : ℕ, ∀ z : Site,
@@ -50,8 +50,8 @@ theorem exterior_price {D : ℝ → Set Site} {B d M H : ℝ}
       (1/2-(p:ℝ)) * (t:ℝ)^(3/4:ℝ) ≤ b →
       c * (siteLaw p).real (exterior n z (16*t) (t/(4*k))) ≤
         (siteLaw p).real {ω | pivotalRect n n z ω} * (t:ℝ)^(5/4:ℝ) := by
-  obtain ⟨a,b,ap,bp,lower⟩ := local_long_lower disks papers dp sharp env
-  obtain ⟨e,q,ep,qp,windows⟩ := local_windows disks papers env
+  obtain ⟨a,b,ap,bp,lower⟩ := local_long_lower prices dp sharp env
+  obtain ⟨e,q,ep,qp,windows⟩ := local_windows prices env
   let d' := 4096*k
   let N := 1024*d'
   let G := ((644*d':ℕ):ℝ)^4

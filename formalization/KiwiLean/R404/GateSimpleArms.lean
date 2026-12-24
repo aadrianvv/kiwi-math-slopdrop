@@ -98,12 +98,12 @@ theorem clear_separates {R r m n : ℕ} (big : 4 ≤ r) (inner : 6*r ≤ R) (out
 
 /-- Only the single-hex sharp constant and the unmarked critical
 disk estimates enter. The separation is a fixed fraction of radius. -/
-theorem critical_separated {D : ℝ → Set Site} {B d : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem critical_separated {d : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ C : ℕ, 0 < C ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ R : ℕ in atTop,
       a ≤ (siteLaw critical).real (separated R (R/C)) * (R:ℝ)^(5/4:ℝ) := by
-  obtain ⟨n,np,a,ap,ready⟩ := critical_clear disks papers dp sharp 644
+  obtain ⟨n,np,a,ap,ready⟩ := critical_clear prices dp sharp 644
   obtain ⟨T,fromT⟩ := eventually_atTop.mp ready
   refine ⟨8*(4*n),by omega,a,ap,?_⟩
   filter_upwards [eventually_ge_atTop (8*T+64*n)] with R big

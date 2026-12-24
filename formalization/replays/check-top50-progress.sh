@@ -34,6 +34,10 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{GateLongLower,ExteriorPatch,ExteriorSelection,ExteriorOrder,ExteriorCurves})
       modules+=(KiwiLean.R404.{ExteriorRoute,ExteriorMesh,ExteriorPivot,ExteriorHarris,ExteriorPrice})
       modules+=(KiwiLean.R404.{GateGuard,GateScaleResponse,GateFromCriticalArms})
+      modules+=(KiwiLean.R404.{Dec23CriticalAnchoredPowers,Dec23CriticalOnlyFourWindow,Dec23TwoSignArmPhases})
+      modules+=(KiwiLean.R404.{HexLayer,HexRing,HexFan,HexCut,HexWires,HexClip})
+      modules+=(KiwiLean.R404.{SwitchReveal,SwitchInterface,SwitchSectors,SwitchProtection,SwitchComparison})
+      modules+=(KiwiLean.R404.{SwitchJoin,SwitchMicro,SwitchAnnuli,SwitchPrices})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do

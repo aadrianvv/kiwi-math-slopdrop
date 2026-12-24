@@ -63,7 +63,7 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 
 ### Rank 16 supplies the rank 7 one-arm normalization
 
-The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, critical paper limits and the GPS trajectory law. This replay is separate from the five-group script.
+The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, two fixed-aspect annulus tests and the GPS trajectory law. This replay is separate from the five-group script.
 
 ### Characteristic two, nodal comparison and local pivotal estimates
 
@@ -91,6 +91,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **28.** [Exponential](../../KiwiLean/P25a/Exponential.lean) proves exponential growth of the set orbit counts from uniformly bounded cuts. [RowContacts](../../KiwiLean/P25a/RowContacts.lean) starts the proof that cuts exist.
 * **41.** [FrozenMaximizer](../../KiwiLean/R411/FrozenMaximizer.lean) obtains a maximizer by compactness, [FrozenSeparation](../../KiwiLean/R411/FrozenSeparation.lean) supplies a supporting functional and [DifferenceKernel](../../KiwiLean/R411/DifferenceKernel.lean) recovers contacts from finite differences. Alternation still needs to be established.
+
+### Fixed-aspect tests for rank 7
+
+[HexWires](../../KiwiLean/R404/HexWires.lean) connects four prescribed contacts to consecutive neighbors. [SwitchMicro](../../KiwiLean/R404/SwitchMicro.lean) pays a constant probability cost for this local edit. [SwitchComparison](../../KiwiLean/R404/SwitchComparison.lean) switches unrevealed colors. Together with [SwitchPrices](../../KiwiLean/R404/SwitchPrices.lean), this removes the fixed-radius four-arm hypothesis and reduces the moving-radius estimates to two annulus tests. The [joint theorem](../../optional/r404-absolute-arm/README.md) remains conditional.
 
 ## Initial snapshot replay
 

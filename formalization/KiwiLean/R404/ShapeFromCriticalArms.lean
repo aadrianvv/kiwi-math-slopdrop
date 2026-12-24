@@ -83,14 +83,14 @@ theorem shape_companion_from_critical_arms :
     ∀ {ε c d η : ℝ} {h : Z ≃ₜ Bound}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
     Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
     0 < η → KiwiLean.R398.Arm.DiskPrefactor d η →
-    ArmMenger.CriticalPaperLimits ArmMenger.centerDisk → Nolin.Gates.GateLower ε →
+    ArmMenger.CriticalPrices → Nolin.Gates.GateLower ε →
     Published98 h (fun n => Clock.weight (Clock.diskExit n)) T →
     ∃ Q : ShapeParameter → ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q := by
   obtain ⟨e,pe,he,input⟩ := ordinary_inputs_from_critical_arms (Z := Z) (T := T)
   refine ⟨e,pe,he,?_⟩
-  intro ε c d η h ep le hc hd sharp hη disk paper gate path
+  intro ε c d η h ep le hc hd sharp hη disk prices gate path
   obtain ⟨family,⟨G,Gp,upper⟩,decay,oneWord,cofinal⟩ :=
-    input ep le hc hd sharp hη disk paper gate path
+    input ep le hc hd sharp hη disk prices gate path
   exact shape_companion_from_ordinary_sources ep (le.trans_lt he) family upper Gp decay
     (Real.exp_pos _) (by norm_num) one_pos oneWord hc hd canonical_boundary_circles
     (canonical_annular_sharp sharp) (disk.limit hη) cofinal

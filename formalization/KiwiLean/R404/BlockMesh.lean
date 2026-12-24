@@ -60,13 +60,13 @@ theorem zone_deep {r t d : ℕ} {z : Site} (hz : z ∈ zone r d) (safe : d+t < r
     omega
   omega
 
-theorem zone_enlarge {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem zone_enlarge {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ b K : ℝ, 0 < b ∧ 0 < K ∧ ∀ (r t d : ℕ), 0 < t → d+104*t < r →
     ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ))*(t:ℝ)^(3/4:ℝ) ≤ b →
     blockSum p r (26*t) d ≤ K * blockSum p r t (d+104*t) := by
-  obtain ⟨b,K,bp,kp,enlarge⟩ := uniform_enlargement disks papers env
+  obtain ⟨b,K,bp,kp,enlarge⟩ := uniform_enlargement prices env
   let L : ℝ := (104:ℝ)^(3/4:ℝ)
   have lp : 0 < L := by unfold L; positivity
   have size : 0 < (offsets 104).card := Finset.card_pos.mpr ⟨(0,0),by simp [mem_offsets]⟩

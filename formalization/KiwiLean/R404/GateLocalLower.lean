@@ -10,15 +10,15 @@ namespace KiwiLean.R404.Triangular.Nolin.Gates
 open Set MeasureTheory Filter Clock RectPivotal Pivotal ArmMenger KiwiLean.R398.Arm
 open scoped Classical
 
-variable {D : ℝ → Set Site} {B d M H : ℝ}
+variable {d M H : ℝ}
 
-theorem local_spaced (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem local_spaced (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ C : ℕ, 2048 ≤ C ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ R : ℕ in atTop,
       ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ)) * (R:ℝ)^(3/4:ℝ) ≤ b →
       a ≤ (siteLaw p).real (spaced R (R/C)) * (R:ℝ)^(5/4:ℝ) := by
-  obtain ⟨n,np,a,b,ap,bp,law⟩ := local_clear disks papers dp sharp env
+  obtain ⟨n,np,a,b,ap,bp,law⟩ := local_clear prices dp sharp env
   obtain ⟨T,fromT⟩ := eventually_atTop.mp law
   refine ⟨8*(4*n),by omega,a,b,ap,bp,?_⟩
   filter_upwards [eventually_ge_atTop (8*T+64*n)] with R big p pc dose
@@ -56,13 +56,13 @@ theorem local_spaced (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaper
   exact lower.trans (mul_le_mul (measureReal_mono sub) (grow (5/4) (by norm_num))
     (by positivity) measureReal_nonneg)
 
-theorem local_windows (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem local_windows (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ e q : ℝ, 0 < e ∧ 0 < q ∧ ∀ W h : ℕ, 1 ≤ W → 804*h ≤ W →
       ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ)) * (W:ℝ)^(3/4:ℝ) ≤ e →
         StripWindow p q h ∧ StripWindow (unitInterval.symm p) q h := by
   obtain ⟨q,qp,strips⟩ := record_critical_strip_windows
-  obtain ⟨b,K,L,bp,K1,_L1,ready⟩ := rect_and_annulus disks papers env
+  obtain ⟨b,K,L,bp,K1,_L1,ready⟩ := rect_and_annulus prices env
   have cp := rectRussoConstant_pos (zero_lt_one.trans_le K1)
   refine ⟨min b (q/2/rectRussoConstant K),q/2,lt_min bp (by positivity),by positivity,?_⟩
   intro W h wp short p pc dose
@@ -86,12 +86,12 @@ theorem local_windows (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPape
       ((local_horizontalRect ..).measurableSet (axisRectangle_finite ..))
       (upper_increasing (upper_horizontalRect ..)))
 
-theorem local_lower (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem local_lower (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) : LocalLower := by
-  obtain ⟨C,Cp,a,b,ap,bp,law⟩ := local_spaced disks papers dp sharp env
+  obtain ⟨C,Cp,a,b,ap,bp,law⟩ := local_spaced prices dp sharp env
   obtain ⟨J,N,cj,route⟩ := square_routing C (by omega)
-  obtain ⟨e,q,ep,qp,windows⟩ := local_windows disks papers env
+  obtain ⟨e,q,ep,qp,windows⟩ := local_windows prices env
   obtain ⟨k,kp,cost⟩ := strip_route_price qp N
   obtain ⟨T,fromT⟩ := eventually_atTop.mp (law.and route)
   have jp : 0 < J := by omega

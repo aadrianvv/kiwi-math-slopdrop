@@ -10,14 +10,13 @@ namespace KiwiLean.R404.Triangular.Nolin.Gates
 open Set MeasureTheory Filter Clock RectPivotal Pivotal ArmMenger KiwiLean.R398.Arm
 open scoped Classical Topology
 
-private theorem inner_cap {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+private theorem inner_cap {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ b C : ℝ, 0 < b ∧ 0 < C ∧ ∀ r : ℕ, 8 ≤ r → ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 →
       (1/2-(p:ℝ))*(r:ℝ)^(3/4:ℝ) ≤ b →
         (siteLaw p).real (alternating (diskExit r)) * (r:ℝ)^(5/4:ℝ) ≤ C := by
-  obtain ⟨b,K,bp,K1,law⟩ := full_phase_window_from_critical_orders disks
-    (critical_orders_from_literature papers) env
+  obtain ⟨b,K,bp,K1,law⟩ := full_phase_window_from_prices prices env
   have Kp := zero_lt_one.trans_le (annFourCost_ge K1)
   refine ⟨b,annFourCost K * (4:ℝ)^(5/4:ℝ),bp,by positivity,?_⟩
   intro r rp p pc near
@@ -43,15 +42,15 @@ private theorem inner_cap {D : ℝ → Set Site} {B M H : ℝ}
       (by norm_num) scale) Kp.le)) (by positivity)).trans_eq
   rw [mul_assoc,mul_assoc,← Real.rpow_add pos,neg_add_cancel,Real.rpow_zero,mul_one]
 
-theorem mesh_four {D : ℝ → Set Site} {B M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem mesh_four {M H : ℝ}
+    (prices : CriticalPrices)
     (env : CriticalEnvelope M H) :
     ∃ K : ℝ, 0 < K ∧ ∀ n : ℕ, 64 ≤ n → ∃ b : ℝ, 0 < b ∧ ∀ r s : ℕ, 4 ≤ s → s*n ≤ r →
       ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ))*(r:ℝ)^(3/4:ℝ) ≤ b →
       ∀ L : Finset Site, L.card ≤ 644*n →
       (∑ z ∈ L, phaseCost p 2 z s r) ≤ K * (n:ℝ)^(-(1/8:ℝ)) := by
-  obtain ⟨K,K1,power⟩ := critical_four_on_cut disks papers
-  obtain ⟨a,C,ap,Cp,drift⟩ := shell_drift disks papers env
+  obtain ⟨K,K1,power⟩ := prices.four
+  obtain ⟨a,C,ap,Cp,drift⟩ := shell_drift prices env
   have Kp := zero_lt_one.trans_le K1
   refine ⟨644*(K+1),by positivity,?_⟩
   intro n np
@@ -83,8 +82,8 @@ theorem mesh_four {D : ℝ → Set Site} {B M H : ℝ}
     show -(1/8:ℝ) = 1 + -(9/8:ℝ) by norm_num,Real.rpow_add pos,Real.rpow_one]
   ring
 
-theorem local_clear {D : ℝ → Set Site} {B d M H : ℝ}
-    (disks : PhysicalArm.DiskMasks D B) (papers : CriticalPaperLimits D)
+theorem local_clear {d M H : ℝ}
+    (prices : CriticalPrices)
     (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ n : ℕ, 64 ≤ n ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ r : ℕ in atTop,
@@ -92,9 +91,9 @@ theorem local_clear {D : ℝ → Set Site} {B d M H : ℝ}
       (1/2-(p:ℝ))*(r:ℝ)^(3/4:ℝ) ≤ b → ∀ L : Finset Site, L.card ≤ 644*n →
         (∀ z ∈ L, 6*r ≤ latticeDist 0 z) →
         a ≤ (siteLaw p).real (clear r s L) * (r:ℝ)^(5/4:ℝ) := by
-  obtain ⟨a,b,ap,bp,law⟩ := local_threads disks papers dp sharp env
-  obtain ⟨e,C,ep,Cp,high⟩ := inner_cap disks papers env
-  obtain ⟨K,Kp,ready⟩ := mesh_four disks papers env
+  obtain ⟨a,b,ap,bp,law⟩ := local_threads prices dp sharp env
+  obtain ⟨e,C,ep,Cp,high⟩ := inner_cap prices env
+  obtain ⟨K,Kp,ready⟩ := mesh_four prices env
   have small : Tendsto (fun n : ℕ => C*K * (n:ℝ)^(-(1/8:ℝ))) atTop (𝓝 0) := by
     simpa only [mul_zero,Function.comp_apply] using!
       (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1/8)).comp
