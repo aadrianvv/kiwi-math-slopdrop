@@ -25,8 +25,8 @@ theorem cap_replace_bound {κ:Type} (T r t:ℝ) (x y:(κ⊕Bool)→ℝ)
       s*(a-b)≤w*(2+|b|) := by
     exact (mul_le_mul_of_nonneg_left (by linarith [le_abs_self a,neg_abs_le b] : a-b≤2+|b|) sp).trans
       (mul_le_mul_of_nonneg_right sw (by positivity))
-  have L:=term _ _ dl (exp_pos _).le lb yl
-  have R:=term _ _ dr (exp_pos _).le rb yr
+  have L:=term (y (.inr false)) (x (.inr false)) dl (exp_pos _).le lb yl
+  have R:=term (y (.inr true)) (x (.inr true)) dr (exp_pos _).le rb yr
   change dl*y (.inr false)+dr*y (.inr true)-(dl*x (.inr false)+dr*x (.inr true))≤_
   calc
     _ = dl*(y (.inr false)-x (.inr false))+dr*(y (.inr true)-x (.inr true)) := by ring

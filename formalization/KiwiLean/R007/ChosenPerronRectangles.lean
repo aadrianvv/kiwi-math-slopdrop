@@ -1,6 +1,7 @@
 import KiwiLean.R007.FiniteEndpointLaw
 import KiwiLean.P4a.PerronAsymptotic
 import KiwiLean.P4a.ShiftKilling
+import KiwiLean.P4a.WindowGrid
 import KiwiLean.R007.EndpointRectanglePair
 /-! Genuine probabilities for continuous monitoring and positive-measure
 endpoint rectangles, with a strictly positive leading constant, from the
