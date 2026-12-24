@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, conditional weighted syndrome-cell selection, exact random-syndrome fibers, and the complete fixed-parameter short-kernel construction; same-cell expectations, parameter growth control, and weighted asymptotics remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the fixed-parameter short-kernel construction, and the combined finite random-cell theorem; the lattice-sphere/sign estimate, asymptotic parameter assembly, and weighted pair-mass limit remain open.
 
 ## Checked statements
 
@@ -23,6 +23,8 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/ShortVectors.lean` discharges the Hamming-ball counting hypothesis. `supportEntries` lists the sorted nonzero coordinate/value pairs; it is injective and has length `coordWeight`. Mapping into the explicit finite union of `List.ofFn` images of lengths at most `t` proves `card_codeLists_le` and then `card_shortVectors_zmod_le`: there are at most `(t+1)(d*q)^t` nonzero vectors of weight at most `t`. `exists_noShortKernel_of_bound_lt` converts the strict numerical inequality `(t+1)(d*q)^t < q^ℓ` into an actual `NoShortKernel H t`. Finally, `exists_noShortKernel` uses exponential unboundedness to obtain some `ℓ` for every prime `q`, positive `d`, and `t`; this fixed-parameter existence theorem does not claim the manuscript’s asymptotic growth control on `ℓ`.
 
+`KiwiLean/S0282/Pairs.lean` completes the finite random-cell argument. `sum_sameCellBadTotal` double-counts same-cell bad ordered pairs over all matrices and syndromes. Off-diagonal pair fibers use the exact nonzero-difference count, while `card_diagonalPairs_le` bounds the diagonal contribution by `N`. The resulting estimate is `sum_H Z(H) ≤ T(ηN²/Q+N)` when `|B| ≤ ηN²`. A finite Markov/union selector combines this with the quantitative short-kernel failure bound. Finally, `exists_large_syndrome_cell_of_random` assembles everything: for `4(t+1)(dq)^t < q^ℓ`, it produces a `NoShortKernel` matrix and a cell of size at least `N/(2Q)` whose same-cell bad count is at most `8(η+Q/N)` times the squared cell size. These are explicit finite hypotheses and conclusions; no probability measure or unproved random premise is hidden.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -31,8 +33,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, and `ShortVectors.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 40 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, and `Pairs.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 53 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The lattice-sphere construction, sign-symmetry variance estimate, asymptotic choice of `ℓ`, random syndrome matrix satisfying both the kernel condition and the same-cell bad-pair bound simultaneously, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. Fixed-parameter random avoidance and weighted selection are verified; the checked lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+The lattice-sphere construction, sign-symmetry variance estimate, asymptotic choice of parameters, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The finite random-matrix and weighted-selection argument is verified conditionally on an explicit finite set `E`, bad-pair set `B`, and numerical inequalities; the checked lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.

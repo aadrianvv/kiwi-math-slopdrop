@@ -62,6 +62,50 @@ def syndromeFailures {q ℓ d : ℕ} [NeZero q] (X : Finset (Fin d → ZMod q)) 
   classical
   exact X.biUnion fun x ↦ Finset.univ.filter fun H ↦ syndrome H x = 0
 
+lemma card_syndromeFailures_mul_le {q ℓ d : ℕ} [Fact (Nat.Prime q)]
+    (X : Finset (Fin d → ZMod q)) (hX : ∀ x ∈ X, x ≠ 0) :
+    (syndromeFailures (ℓ := ℓ) X).card * q ^ ℓ ≤ X.card * q ^ (ℓ * d) := by
+  classical
+  let Q := q ^ ℓ
+  let T := q ^ (ℓ * d)
+  have hfiber : ∀ x ∈ X,
+      (Finset.univ.filter fun H : Fin ℓ → Fin d → ZMod q ↦ syndrome H x = 0).card * Q = T := by
+    intro x hx
+    exact card_filter_syndrome_eq_zero_mul (hX x hx)
+  have hmul : (syndromeFailures (ℓ := ℓ) X).card * Q ≤ X.card * T := by
+    calc
+      (syndromeFailures (ℓ := ℓ) X).card * Q ≤
+          (∑ x ∈ X, (Finset.univ.filter fun H : Fin ℓ → Fin d → ZMod q ↦
+            syndrome H x = 0).card) * Q := by
+        apply Nat.mul_le_mul_right
+        exact Finset.card_biUnion_le
+      _ = ∑ x ∈ X, (Finset.univ.filter fun H : Fin ℓ → Fin d → ZMod q ↦
+            syndrome H x = 0).card * Q := by rw [Finset.sum_mul]
+      _ = ∑ _x ∈ X, T := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        exact hfiber x hx
+      _ = X.card * T := by simp
+  exact hmul
+
+lemma four_card_syndromeFailures_lt {q ℓ d : ℕ} [Fact (Nat.Prime q)]
+    (X : Finset (Fin d → ZMod q)) (hX : ∀ x ∈ X, x ≠ 0)
+    (hcard : 4 * X.card < q ^ ℓ) :
+    4 * (syndromeFailures (ℓ := ℓ) X).card < q ^ (ℓ * d) := by
+  classical
+  have hq : 0 < q := (Fact.out : Nat.Prime q).pos
+  have hQ : 0 < q ^ ℓ := pow_pos hq _
+  have hT : 0 < q ^ (ℓ * d) := pow_pos hq _
+  apply Nat.lt_of_mul_lt_mul_right (a := q ^ ℓ)
+  calc
+    4 * (syndromeFailures (ℓ := ℓ) X).card * q ^ ℓ =
+        4 * ((syndromeFailures (ℓ := ℓ) X).card * q ^ ℓ) := by ring
+    _ ≤ 4 * (X.card * q ^ (ℓ * d)) :=
+      Nat.mul_le_mul_left 4 (card_syndromeFailures_mul_le X hX)
+    _ = (4 * X.card) * q ^ (ℓ * d) := by ring
+    _ < q ^ ℓ * q ^ (ℓ * d) := Nat.mul_lt_mul_of_pos_right hcard hT
+    _ = q ^ (ℓ * d) * q ^ ℓ := Nat.mul_comm _ _
+
 lemma exists_syndrome_ne_zero_of_card_lt {q ℓ d : ℕ} [Fact (Nat.Prime q)]
     (X : Finset (Fin d → ZMod q)) (hX : ∀ x ∈ X, x ≠ 0)
     (hcard : X.card < q ^ ℓ) :

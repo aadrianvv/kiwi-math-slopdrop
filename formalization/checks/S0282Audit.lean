@@ -5,6 +5,7 @@ import KiwiLean.S0282.Progressions
 import KiwiLean.S0282.Selection
 import KiwiLean.S0282.Random
 import KiwiLean.S0282.ShortVectors
+import KiwiLean.S0282.Pairs
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -35,6 +36,8 @@ import KiwiLean.S0282.ShortVectors
 #print axioms KiwiLean.S0282.card_syndrome_ker_mul
 #print axioms KiwiLean.S0282.card_filter_syndrome_eq_zero_mul
 #print axioms KiwiLean.S0282.exists_syndrome_ne_zero_of_card_lt
+#print axioms KiwiLean.S0282.card_syndromeFailures_mul_le
+#print axioms KiwiLean.S0282.four_card_syndromeFailures_lt
 #print axioms KiwiLean.S0282.length_supportEntries
 #print axioms KiwiLean.S0282.mem_supportEntries_iff
 #print axioms KiwiLean.S0282.supportEntries_injective
@@ -46,3 +49,14 @@ import KiwiLean.S0282.ShortVectors
 #print axioms KiwiLean.S0282.exists_noShortKernel_of_card_shortVectors_lt
 #print axioms KiwiLean.S0282.exists_noShortKernel_of_bound_lt
 #print axioms KiwiLean.S0282.exists_noShortKernel
+#print axioms KiwiLean.S0282.sum_common_syndrome_ite
+#print axioms KiwiLean.S0282.sum_sameCellBadTotal
+#print axioms KiwiLean.S0282.card_pairFiber_mul_of_ne
+#print axioms KiwiLean.S0282.card_pairFiber_self
+#print axioms KiwiLean.S0282.four_card_filter_gt_lt
+#print axioms KiwiLean.S0282.exists_not_mem_and_le_four_mul
+#print axioms KiwiLean.S0282.sum_sameCellBadIntTotal
+#print axioms KiwiLean.S0282.card_diagonalPairs_le
+#print axioms KiwiLean.S0282.sum_sameCellBadIntTotal_le
+#print axioms KiwiLean.S0282.exists_kernel_and_sameCellBad_le
+#print axioms KiwiLean.S0282.exists_large_syndrome_cell_of_random
