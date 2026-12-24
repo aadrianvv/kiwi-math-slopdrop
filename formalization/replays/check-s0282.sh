@@ -22,7 +22,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0282-source.sha256
 mkdir -p "$cold/KiwiLean/S0282"
-for module in Geometry Embedding Syndrome Progressions Selection Random ShortVectors Pairs Sphere Sign SignTransfer Shell Sums; do
+for module in Geometry Embedding Syndrome Progressions Selection Random ShortVectors Pairs Sphere Sign SignTransfer Shell Sums Mass; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0282/$module.olean" "KiwiLean/S0282/$module.lean"
 done

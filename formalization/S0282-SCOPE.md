@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, local/global sign bounds, the literal finite random shell-cell theorem, and progression-free shell sums; weighted good-pair mass, asymptotic parameters, and the final limit remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, local/global sign bounds, the literal finite random shell-cell theorem, progression-free shell sums, and the exact weighted-mass identity/lower bound; final finite packaging, asymptotic parameters, and the final limit remain open.
 
 ## Checked statements
 
@@ -35,6 +35,8 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Sums.lean` defines `sumSet`, `shellSums`, and `embeddedShellSums`. It proves the sum-box, shell, and common-syndrome interfaces and identifies `badPair` with the literal `shellBadValue` on sphere pairs. `constant_of_shellSums_threeAP` proves that every vector three-term equation in the selected shell sums is constant, using the verified no-carry/syndrome bridge. `constant_of_embeddedShellSums_threeAP` transfers the same conclusion to the actual integer images under `embed m`.
 
+`KiwiLean/S0282/Mass.lean` proves the weighted accounting exactly. `card_cellBadPairs_add_goodPairs` partitions all ordered cell pairs into bad and good pairs. `weightedGoodMass_eq_goodPairs` uses `sum_card_fiberwise_eq_card_filter` to show that the sum of representation counts over `shellSums` is exactly `goodPairs.card`. `sameCellBad_shellBadPairs` identifies the random theorem's bad set with `cellBadPairs`, and `weightedGoodMass_lower_of_bad_le` derives `(1-c)|A|² ≤ weightedGoodMass A R w` from a bad-count bound `|bad| ≤ c|A|²`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -43,8 +45,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, and `Sums.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 102 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, `Sums.lean`, and `Mass.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 107 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Conversion of the bad-pair bound to weighted good-pair mass, asymptotic choice of parameters, thin-sumset asymptotics, and the final weighted pair-mass limit are not formalized. The large sphere, literal shell bad-pair bound, finite random-cell theorem, and progression-free shell sums are verified; the checked lemmas do not themselves construct the required final integer sets `A` and `S`, prove their final cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+Final packaging of the finite construction, asymptotic choice of parameters, thin-sumset asymptotics, and the final weighted pair-mass limit are not formalized. The large sphere, literal shell bad-pair bound, finite random-cell theorem, progression-free shell sums, and exact weighted-mass identity/lower bound are verified; the checked lemmas do not themselves establish the required final cardinalities, asymptotics, or any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
