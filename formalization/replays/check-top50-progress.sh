@@ -38,6 +38,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{HexLayer,HexRing,HexFan,HexCut,HexWires,HexClip})
       modules+=(KiwiLean.R404.{SwitchReveal,SwitchInterface,SwitchSectors,SwitchProtection,SwitchComparison})
       modules+=(KiwiLean.R404.{SwitchJoin,SwitchMicro,SwitchAnnuli,SwitchPrices})
+      modules+=(KiwiLean.R404.{Dec23NegativeAnchorSqueeze,Dec23MovingOppositeStates,Dec23AllMovingStatesFromOneNegative,ZeroAnchor,StaticAnchor})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do

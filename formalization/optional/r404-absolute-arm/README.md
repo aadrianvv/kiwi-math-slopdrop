@@ -8,6 +8,21 @@ The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_criti
 2. [`Switch.AnnularTests`](../../KiwiLean/R404/SwitchAnnuli.lean) for the balanced four-arm and asymmetric six-arm events. For each event, at some fixed integer ratio L ≥ 2 and all sufficiently large s, the probability of crossing the annulus from s to Ls is at most (2L)⁻ᵉ. The respective exponents are 9/8 and 5/2. The two ratios may differ.
 3. `DiskThreshold.Published98` for the GPS trajectory law.
 
+The alternative theorem `ranked_from_static_anchor` replaces item 3 by
+[`StaticAnchor`](../../KiwiLean/R404/StaticAnchor.lean). It requires a sequence of
+biases on the integer meshes with scaled bias tending to one strictly negative
+number, weak convergence of the one-time quad-state laws along that sequence,
+and a sequence of dilations of the limiting law with a color-invariant weak
+limit. These conditions are explicit assumptions. The two routes give the
+same `JointConclusion`.
+
+[Negative dilations](../../KiwiLean/R404/Dec23NegativeAnchorSqueeze.lean) and
+[color exchange](../../KiwiLean/R404/Dec23MovingOppositeStates.lean) supply
+all nonzero tilts. [ZeroAnchor](../../KiwiLean/R404/ZeroAnchor.lean) passes
+color exchange through a second weak limit by choosing a diagonal sequence
+of actual meshes. The monotone coupling between opposite tilts then
+squeezes every path of scaled bias approaching zero.
+
 [SwitchPrices](../../KiwiLean/R404/SwitchPrices.lean) proves that the two annulus tests follow from the moving-radius part of the older literature input. For four arms starting at a small radius, [four disjoint wires](../../KiwiLean/R404/HexWires.lean) and [local recoloring](../../KiwiLean/R404/SwitchMicro.lean) move the starts to consecutive neighbors. [Color switching](../../KiwiLean/R404/SwitchComparison.lean) then bounds these events by the single-site alternating probability. This removes the separate fixed-radius input.
 
 The [gate lower bound](../../KiwiLean/R404/GateFromCriticalArms.lean) now follows from the critical hypotheses and the one-arm estimate. Block resampling supplies a lower bound for the square crossing derivative, which extends the small-bias bound up to the first failed square.

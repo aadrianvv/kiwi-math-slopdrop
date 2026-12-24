@@ -96,6 +96,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 [HexWires](../../KiwiLean/R404/HexWires.lean) connects four prescribed contacts to consecutive neighbors. [SwitchMicro](../../KiwiLean/R404/SwitchMicro.lean) pays a constant probability cost for this local edit. [SwitchComparison](../../KiwiLean/R404/SwitchComparison.lean) switches unrevealed colors. Together with [SwitchPrices](../../KiwiLean/R404/SwitchPrices.lean), this removes the fixed-radius four-arm hypothesis and reduces the moving-radius estimates to two annulus tests. The [joint theorem](../../optional/r404-absolute-arm/README.md) remains conditional.
 
+### A static alternative to the trajectory law
+
+* **7.** [ZeroAnchor](../../KiwiLean/R404/ZeroAnchor.lean) and [StaticAnchor](../../KiwiLean/R404/StaticAnchor.lean) extend the single negative snapshot argument through zero tilt if some dilations of that limiting law converge to a color-invariant law. The [optional replay](../../optional/r404-absolute-arm/README.md) checks both routes to the same scalar and shape conclusions.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

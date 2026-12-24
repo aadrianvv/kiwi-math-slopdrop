@@ -75,20 +75,17 @@ theorem shape_companion_from_ordinary_sources
       (ShapeMicroscopic.diagonal_reference_estimates llt t.2.property sides (fisher t.1) (cut t.1)
         (fun P => windowShellEstimates_from_ordinary P (fisher t.1 P)) k)
 
-variable {Z T : Type*} [MetricSpace Z] [MeasurableSpace Z] [BorelSpace Z]
-    [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
-
 theorem shape_companion_from_critical_arms :
     ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧
-    ∀ {ε c d η : ℝ} {h : Z ≃ₜ Bound}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
+    ∀ {ε c d η : ℝ}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
     Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
     0 < η → KiwiLean.R398.Arm.DiskPrefactor d η →
     ArmMenger.CriticalPrices → Nolin.Gates.GateLower ε →
-    Published98 h (fun n => Clock.weight (Clock.diskExit n)) T →
+    SpatialLaws →
     ∃ Q : ShapeParameter → ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q := by
-  obtain ⟨e,pe,he,input⟩ := ordinary_inputs_from_critical_arms (Z := Z) (T := T)
+  obtain ⟨e,pe,he,input⟩ := ordinary_inputs_from_critical_arms
   refine ⟨e,pe,he,?_⟩
-  intro ε c d η h ep le hc hd sharp hη disk prices gate path
+  intro ε c d η ep le hc hd sharp hη disk prices gate path
   obtain ⟨family,⟨G,Gp,upper⟩,decay,oneWord,cofinal⟩ :=
     input ep le hc hd sharp hη disk prices gate path
   exact shape_companion_from_ordinary_sources ep (le.trans_lt he) family upper Gp decay

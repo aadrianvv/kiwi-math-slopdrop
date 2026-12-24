@@ -1,13 +1,16 @@
 import KiwiLean.R404.ShapeFromCriticalArms
 import KiwiLean.R404.GateFromCriticalArms
 import KiwiLean.R404.SwitchPrices
+import KiwiLean.R404.StaticAnchor
 import KiwiLean.R404.Dec24R398AbsoluteDisk
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
-Both applications use the same printed law and fixed-aspect annulus tests. The
-gate comparison is derived using first-failure and block estimates. The one-arm prefactor and power saving are
-provided by the existing rank-16 proof on the same site space.
+Both conclusions use the same one-time laws and fixed-aspect annulus
+tests. The gate comparison follows from first-failure and block estimates.
+Rank 16 supplies the one-arm prefactor and power saving on the same site
+space. Either a single static anchor with a self-dual zoom limit or the
+printed path law supplies the required one-time laws.
 -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Shape
@@ -17,11 +20,7 @@ attribute [local instance] shapeWeakMeasurable shapeWeakBorel
 variable {Z T:Type*} [MetricSpace Z] [MeasurableSpace Z] [BorelSpace Z]
     [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
 
-theorem ranked_from_critical_arms :
-    ∀ {c : ℝ} {h : Z ≃ₜ Bound}, 0 < c →
-    Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
-    Switch.AnnularTests →
-    Published98 h (fun n => Clock.weight (Clock.diskExit n)) T →
+def JointConclusion : Prop :=
     (∃ (cV : ℝ) (F : ℕ → ℝ → ℝ), 0 < cV ∧ CriticalCumulativeLimit cV ∧
       (∀ c, CriticalCumulativeLimit c → c = cV) ∧
       (∀ j, Continuous (F j)) ∧ (∀ x, 0 < F 0 x) ∧
@@ -37,11 +36,14 @@ theorem ranked_from_critical_arms :
         cardinalityParameter n p ∈ I →
           |(n:ℝ)^(187/91:ℝ)*(fullVolumeMass p n/(n:ℝ))/F 0 (cardinalityParameter n p)-1| ≤ ε) ∧
       ∀ j x, F j x = iteratedDeriv j (fun v => v^(-(1+sizeExponent)) * F 0 (x*v^parameterExponent)) 1) ∧
-      (∃ Q : ShapeParameter→ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q) := by
+      (∃ Q : ShapeParameter→ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q)
+
+theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
+    (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
+    (tests : Switch.AnnularTests) (path : SpatialLaws) : JointConclusion := by
   obtain ⟨d,η,hd,hη,disk⟩ := proved_disk_one_arm
-  obtain ⟨e,ep,eh,scalar⟩ := nearCritical_profile_from_critical_arms (Z := Z) (T := T)
-  obtain ⟨b,bp,_,shape⟩ := shape_companion_from_critical_arms (Z := Z) (T := T)
-  intro c h hc sharp tests path
+  obtain ⟨e,ep,eh,scalar⟩ := nearCritical_profile_from_critical_arms
+  obtain ⟨b,bp,_,shape⟩ := shape_companion_from_critical_arms
   have prices := Switch.critical_prices sharp tests
   let ε := min e b
   have hp : 0 < ε := lt_min ep bp
@@ -57,6 +59,19 @@ theorem ranked_from_critical_arms :
   exact ⟨scalar hp le hc hd sharp hη disk prices gate path,
     shape hp (min_le_right _ _) hc hd sharp hη disk prices gate path⟩
 
+theorem ranked_from_static_anchor {c : ℝ} (hc : 0 < c)
+    (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
+    (tests : Switch.AnnularTests) (source : StaticAnchor) : JointConclusion :=
+  ranked_from_spatial_laws hc sharp tests source.spatial
+
+theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
+    (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
+    (tests : Switch.AnnularTests)
+    (path : Published98 h (fun n => Clock.weight (Clock.diskExit n)) T) : JointConclusion :=
+  ranked_from_spatial_laws hc sharp tests
+    (path.signed_from_circle_clock canonical_boundary_circles hc (canonical_annular_sharp sharp))
+
+#print axioms ranked_from_static_anchor
 #print axioms ranked_from_critical_arms
 end KiwiLean.R404.Triangular.Shape
 end
