@@ -43,7 +43,7 @@ theorem pull_physicalWeight (t : ℝ) {s : ℝ} : logPull (physicalWeight t) s =
   rcases le_total s t with h|h
   · rw [min_eq_left ((one_le_div (exp_pos s)).mpr (exp_le_exp.mpr h)),
       abs_of_nonpos (sub_nonpos.mpr h),neg_neg,show (s-t)/2=s/2-t/2 by ring,exp_sub]
-    ring
+    simp only [div_eq_mul_inv,mul_inv_rev,one_mul];ring
   · rw [min_eq_right ((div_le_one (exp_pos s)).mpr (exp_le_exp.mpr h)),
       abs_of_nonneg (sub_nonneg.mpr h),show -(s-t)/2=t/2-s/2 by ring,exp_sub]
     have K (x : ℝ) : exp x=exp (x/2)^2 := by rw [←exp_nat_mul];congr 1;push_cast;ring

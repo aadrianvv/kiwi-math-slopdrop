@@ -26,7 +26,7 @@ theorem gaussian_block_bridge {Ω ι κ T : Type} [MeasurableSpace Ω] [Countabl
   have cap : P.real (A ∩ B δ) ≤ P.real A := measureReal_mono inter_subset_left (measure_ne_top P _)
   have assoc : p*P.real (A ∩ B δ) ≤ P.real (A ∩ B (-1)) := by
     rw [mul_comm]
-    exact (mul_le_mul cap small ENNReal.toReal_nonneg ENNReal.toReal_nonneg).trans
+    exact (mul_le_mul cap small hp ENNReal.toReal_nonneg).trans
       (countable_association H hm cen pos t u b (fun j => c j+(-1)))
   let q := Sum.elim t u
   let Y : ι ⊕ κ → Ω → ℝ := X ∘ q

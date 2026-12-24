@@ -25,6 +25,7 @@ theorem hidden_negative_nonzero : (noise (Fin 2)).restrict (negative readout) �
   exact (isOpen_Iio.measure_pos volume (nonempty_Iio : (Iio (0:ℝ)).Nonempty)).ne'
     (gaussianReal_absolutelyContinuous' 0 one_ne_zero hs)
 
+include law in
 theorem causal_killed_asymptotic :
     let Z := state J hidden
     let ν := (noise (Fin 2)).restrict (negative readout)
