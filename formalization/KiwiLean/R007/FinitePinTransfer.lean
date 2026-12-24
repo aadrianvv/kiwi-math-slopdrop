@@ -33,8 +33,8 @@ theorem finite_reference_prefactor_at {Ω : Type} [MeasurableSpace Ω] {P : Meas
     have lb := mul_le_mul_of_nonneg_left L (exp_pos (θ*t)).le
     have ub := mul_le_mul_of_nonneg_left U (exp_pos (θ*t)).le
     refine ⟨(le_div_iff₀ (independentPinMass_pos h)).mpr ?_, (div_le_iff₀ (independentPinMass_pos h)).mpr ?_⟩
-    · simpa only [a,mul_assoc] using lb
-    · simpa only [a,mul_assoc] using ub
+    · simpa only [a,mul_assoc,pinMass,finiteGrid,boxWall,pinWall] using lb
+    · simpa only [a,mul_assoc,pinMass,finiteGrid,boxWall,pinWall] using ub
   obtain ⟨C,hC,H⟩ := rectangle_prefactor_transfer (a:=a) (F:=pinMass P J) (B:=B) (fun _ => exp_pos _)
     (pinMass_mono J) P₁ sa R
   refine ⟨C,hC,?_⟩

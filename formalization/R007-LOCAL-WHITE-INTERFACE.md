@@ -33,3 +33,21 @@ Take any baseline nonnegative wall, in particular the nonconstant soft wall of t
 d Law(W_I | acceptance) / d Law(W_I) <= C (1+|U_a|+|U_b|)^C .
 ```
 Here the comparison holds almost everywhere under the unconditioned local sheet law; it is uniform in the window, location and baseline wall subject to the stated uniform unit estimate. In particular conditional L^p is controlled by unconditional L^(2p) by Cauchy-Schwarz, with all moments supplied by just two scalar normals. No assumption on the within-block primitive of the exceptional sheet is necessary. For several independent channels one sums the finitely many exported absolute coordinates. This improvement is specific to the exponential cusp tails.
+
+## The soft-wall pin transfer works for raw (possibly nonconvex) marks
+
+Let the acceptance inequality be X(t)≤b(t), with b≥0. Write Φ_T(t)=exp(−t/2)+exp(−(T−t)/2) on [0,T], T≥1. Suppose the actual unit/shell Gaussian price and uniform negative-unit support hold. If shell j groups points with j≤min(t,T−t)<j+1, the single-shell bound at the unmodified local threshold is
+```
+P(E_before)−P(E_after) ≤ c δ_j P(E_before),      0≤δ_j≤1.
+```
+Already tightened tests are outside the current shell; the one-shell estimate permits arbitrary outside thresholds, even negative ones. Tighten the shells successively. Every intermediate event is contained in the original event, so summing the differences costs at most c P(A_b) Σ_j δ_j. On shell j one has Φ_T≤2 exp(−j/2). Taking δ_j=2ε exp(−j/2), 0≤ε≤1/2, gives the uniform bound
+```
+0 ≤ P(A_b)−P(A_{b−εΦ}) ≤ [2c/(1−exp(−1/2))] ε P(A_b).
+```
+This is a relative estimate for the actual finite window. It does not involve the probability of a nonconvex marked event, which could be tiny or zero. It applies to arbitrary countable tests in [0,T]; for continuous tests and wall the dense-grid version agrees with the full interval.
+
+Use the independent two exterior pins in [0,ε]², a positive-probability ordinary box. For every event M measurable in the *raw* interior sheet the joint probability of M and any interior wall factors against this box. The stationary field is the finite one plus the two exponential tails. Thus the stationary marked-box probability divided by the ordinary box mass lies between P(M∩A_{b−εΦ}) and P(M∩A_b). Its gap to P(M∩A_b) is bounded by the displayed UNMARKED loss. This covers arbitrary Borel local noise observables, not just convex events or functions of the conditioned positions. In particular no log-concavity of a marked law and no conditioning on a point pin are used.
+
+For b(t)=D exp(−η min(t,T−t)), fix a cap width L and set b=0 in the middle. At fixed L and ε the two stationary raw cap observables, including the exterior pin tests, reduce by the previous section to two bounded functions of the endpoint states. Translating a raw sheet is an isometry, so the two functions do not depend on the separation. Killed Perron convergence gives a rank-one limit at the stationary scale. Cutting away the soft-wall tail from distances ≥L has relative cost exp(O(D exp(−η L))), uniformly in T; this follows from the positive one-shell price and the geometric sum. Dividing by the unmarked hard mass is harmless because its normalized limit is positive, and the soft-to-hard ratio is at most C(1+D)^C. Letting ε tend to zero and L tend to infinity preserves all four marked limits and their identity c(H,K)c(1,1)=c(H,1)c(1,K), with errors O_D(ε+exp(−ηL)). The unmarked soft constant is positive by inclusion of the hard event. Zero-mass particular marks need not have positive limits. For multiple independent outputs the corresponding facts tensorize.
+
+**Verification status:** these arguments specify the endpoint assembly; not every adapter is yet native checked. In particular they are not a formalization of the fixed-size partition equivalents (1).

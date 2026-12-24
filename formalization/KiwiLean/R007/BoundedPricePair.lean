@@ -25,7 +25,9 @@ theorem bounded_price_pair {S Ω : Type} [MeasurableSpace S] [MeasurableSpace Ω
     ae_of_ae_map (hx.prodMk hy).aemeasurable (p:=fun z => q z.2=g z.2 ∧ g z.2∈Icc 0 1)
       (H.ae_le (Measure.quasiMeasurePreserving_snd.ae (eg.and bg)))
   have eq : (fun w => p (X w)*q (Y w)) =ᵐ[Q] fun w => f (X w)*g (Y w) :=
-    (px.mono fun _ h => h.1).mul (py.mono fun _ h => h.1)
+    by
+      filter_upwards [px,py] with w h k
+      exact congrArg₂ (·*·) h.1 k.1
   have nn : ∀ᵐ w ∂Q, 0≤f (X w)*g (Y w) := by
     filter_upwards [px,py] with w h j
     exact mul_nonneg h.2.1 j.2.1
