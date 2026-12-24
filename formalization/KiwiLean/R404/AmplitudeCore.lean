@@ -57,7 +57,7 @@ theorem Space.pivot (room : Space Q t) (tp : 2 ≤ t) (piv : w ∈ pivotal Q.eve
   rw [k z ne,← Function.update_of_ne ne false w]
   exact good
 
-theorem carry (H : Change 0 r s u v) (st : s ≤ t) (room : Space Q t) :
+theorem carry_move (H : Move 0 r s u v) (st : s ≤ t) (room : Space Q t) :
     u ∈ Q.event ↔ v ∈ Q.event := by
   have fit (w : Config) (z : Site) (hz : z ∈ boxAround 0 s) :
       z ∈ openSites w ∩ Q.sites ↔ w z = true :=
@@ -73,6 +73,10 @@ theorem carry (H : Change 0 r s u v) (st : s ≤ t) (room : Space Q t) :
     exact ⟨x,hx,y,hy,(H.walk ext' (fit u) (fit v) (away x (.inl hx)) (away y (.inr hy))).mp p⟩
   rintro ⟨x,hx,y,hy,p⟩
   exact ⟨x,hx,y,hy,(H.walk ext' (fit u) (fit v) (away x (.inl hx)) (away y (.inr hy))).mpr p⟩
+
+theorem carry (H : Change 0 r s u v) (st : s ≤ t) (room : Space Q t) :
+    u ∈ Q.event ↔ v ∈ Q.event :=
+  carry_move H.move st room
 
 private theorem flip_other {ι : Type} {x y : ι} (h : x ≠ y) (a : ι → Bool) :
     flipAt y a x = a x := by

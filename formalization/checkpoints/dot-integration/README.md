@@ -376,6 +376,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [AmplitudeLimit](../../KiwiLean/R404/AmplitudeLimit.lean) derives the positive four-arm limit from stability of angular tests. The [optional adapter](../../optional/r404-absolute-arm/README.md) reduces the joint conclusion to this stability and the open-disk comparisons.
 * **34.** [RowLift](../../KiwiLean/R420/RowLift.lean) reduces the separating height to edge equations and associativity near one origin. [Boundary](../../KiwiLean/R420/Boundary.lean) derives the graph properties from exposed faces. [OddGap](../../KiwiLean/R420/OddGap.lean) gives a conditional obstruction in the odd section.
 
+### Given-coordinate reconstruction, two independent partitions and square crossings
+
+* **34.** [Given](../../KiwiLean/R420/Given.lean) proves recovery and reconstruction conditional on socle duality in dimensions d and d−1 and two injectivity statements in dimension d. The [scope](../../P26b-SCOPE.md) details the construction of the lift and the exclusion of the separating height.
+* **12.** [TwinRate](../../KiwiLean/R007/TwinRate.lean) gives the upper estimate at every power below θ for both ordered dominance and comparability of independent partitions.
+* **7.** [AmplitudePainted](../../KiwiLean/R404/AmplitudePainted.lean) reduces the negative-tilt weak limit to critical tests with prescribed square colors. The [optional adapter](../../optional/r404-absolute-arm/README.md) derives the joint conclusion from the two remaining comparisons.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

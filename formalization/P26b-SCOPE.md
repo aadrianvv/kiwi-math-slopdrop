@@ -53,6 +53,21 @@ a fixed nongeneric configuration by continuity. The ranked row is partial.
 
 ## Natural coordinates
 
+[Given](KiwiLean/R420/Given.lean) proves `given_recovery` and
+`given_reconstruction` for the supplied real coordinates conditional on
+these statements for centered simplicial polytopes in dimensions d = 2s
+and d−1.
+
+* `DualityIn` gives a trace with socle duality in both dimensions.
+* `InjectivityIn` in dimension d requires multiplication by ℓ² to be
+  injective in degree s−1, and multiplication by ℓ to be injective on
+  the image of each vertex times degree s−1.
+
+The boundary complex consists of the exposed proper faces. Full affine
+dimension means that the span of the coordinate rows and the constant
+row has dimension d+1. The proof permits different complexes in the
+reconstruction statement. The two inputs above are still open in Lean.
+
 [Closure](KiwiLean/R420/Closure.lean) proves the multiplication law (9)
 of §2. The hypotheses on the finite-dimensional reduction are socle
 duality, the missing-face bound, injectivity of ℓ² in degree s−1 and
@@ -70,9 +85,10 @@ copies of a single factor and cancels the summands by induction.
 correction by moving the origin. [Crease](KiwiLean/R420/Crease.lean)
 deduces a separating hyperplane from a nontrivial
 [lift](KiwiLean/R420/Lifted.lean) with the
-[graph hypotheses](KiwiLean/R420/PolyGraph.lean). The geometric
-hypotheses, the construction of the lift from the products, and the
-exclusion of a separating hyperplane remain to be verified.
+[graph hypotheses](KiwiLean/R420/PolyGraph.lean). [MovingProduct](KiwiLean/R420/MovingProduct.lean)
+constructs the lift from the multiplication charts. [MakeChart](KiwiLean/R420/MakeChart.lean)
+builds those charts in the face ring using the degree-two presentation
+and invariance of the invisible rows under translation.
 
 [Representatives](KiwiLean/R420/Representatives.lean) gives one bilinear
 choice of representatives for all products of extra rows.
@@ -84,6 +100,17 @@ hypotheses using exposed faces. [OddGap](KiwiLean/R420/OddGap.lean)
 proves that all linear forms cannot be invisible in the odd section
 under the stated duality, interpolation, injectivity and missing-face
 hypotheses.
+
+[GivenDetection](KiwiLean/R420/GivenDetection.lean) chooses a new
+interior origin on the separating hyperplane. [SectionFrame](KiwiLean/R420/SectionFrame.lean)
+realizes its zero section as another centered simplicial polytope.
+[Exclusion](KiwiLean/R420/Exclusion.lean) rules out the separating
+height using only duality on that section. This avoids a separate
+lower bound theorem for its face numbers.
+
+[ShellEval](KiwiLean/R420/ShellEval.lean) derives socle duality from a
+shelling in both directions and compatible facet evaluations. Constructing
+these data for all centered simplicial polytopes is separate work.
 
 ## Replay
 

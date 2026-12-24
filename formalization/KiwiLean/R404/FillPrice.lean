@@ -58,18 +58,28 @@ theorem error {A : Finset Site} {R : ℝ} (rp : 0 ≤ R) {L : ℕ}
   change _ + (↑A.card * δ * μ.real G / μ.real G + ↑A.card * δ * μ.real G / μ.real G) ≤ _
   linarith only [aux]
 
-theorem exterior_approx {d : ℝ} (dp : 0 < d)
+abbrev Experiment := Finset Site → ℕ → ℕ → Finset Site → ℕ → Set Config
+
+def cost (e γ ρ δ : ℝ) (y : Tuple k) (E : Experiment) (B : Finset Site) (n : ℕ) :=
+  let R := meshRadius n
+  let A := Finset.univ.image (points γ n y)
+  Bridge.probe (exits (ρ*R) A) (E A ⌊δ*R⌋₊ (microRadius e R) B n)
+
+theorem transfer_approx {d : ℝ} (dp : 0 < d)
     (order : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (gp : 0 < γ) (pos : 0 < ρ) (small : 4*ρ ≤ e)
     (dist : Pairwise fun a b => 7*ρ < γ*dist (y a) (y b))
-    (inside : interior y) (free : clean γ e y) (S : Finset Index)
-    {p q : ℝ} (pp : 0 < p) (pq : p < q) (q1 : q < 1)
+    (inside : interior y) (free : clean γ e y)
+    {u : ℝ} (up : 0 < u) (E F : Experiment)
+    (move : ∀ {A B : Finset Site} {r b s t n : ℕ} {w : Config}, A.card ≤ k → Clean A r b s t w →
+      (4/3 + 2*((s+r:ℕ):ℝ))/meshRadius n < u/2 →
+      (∀ i ∈ A, ∀ z ∈ boxAround i s, cell ⌊γ*meshRadius n⌋₊ z = cell ⌊γ*meshRadius n⌋₊ i) →
+      w ∈ E A r t B n → w ∈ F A r t B n)
     {ε : ℝ} (ep : 0 < ε) :
     ∀ᶠ δ in 𝓝[>] (0:ℝ), ∀ᶠ n in atTop, ∀ B,
-      exterior e γ ρ δ S B y p n ≤ conditional e γ ρ S B y q n + ε := by
+      cost e γ ρ δ y E B n ≤ cost e γ ρ δ y F B n + ε := by
   let c := ε/(2*(k+1:ℝ))
   have cp : 0 < c := by unfold c;positivity
-  obtain ⟨u,up,move⟩ := restore S k pp pq q1
   have tiny : 0 < min (ρ/4) (u/16) := by positivity
   obtain ⟨a,ga,cell,ap,near⟩ := ((gap_limit gp (by linarith) free).and
     ((single_cell gp inside).and (Eventually.and self_mem_nhdsWithin
@@ -106,16 +116,41 @@ theorem exterior_approx {d : ℝ} (dp : 0 < d)
       (((Nat.lt_of_succ_lt left.2.1).le).trans ((Nat.lt_of_succ_lt right.2.1).le))
     rw [div_lt_iff₀ rp,Nat.cast_add]
     linarith only [big,low,rs,mul_lt_mul_of_pos_right (lt_min_iff.mp near).2 rp]
-  apply (error (mul_pos pos rp).le sides sep left.1 left.2.1 right.2.1 deep inner sl cp.le
-    left.2.2 right.2.2 gap (E:=observe A r (microRadius e R) S B γ p i)
-    (F:=guard S B γ q i ∩ hit A (microRadius e R)) ?_).trans
-  · apply add_le_add le_rfl
-    change 2 * (A.card:ℝ) * c ≤ ε
-    calc
-      _ ≤ 2 * (k+1:ℝ) * c := by gcongr; exact (Nat.cast_le.mpr card).trans (by simp)
-      _ = ε := mul_div_cancel₀ _ (by positivity)
-  rintro w C ⟨v,hv,eq⟩
-  exact move card (Finset.Subset.refl _) C fine (cell i) eq hv
+  have pay := error (mul_pos pos rp).le sides sep left.1 left.2.1 right.2.1 deep inner sl cp.le
+    left.2.2 right.2.2 gap (E:=E A r (microRadius e R) B i) (F:=F A r (microRadius e R) B i)
+    (fun {_} h => move card h fine (cell i))
+  rw [inter_comm (F _ _ _ _ _)] at pay
+  apply pay.trans
+  apply add_le_add le_rfl
+  change 2 * (A.card:ℝ) * c ≤ ε
+  calc
+    _ ≤ 2 * (k+1:ℝ) * c := by gcongr; exact (Nat.cast_le.mpr card).trans (by simp)
+    _ = ε := mul_div_cancel₀ _ (by positivity)
+
+theorem exterior_approx {d : ℝ} (dp : 0 < d)
+    (order : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
+    (gp : 0 < γ) (pos : 0 < ρ) (small : 4*ρ ≤ e)
+    (dist : Pairwise fun a b => 7*ρ < γ*dist (y a) (y b))
+    (inside : interior y) (free : clean γ e y) (S : Finset Index)
+    {p q : ℝ} (pp : 0 < p) (pq : p < q) (q1 : q < 1)
+    {ε : ℝ} (ep : 0 < ε) :
+    ∀ᶠ δ in 𝓝[>] (0:ℝ), ∀ᶠ n in atTop, ∀ B,
+      exterior e γ ρ δ S B y p n ≤ conditional e γ ρ S B y q n + ε := by
+  obtain ⟨u,up,move⟩ := restore S k pp pq q1
+  have pay := transfer_approx dp order gp pos small dist inside free up
+    (fun A r t B n => observe A r t S B γ p n)
+    (fun A _ t B n => guard S B γ q n ∩ hit A t)
+    (fun {_ _ _ _ _ _ _ _} card C fine cell h =>
+      let ⟨_,hv,eq⟩ := h
+      move card (Finset.Subset.refl _) C fine cell eq hv) ep
+  apply pay.mono
+  intro δ h
+  filter_upwards [h] with n ok
+  intro B
+  have go := ok B
+  unfold cost Bridge.probe at go
+  simp only [inter_comm (exits _ _) (guard _ _ _ _ _ ∩ _)] at go
+  exact go
 
 #print axioms exterior_approx
 end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Fill

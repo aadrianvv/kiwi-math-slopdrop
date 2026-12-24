@@ -24,6 +24,12 @@ radii. [AmplitudeLimit](../../KiwiLean/R404/AmplitudeLimit.lean) deduces
 the positive limit by comparing lower bounds at successive scales.
 Both stability and the open-disk comparisons remain hypotheses.
 
+`ranked_from_square_tests` uses a version of the two comparisons with
+prescribed colors on squares. [AmplitudeSquare](../../KiwiLean/R404/AmplitudeSquare.lean)
+compares an open square with a closed square on the same exterior
+configuration. [FillPaintLimit](../../KiwiLean/R404/FillPaintLimit.lean)
+handles simultaneous crossings. Both comparisons remain hypotheses.
+
 The previous routes are retained. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.

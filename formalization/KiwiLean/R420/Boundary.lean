@@ -30,7 +30,7 @@ namespace Boundary
 variable (h : Boundary Δ B) {v w : V}
 
 include h in
-private theorem pivot {g : V → ℝ} (hg : g ∈ B) {s : Finset V}
+theorem pivot {g : V → ℝ} (hg : g ∈ B) {s : Finset V}
     (face : Δ.face s) (zero : ∀ i ∈ s, g i = 0) (pos : ∃ i, 0 < g i) :
     (∃ i, 0 < g i ∧ Δ.face (insert i s)) ∨ ∀ i, i ∉ s → 0 < g i := by
   obtain ⟨f,hf,nonneg,_,eq⟩ := (h s).mp face

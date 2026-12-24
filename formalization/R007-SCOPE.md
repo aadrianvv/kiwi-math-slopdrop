@@ -34,9 +34,10 @@ shows that the resulting bound suffices at every power above θ/2.
 
 ## Remaining scope
 
-[DominanceUpper](KiwiLean/R007/DominanceUpper.lean) gives polynomial
-decay for comparisons between independent partitions. The predicted
-exponent θ for comparability is still open in Lean. The positive
+[TwinRate](KiwiLean/R007/TwinRate.lean) proves that n^σ times the
+comparison probability tends to zero for every σ < θ, for both ordered
+dominance and comparability of independent partitions. The matching
+lower estimate is still open in Lean. The positive
 [leading constants](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md)
 for the partition probabilities require further work. D above concerns
 the Gaussian process only.

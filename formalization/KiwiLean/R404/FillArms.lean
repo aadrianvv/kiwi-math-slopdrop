@@ -20,7 +20,7 @@ theorem domain_walk :
     simp [domain,patchSites,boxAround,origin_dist_moved,shiftConfig]
   rw [shifted_walk (domain j t u a) j,eq,neg_add_cancel_left,neg_add_cancel_left]
 
-theorem Change.patch (H : Change i r s u v) (far : s+1 < latticeDist i j)
+theorem Move.patch (H : Move i r s u v) (far : s+1 < latticeDist i j)
     (inner : latticeDist i j + s < t)
     (hx : s ≤ latticeDist i (j+x)) (hy : s ≤ latticeDist i (j+y)) :
     Walk (patchSites t (shiftConfig j u) a) x y ↔
@@ -36,7 +36,7 @@ theorem Change.patch (H : Change i r s u v) (far : s+1 < latticeDist i j)
   intro z hz
   simp only [domain,mem_ofPred_eq,H.same hz]
 
-theorem Change.other (H : Change i r s u v) (far : s+1 < latticeDist i j)
+theorem Move.other (H : Move i r s u v) (far : s+1 < latticeDist i j)
     (gap : latticeDist i j + s < t ∨ t+s < latticeDist i j)
     (hit : physicalArms j t u) : physicalArms j t v := by
   rcases gap with inner|outer
@@ -76,6 +76,18 @@ theorem Change.other (H : Change i r s u v) (far : s+1 < latticeDist i j)
     rw [latticeDist_comm z j] at e
     change ¬latticeDist i z ≤ r
     omega
+
+theorem Change.patch (H : Change i r s u v) (far : s+1 < latticeDist i j)
+    (inner : latticeDist i j + s < t)
+    (hx : s ≤ latticeDist i (j+x)) (hy : s ≤ latticeDist i (j+y)) :
+    Walk (patchSites t (shiftConfig j u) a) x y ↔
+      Walk (patchSites t (shiftConfig j v) a) x y :=
+  H.move.patch far inner hx hy
+
+theorem Change.other (H : Change i r s u v) (far : s+1 < latticeDist i j)
+    (gap : latticeDist i j + s < t ∨ t+s < latticeDist i j)
+    (hit : physicalArms j t u) : physicalArms j t v :=
+  H.move.other far gap hit
 
 #print axioms Change.other
 end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Fill

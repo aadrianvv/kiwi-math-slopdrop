@@ -9,7 +9,7 @@ variable {w u v : Config} {i j x y : Site} {r b s t : ℕ} {a : Bool}
 open GPSQuad Metric Snapshot
 open scoped Topology
 
-theorem Change.detour (H : Change i r s u v) {R ρ : ℝ} (rp : 0 < R) (pos : 0 < ρ)
+theorem Move.detour (H : Move i r s u v) {R ρ : ℝ} (rp : 0 < R) (pos : 0 < ρ)
     (Q : Quad Plane)
     (sep : Disjoint (thickening ρ (side Q false)) (thickening ρ (side Q true)))
     (fine : (4/3 + 2*((s+r:ℕ):ℝ))/R < ρ/2)
@@ -67,9 +67,9 @@ theorem Change.detour (H : Change i r s u v) {R ρ : ℝ} (rp : 0 < R) (pos : 0 
     exact mem_iUnion₂.mpr ⟨z,by simpa only [openSites,mem_ofPred,w,ite_eq_left hz,eq] using op,pt⟩
   simp [w,hz] at op
 
-theorem robust (S : Finset Index) {x y : ℝ} (xp : 0 < x) (xy : x < y) (y1 : y < 1) :
+theorem robust_move (S : Finset Index) {x y : ℝ} (xp : 0 < x) (xy : x < y) (y1 : y < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {i : Site} {r s : ℕ} {u v : Config} {γ : ℝ} {a : ℕ} {B : Finset Site},
-      Change i r s u v → (4/3 + 2*((s+r:ℕ):ℝ))/meshRadius a < ρ/2 →
+      Move i r s u v → (4/3 + 2*((s+r:ℕ):ℝ))/meshRadius a < ρ/2 →
       (∀ z ∈ boxAround i s, cell ⌊γ*meshRadius a⌋₊ z = cell ⌊γ*meshRadius a⌋₊ i) →
       u ∈ guard S B γ x a → v ∈ guard S B γ y a := by
   induction S using Finset.induction_on with
@@ -93,6 +93,24 @@ theorem robust (S : Finset Index) {x y : ℝ} (xp : 0 < x) (xy : x < y) (y1 : y 
         ⟨z,hz,thickening_mono ra _ left⟩,w,hw,thickening_mono ra _ right⟩
     · exact ind (γ:=γ) (a:=n) (B:=B) H (fine.trans_le (by gcongr; exact min_le_left _ _))
         single (fun l hl => cross l (Finset.mem_insert_of_mem hl)) k hs
+
+theorem Change.detour (H : Change i r s u v) {R ρ : ℝ} (rp : 0 < R) (pos : 0 < ρ)
+    (Q : Quad Plane)
+    (sep : Disjoint (thickening ρ (side Q false)) (thickening ρ (side Q true)))
+    (fine : (4/3 + 2*((s+r:ℕ):ℝ))/R < ρ/2)
+    {m : ℕ} (single : ∀ z ∈ boxAround i s, cell m z = cell m i)
+    {B : Finset Site} (cross : crossed (region R (mask m B u)) Q) :
+    almostCrossed (region R (mask m B v)) ρ Q :=
+  H.move.detour rp pos Q sep fine single cross
+
+theorem robust (S : Finset Index) {x y : ℝ} (xp : 0 < x) (xy : x < y) (y1 : y < 1) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ {i : Site} {r s : ℕ} {u v : Config} {γ : ℝ} {a : ℕ} {B : Finset Site},
+      Change i r s u v → (4/3 + 2*((s+r:ℕ):ℝ))/meshRadius a < ρ/2 →
+      (∀ z ∈ boxAround i s, cell ⌊γ*meshRadius a⌋₊ z = cell ⌊γ*meshRadius a⌋₊ i) →
+      u ∈ guard S B γ x a → v ∈ guard S B γ y a :=
+  by
+    obtain ⟨a,p,h⟩ := robust_move S xp xy y1
+    exact ⟨a,p,fun H => h H.move⟩
 
 #print axioms robust
 end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Fill

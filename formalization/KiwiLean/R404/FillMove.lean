@@ -17,7 +17,29 @@ structure Change (i : Site) (r s : ℕ) (u v : Config) : Prop where
   free : safe (shiftConfig i u) r s
   clear : safe (shiftConfig i v) r s
 
-theorem Change.walk (H : Change i r s u v) {U V : Set Site}
+structure Move (i : Site) (r s : ℕ) (u v : Config) : Prop where
+  wide : r+1 < s
+  same : EqOn u v (boxAround i r)ᶜ
+  rim : ∀ {a : Bool} {x y : Site}, latticeDist 0 x = s → latticeDist 0 y = s →
+    (Walk (palette s (shiftConfig i u) a) x y ↔ Walk (palette s (shiftConfig i v) a) x y)
+
+theorem Move.symm (H : Move i r s u v) : Move i r s v u :=
+  ⟨H.wide,H.same.symm,fun {_ _ _} l m => (H.rim l m).symm⟩
+
+theorem Change.move (H : Change i r s u v) : Move i r s u v := by
+  have wide := H.wide
+  refine ⟨wide,H.same,?_⟩
+  intro a l m hl hm
+  have same : EqOn (shiftConfig i u) (shiftConfig i v) (boxAround 0 r)ᶜ := by
+    intro z hz
+    exact H.same (x:=i+z) (show ¬latticeDist i (i+z) ≤ r by rw [origin_dist_moved];exact hz)
+  have hub : shiftConfig i u 0 = shiftConfig i v 0 := by simpa [shiftConfig] using H.hub
+  have left := (physical_shift i 0 s u).mp (by simpa only [add_zero] using H.left)
+  have right := (physical_shift i 0 s v).mp (by simpa only [add_zero] using H.right)
+  exact ⟨rim_move wide same hub left right H.free H.clear hl hm,
+    rim_move wide same.symm hub.symm right left H.clear H.free hl hm⟩
+
+theorem Move.walk (H : Move i r s u v) {U V : Set Site}
     (outside : ∀ z, z ∉ boxAround i r → (z∈U ↔ z∈V))
     (first : ∀ z∈boxAround i s, z∈U ↔ u z = a)
     (last : ∀ z∈boxAround i s, z∈V ↔ v z = a)
@@ -39,14 +61,15 @@ theorem Change.walk (H : Change i r s u v) {U V : Set Site}
   rw [translate first, translate last]
   have tr (z : Site) : latticeDist 0 (-i+z) = latticeDist i z := by
     rw [←origin_dist_moved i,add_neg_cancel_left]
-  have same : EqOn (shiftConfig i u) (shiftConfig i v) (boxAround 0 r)ᶜ := by
-    intro z hz
-    exact H.same (x:=i+z) (show ¬latticeDist i (i+z) ≤ r by rw [origin_dist_moved];exact hz)
-  have hub : shiftConfig i u 0 = shiftConfig i v 0 := by simpa [shiftConfig] using H.hub
-  have left := (physical_shift i 0 s u).mp (by simpa only [add_zero] using H.left)
-  have right := (physical_shift i 0 s v).mp (by simpa only [add_zero] using H.right)
-  exact ⟨rim_move wide same hub left right H.free H.clear ((tr l).trans hl) ((tr m).trans hm),
-    rim_move wide same.symm hub.symm right left H.clear H.free ((tr l).trans hl) ((tr m).trans hm)⟩
+  exact H.rim ((tr l).trans hl) ((tr m).trans hm)
+
+theorem Change.walk (H : Change i r s u v) {U V : Set Site}
+    (outside : ∀ z, z ∉ boxAround i r → (z∈U ↔ z∈V))
+    (first : ∀ z∈boxAround i s, z∈U ↔ u z = a)
+    (last : ∀ z∈boxAround i s, z∈V ↔ v z = a)
+    (hx : s ≤ latticeDist i x) (hy : s ≤ latticeDist i y) :
+    Walk U x y ↔ Walk V x y :=
+  H.move.walk outside first last hx hy
 
 #print axioms Change.walk
 end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Fill

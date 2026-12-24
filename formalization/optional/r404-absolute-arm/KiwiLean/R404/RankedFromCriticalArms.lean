@@ -13,6 +13,7 @@ import KiwiLean.R404.MomentSnapshot
 import KiwiLean.R404.MomentFixed
 import KiwiLean.R404.FillLimit
 import KiwiLean.R404.AmplitudeLimit
+import KiwiLean.R404.AmplitudePainted
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -194,6 +195,17 @@ theorem ranked_from_angular_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/10
     KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
   exact ranked_from_one_limit hv
 
+open PivotalAngle.Amplitude in
+/-- Compare ordinary crossings with prescribed colors in squares.
+The two inputs concern only critical configurations. -/
+theorem ranked_from_square_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/10000)
+    (angular : Stable (experiment switched ρ))
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.Moment.PaintedTests e) :
+    JointConclusion := by
+  obtain ⟨v,hv⟩ := Cutoff.Moment.snapshot_of_square_tests
+    KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -227,6 +239,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_fixed_tests
 #print axioms ranked_from_open_disks
 #print axioms ranked_from_angular_tests
+#print axioms ranked_from_square_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

@@ -7,8 +7,9 @@ open Real MeasureTheory Set Filter KiwiLean.R398.Arm KiwiLean.R398.Arm.Transform
 open KiwiLean.R398.Arm.Transform.Stop.Cardy KiwiLean.R398.Arm.Transform.Stop.Peel
 open scoped Topology
 
-theorem sharp_of_stable (charts : DomainCharts) {ρ : ℝ} (pos : 0 < ρ)
-    (small : ρ ≤ 1/10000) (input : Stable (angularTest ρ)) :
+theorem Representative.sharp {E : ℕ → Quad → Set Config} (H : Representative E)
+     (charts : DomainCharts) {ρ : ℝ} (pos : 0 < ρ)
+    (small : ρ ≤ 1/10000) (input : Stable (experiment E ρ)) :
     ∃ c : ℝ, 0 < c ∧ Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) c := by
   obtain ⟨d,dp,order⟩ := disk_order charts
   have scaled := order.dilate pos
@@ -16,7 +17,7 @@ theorem sharp_of_stable (charts : DomainCharts) {ρ : ℝ} (pos : 0 < ρ)
   have p : 0 < d/ρ^(5/4:ℝ) := by positivity
   obtain ⟨a,ap,tend⟩ := limit charts (half_pos p)
     ((scaled.lower _ (half_lt_self p)).mono fun _ h => h.le)
-    (hi.mono fun _ h => h.le) (accurate charts dp order pos small) input
+    (hi.mono fun _ h => h.le) (H.accurate charts dp order pos small) input
   have lim : Tendsto (fun R : ℝ => R/ρ) atTop atTop :=
     tendsto_id.atTop_div_const pos
   refine ⟨ρ^(5/4:ℝ)*a,by positivity,?_⟩
@@ -25,6 +26,11 @@ theorem sharp_of_stable (charts : DomainCharts) {ρ : ℝ} (pos : 0 < ρ)
   dsimp only [Function.comp_apply,diskMass]
   rw [mul_div_cancel₀ _ pos.ne',div_rpow rp.le pos.le]
   field_simp
+
+theorem sharp_of_stable (charts : DomainCharts) {ρ : ℝ} (pos : 0 < ρ)
+    (small : ρ ≤ 1/10000) (input : Stable (angularTest ρ)) :
+    ∃ c : ℝ, 0 < c ∧ Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) c := by
+  exact opened_rep.sharp charts pos small input
 
 #print axioms sharp_of_stable
 end KiwiLean.R404.Triangular.PivotalAngle.Amplitude
