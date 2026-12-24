@@ -8,6 +8,7 @@ import KiwiLean.S0282.ShortVectors
 import KiwiLean.S0282.Pairs
 import KiwiLean.S0282.Sphere
 import KiwiLean.S0282.Sign
+import KiwiLean.S0282.SignTransfer
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -97,3 +98,7 @@ import KiwiLean.S0282.Sign
 #print axioms KiwiLean.S0282.card_signBad_mul_w_sq_le
 #print axioms KiwiLean.S0282.sum_mul_sq_le_of_mem_box
 #print axioms KiwiLean.S0282.card_signBad_mul_w_sq_le_box
+#print axioms KiwiLean.S0282.card_sourceBad
+#print axioms KiwiLean.S0282.card_sourceBad_eq_sphereBad_mul_signPairs
+#print axioms KiwiLean.S0282.card_sourceBad_mul_w_sq_le
+#print axioms KiwiLean.S0282.card_sphereBad_le

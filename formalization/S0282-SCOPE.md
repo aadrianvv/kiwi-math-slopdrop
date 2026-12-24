@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, and exact local sign-second-moment/bad-count bounds; global sign-fiber transfer, asymptotic parameter assembly, and the weighted pair-mass limit remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, and local/global sign bad-pair bounds; literal shell-pair assembly, asymptotic parameters, and the weighted pair-mass limit remain open.
 
 ## Checked statements
 
@@ -27,7 +27,9 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Sphere.lean` constructs the finite input sphere. `boxVec` maps `Fin (2m+1)` digits to integers in `[-m,m]`; injectivity gives `card_box = (2m+1)^d`. `energy` is the sum of squared `natAbs` coordinates and is at most `dm²` on the box. Fiber decomposition and a strict sum contradiction prove `exists_large_sphere`: some `R < dm²+1` has `box.card ≤ (dm²+1) * |sphere m d R|`, with the real divided form in `exists_large_sphere_real`. The module also proves coordinate and `SumBox` bounds, `abs_sub_lt_of_mem_sphere` for the random theorem's `hbox`, `norm_sq_vec_eq_energy`, `constant_of_integer_sphere_threeAP`, and the characterization `x ∈ box m d ↔ ∀ j, |x j| ≤ m`.
 
-`KiwiLean/S0282/Sign.lean` proves the local sign-symmetry estimate. Coordinate flip involutions show that every off-diagonal sign sum vanishes, while diagonal signs square to one. Expanding the squared inner product gives the exact identity `sum_{σ,τ} I(σ,τ)² = (2^d)(2^d) sum_j (x_j y_j)²`. Sign flips preserve the box, energy, and sphere. Since `w < |2I|` implies `w² ≤ 4I²`, `card_signBad_mul_w_sq_le` bounds the bad sign-pair count by the exact second moment, and `card_signBad_mul_w_sq_le_box` specializes it to `card(signBad) * w² ≤ 4 * (2^d) * (2^d) * d * m^4` on the box. Global transfer from these local sign averages to all sphere pairs remains separate.
+`KiwiLean/S0282/Sign.lean` proves the local sign-symmetry estimate. Coordinate flip involutions show that every off-diagonal sign sum vanishes, while diagonal signs square to one. Expanding the squared inner product gives the exact identity `sum_{σ,τ} I(σ,τ)² = (2^d)(2^d) sum_j (x_j y_j)²`. Sign flips preserve the box, energy, and sphere. Since `w < |2I|` implies `w² ≤ 4I²`, `card_signBad_mul_w_sq_le` bounds the bad sign-pair count by the exact second moment, and `card_signBad_mul_w_sq_le_box` specializes it to `card(signBad) * w² ≤ 4 * (2^d) * (2^d) * d * m^4` on the box.
+
+`KiwiLean/S0282/SignTransfer.lean` transfers the local estimate to the whole sphere without probability measures. `sourceMap` sends `(x,y,σ,τ)` to `(σx,τy)`. `card_sourceBad` sums the local bad counts over all base pairs, while `card_sourceBad_eq_sphereBad_mul_signPairs` proves that every target bad pair has exactly `4^d` source preimages by an explicit `card_bij` using involutivity. Cancelling this positive fiber factor in `card_sphereBad_le` proves `sphereBad.card ≤ N² * (4dm^4/w²)` for every `w > 0`.
 
 ## Reproducible verification
 
@@ -37,8 +39,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, and `Sign.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 88 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, and `SignTransfer.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 92 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Global transfer of the local sign estimates to all sphere pairs, asymptotic choice of parameters, thin-sumset asymptotics, and the weighted pair-mass limit are not formalized. The large sphere, local sign-second-moment bounds, and finite random-matrix/weighted-selection arguments are verified; the checked lemmas do not themselves construct the required integer sets `A` and `S`, prove their final cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+Identification of `sphereBad` with the literal norm-shell bad pairs, asymptotic choice of parameters, thin-sumset asymptotics, and the weighted pair-mass limit are not formalized. The large sphere, local and global sign bounds, and finite random-matrix/weighted-selection arguments are verified; the checked lemmas do not themselves construct the required integer sets `A` and `S`, prove their final cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
