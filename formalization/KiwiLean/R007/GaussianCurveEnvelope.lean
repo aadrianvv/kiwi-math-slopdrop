@@ -24,7 +24,8 @@ theorem positive_sum_integral {Ω:Type*} [MeasurableSpace Ω] (μ:Measure Ω)(p:
 
 theorem threshold_measurable {d:ℕ}(L:ℕ)(δ:ℕ→ℝ)(k:ℕ):
     Measurable (fun x:Fin d→ℝ=>thresholdCurve L δ x k):=by
-  exact Finset.measurable_fun_sum _ (fun i _=>measurable_const.mul (measurable_pi_apply i))
+  unfold thresholdCurve linearCellTotal
+  exact Finset.measurable_fun_sum _ (fun (i:Fin d) _=>measurable_const.mul (measurable_pi_apply (α:=fun _:Fin d=>ℝ) i))
 
 theorem threshold_constant_after {d:ℕ}(L:ℕ)(lp:0<L)(δ:ℕ→ℝ)(x:Fin d→ℝ)(k:ℕ)(large:L+d≤k):
     thresholdCurve L δ x k=∑i,δ i.val*x i:=by
@@ -44,7 +45,7 @@ theorem dyadic_curve_envelope (d L K p:ℕ)(lp:0<L)(kp:0<K)(width:d≤L)
         (∫x,(E x)^p ∂Q)≤(2:ℝ)^p*(1+2^p)*(r^p*normalMoment p):=by
   intro Q r
   let A:=fun x:Fin d→ℝ=>|thresholdCurve L δ x K|
-  have ma:Measurable A:=(threshold_measurable L δ K).abs
+  have ma:Measurable A:=by simpa only [Real.norm_eq_abs] using (threshold_measurable (d:=d) L δ K).norm
   have a(x):0≤A x:=abs_nonneg _
   have I:=curve_initial_price (d:=d) L K p lp δ ep D
   let b:=min 1 ((K:ℝ)/L)
@@ -56,7 +57,7 @@ theorem dyadic_curve_envelope (d L K p:ℕ)(lp:0<L)(kp:0<K)(width:d≤L)
   · let Δ:=fun (j:Fin K)(x:Fin d→ℝ)=>thresholdCurve L δ x (K+j.val+1)-thresholdCurve L δ x (K+j.val)
     let B:=fun x=>∑j:Fin K,|Δ j x|
     have md(j:Fin K):Measurable (Δ j):=(threshold_measurable L δ _).sub (threshold_measurable L δ _)
-    have mb:Measurable B:=Finset.measurable_fun_sum _ (fun j _=>(md j).abs)
+    have mb:Measurable B:=Finset.measurable_fun_sum _ (fun j _=>by simpa only [Real.norm_eq_abs] using (md j).norm)
     have nb(x):0≤B x:=sum_nonneg fun _ _=>abs_nonneg _
     have H:=moment_of_sum_abs kp p Δ md _ (fun j=>curve_increment_price (d:=d) L (K+j.val) p lp δ ep D)
     have hh:=positive_sum_integral Q p A B ma mb a nb I.1 H.1

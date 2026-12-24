@@ -34,9 +34,9 @@ theorem char_near_one (μ:Measure ℕ)[IsProbabilityMeasure μ](θ:ℝ)
     rw [integral_sub J (integrable_const (1:ℂ))];simp [chargeChar]
   rw [E]
   have L(k:ℕ):‖latticePhase θ k-1‖≤|θ| *(k:ℝ):=by
-    have H:=Complex.norm_exp_I_mul_ofReal_sub_one_le (x:=θ*(k:ℝ))
+    have H:=Real.norm_exp_I_mul_ofReal_sub_one_le (x:=θ*(k:ℝ))
     have R:(Complex.I*(↑(θ*(k:ℝ)):ℂ))=(θ:ℂ)*((k:ℂ)*Complex.I):=by push_cast;ring
-    simpa only [latticePhase,R,Real.norm_eq_abs,abs_mul,abs_of_nonneg (Nat.cast_nonneg k)] using H
+    simpa only [latticePhase,R,Real.norm_eq_abs,abs_mul,abs_of_nonneg (show (0:ℝ)≤(k:ℝ) from Nat.cast_nonneg k)] using H
   exact (norm_integral_le_integral_norm _).trans ((integral_mono (J.sub (integrable_const (1:ℂ))).norm
     (I.const_mul |θ|) L).trans_eq (integral_const_mul ..))
 
@@ -67,9 +67,9 @@ theorem pad_centered_limit (μ κ:ℕ→Measure ℕ) [∀j,IsProbabilityMeasure 
          _≤‖c-1‖:=by rw [norm_mul];exact mul_le_of_le_one_left (norm_nonneg _) A
          _≤_:=B.trans_eq (by rw [abs_div,abs_of_pos (sp j)];ring)
   have diff:=squeeze_zero (fun _=>abs_nonneg _) lift (by simpa only [mul_zero] using small.const_mul |t|)
-  have zero:=tendsto_zero_iff_abs_tendsto_zero.mpr diff
+  have zero:=(tendsto_zero_iff_abs_tendsto_zero _).mpr diff
   convert zero.add base using 1
-  · funext j;change _=_+_;ring
+  · funext j;ring
   · rw [zero_add]
 
 #print axioms pad_centered_limit

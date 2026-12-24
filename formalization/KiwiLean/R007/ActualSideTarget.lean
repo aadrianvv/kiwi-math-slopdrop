@@ -17,7 +17,7 @@ theorem macroscopic_side_of_loc (M:ℕ→ℝ) (P:∀n,0<M n) (large:Tendsto M at
   rw [add_zero] at J
   apply J.congr';filter_upwards with n
   change b+(((d n:ℝ)-M n*b)/sqrt (M n))/sqrt (M n)=(d n:ℝ)/M n
-  rw [div_div,←sq,Real.sq_sqrt (P n).le];field_simp
+  rw [div_div,←sq,Real.sq_sqrt (P n).le];field_simp [(P n).ne'];ring
 
 theorem strict_square_gap : b^2<continuumArea b:=by
   have bp:0<b:=Real.log_pos (by norm_num)
@@ -66,7 +66,7 @@ theorem integer_side_center (N:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)
   change targetArea (M n) (d n)=(d n:ℝ)^2+2*chargeMean 1 (p n) at t
   change (-(((n:ℝ)-targetArea (M n) (d n))/(M n*sqrt (M n)))) / (s n/(M n*sqrt (M n)))=_
   unfold integerSurplus
-  rw [Nat.cast_sub hn,Nat.cast_pow,t];field_simp
+  rw [Nat.cast_sub hn,Nat.cast_pow,t,←neg_div,div_div_div_cancel_right₀ (mul_pos (temperature_pos n) (sqrt_pos.mpr (temperature_pos n))).ne'];ring
 
 #print axioms actual_side_feasible
 #print axioms integer_side_center

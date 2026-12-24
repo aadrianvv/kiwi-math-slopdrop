@@ -18,7 +18,7 @@ theorem maximal_finite_increment (f:ℕ→ℝ) (k t w:ℕ) (ht:t≤w):
     | succ t ih=>
       have R:=abs_sub_le (f (k+t+1)) (f (k+t)) 0
       simp only [sub_zero] at R
-      rw [sum_range_succ];linarith
+      rw [sum_range_succ];simp only [←Nat.add_assoc];linarith only [ih,R]
   exact B.trans (add_le_add le_rfl (sum_le_sum_of_subset_of_nonneg (range_mono ht)
     (fun j _ _=>abs_nonneg (f (k+j+1)-f (k+j)))))
 
@@ -43,7 +43,7 @@ theorem moment_of_sum_abs {Ω:Type*} [MeasurableSpace Ω]{P:Measure Ω} [IsProba
     exact m
   have I(i:Fin n):Integrable (fun z=>c*|X i z|^p) P:=(H i).1.const_mul c
   have IA:Integrable A P:=integrable_finsetSum _ (fun i _=>I i)
-  have IB:Measurable B:=Finset.measurable_fun_sum _ (fun i _=>(mX i).abs)
+  have IB:Measurable B:=Finset.measurable_fun_sum _ (fun i _=>by simpa only [Real.norm_eq_abs] using (mX i).norm)
   have RI:Integrable (fun z=>(n:ℝ)^p*A z) P:=IA.const_mul _
   have RB:Integrable (fun z=>(B z)^p) P:=RI.mono' (IB.pow_const p).aestronglyMeasurable
     (ae_of_all _ (fun z=>by rw [Real.norm_of_nonneg (pow_nonneg (sum_nonneg (fun _ _=>abs_nonneg _)) p)];exact D z))

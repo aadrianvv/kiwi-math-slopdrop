@@ -23,8 +23,9 @@ theorem original_wing_sd_exact {M:ℝ}(P:0<M)(N:ℕ)(npos:0<N):
     let x:=((i:ℝ)+1)/M
     have xp:0<x:=by dsimp only [x];positivity
     have ps:p i=expSuccess x xp:=by exact boltzmann_success_as_exp M P i.val
-    rw [←exact_cell_variance xp,←ps]
-    change (N:ℝ)^2*(((1+(i.val:ℝ))/(N:ℝ))^2*geoVar (p i))=M^2*(x^2*geoVar (p i))
+    have co (u:unitInterval)(t:ℝ):((letterVariance u t:NNReal):ℝ)=t^2*geoVar u:=rfl
+    rw [←exact_cell_variance xp,←ps,co]
+    simp only [w,scaleWeights,Nat.cast_one]
     dsimp only [x];field_simp [P.ne',n0.ne'];ring
   have eq:(N:ℝ)^2*rowVariance p w=M^2*V:=by
     unfold rowVariance V
