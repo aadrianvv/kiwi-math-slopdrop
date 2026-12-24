@@ -29,11 +29,11 @@ theorem fiber_double_atom (q:Tilt) (n d:ℕ)(hf:d^2≤n):
   have ev:(g ∘ Prod.map F F) ⁻¹' ({integerSurplus n d}:Set ℕ)=sizeFiber n d:=by
     ext x;change arrayMass x.1+arrayMass x.2=n-d^2 ↔d^2+arrayMass x.1+arrayMass x.2=n
     omega
-  rw [←joint.map_eq,measureReal_def,Measure.map_apply joint.measurable (measurableSet_singleton _),ev]
+  rw [←joint.map_eq];simp only [measureReal_def];rw [Measure.map_apply joint.measurable (measurableSet_singleton _),ev]
   rfl
 
 def conditionalPrice (u:ℝ):ℝ:=
-  ((sqrt 2)⁻¹*(sqrt (2*pi)*exp (-(((4*b)*u/sqrt (clock b))/sqrt 2)^2/2))/(2*pi))/sqrt (clock b)
+  ((sqrt 2)⁻¹*(sqrt (2*Real.pi)*exp (-(((4*b)*u/sqrt (clock b))/sqrt 2)^2/2))/(2*Real.pi))/sqrt (clock b)
 theorem conditionalPrice_pos (u:ℝ):0<conditionalPrice u:=by
   have p:=clock_positive (show 0<b by exact Real.log_pos (by norm_num))
   unfold conditionalPrice;positivity
@@ -58,7 +58,7 @@ theorem actual_even_side_price (N:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)
     apply (tendsto_natCast_atTop_iff (R:=ℝ)).mp
     apply (X.pos_mul_atTop (by positivity) temperature_large).congr'
     filter_upwards with n;change (N n:ℝ)/M n*M n=(N n:ℝ)
-    field_simp [(temperature_pos n).ne']
+    exact div_mul_cancel₀ _ (temperature_pos n).ne'
   have bounds:∀ᶠ n in atTop,(1/b)*(N n:ℝ)≤M n ∧ M n≤(4/b)*(N n:ℝ) ∧ (d n:ℝ)≤(2*b)*M n:=by
     filter_upwards [X.eventually (lt_mem_nhds (show b/4<b/2 by linarith)),
       X.eventually (gt_mem_nhds (show b/2<b by linarith))] with n hl hu
@@ -76,7 +76,7 @@ theorem actual_even_side_price (N:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)
   have off:=integer_side_center N hN U
   let ξ:=(4*b)*u/sqrt (clock b)
   have R:Tendsto (fun n=>s n*A n) atTop
-     (𝓝 ((sqrt 2)⁻¹*(sqrt (2*pi)*exp (-(ξ/sqrt 2)^2/2))/(2*pi))):=by
+     (𝓝 ((sqrt 2)⁻¹*(sqrt (2*Real.pi)*exp (-(ξ/sqrt 2)^2/2))/(2*Real.pi))):=by
     apply (tendsto_add_atTop_iff_nat J).mp
     have T:=iid_boltzmann_lattice_local_limit (fun j=>N (j+J)) (fun _=>0)
       (fun j=>integerSurplus (j+J) (d (j+J))) (fun j=>M (j+J)) (fun j=>temperature_pos (j+J))
@@ -85,6 +85,7 @@ theorem actual_even_side_price (N:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)
       (fun j=>(hJ _ (by omega: J≤j+J)).1)
       (fun j=>(hJ _ (by omega: J≤j+J)).2.1)
       (fun j=>by simpa only [zero_add] using (hJ _ (by omega:J≤j+J)).2.2)
+    simp only [Nat.zero_add] at T
     apply T
     exact off.comp drop
   have C:=positive_wing_scale M temperature_pos temperature_large N hN bp D
@@ -95,7 +96,8 @@ theorem actual_even_side_price (N:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)
     intro z;change 0<s n/(M n*sqrt (M n)) at positive;rw [z,zero_div] at positive;exact lt_irrefl _ positive
   rw [fiber_double_atom _ _ _ feas]
   change s n*A n/(s n/(M n*sqrt (M n)))=M n*sqrt (M n)*A n
-  field_simp
+  calc _=(s n*(M n*sqrt (M n)*A n))/s n:=by rw [div_div_eq_mul_div];ring
+       _=_:=mul_div_cancel_left₀ _ S
 
 #print axioms actual_even_side_price
 end KiwiLean.R007.SideCLT

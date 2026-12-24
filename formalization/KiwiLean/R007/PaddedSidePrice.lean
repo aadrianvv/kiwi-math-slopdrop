@@ -27,13 +27,12 @@ theorem actual_padded_side_price (N r:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)(short:∀
   have D:=paired_side_forgetting_last M temperature_pos temperature_large N r short U
   have X:Tendsto (fun n=>(N n:ℝ)/M n) atTop (𝓝 (b/2)):=by
     apply (D.div_const 2).congr';filter_upwards with n
-    change ((2*N n:ℕ):ℝ)/M n/2=(N n:ℝ)/M n
     push_cast;ring
   have Nlarge:Tendsto N atTop atTop:=by
     apply (tendsto_natCast_atTop_iff (R:=ℝ)).mp
     apply (X.pos_mul_atTop (by positivity) temperature_large).congr'
     filter_upwards with n;change (N n:ℝ)/M n*M n=(N n:ℝ)
-    field_simp [(temperature_pos n).ne']
+    exact div_mul_cancel₀ _ (temperature_pos n).ne'
   have bounds:∀ᶠ n in atTop,(1/b)*(N n:ℝ)≤M n ∧ M n≤(4/b)*(N n:ℝ) ∧ ((2*N n:ℕ):ℝ)≤(2*b)*M n:=by
     filter_upwards [X.eventually (lt_mem_nhds (show b/4<b/2 by linarith)),
       X.eventually (gt_mem_nhds (show b/2<b by linarith))] with n hl hu
@@ -45,13 +44,13 @@ theorem actual_padded_side_price (N r:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)(short:∀
     constructor
     · calc _≤(4*(N n:ℝ))/b:=(le_div_iff₀ bp).mpr (by nlinarith only [H1,mul_comm b (M n)])
            _=_:=by ring
-    · change ((2*N n:ℕ):ℝ)≤_;push_cast;nlinarith only [H2]
+    · push_cast;nlinarith only [H2]
   obtain ⟨J,hJ⟩:=eventually_atTop.mp bounds
   have drop:Tendsto (fun j:ℕ=>j+J) atTop atTop:=tendsto_atTop_mono (fun _=>Nat.le_add_right _ _) tendsto_id
   have off:=optional_cell_center N r hN short U
   let ξ:=(4*b)*u/sqrt (clock b)
   have R:Tendsto (fun n=>s n*A n) atTop
-     (𝓝 ((sqrt 2)⁻¹*(sqrt (2*pi)*exp (-(ξ/sqrt 2)^2/2))/(2*pi))):=by
+     (𝓝 ((sqrt 2)⁻¹*(sqrt (2*Real.pi)*exp (-(ξ/sqrt 2)^2/2))/(2*Real.pi))):=by
     apply (tendsto_add_atTop_iff_nat J).mp
     have T:=padded_boltzmann_lattice_local_limit (fun j=>κ (j+J)) (fun j=>N (j+J)) (fun _=>0)
       (fun j=>integerSurplus (j+J) (d (j+J))) (fun j=>M (j+J)) (fun j=>temperature_pos (j+J))
@@ -60,6 +59,7 @@ theorem actual_padded_side_price (N r:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)(short:∀
       (fun j=>(hJ _ (by omega: J≤j+J)).1)
       (fun j=>(hJ _ (by omega: J≤j+J)).2.1)
       (fun j=>by simpa only [zero_add] using (hJ _ (by omega:J≤j+J)).2.2)
+    simp only [Nat.zero_add] at T
     apply T
     · exact fun j=>(leftover_mean_price (M (j+J)) (temperature_pos _) _ _ (short _)).1
     · exact off.1.comp drop
@@ -72,11 +72,12 @@ theorem actual_padded_side_price (N r:ℕ→ℕ){u:ℝ}(hN:∀n,0<N n)(short:∀
     intro z;change 0<s n/(M n*sqrt (M n)) at positive;rw [z,zero_div] at positive;exact lt_irrefl _ positive
   have eq:(pairLaw (q n) (d n)).real (sizeFiber n (d n))=A n:=by
     rw [fiber_double_atom _ _ _ feas]
-    simpa only [packetLaw,Nat.zero_add] using
+    simpa only [A,κ,p,d,q,packetLaw,Nat.zero_add] using
       (padded_double_atom (q n) 0 (2*N n) (r n) (integerSurplus n (d n)))
   rw [eq]
   change s n*A n/(s n/(M n*sqrt (M n)))=M n*sqrt (M n)*A n
-  field_simp
+  calc _=(s n*(M n*sqrt (M n)*A n))/s n:=by rw [div_div_eq_mul_div];ring
+       _=_:=mul_div_cancel_left₀ _ S
 
 
 theorem actual_side_price (d:ℕ→ℕ){u:ℝ}
@@ -91,7 +92,7 @@ theorem actual_side_price (d:ℕ→ℕ){u:ℝ}
   have large:Tendsto d atTop atTop:=by
     apply (tendsto_natCast_atTop_iff (R:=ℝ)).mp
     apply (D.pos_mul_atTop B temperature_large).congr'
-    filter_upwards with n;field_simp [(temperature_pos n).ne']
+    filter_upwards with n;exact div_mul_cancel₀ _ (temperature_pos n).ne'
   have ee:∀ᶠn in atTop,2*N n+r n=d n:=by
     filter_upwards [large.eventually_ge_atTop 2] with n hn
     dsimp only [N,r];rw [max_eq_right (by omega:1≤d n/2)];omega

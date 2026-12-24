@@ -26,7 +26,7 @@ theorem paired_pad_center (M:ℝ)(P:0<M)(a r:ℕ):
   intro q κ
   have E:=packet_mean q a r
   have F:=double_mean _ E.1
-  rw [F.2,E.2,target_true]
+  rw [F.2,E.2,target_true M P (a+r)]
   have C:=addition_mean q 0 a r
   simp only [Nat.zero_add] at C
   rw [C];ring
@@ -64,7 +64,7 @@ theorem optional_cell_center (N r:ℕ→ℕ)(hN:∀n,0<N n)(short:∀n,r n≤1){
   have small:Tendsto (fun n=>A n/S n) atTop (𝓝 0):=by
     refine squeeze_zero (fun n=>div_nonneg (integral_nonneg (fun _=>Nat.cast_nonneg _)) (s0 n).le) (fun n=>?_)
         (tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp temperature_large):Tendsto (fun n=>(2:ℝ)/sqrt (M n)) atTop (𝓝 0))
-    exact (div_le_div_of_nonneg_right (f n) (s0 n).le).trans_eq (by dsimp only [S];field_simp [(temperature_pos n).ne'])
+    exact (div_le_div_of_nonneg_right (f n) (s0 n).le).trans_eq (by dsimp only [S];have q0 : M n ≠ 0 := (temperature_pos n).ne';field_simp [q0])
   have Z:=(actual_integer_saddle d U).neg.sub small
   rw [neg_mul,neg_neg,sub_zero] at Z
   have Y:=Z.div C.2 C.1.ne'

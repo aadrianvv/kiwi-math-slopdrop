@@ -50,7 +50,7 @@ theorem stable_seed_white_cost {d:ℕ}(dp:0<d) (z:Fin d→ℝ) (s:Finset (Fin d)
        _=gaussianAverage z:=by rw [mul_sum];rfl
 
 theorem stable_early_reference (L:ℕ)(lp:0<L):
-    ∀ᵐx ∂expNoise L,∀(M:ℝ)(mp:0<M)(early:(L:ℝ)^2≤M)(s:Finset (Fin L))(z:Fin L→ℝ),
+    ∀ᵐx ∂expNoise L,∀(M:ℝ)(mp:0<M)(_early:(L:ℝ)^2≤M)(s:Finset (Fin L))(z:Fin L→ℝ),
     let U:=∑i∈s,(((L:ℝ)+i.val)/M)*centeredGeo (expSuccess (((L:ℝ)+i.val)/M) (by positivity)) (rounded (((L:ℝ)+i.val)/M) (x i))
     let V:=∑i∈s,(1/(L:ℝ))*centeredGeo (expSuccess (1/(L:ℝ)) (by positivity)) (rounded (1/(L:ℝ)) (x i))
     let N:=∑i∈s,z i
