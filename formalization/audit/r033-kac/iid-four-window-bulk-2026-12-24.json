@@ -1,0 +1,76 @@
+{
+  "base": "64cd3be8ca9b28b59fb24f8fceeffaca75ce275f",
+  "scope": "For all integrable iid coefficient laws, simultaneous ± tests in direct/reverse orderings, on |x|≤exp(-4 log m/m) in each ordering, can be replaced by two truly independent disjoint halves, with barrier shifts ±1/m and absolute probability loss ≤4 E|a|/m². No independence imposed on the sign channels within a half. Also a kernel-checked pathwise and full L² maximal inequality on the true independent increments. No endpoint or prefactor conclusion from this sandwich.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.BulkIndependentBlocks",
+      "sha256": "f218c61659f1e958cdecfa913066298540298903f27a712c4c5c193fd14d1b4b",
+      "strict_native_exit": 0,
+      "olean_sha256": "62f5f1b9267fac952be42bbf67265c0e59b507dbe0980bb88ed078784acb7770",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianTransforms": "718a1613d9ab443c037b4b1396646d2fcd9bd53b9524c9d74bac03f822ace99f",
+        "KiwiLean.R033.PositiveDriftUnit": "bed97ca45b5f643d2a6ee9283f82870c3cdba803c18e3956d7d9413749ea3959"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BulkSandwich",
+      "sha256": "8a9d95843079b57beab15f440dbe89921d196de06d623fb0ce3078f6b6287767",
+      "strict_native_exit": 0,
+      "olean_sha256": "078cc15167c927a3891e605d566ccd5c2876a14b35ff26676b940d6ec49bd7f4",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BulkTail": "63180f99e430db524303e62ddc3402fc01e3b1339da8d2675e4e8ab530a94573",
+        "KiwiLean.R033.BulkIndependentBlocks": "62f5f1b9267fac952be42bbf67265c0e59b507dbe0980bb88ed078784acb7770"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_bulk_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BulkConcrete",
+      "sha256": "5fa3810028bfc4ca73d17e84fc15651c141e43bbc5acfd15a048c81eba3448dc",
+      "strict_native_exit": 0,
+      "olean_sha256": "79d31c0186643778575fd3ee978e8efbaf316f46e5b643bedf9656d9802ea802",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BulkSandwich": "078cc15167c927a3891e605d566ccd5c2876a14b35ff26676b940d6ec49bd7f4"
+      },
+      "axioms_output": "'KiwiLean.R033.concrete_iid_bulk_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MaximalPath",
+      "sha256": "b7386846b7223f078cc8f6963c184b8b4a38a70357207cf7f168d766ea4d37b6",
+      "strict_native_exit": 0,
+      "olean_sha256": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PositiveDrift": "606a8e1f23a64c3c4202b1b629c6e4cab8d409878f3a8c4b5ec7f4e09a01f3ae"
+      },
+      "axioms_output": "'KiwiLean.R033.maximal_path' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MaximalPredictable",
+      "sha256": "83f89a855302eb559003cd9a8e06b851d8ecfe1729636275e84defd1ceeeb231",
+      "strict_native_exit": 0,
+      "olean_sha256": "c400852c40d4389fe06aff8b76d3d5ab35931eadf0ceff95b2a28ffd59e37063",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalPath": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e"
+      },
+      "axioms_output": "'KiwiLean.R033.bet_indep' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MaximalL2",
+      "sha256": "497aff865fc9657833a64a64b681d0e73c6e1e71c6c35725091589019387e122",
+      "strict_native_exit": 0,
+      "olean_sha256": "ec62f143772f39414cf70b1a54c1ca2d3baf50fa2be0f3ccadd71e0dae5c402c",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MaximalPredictable": "c400852c40d4389fe06aff8b76d3d5ab35931eadf0ceff95b2a28ffd59e37063"
+      },
+      "axioms_output": "'KiwiLean.R033.independent_maximal_L2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
