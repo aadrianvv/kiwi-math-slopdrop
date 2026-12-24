@@ -5,7 +5,7 @@ state of any locally finite coloring exists and the resulting triangular
 site-label path is the same one used by the integer GPS input. -/
 noncomputable section
 namespace KiwiLean.R404.GPSBoundary
-open Set Topology GPSQuad GPSClosedCrossing
+open Set TopologicalSpace Topology GPSQuad GPSClosedCrossing
 variable {X Y:Type*} [MetricSpace X] [TopologicalSpace Y]
 def mappedBoundaryTest {g:X→Y} (cg:Continuous g) (F:BoundaryTest X) : GPSClosedCrossing.Test Y :=
   ((filled F).toCompacts.map g cg, (marked false F).toCompacts.map g cg, (marked true F).toCompacts.map g cg)
@@ -64,7 +64,7 @@ theorem critical_signed_pair_from_literal_disk_prior [MetrizableSpace Bound]
     {T:Type*} [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T] {U:ℝ→Set Site} {C d:ℝ}
     (J:BoundaryIntegerPathPrior literalSource (fun n=>Clock.weight (U n)) T) (ds:Clock.DiskInput U C d) (t:ℝ) :
     ∃ m:ProbabilityMeasure (State×State),∀(R:ℕ→ℝ)(rp:∀i,0<R i), Tendsto R atTop atTop →
-      Tendsto (fun i=>pairOfStates (R i) (rp i) GPSMarks.critical (nearCriticalProbability t (R i))) atTop (𝓝 m) :=
+      Tendsto (fun i=>pairOfStates (R i) (rp i) KiwiLean.R398.Arm.critical (nearCriticalProbability t (R i))) atTop (𝓝 m) :=
   critical_signed_pair_from_GPS_boundary_integer_path_at_disk_mask J ds t
 #print axioms literalSource
 #print axioms critical_signed_pair_from_literal_disk_prior

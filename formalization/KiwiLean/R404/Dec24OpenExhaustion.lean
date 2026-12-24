@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec24HereditaryRestriction
-import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Topology.MetricSpace.PiNat
 /-! Full-plane Schramm--Smirnov hit/miss topology equals observation in
 an exhausting family of open bounded windows (cf. GPS (9.7)). This
 topological statement needs no a priori whole-plane metrizability or
@@ -57,7 +57,10 @@ theorem embedding_all_windows (A : J → Set X) (op : ∀ i, IsOpen (A i)) (cove
 
 theorem metrizable_from_countably_many_windows {A : ℕ → Set X} (op : ∀ i, IsOpen (A i))
     (covers : ∀ x, ∃ i, x ∈ A i) [∀ i, MetrizableSpace (State (windowRelation r (A i)))] :
-    MetrizableSpace (State r) := (embedding_all_windows A op covers).metrizableSpace
+    MetrizableSpace (State r) := by
+  letI : ∀ i:ℕ, MetricSpace (State (windowRelation r (A i))) := fun i=>metrizableSpaceMetric _
+  letI : MetricSpace (∀ i:ℕ,State (windowRelation r (A i))) := PiCountable.metricSpace
+  exact (embedding_all_windows A op covers).metrizableSpace
 #print axioms embedding_all_windows
 #print axioms metrizable_from_countably_many_windows
 end KiwiLean.R404.GPSHereditary

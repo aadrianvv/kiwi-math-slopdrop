@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Tactic.Linarith
 /-! An elementary source-topology bridge.  The image of an embedded disk
 cannot have a supporting half-plane at its centre.  The obstruction uses
 only covering homotopy for the complex exponential and the ordinary IVT
@@ -30,7 +31,7 @@ theorem no_half_to_odd (H : C(I × Circle,ℂ)) (nz : ∀ a, H a ≠ 0)
       exact nz (0,z) (Complex.ext eq.symm h)
     · exact Or.inr h
   let f : C(Circle,ℂ) := ⟨fun z=>(H (0,z)).log,continuous_iff_continuousAt.mpr (fun z=>
-    (continuousAt_clog (slit z)).comp ((H.continuous.comp (continuous_const.prodMk continuous_id)).continuousAt))⟩
+    (continuousAt_clog (slit z)).comp (f:=fun a:Circle=>H (0,a)) (x:=z) ((H.continuous.comp ((continuous_const (y:=(0:I))).prodMk continuous_id)).continuousAt))⟩
   have ini (z : Circle) : A (0,z) = ⟨Complex.exp (f z),Complex.exp_ne_zero _⟩ :=
     Subtype.ext (Complex.exp_log (nz (0,z))).symm
   let L := Complex.isCoveringMap_exp.liftHomotopy A f ini
@@ -48,7 +49,7 @@ theorem no_half_to_odd (H : C(I × Circle,ℂ)) (nz : ∀ a, H a ≠ 0)
 abbrev UnitDisk := {z : ℂ // ‖z‖ ≤ 1}
 def discBoundary (z : Circle) : UnitDisk := ⟨z.val,z.norm_coe.le⟩
 def discInner (t : I) (z : Circle) : UnitDisk :=
-  ⟨-((t:ℝ):ℂ) * z.val,by simp [norm_mul,Complex.norm_real,Real.norm_of_nonneg t.2.1,t.2.2]⟩
+  ⟨-((t:ℝ):ℂ) * z.val,by simp [Complex.norm_real,Real.norm_of_nonneg t.2.1,t.2.2]⟩
 def discZero : UnitDisk := ⟨0,by simp⟩
 theorem boundary_ne_inner (t : I) (z : Circle) : discBoundary z ≠ discInner t z := by
   intro eq

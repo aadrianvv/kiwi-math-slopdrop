@@ -9,11 +9,11 @@ mark field. These are probability measures on whole states, not lists
 of threshold events or pairs of independent marginal laws. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.DiskThreshold
-open Set Filter Real TopologicalSpace MeasureTheory GPSMarks GPSPlane
+open Set Filter Real TopologicalSpace MeasureTheory GPSMarks GPSPlane KiwiLean.R398.Arm
 open scoped ENNReal Topology
 /-- The order on arbitrary GPS Definition 2.1 boundary-metric quads. -/
-def boundOrder (a b : GPSBoundary.BoundaryTest Plane) : Prop :=
-  (a,b) ∈ interior {z : GPSBoundary.BoundaryTest Plane × GPSBoundary.BoundaryTest Plane |
+def boundOrder (a b : GPSBoundary.BoundaryTest GPSPlane.Plane) : Prop :=
+  (a,b) ∈ interior {z : GPSBoundary.BoundaryTest GPSPlane.Plane × GPSBoundary.BoundaryTest GPSPlane.Plane |
     GPSQuad.embeddedOrder z.1.raw z.2.raw}
 instance : GPSHereditary.OpenUpper boundOrder where
   above_open _ := isOpen_interior.preimage (continuous_const.prodMk continuous_id)
@@ -22,7 +22,7 @@ instance : MeasurableSpace Bound := borel Bound
 instance : BorelSpace Bound := ⟨rfl⟩
 structure SourceSnapshots where
   encode : ℕ → Config → Bound
-  physical : ∀ n w (F:GPSBoundary.BoundaryTest Plane), F∈(encode n w).crossed ↔
+  physical : ∀ n w (F:GPSBoundary.BoundaryTest GPSPlane.Plane), F∈(encode n w).crossed ↔
     GPSQuad.embeddedCrossed (⋃ z ∈ openSites w, tile (n+1:ℕ) z) F.raw
 theorem SourceSnapshots.continuous (S:SourceSnapshots)(n:ℕ) : Continuous (S.encode n) :=
   GPSQuad.continuous_any_physical_record (exact_local_tiles (by exact_mod_cast Nat.zero_lt_succ n))
@@ -49,9 +49,9 @@ theorem SourceSnapshots.synchronized (S:SourceSnapshots)(r:ℝ)(w:Config) :
       GPSBoundary.sideMatched boundOrder GPSBoundary.BoundaryTest.raw :=
   ⟨_,S.physical ⌊r⌋₊ w,fun q=>encode_exact _ _ _ q⟩
 variable [MetrizableSpace Bound]
-local instance fullMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound
-local instance nativeSecondCountable : SecondCountableTopology State :=
-  (GPSQuad.quad_state_compact_metric (X:=Plane)).2.2
+local instance boundaryPairMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound
+local instance boundaryNativeSecondCountable : SecondCountableTopology State :=
+  (GPSQuad.quad_state_compact_metric (X:=GPSPlane.Plane)).2.2
 def SourceSnapshots.pairOf (S:SourceSnapshots) (i:ℕ) (p q : Bias) : ProbabilityMeasure (Bound × Bound) :=
   (markPair p q).map (S.two i)
 
@@ -67,7 +67,7 @@ theorem SourceSnapshots.real_pair (S:SourceSnapshots) (t : ℝ) (u : Probability
   let p := fun r : ℝ => markPair critical (nearCriticalProbability t r)
   let ext := fun r : ℝ => S.two ⌊r⌋₊
   let nat := fun r : ℝ => encodeTwo (integerRadius r) (integerRadius_pos r)
-  obtain ⟨m,weak⟩ := PhysicalGraphLaw.coupled_record_projection
+  obtain ⟨m,weak⟩ := PhysicalGraphLaw.coupled_record_projection (A:=Bound) (B:=GPSPlane.State)
     (GPSBoundary.sideMatched boundOrder GPSBoundary.BoundaryTest.raw) source_functional ext nat
     (fun r => S.measurable_two _) (fun r => (continuous_encodeTwo _ _).measurable)
     (fun r w => ⟨S.synchronized r w.1,S.synchronized r w.2⟩) p u ordinary

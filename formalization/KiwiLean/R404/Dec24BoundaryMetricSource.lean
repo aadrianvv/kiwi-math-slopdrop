@@ -1,4 +1,5 @@
-import KiwiLean.R404.Dec24BoundaryPhysicalGraph
+import KiwiLean.R404.Dec24BoundaryPhysicalRecords
+import KiwiLean.R404.Dec24PlanarSquareMaximum
 import Mathlib.Topology.MetricSpace.Thickening
 /-! Raw boundary-metric tests.  A radius-ε comparison means that, after
 an admissible reparametrization, the sup discrepancy on the boundary is

@@ -1,5 +1,5 @@
 import KiwiLean.R404.Dec24PlanarSquareMaximum
-import KiwiLean.R404.Dec24PhysicalRestrictionGraph
+import KiwiLean.R404.Dec24BoundaryPhysicalRecords
 /-! Read native chart crossings from any actual embedded-square source
 represented up to side-preserving reparametrization. The sufficient
 topological data are only continuity of the four compact boundary arcs
@@ -41,9 +41,6 @@ theorem sideGuard_iff (side : SideReadout rep) (q : Quad X) (F : E) :
       slab_controlled_by_frame q (rep F) (fun t mt=>hf (mem_image_of_mem _ mt))⟩
   · rintro ⟨hl,hr,hf⟩
     exact ⟨fun _ ⟨z,e⟩=>e ▸ hl z,fun _ ⟨z,e⟩=>e ▸ hr z,fun _ ⟨z,_,e⟩=>e ▸ hf z⟩
-
-def sideMatched (R : E→E→Prop) (rep : E → EmbeddedTest X) : Set (State R × CanonicalState X) :=
-  {z | ∃ V : Set X, (∀ F, F ∈ z.1.crossed ↔ embeddedCrossed V (rep F)) ∧ (∀ q, q ∈ z.2.crossed ↔ crossed V q)}
 
 theorem exact_closed_side_read {R : E→E→Prop} (side : SideReadout rep) (embed : Quad X → E)
     (ec : Continuous embed) (picture : ∀ q, rep (embed q) = embeddedTest q)

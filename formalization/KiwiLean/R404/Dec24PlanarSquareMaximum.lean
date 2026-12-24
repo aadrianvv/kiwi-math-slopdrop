@@ -14,8 +14,8 @@ private theorem disc_interior {z : StdSquare} (inside : z∉frame) :
   have int : 0 < (z.1:ℝ) ∧ (z.1:ℝ)<1 ∧ 0 < (z.2:ℝ) ∧ (z.2:ℝ)<1 := by
     change ¬(_ = 0 ∨ _ = 1 ∨ _ = 0 ∨ _ = 1) at inside
     simp only [not_or] at inside
-    exact ⟨lt_of_le_of_ne z.1.2.1 inside.1.symm,lt_of_le_of_ne z.1.2.2 inside.2.1,
-      lt_of_le_of_ne z.2.2.1 inside.2.2.1.symm,lt_of_le_of_ne z.2.2.2 inside.2.2.2⟩
+    exact ⟨lt_of_le_of_ne z.1.2.1 (fun e=>inside.1 e.symm),lt_of_le_of_ne z.1.2.2 inside.2.1,
+      lt_of_le_of_ne z.2.2.1 (fun e=>inside.2.2.1 e.symm),lt_of_le_of_ne z.2.2.2 inside.2.2.2⟩
   let δ := min (min (z.1:ℝ) (1-(z.1:ℝ))) (min (z.2:ℝ) (1-(z.2:ℝ)))
   have pos : 0 < δ := lt_min (lt_min int.1 (sub_pos.mpr int.2.1)) (lt_min int.2.2.1 (sub_pos.mpr int.2.2.2))
   have side (a b : ℝ) (bnd : |b|≤1) (lo : δ≤a) (hi : δ≤1-a) : a+δ*b∈Icc (0:ℝ) 1 := by
@@ -71,6 +71,7 @@ theorem abs_re_controlled_by_frame (f:C(StdSquare,ℂ)) (inj:Function.Injective 
   obtain ⟨b,mb,down⟩ := max_on_frame nf ni
   intro z
   apply abs_lt.mpr
+  constructor
   · have H : -(f z).re ≤ -(f b).re := by simpa only [nf,ContinuousMap.coe_mk,Complex.neg_re] using down z
     have L := (abs_lt.mp (bound b mb)).1
     linarith

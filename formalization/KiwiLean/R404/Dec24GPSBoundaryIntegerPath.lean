@@ -7,10 +7,10 @@ evaluation at continuity times, and one critical arm normalization.
 Their deep percolation content is not being re-proved in this module. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.DiskThreshold
-open Set Filter Real TopologicalSpace MeasureTheory GPSMarks GPSPlane
+open Set Filter Real TopologicalSpace MeasureTheory GPSMarks GPSPlane KiwiLean.R398.Arm
 open scoped ENNReal Topology
 variable [MetrizableSpace Bound]
-local instance fullMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound
+local instance boundaryPathMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound
 variable {T : Type*} [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
 structure BoundaryIntegerPathPrior (S:SourceSnapshots) (a : ℕ → ℝ) (T : Type*) [PseudoMetricSpace T]
     [MeasurableSpace T] [OpensMeasurableSpace T] where
@@ -18,8 +18,9 @@ structure BoundaryIntegerPathPrior (S:SourceSnapshots) (a : ℕ → ℝ) (T : Ty
   eval_measurable : ∀ t, Measurable (fun x=>eval x t)
   sample : ℕ → Marks → T
   sample_measurable : ∀ n, Measurable (sample n)
-  literal : ∀ (n : ℕ) (t : ℝ), ∀ᵐ m ∂markLaw, eval (sample n m) t =
-    S.encode n (configuration (atClock a (n+1) t) m)
+  /-- Only legal densities, hence no extrapolation of the microscopic clock. -/
+  literal : ∀ (n : ℕ) (p : Bias), 0<a (n+1) → ∀ᵐ m ∂markLaw,
+    eval (sample n m) (linearTime a p (n+1)) = S.encode n (configuration p m)
   limit : ProbabilityMeasure T
   weak : Tendsto (fun n=>originalMarks.map (sample n)) atTop (𝓝 limit)
   no_fixed_jump : ∀ t, ∀ᵐ x ∂(limit:Measure T), ContinuousAt (eval x) t
@@ -53,7 +54,7 @@ theorem BoundaryIntegerPathPrior.pair_times (J : BoundaryIntegerPathPrior S a T)
   exact (single sa gy.1).prodMk_nhds (single tb gy.2)
 
 theorem BoundaryIntegerPathPrior.common_marks (J : BoundaryIntegerPathPrior S a T) (r : ℝ) (p q : Bias)
-    (nz : a (integerRadius r) ≠ 0) :
+    (apos : 0 < a (integerRadius r)) :
     (originalMarks.map (J.sample ⌊r⌋₊)).map (fun x=>(J.eval x (linearTime a p (integerRadius r)),
       J.eval x (linearTime a q (integerRadius r)))) = S.pairOf ⌊r⌋₊ p q := by
   apply Subtype.ext
@@ -63,11 +64,7 @@ theorem BoundaryIntegerPathPrior.common_marks (J : BoundaryIntegerPathPrior S a 
   change (markLaw.map (J.sample ⌊r⌋₊)).map (fun x=>(J.eval x s,J.eval x t)) = (markLaw.map (setPair p q)).map (S.two _)
   rw [Measure.map_map meas (J.sample_measurable _),Measure.map_map (S.measurable_two _) (measurable_setPair p q)]
   apply Measure.map_congr
-  have sp : atClock a (⌊r⌋₊+1) s=p := atClock_inverse a (integerRadius_pos r) nz p
-  have tq : atClock a (⌊r⌋₊+1) t=q := atClock_inverse a (integerRadius_pos r) nz q
-  filter_upwards [J.literal ⌊r⌋₊ s,J.literal ⌊r⌋₊ t] with m first last
-  rw [sp] at first
-  rw [tq] at last
+  filter_upwards [J.literal ⌊r⌋₊ p apos,J.literal ⌊r⌋₊ q apos] with m first last
   exact Prod.ext first last
 
 theorem critical_signed_pair_from_GPS_boundary_integer_path (J : BoundaryIntegerPathPrior S a T) {d : ℝ} (dp : 0 < d)
@@ -82,7 +79,7 @@ theorem critical_signed_pair_from_GPS_boundary_integer_path (J : BoundaryInteger
   have H := J.pair_times (tendsto_nat_floor_atTop.comp big) zero ((disk_time sharp t).comp big)
   apply H.congr'
   filter_upwards [(integerRadius_diverges.comp big).eventually (positive_of_sharp dp sharp)] with i hi
-  exact J.common_marks _ _ _ hi.ne'
+  exact J.common_marks _ _ _ hi
 
 /-- Use the paper's bounded-width Euclidean arm rim itself, without
 identifying distinct finite-mesh disk, face and square four-arm events. -/
