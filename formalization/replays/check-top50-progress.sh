@@ -12,10 +12,13 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{RSWIncrement,StrictBoardLines,InnerBoardGluing,FiniteRSWEquivalence,NarrowStep,ThreeProjection})
       modules+=(KiwiLean.R404.{ProjectionBK,ProjectionCrossing,LargeWalkBarrier,TiltedBound})
       modules+=(KiwiLean.R404.{ProjectionOrient,ProjectionGrid,ProjectionRSW})
+      modules+=(KiwiLean.R404.{NolinLengthGuard,CriticalArmDecay,FiniteOSSS,ColumnExploration,SubcriticalSquares})
+      modules+=(KiwiLean.R404.{Dec24GPSPivotalWindowCore,NolinLengthFromArms,NolinPrintedStrips})
       ;;
     R419|P26a)
       modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
       modules+=(KiwiLean.P26a.{ExtendPencil,ExtendDirections,GenericDirections,AlgebraicLemma,Koszul,RigidityMatrix})
+      modules+=(KiwiLean.P26a.{RankTransfer,GenericRigidity,FaceIdeal,FaceReduction,FaceRigidity})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -28,6 +31,9 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{FractionalMultiplier,MultiplierNorm})
       modules+=(KiwiLean.R411.{KernelSpectrum,KernelFourier,FractionalInversion,FractionalHighest})
       modules+=(KiwiLean.R411.{OscillationChord,OscillationDensity,OscillationBranch})
+      modules+=(KiwiLean.R411.{PhaseJacobian,ConvexPhase,StationaryChord,PhaseMonotonicity})
+      modules+=(KiwiLean.R411.{PositiveFrequencies,ReciprocalPhase,ReciprocalTail,FractionalUniform})
+      modules+=(KiwiLean.R411.{SpectralArgument,KernelPhase,SecondTest,SecondEndpoint,SecondTestTheorem})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
