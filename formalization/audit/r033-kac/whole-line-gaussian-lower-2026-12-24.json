@@ -1,0 +1,70 @@
+{
+  "base": "c4793122fa3b6f8b21311524a650d442f6da034a",
+  "scope": "For all sufficiently large n=2m and genuine centered independent standard Gaussian coefficients, the actual probability of no real root on the entire real line is at least (kappa/4) times stationary sech survival at log((2+r)/r) to the fourth power, where kappa=P(Z>2)P(|Z|<1/2), r=kappa/(16(n+1)), and Z is standard normal. This uses all four true physical chart marginals, positive Gaussian association for the actual correlated charts, a joint iid CLT cap bound and atomless no-touch, not an independence approximation. Positive-drift Abel identity and uniform random-walk lower-buffer law are also strict. No upper estimate, conditioned non-Gaussian transfer, or leading prefactor is claimed.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.GaussianSignMass",
+      "sha256": "730670fcec798924c40a4dbedf62a0da80d1fdabdd7f7681052e7d7e99e9960b",
+      "strict_native_exit": 0,
+      "olean_sha256": "bacfed5278b835dfed2847971507ba4d965cb3923c816ee9b36195a5630baf2f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianGlobalGluing": "53614c4c7700e5dd195d43bdde7535e6f667840a68539b2911263012da887010",
+        "KiwiLean.R033.GaussianTransforms": "718a1613d9ab443c037b4b1396646d2fcd9bd53b9524c9d74bac03f822ace99f"
+      },
+      "axioms_output": "'KiwiLean.R033.lowMass_union' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianFivePieces",
+      "sha256": "57d1dfd0b8d41d1d9dc588d60605720b372dc2f93c608080adef8f2b9ee781d7",
+      "strict_native_exit": 0,
+      "olean_sha256": "e636a7446b109c7653d5b039b5ef204b12ee92413830d9ba732162cd835da9f5",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianFourBulk": "a0a58cc099106c66f57bcaf145faf45d115a72d7d0db0522fcacdf90a3dcaed9",
+        "KiwiLean.R033.GaussianSignMass": "bacfed5278b835dfed2847971507ba4d965cb3923c816ee9b36195a5630baf2f"
+      },
+      "axioms_output": "'KiwiLean.R033.gaussian_five_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianCapsEndpoint",
+      "sha256": "7dade07d77ad4d446c8864ec3b67859179361913152f141a041313f0228b0f3e",
+      "strict_native_exit": 0,
+      "olean_sha256": "f01f2689444abf80d55b058220a001df1e16657f5968dbca104b35d42178d9cf",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BilateralCaps": "ca1916e88b8391022d3d6f8435f7a5c82ef7dbaa594515892c2f7e4548f43051",
+        "KiwiLean.R033.GaussianSignMass": "bacfed5278b835dfed2847971507ba4d965cb3923c816ee9b36195a5630baf2f",
+        "KiwiLean.R033.KacChartGeometry": "748ead3f11fadda8d8293b203f92ec659bb159ca85f6bb615b67c6652685b53f"
+      },
+      "axioms_output": "'KiwiLean.R033.gaussian_edge_mass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianGlobalLower",
+      "sha256": "d951de1f0df1a79124a5b9bd682b1cb8db38a6c8165b20d5ef88c83e0b5f4b08",
+      "strict_native_exit": 0,
+      "olean_sha256": "2b8c6d70105ccd16b2d92e134af68f5f78365ee69ccb827cc67f63f1ab875252",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianFivePieces": "e636a7446b109c7653d5b039b5ef204b12ee92413830d9ba732162cd835da9f5",
+        "KiwiLean.R033.GaussianCapsEndpoint": "f01f2689444abf80d55b058220a001df1e16657f5968dbca104b35d42178d9cf",
+        "KiwiLean.R033.NoTouch": "27c9723de646199a945c9ea8849d5be245aefb6b1dd2e1a96fb4653431a8934e"
+      },
+      "axioms_output": "'KiwiLean.R033.gaussian_avoidance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PositiveDrift",
+      "sha256": "55dc3fa14c4e06beffae1a46a34c352aa4017af96dd3aea623b221f003b9114d",
+      "strict_native_exit": 0,
+      "olean_sha256": "606a8e1f23a64c3c4202b1b629c6e4cab8d409878f3a8c4b5ec7f4e09a01f3ae",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49"
+      },
+      "axioms_output": "'KiwiLean.R033.positive_unit_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.iid_drift_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
