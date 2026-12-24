@@ -27,7 +27,7 @@ theorem one_word_to_colored {p:Bias}{a B k K:ℝ}{n:ℕ}
 
 theorem common_colored_powers {ε q g η Λ c d A:ℝ} (P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(a0:0<A)(lp:0<Λ)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ∃ k K:ℝ,0<k ∧ 0<K ∧ ∀ p:ℝ→Bias,SmallBias Λ p →
        ∀ᶠ R:ℝ in atTop,∀ n:ℕ,0<n → (n:ℝ)≤A*R → BoxPowers (p R) k K n := by

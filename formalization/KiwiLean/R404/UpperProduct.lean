@@ -14,17 +14,16 @@ open Set MeasureTheory Filter Clock KiwiLean.R398.Arm
 open scoped Topology
 
 theorem single_hex_lower_of_sharp {d : ℝ} (hd : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     Nolin.CriticalSingleHexLower := by
   have H := sharp.dilate (b := 2) (by norm_num)
   have ap : 0 < d / (2:ℝ)^(5/4:ℝ) := by positivity
   refine ⟨_,half_pos ap,?_⟩
-  filter_upwards [(H.comp tendsto_natCast_atTop_atTop).eventually
-    (eventually_gt_nhds (half_lt_self ap))] with n hn
+  filter_upwards [tendsto_natCast_atTop_atTop.eventually (H.lower _ (half_lt_self ap))] with n hn
   exact hn.le
 
 theorem length_upper_from_landed {ε d : ℝ} (hd : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (land : Nolin.LandedLowerComparison ε) :
     ∃ K : ℝ, 0 < K ∧ ∀ p : Bias, (p:ℝ) ≠ 1/2 →
       (nolinLength ε p:ℝ) ≤ K * referenceRadius p := by
@@ -44,7 +43,7 @@ theorem length_upper_from_landed {ε d : ℝ} (hd : 0 < d)
   linarith only [h,bound,rp]
 
 theorem upper_product_from_landed {ε d : ℝ} (hd : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (land : Nolin.LandedLowerComparison ε) :
     ∃ G : ℝ, 0 < G ∧ ∀ (ρ : ℝ) (free : Bool), PublishedUpperProduct ε ρ G free := by
   obtain ⟨K,hK,H⟩ := length_upper_from_landed hd sharp land

@@ -1,9 +1,10 @@
+import KiwiLean.R404.ClockPowerOrder
 import KiwiLean.R404.Dec24PhysicalDiskCircles
 /-! Nolin's (5.5)/(7.13) single-site rhombus four-arm upper envelope,
 without treating the axial rhombus as the GPS coordinate square. Nolin
 relaxes the color at the outer endpoint. Keep its *last colored neighbor*,
-not the uncolored endpoint. DGLZ's Euclidean asymptotic bounds this
-envelope uniformly over positive integer radii, after finite scales. -/
+instead of the uncolored endpoint. The Euclidean disk upper bound then
+controls this envelope uniformly over positive integer radii. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Filter MeasureTheory Clock
@@ -30,15 +31,13 @@ theorem envelope_disk {n:ℕ}(big:4≤n) : axialFour n ≤ Clock.weight (diskExi
   rintro ω ⟨A,_⟩
   exact alternating_mono (axial_in_disk big) ⟨A⟩
   exact measure_ne_top _ _
-theorem axial_upper {c:ℝ} (H:Sharp (fun R=>Clock.weight (diskExit R)) c) :
+theorem axial_upper {c:ℝ} (H:PowerOrder (fun R=>Clock.weight (diskExit R)) c) :
     ∃ C:ℝ,0<C ∧ ∀ n:ℕ,axialFour n*(n:ℝ)^(5/4:ℝ)≤C := by
   have h:=H.dilate (b:=(1/4:ℝ)) (by norm_num)
-  let c' := c/(1/4:ℝ)^(5/4:ℝ)
-  have lim : Tendsto (fun n:ℕ=>Clock.weight (diskExit ((1/4:ℝ)*(n:ℝ)))*(n:ℝ)^(5/4:ℝ)) atTop (𝓝 c') :=
-    h.comp tendsto_natCast_atTop_atTop
-  obtain ⟨M,tail⟩:=eventually_atTop.mp (lim.eventually_lt_const (show c'<c'+1 by linarith))
+  obtain ⟨U,_,upper⟩:=h.upper
+  obtain ⟨M,tail⟩:=eventually_atTop.mp (tendsto_natCast_atTop_atTop.eventually upper)
   let N:=max 4 M
-  refine ⟨max 1 (max (c'+1) ((N:ℝ)^(5/4:ℝ))),lt_of_lt_of_le one_pos (le_max_left _ _),?_⟩
+  refine ⟨max 1 (max U ((N:ℝ)^(5/4:ℝ))),lt_of_lt_of_le one_pos (le_max_left _ _),?_⟩
   intro n
   by_cases large:N≤n
   · have m:M≤n:=(le_max_right _ _).trans large

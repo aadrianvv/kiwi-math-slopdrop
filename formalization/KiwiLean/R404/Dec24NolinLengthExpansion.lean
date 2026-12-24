@@ -13,7 +13,7 @@ def PublishedLengthAmplification : Prop :=
     ∀ p:Bias, (p:ℝ)≠1/2→|(p:ℝ)-1/2|<η→M*(nolinLength ε p:ℝ)≤(nolinLength ε' p:ℝ)
 
 theorem physical_window_at_any_fixed_scale {ε q g η Λ c A:ℝ} (P:PublishedStrips ε q g η)
-    (amp:PublishedLengthAmplification)(a0:0<A)(lp:0<Λ)(sharp:Sharp (fun R=>Clock.weight (diskExit R)) c) :
+    (amp:PublishedLengthAmplification)(a0:0<A)(lp:0<Λ)(sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) c) :
     ∃ ε':ℝ,0<ε' ∧ ε'<1/2 ∧ ∀ p:ℝ→Bias,SmallBias Λ p →
        ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) (nolinLength ε') (A*R) := by
   obtain ⟨d,hd,base⟩:=published_window P lp sharp

@@ -3,7 +3,7 @@ import KiwiLean.R404.ExteriorPrice
 import KiwiLean.R404.SwitchPrices
 
 /-! At the critical parameter, separated exterior arms cost at most
-a constant times the sharp ratio. Neither a macroscopic annulus
+a constant times the radius ratio raised to the power 5/4. Neither a macroscopic annulus
 estimate nor a near-critical comparison is needed here. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Nolin.Gates
@@ -45,7 +45,7 @@ theorem critical_exterior_pivot (low : CriticalLower) {k : ℕ} (kp : 1 ≤ k) :
   exact pay t (by omega) n z board critical (fromT _ (by omega)) (win _) (by rw [eq]; exact win _)
 
 theorem critical_exterior_sharp {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) (k : ℕ) (kp : 1 ≤ k) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) (k : ℕ) (kp : 1 ≤ k) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ t : ℕ in atTop, ∀ B : ℕ, 20*t ≤ B →
       (siteLaw critical).real (exterior (2*B) (B,B) (16*t) (t/(4*k))) ≤
         C * ((t:ℝ)/B)^(5/4:ℝ) := by

@@ -59,7 +59,7 @@ private theorem reduce_aperture {W m l R : ℕ} (size : l ≤ m) :
     lt_of_le_of_lt (by omega : 2*l ≤ 2*m) (F.apart s t u x hx (by omega) y hy)
 
 private theorem comparison {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) {n : ℕ} (np : 1 ≤ n) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) {n : ℕ} (np : 1 ≤ n) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ T : ℕ, 1024*s ≤ T →
       (siteLaw critical).real (exterior (2*(4*(T/4))) (centre (4*(T/4))) (16*s) ((16*s)/n))
       ≤ C*((s:ℝ)/T)^(5/4:ℝ) := by
@@ -80,7 +80,7 @@ private theorem comparison {d : ℝ} (dp : 0 < d)
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast (show T ≤ 2*W by unfold W; omega)) (by positivity)
 
 theorem fan_bound {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     {ε : ℝ} (pos : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ T : ℕ, 1024*s ≤ T →
       (siteLaw critical).real (possibleExterior (4*s) T) ≤

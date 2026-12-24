@@ -20,7 +20,7 @@ theorem ordinary_suppliers_from_nolin {ε ρ G B b c d C : ℝ} {D : ℝ → Set
     (decay : PublishedMinorityRectangle ε B b) (hB : 0<B) (hb : 0<b) (hρ : 0<ρ)
     (oneWord : PublishedOneWord) (hc : 0<c) (hd : 0<d)
     (circles : ∀ᶠ R in atTop, BoundaryCircle (D R) R C)
-    (sharp4 : Sharp (fun R => annularWeight (D R)) c)
+    (sharp4 : PowerOrder (fun R => annularWeight (D R)) c)
     (sharp1 : Tendsto (fun r : ℝ => r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ReferenceRectangleInputs ∧ ReferenceFourierInputs ∧
       (∃ A B c : ℝ, 0≤A ∧ 0≤B ∧ 0<c ∧
@@ -30,7 +30,7 @@ theorem ordinary_suppliers_from_nolin {ε ρ G B b c d C : ℝ} {D : ℝ → Set
     oneWord hc hd circles sharp4 sharp1
   obtain ⟨q,g,η,P⟩ := family ε ep eh
   have amp := length_amplification_from_strips family
-  have arm4 := center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4
+  have arm4 := center_from_physical_order (disk_domains_of_boundary_circles circles) hc sharp4
   refine ⟨H,?_,finiteRadiusPowerInputs_of_disk_limit H hd sharp1,?_⟩
   · apply referenceFourier_from_ordinary
     intro s hs

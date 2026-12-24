@@ -89,7 +89,7 @@ private theorem scales (np : 32 ≤ n) {R : ℕ} (big : 128*(2000*n) ≤ R) :
   rw [mul_assoc]; omega
 
 private theorem good_cuts {d : ℝ} (pos : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) (np : 32 ≤ n) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) (np : 32 ≤ n) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ T : ℕ, 1024*s ≤ T →
       ∀ {r a : ℕ}, Mesh (16*s) ((16*s)/n) r n → Mesh (T/4) ((T/4)/n) a n →
       (siteLaw critical).real (possible (4*s) T \
@@ -139,7 +139,7 @@ private theorem good_cuts {d : ℝ} (pos : 0 < d)
       (fun h => yes.2 (.inl h)) (fun h => yes.2 (.inr h)) yes.1))
 
 theorem fan_bound {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     {ε : ℝ} (pos : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ T : ℕ, 1024*s ≤ T →
       (siteLaw critical).real (possible (4*s) T) ≤
@@ -169,7 +169,7 @@ theorem fan_bound {d : ℝ} (dp : 0 < d)
     (add_le_add hit ((measureReal_union_le ..).trans (add_le_add first second)))
 
 theorem shell_step {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     {ε : ℝ} (pos : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ T : ℕ, 1024*s ≤ T →
       phaseCost critical 3 0 s T ≤ C*((s:ℝ)/T)^2

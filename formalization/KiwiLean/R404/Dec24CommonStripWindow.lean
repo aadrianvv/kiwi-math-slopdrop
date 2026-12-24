@@ -16,7 +16,7 @@ theorem smallBias_near {Λ:ℝ}{p:ℝ→Bias}(H:SmallBias Λ p){η:ℝ}(pos:0<η
   exact lo.trans_lt hi
 
 theorem published_window {ε q g η Λ c:ℝ} (P:PublishedStrips ε q g η)
-    (lp:0<Λ)(sharp:Sharp (fun R=>Clock.weight (diskExit R)) c) :
+    (lp:0<Λ)(sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) c) :
     ∃ d:ℝ,0<d ∧ ∀ p:ℝ→Bias,SmallBias Λ p →
        ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) (nolinLength ε) (d*R) := by
   obtain ⟨d,dpos,each⟩:=characteristic_uniform (L:=nolinLength ε) sharp lp P.positive_g
@@ -27,7 +27,7 @@ theorem published_window {ε q g η Λ c:ℝ} (P:PublishedStrips ε q g η)
   exact P.product _ ne tiny
 
 theorem common_strip_windows {ε q g η Λ c:ℝ} (P:PublishedStrips ε q g η)
-    (lp:0<Λ)(sharp:Sharp (fun R=>Clock.weight (diskExit R)) c) :
+    (lp:0<Λ)(sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) c) :
     ∃ d:ℝ,0<d ∧ ∀ p:ℝ→Bias,SmallBias Λ p →
       ∀ᶠ R:ℝ in atTop,1≤⌊d*R⌋₊ ∧
         StripWindow (p R) q ⌊d*R⌋₊ ∧ StripWindow (unitInterval.symm (p R)) q ⌊d*R⌋₊ := by

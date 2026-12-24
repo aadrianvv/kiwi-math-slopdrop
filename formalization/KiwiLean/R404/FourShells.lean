@@ -1,13 +1,13 @@
 import KiwiLean.R404.ShellStep
 import KiwiLean.R404.ShellIteration
 
-/-! The sharp alternating four-arm law at one site controls all
+/-! Two-sided alternating four-arm bounds at one site control all
 balanced four-arm shells, uniformly in the inner and outer radii. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Shore
 open Set MeasureTheory Filter KiwiLean.R398.Arm Pivotal ArmMenger Switch
 
-variable {d : ℝ} (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+variable {d : ℝ} (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
 include dp sharp
 
 theorem balanced_four :

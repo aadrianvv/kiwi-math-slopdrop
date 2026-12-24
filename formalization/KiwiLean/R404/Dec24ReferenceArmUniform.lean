@@ -9,7 +9,7 @@ open Set Filter MeasureTheory Clock
 open scoped Topology
 theorem all_bias_inner_arm {ε q g η c d:ℝ}(P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)):
     ∃ A:ℝ,0<A ∧ ∀ p:Bias,(p:ℝ)≠1/2→∀ n:ℕ,0<n → (n:ℝ)≤|(p:ℝ)-1/2|^(-(4/3:ℝ)) →
       (siteLaw p).real (fullPlaneArm 0 n)≤A*(n:ℝ)^(-armExponent):=by

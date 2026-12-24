@@ -2,7 +2,7 @@ import KiwiLean.R404.GateCriticalLower
 import KiwiLean.R404.CutSeparation
 import KiwiLean.R404.CutPrice
 
-/-! The sharp disk asymptotic alone gives the critical gate lower bound.
+/-! Two-sided disk bounds give the critical gate lower bound.
 A bad cut costs an arbitrarily small probability independently of the
 arms near the origin. On a good cut every pair of stopped arms separates. -/
 noncomputable section
@@ -43,16 +43,16 @@ theorem spaced_safe {R m r n s : ℕ} (size : 4 ≤ s) (lo : 8*s ≤ R) (hi : R 
     (Or.inl (by rw [near]; omega)) (Or.inr (last i)) (Or.inl (by rw [near]; omega))
     mesh bad hx edge (by omega) hy
 
-theorem spaced_sharp {d : ℝ} (dp : 0 < d) (sharp : Sharp (fun R => Clock.weight (diskExit R)) d) :
+theorem spaced_sharp {d : ℝ} (dp : 0 < d) (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) d) :
     ∃ C : ℕ, 32 ≤ C ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ R : ℕ in atTop,
       a ≤ (siteLaw critical).real (spaced R (R/C)) * (R:ℝ)^(5/4:ℝ) := by
+  obtain ⟨U,up,high⟩ := sharp.upper
   let a := (d / (40:ℝ)^(5/4:ℝ))/4
   have ap : 0 < a := by unfold a; positivity
-  obtain ⟨n,np,ready⟩ := unsafe_price (ε:=a/(2*d)) (by positivity)
-  have low := ((sharp.dilate (by norm_num : (0:ℝ)<40)).comp tendsto_natCast_atTop_atTop).eventually
-    (eventually_gt_nhds (show 2*a < d / (40:ℝ)^(5/4:ℝ) by unfold a at *; linarith))
-  have hi := (sharp.comp tendsto_natCast_atTop_atTop).eventually
-    (eventually_lt_nhds (show d < 2*d by linarith))
+  obtain ⟨n,np,ready⟩ := unsafe_price (ε:=a/(U)) (by positivity)
+  have low := tendsto_natCast_atTop_atTop.eventually
+    ((sharp.dilate (by norm_num : (0:ℝ)<40)).lower (2*a) (by unfold a at *; linarith))
+  have hi := tendsto_natCast_atTop_atTop.eventually high
   obtain ⟨T,fromT⟩ := eventually_atTop.mp (low.and hi)
   refine ⟨n,np,a,ap,?_⟩
   filter_upwards [ready,eventually_ge_atTop (8*T+32)] with R cut big
@@ -62,7 +62,7 @@ theorem spaced_sharp {d : ℝ} (dp : 0 < d) (sharp : Sharp (fun R => Clock.weigh
   have lo : 8*s ≤ R := by unfold s; omega
   obtain ⟨lower,upper⟩ := fromT s (by unfold s; omega)
   change 2*a < Clock.weight (diskExit (40*(s:ℝ))) * (s:ℝ)^(5/4:ℝ) at lower
-  change Clock.weight (diskExit s) * (s:ℝ)^(5/4:ℝ) < 2*d at upper
+  change Clock.weight (diskExit s) * (s:ℝ)^(5/4:ℝ) < U at upper
   have off : Disjoint (boxAround 0 (3*s)) (Shore.band R) := by
     apply Set.disjoint_left.mpr
     intro x h g
@@ -74,7 +74,7 @@ theorem spaced_sharp {d : ℝ} (dp : 0 < d) (sharp : Sharp (fun R => Clock.weigh
   rw [measureReal_inter_of_reads critical (finite_boxAround 0 (3*s)) (band_finite R)
     off (inner_reads s sp) (unsafe_reads mesh)] at pay
   have combined := mul_le_mul upper.le cost measureReal_nonneg (by positivity)
-  rw [mul_div_cancel₀ _ (by positivity : 2*d ≠ 0)] at combined
+  rw [mul_div_cancel₀ _ (by positivity : U ≠ 0)] at combined
   have paid := mul_le_mul_of_nonneg_right pay (Real.rpow_nonneg (Nat.cast_nonneg s) (5/4:ℝ))
   have sm : (s:ℝ)^(5/4:ℝ) ≤ (R:ℝ)^(5/4:ℝ) :=
     Real.rpow_le_rpow (by positivity) (by exact_mod_cast (show s ≤ R by omega)) (by norm_num)
@@ -83,7 +83,7 @@ theorem spaced_sharp {d : ℝ} (dp : 0 < d) (sharp : Sharp (fun R => Clock.weigh
   linarith only [paid,combined,lower]
 
 theorem critical_lower_sharp {d : ℝ} (dp : 0 < d)
-    (sharp : Sharp (fun R => Clock.weight (diskExit R)) d) : CriticalLower :=
+    (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) d) : CriticalLower :=
   critical_lower_of_spacing (spaced_sharp dp sharp) square_routing
 
 #print axioms spaced_sharp

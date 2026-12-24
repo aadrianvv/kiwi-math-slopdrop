@@ -14,7 +14,7 @@ theorem lower_length_product_from_critical_orders {D : ℝ → Set Site} {B a U 
     (disks : PhysicalArm.DiskMasks D B) (orders : ArmMenger.CriticalDiskOrders D)
     (ap : 0 < a)
     (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ U)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∀ e : ℝ, 0 < e → e < 1/2 → ∃ g η : ℝ, 0 < g ∧ 0 < η ∧ LowerLengthProduct e g η := by
   obtain ⟨_,_,env⟩ := Pivotal.critical_envelope_from_two_sided_order ap one
   obtain ⟨E,K,Ep,K1,win⟩ := ArmMenger.four_window_from_critical_orders disks orders env
@@ -24,7 +24,7 @@ theorem published_strips_from_prices {a U d : ℝ}
     (prices : ArmMenger.CriticalPrices)
     (ap : 0 < a)
     (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ U)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∀ e : ℝ, 0 < e → e < 1/2 → ∃ q g η : ℝ, PublishedStrips e q g η := by
   obtain ⟨_,_,env⟩ := Pivotal.critical_envelope_from_two_sided_order ap one
   obtain ⟨E,K,Ep,K1,win⟩ := ArmMenger.four_window_from_prices prices env
@@ -35,7 +35,7 @@ theorem published_strips_from_critical_limits {D : ℝ → Set Site} {B a U d : 
     (disks : PhysicalArm.DiskMasks D B) (paper : ArmMenger.CriticalPaperLimits D)
     (ap : 0 < a)
     (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ U)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∀ e : ℝ, 0 < e → e < 1/2 → ∃ q g η : ℝ, PublishedStrips e q g η :=
   (finite_rsw_supplies_both finite_bernoulli_rsw
     (lower_length_product_from_critical_orders disks

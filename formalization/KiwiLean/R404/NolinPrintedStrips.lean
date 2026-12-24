@@ -107,7 +107,7 @@ theorem published_strips_from_printed_four {ε C c d : ℝ} {D : ℝ → Set Sit
   obtain ⟨b,bp,good⟩ := Nolin.no_early_square_of_guarded_four (max_lt eh he) B0 Hp delta
     (fun k k1 p g => four k k1 p (sub (le_max_left _ _) g))
   exact lower_length_product_of_guard he bp
-    (fun p t small => sub (le_max_right _ _) (good p t small)) (first_square_exists pe) hc sharp
+    (fun p t small => sub (le_max_right _ _) (good p t small)) (first_square_exists pe) hc sharp.powerOrder
 
 #print axioms first_square_in_padded_window
 #print axioms guarded_four_from_printed

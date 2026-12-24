@@ -22,14 +22,14 @@ theorem shape_companion_from_ordinary_sources
     (decay : PublishedMinorityRectangle ε B b) (hB : 0<B) (hb : 0<b) (hρ : 0<ρ)
     (oneWord : PublishedOneWord) (hc : 0<c) (hd : 0<d)
     (circles : ∀ᶠ R in atTop, BoundaryCircle (D R) R C)
-    (sharp4 : Sharp (fun R => annularWeight (D R)) c)
+    (sharp4 : PowerOrder (fun R => annularWeight (D R)) c)
     (sharp1 : Tendsto (fun r : ℝ => r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d))
     (cofinal : ∀ (lam : ℝ) (paths : Bool → NearCriticalSpatialPath lam),
       ∀ L : ℝ, ∃ K ≥ L, ∀ (m : ℕ), 0<m → ∀ y : Fin m → ℝ×ℝ,
         spatialInterior K y → SpatialEq6Inputs paths K y) :
     ∃ Q : ShapeParameter → ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q := by
   obtain ⟨q,g,γ,strips⟩ := family ε ep eh
-  have sharp := center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4
+  have sharp := center_from_physical_order (disk_domains_of_boundary_circles circles) hc sharp4
   have amp := length_amplification_from_strips family
   obtain ⟨_,F,_,_,_,cont,pos,_,_,_,_,weight,_,_⟩ :=
     nearCritical_profile_from_ordinary_sources ep eh family upper hG decay hB hb hρ oneWord hc hd
@@ -78,7 +78,7 @@ theorem shape_companion_from_ordinary_sources
 theorem shape_companion_from_critical_arms :
     ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧
     ∀ {ε c d η : ℝ}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
-    Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
+    PowerOrder (fun R => Clock.weight (Clock.diskExit R)) c →
     0 < η → KiwiLean.R398.Arm.DiskPrefactor d η →
     ArmMenger.CriticalPrices → Nolin.Gates.GateLower ε →
     SpatialLaws →
@@ -90,7 +90,7 @@ theorem shape_companion_from_critical_arms :
     input ep le hc hd sharp hη disk prices gate path
   exact shape_companion_from_ordinary_sources ep (le.trans_lt he) family upper Gp decay
     (Real.exp_pos _) (by norm_num) one_pos oneWord hc hd canonical_boundary_circles
-    (canonical_annular_sharp sharp) (disk.limit hη) cofinal
+    (canonical_annular_order sharp) (disk.limit hη) cofinal
 
 #print axioms shape_companion_from_ordinary_sources
 #print axioms shape_companion_from_critical_arms

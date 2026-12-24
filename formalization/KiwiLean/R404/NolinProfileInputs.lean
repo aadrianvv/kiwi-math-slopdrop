@@ -28,7 +28,7 @@ theorem profile_inputs_from_four :
   obtain ⟨q,g,γ,strips⟩ := family ε ep eh
   obtain ⟨E,Ep,K,K1,win⟩ := window_from_one_inner circles mixed strips src sharp
   exact ⟨family,decay,one_word_from_window ep upper Gp rp decay
-    (Real.exp_pos _) (by norm_num) cp sharp dp disk Ep K1 win⟩
+    (Real.exp_pos _) (by norm_num) cp sharp.powerOrder dp disk Ep K1 win⟩
 
 #print axioms profile_inputs_from_four
 end KiwiLean.R404.Triangular.OrdinaryArms.RectangleBlock

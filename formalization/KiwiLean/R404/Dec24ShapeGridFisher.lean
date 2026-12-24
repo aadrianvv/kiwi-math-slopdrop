@@ -12,7 +12,7 @@ theorem eventually_four {P:ℝ→Prop}(h:∀ᶠ R:ℝ in atTop,P R):∀ᶠ s:ℕ
   exact hu _ ((Nat.le_ceil U).trans (Nat.cast_le.mpr (l.trans (by omega))))
 theorem published_four_grid {ε q g h Λ c d:ℝ} (P:PublishedStrips ε q g h)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(lp:0<Λ)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)):
     ∃ (t₀:ℕ)(K k cShield c₀ c₁ c₂ c₃ δ:ℝ),
     20≤t₀ ∧ 0≤K ∧ 0<k ∧ 0<cShield ∧ 0<δ ∧ 0<c₀ ∧ c₀≤1 ∧ 0<c₁ ∧ 0<c₂ ∧ 0<c₃ ∧

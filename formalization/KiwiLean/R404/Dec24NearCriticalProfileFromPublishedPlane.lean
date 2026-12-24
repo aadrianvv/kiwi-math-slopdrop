@@ -51,7 +51,7 @@ theorem nearCritical_profile_from_published_plane
     cofinal_spatial_of_published_plane P GPSArc.physical_interior_charts_from_schoenflies
       circles hc sharp4 mixed nolin4 path hd hη disk strips words hA hβ unit L
   exact nearCritical_profile_from_ordinary_sources ep eh family upper hG decay hB hb hρ
-    oneWord hc hd circles sharp4 (disk.limit hη) cofinal
+    oneWord hc hd circles sharp4.powerOrder (disk.limit hη) cofinal
 
 #print axioms nearCritical_profile_from_published_plane
 end KiwiLean.R404.Triangular

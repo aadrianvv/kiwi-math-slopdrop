@@ -20,7 +20,7 @@ theorem all_mid_biases {ε q g η d ν:ℝ} (source:PublishedStrips ε q g η)
     (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) d) (vp:0<ν):
     ∃E:ℝ,0<E ∧ ∀k:ℕ,1≤k→∀p:Bias,|(p:ℝ)-1/2| * (k:ℝ)^(3/4:ℝ)≤E →
       |(p:ℝ)-1/2|<ν ∧ embeddedWindow p (nolinLength ε) k := by
-  obtain ⟨U,up,Ubd⟩:=axial_upper sharp4
+  obtain ⟨U,up,Ubd⟩:=axial_upper sharp4.powerOrder
   let h:=min η ν
   let E:=min (h/2) (g/(2*U))
   have hp:0<h:=lt_min source.near vp

@@ -100,7 +100,7 @@ theorem exterior_price_given {k : ℕ} (kp : 1 ≤ k) {a q : ℝ} (ap : 0 < a) (
 
 theorem exterior_price {d M H : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : Pivotal.CriticalEnvelope M H) {k : ℕ} (kp : 1 ≤ k) :
     ∃ b c : ℝ, 0 < b ∧ 0 < c ∧ ∀ᶠ t : ℕ in atTop, ∀ n : ℕ, ∀ z : Site,
       innerBlock n z (16*t+3*t) → ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 →

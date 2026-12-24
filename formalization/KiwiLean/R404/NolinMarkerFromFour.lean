@@ -44,7 +44,7 @@ private theorem marker_scale_choice {A T ρ : ℝ} (Ap : 0 < A) (Tp : 0 < T) (rp
 theorem one_word_from_window {ε G ρ B b c d E K : ℝ} {free : Bool}
     (ep : 0 < ε) (upper : PublishedUpperProduct ε ρ G free) (Gp : 0 < G) (rp : 0 < ρ)
     (decay : PublishedMinorityRectangle ε B b) (Bp : 0 < B) (bp : 0 < b)
-    (cp : 0 < c) (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (cp : 0 < c) (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) c)
     (dp : 0 < d) (disk : Tendsto (fun r : ℝ => r^armExponent * diskProb r) atTop (𝓝 d))
     (Ep : 0 < E) (K1 : 1 ≤ K) (win : Window E K) : PublishedOneWord := by
   obtain ⟨C,Cp,cap⟩ := reference_length_upper cp Gp sharp upper

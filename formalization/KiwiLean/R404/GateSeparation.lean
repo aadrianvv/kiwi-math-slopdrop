@@ -1,3 +1,4 @@
+import KiwiLean.R404.ClockPowerOrder
 import KiwiLean.R404.Dec23CriticalPaperLimits
 import KiwiLean.R404.Dec23ClockDiskCore
 import KiwiLean.R404.TriangularPivotalScales
@@ -82,24 +83,24 @@ theorem clear_bound (p : Icc (0:ℝ) 1) (r s : ℕ) (rp : 4 ≤ r) (L : Finset S
 the location and the width of the cut depend on the target radius. -/
 theorem critical_clear {d : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (A : ℕ) :
     ∃ n : ℕ, 1 ≤ n ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ r : ℕ in atTop, ∀ s : ℕ, 1 ≤ s → s*n ≤ r →
       ∀ L : Finset Site, L.card ≤ A*n → (∀ z ∈ L, 6*r ≤ latticeDist 0 z) →
         a ≤ (siteLaw critical).real (clear r s L) * (r:ℝ)^(5/4:ℝ) := by
   obtain ⟨K,K1,power⟩ := prices.four
+  obtain ⟨U,up,high⟩ := sharp.upper
   let a := (d / (40:ℝ)^(5/4:ℝ))/4
   have ap : 0 < a := by unfold a; positivity
-  have small : Tendsto (fun n : ℕ => 2*d*((A:ℝ)*K) * (n:ℝ)^(-(1/8:ℝ))) atTop (𝓝 0) := by
+  have small : Tendsto (fun n : ℕ => U*((A:ℝ)*K) * (n:ℝ)^(-(1/8:ℝ))) atTop (𝓝 0) := by
     simpa only [mul_zero, Function.comp_apply] using! (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1/8)).comp
-      tendsto_natCast_atTop_atTop).const_mul (2*d*((A:ℝ)*K)))
+      tendsto_natCast_atTop_atTop).const_mul (U*((A:ℝ)*K)))
   obtain ⟨n,scale,np⟩ := ((small.eventually (eventually_lt_nhds ap)).and
     (eventually_gt_atTop 0)).exists
   have np' : 0 < (n:ℝ) := Nat.cast_pos.mpr np
-  have low := ((sharp.dilate (by norm_num : (0:ℝ)<40)).comp tendsto_natCast_atTop_atTop).eventually
-    (eventually_gt_nhds (show 2*a < d / (40:ℝ)^(5/4:ℝ) by unfold a at *; linarith))
-  have hi := (sharp.comp tendsto_natCast_atTop_atTop).eventually
-    (eventually_lt_nhds (show d < 2*d by linarith))
+  have low := tendsto_natCast_atTop_atTop.eventually
+    ((sharp.dilate (by norm_num : (0:ℝ)<40)).lower (2*a) (by unfold a at *; linarith))
+  have hi := tendsto_natCast_atTop_atTop.eventually high
   refine ⟨n,np,a,ap,?_⟩
   filter_upwards [low,hi,eventually_ge_atTop 4] with r lower upper big s sp sn L size far
   have rp : 0 < (r:ℝ) := by exact_mod_cast (show 0<r by omega)
@@ -120,7 +121,7 @@ theorem critical_clear {d : ℝ}
         rw [show -(1/8:ℝ) = 1 + -(9/8:ℝ) by norm_num,Real.rpow_add np',Real.rpow_one]
         ring
   change 2*a < Clock.weight (Clock.diskExit (40*(r:ℝ))) * (r:ℝ)^(5/4:ℝ) at lower
-  change Clock.weight (Clock.diskExit r) * (r:ℝ)^(5/4:ℝ) < 2*d at upper
+  change Clock.weight (Clock.diskExit r) * (r:ℝ)^(5/4:ℝ) < U at upper
   have sum0 : 0 ≤ ∑ z ∈ L, phaseCost critical 2 z s r :=
     Finset.sum_nonneg fun _ _ => measureReal_nonneg
   have combined := mul_le_mul upper.le pay sum0 (by positivity)

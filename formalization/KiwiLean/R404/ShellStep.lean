@@ -1,13 +1,13 @@
 import KiwiLean.R404.RimFanLoss
 
-/-! A scale contraction for the mixed four-arm price. The only source
-input is the sharp critical single-site four-arm law. -/
+/-! A scale contraction for the mixed four-arm price follows from
+two-sided critical single-site four-arm bounds. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Shore
 open Set MeasureTheory Filter KiwiLean.R398.Arm ArmMenger Switch
 
 theorem shell_step {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     {ε : ℝ} (pos : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop, ∀ T : ℕ, 1024*s ≤ T →
       phaseCost critical 2 0 s T ≤ C*((s:ℝ)/T)^(5/4:ℝ)

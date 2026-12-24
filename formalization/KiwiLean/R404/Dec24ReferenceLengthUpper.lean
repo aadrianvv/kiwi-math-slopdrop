@@ -13,7 +13,7 @@ def PublishedUpperProduct (ε η G:ℝ)(free:Bool):Prop :=
       (siteLaw KiwiLean.R398.Arm.critical).real (fourOriginWord free (nolinLength ε p))≤G
 
 theorem reference_length_upper {ε η G d:ℝ}{free:Bool}(dp:0<d)(Gp:0<G)
-    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) d)(upper:PublishedUpperProduct ε η G free):
+    (sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) d)(upper:PublishedUpperProduct ε η G free):
     ∃ C:ℝ,0<C ∧ ∀ p:Bias,(p:ℝ)≠1/2→|(p:ℝ)-1/2|≤η→
       (nolinLength ε p:ℝ)≤C*|(p:ℝ)-1/2|^(-(4/3:ℝ)) := by
   obtain ⟨b,bp,low⟩:=uniform_four_lower free dp sharp

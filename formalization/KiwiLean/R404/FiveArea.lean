@@ -8,7 +8,7 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.Five
 open Set MeasureTheory Filter KiwiLean.R398.Arm Pivotal ArmMenger Switch
 
-variable {d : ℝ} (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+variable {d : ℝ} (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
 include dp sharp
 
 theorem five_price :

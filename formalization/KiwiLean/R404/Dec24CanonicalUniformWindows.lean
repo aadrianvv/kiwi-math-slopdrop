@@ -10,7 +10,7 @@ open scoped ENNReal Topology
 
 theorem canonical_uniform_windows {ε q g η c d:ℝ} (P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ∃ (lmin J:ℕ)(w b K:ℝ),20≤lmin ∧ 100≤J ∧ 0<w ∧ 0<b ∧ 0<K ∧ q≤1 ∧
       ∀ l:ℕ,lmin≤l→∀ p:Bias, |(p:ℝ)-1/2| *(l:ℝ)^(3/4:ℝ)≤1 →

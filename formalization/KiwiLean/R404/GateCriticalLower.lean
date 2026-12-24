@@ -2,7 +2,7 @@ import KiwiLean.R404.GateRoutingLower
 import KiwiLean.R404.GateFanCurves
 
 /-! A critical lower bound with four assigned gates, from the
-single-hexagon asymptotic and the unmarked critical disk estimates.
+single-hexagon bounds and the unmarked critical disk estimates.
 The construction is uniform in the lattice radius. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Nolin.Gates
@@ -42,13 +42,13 @@ theorem square_routing : routingProblem := by
 
 theorem critical_lower {d : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     CriticalLower :=
   critical_lower_of_routing prices dp sharp square_routing
 
 theorem gate_of_signed_comparison {d ε : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (cap : SignedComparison ε) : GateLower ε :=
   gate_of_signed (critical_lower prices dp sharp) cap
 

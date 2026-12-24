@@ -36,9 +36,9 @@ theorem conditional_radius_on_compacts_from_printed
       circles hc sharp4 mixed nolin4 path hd hη disk strips words hA hβ unit L
   obtain ⟨_,F,_,_,_,cont,pos,_,_,_,_,weight,_,_⟩:=
     nearCritical_profile_from_ordinary_sources ep eh family upper hG decay hB hb hρ oneWord hc hd
-      circles sharp4 (disk.limit hη) cofinal
+      circles sharp4.powerOrder (disk.limit hη) cofinal
   exact compact_radius_from_published_and_scalar strips (length_amplification_from_strips family) oneWord
-    lp hd up vp (center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4)
+    lp hd up vp (center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4).powerOrder
       (disk.limit hη) (scalar_of_ranked_leading cont pos weight)
 #print axioms conditional_radius_on_compacts_from_printed
 end KiwiLean.R404.Triangular.Shape

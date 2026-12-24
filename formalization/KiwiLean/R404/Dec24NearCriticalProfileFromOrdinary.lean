@@ -19,7 +19,7 @@ theorem nearCritical_profile_from_ordinary_sources
     (decay : PublishedMinorityRectangle ε B b) (hB : 0<B) (hb : 0<b) (hρ : 0<ρ)
     (oneWord : PublishedOneWord) (hc : 0<c) (hd : 0<d)
     (circles : ∀ᶠ R in atTop, BoundaryCircle (D R) R C)
-    (sharp4 : Sharp (fun R => annularWeight (D R)) c)
+    (sharp4 : PowerOrder (fun R => annularWeight (D R)) c)
     (sharp1 : Tendsto (fun r : ℝ => r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d))
     (cofinal : ∀ (lam : ℝ) (paths : Bool → NearCriticalSpatialPath lam),
       ∀ L : ℝ, ∃ K ≥ L, ∀ (m : ℕ), 0<m → ∀ y : Fin m → ℝ×ℝ,
@@ -44,7 +44,7 @@ theorem nearCritical_profile_from_ordinary_sources
       oneWord hc hd circles sharp4 sharp1
   obtain ⟨q,g,η,P⟩ := family ε ep eh
   have amp := length_amplification_from_strips family
-  have arm4 := center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4
+  have arm4 := center_from_physical_order (disk_domains_of_boundary_circles circles) hc sharp4
   have good : ∀ (lam : ℝ) (paths : Bool → NearCriticalSpatialPath lam),
       ∀ L : ℝ, ∃ K≥L, GoodSpatialCutoff paths K := by
     intro lam paths L

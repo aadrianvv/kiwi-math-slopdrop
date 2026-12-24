@@ -23,7 +23,7 @@ theorem central_of_cross {n : ℕ} (np : 1 ≤ n) (p : Icc (0:ℝ) 1) :
 
 theorem central_lower {d M H : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ n : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ)<1/2 →
       (1/2-(p:ℝ))*(n:ℝ)^(3/4:ℝ) ≤ b → a ≤ (siteLaw p).real (central n) * (n:ℝ)^(5/4:ℝ) := by
@@ -93,7 +93,7 @@ theorem pivot_to_clock {r : ℕ} (rp : 1 ≤ r) (p : Icc (0:ℝ) 1) :
 
 theorem local_threads {d M H : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ r : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ)<1/2 →
       (1/2-(p:ℝ))*(r:ℝ)^(3/4:ℝ) ≤ b →

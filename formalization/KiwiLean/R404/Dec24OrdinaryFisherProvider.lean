@@ -10,7 +10,7 @@ open scoped ENNReal Topology
 
 theorem uniform_ordinary_fisher_from_nolin {ε q g η Λ c d:ℝ} (P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(lp:0<Λ)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d))
     (p:ℝ→Bias)(band:SmallBias Λ p) : UniformOrdinaryFisher p := by
   obtain ⟨t,K,k,shield,c₀,c₁,c₂,c₃,δ,ti,Kp,kp,sp,δp,z,z1,one,two,three,all⟩:=published_uniform_fisher P amp oneWord lp dp sharp4 sharp1

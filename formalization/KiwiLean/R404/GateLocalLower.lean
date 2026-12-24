@@ -13,7 +13,7 @@ open scoped Classical
 variable {d M H : ℝ}
 
 theorem local_spaced (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ C : ℕ, 2048 ≤ C ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ R : ℕ in atTop,
       ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 → (1/2-(p:ℝ)) * (R:ℝ)^(3/4:ℝ) ≤ b →
@@ -87,7 +87,7 @@ theorem local_windows (prices : CriticalPrices)
       (upper_increasing (upper_horizontalRect ..)))
 
 theorem local_lower (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) : LocalLower := by
   obtain ⟨C,Cp,a,b,ap,bp,law⟩ := local_spaced prices dp sharp env
   obtain ⟨J,N,cj,route⟩ := square_routing C (by omega)

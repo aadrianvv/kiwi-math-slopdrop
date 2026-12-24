@@ -14,7 +14,7 @@ open Set MeasureTheory Filter KiwiLean.R398.Arm
 theorem lower_length_product_of_window {e E K a U d : ℝ} (ep : 0 < e) (eh : e < 1/2)
     (ap : 0 < a)
     (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ U)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (Ep : 0 < E) (K1 : 1 ≤ K) (window : Clock.Window E K) :
     ∃ g η : ℝ, 0 < g ∧ 0 < η ∧ LowerLengthProduct e g η := by
   obtain ⟨B,C,B0,Cp,diff⟩ := Nolin.square_russo_of_onearm_order ap one K K1

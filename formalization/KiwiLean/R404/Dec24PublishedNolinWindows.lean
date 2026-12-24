@@ -32,7 +32,7 @@ theorem shortcut_inputs_of_published {p:ℝ→Bias}{c K q g η ε C β Λ:ℝ}(q
   have prod : ∀ᶠ R:ℝ in atTop, (p R:ℝ) ≠ 1/2 → g ≤ |(p R:ℝ)-1/2| * (nolinLength ε (p R):ℝ)^2*axialFour (nolinLength ε (p R)) := by
     filter_upwards [scale,limit.eventually_lt_const qprior.near] with R bd small diff
     exact qprior.product _ diff (bd.trans_lt small)
-  obtain ⟨d,dp,len⟩ := characteristic_window sharp lp qprior.positive_g scale prod
+  obtain ⟨d,dp,len⟩ := characteristic_window sharp.powerOrder lp qprior.positive_g scale prod
   obtain ⟨ν,νp,free,comparison⟩:=qprior.comp
   have compare:WindowComparison p (nolinLength ε) K:=by
     filter_upwards [scale,limit.eventually_lt_const νp] with R bias small c r t lo room win s

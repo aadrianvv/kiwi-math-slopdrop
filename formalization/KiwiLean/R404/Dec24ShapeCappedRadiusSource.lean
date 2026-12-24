@@ -9,7 +9,7 @@ open Set Filter MeasureTheory OrdinaryArms Clock
 open scoped ENNReal Topology
 theorem capped_radius_from_published {ε q g h Λ c d v:ℝ} (P:PublishedStrips ε q g h)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(lp:0<Λ)(dp:0<d)(vp:0≤v)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)):
     ∃C:ℝ,0≤C ∧ ∀ᶠ R:ℝ in atTop,∀p:Bias, |(p:ℝ)-1/2| * R^(3/4:ℝ)≤Λ → ∀K:ℝ,1≤K→
       (siteLaw p).real {ω:Config|ENNReal.ofReal (K*R)≤clusterRadius ω ∧

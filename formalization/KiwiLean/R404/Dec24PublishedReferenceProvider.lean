@@ -19,11 +19,11 @@ theorem reference_rectangles_from_ordinary_sources
     (decay:PublishedMinorityRectangle ε B b)(B0:0<B)(b0:0<b)(ρ0:0<ρ)
     (oneWord:PublishedOneWord)(cp:0<c)(dp:0<d)
     (circles:∀ᶠ R in atTop,BoundaryCircle (D R) R C)
-    (sharp4:Sharp (fun R=>annularWeight (D R)) c)
+    (sharp4:PowerOrder (fun R=>annularWeight (D R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ReferenceRectangleInputs := by
   obtain ⟨q,g,η,P⟩:=family ε ep eh
-  have arm4:=center_from_physical_annuli (disk_domains_of_boundary_circles circles) cp sharp4
+  have arm4:=center_from_physical_order (disk_domains_of_boundary_circles circles) cp sharp4
   obtain ⟨θ,A,B₀,c₀,hθ,hθ',hA,hB,hc,near⟩:=
     near_reference_rectangle_inputs P upper gpos decay B0 b0 ρ0
       (length_amplification_from_strips family) oneWord cp dp arm4 sharp1

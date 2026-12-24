@@ -26,7 +26,7 @@ private theorem union_lower {A : Finset Site} {E : Site → Set Config}
   linarith only [h,eq]
 
 theorem critical_pivotal_lower {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ h : ℕ in atTop,
       c ≤ (siteLaw critical).real {ω | ∃ x ∈ boxAround 0 h,
         ω x = true ∧ shiftConfig x ω ∈ cross h (34*h) (34*h)} := by

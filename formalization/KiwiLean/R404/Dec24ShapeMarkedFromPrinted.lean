@@ -36,9 +36,9 @@ theorem marked_exact_ratios_from_printed
       circles hc sharp4 mixed nolin4 path hd hη disk strips words hA hβ unit L
   obtain ⟨_,F,_,_,_,cont,pos,_,_,_,_,weight,_,_⟩:=
     nearCritical_profile_from_ordinary_sources ep eh family upper hG decay hB hb hρ oneWord hc hd
-      circles sharp4 (disk.limit hη) cofinal
+      circles sharp4.powerOrder (disk.limit hη) cofinal
   obtain ⟨_,_,radius,fisher⟩:=ordinary_suppliers_from_nolin ep eh family upper hG decay hB hb hρ
-    oneWord hc hd circles sharp4 (disk.limit hη)
+    oneWord hc hd circles sharp4.powerOrder (disk.limit hη)
   have sides (s:ℕ)(hs:0<s) : CrosscutTwoSides s := fun r=>⟨(r.trace_subset_both_closures hs).1,
     (r.trace_subset_both_closures hs).2,r.upper_lower_disjoint⟩
   apply marked_exact_ratios_from_ordinary (scalar_of_ranked_leading cont pos weight) vp sides (fisher lam) _ φ comp
@@ -49,7 +49,7 @@ theorem marked_exact_ratios_from_printed
   intro L
   obtain ⟨K,hK,eq⟩:=cofinal lam P L
   exact ⟨K,hK,goodSpatialCutoff_of_eq6 strips (length_amplification_from_strips family) oneWord hd
-    (center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4)
+    (center_from_physical_annuli (disk_domains_of_boundary_circles circles) hc sharp4).powerOrder
     (disk.limit hη) P K eq⟩
 #print axioms marked_exact_ratios_from_printed
 end KiwiLean.R404.Triangular.Shape

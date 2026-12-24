@@ -28,7 +28,7 @@ def SpatialLaws : Prop :=
 theorem ordinary_inputs_from_critical_arms :
     ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧
     ∀ {ε c d η : ℝ}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
-    Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
+    PowerOrder (fun R => Clock.weight (Clock.diskExit R)) c →
     0 < η → KiwiLean.R398.Arm.DiskPrefactor d η →
     ArmMenger.CriticalPrices → Nolin.Gates.GateLower ε →
     SpatialLaws →
@@ -67,7 +67,7 @@ theorem ordinary_inputs_from_critical_arms :
 theorem nearCritical_profile_from_critical_arms :
     ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧
     ∀ {ε c d η : ℝ}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
-    Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
+    PowerOrder (fun R => Clock.weight (Clock.diskExit R)) c →
     0 < η → KiwiLean.R398.Arm.DiskPrefactor d η →
     ArmMenger.CriticalPrices → Nolin.Gates.GateLower ε →
     SpatialLaws →
@@ -93,7 +93,7 @@ theorem nearCritical_profile_from_critical_arms :
     input ep le hc hd sharp hη disk prices gate path
   exact nearCritical_profile_from_ordinary_sources ep (le.trans_lt he) family upper Gp decay
     (Real.exp_pos _) (by norm_num) one_pos oneWord hc hd canonical_boundary_circles
-    (canonical_annular_sharp sharp) (disk.limit hη) cofinal
+    (canonical_annular_order sharp) (disk.limit hη) cofinal
 
 #print axioms ordinary_inputs_from_critical_arms
 #print axioms nearCritical_profile_from_critical_arms

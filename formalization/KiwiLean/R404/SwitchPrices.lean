@@ -9,15 +9,14 @@ namespace KiwiLean.R404.Triangular.Switch
 open Set Filter MeasureTheory KiwiLean.R398.Arm Pivotal ArmMenger
 open scoped Classical Topology
 
-theorem micro_power {d : ℝ} (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+theorem micro_power {d : ℝ} (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ z : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ 3 → s ≤ t →
       phaseCost critical 2 z s t ≤ K*((s:ℝ)/t)^(5/4:ℝ) := by
   obtain ⟨C,Cp,micro⟩ := micro_stars
-  let L := d/(1/2:ℝ)^(5/4:ℝ)
-  have late := ((sharp.dilate (by norm_num : (0:ℝ)<1/2)).comp tendsto_natCast_atTop_atTop).eventually
-    (eventually_lt_nhds (show L < L+1 from lt_add_one _))
+  obtain ⟨U,_,upper⟩ := (sharp.dilate (by norm_num : (0:ℝ)<1/2)).upper
+  have late := tendsto_natCast_atTop_atTop.eventually upper
   obtain ⟨T,fromT⟩ := eventually_atTop.mp (late.and (eventually_gt_atTop 12))
-  let K := max 1 (max (C*(3*(L+1))) ((T:ℝ)^(5/4:ℝ)))
+  let K := max 1 (max (C*(3*U)) ((T:ℝ)^(5/4:ℝ)))
   have K1 : 1 ≤ K := le_max_left _ _
   refine ⟨K,K1,?_⟩
   intro z s t sp small st
@@ -25,7 +24,7 @@ theorem micro_power {d : ℝ} (sharp : Clock.Sharp (fun R => Clock.weight (Clock
   have bound : phaseCost critical 2 0 s t*(t:ℝ)^(5/4:ℝ) ≤ K := by
     by_cases large : T ≤ t
     · obtain ⟨pay,hr⟩ := fromT t large
-      change Clock.weight (Clock.diskExit ((1/2:ℝ)*t)) * (t:ℝ)^(5/4:ℝ) < L+1 at pay
+      change Clock.weight (Clock.diskExit ((1/2:ℝ)*t)) * (t:ℝ)^(5/4:ℝ) < U at pay
       rw [show (1/2:ℝ)*t = (t:ℝ)/2 by ring] at pay
       apply le_trans _ ((le_max_left _ _).trans (le_max_right _ _))
       have init := (micro s t sp small hr).trans
@@ -42,7 +41,7 @@ theorem micro_power {d : ℝ} (sharp : Clock.Sharp (fun R => Clock.weight (Clock
   exact bound.trans (le_mul_of_one_le_right (zero_le_one.trans K1)
     (Real.one_le_rpow (by exact_mod_cast sp) (by norm_num)))
 
-theorem critical_prices {d : ℝ} (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+theorem critical_prices {d : ℝ} (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (ann : AnnularTests) : CriticalPrices :=
   ⟨micro_power sharp,ann.four.power (by norm_num),ann.six.power (by norm_num)⟩
 

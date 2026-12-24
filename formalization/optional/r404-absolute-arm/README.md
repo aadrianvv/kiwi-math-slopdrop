@@ -2,7 +2,13 @@
 
 The [joint theorem](KiwiLean/R404/RankedFromCriticalArms.lean) uses the [rank-16 proof](../r398/README.md) to supply a positive one-arm prefactor and power saving on the same triangular-lattice product space for both the cluster-size and shape conclusions. Both optional adapters and the two rank-16 bridge modules passed strict compilation and kernel replay.
 
-The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
+The result is **conditional**. The weakest inputs so far suffice for
+`KiwiLean.R404.Triangular.Shape.ranked_from_bounded_snapshot`.
+
+1. For all sufficiently large disk radii R, the critical one-site alternating four-arm probability multiplied by R^(5/4) stays between two fixed positive constants. [ClockPowerOrder](../../KiwiLean/R404/ClockPowerOrder.lean) supplies the scale and translation estimates without requiring that this quantity converge.
+2. On successive integer meshes, one sequence of one-time quad-state laws converges weakly, with the scaled biases converging to a strictly negative value.
+
+The previous routes are retained. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.
 2. `DiskThreshold.Published98` for the GPS trajectory law.

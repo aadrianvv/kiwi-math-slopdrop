@@ -73,7 +73,7 @@ theorem lower_length_product_of_guard {e b d : ℝ} (eh : e < 1/2) (bp : 0 < b)
     (guard : ∀ (p : Bias) (t : ℕ), |(p:ℝ)-(critical:ℝ)| * (t:ℝ)^(3/4:ℝ) ≤ b →
       Nolin.NoEarlier e p (t+1))
     (found : ∀ p : Bias, p ≠ critical → ∃ n, Nolin.below e p n)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ g η : ℝ, 0 < g ∧ 0 < η ∧ LowerLengthProduct e g η := by
   obtain ⟨k,kp,four⟩ := uniform_four_lower true dp sharp
   refine ⟨b*k,1/2-e,mul_pos bp kp,sub_pos.mpr eh,?_⟩

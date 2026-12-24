@@ -5,8 +5,8 @@ import KiwiLean.R404.Dec23StripCircuitCore
 arbitrary family of paths converging to the same scaled tilt. This is the
 quantifier order needed in the microscopic arm-coupling theorem. Only
 Nolin's ordinary RSW up to his length and his product lower bound plus
-DGLZ's critical disk four-arm normalization enter; no arm estimate outside
-its characteristic window is requested. -/
+the critical disk four-arm upper bound enter. All required estimates
+lie within the characteristic window. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Filter MeasureTheory Clock RectPivotal
@@ -42,7 +42,7 @@ theorem uniform_circuit_from_height {d A q:ℝ}(dp:0<d) (_A0:0<A)(qp:0<q) :
 literal published inputs instead of an all-intermediate-pivotal bound. -/
 theorem multipoint_ordinary_circuits {ι σ:Type*} {z:ι→PhysicalPlane}{o:ι}{lam c q g η ε b₀:ℝ}
     (f:σ→NearCriticalMultipointPath z o lam)(qprior:PublishedStrips ε q g η)(bp:0<b₀)
-    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c) :
+    (sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) c) :
     ∃ q:ℝ≥0,0<q ∧ ∀ j b,0<b→b<b₀→∀ᶠ R:ℝ in atTop,∀ (i:ι)(t:ℕ),
        20≤t→(t:ℝ)≤b*R/8→(q:ℝ≥0∞)≤siteLaw ((f j).p R) (openSurroundingCircuit ((f j).points R i) t) := by
   let Λ:=|lam|+1

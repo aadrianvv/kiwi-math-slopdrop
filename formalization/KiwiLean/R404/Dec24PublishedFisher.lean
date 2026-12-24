@@ -1,7 +1,7 @@
 import KiwiLean.R404.Dec24FisherGeometryWindows
 import KiwiLean.R404.Dec24NolinOneWindow
 /-! Ordinary Nolin 2008 (3.4), (6.1), (7.13), Remark 36 and genuine
-critical one-arm (Kiwi R398) and four-arm (DGLZ) normalizations give all native FISHER
+critical one-arm and four-arm bounds give all native FISHER
 premises, including microscopic radii and both colours. The statement
 is deliberately unfolded so the ordinary supplier does not import the
 independent Fourier, topology, or terminal-difference proof. -/
@@ -11,7 +11,7 @@ open Set Filter MeasureTheory Clock RectPivotal
 open scoped ENNReal Topology
 theorem published_uniform_fisher {ε q g η Λ c d:ℝ} (P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(lp:0<Λ)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ∃ (t₀:ℕ)(K k cShield c₀ c₁ c₂ c₃ δ:ℝ),
     20≤t₀ ∧ 0≤K ∧ 0<k ∧ 0<cShield ∧ 0<δ ∧ 0<c₀ ∧ c₀≤1 ∧ 0<c₁ ∧ 0<c₂ ∧ 0<c₃ ∧

@@ -9,7 +9,7 @@ open Set Filter MeasureTheory Clock RectPivotal
 open scoped ENNReal Topology
 theorem positive_records_from_nolin {ε q g η c d:ℝ} (P:PublishedStrips ε q g η)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     PositiveRecordInputs := by
   obtain ⟨lmin,J,w,b,K,lo,j,_,bp,kp,q1,uniform⟩:=canonical_uniform_windows P amp oneWord dp sharp4 sharp1

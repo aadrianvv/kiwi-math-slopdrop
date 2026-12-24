@@ -14,7 +14,7 @@ open scoped ENNReal Topology
 
 theorem goodSpatialCutoff_of_eq6 {ε q g η c d : ℝ} (P : PublishedStrips ε q g η)
     (amp : PublishedLengthAmplification) (oneWord : PublishedOneWord) (hd : 0<d)
-    (sharp4 : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (sharp4 : PowerOrder (fun R => Clock.weight (diskExit R)) c)
     (sharp1 : Tendsto (fun r : ℝ => r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d))
     {σ : Type*} {lam : ℝ} (paths : σ → NearCriticalSpatialPath lam) (K : ℝ)
     (joint : ∀ (m : ℕ), 0<m → ∀ y : Fin m → ℝ×ℝ,

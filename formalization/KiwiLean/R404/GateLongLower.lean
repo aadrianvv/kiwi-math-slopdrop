@@ -19,7 +19,7 @@ theorem rail_from_window {q : ℝ} {h : ℕ} (hp : 0 < h) {p : Icc (0:ℝ) 1}
 
 theorem local_long_lower {d M H : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : Pivotal.CriticalEnvelope M H) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ h : ℕ in atTop, ∀ p : Icc (0:ℝ) 1, (p:ℝ) < 1/2 →
       (1/2-(p:ℝ)) * (h:ℝ)^(3/4:ℝ) ≤ b →

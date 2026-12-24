@@ -14,7 +14,7 @@ open Set Filter MeasureTheory OrdinaryArms Clock ProbabilityTheory RectangleCros
 open scoped ENNReal Topology ProbabilityTheory
 theorem grid_tail_from_published_and_scalar {ε q g h Λ c d u v:ℝ} (P:PublishedStrips ε q g h)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(lp:0<Λ)(dp:0<d)(up:0<u)(vp:0<v)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d))
     (scalar:ScalarLLT):GridTail Λ u v:=by
   obtain ⟨t,K,k,shield,q₀,a,b,c₃,e,ti,Kp,kp,sh,ep,Q,Q1,ap,bp,cp,win⟩:=
@@ -34,7 +34,7 @@ theorem grid_tail_from_published_and_scalar {ε q g h Λ c d u v:ℝ} (P:Publish
   simpa only [conditionedRadius,ENNReal.ofReal_natCast] using Z
 theorem compact_radius_from_published_and_scalar {ε q g h Λ c d u v:ℝ} (P:PublishedStrips ε q g h)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(lp:0<Λ)(dp:0<d)(up:0<u)(vp:0<v)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d))
     (scalar:ScalarLLT):CompactRadiusTail Λ u v:=
   compact_of_grid up.le vp.le (grid_tail_from_published_and_scalar P amp oneWord lp dp up (by positivity) sharp4 sharp1 scalar)

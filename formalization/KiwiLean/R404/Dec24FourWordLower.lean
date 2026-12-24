@@ -48,9 +48,9 @@ theorem disk_to_four_word (free:Bool) {n:ℕ} (big:2≤n):
     exact ⟨(A.colored i z hz.1).1,hz.2,(A.colored i z hz.1).2⟩
   · exact fun i=>⟨paths i,edge i,lev i⟩
 
-theorem uniform_four_lower (free:Bool){d:ℝ}(dp:0<d)(sharp:Sharp (fun R=>Clock.weight (diskExit R)) d):
+theorem uniform_four_lower (free:Bool){d:ℝ}(dp:0<d)(sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) d):
     ∃ b:ℝ,0<b ∧ ∀ n:ℕ,2≤n→ b≤(siteLaw KiwiLean.R398.Arm.critical).real (fourOriginWord free n)*(n:ℝ)^(5/4:ℝ):=by
-  obtain ⟨x,tail⟩:=eventually_atTop.mp (sharp.eventually_const_lt (half_lt_self dp))
+  obtain ⟨x,tail⟩:=eventually_atTop.mp (sharp.lower _ (half_lt_self dp))
   let D:ℝ:=max x 2
   have D2:2≤D:=le_max_right _ _
   have Dp:0<D:=by linarith only [D2]

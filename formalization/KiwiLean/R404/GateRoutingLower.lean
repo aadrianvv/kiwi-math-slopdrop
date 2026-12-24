@@ -105,7 +105,7 @@ theorem critical_lower_of_spacing
 
 theorem critical_lower_of_routing {d : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (paths : routingProblem) : CriticalLower :=
   critical_lower_of_spacing (critical_spaced prices dp sharp) paths
 

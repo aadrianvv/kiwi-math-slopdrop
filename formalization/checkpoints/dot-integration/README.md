@@ -199,6 +199,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **41.** [KarlinShort](../../KiwiLean/R411/KarlinShort.lean) adds 3,276 pairs below n = 256 for every cap. This leaves 5,475 pairs in that range. The last four orders for n ≥ 100 and n < 256 account for 624 of those.
 * **48.** [ForwardSplit](../../KiwiLean/P25b/ForwardSplit.lean) proves the online forward Ramseyan split by cutting paths according to principal left ideal sizes. [ForwardTree](../../KiwiLean/P25b/ForwardTree.lean) lifts it to finite trees with all tuple lengths simultaneously. Its height still depends on the tree. [Placement](../../KiwiLean/P25b/Placement.lean) proves the placement dichotomy under the five-row and local map hypotheses. The surgery and decoding in the ranked result remain open.
 
+### Two-sided disk estimates, one-block comparison and context splitting
+
+* **7.** The [joint theorem](../../optional/r404-absolute-arm/README.md) now accepts eventual positive upper and lower bounds on the normalized critical four-arm probability, together with convergence of a single sequence of laws at negative scaled tilt. [PivotalOneBlock](../../KiwiLean/R404/PivotalOneBlock.lean) proves two inequalities for the expected corrected angular weights under the Cardy moment and separation estimates. Neither of the two remaining inputs to the joint theorem is claimed here.
+* **48.** [SplitContext](../../KiwiLean/P25b/SplitContext.lean) gives a single assignment of all side leaves under the idempotent context hypotheses. [ForwardPool](../../KiwiLean/P25b/ForwardPool.lean) proves that a fixed finite set of edge and hop values and a bounded number of levels suffice to bound all displayed path products, even in an infinite monoid.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

@@ -31,7 +31,7 @@ theorem near_reference_rectangle_inputs {ε q g η ρ G B b c d:ℝ}{free:Bool}
     (P:PublishedStrips ε q g η)(upper:PublishedUpperProduct ε ρ G free)(gpos:0<G)
     (decay:PublishedMinorityRectangle ε B b)(B0:0<B)(b0:0<b)(ρ0:0<ρ)
     (amp:PublishedLengthAmplification)(oneWord:PublishedOneWord)(cp:0<c)(dp:0<d)
-    (sharp4:Sharp (fun R=>Clock.weight (diskExit R)) c)
+    (sharp4:PowerOrder (fun R=>Clock.weight (diskExit R)) c)
     (sharp1:Tendsto (fun r:ℝ=>r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
     ∃ θ A B₀ c₀:ℝ,0<θ ∧ θ<1/2 ∧ 0<A ∧ 0<B₀ ∧ 0<c₀ ∧
       ∀ p:Bias,(p:ℝ)≠1/2→|(p:ℝ)-1/2|≤θ →

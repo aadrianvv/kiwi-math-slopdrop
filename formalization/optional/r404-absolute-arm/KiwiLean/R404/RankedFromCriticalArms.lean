@@ -7,8 +7,8 @@ import KiwiLean.R404.Dec24R398AbsoluteDisk
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
-Both conclusions use the same one-time laws and critical disk four-arm
-asymptotic. The gate comparison follows from first-failure and block estimates.
+Both conclusions use the same one-time laws and two-sided critical
+disk four-arm bounds. The gate comparison follows from first-failure and block estimates.
 Rank 16 supplies the one-arm prefactor and power saving on the same site
 space. Either a single negative snapshot on integer meshes or the
 printed path law supplies the required one-time laws.
@@ -40,7 +40,7 @@ def JointConclusion : Prop :=
       (∃ Q : ShapeParameter→ProbabilityMeasure ShapeSpace, ShapeCompanionScope Q)
 
 private theorem ranked_core {c : ℝ} (hc : 0 < c)
-    (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
+    (sharp : PowerOrder (fun R => Clock.weight (Clock.diskExit R)) c)
     (supply : GuardStability → SpatialLaws) : JointConclusion := by
   obtain ⟨d,η,hd,hη,disk⟩ := proved_disk_one_arm
   obtain ⟨e,ep,eh,scalar⟩ := nearCritical_profile_from_critical_arms
@@ -64,7 +64,21 @@ private theorem ranked_core {c : ℝ} (hc : 0 < c)
 theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
     (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
     (path : SpatialLaws) : JointConclusion :=
-  ranked_core hc sharp (fun _ => path)
+  ranked_core hc sharp.powerOrder (fun _ => path)
+
+/-- At one strictly negative tilt, an eventual two-sided order estimate for
+the critical four-arm probability suffices for both conclusions. -/
+theorem ranked_from_bounded_snapshot {c U a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
+    (hc : 0 < c) (bounds : ∀ᶠ R : ℝ in atTop,
+      c ≤ Clock.weight (Clock.diskExit R) * R^(5/4:ℝ) ∧
+      Clock.weight (Clock.diskExit R) * R^(5/4:ℝ) ≤ U)
+    (ap : 0 < a) (base : Tendsto (natBiasLaw q) atTop (𝓝 v))
+    (raw : Tendsto (fun n : ℕ => ((q n:ℝ)-1/2)*((n+1:ℕ):ℝ)^(3/4:ℝ)) atTop (𝓝 (-a))) :
+    JointConclusion := by
+  apply ranked_core hc (powerOrder_of_bounds bounds)
+  intro stable
+  have source : StaticAnchor := ⟨q,v,a,ap,base,raw,stable.zoom ap base raw⟩
+  exact source.spatial
 
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
@@ -72,7 +86,7 @@ theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v
     (ap : 0 < a) (base : Tendsto (natBiasLaw q) atTop (𝓝 v))
     (raw : Tendsto (fun n : ℕ => ((q n:ℝ)-1/2)*((n+1:ℕ):ℝ)^(3/4:ℝ)) atTop (𝓝 (-a))) :
     JointConclusion := by
-  apply ranked_core hc sharp
+  apply ranked_core hc sharp.powerOrder
   intro stable
   have source : StaticAnchor := ⟨q,v,a,ap,base,raw,stable.zoom ap base raw⟩
   exact source.spatial
@@ -88,6 +102,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
   ranked_from_spatial_laws hc sharp
     (path.signed_from_circle_clock canonical_boundary_circles hc (canonical_annular_sharp sharp))
 
+#print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor
 #print axioms ranked_from_critical_arms

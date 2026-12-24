@@ -25,7 +25,7 @@ theorem cofinal_spatial_eq6_of_shortcuts {σ:Type*} [Nonempty σ] {lam:ℝ}
     (strips : PublishedStrips ε q g γ)
     (rails : ∀ {m : ℕ}, ∀ y : Fin m → ℝ×ℝ, ∀ j, ∃ b W β : ℝ,
       0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧ ShortcutUnitPublishedInputs ((P j).rounded y).p b W β)
-    (sharp4:Clock.Sharp (fun R=>Clock.weight (Clock.diskExit R)) d) (L:ℝ):
+    (sharp4:Clock.PowerOrder (fun R=>Clock.weight (Clock.diskExit R)) d) (L:ℝ):
     ∃K≥L, ∀(m:ℕ),0<m→∀y:Fin m→ℝ×ℝ,spatialInterior K y→SpatialEq6Inputs P K y := by
   obtain ⟨K,KL,Kp,good⟩:=native_cofinal_good_cutoff ν L
   refine ⟨K,KL,?_⟩
@@ -79,7 +79,7 @@ theorem cofinal_spatial_eq6 {σ:Type*} [Nonempty σ] {lam:ℝ}
     (sharp4:Clock.Sharp (fun R=>Clock.weight (Clock.diskExit R)) d) (L:ℝ):
     ∃K≥L, ∀(m:ℕ),0<m→∀y:Fin m→ℝ×ℝ,spatialInterior K y→SpatialEq6Inputs P K y := by
   refine cofinal_spatial_eq6_of_shortcuts P ν cofinal chart cp ηp ep H1 disk window
-    ordinary.toPublishedStrips ?_ sharp4 L
+    ordinary.toPublishedStrips ?_ sharp4.powerOrder L
   intro m y j
   obtain ⟨x,W,xp,x1,W0,rails⟩ := multipoint_shortcut_inputs ((P j).rounded y)
     ordinary C0 bp six sharp4

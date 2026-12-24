@@ -16,7 +16,7 @@ open scoped Topology
 
 private theorem strips_block {p : ℝ → Bias} {c q g η ε Λ : ℝ}
     (prior : PublishedStrips ε q g η) (lp : 0 < Λ)
-    (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) c)
     (scale : ∀ᶠ R : ℝ in atTop, |(p R:ℝ)-1/2| ≤ Λ*R^(-(3/4:ℝ))) :
     ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧ ∀ a ∈ Ioc (0:ℝ) 1, ∀ᶠ R : ℝ in atTop, ∀ z : Site,
       b ≤ (siteLaw (p R)).real (closedShortcutCircuit z (4*wideIntervalStep R a)) := by
@@ -35,7 +35,7 @@ private theorem strips_block {p : ℝ → Bias} {c q g η ε Λ : ℝ}
 private theorem critical_shortcuts_of_six {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
     (f : σ → NearCriticalMultipointPath z o lam)
     {c q g η ε : ℝ} (strips : PublishedStrips ε q g η)
-    (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) c)
     (bound6 :
     ∃K≥1,∀Λ:ℝ,0≤Λ→∃d:ℝ,0<d ∧ d≤1 ∧ ∀ᶠ R:ℝ in atTop,∀p:Icc (0:ℝ) 1,
     |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ))→∀(z:Site)(s t:ℕ),0<s→s<t→(t:ℝ)≤d*R→
@@ -57,7 +57,7 @@ private theorem critical_shortcuts_of_six {ι σ : Type*} {z : ι → PhysicalPl
 theorem critical_shortcuts_from_prices {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
     (f : σ → NearCriticalMultipointPath z o lam)
     {c q g η ε a A : ℝ} (strips : PublishedStrips ε q g η)
-    (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) c)
     (prices : CriticalPrices) (ap : 0 < a)
     (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ A) :
     ∀ j, ∃ b W β : ℝ, 0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧
@@ -69,7 +69,7 @@ theorem critical_shortcuts_from_prices {ι σ : Type*} {z : ι → PhysicalPlane
 theorem critical_shortcuts {ι σ : Type*} {z : ι → PhysicalPlane} {o : ι} {lam : ℝ}
     (f : σ → NearCriticalMultipointPath z o lam)
     {c q g η ε a A : ℝ} (strips : PublishedStrips ε q g η)
-    (sharp : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (sharp : PowerOrder (fun R => Clock.weight (diskExit R)) c)
     (paper : CriticalPaperLimits centerDisk) (ap : 0 < a)
     (one : ∀ᶠ u : ℝ in atTop, a ≤ u^armExponent * diskProb u ∧ u^armExponent * diskProb u ≤ A) :
     ∀ j, ∃ b W β : ℝ, 0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧

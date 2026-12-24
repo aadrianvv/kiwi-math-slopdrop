@@ -40,7 +40,7 @@ theorem landing_reads : ReadsColors (axisRectangle 0 0 n n ∩ {x | R ≤ lattic
   exact fun {_ _} he => ⟨move he,move he.symm⟩
 
 theorem nucleus_lower {d : ℝ} (dp : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ h : ℕ in atTop, ∀ z, c ≤ (siteLaw critical).real (nucleus z h) := by
   obtain ⟨c,cp,law⟩ := critical_pivotal_lower dp sharp
   refine ⟨c,cp,?_⟩
@@ -82,7 +82,7 @@ private theorem grid_cost (D h R : ℕ) {c : ℝ} (cp : 0 < c) {A B : Set Config
     (mul_le_mul_of_nonneg_right (by exact_mod_cast card) measureReal_nonneg) cp.le
 
 theorem inward_price (D N : ℕ) (dp : 1 ≤ D) {d : ℝ} (pos : 0 < d)
-    (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ h : ℕ in atTop, ∀ {n R m : ℕ} {z : Site},
       0 < n → boxAround z (2*(4*R)) ⊆ axisRectangle 0 0 n n →
       45*h ≤ R → m ≤ R → 1200*h < m → 4*R ≤ N*(h/64) → 2*(4*R) ≤ 160*D*h →

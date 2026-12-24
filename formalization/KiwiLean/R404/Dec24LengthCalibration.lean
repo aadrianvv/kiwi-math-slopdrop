@@ -15,7 +15,7 @@ def embeddedWindow (p:Bias)(L:Bias→ℕ)(v:ℝ) : Prop :=
 not on a chosen cofinal path. This quantifier order matters for multipoint
 scales: every member of an arbitrary family uses the same blocking cost. -/
 theorem characteristic_uniform {L:Bias→ℕ}{c Λ g:ℝ}
-    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g) :
+    (sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g) :
     ∃ d:ℝ,0<d ∧ ∀ (p:ℝ→Bias),
     (∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ))) →
     (∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2| * (L (p R):ℝ)^2*axialFour (L (p R))) →
@@ -53,7 +53,7 @@ theorem characteristic_uniform {L:Bias→ℕ}{c Λ g:ℝ}
     apply (Real.rpow_inv_le_iff_of_pos (div_nonneg gp.le lu.le) (div_nonneg np.le rp.le) (by norm_num : (0:ℝ)<3/4)).mpr
     exact (div_le_iff₀ lu).mpr (by nlinarith only [cap])
 theorem characteristic_window {p:ℝ→Bias}{L:Bias→ℕ}{c Λ g:ℝ}
-    (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g)
+    (sharp:PowerOrder (fun R=>Clock.weight (diskExit R)) c)(lp:0<Λ)(gp:0<g)
     (near:∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2|≤Λ*R^(-(3/4:ℝ)))
     (prod:∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2| * (L (p R):ℝ)^2*axialFour (L (p R))) :
     ∃ d:ℝ,0<d ∧ ∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R) := by

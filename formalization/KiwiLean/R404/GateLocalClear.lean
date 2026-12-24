@@ -84,7 +84,7 @@ theorem mesh_four {M H : ℝ}
 
 theorem local_clear {d M H : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) :
     ∃ n : ℕ, 64 ≤ n ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ r : ℕ in atTop,
       ∀ s : ℕ, 4 ≤ s → s*n ≤ r → ∀ p : Icc (0:ℝ) 1, (p:ℝ)<1/2 →

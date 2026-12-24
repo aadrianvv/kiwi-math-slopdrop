@@ -16,7 +16,7 @@ open scoped Topology
 theorem profile_inputs_from_critical_arms :
     ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧
     ∀ {ε c d : ℝ}, 0 < ε → ε ≤ e → 0 < c → 0 < d →
-    Sharp (fun R => Clock.weight (Clock.diskExit R)) c →
+    PowerOrder (fun R => Clock.weight (Clock.diskExit R)) c →
     Tendsto (fun r : ℝ => r^armExponent * diskProb r) atTop (𝓝 d) →
     CriticalPrices → Nolin.LandedLowerComparison ε →
     (∀ t : ℝ, 0 < t → t < 1/2 → ∃ q g γ : ℝ, PublishedStrips t q g γ) ∧

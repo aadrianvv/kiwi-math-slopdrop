@@ -34,7 +34,7 @@ private theorem zone_square (p : Icc (0:ℝ) 1) {r d : ℕ} (safe : d < r) :
 variable {d M H ε : ℝ}
 
 theorem scale_response (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) (ep : 0 < ε) (eh : ε < 1/2) : ScaleResponse ε := by
   obtain ⟨k,L,kp,lp,a,b,ap,bp,good⟩ := exterior_sum_lower prices env ep eh
   obtain ⟨e,c,pe,cp,law⟩ := exterior_price prices dp sharp env kp
@@ -59,7 +59,7 @@ theorem scale_response (prices : CriticalPrices)
     _ ≤ _ := sum.trans (mul_le_mul_of_nonneg_right (zone_square p (by omega)) (by positivity))
 
 theorem gate_from_critical_arms (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d)
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d)
     (env : CriticalEnvelope M H) (ep : 0 < ε) (eh : ε < 1/2) : GateLower ε :=
   gate_of_square ep eh (local_lower prices dp sharp env)
     (square_of_response ep (scale_response prices dp sharp env ep eh))

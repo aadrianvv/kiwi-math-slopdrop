@@ -73,7 +73,7 @@ theorem separated_spaced {R m : ℕ} (size : 3*m < R) : separated R m ⊆ spaced
 
 theorem critical_spaced {d : ℝ}
     (prices : CriticalPrices)
-    (dp : 0 < d) (sharp : Clock.Sharp (fun R => Clock.weight (Clock.diskExit R)) d) :
+    (dp : 0 < d) (sharp : Clock.PowerOrder (fun R => Clock.weight (Clock.diskExit R)) d) :
     ∃ C : ℕ, 32 ≤ C ∧ ∃ a : ℝ, 0 < a ∧ ∀ᶠ R : ℕ in atTop,
       a ≤ (siteLaw critical).real (spaced R (R/C)) * (R:ℝ)^(5/4:ℝ) := by
   obtain ⟨C,Cp,a,ap,law⟩ := critical_separated prices dp sharp
