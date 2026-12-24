@@ -4,7 +4,8 @@ export PATH="$HOME/.elan/bin:$PATH"
 lake build Mathlib.Data.Finsupp.Order Mathlib.Data.Nat.Factorial.Basic \
   Mathlib.Basic.Real.Basic Mathlib.Analysis.SpecificLimits.Basic \
   Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Topology.MetricSpace.Defs \
-  Mathlib.Analysis.Normed.Lp.lpSpace Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+  Mathlib.Analysis.Normed.Lp.lpSpace Mathlib.Analysis.Normed.Group.Quotient \
+  Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -26,4 +27,6 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Weighted.olean" KiwiLean/S0689/Weighted.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Lp.olean" KiwiLean/S0689/Lp.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0689/Quotient.olean" KiwiLean/S0689/Quotient.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0689Audit.lean

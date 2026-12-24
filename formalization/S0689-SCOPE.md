@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, and uniform metric separation of nonzero zero-sum relations, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, and completeness of the closed relation quotient, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -53,19 +53,23 @@ The last proof eliminates the two representation infima successively, combining 
 
 The finite-support embedding `ofFinsupp A c` is injective and additive, and `weightedNorm_ofFinsupp` identifies its norm with `General.representationCost A.coeff c`. Consequently `dist_ofFinsupp` gives the exact formula `dist (ofFinsupp A c) (ofFinsupp A d) = representationCost A.coeff (c-d)`. Under the general generator/weight hypotheses, `one_div_M_le_dist_ofFinsupp_of_relations` therefore proves that distinct zero-sum finite relations are at least `1/M` apart in this metric. `exists_positive_uniform_distance_ofFinsupp_relations` packages the uniform positive separation. The module also defines shifted tail norms and finite heads, proves `dist (headSeq A k n) ⟨k,hk⟩ = tailNorm A k n` and `tendsto_tailNorm`, and obtains `tendsto_headSeq`. The finite-support maps `headFinsupp` therefore converge to every sequence, and `exists_ofFinsupp_dist_lt` gives a finite-support representative within every positive distance.
 
-`KiwiLean/S0689/Lp.lean` maps `x` to the real `lp` sequence `fun i => A.coeff i * (x.val i : ℝ)`. It proves membership, `‖toLp A x‖ = weightedNorm A x.val`, additivity, and `dist_toLp`, hence `isometry_toLp`. The image is exactly the set of `lp` elements whose every coordinate is a scaled integer. Each such coordinate constraint is closed: division by the positive weight identifies the scaled-integer set with the preimage of `Set.range Int.cast`, which is closed in `ℝ`. Thus `isClosed_range_toLp` proves the image closed. The induced `toLpRangeEquiv` is an isometry onto this closed range, and the resulting `CompleteSpace (Seq A)` instance proves completeness of the actual weighted-sequence metric. The relation quotient and greedy section remain open.
+`KiwiLean/S0689/Lp.lean` maps `x` to the real `lp` sequence `fun i => A.coeff i * (x.val i : ℝ)`. It proves membership, `‖toLp A x‖ = weightedNorm A x.val`, additivity, and `dist_toLp`, hence `isometry_toLp`. The image is exactly the set of `lp` elements whose every coordinate is a scaled integer. Each such coordinate constraint is closed: division by the positive weight identifies the scaled-integer set with the preimage of `Set.range Int.cast`, which is closed in `ℝ`. Thus `isClosed_range_toLp` proves the image closed. The induced `toLpRangeEquiv` is an isometry onto this closed range, and the resulting `CompleteSpace (Seq A)` instance proves completeness of the actual weighted-sequence metric.
+
+### Closed relation quotient
+
+`KiwiLean/S0689/Quotient.lean` defines `relations p A` as the additive subgroup of finite-support sequences whose exact integer weighted sum is zero. It proves `one_div_M_le_dist_of_mem_relations`, transferring the uniform relation-cost bound to arbitrary distinct elements of this subgroup. For closedness, if `x` is in the closure but not the subgroup, choose a subgroup point `y` within `1/(3M)` and then another subgroup point `z` within `min (1/(3M)) (dist x y / 2)`. The second choice forces `z ≠ y`, while the triangle inequality gives `dist y z < 1/M`, contradicting uniform separation. Thus `isClosed_relations` holds. With the verified `NormedAddCommGroup (Seq A)` and `CompleteSpace (Seq A)` instances, mathlib's closed-subgroup quotient construction now yields `completeSpace_relations_quotient : CompleteSpace (Seq A ⧸ relations p A)`. This proves completeness of the quotient metric space, but does not yet identify its norm with the integer representation infimum or construct the greedy section.
 
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all five modules, the audit, and the replay script, compiles all five modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 57 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all six modules, the audit, and the replay script, compiles all six modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 61 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation quotient and its completion, the stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is now proved complete. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The exact quotient norm formula, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.

@@ -3,6 +3,7 @@ module
 public import KiwiLean.S0689.General
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.MetricSpace.Defs
+public import Mathlib.Analysis.Normed.Group.Basic
 
 @[expose] public section
 
@@ -213,6 +214,21 @@ instance (A : PositiveWeights) : MetricSpace (Seq A) where
     have hi := congrFun hz i
     dsimp at hi
     omega
+
+instance (A : PositiveWeights) : Norm (Seq A) where
+  norm x := weightedNorm A x.val
+
+instance (A : PositiveWeights) : NormedAddCommGroup (Seq A) :=
+  NormedAddCommGroup.mk (fun x y ↦ by
+    change weightedNorm A (fun i ↦ x.val i - y.val i) = weightedNorm A (-x + y).val
+    rw [show -x + y = -(x - y) by abel]
+    rw [Seq.val_neg, weightedNorm_neg, Seq.val_sub]
+    apply congrArg (weightedNorm A)
+    funext i
+    rfl)
+
+@[simp] theorem norm_seq (A : PositiveWeights) (x : Seq A) :
+    ‖x‖ = weightedNorm A x.val := rfl
 
 def ofFinsupp (A : PositiveWeights) (c : ℕ →₀ ℤ) : Seq A :=
   ⟨fun i ↦ c i, by

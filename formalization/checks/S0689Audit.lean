@@ -2,6 +2,7 @@ import KiwiLean.S0689.Lower
 import KiwiLean.S0689.General
 import KiwiLean.S0689.Weighted
 import KiwiLean.S0689.Lp
+import KiwiLean.S0689.Quotient
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -60,3 +61,7 @@ import KiwiLean.S0689.Lp
 #print axioms KiwiLean.S0689.Weighted.isClosed_range_toLp
 #print axioms KiwiLean.S0689.Weighted.toLpRangeEquiv
 #print axioms KiwiLean.S0689.Weighted.instCompleteSpaceSeq
+#print axioms KiwiLean.S0689.Weighted.norm_seq
+#print axioms KiwiLean.S0689.Weighted.one_div_M_le_dist_of_mem_relations
+#print axioms KiwiLean.S0689.Weighted.isClosed_relations
+#print axioms KiwiLean.S0689.Weighted.completeSpace_relations_quotient
