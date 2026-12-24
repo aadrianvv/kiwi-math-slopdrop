@@ -1,9 +1,12 @@
 import KiwiLean.R404.Dec24CanonicalShieldTwoStrips
 import KiwiLean.R404.Dec24CanonicalFixedCircuitInputs
-import KiwiLean.R404.TriangularCanonicalLocalInputs
+import KiwiLean.R404.TriangularPositiveCanonicalRecords
+import KiwiLean.R404.Dec24CanonicalFrequencyCore
+import KiwiLean.R404.TriangularFixedCircuitLargeGridChoice
 import KiwiLean.R404.TriangularCanonicalClosedSides
 import KiwiLean.R404.TriangularRectangleCrossingNative
-import KiwiLean.R404.TriangularReservoirGridRSWScale
+import KiwiLean.R404.TriangularReservoirGridRSW
+import KiwiLean.R404.Dec24CanonicalGridFloor
 
 /-! Simultaneous ordinary uniform-scale suppliers imply the literal
 positive record atoms of Section 9. The sole remaining probabilistic
@@ -47,7 +50,10 @@ theorem exists_canonical_marginal_tail_of_native_strips {q K b : ℝ} {J lmin : 
   have hl₀ : 4000*(m+1)≤l := (le_max_right _ _).trans hl
   let t := ⌊(l:ℝ)/(100*((m+1:ℕ):ℝ))⌋₊
   obtain ⟨ht20,hScale,hRatio⟩ := gridFloorEstimates m hl₀
-  have ht : t≤l := by omega
+  have ht : t≤l := by
+    calc t = 1*t := by simp
+         _ ≤ 100*(m+1)*t := Nat.mul_le_mul_right _ (by omega)
+         _ ≤ l := hScale
   have hJgrid : 20≤Jgrid := (by omega : 20≤2000*(m+1)).trans (le_max_right _ _)
   have hR : 2*l≤Jgrid*M := (by omega : 2*l≤22*l).trans (range.trans (Nat.mul_le_mul_right M (le_max_left _ _)))
   have hratio : 2*l≤Jgrid*(t/4) := hRatio.trans (Nat.mul_le_mul_right _ (le_max_right _ _))

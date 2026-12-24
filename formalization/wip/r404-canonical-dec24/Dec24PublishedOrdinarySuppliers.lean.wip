@@ -1,0 +1,41 @@
+import KiwiLean.R404.Dec24ReferenceRectangleNear
+import KiwiLean.R404.Dec24ReferenceFarBias
+import KiwiLean.R404.Dec24OrdinaryFisherProvider
+import KiwiLean.R404.Dec24NativeFisherSuppliers
+import KiwiLean.R404.Dec24FiniteRadiusFromCritical
+import KiwiLean.R404.Dec24SpatialBiasBound
+
+/-! The ordinary published percolation estimates suffice for the
+reference rectangles, both reference Fourier estimates, arbitrary
+compact-window Fourier estimates and the uniform finite-radius bound.
+No new probabilistic limit is assumed in this assembly. -/
+noncomputable section
+namespace KiwiLean.R404.Triangular
+open Set Filter MeasureTheory OrdinaryArms Clock
+open scoped ENNReal Topology
+
+theorem ordinary_suppliers_from_nolin {ε q g η ρ G B b c d : ℝ} {free : Bool}
+    (P : PublishedStrips ε q g η) (upper : PublishedUpperProduct ε ρ G free) (hG : 0<G)
+    (decay : PublishedMinorityRectangle ε B b) (hB : 0<B) (hb : 0<b) (hρ : 0<ρ)
+    (amp : PublishedLengthAmplification) (oneWord : PublishedOneWord) (hc : 0<c) (hd : 0<d)
+    (sharp4 : Sharp (fun R => Clock.weight (diskExit R)) c)
+    (sharp1 : Tendsto (fun r : ℝ => r^armExponent*KiwiLean.R398.Arm.diskProb r) atTop (𝓝 d)) :
+    ReferenceRectangleInputs ∧ ReferenceFourierInputs ∧
+      (∃ A B c : ℝ, 0≤A ∧ 0≤B ∧ 0<c ∧
+        ∀ p : Set.Icc (0:ℝ) 1, FiniteRadiusPowerInputs p A B c) ∧
+      (∀ lam (P : NearCriticalSpatialPath lam), UniformOrdinaryFisher P.p) := by
+  obtain ⟨θ,A,B₀,c₀,hθ,hθ',hA,hB₀,hc₀,near⟩ :=
+    near_reference_rectangle_inputs P upper hG decay hB hb hρ amp oneWord hc hd sharp4 sharp1
+  have H := referenceRectangles_of_near_bias hθ hθ'.le hA.le hB₀.le hc₀ near
+  refine ⟨H,?_,finiteRadiusPowerInputs_of_disk_limit H hd sharp1,?_⟩
+  · apply referenceFourier_from_ordinary
+    intro s hs
+    exact uniform_ordinary_fisher_from_nolin P amp oneWord one_pos hd sharp4 sharp1
+      (nearCriticalProbability s) (reference_smallBias hs)
+  · intro lam path
+    have hΛ : 0 < |lam| + 1 := by positivity
+    exact uniform_ordinary_fisher_from_nolin P amp oneWord hΛ hd sharp4 sharp1 path.p path.smallBias
+
+#print axioms ordinary_suppliers_from_nolin
+end KiwiLean.R404.Triangular
+end
