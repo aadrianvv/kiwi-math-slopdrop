@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# Strict replay of higher rigidity and both Cameron limits. Pass a result ID
-# for a smaller replay. With no arguments both groups are checked.
+# Strict replay of monadic NIP, rigidity and both Cameron limits. Pass a result ID
+# for a smaller replay. With no arguments all three groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R419 R418; fi
+if [[ $# == 0 ]]; then set -- R407 R419 R418; fi
 modules=()
 for result in "$@"; do
   case "$result" in
+    R407|P25a)
+      for source in KiwiLean/P25a/*.lean; do
+        mod=${source%.lean}
+        modules+=("${mod//\//.}")
+      done
+      ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
         mod=${source%.lean}
