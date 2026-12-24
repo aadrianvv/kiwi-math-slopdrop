@@ -15,18 +15,18 @@ theorem three_grid_test {L S : ℝ} (hL : 0≤L) (hS : 0≤S) {Y b : ℝ→ℝ} 
   · intro H x hx
     have H0 (i:CapIndex) : F (capTime L S i)≤0 := sub_nonpos.mpr (H i)
     have left := (grid_test hL cF).mp (fun q => H0 (.inl q))
-    have mid := (grid_test hS (cF.comp ((continuous_const (c:=L)).add continuous_id))).mp
+    have mid := (grid_test hS (cF.comp ((continuous_const (y:=L)).add continuous_id))).mp
       (fun q => H0 (.inr (.inl q)))
-    have right := (grid_test hL (cF.comp ((continuous_const (c:=L+S)).add continuous_id))).mp
+    have right := (grid_test hL (cF.comp ((continuous_const (y:=L+S)).add continuous_id))).mp
       (fun q => H0 (.inr (.inr q)))
     apply sub_nonpos.mp
     obtain h|h := le_total x L
     · exact left x ⟨hx.1,h⟩
     obtain k|k := le_total x (L+S)
     · have a:=mid (x-L) ⟨sub_nonneg.mpr h,by linarith⟩
-      simpa only [Function.comp_apply,id_eq,show L+(x-L)=x by ring] using a
+      change F (L+(x-L))≤0 at a; rw [show L+(x-L)=x by ring] at a; exact a
     · have a:=right (x-(L+S)) ⟨sub_nonneg.mpr k,by linarith [hx.2]⟩
-      simpa only [Function.comp_apply,id_eq,show L+S+(x-(L+S))=x by ring] using a
+      change F (L+S+(x-(L+S)))≤0 at a; rw [show L+S+(x-(L+S))=x by ring] at a; exact a
   · exact fun H i => H _ (cap_time_mem hL hS i)
 
 def softProfile (T D η t : ℝ) : ℝ := D*exp (-η*endDepth T t)

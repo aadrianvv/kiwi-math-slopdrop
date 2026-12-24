@@ -32,7 +32,7 @@ theorem raw_moments_of_density {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [Is
   obtain ⟨B,α,bp,ap,G⟩:=price
   let c:=exp (1/2)
   let H:=exportSquareBound B α c
-  refine ⟨H^(1/(2:ℝ)), ENNReal.rpow_ne_top_of_nonneg (by norm_num) (exportSquareBound_finite ..), ?_⟩
+  refine ⟨H^(1/(2:ℝ)), ENNReal.rpow_ne_top_of_nonneg (by norm_num) (exportSquareBound_finite B α c), ?_⟩
   intro T a b hT ha hab hb width ι κ _ t k u ht hk hu L A F mf
   let w:=fun x:((κ⊕(ι⊕Bool))→ℝ)=>ENNReal.ofReal (B*(1+c*packetRadius x)^α)
   have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
@@ -44,13 +44,13 @@ theorem raw_moments_of_density {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [Is
     let U:=packetLoad a b a;let V:=packetLoad a b b
     have H0:=gaussian_export_square (eval_meas J U) (eval_meas J V) (law U) (law V)
       (E U (packet_boundary_energy a b).1) (E V (packet_boundary_energy a b).2) bp ap (exp_pos (1/2:ℝ)).le
-    simpa only [w,L,sheetRead,packetArgs,packetRadius,Sum.elim_inr,if_neg (by decide : ¬ false=true),ite_true,U,V,H,c,
-      add_comm (|J (packetLoad a b a) _|+|J (packetLoad a b b) _|) 2,add_assoc] using H0
+    simpa only [w,L,sheetRead,packetArgs,packetRadius,Sum.elim_inr,ite_eq_right (by decide : ¬ false=true),ite_true,U,V,H,c,
+      add_assoc,add_comm,add_left_comm] using H0
   have dom (s:Set ((κ⊕(ι⊕Bool))→ℝ)) (m:MeasurableSet s):
       ((P.restrict A).map L) s≤(∫⁻x in s,w x ∂P.map L)*P A:=by
     rw [Measure.map_apply ml m,Measure.restrict_apply (ml m)]
     exact G hT ha hab hb width t k u ht hk hu s m
   have lower:=local_weighted_holder (μ:=P.map L) (ν:=(P.restrict A).map L) (P A) mw mf dom
-  exact lower.trans (mul_le_mul_right' (mul_le_mul_left' (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
+  exact lower.trans (mul_le_mul_left (mul_le_mul_right (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
 #print axioms raw_moments_of_density
 end KiwiLean.R007.Gaussian

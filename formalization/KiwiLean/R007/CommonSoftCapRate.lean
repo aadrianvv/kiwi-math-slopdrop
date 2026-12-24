@@ -1,8 +1,6 @@
-import KiwiLean.R007.ChosenMarkPrefactors
-import KiwiLean.R007.ChosenPerronRectangles
+import KiwiLean.R007.CommonCausalRate
+import KiwiLean.R007.FiniteHardFromBoxes
 import KiwiLean.R007.WhiteSoftCapLaw
-import KiwiLean.R007.PinRectangleComparison
-import KiwiLean.R007.FinitePinTransfer
 /-! Simultaneous capture of the finite hard positive prefactor and all the
 true white pinned soft-cap limits. The exponent is not chosen twice. -/
 set_option autoImplicit false
@@ -19,11 +17,9 @@ theorem common_soft_cap_rate {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [
       ∀L:ℝ,0≤L → ∀D η e:ℝ, ∃ d:ℝ,0≤d ∧
         Tendsto (fun S=>exp (θ*S)*P.real (whiteCapProxy J L D η e S)) atTop (𝓝 d) := by
   obtain ⟨Ω',m,Q,hQ,I,L'⟩ := exists_family KiwiLean.P4a.Driving
-  obtain ⟨T,K,θ,δ,A,f,g,h,hk,hl⟩ := causal_killed_asymptotic L'
-  have boxes := white_rectangle_prefactor_at law L' (chosen_perron_rectangles h hk hl)
-  obtain ⟨C,cpos,chard⟩ := finite_reference_prefactor_at law boxes
-  obtain ⟨al,ar,H⟩ := chosen_mark_prefactors L' h hk hl
-  refine ⟨θ,C,h.rate,cpos,chard,?_⟩
+  obtain ⟨θ,al,ar,ht,boxes,H⟩:=common_causal_rate L'
+  obtain ⟨C,cpos,chard⟩:=hard_from_causal_boxes law L' boxes
+  refine ⟨θ,C,ht,cpos,chard,?_⟩
   intro L hL D η e
   have E := H (left_soft_cap_meas L hL D η e) (rightWindowTime L) (right_window_nonneg hL)
     (right_soft_cap_meas L D η e)

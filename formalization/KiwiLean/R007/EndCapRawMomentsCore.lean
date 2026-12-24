@@ -29,7 +29,7 @@ theorem endcap_moments_of_density {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} 
   obtain ⟨B,α,bp,ap,G⟩:=price
   let c:=2*exp (n/2:ℝ)
   let H:=exportSquareBound B α c
-  refine ⟨H^(1/(2:ℝ)), ENNReal.rpow_ne_top_of_nonneg (by norm_num) (exportSquareBound_finite ..), ?_⟩
+  refine ⟨H^(1/(2:ℝ)), ENNReal.rpow_ne_top_of_nonneg (by norm_num) (exportSquareBound_finite B α c), ?_⟩
   intro T hT ι κ _ t k u ht hk hu L A F mf
   let w:=fun x:((κ⊕Bool)→ℝ)=>ENNReal.ofReal (B*(1+c*(2+|x (.inr false)|+|x (.inr true)|))^α)
   have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
@@ -47,6 +47,6 @@ theorem endcap_moments_of_density {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} 
     rw [Measure.map_apply ml m,Measure.restrict_apply (ml m)]
     exact G hT t k u ht hk hu s m
   have lower:=local_weighted_holder (μ:=P.map L) (ν:=(P.restrict A).map L) (P A) mw mf dom
-  exact lower.trans (mul_le_mul_right' (mul_le_mul_left' (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
+  exact lower.trans (mul_le_mul_left (mul_le_mul_right (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
 #print axioms endcap_moments_of_density
 end KiwiLean.R007.Gaussian

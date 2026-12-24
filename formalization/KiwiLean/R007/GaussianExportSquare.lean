@@ -32,14 +32,16 @@ theorem gaussian_export_square {Ω:Type*} [MeasurableSpace Ω] {P:Measure Ω}
     refine (ENNReal.ofReal_le_ofReal J).trans_eq ?_
     dsimp [E]
     rw [ENNReal.ofReal_mul (show 0≤K by dsimp [K];positivity)]
-    simp only [ENNReal.ofReal_add (by positivity) (by positivity)]
+    rw [ENNReal.ofReal_add (p:=exp (s*X x)+exp (-s*X x)+exp (s*Y x)) (by positivity) (exp_pos _).le,
+      ENNReal.ofReal_add (p:=exp (s*X x)+exp (-s*X x)) (by positivity) (exp_pos _).le,
+      ENNReal.ofReal_add (exp_pos _).le (exp_pos _).le]
   calc
     _ ≤ _ := lintegral_mono point
     _ = ENNReal.ofReal K*((∫⁻x,E s X x ∂P)+(∫⁻x,E (-s) X x ∂P)+(∫⁻x,E s Y x ∂P)+(∫⁻x,E (-s) Y x ∂P)):=by
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
         lintegral_add_right _ (em (-s) Y my),lintegral_add_right _ (em s Y my),lintegral_add_right _ (em (-s) X mx)]
     _≤ ENNReal.ofReal K*(C+C+C+C):=by
-      apply mul_le_mul le_rfl _ (zero_le _) (zero_le _)
+      apply mul_le_mul_right _ (ENNReal.ofReal K)
       exact add_le_add (add_le_add (add_le_add (bound hx vx s rfl) (bound hx vx (-s) (by ring))) (bound hy vy s rfl)) (bound hy vy (-s) (by ring))
     _=exportSquareBound B α A :=by dsimp [exportSquareBound,C,K,s];ring
 #print axioms gaussian_export_square
