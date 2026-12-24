@@ -1,3 +1,4 @@
+import KiwiLean.S0047.CyclicNumericCore
 import KiwiLean.S0047.NarrowWidthReserve
 import KiwiLean.S0047.CyclicBaseStrips
 import KiwiLean.S0047.NarrowRoutedCore
@@ -6,17 +7,7 @@ open Finset OAI.Saxl NarrowGate
 open scoped BigOperators
 noncomputable section
 
-def minusHook (f:ℕ→ℕ)(j i:ℕ):ℕ:=
-  f i-(if i=0 then j else if i<j.choose 2+1 then 1 else 0)
 theorem minusHook_mono {f g:ℕ→ℕ}{j i:ℕ}(le:f i≤g i):minusHook f j i≤minusHook g j i:=Nat.sub_le_sub_right le _
-
-def needRank (m j t:ℕ):ℕ:=let k:=if t<j-1 then t else t+1;k*m-k.choose 2
-
-def kernelFits (m j:ℕ)(lo hi:ℕ→ℕ):Bool:=
-  decide (2≤j ∧ 2*j≤m ∧ 0<tri m ∧ j.choose 2<tri m ∧ j≤lo 0 ∧ 0<lo (j.choose 2)) &&
-  (List.range (m-j)).all fun t=>decide (t=0) ||
-    decide (needRank m j t≤mass (tri m) (fun i=>min (minusHook lo j i) t)) ||
-    decide (needRank m j t+mass (tri m) (fun i=>minusHook hi j i-t)≤tri m-j-j.choose 2)
 
 theorem padded_sum {μ:YoungDiagram}{n:ℕ} (hn:μ.card≤n) (g:ℕ→ℕ) (zero:∀i,μ.colLen 0 ≤ i→g i=0):
     mass n g=∑i:Fin (μ.colLen 0),g i.val:=by
