@@ -20,13 +20,13 @@ theorem reflected_gram (c s t : ℝ) (i j : Fin 2) :
     ⟪(hidden i).load t,(hidden j).load s⟫ =
       ⟪parity i • (hidden i).load (c-t), parity j • (hidden j).load (c-s)⟫ := by
   wlog h : s ≤ t generalizing i j s t
-  · rw [real_inner_comm ((hidden i).load t), real_inner_comm (parity i • (hidden i).load (c-t))]
+  · rw [←real_inner_comm ((hidden i).load t), ←real_inner_comm (parity i • (hidden i).load (c-t))]
     exact this t s j i (le_of_not_ge h)
   have he : ⟪(hidden i).load t,(hidden j).load s⟫ = propagator (t-s) i j := by
     simpa only [show s+(t-s)=t by ring] using hidden_corr s (sub_nonneg.mpr h) i j
   have hr : ⟪(hidden j).load (c-s),(hidden i).load (c-t)⟫ = propagator (t-s) j i := by
     simpa only [show c-t+(t-s)=c-s by ring] using hidden_corr (c-t) (sub_nonneg.mpr h) j i
-  rw [he,real_inner_smul_left,real_inner_smul_right,real_inner_comm ((hidden i).load (c-t)),hr,← mul_assoc]
+  rw [he,real_inner_smul_left,real_inner_smul_right,←real_inner_comm ((hidden i).load (c-t)),hr,← mul_assoc]
   exact propagator_flip _ _ _
 
 theorem reflected_grid_law {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

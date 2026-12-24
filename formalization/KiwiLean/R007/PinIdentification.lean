@@ -28,13 +28,13 @@ theorem white_causal_gram {T : ℝ} (hT : 0 ≤ T) (i j : ℚ ⊕ Bool) :
   rcases i with i|i <;> rcases j with j|j
   · exact (load_inner _ _).trans (hidden_position _ _).symm
   · exact K _ (grid_mem hT i) j
-  · rw [real_inner_comm (whiteFamily _ _) _,real_inner_comm (causalFamily _ _) _]
+  · rw [real_inner_comm _ (whiteFamily _ _),real_inner_comm _ (causalFamily _ _)]
     exact K _ (grid_mem hT j) i
   · cases i <;> cases j
     · exact begin_energy.trans (left_pin_norm_sq 0).symm
     · simpa only [whiteFamily,causalFamily,Sum.elim_inr,exterior,Bool.false_eq_true,ite_false,ite_true,
         zero_add] using (exteriors_orthogonal hT).trans (pins_orthogonal 0 hT).symm
-    · rw [real_inner_comm (whiteFamily _ _) _,real_inner_comm (causalFamily _ _) _]
+    · rw [real_inner_comm _ (whiteFamily _ _),real_inner_comm _ (causalFamily _ _)]
       simpa only [whiteFamily,causalFamily,Sum.elim_inr,exterior,Bool.false_eq_true,ite_false,ite_true,
         zero_add] using (exteriors_orthogonal hT).trans (pins_orthogonal 0 hT).symm
     · exact (end_energy T).trans (right_pin_norm_sq T).symm

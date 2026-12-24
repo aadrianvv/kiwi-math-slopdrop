@@ -11,17 +11,19 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set MeasureTheory ProbabilityTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
-open scoped ENNReal RealInnerProductSpace
+open scoped NNReal ENNReal RealInnerProductSpace
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {J : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
 include law
+omit [IsProbabilityMeasure P] in
 theorem hidden_continuous :
     ∃ B : ℝ → Ω → ℝ, (∀ t, Measurable (B t)) ∧ (∀ ω, Continuous (fun t => B t ω)) ∧
       ∀ t, ⇑(J ((hidden 0).load t)) =ᵐ[P] B t := by
   let v := fun t => (hidden 0).load t
   exact continuous_version (fun t => eval_meas J (v t)) (eval_process law v)
     (fun t => eval_mean law (v t)) (fun s t => (eval_inner J (v s) (v t)).trans (hidden_position s t))
+omit [IsProbabilityMeasure P] in
 theorem hidden_output_nonzero (s : ℝ) : ∀ᵐ ω ∂P, J ((hidden 0).load s) ω ≠ 0 := by
   have E : ⟪(hidden 0).load s,(hidden 0).load s⟫ = 1 := by
     simpa [covariance] using hidden_position s s

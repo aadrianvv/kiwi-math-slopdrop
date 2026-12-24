@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
-open scoped ENNReal RealInnerProductSpace Topology
+open scoped NNReal ENNReal RealInnerProductSpace Topology
 
 private theorem cusp_far (n : ℕ) {y : ℝ} (hn : 0 < n) (hy : 8*(n:ℝ) ≤ |y|) :
     covariance y ≤ 1/n := by

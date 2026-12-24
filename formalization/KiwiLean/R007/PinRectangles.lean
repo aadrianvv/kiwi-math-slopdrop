@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
-open scoped ENNReal Topology
+open scoped NNReal ENNReal Topology
 
 private theorem pin_read_pos (b : State → ℝ) (cont : Continuous b) {l r : ℝ} (hlr : l<r)
     (exists_point : ∃ z, z 0 < 0 ∧ b z = (l+r)/2) :
