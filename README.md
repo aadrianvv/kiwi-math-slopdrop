@@ -1,6 +1,6 @@
 # kiwi-math-slopdrop
 
-> **Research branch** · [Session drafts, open cases and checks](research/README.md) are separate from the catalog and official ranking below.
+> **Research branch** · [Top 50 Lean progress and replay](formalization/checkpoints/dot-integration/README.md) · [Session drafts](research/README.md) · [Dot research archive](research/DOT-RESEARCH.md). The ranking below tracks the reviewed catalog.
 
 [![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25137866.svg)](https://doi.org/10.5281/zenodo.25137866)
 
