@@ -8,10 +8,13 @@ modules=()
 for result in "$@"; do
   case "$result" in
     R404)
+      modules+=(KiwiLean.R398.Dec23CriticalStripWindows)
       modules+=(KiwiLean.R404.{RSWIncrement,StrictBoardLines,InnerBoardGluing,FiniteRSWEquivalence,NarrowStep,ThreeProjection})
+      modules+=(KiwiLean.R404.{ProjectionBK,ProjectionCrossing,LargeWalkBarrier,TiltedBound})
       ;;
     R419|P26a)
       modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
+      modules+=(KiwiLean.P26a.{ExtendPencil,ExtendDirections,GenericDirections})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -20,6 +23,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{KernelMoments,KernelRoots,KernelExistence,KernelDerivatives})
       modules+=(KiwiLean.R411.{KernelEnergy,FilterEnergy,ResolventFilter,FirstTest})
       modules+=(KiwiLean.R411.{FirstTestRatio,FirstEndpoint,FirstTestTheorem})
+      modules+=(KiwiLean.R411.{FractionalMonotone,FractionalBound,FractionalGaussian,FractionalJet,FractionalTest})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

@@ -111,6 +111,26 @@ private theorem grown_stitched_lower {k : ℕ} (hk : 2 ≤ k) (j : ℕ) :
       (critical_harris fE (fF.union fG) uE (uF.inter uG) lE (lF.inter lG))).trans
         (measureReal_mono sub)
 
+/-- The stitched bound works at every fixed integral aspect ratio, with
+a common positive constant for all translates and all heights at least 32. -/
+theorem critical_fixed_aspect (M : ℕ) (hM : 0 < M) :
+    ∃ c : ℝ, 0 < c ∧ ∀ d : ℕ, 32 ≤ d → ∀ x y : ℤ,
+      c ≤ (siteLaw critical).real (horizontalRect x y (M*d) d) := by
+  refine ⟨p0^(2*(M*32)+1), pow_pos p0_pos _, ?_⟩
+  intro d hd x y
+  let k := d / 16
+  have hk : 2 ≤ k := by dsimp [k]; omega
+  have bound : M*d ≤ 16*k+(M*32)*k := by
+    rw [mul_assoc]
+    exact (Nat.mul_le_mul_left M (show d ≤ 32*k by dsimp [k]; omega)).trans
+      (Nat.le_add_left _ _)
+  have height : 15*k ≤ d := by dsimp [k]; omega
+  exact ((grown_stitched_lower hk (M*32)).trans
+    (measureReal_mono (horizontalRect_shorten (by positivity) bound height))).trans
+      (horizontalRect_move_lower 0 0 x y _ _)
+
+#print axioms critical_fixed_aspect
+
 private theorem big_strip_lower {n : ℕ} (hn : 32 ≤ n) :
     p0^40001 ≤ (siteLaw critical).real (horizontalRect 0 0 (803*n) n) := by
   let k := n/16

@@ -78,6 +78,31 @@ theorem easy_window (p : Bias) {δ : ℝ} {k n : ℕ} (hk : 0 < k)
   exact small.not_ge (upper.trans (mul_le_mul_of_nonneg_left
     (Real.exp_le_exp.mpr (neg_le_neg ratio)) (Real.exp_pos _).le))
 
+/-- Use a seed of any height at least three. Each additional copy
+extends the width by the excess of the seed width over its height. -/
+theorem chain_to_increment (p : Bias) {m n d j : ℕ} (hm3 : 3 ≤ m) (mn : m ≤ n)
+    (span : increment n ≤ m + (j + 1)*d) {q : ℝ} (hq : 0 ≤ q)
+    (seed : q ≤ coreProb p (m + d) m) :
+    q ^ (2*j + 1) ≤ coreProb p (increment n) n := by
+  let D := fun p w h => if 3 ≤ h then coreProb p w h else 0
+  have G : Gluing D := by
+    constructor
+    · intro b h w v _ hw hv
+      by_cases hh : 3 ≤ h
+      · simpa only [D, ite_eq_left hh, coreProb] using core_inner_gluing.cut b h w v hh hw hv
+      · simp [D, hh]
+    · intro b h w v _ hw hv
+      by_cases hh : 3 ≤ h
+      · simpa only [D, ite_eq_left hh, coreProb] using core_inner_gluing.join b h w v hh hw hv
+      · simp [D, hh]
+  have s : q ≤ D p (m + d) m := by
+    simpa only [D, ite_eq_left hm3] using seed
+  have glued : q ^ (2*(j) + 1) ≤ coreProb p (m + (j + 1)*d) m := by
+    simpa only [D, ite_eq_left hm3] using chain G p (by omega) hq s (j)
+  have crop : core 0 0 (m + (j + 1)*d) m ⊆ core 0 0 (increment n) n :=
+    core_subslab (by unfold increment; omega) le_rfl (by omega) mn
+  exact glued.trans (measureReal_mono crop)
+
 private theorem chain_to_original (p : Bias) {k n : ℕ} (hk : 0 < k)
     (hm : 17 ≤ n / (2*k)) {q : ℝ} (hq : 0 ≤ q)
     (seed : q ≤ coreProb p (increment (n / (2*k))) (n / (2*k))) :
@@ -94,25 +119,7 @@ private theorem chain_to_original (p : Bias) {k n : ℕ} (hk : 0 < k)
       _ ≤ 2*(2*k*(90*d)) := Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ cover)
       _ = 360*k*d := by ring
       _ ≤ _ := by rw [Nat.add_mul, one_mul]; omega
-  let D := fun p w h => if 3 ≤ h then coreProb p w h else 0
-  have G : Gluing D := by
-    constructor
-    · intro b h w v _ hw hv
-      by_cases hh : 3 ≤ h
-      · simpa only [D, ite_eq_left hh, coreProb] using core_inner_gluing.cut b h w v hh hw hv
-      · simp [D, hh]
-    · intro b h w v _ hw hv
-      by_cases hh : 3 ≤ h
-      · simpa only [D, ite_eq_left hh, coreProb] using core_inner_gluing.join b h w v hh hw hv
-      · simp [D, hh]
-  have s : q ≤ D p (m + d) m := by
-    change q ≤ coreProb p (m + d) m at seed
-    simpa only [D, ite_eq_left hm3] using seed
-  have glued : q ^ (2*(360*k) + 1) ≤ coreProb p (m + (360*k + 1)*d) m := by
-    simpa only [D, ite_eq_left hm3] using chain G p (by omega) hq s (360*k)
-  have crop : core 0 0 (m + (360*k + 1)*d) m ⊆ core 0 0 (increment n) n :=
-    core_subslab (by unfold increment; omega) le_rfl (by omega) mn
-  exact glued.trans (measureReal_mono crop)
+  exact chain_to_increment p hm3 mn span hq seed
 
 /-- One fixed threshold suffices for every positive input probability.
 The number of rectangles depends only on that input. -/
