@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.PhysicalHardReference",
+  "scope": "For the actual all-real physical white-noise reference from the manuscript, N^θ P(A_N)→C>0 and N^(2θ) P(A_N×A_N)→C², at the same strictly positive exponent; no assumption on a hypothetical prefactor.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalHardReference.lean",
+  "source_sha256": "3dab6a053ee859447cbb6db39ad62ca18045ade4bfddc006febb1a8905df89a4",
+  "object_sha256": "839e9c05deb1a3af056f53981e40853d42d694967312f6844508bef577ee04c5",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.PositiveGridReference": "716173a23d9c507455f10f65f6bf5d3893b719519cc7c356a548aa1c50e3652f",
+    "KiwiLean.R007.PhysicalGridTransfer": "377eeabd496fca538e1de5e4417004f777b35bfc496ddb66975a155d7dbce972"
+  },
+  "receipt_line": "KiwiLean.R007.PhysicalHardReference\t3dab6a053ee859447cbb6db39ad62ca18045ade4bfddc006febb1a8905df89a4\t839e9c05deb1a3af056f53981e40853d42d694967312f6844508bef577ee04c5\t3.123",
+  "axiom_audit_module": "KiwiLean.R007.PhysicalHardAudit",
+  "axiom_audit_object_sha256": "10670df2638634bc22bcbf7a720324796cc9add1dd1bb6204f9c5c445e7f18ce",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_reference_equivalent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

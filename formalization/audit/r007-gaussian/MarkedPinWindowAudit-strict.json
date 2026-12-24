@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.MarkedPinWindowAudit",
+  "scope": "Native comparison ingredient: uniform finite-window pin cost for measurable marks, or the physical cutoff and independent product normalization from its theorem statement.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkedPinWindowAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkedPinWindow": "383acd39502745719198fa652535d9f3e70e370b220e40e2868ea4485b215c7f"
+  },
+  "source_sha256": "2d0d1f348af18d31bb06d519449bdafdaafd365248c3b50bc762cae5d0ca4d41",
+  "object_sha256": "1ce3ad6762a916870d616b2e8b08b2071d4f4b4b796ce7ba0260f389062fd73f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkedPinWindowAudit\t2d0d1f348af18d31bb06d519449bdafdaafd365248c3b50bc762cae5d0ca4d41\t1ce3ad6762a916870d616b2e8b08b2071d4f4b4b796ce7ba0260f389062fd73f\t3.344",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.moving_marked_pin_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

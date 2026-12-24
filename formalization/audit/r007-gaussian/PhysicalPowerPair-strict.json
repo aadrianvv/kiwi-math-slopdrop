@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.PhysicalPowerPair",
+  "scope": "Native comparison ingredient: uniform finite-window pin cost for measurable marks, or the physical cutoff and independent product normalization from its theorem statement.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalPowerPair.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "a24391a492550c0da79b666cc32048d173a269b7a1f16e6b6264a9ae06e769ae",
+  "object_sha256": "9e3b9c67bf9041b7f054e7854c13bb150da9ea129a39e585e762fd296b6833fd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalPowerPair\ta24391a492550c0da79b666cc32048d173a269b7a1f16e6b6264a9ae06e769ae\t9e3b9c67bf9041b7f054e7854c13bb150da9ea129a39e585e762fd296b6833fd\t2.821",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_power_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

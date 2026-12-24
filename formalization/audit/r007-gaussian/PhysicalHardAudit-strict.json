@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PhysicalHardAudit",
+  "scope": "Independent transitive standard-axiom audit of the actual one- and two-pair physical finite-window equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalHardAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalHardReference": "839e9c05deb1a3af056f53981e40853d42d694967312f6844508bef577ee04c5"
+  },
+  "source_sha256": "a1d1c0de50ab221b0bf13469778a1287812193f2c0b8bc16eec75c68d438afb8",
+  "object_sha256": "10670df2638634bc22bcbf7a720324796cc9add1dd1bb6204f9c5c445e7f18ce",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalHardAudit\ta1d1c0de50ab221b0bf13469778a1287812193f2c0b8bc16eec75c68d438afb8\t10670df2638634bc22bcbf7a720324796cc9add1dd1bb6204f9c5c445e7f18ce\t2.789",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_reference_equivalent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
