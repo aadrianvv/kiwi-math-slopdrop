@@ -11,7 +11,7 @@ open scoped ENNReal Topology
 
 theorem shifted_seed_relative {x y e:ℝ} (he:0≤e) (H:y≤x+e) :
     exp (-e)*exp (-max x 0)≤exp (-max y 0) := by
-  have h : max y 0≤max x 0+e := max_le (H.trans (add_le_add_right (le_max_left _ _) _))
+  have h : max y 0≤max x 0+e := max_le (H.trans (add_le_add (le_max_left _ _) le_rfl))
     (add_nonneg (le_max_right _ _) he)
   rw [←exp_add];exact exp_le_exp.mpr (by linarith)
 
@@ -23,10 +23,11 @@ theorem finite_seed_relative {Ω ι:Type*} [MeasurableSpace Ω] (μ:Measure Ω)
   rw [reserved_cuts_integral μ s h Y my,reserved_cuts_integral μ s h Z mz,
     ←lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   apply lintegral_mono;intro w
+  change ENNReal.ofReal (exp (-e))*ENNReal.ofReal (exp (-max ((s.sup' h Y) w) 0)) ≤ ENNReal.ofReal (exp (-max ((s.sup' h Z) w) 0))
   rw [←ENNReal.ofReal_mul (exp_pos _).le]
   apply ENNReal.ofReal_le_ofReal (shifted_seed_relative he ?_)
   rw [Finset.sup'_apply,Finset.sup'_apply,Finset.sup'_le_iff]
   intro i hi
-  exact (dom i hi w).trans (add_le_add_right (Finset.le_sup' (fun j=>Y j w) hi) _)
+  exact (dom i hi w).trans (add_le_add (Finset.le_sup' (fun j=>Y j w) hi) le_rfl)
 #print axioms finite_seed_relative
 end KiwiLean.R007.FreshSeed

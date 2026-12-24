@@ -12,7 +12,7 @@ theorem stationary_survival_vanishes {Ω:Type} [MeasurableSpace Ω] {P:Measure �
     [IsProbabilityMeasure P] {J:KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
     (law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P) :
     Tendsto (fun t=>P.real (window (state J hidden) (fun z=>z (0:Fin 2)) (grid t) 0)) atTop (𝓝 0) :=
-  sparse_survival_criterion _ (fun t=>window_meas (state_meas J hidden)
+  sparse_survival_criterion _ (fun _t=>window_meas (state_meas J hidden)
     (measurable_pi_apply (0:Fin 2)) _ _) (sparseSample J) (sparse_sample_law J law)
     (fun n nn=>sparse_normsum J n nn) (force_sparse_sample J)
 #print axioms stationary_survival_vanishes
