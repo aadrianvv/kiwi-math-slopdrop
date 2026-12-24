@@ -1,0 +1,107 @@
+{
+  "base": "85d9a1fc7aabfe879c08eba87d203d7ac8e39c39",
+  "scope": "Exact observable coupling on actual Brownian cells and rank-preserving shifted Kac signs, general unbounded-degree clipping and multi-block/four-window continuum pricing, original-path group-max estimate. The full persistence equivalent remains open.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.BrownianMeshLift",
+      "sha256": "7ca06c3c18f3064de4d1ea6a2c12c8dda7171fd444edc5517ebe0cbb874ab66f",
+      "strict_native_exit": 0,
+      "olean_sha256": "2bd5b183921b8f353ef8bc6dc48fe4e44df42d50a1c6755f3c5e87c99ab8d761",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.VectorObservationLift": "3f2b41ce679aa36aa4b36c5aa5425d1236da567d7840bc6f9407391bc32e045b",
+        "KiwiLean.P4b.FBMQuarterLaw": "248b9a81aad0e240dcb7c9e27595dbc402748357024c5003f600a5a4d9a6c571"
+      },
+      "axioms_output": "'KiwiLean.R033.brownian_cell_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.brownian_mesh_lift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixOverlap",
+      "sha256": "b414d2ea04e50222fdf3c4bdf1c0b1fca6144c61abb65fcf4dbbbb19268b791d",
+      "strict_native_exit": 0,
+      "olean_sha256": "796e23532514d5786582bd07edfcdac57bb60e128185b6a1a3c9e3fff9fcfc8a",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.prefix_overlap_not_singular' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GroupMaxPrice",
+      "sha256": "2e3de8462cc88e188cdd2658c43aa83b92da90ea58c50b2b8559636f7d596b40",
+      "strict_native_exit": 0,
+      "olean_sha256": "801687e674c8d97a91f3d4cbbb910424c6be75066d67d50f9e851de94557bf6a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GroupStitch": "caef9bd5ebda13a6fa8b6b14d73b2c90a80ef5f59e3778ff0432c9641fd92277",
+        "KiwiLean.R033.MaximalL2": "ec62f143772f39414cf70b1a54c1ca2d3baf50fa2be0f3ccadd71e0dae5c402c"
+      },
+      "axioms_output": "'KiwiLean.R033.stitched_L2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadicUtilities",
+      "sha256": "6b3fa3ee73a29ca05e9173abb66788d7a4bb51ee7323504b18c185e6dd629cb6",
+      "strict_native_exit": 0,
+      "olean_sha256": "dac2b0a2baaaef0a0511131b887d4a32b821a4b0e71208ed3f57c345f1eaa838",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824"
+      },
+      "axioms_output": "'KiwiLean.R033.middle_rewire' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadChain",
+      "sha256": "bc72605096b21155261867d354212ac83049d5aea8cb5feefa05fd62945c293a",
+      "strict_native_exit": 0,
+      "olean_sha256": "43d26dc5d684fe9761d23cf0decf4cf356afdfd0c1094e752901da3f7fa3f6bf",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianWindow": "2dfd59e773caf9146784dab27860216ed71f4666646de3e4634496a28c106bd9",
+        "KiwiLean.R033.BrownianHeight": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd",
+        "KiwiLean.R033.DyadicUtilities": "dac2b0a2baaaef0a0511131b887d4a32b821a4b0e71208ed3f57c345f1eaa838"
+      },
+      "axioms_output": "'KiwiLean.R033.dyad_field_profile' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MultipleBlockSection",
+      "sha256": "ae940ea1db36fabc09a6af04661826647efd1dab7ca37ab3d6084bbf96073cb5",
+      "strict_native_exit": 0,
+      "olean_sha256": "53471c20a5eedb3a7bc6864699f82c783914529643bf3c01120d7ff55339f30a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MultipleWallPrice": "7a61f1b54e8202c6ca7646c8419721a05f47c31d4a471eaf36db70f3090dc212"
+      },
+      "axioms_output": "'KiwiLean.R033.conditional_kac_block_family' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MarkHolder",
+      "sha256": "cca6b6c6e449f61c059ce81865401363dcdd6f08985ca887c143fa1d5d3d3728",
+      "strict_native_exit": 0,
+      "olean_sha256": "89d2a3775b998138b1b275cc8c701e10a584d644bc65c7fa4c7d1fbddafe8ca4",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixSectionFubini": "e8ba6ef63edf7d1e508ab4d6a0180d14ec7e60ef8402551694e036307962567f"
+      },
+      "axioms_output": "'KiwiLean.R033.restricted_product_holder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FourWindowPrice",
+      "sha256": "4fb602413dd20edbfeca5acd2976ccc6f52dffc936bf78013f63408242be46f8",
+      "strict_native_exit": 0,
+      "olean_sha256": "6d645b91cffb085f298339d367e728e475ee2e10c5ad34939ed3e077714f6dee",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.AsymmetricWallPrice": "2a72be705200caf6f2c403c03d1792262e3b46756d63838f1ed1192c10906d25"
+      },
+      "axioms_output": "'KiwiLean.R033.four_window_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ShiftedKacRead",
+      "sha256": "217677baeb9ce8b13d431a252f2817bc4e5aab6510ea3f043786ae98bd4e947b",
+      "strict_native_exit": 0,
+      "olean_sha256": "77edc3d866be0339f4aae2ed324f58780cbbdb60f7fdebcd308dcee0e136aed8",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824",
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "axioms_output": "'KiwiLean.R033.shiftedKacRead_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.pulse_shifted_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
