@@ -1,68 +1,13 @@
 import KiwiLean.R007.ExteriorBoxMass
 import KiwiLean.R007.PinEvents
+import KiwiLean.R007.PinProjectionMass
 import KiwiLean.R007.CausalRectangle
-/-! Unconditional box probabilities on the designated causal endpoints have
-one common normalized survival rate. Every open interval is accessible in
-either endpoint projection inside the negative half-space, regardless of
-the sign of the desired projection. -/
+/-! The two-sided white-noise box has a positive leading coefficient at the genuine causal Perron rate. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
 open scoped NNReal ENNReal Topology
-
-private theorem pin_read_pos (b : State → ℝ) (cont : Continuous b) {l r : ℝ} (hlr : l<r)
-    (exists_point : ∃ z, z 0 < 0 ∧ b z = (l+r)/2) :
-    0 < ((noise (Fin 2)).restrict (negative readout)) (b ⁻¹' Icc l r) := by
-  let : (gaussianReal 0 1).IsOpenPosMeasure := (gaussianReal_absolutelyContinuous' 0 one_ne_zero).isOpenPosMeasure
-  let : (noise (Fin 2)).IsOpenPosMeasure := by unfold noise; rw [Measure.infinitePi_eq_pi]; infer_instance
-  let U := (b ⁻¹' Ioo l r) ∩ negative readout
-  have negopen : IsOpen (negative readout) := isOpen_lt (continuous_apply 0) continuous_const
-  have op : IsOpen U := (isOpen_Ioo.preimage cont).inter negopen
-  obtain ⟨z,hz,hv⟩ := exists_point
-  have ne : U.Nonempty := ⟨z,⟨by change b z ∈ Ioo l r;rw [hv];constructor <;> linarith,hz⟩⟩
-  rw [Measure.restrict_apply (cont.measurable measurableSet_Icc)]
-  exact (op.measure_pos _ ne).trans_le (measure_mono (inter_subset_inter_left _ (preimage_mono Ioo_subset_Icc_self)))
-private theorem left_pos {l r : ℝ} (h : l<r) :
-    0 < ((noise (Fin 2)).restrict (negative readout)) (leftRead ⁻¹' Icc l r) := by
-  apply pin_read_pos leftRead (by unfold leftRead;fun_prop) h
-  refine ⟨![-1,-1-(l+r)],by norm_num,?_⟩
-  simp [leftRead]
-  ring
-private theorem right_pos {l r : ℝ} (h : l<r) :
-    0 < ((noise (Fin 2)).restrict (negative readout)) (rightRead ⁻¹' Icc l r) := by
-  apply pin_read_pos rightRead (by unfold rightRead;fun_prop) h
-  refine ⟨![-1,1+(l+r)],by norm_num,?_⟩
-  simp [rightRead]
-  ring
-
-/-- Strict positivity at a fixed duration, not just eventual positivity at the
-Perron scale. In particular this supplies a uniform unit-block support event. -/
-theorem white_rectangle_positive {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
-    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
-    {t a b : ℝ} (ht : 0 < t) (hab : a < b) :
-    0 < P.real (freeGrid J t ∩ whiteBox J t a b) := by
-  obtain ⟨Ω',m,P',hP',J',L'⟩ := exists_family KiwiLean.P4a.Driving
-  let Z := state J' hidden
-  let ν := (noise (Fin 2)).restrict (negative readout)
-  let A := leftRead ⁻¹' Icc a b
-  let B := rightRead ⁻¹' Icc a b
-  let Q := P'.restrict (window Z readout (grid t) 0)
-  let z := fun w => (Z 0 w,Z t w)
-  have Apos : 0 < ν A := left_pos hab
-  have Bpos : 0 < ν B := right_pos hab
-  have zm : Measurable z := (state_meas J' hidden _).prodMk (state_meas J' hidden _)
-  have am : MeasurableSet A := (show Measurable leftRead by unfold leftRead;fun_prop) measurableSet_Icc
-  have bm : MeasurableSet B := (show Measurable rightRead by unfold rightRead;fun_prop) measurableSet_Icc
-  have ac : ν.prod ν ≪ Q.map z := by
-    simpa only [zero_add] using (hidden_killed L' 0 ht).equivalent.2
-  have nz : Q.map z (A ×ˢ B) ≠ 0 := by
-    intro h
-    exact (mul_pos Apos Bpos).ne' ((Measure.prod_prod A B).symm.trans (ac h))
-  rw [Measure.map_apply zm (am.prod bm)] at nz
-  rw [equal_rectangle law L' ht.le]
-  exact ENNReal.toReal_pos nz (measure_ne_top Q _)
 
 theorem white_rectangle_prefactor_at {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω}
     {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -82,7 +27,7 @@ theorem white_rectangle_prefactor_at {Ω Ω' : Type} [MeasurableSpace Ω] [Measu
   have ml : Measurable leftRead := by unfold leftRead; fun_prop
   have mr : Measurable rightRead := by unfold rightRead; fun_prop
   obtain ⟨d,hd,E⟩ := R (ml (measurableSet_Icc (a:=l) (b:=r))) (mr measurableSet_Icc)
-    (left_pos h) (right_pos h)
+    (left_projection_pos h) (right_projection_pos h)
   refine ⟨d / independentPinMass l r, div_pos hd (independentPinMass_pos h), (E.div_const _).congr' ?_⟩
   filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
   rw [equal_rectangle law law' ht]
