@@ -6,6 +6,7 @@ import KiwiLean.S0282.Selection
 import KiwiLean.S0282.Random
 import KiwiLean.S0282.ShortVectors
 import KiwiLean.S0282.Pairs
+import KiwiLean.S0282.Sphere
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -60,3 +61,17 @@ import KiwiLean.S0282.Pairs
 #print axioms KiwiLean.S0282.sum_sameCellBadIntTotal_le
 #print axioms KiwiLean.S0282.exists_kernel_and_sameCellBad_le
 #print axioms KiwiLean.S0282.exists_large_syndrome_cell_of_random
+#print axioms KiwiLean.S0282.boxVec_injective
+#print axioms KiwiLean.S0282.abs_boxVec_le
+#print axioms KiwiLean.S0282.boxVec_mem_box
+#print axioms KiwiLean.S0282.card_box
+#print axioms KiwiLean.S0282.energy_le_of_mem_box
+#print axioms KiwiLean.S0282.card_box_eq_sum_sphere
+#print axioms KiwiLean.S0282.exists_large_sphere
+#print axioms KiwiLean.S0282.exists_large_sphere_real
+#print axioms KiwiLean.S0282.abs_le_of_mem_box
+#print axioms KiwiLean.S0282.abs_sub_lt_of_mem_sphere
+#print axioms KiwiLean.S0282.sumBox_of_mem_sphere
+#print axioms KiwiLean.S0282.norm_sq_vec_eq_energy
+#print axioms KiwiLean.S0282.vec_injective
+#print axioms KiwiLean.S0282.constant_of_integer_sphere_threeAP

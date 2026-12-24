@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the fixed-parameter short-kernel construction, and the combined finite random-cell theorem; the lattice-sphere/sign estimate, asymptotic parameter assembly, and weighted pair-mass limit remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, and the large lattice-sphere construction; sign-symmetry bad-pair estimates, asymptotic parameter assembly, and the weighted pair-mass limit remain open.
 
 ## Checked statements
 
@@ -25,6 +25,8 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Pairs.lean` completes the finite random-cell argument. `sum_sameCellBadTotal` double-counts same-cell bad ordered pairs over all matrices and syndromes. Off-diagonal pair fibers use the exact nonzero-difference count, while `card_diagonalPairs_le` bounds the diagonal contribution by `N`. The resulting estimate is `sum_H Z(H) ≤ T(ηN²/Q+N)` when `|B| ≤ ηN²`. A finite Markov/union selector combines this with the quantitative short-kernel failure bound. Finally, `exists_large_syndrome_cell_of_random` assembles everything: for `4(t+1)(dq)^t < q^ℓ`, it produces a `NoShortKernel` matrix and a cell of size at least `N/(2Q)` whose same-cell bad count is at most `8(η+Q/N)` times the squared cell size. These are explicit finite hypotheses and conclusions; no probability measure or unproved random premise is hidden.
 
+`KiwiLean/S0282/Sphere.lean` constructs the finite input sphere. `boxVec` maps `Fin (2m+1)` digits to integers in `[-m,m]`; injectivity gives `card_box = (2m+1)^d`. `energy` is the sum of squared `natAbs` coordinates and is at most `dm²` on the box. Fiber decomposition and a strict sum contradiction prove `exists_large_sphere`: some `R < dm²+1` has `box.card ≤ (dm²+1) * |sphere m d R|`, with the real divided form in `exists_large_sphere_real`. The module also proves coordinate and `SumBox` bounds, `abs_sub_lt_of_mem_sphere` for the random theorem's `hbox`, `norm_sq_vec_eq_energy`, and `constant_of_integer_sphere_threeAP`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -33,8 +35,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, and `Pairs.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 53 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, and `Sphere.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 67 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The lattice-sphere construction, sign-symmetry variance estimate, asymptotic choice of parameters, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The finite random-matrix and weighted-selection argument is verified conditionally on an explicit finite set `E`, bad-pair set `B`, and numerical inequalities; the checked lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+The sign-symmetry variance/bad-pair estimate, asymptotic choice of parameters, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The large sphere and finite random-matrix/weighted-selection arguments are verified; the checked lemmas do not themselves construct the required integer sets `A` and `S`, prove their final cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
