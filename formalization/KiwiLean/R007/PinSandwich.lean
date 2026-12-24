@@ -31,11 +31,18 @@ theorem pin_factor (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2))
   rw [ENNReal.toReal_mul] at H
   exact H
 
+private theorem box_upper {x y z α β b : ℝ} (A : y ≤ b) (B : z ≤ b) (ha : 0 ≤ α) (hb : 0 ≤ β)
+    (H : x ≤ -b*(α+β)) : x+α*y+β*z ≤ 0 := by
+  nlinarith only [H,mul_le_mul_of_nonneg_left A ha,mul_le_mul_of_nonneg_left B hb]
+private theorem box_lower {x y z α β a : ℝ} (A : a ≤ y) (B : a ≤ z) (ha : 0 ≤ α) (hb : 0 ≤ β)
+    (H : x+α*y+β*z ≤ 0) : x ≤ -a*(α+β) := by
+  nlinarith only [H,mul_le_mul_of_nonneg_left A ha,mul_le_mul_of_nonneg_left B hb]
+
 theorem pin_box_sandwich (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     {T : ℝ} (hT : 0 ≤ T) (a b : ℝ) :
     pinMass P J T (-b) * P.real (whiteBox J T a b) ≤ P.real (freeGrid J T ∩ whiteBox J T a b) ∧
     P.real (freeGrid J T ∩ whiteBox J T a b) ≤ pinMass P J T (-a) * P.real (whiteBox J T a b) := by
-  rw [← pin_factor law,← pin_factor law]
+  rw [← pin_factor law T (-b) a b,← pin_factor law T (-a) a b]
   have S := split_countable J (T:=T) (grid T) (grid_mem hT)
   constructor
   · apply ENNReal.toReal_mono (measure_ne_top P _)
@@ -43,13 +50,13 @@ theorem pin_box_sandwich (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖�
     filter_upwards [S] with w eq
     rintro ⟨hw,box⟩
     refine ⟨fun i => ?_,box⟩
+    change J (load (grid T i)) w ≤ 0
     rw [eq i]
     have A : J beginNoise w ≤ b := (box false).2
     have B : J (endNoise T) w ≤ b := (box true).2
     have H := hw i
     change _ ≤ -b*(exp (-(grid T i)/2)+exp (-(T-grid T i)/2)) at H
-    nlinarith only [H,mul_le_mul_of_nonneg_left A (exp_pos (-(grid T i)/2)).le,
-      mul_le_mul_of_nonneg_left B (exp_pos (-(T-grid T i)/2)).le]
+    exact box_upper A B (exp_pos _).le (exp_pos _).le H
   · apply ENNReal.toReal_mono (measure_ne_top P _)
     apply measure_mono_ae
     filter_upwards [S] with w eq
@@ -58,10 +65,10 @@ theorem pin_box_sandwich (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖�
     have A : a ≤ J beginNoise w := (box false).1
     have B : a ≤ J (endNoise T) w := (box true).1
     have H := hw i
+    change J (load (grid T i)) w ≤ 0 at H
     rw [eq i] at H
     change _ ≤ -a*(exp (-(grid T i)/2)+exp (-(T-grid T i)/2))
-    nlinarith only [H,mul_le_mul_of_nonneg_left A (exp_pos (-(grid T i)/2)).le,
-      mul_le_mul_of_nonneg_left B (exp_pos (-(T-grid T i)/2)).le]
+    exact box_lower A B (exp_pos _).le (exp_pos _).le H
 
 #print axioms pin_factor
 #print axioms pin_box_sandwich
