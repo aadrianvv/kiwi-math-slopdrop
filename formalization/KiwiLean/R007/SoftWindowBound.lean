@@ -50,7 +50,7 @@ theorem finite_soft_polynomial {η : ℝ} (hη : 0<η) :
         dsimp [L];congr 1;ring
   · intro w hw i
     rw [if_pos (inside i)]
-    exact (hw i).trans (add_le_add_left (scalar i) _)
+    exact (hw i).trans ((by linarith only [scalar i] : k i+D*exp (-η*endDepth T (t i)) ≤ k i+e (zone i)))
 
 #print axioms finite_soft_polynomial
 end KiwiLean.R007.Gaussian

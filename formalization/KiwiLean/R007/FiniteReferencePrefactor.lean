@@ -1,5 +1,6 @@
 import KiwiLean.R007.PinRectangleLimit
 import KiwiLean.R007.PinRectangles
+import KiwiLean.R007.PinSandwich
 /-! Remove the independent padding from the stationary Gaussian moving
 average. The resulting limit is for the literal white-noise integral over
 [0,T], not the full-line field restricted to this interval or a logarithmic

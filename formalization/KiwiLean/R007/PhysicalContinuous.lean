@@ -23,8 +23,8 @@ theorem interior_increment (s t T : ℝ) :
   have A : covariance 0=1 := by simp [covariance]
   calc
     _ = 2-2*covariance (t-s) := by
-      rw [norm_sub_sq_real,←real_inner_self_eq_norm_sq,←real_inner_self_eq_norm_sq,
-        load_inner,load_inner,load_inner,sub_self,sub_self,A]
+      rw [norm_sub_sq_real,←real_inner_self_eq_norm_sq,←real_inner_self_eq_norm_sq]
+      simp only [load_inner,sub_self,A]
       ring
     _ ≤ _ := increment_control s t
 

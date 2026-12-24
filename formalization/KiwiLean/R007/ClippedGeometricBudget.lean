@@ -44,7 +44,7 @@ theorem clipped_exponential_budget {D η : ℝ} (hD : 0≤D) (hη : 0<η) (n : �
       _ ≤ (1+D)*exp (-log (1+D)) := mul_le_mul (by linarith) (exp_le_exp.mpr (neg_le_neg B)) (exp_pos _).le d.le
       _ = 1 := by rw [exp_neg,exp_log d,mul_inv_cancel₀ d.ne']
   exact (clipped_geometric_budget hD (exp_pos _).le (exp_lt_one_iff.mpr (neg_lt_zero.mpr hη)) k n hk).trans
-    (add_le_add_right C _)
+    (add_le_add_left C _)
 #print axioms clipped_geometric_tail
 #print axioms clipped_exponential_budget
 end KiwiLean.R007.Gaussian

@@ -1,7 +1,5 @@
-import KiwiLean.R007.PinStability
-/-! An actual pin box in the two independent exterior noises squeezes the
-finite-interval reference probability without ever evaluating a conditional
-density on a single pin. -/
+import KiwiLean.R007.PinBoxes
+/-! Factor an exterior box from every finite-interval test event. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
@@ -9,13 +7,6 @@ open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.I
 open scoped ENNReal
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
-def whiteBox (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T a b : ℝ) : Set Ω :=
-  {w | ∀ i : Bool, J (exterior T i) w ∈ Icc a b}
-def freeGrid (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T : ℝ) : Set Ω :=
-  {w | ∀ i : ℚ, J (load (grid T i)) w ≤ 0}
-def finiteGrid (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T d : ℝ) : Set Ω :=
-  {w | ∀ i : ℚ, J (interior T (grid T i)) w ≤ d*pinWall T (grid T i)}
-
 theorem pin_factor (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (T d a b : ℝ) : P.real (finiteGrid J T d ∩ whiteBox J T a b) =
       pinMass P J T d * P.real (whiteBox J T a b) := by

@@ -47,6 +47,7 @@ theorem gaussian_block_bridge {Ω ι κ T : Type} [MeasurableSpace Ω] [Countabl
   change P.real {w | ∀ i, Y i w ≤ k (-1) i} ^z * P.real {w | ∀ i, Y i w ≤ k δ i} ^(1-z) ≤
     P.real {w | ∀ i, Y i w ≤ (fun j => z*k (-1) j+(1-z)*k δ j) i} at pl
   rw [k0,m,m,m] at pl
+  change p^z * P.real (A ∩ B δ) ≤ P.real (A ∩ B (z*(-1)+(1-z)*δ))
   rcases (show 0 ≤ P.real (A ∩ B δ) from ENNReal.toReal_nonneg).eq_or_lt with h|h
   · rw [← h,mul_zero];exact ENNReal.toReal_nonneg
   have bound := (mul_le_mul_of_nonneg_right (rpow_le_rpow (mul_nonneg hp h.le) assoc hz)
@@ -69,7 +70,7 @@ theorem gaussian_block_price {Ω ι κ T : Type} [MeasurableSpace Ω] [Countable
   have den : 0 < 1+ε := by positivity
   have ha : 0 ≤ a := div_nonneg hε den.le
   have hd : 0 ≤ d := div_nonneg zero_le_one den.le
-  have hs : a+d=1 := by dsimp [a,d];field_simp
+  have hs : a+d=1 := by dsimp [a,d];field_simp;ring
   have he : a ≤ ε := (div_le_iff₀ den).mpr (by nlinarith only [sq_nonneg ε])
   have capped : a ≤ min ε 1 := le_min he ((div_le_iff₀ den).mpr (by linarith))
   have zero : a*(-1) + d*ε = 0 := by dsimp [a,d];field_simp;ring
