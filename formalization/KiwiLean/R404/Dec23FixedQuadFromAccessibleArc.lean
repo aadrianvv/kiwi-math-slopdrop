@@ -7,6 +7,7 @@ arc or either original endpoint. Its strip passage and margin estimates are
 those of ShortcutFixedQuad, applied between two interior parameter values. -/
 noncomputable section
 open Filter Function Metric Set Topology
+open scoped BoundedContinuousFunction
 namespace KiwiLean.R404
 private theorem eventually_uniform_slice_chart
     {X : Type*} [NormedAddCommGroup X] [ProperSpace X] {F : ℕ → ShortcutTime →ᵇ X}
