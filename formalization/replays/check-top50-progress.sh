@@ -72,6 +72,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{CutoffCoarse,CutoffCoarseGuard,CutoffCoarseApprox,CutoffCellFrame,CutoffCover})
       modules+=(KiwiLean.R404.{CutoffCellLaw,CutoffOccupied,CutoffCellSum})
       modules+=(KiwiLean.R404.{CutoffVoid,CutoffInversion,CutoffLaplace,CutoffLaplaceTests,CutoffLaplaceLimit})
+      modules+=(KiwiLean.R404.{MomentNet,MomentSupport})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -211,6 +212,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{AllAreaCap,PartitionPrice,CubicBallot,ExactWingTail,ExactWingEnergy})
       modules+=(KiwiLean.R007.{ForwardCuts,AverageBallot,RobustCount,GraphicalPower})
       modules+=(KiwiLean.R007.{CentralBuffer,CompactCarrier,BufferedSplice,CarrierBins,CarrierPrice,PairComparison,ComparisonPower})
+      modules+=(KiwiLean.R007.{SignWitness,CoordinateSpread})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})
@@ -227,6 +229,9 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{AxisRaw,AxisJet,AxisCompensation,AxisDerivation,AxisVariation,AxisCorrelation,AxisGenerator})
       modules+=(KiwiLean.S0005.{AxisPolar,AxisSecond,AxisSums})
       modules+=(KiwiLean.S0005.{AxisProcess,AxisTrace,AxisSlice,AxisStein,AxisGrowth})
+      modules+=(KiwiLean.S0005.{AxisRay,AxisVelocity,AxisPoles,AxisEquation,AxisHeat})
+      modules+=(KiwiLean.S0005.{AxisPaths,AxisObs,AxisScale,AxisIntegrable,AxisScaled,AxisTransition,AxisHeatPair,AxisCompensated})
+      modules+=(KiwiLean.S0005.{AxisBridge,Scalar,TraceEnds})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

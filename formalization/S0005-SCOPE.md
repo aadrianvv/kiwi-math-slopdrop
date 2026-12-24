@@ -4,7 +4,7 @@
 
 [Uniform](KiwiLean/S0005/Uniform.lean) proves the main recovery assertion of
 [the planar manuscript](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/PROOF.md)
-and recovers the compact trace. The same Borel decoder works on every Brownian
+and recovers the compact trace. [Scalar](KiwiLean/S0005/Scalar.lean) proves the general scalar companion. The same Borel decoder works on every Brownian
 probability space in a given universe.
 
 * `uniform_recovery` takes the probability measure of directions on the
@@ -14,6 +14,13 @@ probability space in a given universe.
 * `uniform_trace` takes the same input to the image of the entire closed
   time interval as a nonempty compact set with its Vietoris Borel structure.
   This refutes Conjecture 1.3 of Pemantle, Peres, Pitman and Yor (2001).
+* [Brownian.recover_scalar](KiwiLean/S0005/Scalar.lean) works in Euclidean
+  space of every dimension d ≥ 2 for an arbitrary unit vector e. With
+  x = ⟪W,e⟫/‖W‖, a Borel map takes the distribution of x under unit
+  time to the joint distribution of (‖W‖², x) almost surely. The
+  [Brownian hypotheses](KiwiLean/S0005/AxisProcess.lean) use the
+  standard Gaussian law scaled by the square root of the increment
+  duration.
 * [Brownian.recover_axis](KiwiLean/S0005/ScalarPlane.lean) takes just the
   occupation law of the real coordinate of the unit direction. It recovers
   the joint occupation law of (Re W, |Im W|). This is the coordinate version
@@ -22,8 +29,12 @@ probability space in a given universe.
 
 The row remains **partial**. The implication from full occupation to
 the terminal point, cited in the manuscript from the source’s cut-point
-argument, has not been formalized. The scalar statement for arbitrary
-dimension and direction also remains open in Lean. No claim concerns
+argument, remains open. [TraceEnds](KiwiLean/S0005/TraceEnds.lean)
+proves that paths with simple cuts and arbitrarily small terminal pieces
+separated by cuts agree on the endpoint if their traces and starting
+points agree. The Brownian cut-point inputs of
+[§5 of the original paper](https://arxiv.org/pdf/math/0404097#page=16)
+are still needed. No claim concerns
 chronological order.
 
 ## Hypotheses
@@ -61,6 +72,15 @@ Fourier coefficients supply the modes at p = 0.
    sums of conjugate frequencies. The extra terms escape to high frequencies
    and vanish after normalization. [FoldDecoder](KiwiLean/S0005/FoldDecoder.lean)
    recovers the reflection-symmetric law and projects it to (x, |y|).
+5. In arbitrary dimension, [AxisHeat](KiwiLean/S0005/AxisHeat.lean)
+   computes the Gaussian heat identity for radial powers multiplied by
+   exp(ikx). [AxisCompensated](KiwiLean/S0005/AxisCompensated.lean)
+   gives the moment equations. [AxisRecovery](KiwiLean/S0005/AxisRecovery.lean)
+   extracts levels weighted by 1−x² from products of large frequencies.
+   [AxisUnweight](KiwiLean/S0005/AxisUnweight.lean) uses regularized
+   division, justified because the direction spends zero time at either
+   pole. [AxisReadout](KiwiLean/S0005/AxisReadout.lean) recovers the
+   joint law from the resulting mixed moments.
 
 ## Replay
 

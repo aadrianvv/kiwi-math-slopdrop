@@ -297,6 +297,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [CutoffInversion](../../KiwiLean/R404/CutoffInversion.lean) rewrites each pattern in terms of empty-cell probabilities. [CutoffLaplaceLimit](../../KiwiLean/R404/CutoffLaplaceLimit.lean) and [the joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now require only comparisons of critical masked crossings weighted by a Laplace transform of one normalized count of important sites. Proving those comparisons remains open.
 * **25.** [AxisTrace](../../KiwiLean/S0005/AxisTrace.lean) evaluates the Laplacian in all dimensions. [AxisStein](../../KiwiLean/S0005/AxisStein.lean) proves the coordinate integration-by-parts identity using a transverse normal coordinate to avoid the singular point.
 
+### Scalar recovery in every dimension
+
+* **25.** [Scalar](../../KiwiLean/S0005/Scalar.lean) proves recovery of the joint occupation of squared radius and the scalar direction from that angular coordinate alone for every unit vector and every d ≥ 2. [AxisEquation](../../KiwiLean/S0005/AxisEquation.lean) supplies the heat identity, [AxisPoles](../../KiwiLean/S0005/AxisPoles.lean) excludes atoms at the poles, and [AxisCompensated](../../KiwiLean/S0005/AxisCompensated.lean) derives the moment recurrences. The [terminal-point claim](../../S0005-SCOPE.md) remains open.
+* **7.** [MomentNet](../../KiwiLean/R404/MomentNet.lean) constructs separated sets in a prescribed order. [MomentSupport](../../KiwiLean/R404/MomentSupport.lean) proves disjointness of the annuli used in the moment bound.
+* **12.** [SignWitness](../../KiwiLean/R007/SignWitness.lean) bounds the probability of an unfavorable sign sum from below. [CoordinateSpread](../../KiwiLean/R007/CoordinateSpread.lean) bounds the fraction of partitions with small contrast or short Durfee side.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
