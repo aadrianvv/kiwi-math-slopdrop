@@ -169,3 +169,7 @@ import KiwiLean.S0696.Density
 #print axioms KiwiLean.S0696.s0696_density_core
 #print axioms KiwiLean.S0696.s0696_density_exp_bound
 #print axioms KiwiLean.S0696.s0696_density_exp_bound_counts
+#print axioms KiwiLean.S0696.s0696_log_le_half
+#print axioms KiwiLean.S0696.s0696_parameter_log_bound
+#print axioms KiwiLean.S0696.s0696_one_lt_log_count
+#print axioms KiwiLean.S0696.s0696_density_ranked_exp_bound_counts

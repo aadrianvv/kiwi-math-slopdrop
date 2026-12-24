@@ -14,7 +14,8 @@ lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Pi \
   Mathlib.Combinatorics.SimpleGraph.DegreeSum \
   Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Basic.Real.Basic \
-  Mathlib.Analysis.SpecialFunctions.Stirling
+  Mathlib.Analysis.SpecialFunctions.Stirling \
+  Mathlib.Analysis.Complex.ExponentialBounds
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
