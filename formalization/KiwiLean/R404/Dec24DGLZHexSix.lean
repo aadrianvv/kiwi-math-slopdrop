@@ -62,6 +62,6 @@ theorem six_in_published_hex {D:ℝ→Set Site}{C a:ℝ}(domains:DiskDomains D C
     intro bad
     nlinarith only [(le_div_iff₀ rp).mp outer,oMargin,oOut B bad]
   have internal:Walk (V i) x y:=path.mono inter_subset_left
-  exact clip_hex sub edges (((Walk.refl ha).tail ax internal.1).trans internal |>.tail yb hb) aI bO
+  exact clip_hex sub edges (((Walk.refl ha).tail ax internal.1).trans (internal.tail yb hb)) aI bO
 #print axioms six_in_published_hex
 end KiwiLean.R404.Triangular.OrdinaryArms
