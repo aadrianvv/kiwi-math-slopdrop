@@ -1,49 +1,13 @@
 import KiwiLean.R007.PinIdentification
 import KiwiLean.R007.PinBoxes
-/-! Express both actual endpoint boxes as countable Gaussian orthant tests.
-The pins read signed combinations of the two state coordinates; they are
-not the position values of the endpoint states. -/
+import KiwiLean.R007.PinReadouts
+import KiwiLean.R007.PinBorelBoxes
+/-! Equality of the actual killed endpoint rectangle and its exterior white-noise interpretation. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
 open scoped ENNReal
-def leftRead (z : State) : ℝ := ((z 0)-(z 1))/2
-def rightRead (z : State) : ℝ := ((z 0)+(z 1))/2
-private theorem lpin_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
-    (J : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (t : ℝ) :
-    ⇑(J (leftPin t)) =ᵐ[P] fun w => leftRead (state J hidden t w) := by
-  let A := J ((hidden 0).load t)
-  let B := J ((hidden 1).load t)
-  rw [leftPin,map_smul,map_sub]
-  filter_upwards [Lp.coeFn_smul (1/2:ℝ) (A-B), Lp.coeFn_sub A B] with w H K
-  change ((1/2:ℝ) • (A-B)) w = (A w-B w)/2
-  rw [H]
-  change 1/2 * (A-B) w = _
-  rw [K]
-  change 1/2 * (A w - B w) = (A w - B w)/2
-  ring
-private theorem rpin_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
-    (J : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (t : ℝ) :
-    ⇑(J (rightPin t)) =ᵐ[P] fun w => rightRead (state J hidden t w) := by
-  let A := J ((hidden 0).load t)
-  let B := J ((hidden 1).load t)
-  rw [rightPin,map_smul,map_add]
-  filter_upwards [Lp.coeFn_smul (1/2:ℝ) (A+B), Lp.coeFn_add A B] with w H K
-  change ((1/2:ℝ) • (A+B)) w = (A w+B w)/2
-  rw [H]
-  change 1/2 * (A+B) w = _
-  rw [K]
-  change 1/2 * (A w + B w) = (A w + B w)/2
-  ring
-
-private def boxTests (a b : ℝ) : Set ((ℚ ⊕ Bool) → ℝ) :=
-  {y | ∀ q : ℚ, y (.inl q) ≤ 0} ∩ {y | ∀ e : Bool, y (.inr e) ∈ Icc a b}
-private theorem measurable_boxTests (a b : ℝ) : MeasurableSet (boxTests a b) := by
-  apply MeasurableSet.inter
-  · simp only [ofPred_forall];exact MeasurableSet.iInter fun q => measurableSet_le (measurable_pi_apply _) measurable_const
-  · simp only [ofPred_forall];exact MeasurableSet.iInter fun e => (measurable_pi_apply _) measurableSet_Icc
-
 theorem equal_rectangle {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} {P' : Measure Ω'}
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)} {J' : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P')}
