@@ -2,23 +2,28 @@
 
 ## Checked exponents
 
-[DominanceExponent](KiwiLean/R007/DominanceExponent.lean) proves
-`KiwiLean.R007.dominance_exponent` with no hypotheses. Write p(n) for
+[Exponents](KiwiLean/R007/Exponents.lean) proves
+`KiwiLean.R007.exponents` with no hypotheses. Write p(n) for
 the probability that a uniformly chosen partition of n is graphical,
 and q(n) for the probability of dominance against its conjugate. For two
 independent uniform partitions of n, let u(n) be the probability of
 dominance in a specified direction and r(n) the probability of
 comparability.
 
-* −log p(2n) / log(2n) tends to θ/2.
+* −log p(2n) / log n tends to θ/2.
 * −log q(n) / log n tends to θ/2.
 * −log u(n) / log n and −log r(n) / log n both tend to θ.
 
-Here 0 < θ ≤ 1/2. [StationaryUpper](KiwiLean/R007/StationaryUpper.lean)
-specifies θ by survival of the stationary Gaussian process with covariance
-(1 + |t|/2) exp(−|t|/2), using a dense rational grid. For the Gaussian
-survival probability the theorem also gives a finite positive limiting
-prefactor D after rescaling by exp(θt).
+Here 0 < θ ≤ 1/2. [CuspPath](KiwiLean/R007/CuspPath.lean) constructs
+a continuous centered Gaussian process with covariance
+(1 + |t|/2) exp(−|t|/2). Write S(T) for its probability of remaining
+nonnegative throughout [0,T]. [CuspPersistence](KiwiLean/R007/CuspPersistence.lean)
+identifies θ as the infimum of −log S(T) / T over T > 0 and proves
+that exp(θT) S(T) has a finite positive limit D. These claims hold
+for every continuous centered Gaussian process with that covariance.
+[Exponents](KiwiLean/R007/Exponents.lean) also converts the log(2n)
+normalization in [DominanceExponent](KiwiLean/R007/DominanceExponent.lean)
+to log n.
 
 The graphical and comparability conclusions give the rates in the
 [exponent theorem](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md).

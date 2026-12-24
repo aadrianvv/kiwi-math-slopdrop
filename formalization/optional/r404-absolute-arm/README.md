@@ -35,6 +35,12 @@ by [CountTests](../../KiwiLean/R404/AmplitudeCounted.lean). Outside the
 short conditioning annuli the measured events count components
 spanning pairs of rims and test crossings with prescribed colors.
 
+`ranked_from_ring_tests` replaces the short conditioning events with
+ordinary alternating arms across annuli. It needs stability of
+[the ring experiment](../../KiwiLean/R404/AmplitudeRings.lean)
+and [RingTests](../../KiwiLean/R404/AmplitudeAnnularTests.lean) at
+arbitrarily small positive cutoffs. Both comparisons remain open.
+
 The previous routes are retained. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.

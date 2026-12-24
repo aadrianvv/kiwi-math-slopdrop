@@ -1,5 +1,4 @@
 import KiwiLean.P4b.BlockGrid
-import Mathlib.MeasureTheory.Measure.Continuity
 /-! Countable, possibly overlapping Gaussian test blocks with arbitrary thresholds.
 No regularity of either barrier, or independence of the two test sets, is needed. -/
 set_option autoImplicit false

@@ -1,8 +1,10 @@
 # Top 50 Lean work on work-research
 
-The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. P25a, P25b, P26a, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
+The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. S0005, P25a, P25b, P26a, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
 
 ## Completed ranked theorems
+
+**25 · S0005** — [Planar Brownian recovery](../../S0005-SCOPE.md). Angular occupation determines the planar occupation measure, compact trace, endpoint and terminal direction almost surely. The [scalar theorem](../../KiwiLean/S0005/Scalar.lean) also covers all dimensions at least two.
 
 **28 · P25a** — [Monadic NIP and exponential orbit growth](../../P25a-SCOPE.md). [OrbitGap](../../KiwiLean/P25a/OrbitGap.lean) proves both implications and the quantitative lower bound. The milestones below are chronological and record which hypotheses remained at each stage.
 
@@ -387,6 +389,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **12.** [DominanceExponent](../../KiwiLean/R007/DominanceExponent.lean) gives all four logarithmic limits. Graphical partitions at even sizes and conjugate dominance have exponent θ/2. Both comparisons of independent partitions have exponent θ. The [scope](../../R007-SCOPE.md) distinguishes these limits from the two leading constants.
 * **34.** [PolytopeSocle](../../KiwiLean/R420/PolytopeSocle.lean) proves duality in every dimension. [FigureSlice](../../KiwiLean/R420/FigureSlice.lean) constructs the quotient to a normalized vertex figure. [OddSign](../../KiwiLean/R420/OddSign.lean) reduces reconstruction to a single Hodge–Riemann sign condition on odd-dimensional vertex figures. This sign condition remains open.
 * **7.** [AmplitudeCounted](../../KiwiLean/R404/AmplitudeCounted.lean) reduces convergence to square switches and simultaneous comparisons using component counts. [DiskCorner](../../KiwiLean/R404/DiskCorner.lean) bounds the four corner errors for the short annuli. The [optional adapter](../../optional/r404-absolute-arm/README.md) records the current conditional joint theorem.
+
+### Continuous persistence, critical annuli and signatures
+
+* **7.** [AmplitudeAnnularTests](../../KiwiLean/R404/AmplitudeAnnularTests.lean) reduces the near-critical limit to two comparisons using ordinary alternating annuli. Both comparisons remain open. [CorridorSix](../../KiwiLean/R404/CorridorSix.lean) shows that close passages by two distinct spanning components force four open arms and two closed arms.
+* **12.** [Exponents](../../KiwiLean/R007/Exponents.lean) proves all four partition rates with θ given by the infimum of the continuous Gaussian survival cost per unit time. It also proves existence of the Gaussian process and its positive survival prefactor. The partition prefactors remain open.
+* **34 · P26b.** [MiddleSignature](../../KiwiLean/R420/MiddleSignature.lean) derives the even middle sign from lower signs and Lefschetz. [InertiaHR](../../KiwiLean/R420/InertiaHR.lean) relates the primitive sign to the indices of successive signed forms. [Circuit](../../KiwiLean/R420/Circuit.lean) bounds the dimension of classes supported on a circuit. The odd sign for natural reconstruction remains open.
 
 ## Initial snapshot replay
 

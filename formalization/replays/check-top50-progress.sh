@@ -87,6 +87,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{AmplitudeDescent,AmplitudeWindow,AmplitudeBase,AmplitudeCycle,AmplitudeCore,AmplitudeProbe,AmplitudeApprox,AmplitudeLimit})
       modules+=(KiwiLean.R404.{FillSolid,FillPaint,FillAnnuli,FillCoatGuard,FillPaintCost,FillPaintLimit,AmplitudeSquare,AmplitudePainted})
       modules+=(KiwiLean.R404.{FillComponents,FillCount,FillCountCost,AmplitudeCounted,DiskWires,DiskOrder,DiskSpokes,DiskPolar,DiskRadial,DiskAttach,DiskCorner})
+      modules+=(KiwiLean.R404.{DiskPrice,DiskCompare,AmplitudeRings,AmplitudeAnnularTests,CorridorCut,CorridorSix})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -105,6 +106,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R420.{Invariant,MakeChart,Barycenter,BalancePoint,GivenDetection,Given,Shell,ShellSpan,ShellDual,ShellEval})
       modules+=(KiwiLean.R420.{FacetRows,FacetPivot,PolytopeSocle,Duality,VertexFigure,FigureFace,FigureFrame,FigureSubstitution,PositiveTrace,LocalToGlobal,FigureKernel,FigureSlice})
       modules+=(KiwiLean.R420.{FigureInduction,ShellBasis,Quadrature,SignatureBound,OddSign,ParityCount})
+      modules+=(KiwiLean.R420.{PrimitiveSignature,MiddleSignature,Circuit,InertiaOpen,Inertia,InertiaPull,InertiaOrthogonal,InertiaHR})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -253,6 +255,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{TwinTransfer,TwinSlope,TwinExceptions,TwinCosts,TwinLimits,TwinRate})
       modules+=(KiwiLean.R007.{MiddlePath,MiddleMean,MiddleDrift,MiddleLaw,MiddleEffect,MiddleBias,MiddleCost,MiddleJoin,MiddleSeries,MiddleReserve,MiddleFinish,MiddleGeometry})
       modules+=(KiwiLean.R007.{MiddleClip,MiddleOrder,MiddleAccess,MiddleProduct,MiddleScale,MiddlePrice,DominanceExponent})
+      modules+=(KiwiLean.R007.{CountableAssociation,PersistenceInf,CuspPath,CuspPersistence,Exponents})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})

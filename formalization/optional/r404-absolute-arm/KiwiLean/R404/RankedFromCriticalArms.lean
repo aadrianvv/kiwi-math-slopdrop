@@ -15,6 +15,7 @@ import KiwiLean.R404.FillLimit
 import KiwiLean.R404.AmplitudeLimit
 import KiwiLean.R404.AmplitudePainted
 import KiwiLean.R404.AmplitudeCounted
+import KiwiLean.R404.AmplitudeAnnularTests
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -218,6 +219,17 @@ theorem ranked_from_component_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/
     KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
   exact ranked_from_one_limit hv
 
+open PivotalAngle.Amplitude in
+/-- Both comparisons now use ordinary alternating annular paths for
+conditioning. No limit of microscopic arm probabilities is assumed. -/
+theorem ranked_from_ring_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/10000)
+    (angular : Stable (ringExperiment ρ))
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.Moment.RingTests e) :
+    JointConclusion := by
+  obtain ⟨v,hv⟩ := Cutoff.Moment.snapshot_of_ring_tests
+    KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -253,6 +265,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_angular_tests
 #print axioms ranked_from_square_tests
 #print axioms ranked_from_component_tests
+#print axioms ranked_from_ring_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

@@ -120,6 +120,19 @@ full rank. [SignatureBound](KiwiLean/R420/SignatureBound.lean) bounds
 the dimension of nonpositive subspaces of the signed pairing in even
 middle degree.
 
+[MiddleSignature](KiwiLean/R420/MiddleSignature.lean) derives the
+even middle sign from the lower-degree signs and the Lefschetz
+property using the facet count. [Inertia](KiwiLean/R420/Inertia.lean)
+proves that the positive and negative indices of a continuous family
+of symmetric forms are constant on a connected set of fixed rank.
+[Circuit](KiwiLean/R420/Circuit.lean) shows that the classes in a
+fixed degree annihilated by all vertices outside a circuit span at
+most one dimension, and vanish when the circuit contains a small
+enough nonface. [InertiaHR](KiwiLean/R420/InertiaHR.lean) characterizes the remaining
+sign by equality of the negative index in one degree and the positive
+index in the previous degree, assuming the two Lefschetz maps are
+injective. The odd-dimensional sign remains open.
+
 ## Replay
 
 From the repository root with the pinned toolchain, run
