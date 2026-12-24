@@ -3,6 +3,7 @@ import KiwiLean.S0282.Embedding
 import KiwiLean.S0282.Syndrome
 import KiwiLean.S0282.Progressions
 import KiwiLean.S0282.Selection
+import KiwiLean.S0282.Random
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -29,3 +30,7 @@ import KiwiLean.S0282.Selection
 #print axioms KiwiLean.S0282.sum_cell_card
 #print axioms KiwiLean.S0282.div_card_le_sum_cell_card_sq
 #print axioms KiwiLean.S0282.exists_large_syndrome_cell
+#print axioms KiwiLean.S0282.syndromeHom_surjective
+#print axioms KiwiLean.S0282.card_syndrome_ker_mul
+#print axioms KiwiLean.S0282.card_filter_syndrome_eq_zero_mul
+#print axioms KiwiLean.S0282.exists_syndrome_ne_zero_of_card_lt
