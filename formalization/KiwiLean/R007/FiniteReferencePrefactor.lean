@@ -10,13 +10,13 @@ namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
 open scoped ENNReal Topology
 
-theorem finite_reference_prefactor {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+theorem finite_reference_prefactor_at {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
-    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P) :
-    ∃ θ C : ℝ, 0 ≤ θ ∧ 0 < C ∧ Tendsto (fun t => exp (θ*t) *
+    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P) {θ : ℝ}
+    (R : ∀ l r : ℝ, l < r → ∃ c : ℝ, 0 < c ∧
+      Tendsto (fun t => exp (θ*t) * P.real (freeGrid J t ∩ whiteBox J t l r) / independentPinMass l r) atTop (𝓝 c)) :
+    ∃ C : ℝ, 0 < C ∧ Tendsto (fun t => exp (θ*t) *
       P.real {w | ∀ q : ℚ, J (interior t (grid t q)) w ≤ 0}) atTop (𝓝 C) := by
-  obtain ⟨Ω',m,P',hP',J',L'⟩ := exists_family KiwiLean.P4a.Driving
-  obtain ⟨θ,hθ,R⟩ := white_rectangle_prefactor law L'
   let a := fun t => exp (θ*t)
   let B := fun l r t => a t * P.real (freeGrid J t ∩ whiteBox J t l r) / independentPinMass l r
   have P₁ (t x y u : ℝ) (hu : 0 ≤ u) (hu' : u ≤ 1) :
@@ -35,8 +35,18 @@ theorem finite_reference_prefactor {Ω : Type} [MeasurableSpace Ω] {P : Measure
     · simpa only [a,mul_assoc] using ub
   obtain ⟨C,hC,H⟩ := rectangle_prefactor_transfer (a:=a) (F:=pinMass P J) (B:=B) (fun _ => exp_pos _)
     (pinMass_mono J) P₁ sa R
-  refine ⟨θ,C,hθ,hC,?_⟩
+  refine ⟨C,hC,?_⟩
   simpa only [a,pinMass,zero_mul] using H
+
+theorem finite_reference_prefactor {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
+    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P) :
+    ∃ θ C : ℝ, 0 ≤ θ ∧ 0 < C ∧ Tendsto (fun t => exp (θ*t) *
+      P.real {w | ∀ q : ℚ, J (interior t (grid t q)) w ≤ 0}) atTop (𝓝 C) := by
+  obtain ⟨Ω',m,P',hP',J',L'⟩ := exists_family KiwiLean.P4a.Driving
+  obtain ⟨θ,hθ,R⟩ := white_rectangle_prefactor law L'
+  obtain ⟨C,hC,lim⟩ := finite_reference_prefactor_at law R
+  exact ⟨θ,C,hθ,hC,lim⟩
 
 theorem finite_reference_continuous_prefactor {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}

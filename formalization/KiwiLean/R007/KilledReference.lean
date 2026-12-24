@@ -67,8 +67,8 @@ theorem hidden_killed (s : ℝ) {t : ℝ} (ht : 0 < t) :
   change EquivalentL2 _ ((P.restrict (survive X)).map z)
   refine killed_shift Xm zm (real_endpoint_likelihood law s ht) reg hb (grid_mem ht.le)
     (grid_zero ht.le) hj rm ?_ ?_ ?_ ?_ ?_
-  · simpa only [X,z,Z,grid_zero ht.le,add_zero,readout,state]
-  · simpa only [X,z,Z,hj,readout,state]
+  · exact Eventually.of_forall fun w => by simp [X,z,Z,grid_zero ht.le,readout,state]
+  · exact Eventually.of_forall fun w => by simp [X,z,Z,hj,readout,state]
   · simpa only [X,grid_zero ht.le,add_zero] using hidden_output_nonzero law s
   · simpa only [X,hj] using hidden_output_nonzero law (s+t)
   intro m

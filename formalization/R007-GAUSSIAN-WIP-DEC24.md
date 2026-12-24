@@ -12,3 +12,7 @@ The positive leading constant, not just its exponential rate, for the zero-wall 
 4. The purely scalar `PinRectangleLimit` then yields `FiniteReferencePrefactor`.
 
 Pinning is never conditioning on a point. Fixed rectangles have positive probability; log-concavity controls their discrepancy as they shrink **after** taking time to infinity. To promote any stage, replay its complete dependency cone using the repository toolchain (Lean 4.35.0), fail on warnings or `sorry`, inspect endpoint axioms, and add exact source/object receipts. No changes to main, the canonical scope sheet, or verification badges in this checkpoint.
+
+## Additional source-stage controls
+
+`ReferenceRatio` now matches the two leading constants with the same exponent and identifies their strictly positive ratio. `SurvivalGram` and `ReferenceRatePositive` supply an independent route to strict positivity of that common rate: sparse unit-variance observations have aggregate L² norm at most √(2N), while persistence with fixed positive mass forces a negative conditional bias on every observation. `SoftEndpointPrice`, `SoftBlockBand` and `SoftBlockOperator` develop actual above-square endpoint integrability and a uniform Hölder price for perturbing arbitrary barriers on one unit block. These source-stage arguments do not certify soft-barrier prefactors or their products, independent endpoint statistics, or the ranked partition theorem. No green badge is asserted. See the strict checkpoint branch for individually replayed sources.
