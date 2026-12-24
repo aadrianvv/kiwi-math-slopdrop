@@ -41,8 +41,8 @@ theorem joint_vs_own_product (J : Measure (X×Y)) (U : Measure X) (V : Measure Y
     allEventLe ((J.map Prod.fst).prod (J.map Prod.snd)) J (e+e+e) := by
   let L:=J.map Prod.fst
   let R:=J.map Prod.snd
-  haveI : IsProbabilityMeasure L := Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
-  haveI : IsProbabilityMeasure R := Measure.isProbabilityMeasure_map measurable_snd.aemeasurable
+  haveI : IsProbabilityMeasure L := (Measure.isProbabilityMeasure_map_iff measurable_fst.aemeasurable).2 inferInstance
+  haveI : IsProbabilityMeasure R := (Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance
   have lx (s : Set X) (m : MeasurableSet s) : L s=J (s×ˢ(univ:Set Y)) := by
     rw [show L=J.map Prod.fst from rfl, Measure.map_apply measurable_fst m,Set.prod_univ]
   have rx (s : Set Y) (m : MeasurableSet s) : R s=J ((univ:Set X)×ˢs) := by

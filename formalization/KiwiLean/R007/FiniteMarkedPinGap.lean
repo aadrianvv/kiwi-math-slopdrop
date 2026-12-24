@@ -14,6 +14,7 @@ variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
 
 def interiorPath (J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T : ℝ) (w : Ω) (s : ℝ) := J (interior T s) w
 
+omit [IsProbabilityMeasure P] in
 theorem marked_pin_factor
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     {F : Set (ℝ → ℝ)} (hF : MeasurableSet F) (T d a b : ℝ) :

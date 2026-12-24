@@ -28,8 +28,8 @@ theorem stationary_raw_cap_prefactors {Ω L R : Type} [MeasurableSpace Ω] {P : 
   let κ := P.map V
   have mx : Measurable X := Measurable.of_eval (fun _ => eval_meas J _)
   have mv : Measurable V := Measurable.of_eval (fun _ => eval_meas J _)
-  let : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map mx.aemeasurable
-  let : IsProbabilityMeasure κ := Measure.isProbabilityMeasure_map mv.aemeasurable
+  let : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff mx.aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure κ := (Measure.isProbabilityMeasure_map_iff mv.aemeasurable).2 inferInstance
   obtain ⟨θ,left,right,hθ,lim⟩ := white_endpoint_prefactors law
   refine ⟨θ,(fun H => left (privateCap μ H)),(fun K => right (privateCap κ K)),hθ,?_⟩
   intro H K

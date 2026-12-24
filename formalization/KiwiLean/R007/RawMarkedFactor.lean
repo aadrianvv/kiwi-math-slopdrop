@@ -30,8 +30,8 @@ theorem raw_marked_factor {Ω I L R B C : Type} [MeasurableSpace Ω] [Measurable
   let ν := P.map M
   let μ := P.map X
   let κ := P.map Y
-  let : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map mx.aemeasurable
-  let : IsProbabilityMeasure κ := Measure.isProbabilityMeasure_map my.aemeasurable
+  let : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff mx.aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure κ := (Measure.isProbabilityMeasure_map_iff my.aemeasurable).2 inferInstance
   let φ := fun z : ((I⊕Bool)→ℝ)×((L→ℝ)×(R→ℝ)) => W z.1 * (H (l z.1,z.2.1)*K (r z.1,z.2.2))
   have mφ : Measurable φ := (mW.comp measurable_fst).mul
     ((mH.comp ((ml.comp measurable_fst).prodMk (measurable_fst.comp measurable_snd))).mul

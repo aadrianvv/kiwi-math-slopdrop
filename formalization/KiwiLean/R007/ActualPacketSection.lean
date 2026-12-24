@@ -26,8 +26,8 @@ theorem actual_packet_section {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsP
   let μ:=P.map L;let ν:=P.map R
   have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
   have mr:Measurable R:=Measurable.of_eval (fun _=>eval_meas J _)
-  letI : IsProbabilityMeasure μ:=Measure.isProbabilityMeasure_map ml.aemeasurable
-  letI : IsProbabilityMeasure ν:=Measure.isProbabilityMeasure_map mr.aemeasurable
+  letI : IsProbabilityMeasure μ:=(Measure.isProbabilityMeasure_map_iff ml.aemeasurable).2 inferInstance
+  letI : IsProbabilityMeasure ν:=(Measure.isProbabilityMeasure_map_iff mr.aemeasurable).2 inferInstance
   let s:=clampedBase T a
   obtain ⟨hs,hs'⟩:=clamped_good hT a
   have cA:=clamped_cover (show a∈Icc 0 T from ⟨ha,ab.trans hb⟩) (show a∈Icc a (a+1) from ⟨le_rfl,by linarith⟩)

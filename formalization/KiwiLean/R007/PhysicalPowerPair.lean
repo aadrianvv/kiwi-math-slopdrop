@@ -1,4 +1,5 @@
 import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 /-! Monitor all physical x in [1,N], then take one independent product.
@@ -6,7 +7,7 @@ Both assertions are independent of any Gaussian spectral theorem. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
-open Set ProbabilityTheory MeasureTheory Filter Real
+open Set MeasureTheory Filter Real
 open scoped ENNReal Topology
 theorem physical_power_pair {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsProbabilityMeasure P]
     (U:ℝ→ℝ→Ω→ℝ) {θ C:ℝ}

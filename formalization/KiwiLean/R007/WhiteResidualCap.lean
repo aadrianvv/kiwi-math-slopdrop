@@ -15,7 +15,9 @@ theorem residual_flux_zero (u p : Driving) (hp : ⟪p,p⟫ ≠ 0) : ⟪fluxResid
 
 theorem past_future_disjoint (c : ℝ) : ⟪pastFlux c,endNoise c⟫=0 := by
   apply localLoad_orthogonal
-  exact Set.disjoint_left.mpr fun _ x y => y.not_ge x
+  apply Set.disjoint_left.mpr
+  intro x hx hy
+  exact (not_lt.mpr (show x ≤ c from hx)) (show c < x from hy)
 
 theorem position_cut (c : ℝ) : load c=pastFlux c+endNoise c := by
   apply Lp.ext

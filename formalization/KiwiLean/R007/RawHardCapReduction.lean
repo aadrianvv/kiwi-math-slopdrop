@@ -51,10 +51,10 @@ theorem raw_hard_cap_reduction {Ω L R : Type} [MeasurableSpace Ω] {P : Measure
     rw [hq]
   have E := raw_marked_factor law ht (grid T) (grid_mem ht) u v hu hv W traceLeft (traceRight q) H.val K.val
     mw traceLeft_meas (traceRight_meas q) H.property.1 K.property.1
-  let : IsProbabilityMeasure (P.map X) := Measure.isProbabilityMeasure_map
-    (Measurable.of_eval (fun i => eval_meas J _)).aemeasurable
-  let : IsProbabilityMeasure (P.map Y) := Measure.isProbabilityMeasure_map
-    (Measurable.of_eval (fun i => eval_meas J _)).aemeasurable
+  let : IsProbabilityMeasure (P.map X) := (Measure.isProbabilityMeasure_map_iff
+    (Measurable.of_eval (fun i => eval_meas J _)).aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure (P.map Y) := (Measure.isProbabilityMeasure_map_iff
+    (Measurable.of_eval (fun i => eval_meas J _)).aemeasurable).2 inferInstance
   let phi := fun m : SheetTrace => W m*((∫⁻ x,H.val (traceLeft m,x) ∂P.map X)*
     (∫⁻ y,K.val (traceRight q m,y) ∂P.map Y))
   have mphi : Measurable phi := mw.mul ((H.property.1.lintegral_prod_right'.comp traceLeft_meas).mul
