@@ -14,12 +14,16 @@ theorem accessible_chart_from_schoenflies : AccessibleArcCharts Plane:=by
   intro f fi x y ox oy sx sy
   obtain ⟨r⟩:=planeReturn f fi ox oy sx sy
   let T:=schoenfliesCartesianChart (0:Plane)
-  let m:=T.symm.toContinuousMap.comp baseline
-  let a:=T.symm.toContinuousMap.comp arch
-  have mi:Injective m:=T.symm.injective.comp (fun _ _ he=>Subtype.ext (congrArg Prod.fst he))
-  let mr:ReturnArc m:={arc:=a, injective:=T.symm.injective.comp modelReturn.injective,
-    left:=congrArg T.symm modelReturn.left,right:=congrArg T.symm modelReturn.right,
-    separate:=fun s t e=>modelReturn.separate s t (T.symm.injective e)}
+  let Tmap : C(ℝ × ℝ, Plane) := ⟨T.symm,T.symm.continuous⟩
+  let m := Tmap.comp baseline
+  let a := Tmap.comp arch
+  have mi : Injective m := T.symm.injective.comp (fun _ _ he => Subtype.ext (congrArg Prod.fst he))
+  let mr : ReturnArc m :=
+    { arc := a
+      injective := T.symm.injective.comp modelReturn.injective
+      left := congrArg T.symm modelReturn.left
+      right := congrArg T.symm modelReturn.right
+      separate := fun s t e => modelReturn.separate s t (T.symm.injective e) }
   have cmp (v:unitInterval ⊕ unitInterval):doubleArc m a v=T.symm (doubleArc baseline arch v):=by
     cases v <;>rfl
   obtain ⟨p,hp⟩:=boundary_match f fi r
@@ -30,7 +34,7 @@ theorem accessible_chart_from_schoenflies : AccessibleArcCharts Plane:=by
   refine ⟨H.trans T,?_⟩
   intro s
   let z:Set.range (doubleArc f r.arc):=⟨f s,mem_range_self (Sum.inl s)⟩
-  have pz:p z=⟨baseline s,mem_range_self (Sum.inl s)⟩:=Subtype.ext (hp s)
+  have pz : p z = ⟨doubleArc baseline arch (Sum.inl s),mem_range_self (Sum.inl s)⟩ := Subtype.ext (hp s)
   change T (H (f s))=(s.val,0)
   rw [show H (f s)=(q (p z)).val from EH z,pz,hq (Sum.inl s),cmp,T.apply_symm_apply]
   rfl

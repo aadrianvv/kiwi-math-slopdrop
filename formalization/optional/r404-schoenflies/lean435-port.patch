@@ -109,6 +109,24 @@
          exact ⟨x, y, (Graph.traceGraph_isLink D).2
            ⟨heD, hxy, heD harc.left_mem, heD harc.right_mem⟩⟩, hze⟩
  
+@@ -246,7 +246,7 @@
+       h.vertex_mem hlb.right_mem (hcase hlb hbnb hbC)
+     let K := Graph.traceGraph G drawing (inside C)
+     have hKle : K ≤ G := Graph.traceGraph_le _
+-    letI : K.Finite := Graph.Finite.of_le hKle
++    let : K.Finite := Graph.Finite.of_le hKle
+     have hKpoint : Graph.pointSet K drawing =
+         Graph.interiorPart G drawing (inside C) :=
+       Graph.pointSet_traceGraph_eq_interiorPart h.isDrawing (inside C)
+@@ -793,7 +793,7 @@
+   have hrTargetAdmissible :
+       r.pair.tgt.IsAdmissible modelCurve (Plane.closedSquare 0 1) :=
+     r.pair.tgt_isAdmissible hrAdmissible.isConnected_nonboundary
+-  letI : r.pair.src.graph.Finite := CellStructure.Realization.finite_graph r.pair.src
++  let : r.pair.src.graph.Finite := CellStructure.Realization.finite_graph r.pair.src
+   have hsourceStage := hrAdmissible.isStageOn
+   have htargetStage : Graph.IsStageOn r.pair.tgt.graph r.pair.tgt.drawing
+       modelCurve (inside modelCurve) := by
 --- a/Schoenflies/BoundaryContinuity2.lean
 +++ b/Schoenflies/BoundaryContinuity2.lean
 @@ -494,7 +494,7 @@
@@ -1052,6 +1070,17 @@
    exact h.not_encloses hout hdesc n 0 (by omega)
      (encloses_of_isBounded_face (h.block_isDrawing (by omega)) (h.block_polygonal (by omega))
        (h.block_isTwoConnected (by omega)) hext hb)
+--- a/Schoenflies/OverlayExtension.lean
++++ b/Schoenflies/OverlayExtension.lean
+@@ -22,7 +22,7 @@
+ 
+ namespace Schoenflies
+ 
+-open Graph
++open _root_.Schoenflies.Graph
+ 
+ namespace IsPlaneSubdivisionExtension
+ 
 --- a/Schoenflies/OverlayGraph.lean
 +++ b/Schoenflies/OverlayGraph.lean
 @@ -88,12 +88,12 @@
@@ -1359,6 +1388,17 @@
    rcases hopen with hX | hY
    · rcases hX with hleft | hright
      · exact mem_cover_of_coord_eq hs hk (Nat.zero_le k) hz.1 (by
+--- a/Schoenflies/QuantitativeRecursion.lean
++++ b/Schoenflies/QuantitativeRecursion.lean
+@@ -191,7 +191,7 @@
+ 
+ theorem denseQuantitativeSchedule_centresDense (hC : IsSeparating C) :
+     (denseQuantitativeSchedule hC).CentresDense := by
+-  letI : Nonempty (inside C) := hC.isConnected_inside.nonempty.to_subtype
++  let : Nonempty (inside C) := hC.isConnected_inside.nonempty.to_subtype
+   intro x hx δ hδ
+   obtain ⟨k, hk⟩ :=
+     (TopologicalSpace.denseRange_denseSeq (inside C)).exists_dist_lt
 --- a/Schoenflies/Realization.lean
 +++ b/Schoenflies/Realization.lean
 @@ -876,7 +876,7 @@
@@ -1752,6 +1792,15 @@
        IsPreconnected (Subtype.val '' (φ ⁻¹' segment ℝ x (x + r • dd))) := by
 --- a/Schoenflies/SourceAttachment.lean
 +++ b/Schoenflies/SourceAttachment.lean
+@@ -29,7 +29,7 @@
+ 
+ namespace Schoenflies
+ 
+-open Graph
++open _root_.Schoenflies.Graph
+ 
+ variable {γ : Type*} {S₀ : CellStructure γ}
+   {srcOuter srcDom tgtOuter tgtDom : Set Plane}
 @@ -312,7 +312,7 @@
        V(Q.crosscutOverlay J p s epsilon extra) := by
    intro x hx
@@ -1781,6 +1830,15 @@
      subst R
 --- a/Schoenflies/SourceJoining.lean
 +++ b/Schoenflies/SourceJoining.lean
+@@ -24,7 +24,7 @@
+ 
+ namespace Schoenflies
+ 
+-open Graph
++open _root_.Schoenflies.Graph
+ 
+ variable {γ : Type*} {S₀ : CellStructure γ}
+   {srcOuter srcDom tgtOuter tgtDom : Set Plane}
 @@ -92,10 +92,10 @@
        | v :: rest =>
            rw [segsOf_cons_cons]
@@ -1803,6 +1861,17 @@
    obtain ⟨R, hR, rfl⟩ := he
    exact fun heOuter => u.name_fresh R hR
      (P.str.mem_cells_of_mem_edgeSet (P.str.outerGraph_le.edgeSet_mono heOuter))
+@@ -636,8 +636,8 @@
+       _root_.Graph.edgesCover u.drawing D = cover joins := by
+   let T := _root_.Graph.traceGraph u.graph u.drawing (cover joins)
+   have hTle : T ≤ u.graph := _root_.Graph.traceGraph_le _
+-  letI : u.graph.Finite := u.graph_finite
+-  letI : T.Finite := _root_.Graph.Finite.of_le hTle
++  let : u.graph.Finite := u.graph_finite
++  let : T.Finite := _root_.Graph.Finite.of_le hTle
+   have hpoint : _root_.Graph.pointSet T u.drawing = cover joins :=
+     u.joinTrace_pointSet hs hJ hJgeom hwindow hjoins hjoinsOpen
+   have hxGraph : x ∈ V(u.graph) := u.joinEnds_subset_graph hs hJ hjoins hxEnd
 --- a/Schoenflies/SourceOverlay.lean
 +++ b/Schoenflies/SourceOverlay.lean
 @@ -314,7 +314,7 @@

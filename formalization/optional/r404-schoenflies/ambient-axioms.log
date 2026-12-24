@@ -1,0 +1,4 @@
+'KiwiLean.R404.GPSArc.accessible_chart_from_schoenflies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R404.GPSArc.physical_interior_charts_from_schoenflies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
