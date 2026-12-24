@@ -95,6 +95,8 @@ import KiwiLean.S0689.Greedy
 #print axioms KiwiLean.S0689.Weighted.sum_Ico_weightTerm_le_tailNorm
 #print axioms KiwiLean.S0689.Weighted.tailNorm_nonneg
 #print axioms KiwiLean.S0689.Weighted.abs_sum_Ico_div_le_tailNorm
+#print axioms KiwiLean.S0689.Weighted.abs_partialSum_le_mul_representationCost
+#print axioms KiwiLean.S0689.Weighted.abs_partialSum_div_lt_of_cost_lt
 #print axioms KiwiLean.S0689.Weighted.one_add_le_of_strictMono_int
 #print axioms KiwiLean.S0689.Weighted.tendsto_cast_of_strictMono_int
 #print axioms KiwiLean.S0689.Weighted.tendsto_partialSum_div

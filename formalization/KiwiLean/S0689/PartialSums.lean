@@ -52,6 +52,52 @@ theorem abs_sum_Ico_div_le_tailNorm
       mul_le_mul_of_nonneg_left hcost (by positivity)
     _ = M * tailNorm A k J * (p n : ℝ) := by ring
 
+theorem abs_partialSum_le_mul_representationCost
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ}
+    (hp : ∀ j, 0 < p j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (c : ℕ →₀ ℤ) (n : ℕ) :
+    |partialSum p (fun i ↦ c i) n| ≤
+      (M * (p n : ℝ)) * General.representationCost A.coeff c := by
+  have hsum := General.abs_sum_le_mul_cost (p := p) (a := A.coeff) (M := M) (i := n)
+    hp (fun j hj ↦ hratio j n hj) (range n) (fun j hj ↦ Finset.mem_range.mp hj)
+    (fun i ↦ c i)
+  have hcost : (∑ j ∈ range n, A.coeff j * |(c j : ℝ)|) ≤
+      General.representationCost A.coeff c := by
+    rw [General.representationCost_eq_sum_real]
+    let s : Finset ℕ := range n ∪ c.support
+    have hsub : c.support ⊆ s := Finset.subset_union_right
+    have heq : (∑ j ∈ c.support, A.coeff j * |(c j : ℝ)|) =
+        ∑ j ∈ s, A.coeff j * |(c j : ℝ)| := by
+      apply Finset.sum_subset hsub
+      intro i hi hnot
+      simp [Finsupp.notMem_support_iff.mp hnot]
+    rw [heq]
+    apply Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left
+    intro i hi hnot
+    exact mul_nonneg (A.pos i).le (abs_nonneg _)
+  exact hsum.trans (mul_le_mul_of_nonneg_left hcost
+    (mul_nonneg hM.le (by exact_mod_cast (hp n).le)))
+
+theorem abs_partialSum_div_lt_of_cost_lt
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ}
+    (hp : ∀ j, 0 < p j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (c : ℕ →₀ ℤ) (n : ℕ) {ε : ℝ}
+    (hcost : General.representationCost A.coeff c < ε) (hMε : M * ε < 1 / 8) :
+    |partialSum p (fun i ↦ c i) n| / (p n : ℝ) < 1 / 8 := by
+  have hpn : 0 < (p n : ℝ) := by exact_mod_cast hp n
+  have hfactor : 0 < M * (p n : ℝ) := mul_pos hM hpn
+  apply (div_lt_iff₀ hpn).mpr
+  calc
+    |partialSum p (fun i ↦ c i) n| ≤
+        (M * (p n : ℝ)) * General.representationCost A.coeff c :=
+      abs_partialSum_le_mul_representationCost hp hM hratio c n
+    _ < (M * (p n : ℝ)) * ε := mul_lt_mul_of_pos_left hcost hfactor
+    _ = (p n : ℝ) * (M * ε) := by ring
+    _ < (p n : ℝ) * (1 / 8) := mul_lt_mul_of_pos_left hMε hpn
+    _ = 1 / 8 * (p n : ℝ) := by ring
+
 theorem one_add_le_of_strictMono_int {p : ℕ → ℤ} (hp0 : p 0 = 1)
     (hp : StrictMono p) (n : ℕ) : ((n + 1 : ℕ) : ℤ) ≤ p n := by
   induction n with
