@@ -106,6 +106,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **28.** [FreshMarker](../../KiwiLean/P25a/FreshMarker.lean) gives independence across a marker. [PatchUnion](../../KiwiLean/P25a/PatchUnion.lean) controls exterior types on a union of translates.
 * **41.** [KernelPartition](../../KiwiLean/R411/KernelPartition.lean) bounds the number of sign intervals of the supporting kernel. [SmoothRamp](../../KiwiLean/R411/SmoothRamp.lean) constructs the test used to study saturation.
 
+### Karlin’s endpoint theorem in high orders
+
+* **41.** [KarlinHigh](../../KiwiLean/R411/KarlinHigh.lean) proves both endpoint identities without additional analytic hypotheses in the [high-order ranges](../../R411-SCOPE.md). Lower caps and the remaining derivative orders remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
