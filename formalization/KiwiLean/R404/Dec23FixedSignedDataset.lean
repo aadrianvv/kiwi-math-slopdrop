@@ -35,7 +35,7 @@ def observe (S:SignedAreaStencil)(e R:ℝ)(p:Icc (0:ℝ) 1)(v:ArmLabels):S.Data:
     (R^(-volumeExponent)) S.edges
 
 theorem measure_observe (S:SignedAreaStencil)(e R:ℝ)(p:Icc (0:ℝ) 1):Measurable (S.observe e R p):=
-  measurable_true_signed_edge_data p _ _ _ _ _ (fun z=>(measurable_occupied_circle _ _ _).preimage
+  measurable_true_signed_edge_data p _ _ _ _ _ (fun _=>(measurable_occupied_circle _ _ _).preimage
     (measurePreserving_shortcutThresholdConfig critical).measurable) _ _
 
 def physicalLabels:ProbabilityMeasure ArmLabels:=⟨shortcutUniformProduct,inferInstance⟩

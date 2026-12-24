@@ -66,30 +66,41 @@ private theorem prob_gap {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     fun t h => or_iff_not_imp_right.mpr (fun out => (eq t out).mpr h))).trans (measureReal_union_le _ _)
   exact abs_sub_le_iff.mpr ⟨by linarith only [l],by linarith only [r]⟩
 
+theorem relative_occupation_of_shared_coupling {U V A : Set Site} {ℓ : ℝ}
+    (u : U.Finite) (v : V.Finite) (lp : 1 ≤ ℓ) (left : inner ℓ ⊆ U) (right : inner ℓ ⊆ V)
+    (near : A ⊆ disk ℓ) {μ ν : Measure Config} {J : Measure (Config × Config)}
+    [IsProbabilityMeasure J] (one : MeasurePreserving (refreshed ℓ Prod.fst) (J.prod (siteLaw critical)) μ)
+    (two : MeasurePreserving (refreshed ℓ Prod.snd) (J.prod (siteLaw critical)) ν)
+    {badEvent : Set (Config × Config)} (shared : ∀p ∉ badEvent, SharedCircuit (inner ℓ) U V p.1 p.2) :
+    |μ.real (occupiedSites U A) - ν.real (occupiedSites V A)| ≤
+      J.real badEvent * (siteLaw critical).real (freshSites (49*ℓ) A) := by
+  let D := badEvent ×ˢ freshSites (49*ℓ) A
+  have mass : (J.prod (siteLaw critical)).real D =
+      J.real badEvent * (siteLaw critical).real (freshSites (49*ℓ) A) := by
+    rw [measureReal_def,Measure.prod_prod,ENNReal.toReal_mul];rfl
+  have hm := one.measureReal_preimage (occupiedSites_measurable u A).nullMeasurableSet
+  have hn := two.measureReal_preimage (occupiedSites_measurable v A).nullMeasurableSet
+  rw [←hm,←hn,←mass]
+  apply prob_gap
+  rintro ⟨p,ξ⟩ good
+  by_cases bad : p ∈ badEvent
+  · have no : ξ ∉ freshSites (49*ℓ) A := fun h => good ⟨bad,h⟩
+    exact iff_of_false (fun h => no (fun z hz => refreshed_occupation_forces_fresh_arm lp left (near hz) (h z hz)))
+      (fun h => no (fun z hz => refreshed_occupation_forces_fresh_arm lp right (near hz) (h z hz)))
+  · have pat := shared_refreshed_pattern (shared p bad) ξ
+    have same (z : Site) (hz : z ∈ A) :
+        z ∈ wired U (refresh (inner ℓ) p.1 ξ) ↔ z ∈ wired V (refresh (inner ℓ) p.2 ξ) := by
+      simpa only [occupiedPattern,decide_eq_decide] using congrFun pat ⟨z,near_inner lp (near hz)⟩
+    exact ⟨fun h z hz => (same z hz).mp (h z hz),fun h z hz => (same z hz).mpr (h z hz)⟩
+
 theorem relative_multisite_occupation {U V A : Set Site} {ℓ : ℝ} (pair : CircuitPair U V ℓ)
     (u : Domain U) (v : Domain V) (lp : 1 ≤ ℓ) (left : inner ℓ ⊆ U) (right : inner ℓ ⊆ V)
     (near : A ⊆ disk ℓ) :
     |(reachLaw U (100*ℓ)).real (occupiedSites U A) -
      (reachLaw V (100*ℓ)).real (occupiedSites V A)| ≤
      pair.error * (siteLaw critical).real (freshSites (49*ℓ) A) := by
-  let D := pair.failure ×ˢ freshSites (49*ℓ) A
-  have mass : (pair.law.prod (siteLaw critical)).real D =
-      pair.error * (siteLaw critical).real (freshSites (49*ℓ) A) := by
-    rw [measureReal_def,Measure.prod_prod,ENNReal.toReal_mul];rfl
-  have one := (refreshed_marginal u lp pair.left).measureReal_preimage (occupiedSites_measurable u.1 A).nullMeasurableSet
-  have two := (refreshed_marginal v lp pair.right).measureReal_preimage (occupiedSites_measurable v.1 A).nullMeasurableSet
-  rw [←one,←two,←mass]
-  apply prob_gap
-  rintro ⟨p,ξ⟩ good
-  by_cases bad : p ∈ pair.failure
-  · have no : ξ ∉ freshSites (49*ℓ) A := fun h => good ⟨bad,h⟩
-    exact iff_of_false (fun h => no (fun z hz => refreshed_occupation_forces_fresh_arm lp left (near hz) (h z hz)))
-      (fun h => no (fun z hz => refreshed_occupation_forces_fresh_arm lp right (near hz) (h z hz)))
-  · have pat := shared_refreshed_pattern (pair.success p bad) ξ
-    have same (z : Site) (hz : z ∈ A) :
-        z ∈ wired U (refresh (inner ℓ) p.1 ξ) ↔ z ∈ wired V (refresh (inner ℓ) p.2 ξ) := by
-      simpa only [occupiedPattern,decide_eq_decide] using congrFun pat ⟨z,near_inner lp (near hz)⟩
-    exact ⟨fun h z hz => (same z hz).mp (h z hz),fun h z hz => (same z hz).mpr (h z hz)⟩
+  exact relative_occupation_of_shared_coupling u.1 v.1 lp left right near
+    (refreshed_marginal u lp pair.left) (refreshed_marginal v lp pair.right) pair.success
 
 #print axioms relative_multisite_occupation
 end KiwiLean.R404.GPSOccupation
