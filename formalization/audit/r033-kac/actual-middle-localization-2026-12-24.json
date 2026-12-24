@@ -1,0 +1,68 @@
+{
+  "base": "b643c123606450a30b777bbeceeb09b1248d4c0a",
+  "scope": "Composes the actual middle Brownian integral with its independently established conditional Gaussian section price, controls any finite array of unbounded level configurations, and obtains relative compactness on the countable marked path space from squared event prices. This is not the full original Kac equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SectionFacade",
+      "sha256": "57e986985133d28b3685e6c4099f9ccce74c040ace7bafef1bc188310fbc6345",
+      "strict_native_exit": 0,
+      "olean_sha256": "06dc7fee0d805806ebc8db911101049f0c572bf703c2d5bc09b30da5f136f624",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SectionInput": "947a0ae6d282065040380871b56aacd127a156ce290a6871550e514addbe31df",
+        "KiwiLean.R033.MultipleBlockSection": "53471c20a5eedb3a7bc6864699f82c783914529643bf3c01120d7ff55339f30a"
+      },
+      "axioms_output": "'KiwiLean.R033.light_section_rates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BrownianDyadicSection",
+      "sha256": "5b95fe79a34a54009a9c8b5d288d6780270123469bbce9af05e6e7ac36d9d07e",
+      "strict_native_exit": 0,
+      "olean_sha256": "31bf29c99b3d42ea85bdca1b596bcd1e841b799a9a5350d625131496312bff7c",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianWindow": "2dfd59e773caf9146784dab27860216ed71f4666646de3e4634496a28c106bd9",
+        "KiwiLean.R033.BrownianHeight": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd",
+        "KiwiLean.R033.DyadicUtilities": "dac2b0a2baaaef0a0511131b887d4a32b821a4b0e71208ed3f57c345f1eaa838",
+        "KiwiLean.R033.IndependentWindows": "c0f83d244645f7858b573fb61d527752e94fd6405eb7f1b5af6c959c81c27c0a",
+        "KiwiLean.R033.SectionInput": "947a0ae6d282065040380871b56aacd127a156ce290a6871550e514addbe31df"
+      },
+      "axioms_output": "'KiwiLean.R033.brownian_dyadic_section' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ConfigProbability",
+      "sha256": "5a0ae2db21e414cad0abd1045bef331f3327eb999f5d8a97dd25f05e064f0b7a",
+      "strict_native_exit": 0,
+      "olean_sha256": "3afe881e44326a415659905b6ac2713c574e6b64447537116bd8d504bc7dfe1a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.LevelBudget": "8d4b657eef7936a46d4e9743b7306db7aa6cf4b43e3ac6a0039eee28512b0363"
+      },
+      "axioms_output": "'KiwiLean.R033.original_large_configs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MarkTight",
+      "sha256": "70f27bc4391ee15f2408d99fdf565b8d8f287785bee3f98e00a93b78e475c4a5",
+      "strict_native_exit": 0,
+      "olean_sha256": "42d8d2abd7c05020690ea9eb29c4f64fc9f63692c940abbc67f3d4609869ea6b",
+      "local_import_object_sha256": {},
+      "axioms_output": "'KiwiLean.R033.compact_of_dominated_block_laws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.compact_of_block_event_squares' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.WindowPositiveInput",
+      "sha256": "e9700ea8d4e4f57aae0f43ebb19cea9630a49b0bba0f1f7c18771a16d2a731d7",
+      "strict_native_exit": 0,
+      "olean_sha256": "c2389dd9640305d75bf834d9ed68dad2e1d5a70fc8b66de9ead97df7003c374a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "axioms_output": "'KiwiLean.R033.WindowPositiveInput' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
