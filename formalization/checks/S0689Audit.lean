@@ -19,3 +19,4 @@ import KiwiLean.S0689.General
 #print axioms KiwiLean.S0689.General.lowerBound_le_representationCost
 #print axioms KiwiLean.S0689.General.lowerBound_le_norm_one
 #print axioms KiwiLean.S0689.General.zero_lt_norm_one
+#print axioms KiwiLean.S0689.General.one_div_M_le_representationCost_of_weightedSum_zero

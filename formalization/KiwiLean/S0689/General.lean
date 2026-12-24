@@ -217,6 +217,63 @@ theorem zero_lt_norm_one {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ}
   exact (lt_min (ha 0) (by positivity)).trans_le
     (lowerBound_le_norm_one hp0 hp ha hM hratio)
 
+theorem one_div_M_le_representationCost_of_weightedSum_zero
+    {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ} {c : ℕ →₀ ℤ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (ha : ∀ j, 0 < a j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * a j * (p i : ℝ))
+    (hc : c ≠ 0) (hzero : weightedSum p c = 0) :
+    1 / M ≤ representationCost a c := by
+  have hppos : ∀ j, 0 < p j := by
+    intro j
+    have h := hp.monotone (Nat.zero_le j)
+    rw [hp0] at h
+    omega
+  have hsne : c.support.Nonempty := by
+    by_contra h
+    have hc0 : c = 0 := Finsupp.support_eq_empty.mp (Finset.not_nonempty_iff_eq_empty.mp h)
+    exact hc hc0
+  let i : ℕ := c.support.max' hsne
+  have hi : i ∈ c.support := Finset.max'_mem _ hsne
+  have hmax : ∀ j ∈ c.support, j ≤ i := by
+    intro j hj
+    exact Finset.le_max' _ j hj
+  let s : Finset ℕ := c.support.erase i
+  have hs : ∀ j ∈ s, j < i := by
+    intro j hj
+    have hne := Finset.ne_of_mem_erase hj
+    have hle := hmax j (Finset.mem_of_mem_erase hj)
+    omega
+  have hsum := weightedSum_eq_add_erase p c hi
+  rw [hzero] at hsum
+  have hsumR : (∑ j ∈ s, (c j : ℝ) * (p j : ℝ)) = -(c i : ℝ) * (p i : ℝ) := by
+    have hcast := congrArg (fun z : ℤ ↦ (z : ℝ)) hsum
+    push_cast at hcast
+    dsimp [s]
+    linarith
+  have hciZ : 1 ≤ |c i| := by
+    have hpos := abs_pos.mpr (Finsupp.mem_support_iff.mp hi)
+    omega
+  have hci : (1 : ℝ) ≤ |(c i : ℝ)| := by exact_mod_cast hciZ
+  have hpiR : (0 : ℝ) < p i := by exact_mod_cast hppos i
+  have htop : (p i : ℝ) ≤ |∑ j ∈ s, (c j : ℝ) * (p j : ℝ)| := by
+    rw [hsumR, abs_mul, abs_neg, abs_of_nonneg hpiR.le]
+    nlinarith
+  have hEarlier := abs_sum_le_mul_cost (p := p) (a := a) (M := M) (i := i)
+    hppos (fun j hj ↦ hratio j i hj) s hs c
+  have hMcost : (p i : ℝ) ≤ (M * (p i : ℝ)) *
+      (∑ j ∈ s, a j * |(c j : ℝ)|) := htop.trans hEarlier
+  have hMcost' : (1 : ℝ) ≤ M * (∑ j ∈ s, a j * |(c j : ℝ)|) := by
+    apply le_of_mul_le_mul_left (a := (p i : ℝ)) _ hpiR
+    convert hMcost using 1 <;> ring
+  have hcost : 1 / M ≤ ∑ j ∈ s, a j * |(c j : ℝ)| := by
+    apply (div_le_iff₀ hM).mpr
+    nlinarith
+  rw [representationCost_eq_add_erase a c hi]
+  have htopnonneg : 0 ≤ a i * |(c i : ℝ)| :=
+    mul_nonneg (ha i).le (abs_nonneg _)
+  dsimp [s] at hcost
+  linarith
+
 end
 
 end KiwiLean.S0689.General
