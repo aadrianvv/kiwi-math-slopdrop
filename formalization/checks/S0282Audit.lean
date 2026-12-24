@@ -17,6 +17,9 @@ import KiwiLean.S0282.Cardinality
 import KiwiLean.S0282.IntegerMass
 import KiwiLean.S0282.Parameters
 import KiwiLean.S0282.Explicit
+import KiwiLean.S0282.Sequence
+import KiwiLean.S0282.Growth
+import KiwiLean.S0282.Closure
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -166,3 +169,34 @@ import KiwiLean.S0282.Explicit
 #print axioms KiwiLean.S0282.explicit_eta
 #print axioms KiwiLean.S0282.explicitBadCoefficient_le
 #print axioms KiwiLean.S0282.explicit_mass_lower_simple
+#print axioms KiwiLean.S0282.explicitN_le_box
+#print axioms KiwiLean.S0282.explicitN_le_D_sq_pow
+#print axioms KiwiLean.S0282.seqN_lower
+#print axioms KiwiLean.S0282.seqN_pos
+#print axioms KiwiLean.S0282.seqMass_lower
+#print axioms KiwiLean.S0282.seqMass_upper
+#print axioms KiwiLean.S0282.seqSumset_card_le
+#print axioms KiwiLean.S0282.seqA_threeAP
+#print axioms KiwiLean.S0282.seqS_threeAP
+#print axioms KiwiLean.S0282.seqS_subset_sumset
+#print axioms KiwiLean.S0282.seqN_tendsto_atTop
+#print axioms KiwiLean.S0282.seqD_tendsto_atTop
+#print axioms KiwiLean.S0282.seqMass_tendsto_one
+#print axioms KiwiLean.S0282.seqN_lower_dim
+#print axioms KiwiLean.S0282.seqN_upper_dim
+#print axioms KiwiLean.S0282.seq_logN_lower
+#print axioms KiwiLean.S0282.seq_logN_upper
+#print axioms KiwiLean.S0282.seq_logD_pos
+#print axioms KiwiLean.S0282.seq_logD_one_lt
+#print axioms KiwiLean.S0282.seq_logN_pos
+#print axioms KiwiLean.S0282.seq_logN_one_lt
+#print axioms KiwiLean.S0282.seq_logLogN_pos
+#print axioms KiwiLean.S0282.seq_logLogN_upper
+#print axioms KiwiLean.S0282.seq_power_le_exp
+#print axioms KiwiLean.S0282.seq_sumset_exp_bound
+#print axioms KiwiLean.S0282.s0282_ranked_closure
+#print axioms KiwiLean.S0282.seqMass_eventually_gt
+#print axioms KiwiLean.S0282.seqLogN_tendsto_atTop
+#print axioms KiwiLean.S0282.seqLogLogN_tendsto_atTop
+#print axioms KiwiLean.S0282.seq_sumset_rpow_eventually
+#print axioms KiwiLean.S0282.seq_counterexample_eventually

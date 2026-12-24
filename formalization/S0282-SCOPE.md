@@ -1,6 +1,20 @@
 # S0282 formalization scope
 
-Status: 🟡 explicit finite family verified for every `D ≥ 200`: progression-free `A` and `S`, `S ⊆ A+A`, `D^(D^10) ≤ n`, `|A+A| ≤ 5^(D^10)n`, `Q/N ≤ 1/D`, and normalized mass between `1-8(4/D²+1/D)` and `1`. Final sequence assembly, unboundedness and mass limits, and the logarithmic growth conversion remain open.
+Status: ✅ full ranked closure. `s0282_ranked_closure` proves the complete statement in `integration/ranking.tsv`, including both progression-free sets, `S ⊆ A+A`, unbounded `n`, the explicit exponential thinning bound, weighted mass tending to one, and every fixed-`ε`/`δ` counterexample form.
+
+## Final ranked closure
+
+`KiwiLean/S0282/Closure.lean` proves `s0282_ranked_closure` with witnesses `seqA` and `seqS`. For every `k`, both sets are finite subsets of `ℤ`, every three-term equation in either set is constant, and `seqS k ⊆ seqA k + seqA k`. The theorem also proves:
+
+```text
+Tendsto (fun k => (seqA k).card) atTop atTop
+Tendsto (fun k => integerWeightedMass (seqA k) (seqS k) / (seqA k).card^2) atTop (nhds 1)
+|seqA k + seqA k| ≤ (seqA k).card * exp(12 log 5 * (log n_k / log log n_k)).
+```
+
+Here `integerWeightedMass` is literally the sum over `s ∈ S` of the number of ordered pairs in `A × A` with sum `s`, so the normalized mass is the ranked weighted representation count, not an unweighted substitute. The exponential bound holds for every `k` with the positive explicit constant `12 log 5`, which is stronger than the requested unspecified `O` constant.
+
+`seqMass_eventually_gt` proves eventual mass above every `ε < 1`. `seq_sumset_rpow_eventually` proves eventual `|A+A| ≤ n^(1+δ)` for every `δ > 0`, and `seq_counterexample_eventually` packages both conclusions. Thus the claimed fixed-target/fixed-doubling-exponent counterexamples are also checked. No bounded-doubling claim is made.
 
 ## Checked statements
 
@@ -55,8 +69,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, `Sums.lean`, `Mass.lean`, `Construction.lean`, `Cardinality.lean`, `IntegerMass.lean`, `Parameters.lean`, and `Explicit.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 148 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes and cold-compiles all 22 modules—`Geometry`, `Embedding`, `Syndrome`, `Progressions`, `Selection`, `Random`, `ShortVectors`, `Pairs`, `Sphere`, `Sign`, `SignTransfer`, `Shell`, `Sums`, `Mass`, `Construction`, `Cardinality`, `IntegerMass`, `Parameters`, `Explicit`, `Sequence`, `Growth`, and `Closure`—from an empty local olean directory with warnings as errors and `--error=hasSorry`. The final replay passed with 179 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`; the S0282 source scan found no `sorry`, `admit`, `native_decide`, or custom `axiom`.
 
 ## Outstanding ranked scope
 
-Final sequence assembly, the limits `n → ∞` and `mass/n² → 1`, and conversion of the explicit `5^(D^10)` thinning bound to `|A+A| ≤ n exp(O(log n/log log n))` are not formalized. The explicit finite family and all finite estimates above are verified, but the checked lemmas do not yet establish the ranked asymptotic statement or any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+None. The complete ranked statement and its claimed fixed-`ε`/`δ` scope are closed. The proof uses an explicit alternative parameter family and direct finite counting; no informal probability, asymptotic, or external computation premise is hidden.

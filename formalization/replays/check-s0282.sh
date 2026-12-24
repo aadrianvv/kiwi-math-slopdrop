@@ -12,7 +12,9 @@ lake build Mathlib.Basic.Real.Basic Mathlib.Analysis.InnerProductSpace.Basic \
   Mathlib.Algebra.Field.ZMod Mathlib.GroupTheory.Index \
   Mathlib.Data.Finset.Sort Mathlib.Algebra.Order.Archimedean.Basic \
   Mathlib.Algebra.Group.Pointwise.Finset.Basic Mathlib.Tactic.FieldSimp \
-  Mathlib.NumberTheory.Bertrand
+  Mathlib.NumberTheory.Bertrand Mathlib.Order.Filter.AtTopBot.Tendsto \
+  Mathlib.Analysis.SpecificLimits.Basic Mathlib.Topology.Algebra.Order.Field \
+  Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Basic
 cold=$(mktemp -d)
 trap 'rm -rf "$cold"' EXIT
 old=$(lake env printenv LEAN_PATH)
@@ -24,7 +26,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0282-source.sha256
 mkdir -p "$cold/KiwiLean/S0282"
-for module in Geometry Embedding Syndrome Progressions Selection Random ShortVectors Pairs Sphere Sign SignTransfer Shell Sums Mass Construction Cardinality IntegerMass Parameters Explicit; do
+for module in Geometry Embedding Syndrome Progressions Selection Random ShortVectors Pairs Sphere Sign SignTransfer Shell Sums Mass Construction Cardinality IntegerMass Parameters Explicit Sequence Growth Closure; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0282/$module.olean" "KiwiLean/S0282/$module.lean"
 done

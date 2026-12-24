@@ -69,6 +69,24 @@ lemma explicit_n_lower {D : ℕ} (C : ExplicitShellConstruction D) (hD : 200 ≤
   have hfinal := hDdiv.trans hlower
   exact_mod_cast hfinal
 
+lemma explicitN_le_box {D : ℕ} (C : ExplicitShellConstruction D) (hD : 0 < D) :
+    explicitN C ≤ (2 * D + 1) ^ (D ^ 10) := by
+  rw [explicitA_card C hD]
+  calc
+    (explicitVectorCell C).card ≤ (sphere D (D ^ 10) C.R).card := by
+      apply Finset.card_le_card
+      exact Finset.filter_subset _ _
+    _ ≤ (box D (D ^ 10)).card := by
+      apply Finset.card_le_card
+      exact Finset.filter_subset _ _
+    _ = (2 * D + 1) ^ (D ^ 10) := card_box D (D ^ 10)
+
+lemma explicitN_le_D_sq_pow {D : ℕ} (C : ExplicitShellConstruction D) (hD : 200 ≤ D) :
+    explicitN C ≤ (D ^ 2) ^ (D ^ 10) := by
+  calc
+    explicitN C ≤ (2 * D + 1) ^ (D ^ 10) := explicitN_le_box C (by omega)
+    _ ≤ (D ^ 2) ^ (D ^ 10) := Nat.pow_le_pow_left (by nlinarith) _
+
 lemma explicit_sumset_card_le_mul {D : ℕ} (C : ExplicitShellConstruction D) (hD : 200 ≤ D) :
     (explicitA C + explicitA C).card ≤ 5 ^ (D ^ 10) * explicitN C := by
   calc
