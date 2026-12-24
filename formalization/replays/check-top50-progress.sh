@@ -1,14 +1,32 @@
 #!/usr/bin/env bash
-# Strict replay of monadic NIP, rigidity and both Cameron limits. Pass a result ID
-# for a smaller replay. With no arguments all three groups are checked.
+# Strict replay of completed top-50 proofs. Pass a result ID
+# for a smaller replay. With no arguments all six groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R407 R419 R418; fi
+if [[ $# == 0 ]]; then set -- S0005 R407 R419 R411 R418 R408; fi
 modules=()
 for result in "$@"; do
   case "$result" in
     R407|P25a)
       for source in KiwiLean/P25a/*.lean; do
+        mod=${source%.lean}
+        modules+=("${mod//\//.}")
+      done
+      ;;
+    R408|P25b)
+      for source in KiwiLean/P25b/*.lean; do
+        mod=${source%.lean}
+        modules+=("${mod//\//.}")
+      done
+      ;;
+    R411)
+      for source in KiwiLean/R411/*.lean; do
+        mod=${source%.lean}
+        modules+=("${mod//\//.}")
+      done
+      ;;
+    S0005)
+      for source in KiwiLean/S0005/*.lean; do
         mod=${source%.lean}
         modules+=("${mod//\//.}")
       done
