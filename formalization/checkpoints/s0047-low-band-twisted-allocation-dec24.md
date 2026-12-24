@@ -1,0 +1,5 @@
+# S0047 low-W4 twisted allocation, partial checkpoint
+
+`local_bilinear_selected` proves that a genuine two-label-block equivariant bilinear map into the allocated physical polytabloid pair span lands in the selected twisted-test span when the bottom Specht has at least h rows and the top Specht has fewer than h rows. The ordinary local middle vector is unrestricted. The ordered actual joined tableau also preserves original source column positions and the literal product of its polytabloids. This is not yet a proof of the whole low-W4 band or of the all-degree ranked conjecture.
+
+77/77 exact source/object/direct-dependency-bound native modules, standard axioms only. Audit SHA-256 5099ae6ed0c2036563c69e5100752fce03a4d8a59fabb89a2d6ee3f22eca6389. The 49 external OAI modules exactly match the `ported_sha256` values of the existing Apache-2.0 `formalization/optional/s0047-split-square/SAXL-PORT.json` and `CONTRACTION-PORT.json`, pinned to openai/math adc7f1241b42e322a6451854ab7e4b4c146bf78a. No sources duplicated, no default build changes.
