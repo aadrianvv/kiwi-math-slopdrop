@@ -188,3 +188,11 @@ import KiwiLean.S0696.StellarS0696
 #print axioms KiwiLean.S0696.nestGraph_spec
 #print axioms KiwiLean.S0696.s0696_stellarEdgeData
 #print axioms KiwiLean.S0696.s0696_nestGraph_counts
+#print axioms KiwiLean.S0696.lt_s0696N_self
+#print axioms KiwiLean.S0696.exists_s0696N_interval
+#print axioms KiwiLean.S0696.s0696N_ratio
+#print axioms KiwiLean.S0696.s0696_padded_density_real
+#print axioms KiwiLean.S0696.reachable_stellar_some
+#print axioms KiwiLean.S0696.connected_stellar
+#print axioms KiwiLean.S0696.connected_nestGraph
+#print axioms KiwiLean.S0696.s0696_all_order_flag_density

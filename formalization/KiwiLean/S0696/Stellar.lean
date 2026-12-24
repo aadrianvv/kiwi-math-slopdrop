@@ -3,6 +3,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
@@ -112,6 +113,51 @@ lemma stellarEdgeData_none_right (G : SimpleGraph α) {c a x y : α}
           · exact Or.inl (congrArg some h)
           · exact Or.inr (congrArg some h)
 
+lemma reachable_stellar_some (G : SimpleGraph α) (u v : α) {a b : α}
+    (hab : G.Reachable a b) :
+    (stellarGraph G u v).Reachable (some a) (some b) := by
+  rw [SimpleGraph.reachable_iff_reflTransGen] at hab
+  refine Relation.ReflTransGen.trans_induction_on
+    (motive := fun {a b} _ => (stellarGraph G u v).Reachable (some a) (some b)) hab ?_ ?_ ?_
+  · intro a
+    exact SimpleGraph.Reachable.refl _
+  · intro a b h
+    by_cases hrem : (a = u ∧ b = v) ∨ (a = v ∧ b = u)
+    · rcases hrem with ⟨ha, hb⟩ | ⟨ha, hb⟩
+      · subst b
+        subst a
+        exact (show (stellarGraph G u v).Adj (some u) none from Or.inl rfl).reachable.trans
+          (show (stellarGraph G u v).Adj none (some v) from Or.inr (Or.inl rfl)).reachable
+      · subst b
+        subst a
+        exact (show (stellarGraph G u v).Adj (some v) none from Or.inr (Or.inl rfl)).reachable.trans
+          (show (stellarGraph G u v).Adj none (some u) from Or.inl rfl).reachable
+    · exact (show (stellarGraph G u v).Adj (some a) (some b) from ⟨h, hrem⟩).reachable
+  · intro a b c h₁ h₂ ih₁ ih₂
+    exact ih₁.trans ih₂
+
+lemma preconnected_stellar (G : SimpleGraph α) (u v : α) (hG : G.Preconnected) :
+    (stellarGraph G u v).Preconnected := by
+  intro a b
+  cases a with
+  | none =>
+      cases b with
+      | none => exact SimpleGraph.Reachable.refl _
+      | some b =>
+          exact (show (stellarGraph G u v).Adj none (some u) from Or.inl rfl).reachable.trans
+            (reachable_stellar_some G u v (hG u b))
+  | some a =>
+      cases b with
+      | none =>
+          exact ((show (stellarGraph G u v).Adj none (some u) from Or.inl rfl).reachable.trans
+            (reachable_stellar_some G u v (hG u a))).symm
+      | some b => exact reachable_stellar_some G u v (hG a b)
+
+lemma connected_stellar (G : SimpleGraph α) (u v : α) (hG : G.Connected) :
+    (stellarGraph G u v).Connected :=
+  SimpleGraph.Connected.mk (nonempty := hG.nonempty.map (fun a => some a))
+    (preconnected_stellar G u v hG.preconnected)
+
 def Nest (α : Type u) : ℕ → Type u
   | 0 => α
   | k + 1 => Option (Nest α k)
@@ -139,6 +185,14 @@ lemma stellarEdgeData_nest (G : SimpleGraph α) {u v x y : α}
         (stellarGraph (nestGraph G u v k) (nestCurrent v k) (nestLift u k))
         none (some (nestLift u k)) (some (nestLift x k)) (some (nestLift y k))
       exact stellarEdgeData_none_right _ ih
+
+lemma connected_nestGraph (G : SimpleGraph α) (u v : α) (hG : G.Connected) (k : ℕ) :
+    (nestGraph G u v k).Connected := by
+  induction k with
+  | zero => exact hG
+  | succ k ih =>
+      change (stellarGraph (nestGraph G u v k) (nestCurrent v k) (nestLift u k)).Connected
+      exact connected_stellar _ _ _ ih
 
 noncomputable section
 

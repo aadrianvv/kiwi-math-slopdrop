@@ -1,5 +1,6 @@
 import KiwiLean.S0696.Stellar
 import KiwiLean.S0696.Flag
+import KiwiLean.S0696.PaddingDensity
 
 @[expose] public section
 
@@ -154,6 +155,43 @@ lemma s0696_nestGraph_counts {u v : Vertex D (2 * D + 1)}
       (nestGraph (s0696Graph D) u v k).CliqueFree 4 := by
   obtain ⟨x, y, h⟩ := s0696_stellarEdgeData huv hD
   exact nestGraph_spec (s0696Graph D) (s0696_cliqueFree_four D) h k
+
+lemma s0696_all_order_flag_density {n : ℕ} (hn : s0696N 8 ≤ n) :
+    ∃ (d k : ℕ) (u v : Vertex d (2 * d + 1)),
+      (s0696Graph d).Adj u v ∧
+      Fintype.card (Nest (Vertex d (2 * d + 1)) k) = n ∧
+      (nestGraph (s0696Graph d) u v k).Connected ∧
+      (nestGraph (s0696Graph d) u v k).CliqueFree 4 ∧
+      (n : ℝ) ^ 2 * Real.exp (-(8 * (1 + Real.log 3) + 16) *
+        (Real.log (n : ℝ) / Real.log (Real.log (n : ℝ)))) ≤
+      ((nestGraph (s0696Graph d) u v k).edgeFinset.card : ℝ) := by
+  obtain ⟨d, hd, hdn, hdnext⟩ := exists_s0696N_interval (D₀ := 8) (by omega) hn
+  let k : ℕ := n - s0696N d
+  have hkn : s0696N d + k = n := Nat.add_sub_of_le hdn
+  let i : Fin (deletedGrayVectors d).length := ⟨0, by
+    rw [length_deletedGrayVectors d (by omega)]
+    have hfac : 2 ≤ d.factorial := by
+      simpa using Nat.factorial_le (show 2 ≤ d by omega)
+    omega⟩
+  let t : OrderedTriangle d := ⟨0, by simp [coordSum], i, i⟩
+  have huv : (s0696Graph d).Adj t.a t.b := orderedTriangle_ab_adj t
+  have hcounts := s0696_nestGraph_counts huv (by omega) k
+  have hcard := hcounts.1
+  rw [card_s0696Graph_eq_s0696N d (by omega), hkn] at hcard
+  have hbase := s0696_density_exp_bound_counts d (by omega)
+  dsimp at hbase
+  rw [card_s0696Graph_eq_s0696N d (by omega)] at hbase
+  have hpadded := s0696_padded_density_real hd hdn hdnext
+  have hedgeNat : (s0696Graph d).edgeFinset.card ≤
+      (nestGraph (s0696Graph d) t.a t.b k).edgeFinset.card := by
+    rw [hcounts.2.1]
+    omega
+  have hedge : ((s0696Graph d).edgeFinset.card : ℝ) ≤
+      ((nestGraph (s0696Graph d) t.a t.b k).edgeFinset.card : ℝ) := by
+    exact_mod_cast hedgeNat
+  exact ⟨d, k, t.a, t.b, huv, hcard,
+    connected_nestGraph _ _ _ (s0696Graph_connected d (by omega)) k,
+    hcounts.2.2, hpadded.trans (hbase.trans hedge)⟩
 
 end
 

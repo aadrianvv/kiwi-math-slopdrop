@@ -13,6 +13,7 @@ lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Tactic.Abel Mathlib.Data.List.ChainOfFn \
   Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Pi \
   Mathlib.Combinatorics.SimpleGraph.DegreeSum \
+  Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected \
   Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Basic.Real.Basic \
   Mathlib.Analysis.SpecialFunctions.Stirling \
   Mathlib.Analysis.Complex.ExponentialBounds
@@ -63,6 +64,10 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Flag.olean" KiwiLean/S0696/Flag.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Density.olean" KiwiLean/S0696/Density.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Order.olean" KiwiLean/S0696/Order.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/PaddingDensity.olean" KiwiLean/S0696/PaddingDensity.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Stellar.olean" KiwiLean/S0696/Stellar.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
