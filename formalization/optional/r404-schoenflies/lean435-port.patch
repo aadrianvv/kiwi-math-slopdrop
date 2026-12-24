@@ -1,3 +1,14 @@
+--- a/Schoenflies/Accessible.lean
++++ b/Schoenflies/Accessible.lean
+@@ -113,7 +113,7 @@
+   have h1 : Continuous fun x : Plane => ‖x - p‖ := (continuous_id.sub continuous_const).norm
+   have h2 : Continuous fun x : Plane => inner ℝ v (x - p) :=
+     continuous_const.inner (continuous_id.sub continuous_const)
+-  rw [accessCone, setOf_and]
++  rw [accessCone, ofPred_and]
+   exact (isOpen_lt h1 continuous_const).inter (isOpen_lt (h1.div_const 2) h2)
+ 
+ /-- Membership in the cone in the form used by the blueprint: a unit direction `w` making an
 --- a/Schoenflies/ArcCollars.lean
 +++ b/Schoenflies/ArcCollars.lean
 @@ -1261,7 +1261,7 @@
@@ -47,6 +58,15 @@
        have hjlo : p * m ≤ j := le_trans (Nat.mul_le_mul_right _ hi) hj
        have hjhi : j ≤ p * m + m + m := by
          have : i * m ≤ (p + 1) * m := Nat.mul_le_mul_right _ hi'
+@@ -714,7 +714,7 @@
+     (outerOnPairs_familyChain hcontain (hxfar u hmemu))
+   have houtw := outer_face_familyChain hchain
+     (outerOnPairs_familyChain hcontain (hxfar w hmemw))
+-  haveI : (Graph.chainUnion (familyChain c ((n + 1) * m) m r) 0 n).Finite :=
++  have : (Graph.chainUnion (familyChain c ((n + 1) * m) m r) 0 n).Finite :=
+     hchain.block_finite (i := 0) (m := n) (by omega)
+   have hdraw : Graph.IsDrawing (Graph.chainUnion (familyChain c ((n + 1) * m) m r) 0 n)
+       segmentDrawing := hchain.block_isDrawing (by omega)
 --- a/Schoenflies/ArcComplementPrep.lean
 +++ b/Schoenflies/ArcComplementPrep.lean
 @@ -441,7 +441,7 @@
@@ -67,6 +87,17 @@
    constructor
    · intro h
      rcases lt_or_gt_of_ne h with h' | h'
+--- a/Schoenflies/ArcMonotone.lean
++++ b/Schoenflies/ArcMonotone.lean
+@@ -86,7 +86,7 @@
+   have h : ∃ s, s ∈ I ∧ f s = p := by
+     obtain ⟨s, hs, rfl⟩ := hp
+     exact ⟨s, hs, rfl⟩
+-  rw [arcParam, dif_pos h]
++  rw [arcParam, dite_eq_left h]
+   exact h.choose_spec
+ 
+ theorem arcParam_mem_I (hp : p ∈ f '' I) : arcParam f p ∈ I := (arcParam_spec hp).1
 --- a/Schoenflies/BoundaryAnchors.lean
 +++ b/Schoenflies/BoundaryAnchors.lean
 @@ -119,7 +119,7 @@
@@ -227,6 +258,42 @@
        · exact Or.inl
 --- a/Schoenflies/Endgame.lean
 +++ b/Schoenflies/Endgame.lean
+@@ -112,28 +112,28 @@
+   classical
+   refine ⟨fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z,
+     fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w,
+-    ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, fun z hz => dif_pos hz⟩
+-  · exact fun z hz => by simp only [dif_pos hz]; exact (e ⟨z, hz⟩).2
+-  · exact fun w hw => by simp only [dif_pos hw]; exact (e.symm ⟨w, hw⟩).2
++    ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, fun z hz => dite_eq_left hz⟩
++  · exact fun z hz => by simp only [dite_eq_left hz]; exact (e ⟨z, hz⟩).2
++  · exact fun w hw => by simp only [dite_eq_left hw]; exact (e.symm ⟨w, hw⟩).2
+   · rw [continuousOn_iff_continuous_restrict]
+     have heq : (S.restrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
+         fun z : ↥S => (e z : Plane) := by
+       funext z
+-      simp only [Set.restrict_apply, dif_pos z.2]
++      simp only [Set.restrict_apply, dite_eq_left z.2]
+     rw [heq]
+     exact continuous_subtype_val.comp e.continuous
+   · rw [continuousOn_iff_continuous_restrict]
+     have heq : (T.restrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
+         fun w : ↥T => (e.symm w : Plane) := by
+       funext w
+-      simp only [Set.restrict_apply, dif_pos w.2]
++      simp only [Set.restrict_apply, dite_eq_left w.2]
+     rw [heq]
+     exact continuous_subtype_val.comp e.symm.continuous
+   · intro z hz
+-    simp only [dif_pos hz, dif_pos (e ⟨z, hz⟩).2]
++    simp only [dite_eq_left hz, dite_eq_left (e ⟨z, hz⟩).2]
+     exact congrArg Subtype.val (e.symm_apply_apply ⟨z, hz⟩)
+   · intro w hw
+-    simp only [dif_pos hw, dif_pos (e.symm ⟨w, hw⟩).2]
++    simp only [dite_eq_left hw, dite_eq_left (e.symm ⟨w, hw⟩).2]
+     exact congrArg Subtype.val (e.apply_symm_apply ⟨w, hw⟩)
+ 
+ namespace IsHomeoOn
 @@ -196,11 +196,11 @@
  
  theorem paste_of_mem {S : Set Plane} {f₁ f₂ : Plane → Plane} {z : Plane} (hz : z ∈ S) :
@@ -241,6 +308,34 @@
  
  /-! ### The square `Q` and its boundary `S`
  
+--- a/Schoenflies/FaceCyclesProof.lean
++++ b/Schoenflies/FaceCyclesProof.lean
+@@ -840,7 +840,7 @@
+     (hint : ∀ y ∈ G.walkVertices a D', y ≠ a → y ≠ b → y ∉ V(B))
+     (hnew : ∀ g ∈ D', g ∉ E(B)) :
+     HasFaceCycles (B.union (G.pathGraphOf a D')) drawing := by
+-  haveI : B.Finite := Finite.of_le hBG
++  have : B.Finite := Finite.of_le hBG
+   have hB : IsDrawing B drawing := h.mono hBG
+   have hne : D' ≠ [] := hpath.ne_nil hab
+   have hPG : G.pathGraphOf a D' ≤ G := pathGraphOf_le hpath.isWalk
+--- a/Schoenflies/FiniteTransferTargetMesh.lean
++++ b/Schoenflies/FiniteTransferTargetMesh.lean
+@@ -112,12 +112,12 @@
+   · intro e he g hg heg
+     have hnames : freshName (⟨e, he⟩ : E(H)) = freshName ⟨g, hg⟩ := by
+       dsimp only [name] at heg
+-      rw [dif_pos he, dif_pos hg] at heg
++      rw [dite_eq_left he, dite_eq_left hg] at heg
+       exact heg
+     exact congrArg Subtype.val (hfreshName hnames)
+   · intro e he
+     dsimp only [name]
+-    rw [dif_pos he]
++    rw [dite_eq_left he]
+     exact havoid (⟨e, he⟩ : E(H))
+ 
+ /-- A finite square mesh can have all of its edges injectively renamed into any infinite cell
 --- a/Schoenflies/GeneratedStructure.lean
 +++ b/Schoenflies/GeneratedStructure.lean
 @@ -375,14 +375,14 @@
@@ -416,6 +511,26 @@
      Set.mem_singleton_iff]
    refine ⟨fun ⟨p, q, hpq, hp, hq⟩ ↦ ⟨hpq.edge_mem, fun hinc ↦ ?_⟩, fun ⟨hg, hninc⟩ ↦ ?_⟩
    · rcases hinc.eq_or_eq_of_isLink hpq with rfl | rfl
+@@ -282,16 +282,16 @@
+   induction n with
+   | zero =>
+     intro G hfin hle hT
+-    haveI := hfin
++    have := hfin
+     obtain ⟨a, ha⟩ := hT.connected.nonempty
+     have := (Set.ncard_pos (finite_vertexSet G)).2 ⟨a, ha⟩
+     omega
+   | succ n ih =>
+     intro G hfin hle hT
+-    haveI := hfin
++    have := hfin
+     by_cases h2 : 2 ≤ V(G).ncard
+     · obtain ⟨x, hx⟩ := hT.has_leaf h2
+-      haveI : (G.deleteVerts {x}).Finite := Finite.of_le deleteVerts_le
++      have : (G.deleteVerts {x}).Finite := Finite.of_le deleteVerts_le
+       have hT' : (G.deleteVerts {x}).IsTree := hT.delete_leaf hx h2
+       have hV : V(G.deleteVerts {x}).ncard = V(G).ncard - 1 := by
+         rw [vertexSet_deleteVerts, Set.ncard_sdiff_singleton_of_mem hx.mem_vertexSet]
 --- a/Schoenflies/GridAttach.lean
 +++ b/Schoenflies/GridAttach.lean
 @@ -184,7 +184,7 @@
@@ -444,6 +559,27 @@
        · rw [List.mem_singleton] at he
 --- a/Schoenflies/InitialPair.lean
 +++ b/Schoenflies/InitialPair.lean
+@@ -166,16 +166,16 @@
+       funext q; simp [Set.restrict, q.2]
+     rw [this]
+     exact continuous_subtype_val.comp h.symm.continuous
+-  · intro p hp; simp only [dif_pos hp]; exact (h ⟨p, hp⟩).2
+-  · intro q hq; simp only [dif_pos hq]; exact (h.symm ⟨q, hq⟩).2
++  · intro p hp; simp only [dite_eq_left hp]; exact (h ⟨p, hp⟩).2
++  · intro q hq; simp only [dite_eq_left hq]; exact (h.symm ⟨q, hq⟩).2
+   · intro p hp
+     have hmem : (h ⟨p, hp⟩ : Plane) ∈ modelCurve := (h ⟨p, hp⟩).2
+-    simp only [dif_pos hp, dif_pos hmem]
++    simp only [dite_eq_left hp, dite_eq_left hmem]
+     have : (⟨(h ⟨p, hp⟩ : Plane), hmem⟩ : ↥modelCurve) = h ⟨p, hp⟩ := rfl
+     rw [this, h.symm_apply_apply]
+   · intro q hq
+     have hmem : (h.symm ⟨q, hq⟩ : Plane) ∈ C := (h.symm ⟨q, hq⟩).2
+-    simp only [dif_pos hq, dif_pos hmem]
++    simp only [dite_eq_left hq, dite_eq_left hmem]
+     have : (⟨(h.symm ⟨q, hq⟩ : Plane), hmem⟩ : ↥C) = h.symm ⟨q, hq⟩ := rfl
+     rw [this, h.apply_symm_apply]
+ 
 @@ -1444,10 +1444,10 @@
      d.cross (Function.invFunOn (tgtChord d.xa d.xb) I y)
  
@@ -486,6 +622,39 @@
      Graph.mem_walkVertices_iff, Graph.mem_coveredVertices_iff]
    constructor
    · rintro (hc | hc)
+--- a/Schoenflies/Inversion.lean
++++ b/Schoenflies/Inversion.lean
+@@ -172,8 +172,8 @@
+     z.2 (mem_singleton_iff.2 (invert_eq_center_iff.1 (mem_singleton_iff.1 h)))⟩
+   left_inv z := Subtype.ext (invert_invert a z)
+   right_inv z := Subtype.ext (invert_invert a z)
+-  continuous_toFun := ((continuousOn_invert a).restrict).subtype_mk _
+-  continuous_invFun := ((continuousOn_invert a).restrict).subtype_mk _
++  continuous_toFun := ((continuousOn_invert a).domRestrict).subtype_mk _
++  continuous_invFun := ((continuousOn_invert a).domRestrict).subtype_mk _
+ 
+ /-! ### The image of a Jordan curve
+ 
+--- a/Schoenflies/LimitMap.lean
++++ b/Schoenflies/LimitMap.lean
+@@ -477,7 +477,7 @@
+ 
+ /-- **The characterising property of `F`.** -/
+ theorem iInter_tgtStar_eq (hx : x ∈ L.dom) : ⋂ n, L.tgtStar n x = {L.F x} := by
+-  rw [F, dif_pos (L.exists_eq_singleton_iInter_tgtStar hx)]
++  rw [F, dite_eq_left (L.exists_eq_singleton_iInter_tgtStar hx)]
+   exact (L.exists_eq_singleton_iInter_tgtStar hx).choose_spec
+ 
+ theorem F_mem_iInter (hx : x ∈ L.dom) : L.F x ∈ ⋂ n, L.tgtStar n x := by
+@@ -863,7 +863,7 @@
+ 
+ theorem inv_spec (h : ∃ x, x ∈ L.region ∧ L.F x = y) :
+     L.inv y ∈ L.region ∧ L.F (L.inv y) = y := by
+-  rw [inv, dif_pos h]
++  rw [inv, dite_eq_left h]
+   exact h.choose_spec
+ 
+ theorem inv_mem_region (hy : y ∈ L.region') : L.inv y ∈ L.region :=
 --- a/Schoenflies/LocallyPolygonal.lean
 +++ b/Schoenflies/LocallyPolygonal.lean
 @@ -185,7 +185,7 @@
@@ -497,6 +666,28 @@
      Fin.forall_fin_two]
  
  /-- The centre of a square of positive radius is in it. -/
+@@ -246,17 +246,17 @@
+   rw [abs_lt] at hlt
+   cases b
+   · exact absurd (show x i ≤ c i - r from hmem) (by
+-      simp only [sideGap, cond_false] at hs; linarith [hlt.1])
++      simp only [sideGap, Bool.cond_false] at hs; linarith [hlt.1])
+   · exact absurd (show c i + r ≤ x i from hmem) (by
+-      simp only [sideGap, cond_true] at hs; linarith [hlt.2])
++      simp only [sideGap, Bool.cond_true] at hs; linarith [hlt.2])
+ 
+ /-- If there is no room between `p` and a half-plane, `p` is in it. -/
+ theorem mem_sideHalfPlane_of_sideGap_nonpos {c : Plane} {r : ℝ} {p : Plane} {i : Fin 2}
+     {b : Bool} (h : sideGap c r p i b ≤ 0) : p ∈ sideHalfPlane c r i b := by
+   cases b
+-  · simp only [sideGap, cond_false] at h
++  · simp only [sideGap, Bool.cond_false] at h
+     exact show p i ≤ c i - r by linarith
+-  · simp only [sideGap, cond_true] at h
++  · simp only [sideGap, Bool.cond_true] at h
+     exact show c i + r ≤ p i by linarith
+ 
+ /-- Each piece the sides of one square cut a small square into is an axis-parallel rectangle —
 @@ -346,7 +346,7 @@
        rintro c ⟨hcA, hcne⟩
        have : p ∉ closedSquare c (ρ c) :=
@@ -595,6 +786,25 @@
      mem_openSquare_zero_one, not_lt]
    exact ⟨fun h => ⟨h.le, h.ge⟩, fun h => le_antisymm h.1 h.2⟩
  
+@@ -420,14 +420,14 @@
+     ∃ h : ↥(f '' I) ≃ₜ ↥(g '' I),
+       ∀ (t : ℝ) (ht : t ∈ I), (h ⟨f t, mem_image_of_mem f ht⟩ : Plane) = g t := by
+   classical
+-  haveI : CompactSpace ↥I := isCompact_iff_compactSpace.mp isCompact_I
+-  haveI : CompactSpace ↥(f '' I) :=
++  have : CompactSpace ↥I := isCompact_iff_compactSpace.mp isCompact_I
++  have : CompactSpace ↥(f '' I) :=
+     isCompact_iff_compactSpace.mp (isCompact_I.image_of_continuousOn hf.continuousOn)
+   -- the two parametrizations, read as maps of subtypes
+   set q : ↥I → ↥(f '' I) := fun t => ⟨f t, mem_image_of_mem f t.2⟩ with hq
+   set q' : ↥I → ↥(g '' I) := fun t => ⟨g t, mem_image_of_mem g t.2⟩ with hq'
+-  have hqc : Continuous q := (hf.continuousOn.restrict).subtype_mk _
+-  have hq'c : Continuous q' := (hg.continuousOn.restrict).subtype_mk _
++  have hqc : Continuous q := (hf.continuousOn.domRestrict).subtype_mk _
++  have hq'c : Continuous q' := (hg.continuousOn.domRestrict).subtype_mk _
+   have hqs : Function.Surjective q := by
+     rintro ⟨z, t, ht, rfl⟩
+     exact ⟨⟨t, ht⟩, rfl⟩
 --- a/Schoenflies/OuterChain.lean
 +++ b/Schoenflies/OuterChain.lean
 @@ -309,13 +309,13 @@
@@ -613,6 +823,15 @@
      exact hcc.edges_new g hg hmem
    have hint : ∀ y ∈ H.walkVertices a R, y ≠ a → y ≠ b → y ∉ V(H.cycleGraph u e D) := by
      intro y hy hya hyb
+@@ -779,7 +779,7 @@
+       ¬ Bornology.IsBounded (face (chainUnion Γ 0 n) drawing x) := by
+   have hext := h.mem_exterior_chain hout
+   refine ⟨hext, fun hb => ?_⟩
+-  haveI : (chainUnion Γ 0 n).Finite := h.block_finite (i := 0) (m := n) (by omega)
++  have : (chainUnion Γ 0 n).Finite := h.block_finite (i := 0) (m := n) (by omega)
+   exact h.not_encloses hout hdesc n 0 (by omega)
+     (encloses_of_isBounded_face (h.block_isDrawing (by omega)) (h.block_polygonal (by omega))
+       (h.block_isTwoConnected (by omega)) hext hb)
 --- a/Schoenflies/OverlayGraph.lean
 +++ b/Schoenflies/OverlayGraph.lean
 @@ -88,12 +88,12 @@
@@ -830,6 +1049,29 @@
  
  theorem skipIdx_injective (i : ℕ) : Function.Injective (skipIdx i) := by
    intro k l h
+@@ -572,18 +572,18 @@
+   -- The linear vertex list: the ends, in the order the arc reaches them, and then `b`.
+   set vf : ℕ → Plane := fun k => if h : k < n then f (par TF hcard ⟨k, h⟩) else b with hvf
+   have hvflt : ∀ (k : ℕ) (hk : k < n), vf k = f (tp ⟨k, hk⟩) := by
+-    intro k hk; rw [hvf]; simp only [dif_pos hk, htp]
+-  have hvfn : vf n = b := by rw [hvf]; simp only [dif_neg (lt_irrefl n)]
++    intro k hk; rw [hvf]; simp only [dite_eq_left hk, htp]
++  have hvfn : vf n = b := by rw [hvf]; simp only [dite_eq_right (lt_irrefl n)]
+   -- `f 1 = b` is the right end of the last gap, so the list has the right successor at each step.
+   have hvfsucc : ∀ (k : ℕ) (hk : k < n), vf (k + 1) = f (nx ⟨k, hk⟩) := by
+     intro k hk
+     by_cases hk1 : k + 1 < n
+     · rw [hvflt (k + 1) hk1, htp, hnx, parNext,
+-        dif_pos (show (⟨k, hk⟩ : Fin n).val + 1 < n from hk1)]
++        dite_eq_left (show (⟨k, hk⟩ : Fin n).val + 1 < n from hk1)]
+       rfl
+     · have : k + 1 = n := by omega
+       rw [this, hvfn, hnx, parNext,
+-        dif_neg (show ¬ ((⟨k, hk⟩ : Fin n).val + 1 < n) from hk1), hf1]
++        dite_eq_right (show ¬ ((⟨k, hk⟩ : Fin n).val + 1 < n) from hk1), hf1]
+   -- The vertex list is injective on `{0, …, n}`: `f` is, and the parameters are increasing.
+   have hvfinj : ∀ i < n + 1, ∀ j < n + 1, vf i = vf j → i = j := by
+     have hkey : ∀ i < n, ∀ j < n, vf i = vf j → i = j := by
 --- a/Schoenflies/PolyLocal.lean
 +++ b/Schoenflies/PolyLocal.lean
 @@ -277,7 +277,7 @@
@@ -899,7 +1141,28 @@
      · exact mem_cover_of_coord_eq hs hk (Nat.zero_le k) hz.1 (by
 --- a/Schoenflies/Realization.lean
 +++ b/Schoenflies/Realization.lean
-@@ -1094,13 +1094,13 @@
+@@ -876,7 +876,7 @@
+ /-- The successor in `ZMod n`, read as a numeral below `n`. -/
+ theorem zmod_val_succ {n : ℕ} (hn : 1 < n) (j : ZMod n) :
+     (j + 1).val = if j.val + 1 < n then j.val + 1 else 0 := by
+-  haveI : NeZero n := ⟨by omega⟩
++  have : NeZero n := ⟨by omega⟩
+   have h1 : (1 : ZMod n).val = 1 := by
+     rw [show (1 : ZMod n) = ((1 : ℕ) : ZMod n) by norm_num]
+     exact ZMod.val_cast_of_lt hn
+@@ -1084,27 +1084,27 @@
+     · exfalso
+       have hcond : ¬ ((⟨0, hn0⟩ : Fin n) : ℕ) + 1 < n :=
+         fun hc => absurd (lt_of_le_of_lt (Nat.le_add_left 1 _) hc) (by omega)
+-      have hnx0 : nx ⟨0, hn0⟩ = 1 := by rw [hnx, parNext, dif_neg hcond]
++      have hnx0 : nx ⟨0, hn0⟩ = 1 := by rw [hnx, parNext, dite_eq_right hcond]
+       exact hfne ⟨0, hn0⟩ (by rw [htp0, hnx0]; exact hf.closes)
+     · exact hge
+-  haveI : NeZero n := ⟨by omega⟩
++  have : NeZero n := ⟨by omega⟩
+   -- The cyclic vertex list: the ends, in the order the loop reaches them.
+   set w : ZMod n → Plane := fun j => f (tp ⟨j.val, ZMod.val_lt j⟩) with hw
+   have hwsucc : ∀ j : ZMod n, w (j + 1) = f (nx ⟨j.val, ZMod.val_lt j⟩) := by
      intro j
      have hjlt := ZMod.val_lt j
      by_cases hj : j.val + 1 < n
@@ -908,13 +1171,19 @@
        have hfin : (⟨(j + 1).val, ZMod.val_lt (j + 1)⟩ : Fin n) = ⟨j.val + 1, hj⟩ :=
          Fin.val_injective hval
        simp only [hw, hfin]
-       rw [hnx, parNext, dif_pos (show (⟨j.val, hjlt⟩ : Fin n).val + 1 < n from hj)]
+-      rw [hnx, parNext, dif_pos (show (⟨j.val, hjlt⟩ : Fin n).val + 1 < n from hj)]
++      rw [hnx, parNext, dite_eq_left (show (⟨j.val, hjlt⟩ : Fin n).val + 1 < n from hj)]
        rfl
 -    · have hval : (j + 1).val = 0 := by rw [zmod_val_succ (by omega) j, if_neg hj]
 +    · have hval : (j + 1).val = 0 := by rw [zmod_val_succ (by omega) j, ite_eq_right hj]
        have hfin : (⟨(j + 1).val, ZMod.val_lt (j + 1)⟩ : Fin n) = ⟨0, hn0⟩ :=
          Fin.val_injective hval
        simp only [hw, hfin]
+-      rw [htp0, hnx, parNext, dif_neg (show ¬ ((⟨j.val, hjlt⟩ : Fin n).val + 1 < n) from hj)]
++      rw [htp0, hnx, parNext, dite_eq_right (show ¬ ((⟨j.val, hjlt⟩ : Fin n).val + 1 < n) from hj)]
+       exact hf.closes
+   have hedgeq : ∀ j : ZMod n,
+       segment ℝ (w j) (w (j + 1)) = (pc ⟨j.val, ZMod.val_lt j⟩).seg := by
 @@ -1141,7 +1141,7 @@
          omega
        have hsucc1 : (1 : ZMod n) + 1 = 0 := by
@@ -1071,6 +1340,17 @@
  
  /-! ### The two half arcs -/
  
+--- a/Schoenflies/RefinementStars.lean
++++ b/Schoenflies/RefinementStars.lean
+@@ -132,7 +132,7 @@
+ theorem carrier_spec [Nonempty γ] (R : S.Realization) (x : Plane)
+     (h : ∃ σ, σ ∈ S.cells ∧ x ∈ R.cell σ) :
+     R.carrier x ∈ S.cells ∧ x ∈ R.cell (R.carrier x) := by
+-  rw [carrier, dif_pos h]
++  rw [carrier, dite_eq_left h]
+   exact h.choose_spec
+ 
+ namespace IsCellDecomposition
 --- a/Schoenflies/SimpleArc.lean
 +++ b/Schoenflies/SimpleArc.lean
 @@ -146,14 +146,14 @@
@@ -1234,6 +1514,19 @@
      have hdz : det d z ≠ 0 := by
        intro hzero
        rcases eq_dir_or_eq_neg_dir hd.ne_zero hz hzero with h1 | h1
+@@ -980,10 +980,10 @@
+     (hs₂ : segment ℝ x (x + r • d₂) ⊆ edgeArc drawing e)
+     (hs₃ : segment ℝ x (x + r • d₃) ⊆ edgeArc drawing e) : False := by
+   obtain ⟨hcont, hinj, -⟩ := h.edge_param he
+-  haveI : CompactSpace ↥(I : Set ℝ) := isCompact_iff_compactSpace.1 isCompact_I
++  have : CompactSpace ↥(I : Set ℝ) := isCompact_iff_compactSpace.1 isCompact_I
+   set φ : ↥(I : Set ℝ) → Plane := Set.restrict I (drawing e) with hφdef
+   have hφi : Function.Injective φ := Set.injOn_iff_injective.1 hinj
+-  have hcm : IsClosedMap φ := (hcont.restrict).isClosedMap
++  have hcm : IsClosedMap φ := (hcont.domRestrict).isClosedMap
+   have hrange : Set.range φ = edgeArc drawing e := Set.range_restrict _ _
+   -- The preimage of a radial segment is a connected set of parameters.
+   have hpre : ∀ dd : Plane, segment ℝ x (x + r • dd) ⊆ edgeArc drawing e →
 --- a/Schoenflies/SourceAttachment.lean
 +++ b/Schoenflies/SourceAttachment.lean
 @@ -312,7 +312,7 @@
@@ -1464,6 +1757,35 @@
  
  theorem splitAllAt_preserves_end (q : Plane) {p : Plane} {P : Piece} {pieces : List Piece}
      (h : ∃ R ∈ pieces, R.seg ⊆ P.seg ∧ (p = R.1 ∨ p = R.2)) :
+--- a/Schoenflies/SquareMeshClosed.lean
++++ b/Schoenflies/SquareMeshClosed.lean
+@@ -216,7 +216,7 @@
+         Graph.edgesCover segmentDrawing (t.1 :: t.2.2.2.2) = modelCurve := by
+     obtain ⟨e, u, v, x, D, h₁, h₂, h₃⟩ := squareMesh_outer_cycle hfresh δ anchors
+     exact ⟨(e, u, v, x, D), h₁, h₂, h₃⟩
+-  have hd : outerCycleData δ fresh anchors = h.choose := dif_pos h
++  have hd : outerCycleData δ fresh anchors = h.choose := dite_eq_left h
+   simpa [outerCycleEdge, outerCycleStart, outerCycleEnd, outerCycleThird, outerCycleDetour, hd]
+     using h.choose_spec
+ 
+@@ -745,7 +745,7 @@
+         ∀ Q, Q ∈ W ↔ (Q ∈ E(meshGraph N fresh anchors) ∧ Q.seg ⊆ (spokePiece N z).seg) :=
+     meshSubdividesToPath hN hfresh anchors _ (spokePiece_mem_meshSegments hz)
+       (spokePiece_nondeg hN (hfresh z hz))
+-  rw [spokeWalk, dif_pos h]
++  rw [spokeWalk, dite_eq_left h]
+   exact h.choose_spec
+ 
+ theorem spokeWalk_isPath {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
+@@ -834,7 +834,7 @@
+   classical
+   have h : ∃ P : List Piece, (ringGraph N fresh anchors r).IsPath a P b :=
+     (ringGraph_isTwoConnected hN hfresh anchors hr).connected.exists_isPath ha hb
+-  rw [ringArc, dif_pos h]
++  rw [ringArc, dite_eq_left h]
+   exact h.choose_spec
+ 
+ /-- **The ear**: down the spoke at `z`, round the inner ring, and back up the spoke at `w`. -/
 --- a/Schoenflies/SquareMeshConnected.lean
 +++ b/Schoenflies/SquareMeshConnected.lean
 @@ -314,7 +314,7 @@
@@ -1645,6 +1967,15 @@
  
  theorem bend_left (h : -r ≤ p) : bend r p q (-r) = -r := by
    rw [bend_of_le h]; simp
+@@ -279,7 +279,7 @@
+       c i + bend r (a + k * shearWeight c r b j z) (a + (k + k') * shearWeight c r b j z)
+         (z i - c i) := by
+   simp only [shear, PiLp.add_apply, PiLp.smul_apply, PiLp.single_apply, smul_eq_mul,
+-    if_true, mul_one]
++    ite_true, mul_one]
+   ring
+ 
+ theorem shear_apply_ne (h : l ≠ i) : shear c r a b k k' i j z l = z l := by
 @@ -585,13 +585,13 @@
    · rintro ⟨h1, h2⟩
      exact le_antisymm h1 (not_lt.1 h2)
@@ -1661,6 +1992,17 @@
    exact h.fixes z (le_of_eq hz) hz
  
  /-! ### The mover as a homeomorphism -/
+@@ -603,8 +603,8 @@
+   invFun z := ⟨N z, h.mapsTo_inv z.2⟩
+   left_inv z := Subtype.ext (h.invOn.1 z.2)
+   right_inv z := Subtype.ext (h.invOn.2 z.2)
+-  continuous_toFun := h.continuousOn.restrict.subtype_mk _
+-  continuous_invFun := h.continuousOn_inv.restrict.subtype_mk _
++  continuous_toFun := h.continuousOn.domRestrict.subtype_mk _
++  continuous_invFun := h.continuousOn_inv.domRestrict.subtype_mk _
+ 
+ @[simp] theorem IsSquareMover.homeomorph_apply {M N : Plane → Plane}
+     (h : IsSquareMover c r M N) (z : closedSquare c r) :
 --- a/Schoenflies/Strip.lean
 +++ b/Schoenflies/Strip.lean
 @@ -207,7 +207,7 @@
