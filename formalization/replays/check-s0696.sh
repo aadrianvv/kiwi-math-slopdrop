@@ -9,7 +9,8 @@ lake build Mathlib.Data.Fintype.BigOperators \
   Mathlib.Data.List.Permutation Mathlib.Data.List.Induction \
   Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.List.NodupEquivFin \
   Mathlib.Data.List.FinRange Mathlib.Data.Finset.Card \
-  Mathlib.Combinatorics.SimpleGraph.Hamiltonian Mathlib.Data.List.Interleave \
+  Mathlib.Combinatorics.SimpleGraph.Hamiltonian Mathlib.Combinatorics.SimpleGraph.Matching \
+  Mathlib.Data.List.Interleave \
   Mathlib.Tactic.Abel Mathlib.Data.List.ChainOfFn \
   Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Pi \
   Mathlib.Combinatorics.SimpleGraph.DegreeSum \
@@ -70,6 +71,8 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/PaddingDensity.olean" KiwiLean/S0696/PaddingDensity.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Stellar.olean" KiwiLean/S0696/Stellar.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/StellarLinks.olean" KiwiLean/S0696/StellarLinks.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/StellarS0696.olean" KiwiLean/S0696/StellarS0696.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean

@@ -15,6 +15,7 @@ import KiwiLean.S0696.Genus
 import KiwiLean.S0696.Flag
 import KiwiLean.S0696.Density
 import KiwiLean.S0696.StellarS0696
+import KiwiLean.S0696.StellarLinks
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -196,3 +197,5 @@ import KiwiLean.S0696.StellarS0696
 #print axioms KiwiLean.S0696.connected_stellar
 #print axioms KiwiLean.S0696.connected_nestGraph
 #print axioms KiwiLean.S0696.s0696_all_order_flag_density
+#print axioms KiwiLean.S0696.exists_hamiltonianCycle_stellar_none
+#print axioms KiwiLean.S0696.exists_hamiltonianCycle_of_preconnected_isCycles

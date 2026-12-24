@@ -59,6 +59,9 @@ lemma stellarAdj_some_some (G : SimpleGraph α) (u v a b : α) :
     (stellarGraph G u v).Adj (some a) (some b) ↔
       G.Adj a b ∧ ¬((a = u ∧ b = v) ∨ (a = v ∧ b = u)) := Iff.rfl
 
+abbrev neighborLink (G : SimpleGraph α) (v : α) : SimpleGraph (G.neighborSet v) :=
+  G.induce (G.neighborSet v)
+
 def CommonPair (G : SimpleGraph α) (a b x y : α) : Prop :=
   (G.Adj a x ∧ G.Adj b x) ∧ (G.Adj a y ∧ G.Adj b y) ∧
     x ≠ y ∧ ¬G.Adj x y ∧ ∀ w, G.Adj a w → G.Adj b w → w = x ∨ w = y
