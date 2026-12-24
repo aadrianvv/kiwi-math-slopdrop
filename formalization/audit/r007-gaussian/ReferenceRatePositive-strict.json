@@ -1,0 +1,28 @@
+{
+  "module": "KiwiLean.R007.ReferenceRatePositive",
+  "scope": "Common strictly-positive persistence exponent; nonzero finite cutoff and stationary leading amplitudes, positive full ratio, arbitrary actual isonormal fields. Paired source-bound transitive audit.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ReferenceRatePositive.lean",
+  "source_sha256": "a31b5ccdff60a945b0a1dcb3296ebbb5d7c41524fa341d3c923a8bc82f085e45",
+  "object_sha256": "413b0a3729b89641fa6f58dc9278f397da8c72c8858ed61fe0818b30fbc2e3a5",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.PositiveRateAlgebra": "8dcdeb6ea8a67c6257edb0db39555ee9832a537e7da5fdc403cfb41e035e392b",
+    "KiwiLean.R007.ReferenceRatio": "6032671ba125bb8d0c7ea6eb6a2faee9bf4db26b084723948faf6166f316ad66",
+    "KiwiLean.R007.StationarySurvivalVanishes": "ad6fd4f795edd239703745ccb44e0f52bc275f864b2dadc0c7f73b59304a0659"
+  },
+  "receipt_line": "KiwiLean.R007.ReferenceRatePositive\ta31b5ccdff60a945b0a1dcb3296ebbb5d7c41524fa341d3c923a8bc82f085e45\t413b0a3729b89641fa6f58dc9278f397da8c72c8858ed61fe0818b30fbc2e3a5\t4.109",
+  "axiom_audit_module": "KiwiLean.R007.ReferenceRatePositiveAudit",
+  "axiom_audit_object_sha256": "f7dc55bb07544ccd947d850aa58e2cb57aef49cdf48a9b2cfb1d4955a1790eb2",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.matched_positive_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ReferenceRatePositiveAudit",
+  "scope": "Direct, independent #print axioms of the exact common strictly-positive exponent for finite and stationary survival, both nonzero amplitudes and their true limiting ratio.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ReferenceRatePositiveAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ReferenceRatePositive": "413b0a3729b89641fa6f58dc9278f397da8c72c8858ed61fe0818b30fbc2e3a5"
+  },
+  "source_sha256": "b3255838c31d80866fb9212574d0f486df193530a25465c9680b15f18c55688c",
+  "object_sha256": "f7dc55bb07544ccd947d850aa58e2cb57aef49cdf48a9b2cfb1d4955a1790eb2",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ReferenceRatePositiveAudit\tb3255838c31d80866fb9212574d0f486df193530a25465c9680b15f18c55688c\tf7dc55bb07544ccd947d850aa58e2cb57aef49cdf48a9b2cfb1d4955a1790eb2\t4.078",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.matched_positive_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
