@@ -1,0 +1,5 @@
+# S0047 critical hook: ordinary layer and exact Pieri shapes
+
+In the true staircase Specht representation, the sum of the two flip-sector restricted multiplicities is the sign-weighted square-character average on the right block (`actual_plain_restriction`, unconditional). Under the ordinary skew branching identity for the *unsquared* staircase, this rank sum is exactly the sum of products of the genuine skew multiplicities for right labels β and β′ (`true_ordinary_layer`). The skew expansion is not asserted here. For a nonempty column and any degree, the two adjacent conjugate hooks are exactly the geometric Pieri indices (`column_pieri_indices`), with just one shape when r=0. This supports, but does not yet prove, the desired representation-level Pieri identity or ordinary critical-hook floor. No whole-row badge.
+
+Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; the 59-module union of both endpoints passed the local strict source/object and dependency audit; all reported endpoint axioms are standard. Audit manifest SHA-256: `b40a3af85547173afa7359ef07a7f60ad5a07b68c9fcad4e8f8f50bf833a5be3`.
