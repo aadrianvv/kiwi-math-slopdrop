@@ -874,9 +874,9 @@ The [complete ranked development](S0714-SCOPE.md) proves `s0714_ranked_closure` 
 
 The [ambient development](S0141-SCOPE.md) proves `lassak_simplex_cycle_ambient` and `lassak_simplex_cycle_ambient_rpow` in an arbitrary real inner product space, using intrinsic Gram-determinant volumes and an arbitrary positive upper bound for simplex volumes in the gauge unit ball. This includes the ranked largest-volume formulation whenever that maximum exists, without assuming an existence theorem. `triangle_perimeter_ge_three_sqrt_three` proves the maximum-area planar corollary. Run `./replays/check-s0141.sh` for the strict four-module cold replay and 12 allowed-axiom reports.
 
-## S0369: distinct-summands Balog–Szemerédi (partial; imported closure claim rejected)
+## S0369: distinct-summands Balog–Szemerédi (✅ full ranked closure)
 
-The [digit-box and aspect-ratio developments](S0369-SCOPE.md) verify the explicit counterexamples, Chebyshev lower estimates in terms of `n/q`, the direct-density negative answers, and the arbitrarily-slow aspect-ratio refinement. `Closure.lean` additionally proves `s0369_arbitrary_triple_upper` for arbitrary finite triples. The complete ranked lower half remains open: `example_rectangle_lower` assumes `εq ≤ 1`, while digit-graph admissibility at density `1-ε` requires `εq ≥ 1`. Thus the imported claim of a complete minimax closure was incorrect and is not carried into this branch. Run `./replays/check-s0369.sh` for the strict three-module cold replay and 25 allowed-axiom reports.
+[`s0369_ranked_closure`](S0369-SCOPE.md) packages the complete minimax lower/upper statements, direct-density negative answer, and slow-aspect-ratio failure. `lower_bound_strong` proves the strengthened `c³/16` digit-box estimate; at `q = ⌈1/ε⌉`, `εq ≤ 2` yields the exact ranked `c³/32` lower scale. `ranked_lower_example_all` covers every `n ≥ 1`, including a separate one-dimensional case. `s0369_arbitrary_triple_upper_rectangles` gives the explicit retained-rectangle upper witness. `aspect_ratio_failure_divergent` proves both `ratio ≤ ω(|B|)` and `K|B| < |A|` for arbitrary `K`, so the ratio itself diverges. The earlier imported `εq` mismatch was rejected and is now eliminated. Run `./replays/check-s0369.sh` for the strict three-module cold replay and 33 allowed-axiom reports.
 
 ## R229: type-two pure O-sequences (partial)
 

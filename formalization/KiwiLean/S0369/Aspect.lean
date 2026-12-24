@@ -724,7 +724,8 @@ every retention `c ∈ (0,1]`, every proposed constant `C` and every function di
 there are side lengths and a graph of density at least `δ` whose restricted sumset is strictly smaller
 than `|A|`, for which every rectangle of relative size at least `c` has full sumset larger than
 `C|A|`, and whose aspect ratio is at most the prescribed diverging function of `|B|`. -/
-theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : ℝ) (hc0 : 0 < c) (hc1 : c ≤ 1)
+theorem aspect_ratio_failure_divergent (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : ℝ)
+    (hc0 : 0 < c) (hc1 : c ≤ 1) (K : ℕ)
     (ω : ℕ → ℕ) (hω : ∀ K : ℕ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → K ≤ ω N) :
     ∃ m q H L : ℕ, 2 ≤ q ∧ 1 ≤ H ∧ 1 ≤ L
       ∧ δ * ((allA (m + 1 + 1) q (H * L)).card : ℝ) * ((allB (m + 1 + 1) L).card : ℝ)
@@ -734,12 +735,15 @@ theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : �
             c * ((allA (m + 1 + 1) q (H * L)).card : ℝ) ≤ (A'.card : ℝ) →
             c * ((allB (m + 1 + 1) L).card : ℝ) ≤ (B'.card : ℝ) →
             C * ((allA (m + 1 + 1) q (H * L)).card : ℝ) < ((fullRect A' B').card : ℝ))
+      ∧ K * (allB (m + 1 + 1) L).card < (allA (m + 1 + 1) q (H * L)).card
       ∧ (allA (m + 1 + 1) q (H * L)).card ≤ ω ((allB (m + 1 + 1) L).card) * (allB (m + 1 + 1) L).card
       ∧ (allB (m + 1 + 1) L).card ≤ (allA (m + 1 + 1) q (H * L)).card := by
   classical
   have hδpos : (0 : ℝ) < 1 - δ := by linarith
   obtain ⟨q, hq⟩ := exists_nat_ge (2 / (1 - δ))
-  obtain ⟨H, hH⟩ := exists_nat_ge ((1 + δ) / (1 - δ))
+  obtain ⟨H, hHmax⟩ := exists_nat_ge (max ((1 + δ) / (1 - δ)) (K : ℝ))
+  have hH : (1 + δ) / (1 - δ) ≤ (H : ℝ) := (le_max_left _ _).trans hHmax
+  have hHK : (K : ℝ) ≤ (H : ℝ) := (le_max_right _ _).trans hHmax
   have hq2 : 2 ≤ q := by
     have h1 : (2 : ℝ) ≤ (q : ℝ) := by
       have h2 : (2 : ℝ) ≤ 2 / (1 - δ) := by
@@ -822,7 +826,7 @@ theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : �
       positivity
     nlinarith [heq, hmono, hdiff]
   obtain ⟨N₀, hN₀⟩ := hω (q ^ (m + 1 + 1) * H)
-  refine ⟨m, q, H, max 1 N₀, hq2, hH1, le_max_left 1 N₀, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨m, q, H, max 1 N₀, hq2, hH1, le_max_left 1 N₀, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact density_ge hq2 hH1 (le_max_left 1 N₀) hdens
   · exact prodSum_card_lt_hl hq2 hH1 (le_max_left 1 N₀)
   · intro A' B' hA hB
@@ -841,6 +845,16 @@ theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : �
         positivity
       nlinarith [hbig, hpos]
     linarith [hbound, hlt]
+  · rw [card_allA, card_allB]
+    have hpow : (m + 1 + 1) < q ^ (m + 1 + 1) :=
+      Nat.lt_two_pow_self.trans_le (Nat.pow_le_pow_left hq2 (m + 1 + 1))
+    have hKH : K ≤ H := by exact_mod_cast hHK
+    calc
+      K * ((m + 1 + 1) * max 1 N₀) ≤ H * ((m + 1 + 1) * max 1 N₀) :=
+        Nat.mul_le_mul_right _ hKH
+      _ = (m + 1 + 1) * (H * max 1 N₀) := by ring
+      _ < q ^ (m + 1 + 1) * (H * max 1 N₀) :=
+        Nat.mul_lt_mul_of_pos_right hpow (by positivity)
   · show (allA (m + 1 + 1) q (H * max 1 N₀)).card
       ≤ ω ((allB (m + 1 + 1) (max 1 N₀)).card) * (allB (m + 1 + 1) (max 1 N₀)).card
     have hge : q ^ (m + 1 + 1) * H ≤ ω ((m + 1 + 1) * max 1 N₀) := by
@@ -866,7 +880,25 @@ theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : �
           exact Nat.mul_le_mul_left _ h2
   · exact card_allB_le_allA hq2 hH1 (le_max_left 1 N₀)
 
+theorem aspect_ratio_failure (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (c C : ℝ) (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (ω : ℕ → ℕ) (hω : ∀ K : ℕ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → K ≤ ω N) :
+    ∃ m q H L : ℕ, 2 ≤ q ∧ 1 ≤ H ∧ 1 ≤ L
+      ∧ δ * ((allA (m + 1 + 1) q (H * L)).card : ℝ) * ((allB (m + 1 + 1) L).card : ℝ)
+          ≤ ((edges (m + 1 + 1) q (H * L) L).card : ℝ)
+      ∧ (prodSum (m + 1 + 1) q (H * L) L).card < (allA (m + 1 + 1) q (H * L)).card
+      ∧ (∀ (A' : Finset (RowA (m + 1 + 1) q (H * L))) (B' : Finset (RowB (m + 1 + 1) L)),
+            c * ((allA (m + 1 + 1) q (H * L)).card : ℝ) ≤ (A'.card : ℝ) →
+            c * ((allB (m + 1 + 1) L).card : ℝ) ≤ (B'.card : ℝ) →
+            C * ((allA (m + 1 + 1) q (H * L)).card : ℝ) < ((fullRect A' B').card : ℝ))
+      ∧ (allA (m + 1 + 1) q (H * L)).card ≤ ω ((allB (m + 1 + 1) L).card) * (allB (m + 1 + 1) L).card
+      ∧ (allB (m + 1 + 1) L).card ≤ (allA (m + 1 + 1) q (H * L)).card := by
+  obtain ⟨m, q, H, L, hq, hH, hL, hden, hprod, hrect, hK, hω', hBA⟩ :=
+    aspect_ratio_failure_divergent δ hδ0 hδ1 c C hc0 hc1 0 ω hω
+  exact ⟨m, q, H, L, hq, hH, hL, hden, hprod, hrect, hω', hBA⟩
+
 end KiwiLean.S0369
+
+#print axioms KiwiLean.S0369.aspect_ratio_failure_divergent
 
 #print axioms KiwiLean.S0369.card_allA
 #print axioms KiwiLean.S0369.card_allB

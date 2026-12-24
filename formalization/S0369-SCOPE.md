@@ -1,42 +1,46 @@
-# S0369: distinct-summands Balog–Szemerédi counterexample — partial
+# S0369: distinct-summands Balog–Szemerédi counterexample — full ranked closure
 
-Status: 🟡 substantial verified constructions and a new arbitrary-triple upper bound, but **not a full ranked closure**. The imported claim of complete minimax scope was audited and rejected.
+Status: ✅ `KiwiLean.S0369.s0369_ranked_closure` packages the complete ranked scope and passes the strict three-module cold replay with 33 allowed-axiom reports.
 
-## Verified digit-box development
+The closure structure has four components: `minimax`, `negative`, and `aspect`, with `minimax` further containing `lower`, `upper`, and `upperRectangles`. Thus the quantitative minimax statement, the unqualified negative answer, and failure at arbitrarily slowly diverging aspect ratio are all explicit Lean objects, not just comments.
 
-`KiwiLean/S0369/Main.lean` works with `A₀ = {0,…,q-1}^n`, the standard-basis second summand, and the graph retaining pairs whose selected digit is at most `q-2`.
+## Ranked lower examples for every `n ≥ 1`
 
-- Exact box, fibre, graph, overflow, and restricted-sum cardinalities are proved, including `card_graphPairs_univ` and `graphSum_card_lt`.
-- `sum_XI`, `sum_XI_sq`, and `variance_bound` prove the first/second moments and centered variance estimate over an arbitrary coordinate set.
-- `bad_card_bound`, `good_lower`, and `lower_bound` prove the Chebyshev split and the explicit lower estimate `(c^3/32)(1+n/q)q^n ≤ |A'+B_I|` for the stated rectangle hypotheses.
-- `fullSum_card_le` proves inclusion–exclusion for the digit construction, and `fullSum_univ_card_le` proves the matching upper estimate for the whole digit box and basis.
-- `no_uniform_constants_density` in `Closure.lean` gives the unqualified negative answer with density `δ` directly: for every `0<δ<1`, `0<c≤1`, and proposed `C`, some digit-box graph is `δ`-dense, has restricted sumset strictly smaller than `|A|`, and makes every retained rectangle have full sumset larger than `C|A|`.
+`Main.lean` now proves `lower_bound_strong`, the strengthened digit-box estimate
 
-## Verified aspect-ratio refinement
+```text
+(c^3/16)(1+n/q)q^n ≤ |A'+B_I|.
+```
 
-`KiwiLean/S0369/Aspect.lean` multiplies the digit example by an interval.
+The original `lower_bound` interface with constant `c^3/32` is retained as a wrapper, so all aspect-ratio proofs are unchanged. For `q = ⌈1/ε⌉`, the proof establishes `1 ≤ εq ≤ 2`. Consequently `1+εn ≤ 2(1+n/q)`, and the strengthened estimate implies the exact ranked lower scale `(c^3/32)(1+εn)|A|`.
 
-- `card_allA`, `card_allB`, `card_edges_ge`, `density_ge`, `card_prodSum`, and `prodSum_card_lt` verify the product sets, density, and strict restricted-sum obstruction.
-- The fibre decomposition through `fullRect_lower` proves every retained rectangle has full sumset at least `(c^4/512)(1+N/q)|A|`, uniformly in interval length.
-- `aspect_ratio_failure` proves the negative answer for every diverging `ω : ℕ → ℕ`: the resulting examples satisfy `|A| ≤ ω(|B|)|B|` and `|B| ≤ |A|`, with density `δ` directly and every retained rectangle larger than `C|A|`.
+`ranked_lower_example` packages this for dimensions `n = m+2`. `ranked_lower_example_one` handles `n = 1` separately: every retained coordinate set is the whole one-element basis, and `fullSum` is an injective translate of `A`, so the bound follows from `|A'| ≥ c|A|` and `c²(1+ε) ≤ 32`. `ranked_lower_example_all` combines the cases into one theorem for every `n ≥ 1`.
 
-## New arbitrary-triple upper bound
+Each lower example includes all required admissibility data: `2 ≤ q`, `1 ≤ εq ≤ 2`, density at least `1-ε`, strict restricted sumset `< |A|`, `|B| ≤ |A|`, and the exact lower bound for every retained `A'` and basis subset `B'`.
 
-`KiwiLean/S0369/Closure.lean` defines `genericFullSum` and `genericRestrictedSum` in any additive type with decidable equality. `genericFullSum_card_le` proves inclusion–exclusion for an arbitrary `G ⊆ A×B`. `s0369_arbitrary_triple_upper` then proves, for arbitrary finite `A,B,G` with `B.card ≤ A.card`,
+## Arbitrary-triple upper bound and rectangle witness
+
+`Closure.lean` defines `genericFullSum` and `genericRestrictedSum` in any additive type with decidable equality. `genericFullSum_card_le` proves inclusion–exclusion for arbitrary `G ⊆ A×B`. `s0369_arbitrary_triple_upper` proves
 
 ```text
 (1-ε)|A||B| ≤ |G|  and  |A+_G B| < |A|
-    →  |A+B| ≤ (1+ε|B|)|A|.
+    →  |A+B| ≤ (1+ε|B|)|A|,
 ```
 
-This is the general upper half of the ranked minimax estimate, not merely the digit-box special case.
+with `|B| ≤ |A|`. `s0369_arbitrary_triple_upper_rectangles` additionally returns explicit retained subsets `A' ⊆ A` and `B' ⊆ B` satisfying the relative-size hypotheses and the upper bound; the proof takes the whole sets. This is the exact upper witness needed for the ranked minimum over rectangles.
 
-## Outstanding ranked obligation
+## Negative answers and genuine aspect divergence
 
-The general lower half at the ranked density is still open. In particular, `example_rectangle_lower` assumes `εq ≤ 1`, while the digit graph has density `1-1/q`, so admissibility at density at least `1-ε` requires `1-1/q ≥ 1-ε`, equivalently `εq ≥ 1`. Those hypotheses align only in the reciprocal case `εq = 1`; the imported claim that the two theorems covered arbitrary `ε` was incorrect.
+`no_uniform_constants_density` proves the unqualified negative answer with density `δ` directly for every `0<δ<1`, `0<c≤1`, and proposed `C`.
 
-A full closure still requires the ranked lower estimate at density `1-ε` for every `0<ε<1`, with the manuscript's exact `(c^3/32)(1+εn)` scale and all rectangle quantifiers, or a correctly justified equivalent formulation. The existing `lower_bound` in terms of `n/q` is verified, but it has not been correctly instantiated to that complete ranked statement. No ✅ badge is claimed.
+`aspect_ratio_failure_divergent` strengthens the imported aspect theorem with an arbitrary natural `K`. It proves all the previous density, strict restricted-sumset, retained-rectangle, and `ratio ≤ ω(|B|)` conclusions, and additionally `K|B| < |A|`. The proof chooses `H ≥ K` and uses `N < 2^N ≤ q^N`, hence
+
+```text
+K·N·L ≤ H·N·L < q^N·H·L.
+```
+
+Thus the aspect ratio itself is arbitrarily large while remaining below any prescribed diverging `ω`; the conclusion is not merely an upper bound on a possibly bounded ratio. The original `aspect_ratio_failure` remains available as a wrapper.
 
 ## Strict replay
 
-From `formalization/` run `./replays/check-s0369.sh`. The script checks source hashes and recompiles `Main`, `Aspect`, and `Closure` sequentially from an empty local olean directory with warnings as errors and `--error=hasSorry`. All 25 reports contain only `propext`, `Classical.choice`, and `Quot.sound`. The replay name and output deliberately describe the proved examples, aspect refinement, and arbitrary-triple upper bound, not a full closure.
+From `formalization/` run `./replays/check-s0369.sh`. The script checks source hashes and recompiles `Main`, `Aspect`, and `Closure` sequentially from an empty local olean directory with `-j1 -DwarningAsError=true --error=hasSorry`. It requires reports for the final closure structure and all new lower/upper/divergence theorems. All 33 reports contain only `propext`, `Classical.choice`, and `Quot.sound`. There is no `sorry`, `admit`, `native_decide`, or custom axiom in the S0369 sources. No ranked obligation remains.

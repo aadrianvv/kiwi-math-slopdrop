@@ -567,15 +567,15 @@ theorem good_lower {m q : ℕ} (hq : 2 ≤ q) (A : Finset (Fin (m + 1 + 1) → F
   rw [← hcard]
   exact le_trans hlow (le_trans hmono hcast)
 
-/-- **The ranked minimax lower bound.** For a digit box of side `q` in dimension `m + 2`, a set
+/-- **A strengthened digit-box lower bound.** For a digit box of side `q` in dimension `m + 2`, a set
 `A` of rows of relative size at least `c` and a coordinate set `I` of relative size at least `c`,
 the full sumset of `A` with the basis vectors indexed by `I` has size at least
-`(c^3/32) (1 + n/q) q^n` with `n = m + 2`. -/
-theorem lower_bound {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
+`(c^3/16) (1 + n/q) q^n` with `n = m + 2`. -/
+theorem lower_bound_strong {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
     (A : Finset (Fin (m + 1 + 1) → Fin q)) (I : Finset (Fin (m + 1 + 1)))
     (hA : c * (q : ℝ) ^ (m + 1 + 1) ≤ (A.card : ℝ))
     (hI : c * ((m + 1 + 1 : ℕ) : ℝ) ≤ (I.card : ℝ)) :
-    (c ^ 3 / 32) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)
+    (c ^ 3 / 16) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)
       ≤ ((fullSum A I).card : ℝ) := by
   classical
   have hq0 : (0 : ℝ) < (q : ℝ) := by
@@ -635,19 +635,19 @@ theorem lower_bound {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c 
         rw [← hIc, ← hQN] at hb
         exact hb
       nlinarith [h1, hIc8, hIcpos, hq0, hQNpos, hc0, hc1, hqle]
-    have hkey : c ^ 3 / 32 * (1 + N / (q : ℝ)) ≤ c ^ 2 * N / (4 * (q : ℝ)) := by
+    have hkey : c ^ 3 / 16 * (1 + N / (q : ℝ)) ≤ c ^ 2 * N / (4 * (q : ℝ)) := by
       rw [← sub_nonneg]
-      have hexp : c ^ 2 * N / (4 * (q : ℝ)) - c ^ 3 / 32 * (1 + N / (q : ℝ))
-          = (c ^ 2 * (8 * N - c * ((q : ℝ) + N))) / (32 * (q : ℝ)) := by
+      have hexp : c ^ 2 * N / (4 * (q : ℝ)) - c ^ 3 / 16 * (1 + N / (q : ℝ))
+          = (c ^ 2 * (4 * N - c * ((q : ℝ) + N))) / (16 * (q : ℝ)) := by
         field_simp
         ring
       rw [hexp]
-      have h1 : c * ((q : ℝ) + N) ≤ 8 * N := by
+      have h1 : c * ((q : ℝ) + N) ≤ 4 * N := by
         have h2 := mul_le_mul_of_nonneg_right hc1 (le_of_lt hq0)
         nlinarith [h2, hqle, hc1, hc0, hN1]
-      have hnum : 0 ≤ 8 * N - c * ((q : ℝ) + N) := by linarith
+      have hnum : 0 ≤ 4 * N - c * ((q : ℝ) + N) := by linarith
       positivity
-    have hscalar : (c ^ 3 / 32) * (1 + N / (q : ℝ)) * QN
+    have hscalar : (c ^ 3 / 16) * (1 + N / (q : ℝ)) * QN
         ≤ (c ^ 2 * N / (4 * (q : ℝ))) * QN := by
       have h := mul_le_mul_of_nonneg_right hkey (le_of_lt hQNpos)
       linarith
@@ -683,22 +683,41 @@ theorem lower_bound {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c 
       have hc2 : c ^ 2 ≤ 1 := by nlinarith [hc1, hc0]
       calc c ^ 2 * (q : ℝ) ≤ 1 * (q : ℝ) := mul_le_mul_of_nonneg_right hc2 (le_of_lt hq0)
         _ = (q : ℝ) := one_mul _
-    have h6 : c ^ 2 * ((q : ℝ) + N) ≤ 32 * (q : ℝ) := by
+    have h6 : c ^ 2 * ((q : ℝ) + N) ≤ 16 * (q : ℝ) := by
       have h7 : c ^ 2 * ((q : ℝ) + N) = c ^ 2 * (q : ℝ) + c ^ 2 * N := by ring
       rw [h7]
       linarith
-    have hkey : c ^ 3 / 32 * (1 + N / (q : ℝ)) ≤ c := by
+    have hkey : c ^ 3 / 16 * (1 + N / (q : ℝ)) ≤ c := by
       rw [← sub_nonneg]
-      have hexp : c - c ^ 3 / 32 * (1 + N / (q : ℝ))
-          = (c * (32 * (q : ℝ) - c ^ 2 * ((q : ℝ) + N))) / (32 * (q : ℝ)) := by
+      have hexp : c - c ^ 3 / 16 * (1 + N / (q : ℝ))
+          = (c * (16 * (q : ℝ) - c ^ 2 * ((q : ℝ) + N))) / (16 * (q : ℝ)) := by
         field_simp
       rw [hexp]
-      have hnum : 0 ≤ 32 * (q : ℝ) - c ^ 2 * ((q : ℝ) + N) := by linarith
+      have hnum : 0 ≤ 16 * (q : ℝ) - c ^ 2 * ((q : ℝ) + N) := by linarith
       positivity
-    have hxf : (c ^ 3 / 32) * (1 + N / (q : ℝ)) * QN ≤ c * QN := by
+    have hxf : (c ^ 3 / 16) * (1 + N / (q : ℝ)) * QN ≤ c * QN := by
       have h := mul_le_mul_of_nonneg_right hkey (le_of_lt hQNpos)
       linarith
     linarith [hxf, hAc', hcast]
+/-- The original `c^3/32` lower-bound interface, derived from the stronger estimate. -/
+theorem lower_bound {m q : ℕ} (hq : 2 ≤ q) {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (A : Finset (Fin (m + 1 + 1) → Fin q)) (I : Finset (Fin (m + 1 + 1)))
+    (hA : c * (q : ℝ) ^ (m + 1 + 1) ≤ (A.card : ℝ))
+    (hI : c * ((m + 1 + 1 : ℕ) : ℝ) ≤ (I.card : ℝ)) :
+    (c ^ 3 / 32) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)
+      ≤ ((fullSum A I).card : ℝ) := by
+  have hcoef : c ^ 3 / 32 ≤ c ^ 3 / 16 := by
+    have hc : 0 ≤ c ^ 3 := by positivity
+    linarith
+  have hpos : 0 ≤ (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1) := by
+    positivity
+  calc
+    (c ^ 3 / 32) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1) =
+        (c ^ 3 / 32) * ((1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)) := by ring
+    _ ≤ (c ^ 3 / 16) * ((1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1)) :=
+      mul_le_mul_of_nonneg_right hcoef hpos
+    _ = (c ^ 3 / 16) * (1 + ((m + 1 + 1 : ℕ) : ℝ) / (q : ℝ)) * (q : ℝ) ^ (m + 1 + 1) := by ring
+    _ ≤ ((fullSum A I).card : ℝ) := lower_bound_strong hq hc0 hc1 A I hA hI
 
 
 /-- The pairs the graph keeps: those whose digit is not maximal. -/
@@ -1091,5 +1110,6 @@ end KiwiLean.S0369
 #print axioms KiwiLean.S0369.variance_bound
 #print axioms KiwiLean.S0369.bad_card_bound
 #print axioms KiwiLean.S0369.good_lower
+#print axioms KiwiLean.S0369.lower_bound_strong
 #print axioms KiwiLean.S0369.lower_bound
 #print axioms KiwiLean.S0369.fullSum_card_le

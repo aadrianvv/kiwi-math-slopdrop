@@ -39,6 +39,10 @@ required = {
     "KiwiLean.S0369.fullRect_lower", "KiwiLean.S0369.density_ge",
     "KiwiLean.S0369.aspect_ratio_failure", "KiwiLean.S0369.genericFullSum_card_le",
     "KiwiLean.S0369.s0369_arbitrary_triple_upper", "KiwiLean.S0369.no_uniform_constants_density",
+    "KiwiLean.S0369.lower_bound_strong", "KiwiLean.S0369.aspect_ratio_failure_divergent",
+    "KiwiLean.S0369.ranked_lower_example", "KiwiLean.S0369.ranked_lower_example_one",
+    "KiwiLean.S0369.ranked_lower_example_all", "KiwiLean.S0369.s0369_arbitrary_triple_upper_rectangles",
+    "KiwiLean.S0369.s0369_minimax_closure", "KiwiLean.S0369.s0369_ranked_closure",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")
@@ -46,5 +50,5 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 for name, raw in pairs:
     if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
         sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
-print(f"Checked S0369 examples, aspect refinement, and arbitrary-triple upper bound ({len(pairs)} axiom reports).")
+print(f"Checked the complete S0369 ranked closure ({len(pairs)} axiom reports).")
 PY
