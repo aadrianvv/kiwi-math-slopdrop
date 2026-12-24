@@ -1,0 +1,46 @@
+{
+  "base": "a2028ecba934c2c964cf905105841914d1fae8dc",
+  "scope": "Proves the within-row fourth cost on the true coupled finite arrays. Native signed Stieltjes transfer compares both original physical atom sums with the corresponding physical Brownian integral, every clipped prefix and every time, from a uniform joint mesh bound. Complete combined original dyadic rate and final prefactor are not claimed here.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PairedRowPrice",
+      "sha256": "de2d0c3452c4d8c5f9aa3064c9ca2977bf426c63000706d40ff0a41345eb12c4",
+      "strict_native_exit": 0,
+      "olean_sha256": "aeb3ecaab168208c3a0e9f8ffc9e0fc23c7577830a1f82c8d1f264de51a587ee",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PairedRows": "0f94e9ba164494961936123b7f8d84b9d6f866b40210fad37f37a9d9f3f25576",
+        "KiwiLean.R033.GroupResidualMax": "f2ad5d6998cb1c29b1895c97c7d91b2b0fe3cc1753fc72408f7dca59ad23a055"
+      },
+      "axioms_output": "'KiwiLean.R033.genuine_row_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.actual_clipped_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SignedBlockTransform",
+      "sha256": "49e6014c46a0c791ec685da491c16441104c7be5cad5be0b8d4a09bec7cd3f2b",
+      "strict_native_exit": 0,
+      "olean_sha256": "0f05afa0f7102ddd96970fb1052b0516ad7bee585fecdf58527b54733580deee",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PhysicalInterpolation": "ab0298ed21c16e935c162e16108f5e96627eeebb40d319d413cb08e17ddf0868"
+      },
+      "axioms_output": "'KiwiLean.R033.coupled_block_transform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DyadPathCore",
+      "sha256": "d99bab8052e1f5f778f514a791c57e86690a58ec4ca28010d09fc4cc26ca9393",
+      "strict_native_exit": 0,
+      "olean_sha256": "fc6aa6e47d64d7e6f65120fa4f415422bfbc3374ee6b3f8f45a8d8ef433efbee",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianWindow": "2dfd59e773caf9146784dab27860216ed71f4666646de3e4634496a28c106bd9",
+        "KiwiLean.R033.DyadicUtilities": "dac2b0a2baaaef0a0511131b887d4a32b821a4b0e71208ed3f57c345f1eaa838"
+      },
+      "axioms_output": "'KiwiLean.R033.liteFieldProfile' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
