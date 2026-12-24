@@ -7,6 +7,7 @@ import KiwiLean.R404.Dec24R398AbsoluteDisk
 import KiwiLean.R404.PivotalDiskOrder
 import KiwiLean.R404.SnapshotTests
 import KiwiLean.R404.CutoffSnapshot
+import KiwiLean.R404.CutoffCellSum
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -131,6 +132,15 @@ theorem ranked_from_critical_tests
   obtain ⟨v,hv⟩ := Cutoff.snapshot_of_critical hc (powerOrder_of_bounds bounds) input
   exact ranked_from_one_limit hv
 
+/-- At a fixed cell size the family of masks has cardinality
+independent of the lattice mesh. -/
+theorem ranked_from_cell_tests
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.CellTests e) :
+    JointConclusion := by
+  obtain ⟨c,U,hc,_,bounds⟩ := proved_disk_four_arms
+  obtain ⟨v,hv⟩ := Cutoff.snapshot_of_cells hc (powerOrder_of_bounds bounds) input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -158,6 +168,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_one_limit
 #print axioms ranked_from_finite_tests
 #print axioms ranked_from_critical_tests
+#print axioms ranked_from_cell_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

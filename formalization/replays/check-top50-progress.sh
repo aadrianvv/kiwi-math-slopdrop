@@ -70,6 +70,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{CutoffPairPrice,CutoffCollisions,CutoffClose,CutoffResponse,CutoffAtoms,CutoffCritical,CutoffFrames,CutoffSnapshot})
       modules+=(KiwiLean.R404.{CutoffFan,CutoffBypass,CutoffDisks,CutoffProtected,CutoffFifth,CutoffFifthCost})
       modules+=(KiwiLean.R404.{CutoffCoarse,CutoffCoarseGuard,CutoffCoarseApprox,CutoffCellFrame,CutoffCover})
+      modules+=(KiwiLean.R404.{CutoffCellLaw,CutoffOccupied,CutoffCellSum})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -208,6 +209,7 @@ for result in "$@"; do
     R007)
       modules+=(KiwiLean.R007.{AllAreaCap,PartitionPrice,CubicBallot,ExactWingTail,ExactWingEnergy})
       modules+=(KiwiLean.R007.{ForwardCuts,AverageBallot,RobustCount,GraphicalPower})
+      modules+=(KiwiLean.R007.{CentralBuffer,CompactCarrier,BufferedSplice,CarrierBins,CarrierPrice,PairComparison,ComparisonPower})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})
@@ -221,6 +223,8 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{EvenPairs,EvenRecovery,FoldLaw,FoldDecoder,ScalarAngle,ScalarPlane})
       modules+=(KiwiLean.S0005.{Axis,AxisNorms,AxisBounds,AxisDecay,AxisL2,AxisRecovery})
       modules+=(KiwiLean.S0005.{AxisApprox,AxisObserve,AxisUnweight,AxisBox,AxisLaw,AxisReadout})
+      modules+=(KiwiLean.S0005.{AxisRaw,AxisJet,AxisCompensation,AxisDerivation,AxisVariation,AxisCorrelation,AxisGenerator})
+      modules+=(KiwiLean.S0005.{AxisPolar,AxisSecond,AxisSums})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

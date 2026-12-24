@@ -51,7 +51,7 @@ private theorem w_step (k i : ℕ) :
   rw [min_mul_of_nonneg _ _ (by positivity),one_mul,div_mul_cancel₀ _ (by positivity)]
   simp [min_comm]
 
-private theorem weighted_cuts {n : ℕ} (u : atArea n) (b : Fin n.sqrt → Bool) (k : ℕ) :
+theorem weighted_cuts {n : ℕ} (u : atArea n) (b : Fin n.sqrt → Bool) (k : ℕ) :
     let v := (scramble b u).val.counts
     (cappedMass k v.2:ℝ) - cappedMass k v.1 =
       ∑ i : Fin n.sqrt, min 1 ((k:ℝ)/(i.val+1)) * (signStep (weightedStep u i) (b i):ℝ) := by

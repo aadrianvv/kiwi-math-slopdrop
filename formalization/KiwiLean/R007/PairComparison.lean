@@ -6,8 +6,8 @@ noncomputable section
 namespace KiwiLean.R007
 open MeasureTheory ProbabilityTheory YoungDiagram Set Finset
 open scoped ENNReal
-local instance (n:ℕ):MeasurableSpace (Nat.Partition n):=⊤
-local instance (n:ℕ):DiscreteMeasurableSpace (Nat.Partition n) := inferInstanceAs (@DiscreteMeasurableSpace (Nat.Partition n) ⊤)
+local instance comparisonMeasurable (n:ℕ):MeasurableSpace (Nat.Partition n):=⊤
+local instance comparisonDiscrete (n:ℕ):DiscreteMeasurableSpace (Nat.Partition n) := inferInstanceAs (@DiscreteMeasurableSpace (Nat.Partition n) ⊤)
 theorem dominates_antisymm {A B:YoungDiagram}(h:Dominates A B)(k:Dominates B A):A=B := by
   have E (i:ℕ):rowPrefix A i=rowPrefix B i:=le_antisymm (k i) (h i)
   apply SetLike.ext

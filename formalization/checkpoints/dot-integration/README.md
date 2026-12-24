@@ -286,6 +286,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **25.** [AxisRecovery](../../KiwiLean/S0005/AxisRecovery.lean) extracts the next weighted radial level from integer frequencies of the scalar projection. [AxisUnweight](../../KiwiLean/S0005/AxisUnweight.lean) removes the angular variance weight by regularized division. [AxisReadout](../../KiwiLean/S0005/AxisReadout.lean) gives a Borel map to the joint occupation of squared radius and scalar direction, assuming the [moment identities](../../KiwiLean/S0005/Axis.lean) and zero time at the poles. Deriving these hypotheses from general-dimensional Brownian motion remains open.
 * **7.** [CutoffCoarseApprox](../../KiwiLean/R404/CutoffCoarseApprox.lean) bounds the loss in replacing marked sites by entire cells for crossings with positive padding. [CutoffCover](../../KiwiLean/R404/CutoffCover.lean) gives a finite set of cell indices independent of the mesh.
 
+### Dominance, cell tests and the angular generator
+
+* **12.** [ComparisonPower](../../KiwiLean/R007/ComparisonPower.lean) proves that a given direction of dominance and comparability in either direction each have probability at least c/n for two independent uniform partitions of n at all sufficiently large n. [CarrierBins](../../KiwiLean/R007/CarrierBins.lean) matches the two partitions by Durfee side and a second integer statistic. The asymptotic equivalents remain open.
+* **7.** [CutoffCellSum](../../KiwiLean/R404/CutoffCellSum.lean) reduces the negative-tilt limit to finite sums of masked crossing probabilities. The [joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) still requires the resulting comparison tests.
+* **25.** [AxisGenerator](../../KiwiLean/S0005/AxisGenerator.lean) derives the scalar moment recurrences from scaling and a compensated expectation identity. [AxisSecond](../../KiwiLean/S0005/AxisSecond.lean) proves the two directional derivative formulas away from zero, and [AxisSums](../../KiwiLean/S0005/AxisSums.lean) sums the angular variance over an orthonormal basis.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
