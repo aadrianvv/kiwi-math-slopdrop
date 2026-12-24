@@ -65,3 +65,14 @@ import KiwiLean.S0333.RankChain
 #print axioms KiwiLean.S0333.hitProb_rankTop_succ_le
 #print axioms KiwiLean.S0333.hitProb_rankTop_le_mul
 #print axioms KiwiLean.S0333.hitProb_rankTop_le_mul_power
+#print axioms KiwiLean.S0333.FinPath.firstHitAge
+#print axioms KiwiLean.S0333.FinPath.firstHitAge_nil
+#print axioms KiwiLean.S0333.FinPath.firstHitAge_cons
+#print axioms KiwiLean.S0333.FinPath.firstHitAge_le
+#print axioms KiwiLean.S0333.FinPath.firstHitAge_eq_of_not_hits
+#print axioms KiwiLean.S0333.FinPath.firstHitAge_lower_cast
+#print axioms KiwiLean.S0333.FinPath.eventProb_not_hits
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_lower
+#print axioms KiwiLean.S0333.FinPath.expectedHitAge_lower_of_hitProb_le_quarter
+#print axioms KiwiLean.S0333.expectedHitAge_rankTop_lower

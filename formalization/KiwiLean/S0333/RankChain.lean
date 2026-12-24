@@ -305,6 +305,18 @@ lemma hitProb_rankTop_le_mul_power {K : ℕ} (hK : 0 < K) {p ρ : ℝ}
       apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg n)
       simpa using mul_le_mul_of_nonneg_right hp1 (pow_nonneg hρ0 (K - 1))
 
+lemma expectedHitAge_rankTop_lower {K : ℕ} (hK : 0 < K) {p ρ : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hqne : 1 - p ≠ 0)
+    (hρ : ρ = p / (1 - p)) (hρ0 : 0 ≤ ρ) (n : ℕ)
+    (hn : (n : ℝ) * ρ ^ (K - 1) ≤ 1 / 4) :
+    3 * (n : ℝ) / 4 ≤ expectedHitAge (rankStep p) (fun j => j = rankZero K)
+      (rankTop K) n := by
+  have hP0 : ∀ x y : RankState K, 0 ≤ rankStep p x y :=
+    fun x y => rankStep_nonneg hp0 hp1 x y
+  have hhit : hitProb (rankStep p) (fun j => j = rankZero K) (rankTop K) n ≤ 1 / 4 :=
+    (hitProb_rankTop_le_mul_power hK hp0 hp1 hqne hρ hρ0 n).trans hn
+  exact expectedHitAge_lower_of_hitProb_le_quarter hP0 (rankStep_total p) _ _ _ hhit
+
 end
 
 end KiwiLean.S0333

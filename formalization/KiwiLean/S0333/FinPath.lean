@@ -256,6 +256,102 @@ lemma hitProb_monotone [Fintype V] {P : V → V → ℝ}
     (A : V → Prop) (x : V) : Monotone (hitProb P A x) :=
   monotone_nat_of_le_succ (hitProb_step hP0 hP1 A x)
 
+def firstHitAge (A : V → Prop) [DecidablePred A] {n : ℕ} {x : V} :
+    FinPath V x n → ℕ
+  | .nil _ => 0
+  | .cons x y xs => if A x then 0 else firstHitAge A xs + 1
+
+@[simp] lemma firstHitAge_nil (A : V → Prop) [DecidablePred A] (x : V) :
+    firstHitAge A (.nil x) = 0 := by rfl
+
+@[simp] lemma firstHitAge_cons (A : V → Prop) [DecidablePred A] {n : ℕ} {x : V}
+    (y : V) (xs : FinPath V y n) :
+    firstHitAge A (.cons x y xs) = if A x then 0 else firstHitAge A xs + 1 := by rfl
+
+lemma firstHitAge_le (A : V → Prop) [DecidablePred A] {n : ℕ} {x : V}
+    (xs : FinPath V x n) : firstHitAge A xs ≤ n := by
+  induction xs with
+  | nil => simp
+  | cons x y xs ih =>
+      by_cases h : A x
+      · simp [h]
+      · simpa [h] using Nat.add_le_add_right ih 1
+
+lemma firstHitAge_eq_of_not_hits (A : V → Prop) [DecidablePred A] {n : ℕ} {x : V}
+    (xs : FinPath V x n) (hnot : ¬ Hits A xs) : firstHitAge A xs = n := by
+  induction xs with
+  | nil => rfl
+  | cons x y xs ih =>
+      have hA : ¬ A x := by
+        intro h
+        apply hnot
+        exact Or.inl h
+      have htail : ¬ Hits A xs := by
+        intro h
+        apply hnot
+        exact Or.inr h
+      rw [firstHitAge_cons, ite_eq_right hA, ih htail]
+
+lemma firstHitAge_lower_cast (A : V → Prop) [DecidablePred A] {n : ℕ} {x : V}
+    (xs : FinPath V x n) [Decidable (Hits A xs)] :
+    (if Hits A xs then (0 : ℝ) else (n : ℝ)) ≤ (firstHitAge A xs : ℝ) := by
+  by_cases h : Hits A xs
+  · rw [ite_eq_left h]
+    exact Nat.cast_nonneg _
+  · rw [ite_eq_right h, firstHitAge_eq_of_not_hits A xs h]
+
+lemma eventProb_not_hits [Fintype V] {P : V → V → ℝ}
+    (hP1 : ∀ x, ∑ y, P x y = 1) (A : V → Prop) (x : V) (n : ℕ) :
+    eventProb P (n := n) (x := x) (fun xs : FinPath V x n => ¬ Hits A xs) =
+      1 - hitProb P A x n := by
+  classical
+  unfold hitProb eventProb
+  rw [← sum_mass hP1 x n, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro xs _
+  by_cases h : Hits A xs <;> simp [h]
+
+def expectedHitAge [Fintype V] (P : V → V → ℝ) (A : V → Prop) [DecidablePred A]
+    (x : V) (n : ℕ) : ℝ :=
+  ∑ xs : FinPath V x n, mass P xs * (firstHitAge A xs : ℝ)
+
+lemma expectedHitAge_lower [Fintype V] {P : V → V → ℝ}
+    (hP0 : ∀ x y, 0 ≤ P x y) (hP1 : ∀ x, ∑ y, P x y = 1)
+    (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ) :
+    (n : ℝ) * (1 - hitProb P A x n) ≤ expectedHitAge P A x n := by
+  classical
+  calc
+    (n : ℝ) * (1 - hitProb P A x n) =
+        (n : ℝ) * eventProb P (n := n) (x := x)
+          (fun xs : FinPath V x n => ¬ Hits A xs) := by
+      rw [eventProb_not_hits hP1]
+    _ = ∑ xs : FinPath V x n, mass P xs *
+        (if Hits A xs then (0 : ℝ) else (n : ℝ)) := by
+      unfold eventProb
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro xs _
+      by_cases h : Hits A xs
+      · simp [h]
+      · simp [h, mul_comm]
+    _ ≤ expectedHitAge P A x n := by
+      unfold expectedHitAge
+      apply Finset.sum_le_sum
+      intro xs _
+      exact mul_le_mul_of_nonneg_left (firstHitAge_lower_cast A xs) (mass_nonneg hP0 xs)
+
+lemma expectedHitAge_lower_of_hitProb_le_quarter [Fintype V] {P : V → V → ℝ}
+    (hP0 : ∀ x y, 0 ≤ P x y) (hP1 : ∀ x, ∑ y, P x y = 1)
+    (A : V → Prop) [DecidablePred A] (x : V) (n : ℕ)
+    (hhit : hitProb P A x n ≤ 1 / 4) :
+    3 * (n : ℝ) / 4 ≤ expectedHitAge P A x n := by
+  calc
+    3 * (n : ℝ) / 4 = (n : ℝ) * (1 - 1 / 4) := by ring
+    _ ≤ (n : ℝ) * (1 - hitProb P A x n) := by
+      apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg n)
+      linarith
+    _ ≤ expectedHitAge P A x n := expectedHitAge_lower hP0 hP1 A x n
+
 end FinPath
 
 end

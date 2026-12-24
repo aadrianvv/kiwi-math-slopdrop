@@ -1,6 +1,6 @@
 # S0333 formalization scope
 
-Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract excursion and hitting bounds are proved; actual-countdown coupling, absorption lower bounds, and asymptotic families remain open.
+Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; abstract excursion, hitting, and capped-age expectation bounds are proved; actual-countdown coupling, actual absorption lower bounds, and asymptotic families remain open.
 
 ## Checked statements
 
@@ -27,6 +27,8 @@ These are exact algebraic lemmas only. They do not define a hitting time or a st
 `KiwiLean/S0333/RankChain.lean` defines the abstract rank state `Fin (K+1)` and its zero-absorbing, top-hold/down, and interior down/up kernel `rankStep`. It proves nonnegativity, total mass one, and the exact weighted-sum formulas at zero, at the top, and in the interior. This kernel is not yet coupled to the actual countdown chain.
 
 For `ρ = p/(1-p)`, `rank_martingale_identity` proves the interior identity `pρ^(k-1) + (1-p)ρ^(k+1) = ρ^k`. Horizon induction then proves `hitBeforeProb_rank_le`: the abstract probability of hitting rank zero before rank `K`, starting at `k`, is at most `ρ^k` in every finite horizon. `hitProb_rank_le_hitBefore_add_top` decomposes ordinary hitting into an excursion term plus hitting from the top. The resulting top recurrence is iterated by `hitProb_rankTop_le_mul` and `hitProb_rankTop_le_mul_power`, yielding `hitProb rankStep zero (rankTop K) n ≤ nρ^(K-1)` for `0 ≤ p ≤ 1`. These are complete finite-horizon theorems for the abstract rank kernel only; they are not yet theorems about the actual countdown state.
+
+`FinPath.firstHitAge` defines the first hitting index, capped at the path horizon when there is no hit. It proves the age is at most the horizon and equals the horizon on every miss. `expectedHitAge_lower` then proves the generic expectation bound `n(1-hitProb) ≤ expectedHitAge`, with `expectedHitAge_lower_of_hitProb_le_quarter` giving `3n/4` when the hit probability is at most `1/4`. `expectedHitAge_rankTop_lower` specializes this to the abstract top rank under `nρ^(K-1) ≤ 1/4`. No actual-chain expectation is inferred without the outstanding bit-level coupling and countdown censoring proof.
 
 `KiwiLean/S0333/Chain.lean` now defines the actual finite state `State T K = Option (Σ _ : Fin T, Word K)`, where `Word K = Σ k : Fin K, Fin k → Bool` is a binary word of length `k < K`. It defines the empty word, dependent append and erase operations, and the countdown predecessor. `card_Word` proves exactly `2^K-1` words by the finite geometric sum, and `card_State` proves exactly `1+T(2^K-1)` states.
 
@@ -70,7 +72,7 @@ From `formalization` run:
 ./replays/check-s0333.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, and `RankChain.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 60 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
+The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, and `RankChain.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 71 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
 
 ## Outstanding ranked scope
 
