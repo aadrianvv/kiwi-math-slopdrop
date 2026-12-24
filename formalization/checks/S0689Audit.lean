@@ -7,6 +7,7 @@ import KiwiLean.S0689.Generators
 import KiwiLean.S0689.FactorialCyclic
 import KiwiLean.S0689.PartialSums
 import KiwiLean.S0689.Greedy
+import KiwiLean.S0689.Recovery
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -123,3 +124,7 @@ import KiwiLean.S0689.Greedy
 #print axioms KiwiLean.S0689.Weighted.greedyRound_eq_of_abs_remainder_lt
 #print axioms KiwiLean.S0689.Weighted.greedyUpTo_succ_eq_single_add_of_remainder
 #print axioms KiwiLean.S0689.Weighted.greedyUpTo_eq_of_greedyRecovery
+#print axioms KiwiLean.S0689.Weighted.greedy_tail_step_bounds
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_add_tail_of_max
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_head_eq_of_cutoff
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_add_tail_of_cutoff

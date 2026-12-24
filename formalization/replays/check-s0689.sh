@@ -1,6 +1,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-export PATH="$HOME/.elan/bin:$PATH"
+root="$(git rev-parse --show-toplevel)"
+export PATH="$root/.toolchain/lean-4.35.0-linux/bin:$HOME/.elan/bin:$PATH"
 lake build Mathlib.Data.Finsupp.Order Mathlib.Data.Nat.Factorial.Basic \
   Mathlib.Basic.Real.Basic Mathlib.Analysis.SpecificLimits.Basic \
   Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Topology.MetricSpace.Defs \
@@ -35,6 +36,8 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/PartialSums.olean" KiwiLean/S0689/PartialSums.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Greedy.olean" KiwiLean/S0689/Greedy.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0689/Recovery.olean" KiwiLean/S0689/Recovery.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0689/Generators.olean" KiwiLean/S0689/Generators.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \

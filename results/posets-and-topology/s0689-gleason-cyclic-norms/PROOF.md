@@ -47,3 +47,7 @@ Gleason's own example \(p_i=(i+1)!-1,\ a_i=1/i\) has consecutive gcd one and sat
        N(x)\le 1/i+(i+1)/(i-1)+1/k\longrightarrow1.
 \]
 This uses \(p_i-(i+1)p_{i-1}=i\). Hence \(N(x)\le1\) for all integers. And \(N(1)=1\): a representation using a largest index \(i\ge2\) must cancel at least \(p_i-1\ge p_i-p_{i-1}\ge p_{i-1}/a_{i-1}\) with earlier terms, already costing at least one, since \(p_j/a_j\) increases. The generator \(p_1=1\) has cost one and realizes the bound. The integer metric, and therefore its completion, have diameter exactly one.
+
+## Formalization status
+
+The [Lean scope and replay record](../../../formalization/S0689-SCOPE.md) verifies the factorial diameter calculation, the general weighted-sequence metric, closed relation quotient and its completeness, exact quotient norms, dense cyclic generators, and the greedy cutoff estimates. `Recovery.lean` now proves the complete **finite** statement of §1, including largest-index recovery and the full cutoff identity for every finite tail (including zero). The strict eleven-module cold replay passes with 123 allowed-axiom reports and no nonallowed axioms. Canonical assembly for an arbitrary infinite tail, cutoff independence, continuous-section stability, total separation, small inductive dimension exactly one, and the final Gleason partition remain open; no full ranked closure is claimed.
