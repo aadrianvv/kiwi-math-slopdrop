@@ -1,0 +1,42 @@
+{
+  "module": "KiwiLean.R007.PinGram",
+  "scope": "Stationary OU pin readouts at the two ends: their exact joint covariances with every monitored time, their variances, and their independence; no finite-window limit asserted by this module.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinGram.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteEndpointLaw": "cd05eb6c41bd9c7a86646811813825003502ec1d8468653ff807cd10f7150182",
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6",
+    "KiwiLean.R007.ActualGaussian": "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954"
+  },
+  "source_sha256": "10642742385a8c7539621e7ee5a61bd9cf0257f7a55b70090e7cbd605472c9c0",
+  "object_sha256": "6f8605b445cf388dbad12d290348c2227078b37e976642b57d62bf86810ca436",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinGram\t10642742385a8c7539621e7ee5a61bd9cf0257f7a55b70090e7cbd605472c9c0\t6f8605b445cf388dbad12d290348c2227078b37e976642b57d62bf86810ca436\t5.299",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pins_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.load_begin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.load_end",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
