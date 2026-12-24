@@ -1,0 +1,66 @@
+{
+  "base": "1a3f0ca9104fc8c120aaf5b1b472e56ae5dc4127",
+  "scope": "Machine-checked simultaneous control of both signed atomic cumulative conventions on the physical Kac mesh. Independently, finite survival is exactly invariant under accepted Gaussian prefix renewal; invariant laws with uniform finite-prefix overlap are unique. No assumption of tail-triviality and no claim of the original iid leading equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.HalflineUnique",
+      "sha256": "3d14c9fd54a79b63fa1820c2a9b1c90168bd38830eb20cbc3974069e3a0ad966",
+      "strict_native_exit": 0,
+      "olean_sha256": "384544e8c7a0229919915a30c06fbf743d592316dbf37bbf2c0d3b8b0a9ba099",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixOverlap": "796e23532514d5786582bd07edfcdac57bb60e128185b6a1a3c9e3fff9fcfc8a",
+        "KiwiLean.R033.MarkovOverlap": "2fb914ad843cf6c4985ccaecfad95536be894057cca59ee38cc19f63ef9dae91"
+      },
+      "axioms_output": "'KiwiLean.R033.halfline_resampling_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixFiniteInvariance",
+      "sha256": "8c558c67f9ff3b55afbad5762b73dc3cfae33366ef90e909f3d746f4c0f13981",
+      "strict_native_exit": 0,
+      "olean_sha256": "7125c0afa04aa8e4b60e03c5c3f8337dad073b1d010f6e85789c76622847630f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PrefixResampling": "12cb38f1fb5727f96bd24c6b21dd8e3ba9907f5ddc1ba9a62f60183592b187bb"
+      },
+      "axioms_output": "'KiwiLean.R033.finite_prefix_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.JumpSides",
+      "sha256": "e32234778f2fd32b591f2ba1becbe6c4a6547a559ec47c89eea52f44dd3f9cea",
+      "strict_native_exit": 0,
+      "olean_sha256": "21636cdd2662e85c42bef7a30bdd80d3399e1696fd5ccf7b958ce80e070ffbb2",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.DiscretePulse": "324e17e6f1579712744000c2ca4d5e30789c03e09af3c6931c287d4272a5817d"
+      },
+      "axioms_output": "'KiwiLean.R033.both_jump_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CumulativeJumps",
+      "sha256": "a641f04326f4b6d5af59a35b7bbd119ce712219d77102fa20c8fdc9d99ee50bc",
+      "strict_native_exit": 0,
+      "olean_sha256": "017a97c836d1a85fe61c7d729e5b53ad8afc20cff03a8c2c6f41a60d083fdbe9",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SignedBlockTransform": "0f05afa0f7102ddd96970fb1052b0516ad7bee585fecdf58527b54733580deee",
+        "KiwiLean.R033.JumpSides": "21636cdd2662e85c42bef7a30bdd80d3399e1696fd5ccf7b958ce80e070ffbb2"
+      },
+      "axioms_output": "'KiwiLean.R033.both_jump_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.two_sign_cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BlockSqrtPrice",
+      "sha256": "b4ebd6abb3b1fe54b2c603b004b65d5c2543038d59fd8b560ead9680bf8221a7",
+      "strict_native_exit": 0,
+      "olean_sha256": "9626f4d457a840dc6da858e4566d0581576f4fdc48a1491fcae4aaa34b682760",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.DyadicGroupScales": "91c0f5c0b8799cbb2d95c43f12f166f517af90909f0bd9c0d676ed065a4f7402"
+      },
+      "axioms_output": "'KiwiLean.R033.dyadic_sqrt_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.eventually_mesh_log' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
