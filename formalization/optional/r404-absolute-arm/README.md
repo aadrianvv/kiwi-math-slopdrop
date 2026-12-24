@@ -30,6 +30,11 @@ compares an open square with a closed square on the same exterior
 configuration. [FillPaintLimit](../../KiwiLean/R404/FillPaintLimit.lean)
 handles simultaneous crossings. Both comparisons remain hypotheses.
 
+`ranked_from_component_tests` replaces the simultaneous comparison
+by [CountTests](../../KiwiLean/R404/AmplitudeCounted.lean). Outside the
+short conditioning annuli the measured events count components
+spanning pairs of rims and test crossings with prescribed colors.
+
 The previous routes are retained. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.

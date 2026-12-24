@@ -14,6 +14,7 @@ import KiwiLean.R404.MomentFixed
 import KiwiLean.R404.FillLimit
 import KiwiLean.R404.AmplitudeLimit
 import KiwiLean.R404.AmplitudePainted
+import KiwiLean.R404.AmplitudeCounted
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -206,6 +207,17 @@ theorem ranked_from_square_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/100
     KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
   exact ranked_from_one_limit hv
 
+open PivotalAngle.Amplitude in
+/-- Count components spanning pairs of rims outside the conditioning
+annuli. The marked test uses a square with its two possible colors. -/
+theorem ranked_from_component_tests {ρ : ℝ} (pos : 0 < ρ) (small : ρ ≤ 1/10000)
+    (angular : Stable (experiment switched ρ))
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.Moment.CountTests e) :
+    JointConclusion := by
+  obtain ⟨v,hv⟩ := Cutoff.Moment.snapshot_of_component_tests
+    KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts pos small angular input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -240,6 +252,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_open_disks
 #print axioms ranked_from_angular_tests
 #print axioms ranked_from_square_tests
+#print axioms ranked_from_component_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

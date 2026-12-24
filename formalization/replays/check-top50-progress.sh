@@ -86,6 +86,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{FillRim,FillMove,FillArms,FillGuard,FillPatch,FillRestore,FillGeneric,FillCell,FillGap,FillPrice,FillLimit})
       modules+=(KiwiLean.R404.{AmplitudeDescent,AmplitudeWindow,AmplitudeBase,AmplitudeCycle,AmplitudeCore,AmplitudeProbe,AmplitudeApprox,AmplitudeLimit})
       modules+=(KiwiLean.R404.{FillSolid,FillPaint,FillAnnuli,FillCoatGuard,FillPaintCost,FillPaintLimit,AmplitudeSquare,AmplitudePainted})
+      modules+=(KiwiLean.R404.{FillComponents,FillCount,FillCountCost,AmplitudeCounted,DiskWires,DiskOrder,DiskSpokes,DiskPolar,DiskRadial,DiskAttach,DiskCorner})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -102,6 +103,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R420.{Boundary,LocalQuadratic,MixedProduct,RowLift,OddGap,Representatives})
       modules+=(KiwiLean.R420.{SliceDual,Induced,Exclusion,Expand,Fiber,MovingProduct,Center,Tilt,ExtraRows,RawRing,SectionFrame,RawDegree})
       modules+=(KiwiLean.R420.{Invariant,MakeChart,Barycenter,BalancePoint,GivenDetection,Given,Shell,ShellSpan,ShellDual,ShellEval})
+      modules+=(KiwiLean.R420.{FacetRows,FacetPivot,PolytopeSocle,Duality,VertexFigure,FigureFace,FigureFrame,FigureSubstitution,PositiveTrace,LocalToGlobal,FigureKernel,FigureSlice})
+      modules+=(KiwiLean.R420.{FigureInduction,ShellBasis,Quadrature,SignatureBound,OddSign,ParityCount})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -248,6 +251,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{LowSurvivalLower,AtomSmooth,PacketSmooth,LowCharge,TailTicket,TailReserve,TailBallot,TailAccepted,BitCorrelation,JointBallot})
       modules+=(KiwiLean.R007.{HighCuts,LowerMixture,ReserveScales,ReserveLosses,ReserveTransfer,StartCharge,StartScale,StartPrice,StationaryExponent})
       modules+=(KiwiLean.R007.{TwinTransfer,TwinSlope,TwinExceptions,TwinCosts,TwinLimits,TwinRate})
+      modules+=(KiwiLean.R007.{MiddlePath,MiddleMean,MiddleDrift,MiddleLaw,MiddleEffect,MiddleBias,MiddleCost,MiddleJoin,MiddleSeries,MiddleReserve,MiddleFinish,MiddleGeometry})
+      modules+=(KiwiLean.R007.{MiddleClip,MiddleOrder,MiddleAccess,MiddleProduct,MiddleScale,MiddlePrice,DominanceExponent})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})

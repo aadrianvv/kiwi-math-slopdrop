@@ -382,6 +382,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **12.** [TwinRate](../../KiwiLean/R007/TwinRate.lean) gives the upper estimate at every power below θ for both ordered dominance and comparability of independent partitions.
 * **7.** [AmplitudePainted](../../KiwiLean/R404/AmplitudePainted.lean) reduces the negative-tilt weak limit to critical tests with prescribed square colors. The [optional adapter](../../optional/r404-absolute-arm/README.md) derives the joint conclusion from the two remaining comparisons.
 
+### Four logarithmic rates and the reduction to one odd-dimensional sign
+
+* **12.** [DominanceExponent](../../KiwiLean/R007/DominanceExponent.lean) gives all four logarithmic limits. Graphical partitions at even sizes and conjugate dominance have exponent θ/2. Both comparisons of independent partitions have exponent θ. The [scope](../../R007-SCOPE.md) distinguishes these limits from the two leading constants.
+* **34.** [PolytopeSocle](../../KiwiLean/R420/PolytopeSocle.lean) proves duality in every dimension. [FigureSlice](../../KiwiLean/R420/FigureSlice.lean) constructs the quotient to a normalized vertex figure. [OddSign](../../KiwiLean/R420/OddSign.lean) reduces reconstruction to a single Hodge–Riemann sign condition on odd-dimensional vertex figures. This sign condition remains open.
+* **7.** [AmplitudeCounted](../../KiwiLean/R404/AmplitudeCounted.lean) reduces convergence to square switches and simultaneous comparisons using component counts. [DiskCorner](../../KiwiLean/R404/DiskCorner.lean) bounds the four corner errors for the short annuli. The [optional adapter](../../optional/r404-absolute-arm/README.md) records the current conditional joint theorem.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

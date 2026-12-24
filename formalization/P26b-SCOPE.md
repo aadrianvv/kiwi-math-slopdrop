@@ -53,20 +53,25 @@ a fixed nongeneric configuration by continuity. The ranked row is partial.
 
 ## Natural coordinates
 
-[Given](KiwiLean/R420/Given.lean) proves `given_recovery` and
-`given_reconstruction` for the supplied real coordinates conditional on
-these statements for centered simplicial polytopes in dimensions d = 2s
-and d−1.
-
-* `DualityIn` gives a trace with socle duality in both dimensions.
-* `InjectivityIn` in dimension d requires multiplication by ℓ² to be
-  injective in degree s−1, and multiplication by ℓ to be injective on
-  the image of each vertex times degree s−1.
+[OddSign](KiwiLean/R420/OddSign.lean) reduces both recovery and
+reconstruction in dimension d = 2s to **one sign condition** in
+dimension 2s−1. Set i = s−1. On a centered simplicial polytope of
+dimension 2i+1, the form (−1)^i deg(ℓ a²) must be positive for every
+nonzero degree-i class a killed by ℓ². This odd-dimensional
+Hodge–Riemann statement remains open in Lean.
 
 The boundary complex consists of the exposed proper faces. Full affine
 dimension means that the span of the coordinate rows and the constant
 row has dimension d+1. The proof permits different complexes in the
-reconstruction statement. The two inputs above are still open in Lean.
+reconstruction statement.
+
+[Given](KiwiLean/R420/Given.lean) uses socle duality in both dimensions,
+injectivity of ℓ² in degree s−1 and injectivity of ℓ on each vertex
+times degree s−1. [Duality](KiwiLean/R420/Duality.lean) supplies the
+socle hypotheses. [FigureSlice](KiwiLean/R420/FigureSlice.lean)
+constructs the projection to the vertex figure and preserves ℓ.
+[LocalToGlobal](KiwiLean/R420/LocalToGlobal.lean) sums the positive
+contributions of the figures to prove injectivity from the sign condition.
 
 [Closure](KiwiLean/R420/Closure.lean) proves the multiplication law (9)
 of §2. The hypotheses on the finite-dimensional reduction are socle
@@ -109,8 +114,11 @@ height using only duality on that section. This avoids a separate
 lower bound theorem for its face numbers.
 
 [ShellEval](KiwiLean/R420/ShellEval.lean) derives socle duality from a
-shelling in both directions and compatible facet evaluations. Constructing
-these data for all centered simplicial polytopes is separate work.
+shelling in both directions and compatible facet evaluations. [PolytopeSocle](KiwiLean/R420/PolytopeSocle.lean)
+constructs these data in every dimension from the exposed faces and
+full rank. [SignatureBound](KiwiLean/R420/SignatureBound.lean) bounds
+the dimension of nonpositive subspaces of the signed pairing in even
+middle degree.
 
 ## Replay
 
