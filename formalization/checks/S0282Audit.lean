@@ -15,6 +15,8 @@ import KiwiLean.S0282.Mass
 import KiwiLean.S0282.Construction
 import KiwiLean.S0282.Cardinality
 import KiwiLean.S0282.IntegerMass
+import KiwiLean.S0282.Parameters
+import KiwiLean.S0282.Explicit
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -146,3 +148,21 @@ import KiwiLean.S0282.IntegerMass
 #print axioms KiwiLean.S0282.integerWeightedMass_div_card_sq_le_one
 #print axioms KiwiLean.S0282.integerWeightedMass_finiteShellConstruction
 #print axioms KiwiLean.S0282.finiteShellConstruction_mass_bounds
+#print axioms KiwiLean.S0282.mul_pow_le_mul_pow_of_one_le
+#print axioms KiwiLean.S0282.explicit_kernel_inequality
+#print axioms KiwiLean.S0282.explicit_kernel_inequality_32
+#print axioms KiwiLean.S0282.exists_explicitShellConstruction
+#print axioms KiwiLean.S0282.explicit_box_lower
+#print axioms KiwiLean.S0282.explicitA_card
+#print axioms KiwiLean.S0282.explicit_sumset_card_le
+#print axioms KiwiLean.S0282.explicit_n_lower
+#print axioms KiwiLean.S0282.explicit_sumset_card_le_mul
+#print axioms KiwiLean.S0282.explicit_sphere_pos
+#print axioms KiwiLean.S0282.explicitA_threeAP
+#print axioms KiwiLean.S0282.explicitS_threeAP
+#print axioms KiwiLean.S0282.explicitS_subset_sumset
+#print axioms KiwiLean.S0282.explicit_Q_div_sphereN_le
+#print axioms KiwiLean.S0282.explicit_mass_bounds
+#print axioms KiwiLean.S0282.explicit_eta
+#print axioms KiwiLean.S0282.explicitBadCoefficient_le
+#print axioms KiwiLean.S0282.explicit_mass_lower_simple

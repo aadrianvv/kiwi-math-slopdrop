@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 complete finite ranked interface verified: progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, random-cell selection, large sphere, local/global sign bounds, literal shell cell, progression-free vector/embedded sums and cell, exact weighted-mass lower bound, actual integer sumset cardinality, `S ⊆ A+A`, and normalized integer weighted-mass bounds. Asymptotic parameters, unboundedness, the required growth conversion, and the final ranked limit remain open.
+Status: 🟡 explicit finite family verified for every `D ≥ 200`: progression-free `A` and `S`, `S ⊆ A+A`, `D^(D^10) ≤ n`, `|A+A| ≤ 5^(D^10)n`, `Q/N ≤ 1/D`, and normalized mass between `1-8(4/D²+1/D)` and `1`. Final sequence assembly, unboundedness and mass limits, and the logarithmic growth conversion remain open.
 
 ## Checked statements
 
@@ -43,6 +43,10 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/IntegerMass.lean` transfers weighted mass to the actual integer sets. For a sphere cell, `embedded_sum_mem_embeddedShellSums_iff` identifies embedded good sums with vector good pairs. An explicit `Finset.card_bij` mapping `(x,y)` to `(embed m x, embed m y)` then proves `integerWeightedMass (embeddedCell m A) (embeddedShellSums m A R w) = weightedGoodMass A R w`. The general filter bound gives mass at most `n²`; combined with the construction's lower bound and exact embedded cardinality, `finiteShellConstruction_mass_bounds` proves `1-c ≤ mass/n² ≤ 1` for positive `n`.
 
+`KiwiLean/S0282/Parameters.lean` gives an elementary explicit parameter family. For `D ≥ 200`, it chooses `d=D^10`, `m=D`, `w=D^8`, `t=2D^8`, `ℓ=32D^8`, and a prime `4D<q≤8D` using Bertrand. Natural-number power estimates prove the short-kernel inequality without logarithms. `exists_explicitShellConstruction` packages the resulting finite construction and large-sphere estimate. The key `explicit_box_lower` inequality is `2D^(D^10)Q(D^12+1) ≤ (2D+1)^(D^10)`.
+
+`KiwiLean/S0282/Explicit.lean` derives the actual set-level estimates from that single box inequality. It defines the explicit integer `A`, `S`, `n`, `Q`, and sphere size; proves progression exclusion and `S ⊆ A+A`; and establishes `D^(D^10) ≤ n`, `|A+A| ≤ 5^(D^10)n`, and `Q/N ≤ 1/D`. The first bad-coefficient term simplifies to `4/D²`, so the total coefficient is at most `8(4/D²+1/D)`. `explicit_mass_lower_simple` and `explicit_mass_bounds` therefore bound normalized integer weighted mass between `1-8(4/D²+1/D)` and `1`.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -51,8 +55,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, `Sums.lean`, `Mass.lean`, `Construction.lean`, `Cardinality.lean`, and `IntegerMass.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 130 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, `Sums.lean`, `Mass.lean`, `Construction.lean`, `Cardinality.lean`, `IntegerMass.lean`, `Parameters.lean`, and `Explicit.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 148 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Asymptotic choice of parameters, unboundedness of `n`, conversion of the finite `(4m+1)^d` and lower-`n` bounds to `|A+A| ≤ n exp(O(log n/log log n))`, and the weighted pair-mass limit are not formalized. The complete finite ranked interface is verified, including progression-free `A` and `S`, `S ⊆ A+A`, the actual finite thin-sumset bound, an explicit lower bound on `n`, and `1-c ≤ mass/n² ≤ 1`, but the checked lemmas do not yet establish the required asymptotic cardinalities, limit, or any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+Final sequence assembly, the limits `n → ∞` and `mass/n² → 1`, and conversion of the explicit `5^(D^10)` thinning bound to `|A+A| ≤ n exp(O(log n/log log n))` are not formalized. The explicit finite family and all finite estimates above are verified, but the checked lemmas do not yet establish the ranked asymptotic statement or any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
