@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24GPSScaledCentre
 import KiwiLean.R404.Dec23GPSCircleLocal
 import KiwiLean.R404.Dec23SparsePairMeasurable
 import KiwiLean.R404.Dec23EqualDiskCells
@@ -18,15 +19,13 @@ theorem frozen_circle_read {ι:Type*}(cs:ι→PhysicalPlane)(idx:Site→ι){R γ
     (wide:8≤R*(2*γ/3))(room:e≤(2*γ/3)/16)(W:Finset Site)
     (own:∀z∈W,z∈locatedDisk R (cs (idx z)) e):
     (∀z:Site,MeasurableSet {v|oldCircleGate cs idx R (2*γ/3) v z}) ∧
-    ∀v:ArmLabels,∀z∈W,(v∈siteArmFlag critical (γ*R) z→oldCircleGate cs idx R (2*γ/3) v z) ∧
+    ∀v:ArmLabels,∀z∈W,(v∈siteArmFlag critical (γ*R) z → oldCircleGate cs idx R (2*γ/3) v z) ∧
       (oldCircleGate cs idx R (2*γ/3) v z→v∈siteArmFlag critical ((γ*R)/2) z):=by
   constructor
   · intro z
     exact (measurable_occupied_circle _ _ _).preimage (measurePreserving_shortcutThresholdConfig critical).measurable
   intro v z zw
-  have cv:R • asComplex (scaledEquilateral R z)=center z:=by
-    change R • (R⁻¹ • center z)=center z
-    rw [smul_smul,mul_inv_cancel₀ rp.ne',one_smul]
+  have cv:R • asComplex (scaledEquilateral R z)=center z := unscale_actual_center rp z
   have near:dist (center z) (R • asComplex (cs (idx z)))≤(R*(2*γ/3))/16:=by
     rw [←cv,dist_smul₀,Real.norm_eq_abs,abs_of_pos rp,asComplex_dist]
     calc R*dist (scaledEquilateral R z) (cs (idx z))≤R*((2*γ/3)/16):=

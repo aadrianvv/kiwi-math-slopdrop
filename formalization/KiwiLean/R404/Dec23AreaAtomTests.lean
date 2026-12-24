@@ -7,7 +7,7 @@ just in distribution or up to a possibly oscillating scalar. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
-open scoped ENNReal Classical Topology
+open scoped ENNReal NNReal Classical Topology
 
 theorem weighted_atoms_on_borel (R:ℝ)(a:ℝ≥0)(V:Finset Site)(A:Set (ℝ×ℝ))(am:MeasurableSet A):
     (areaClusterMeasure R a V).toMeasure.real A =
@@ -51,7 +51,7 @@ theorem critical_weight_is_fixed_measure {ι:Type*} [Fintype ι] (o:ι→Physica
       exact Finset.mem_filter.mpr ⟨zw,zi,by simpa only [oldCircleGate,zi] using g⟩
     · intro h
       obtain ⟨zw,zi,g⟩:=Finset.mem_filter.mp h
-      refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Set.Finite.mem_toFinset.mpr ?_,?_⟩,(cell z).mpr ⟨zw,zi⟩⟩
+      refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨(finite_circleReadBoard _ _).mem_toFinset.mpr ?_,?_⟩,(cell z).mpr ⟨zw,zi⟩⟩
       · change dist (center z) (R • asComplex (o j))≤R*b/4-1+1
         rw [sub_add_cancel];exact inside z zw zi
       · simpa only [oldCircleGate,zi] using g
