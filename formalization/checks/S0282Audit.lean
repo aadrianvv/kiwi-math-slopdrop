@@ -4,6 +4,7 @@ import KiwiLean.S0282.Syndrome
 import KiwiLean.S0282.Progressions
 import KiwiLean.S0282.Selection
 import KiwiLean.S0282.Random
+import KiwiLean.S0282.ShortVectors
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -34,3 +35,14 @@ import KiwiLean.S0282.Random
 #print axioms KiwiLean.S0282.card_syndrome_ker_mul
 #print axioms KiwiLean.S0282.card_filter_syndrome_eq_zero_mul
 #print axioms KiwiLean.S0282.exists_syndrome_ne_zero_of_card_lt
+#print axioms KiwiLean.S0282.length_supportEntries
+#print axioms KiwiLean.S0282.mem_supportEntries_iff
+#print axioms KiwiLean.S0282.supportEntries_injective
+#print axioms KiwiLean.S0282.mem_codeLists_of_length_le
+#print axioms KiwiLean.S0282.card_codeLists_le
+#print axioms KiwiLean.S0282.card_shortVectors_le_codeLists
+#print axioms KiwiLean.S0282.card_shortVectors_le
+#print axioms KiwiLean.S0282.card_shortVectors_zmod_le
+#print axioms KiwiLean.S0282.exists_noShortKernel_of_card_shortVectors_lt
+#print axioms KiwiLean.S0282.exists_noShortKernel_of_bound_lt
+#print axioms KiwiLean.S0282.exists_noShortKernel

@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, conditional weighted syndrome-cell selection, and exact random-syndrome fiber/union bounds; short-vector counting, same-cell expectations, and weighted asymptotics remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, conditional weighted syndrome-cell selection, exact random-syndrome fibers, and the complete fixed-parameter short-kernel construction; same-cell expectations, parameter growth control, and weighted asymptotics remain open.
 
 ## Checked statements
 
@@ -19,7 +19,9 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Selection.lean` formalizes the fixed-matrix weighted cell-selection argument. `exists_large_cell_of_weighted_bad_bound` is an abstract finite averaging theorem: from the total-size identity, the Cauchy–Schwarz lower bound on squared cell sizes, and the same-cell bad-pair upper bound, it selects a cell of size at least `N/(2Q)` whose bad count is at most `8(η+Q/N)` times its squared size. The proof splits small and large cells, bounds the small-cell squared-size contribution by `N²/(2Q)`, and derives a strict contradiction if every large cell fails the bad-pair bound. `sum_cell_card` and `div_card_le_sum_cell_card_sq` supply the exact finite-fiber size identity and Cauchy–Schwarz hypothesis. `exists_large_syndrome_cell` specializes the result to `cell E f s` and `sameCellBad f B s`, so it applies directly once the random-matrix expectation/Markov bound is proved.
 
-`KiwiLean/S0282/Random.lean` proves the exact random-matrix fiber count without introducing a probability measure. For prime `q` and nonzero `x`, evaluation `H ↦ syndrome H x` is a surjective additive homomorphism, constructed using a nonzero coordinate as a pivot. `card_syndrome_ker_mul` and `card_filter_syndrome_eq_zero_mul` therefore prove that the zero-syndrome fiber cardinality times `q^ℓ` is exactly `q^(ℓ*d)`, the total matrix count. `exists_syndrome_ne_zero_of_card_lt` applies a finite union bound: for every finite set `X` of nonzero vectors with `|X| < q^ℓ`, some matrix has nonzero syndrome on every member of `X`. The required cardinality bound for the actual Hamming ball remains separate.
+`KiwiLean/S0282/Random.lean` proves the exact random-matrix fiber count without introducing a probability measure. For prime `q` and nonzero `x`, evaluation `H ↦ syndrome H x` is a surjective additive homomorphism, constructed using a nonzero coordinate as a pivot. `card_syndrome_ker_mul` and `card_filter_syndrome_eq_zero_mul` therefore prove that the zero-syndrome fiber cardinality times `q^ℓ` is exactly `q^(ℓ*d)`, the total matrix count. `exists_syndrome_ne_zero_of_card_lt` applies a finite union bound: for every finite set `X` of nonzero vectors with `|X| < q^ℓ`, some matrix has nonzero syndrome on every member of `X`.
+
+`KiwiLean/S0282/ShortVectors.lean` discharges the Hamming-ball counting hypothesis. `supportEntries` lists the sorted nonzero coordinate/value pairs; it is injective and has length `coordWeight`. Mapping into the explicit finite union of `List.ofFn` images of lengths at most `t` proves `card_codeLists_le` and then `card_shortVectors_zmod_le`: there are at most `(t+1)(d*q)^t` nonzero vectors of weight at most `t`. `exists_noShortKernel_of_bound_lt` converts the strict numerical inequality `(t+1)(d*q)^t < q^ℓ` into an actual `NoShortKernel H t`. Finally, `exists_noShortKernel` uses exponential unboundedness to obtain some `ℓ` for every prime `q`, positive `d`, and `t`; this fixed-parameter existence theorem does not claim the manuscript’s asymptotic growth control on `ℓ`.
 
 ## Reproducible verification
 
@@ -29,8 +31,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, and `Random.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 29 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, and `ShortVectors.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 40 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The lattice-sphere construction, sign-symmetry variance estimate, Hamming-ball cardinality bound, random syndrome matrix satisfying both the kernel condition and the same-cell bad-pair bound, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. Weighted selection and random avoidance are verified conditionally on their respective finite counting hypotheses; the checked lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+The lattice-sphere construction, sign-symmetry variance estimate, asymptotic choice of `ℓ`, random syndrome matrix satisfying both the kernel condition and the same-cell bad-pair bound simultaneously, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. Fixed-parameter random avoidance and weighted selection are verified; the checked lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
