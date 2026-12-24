@@ -38,7 +38,7 @@ theorem dominated_raw_limit_measure {X:Type*} [MeasurableSpace X] (Q:ℝ→Measu
       simpa only [C,U,measureReal_def,Function.comp_def,accumulate_def,Finset.mem_range,Nat.lt_succ_iff] using
         (ENNReal.tendsto_toReal (measure_ne_top W _)).comp w0
     have wt:Tendsto (fun n=>W.real (U\C n)) atTop (𝓝 0):=by
-      simp_rw [measureReal_sdiff (μ:=W) (CU _) (mC _) (measure_ne_top W _)];simpa only [sub_self] using tendsto_const_nhds.sub w1
+      simp_rw [measureReal_sdiff (μ:=W) (CU _) (mC _) (measure_ne_top W _)];simpa only [sub_self] using (tendsto_const_nhds (x:=W.real U)).sub w1
     have er:Tendsto (fun n=>K*sqrt (W.real (U\C n))) atTop (𝓝 0):=by
       simpa only [sqrt_zero,mul_zero] using wt.sqrt.const_mul K
     have diff:=squeeze_zero (fun n=>sub_nonneg.mpr (left n)) right er

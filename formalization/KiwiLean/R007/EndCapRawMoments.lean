@@ -39,7 +39,6 @@ theorem actual_endcap_raw_moments {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} 
     rw [Measure.map_apply ml m,Measure.restrict_apply (ml m)]
     exact G hT t k u ht hk hu s m
   have lower:=local_weighted_holder (μ:=P.map L) (ν:=(P.restrict A).map L) (P A) mw mf dom
-  exact lower.trans (mul_le_mul (mul_le_mul le_rfl (ENNReal.rpow_le_rpow env (by norm_num)) (zero_le _) (zero_le _))
-    le_rfl (zero_le _) (zero_le _))
+  exact lower.trans (mul_le_mul_right' (mul_le_mul_left' (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
 #print axioms actual_endcap_raw_moments
 end KiwiLean.R007.Gaussian

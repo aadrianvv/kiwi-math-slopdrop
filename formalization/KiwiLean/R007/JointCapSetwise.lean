@@ -35,7 +35,7 @@ private theorem finite_rectangle_union_limit {X:Type*} [MeasurableSpace X] (Q:�
     simp_rw [add];exact tendsto_finsetSum _ (fun j _=>lim j)
   have we:Tendsto (fun n:ℕ=>W.real (U\C n)) atTop (𝓝 0):=by
     simp_rw [measureReal_sdiff (μ:=W) (sub _) (cm _) (measure_ne_top W _)]
-    simpa only [sub_self] using (tendsto_const_nhds.sub (prefix_real_limit W f))
+    simpa only [C,U,sub_self] using (tendsto_const_nhds (x:=W.real (⋃j,f j))).sub (prefix_real_limit W f)
   let er:=fun n=>K*sqrt (W.real (U\C n))
   have small:Tendsto er atTop (𝓝 0):=by simpa only [er,sqrt_zero,mul_zero] using we.sqrt.const_mul K
   obtain ⟨a,yes,v⟩:=marked_pin_limit (Z:=fun t=>(Q t).real U)

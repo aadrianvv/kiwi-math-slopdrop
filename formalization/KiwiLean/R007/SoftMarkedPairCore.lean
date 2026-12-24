@@ -12,9 +12,10 @@ def joinMark {ι κ S:Type} (A:Set (ι→S)) (B:Set (κ→S)):Set ((ι⊕κ)→S
   (fun z i=>z (.inl i)) ⁻¹' A ∩ (fun z j=>z (.inr j)) ⁻¹' B
 
 theorem joinMark_meas {ι κ S:Type} [MeasurableSpace S] {A:Set (ι→S)} {B:Set (κ→S)}
-    (ma:MeasurableSet A) (mb:MeasurableSet B):MeasurableSet (joinMark A B):=
-  ((Measurable.of_eval (fun i=>measurable_pi_apply (.inl i))) ma).inter
-    ((Measurable.of_eval (fun j=>measurable_pi_apply (.inr j))) mb)
+    (ma:MeasurableSet A) (mb:MeasurableSet B):MeasurableSet (joinMark A B):=by
+  have a:Measurable (fun z:(ι⊕κ)→S=>fun i:ι=>z (Sum.inl i)):=Measurable.of_eval (fun _=>measurable_pi_apply _)
+  have b:Measurable (fun z:(ι⊕κ)→S=>fun i:κ=>z (Sum.inr i)):=Measurable.of_eval (fun _=>measurable_pi_apply _)
+  exact (a ma).inter (b mb)
 
 theorem joined_afterMark {Ω ι κ S:Type} (Z:ℝ→Ω→S) (q:ι→ℝ) (r:κ→ℝ)
     (s:ℝ) (A:Set (ι→S)) (B:Set (κ→S)):
@@ -46,8 +47,8 @@ theorem soft_marked_pair_of_past_future {Ω:Type} [MeasurableSpace Ω] (P:Measur
   apply E.congr'
   apply Eventually.of_forall
   intro S
+  apply congrArg (fun V:Set Ω=>exp (θ*S)*P.real V)
   rw [←two_soft_caps_eq Z L hL D η e S,preimage_inter]
-  congr 2
   ext w
   simp only [Set.mem_inter_iff]
   tauto

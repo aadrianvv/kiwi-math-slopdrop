@@ -36,14 +36,13 @@ theorem actual_raw_local_moments {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [
     let U:=packetLoad a b a;let V:=packetLoad a b b
     have H0:=gaussian_export_square (eval_meas J U) (eval_meas J V) (law U) (law V)
       (E U (packet_boundary_energy a b).1) (E V (packet_boundary_energy a b).2) bp ap (exp_pos (1/2:ℝ)).le
-    simpa only [w,L,sheetRead,packetArgs,packetRadius,Sum.elim_inr,ite_false,ite_true,U,V,H,c,
+    simpa only [w,L,sheetRead,packetArgs,packetRadius,Sum.elim_inr,if_neg (by decide : ¬ false=true),ite_true,U,V,H,c,
       add_comm (|J (packetLoad a b a) _|+|J (packetLoad a b b) _|) 2,add_assoc] using H0
   have dom (s:Set ((κ⊕(ι⊕Bool))→ℝ)) (m:MeasurableSet s):
       ((P.restrict A).map L) s≤(∫⁻x in s,w x ∂P.map L)*P A:=by
     rw [Measure.map_apply ml m,Measure.restrict_apply (ml m)]
     exact G hT ha hab hb width t k u ht hk hu s m
   have lower:=local_weighted_holder (μ:=P.map L) (ν:=(P.restrict A).map L) (P A) mw mf dom
-  exact lower.trans (mul_le_mul (mul_le_mul le_rfl (ENNReal.rpow_le_rpow env (by norm_num)) (zero_le _) (zero_le _))
-    le_rfl (zero_le _) (zero_le _))
+  exact lower.trans (mul_le_mul_right' (mul_le_mul_left' (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
 #print axioms actual_raw_local_moments
 end KiwiLean.R007.Gaussian

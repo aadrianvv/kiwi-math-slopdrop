@@ -34,5 +34,6 @@ theorem equal_pinned_monitors {Ω Ω' ι : Type} [MeasurableSpace Ω] [Measurabl
   change ((∀i,I ((hidden 0).load (s i)) w ≤ b i) ∧ ∀j : Bool,I (if j then rightPin T else leftPin 0) w∈Icc 0 e) = _
   simp only [Bool.forall_bool,ite_true,ite_eq_right (by decide : ¬ false=true)]
   rw [L,R]
+  rfl
 #print axioms equal_pinned_monitors
 end KiwiLean.R007.Gaussian

@@ -23,12 +23,12 @@ theorem packet_cylinder_law {Ω ι κ:Type} [MeasurableSpace Ω] [Countable ι] 
     ((packetPredict_meas t a b i).comp measurable_fst).add ((measurable_pi_apply i).comp measurable_snd)))
   rw [←packet_joint_law law T a b t u hu]
   apply congrArg ENNReal.toReal
-  change P _=(P.map (fun w=>(L w,R w))) _
+  change P _=(P.map (fun w=>(L w,R w))) (V ⁻¹' S)
   rw [Measure.map_apply (ml.prodMk mr) (mv ms)]
   apply measure_congr
   filter_upwards [ae_all_iff.mpr (packet_sum_ae J t u ha hb)] with w h
   have E:(fun i=>packetPredict t a b i (L w)+R w i)=(fun i=>J (interior T (t i)) w):=funext h
   apply propext;change _ ↔ (L w,(fun i=>packetPredict t a b i (L w)+R w i))∈S
-  rw [E];rfl
+  rw [E]
 #print axioms packet_cylinder_law
 end KiwiLean.R007.Gaussian
