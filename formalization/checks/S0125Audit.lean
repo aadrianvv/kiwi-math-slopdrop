@@ -1,6 +1,7 @@
 import KiwiLean.S0125.Flow
 import KiwiLean.S0125.Balancing
 import KiwiLean.S0125.PositiveRelation
+import KiwiLean.S0125.Design
 
 #print axioms KiwiLean.S0125.sum_intersections_nsmul
 #print axioms KiwiLean.S0125.zmod_flow_of_int
@@ -21,3 +22,12 @@ import KiwiLean.S0125.PositiveRelation
 #print axioms KiwiLean.S0125.positiveCountFour_nonneg
 #print axioms KiwiLean.S0125.balancingCounts_target
 #print axioms KiwiLean.S0125.positiveCounts_target
+#print axioms KiwiLean.S0125.incidenceMap_apply
+#print axioms KiwiLean.S0125.zeroSumFlow_extend_iff
+#print axioms KiwiLean.S0125.exists_nowhereZero_rationalFlow_of_coordinate_nontrivial
+#print axioms KiwiLean.S0125.denominatorProduct_pos
+#print axioms KiwiLean.S0125.den_dvd_denominatorProduct
+#print axioms KiwiLean.S0125.cast_integerScale
+#print axioms KiwiLean.S0125.integerScale_ne_zero
+#print axioms KiwiLean.S0125.zeroSumFlow_integerScale
+#print axioms KiwiLean.S0125.exists_nowhereZero_integralFlow_of_coordinate_nontrivial
