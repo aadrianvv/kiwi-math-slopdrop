@@ -1,6 +1,6 @@
 # S0696 formalization scope
 
-Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, arbitrary-tag triangle normalization, exact graph-triangle count `f_D = 2(2D+1)^(D−1)(D!−1)`, global connectedness for `D ≥ 4`, opposite two-triangle orientation at every arbitrary edge, `CliqueFree 4`, and the exact Euler/genus algebra are also checked. Topological flag-surface assembly, connected sums, and all quantitative asymptotics remain open.
+Status: 🟡 manuscript §2 is fully verified: both unique-sum cases, the complete cyclic Gray ordering, middle deletion, the odd mixed cycle, arbitrary-summand uniqueness, and exact integer/modular `B`/`C` cardinalities. The tagged tripartite semantics, ordered-triangle classifier, all actual cyclic links, exact vertex count `n_D = 3(2D+1)^(D−1)`, exact edge count `e_D = 3(2D+1)^(D−1)(D!−1)`, arbitrary-tag triangle normalization, exact graph-triangle count `f_D = 2(2D+1)^(D−1)(D!−1)`, global connectedness for `D ≥ 4`, opposite two-triangle orientation at every arbitrary edge, `CliqueFree 4`, the exact Euler/genus algebra, and the explicit base-family density bound `n_D² exp(−(1+log 3)D) ≤ e_D` are also checked. Topological flag-surface assembly, connected sums, all-order/genus constructions, and the final `log n / log log n` asymptotics remain open.
 
 ## Checked statements
 
@@ -139,6 +139,18 @@ The root theorems are transferred to arbitrary endpoints by unpacking each actua
 
 `KiwiLean/S0696/Genus.lean` proves the Euler algebra `(2 − (3L − 3Ld + 2Ld))/2 = 1 + (1/2)L(d−3)` and, using `length_deletedGrayVectors` and the factorial cast, `s0696_genus_factorial_formula` with exact right-hand side `1 + (1/2)(2D+1)^(D−1)(D!−4)`. This verifies the genus arithmetic arising from the checked `n_D,e_D,f_D`; it does not independently assert the topological Euler characteristic of an assembled surface.
 
+### Explicit base-family density bound
+
+`KiwiLean/S0696/Density.lean` proves a fully explicit quantitative estimate, not merely an asymptotic assertion. `s0696_exp_density_factor` identifies `exp(−(1+log 3)D)` with `((3e)^D)⁻¹`. Stirling’s global lower bound and `1 ≤ √(2πD)` give `(D/e)^D ≤ D!` in `s0696_factorial_lower`. For `D ≥ 4`, deletion gives `D!/2 ≤ D!−1`, while `(2D+1)^(D−1) ≤ (3D)^(D−1)`. After clearing the positive inverse, the core inequality reduces to `3(3D)^(D−1) ≤ (3D)^D/2`, which follows from `D ≥ 2`.
+
+The final `s0696_density_exp_bound_counts` rewrites the actual vertex and edge counts and cancels one positive factor `3L`, proving for every `D ≥ 4`:
+
+```text
+n_D² * exp (−(1 + log 3) * D) ≤ e_D.
+```
+
+Thus the base family has the required `exp(−O(D))` density loss with an explicit constant. This does not yet convert `D` to `log n_D / log log n_D`, pad to every order, or treat prescribed surface genera.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -147,8 +159,8 @@ From `formalization` run:
 ./replays/check-s0696.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, `EdgeCounts.lean`, `TriangleCounts.lean`, `Orientability.lean`, `Genus.lean`, and `Flag.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 149 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script builds the pinned dependencies, checks source hashes, compiles `UniqueSums.lean`, `Modular.lean`, `Cycle.lean`, `Gray.lean`, `Inverse.lean`, `Delete.lean`, `Surface.lean`, `Links.lean`, `DLinks.lean`, `BLinks.lean`, `Counts.lean`, `Connected.lean`, `EdgeCounts.lean`, `TriangleCounts.lean`, `Orientability.lean`, `Genus.lean`, `Flag.lean`, and `Density.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 154 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex, edge, and graph-triangle counts are exactly `3L`, `3Ld`, and `2Ld`, arbitrary-tag triangle normalization is proved, and it is connected for `D ≥ 4`. Arbitrary-edge orientability, `CliqueFree 4`, and the exact genus algebra are proved; topological flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, and all quantitative edge/vertex asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D`/`f_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.
+The actual tripartite graph is defined, its ordered `A,B,D` triangles are classified, every actual vertex link is proved to be a single `2d`-cycle, its vertex, edge, and graph-triangle counts are exactly `3L`, `3Ld`, and `2Ld`, arbitrary-tag triangle normalization is proved, and it is connected for `D ≥ 4`. Arbitrary-edge orientability, `CliqueFree 4`, the exact genus algebra, and the explicit base-family `exp(−(1+log 3)D)` density bound are proved; topological flag-surface assembly, connected sums, all-order padding, every orientable/nonorientable genus, conversion to `log n / log log n`, and the remaining quantitative asymptotics remain unformalized. Manuscript §2, all local cyclic-link steps of §3, the exact `n_D`/`e_D`/`f_D` formulas, and global connectedness are checked, but no full ranked closure is claimed.

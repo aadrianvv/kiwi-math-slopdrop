@@ -13,6 +13,7 @@ import KiwiLean.S0696.TriangleCounts
 import KiwiLean.S0696.Orientability
 import KiwiLean.S0696.Genus
 import KiwiLean.S0696.Flag
+import KiwiLean.S0696.Density
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -163,3 +164,8 @@ import KiwiLean.S0696.Flag
 #print axioms KiwiLean.S0696.s0696_genus_factorial_formula
 #print axioms KiwiLean.S0696.s0696_cliqueFree_four
 #print axioms KiwiLean.S0696.s0696_combinatorial_surface_data
+#print axioms KiwiLean.S0696.s0696_exp_density_factor
+#print axioms KiwiLean.S0696.s0696_factorial_lower
+#print axioms KiwiLean.S0696.s0696_density_core
+#print axioms KiwiLean.S0696.s0696_density_exp_bound
+#print axioms KiwiLean.S0696.s0696_density_exp_bound_counts
