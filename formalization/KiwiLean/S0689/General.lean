@@ -37,6 +37,13 @@ theorem weightedSum_single_zero {p : ℕ → ℤ} (hp0 : p 0 = 1) (x : ℤ) :
     weightedSum p (Finsupp.single 0 x) = x := by
   simp [weightedSum, hp0]
 
+theorem weightedSum_sub (p : ℕ → ℤ) (c d : ℕ →₀ ℤ) :
+    weightedSum p (c - d) = weightedSum p c - weightedSum p d := by
+  unfold weightedSum
+  apply Finsupp.sum_sub_index
+  intro i b₁ b₂
+  simp [sub_mul]
+
 theorem norm_le_of_weightedSum {p : ℕ → ℤ} {a : ℕ → ℝ} (ha : ∀ i, 0 ≤ a i)
     {x : ℤ} {c : ℕ →₀ ℤ} (hc : weightedSum p c = x) : norm p a x ≤ representationCost a c := by
   unfold norm
@@ -273,6 +280,16 @@ theorem one_div_M_le_representationCost_of_weightedSum_zero
     mul_nonneg (ha i).le (abs_nonneg _)
   dsimp [s] at hcost
   linarith
+
+theorem one_div_M_le_representationCost_sub_of_relations
+    {p : ℕ → ℤ} {a : ℕ → ℝ} {M : ℝ} {c d : ℕ →₀ ℤ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (ha : ∀ j, 0 < a j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * a j * (p i : ℝ))
+    (hc : weightedSum p c = 0) (hd : weightedSum p d = 0) (hcd : c ≠ d) :
+    1 / M ≤ representationCost a (c - d) := by
+  apply one_div_M_le_representationCost_of_weightedSum_zero hp0 hp ha hM hratio
+  · exact sub_ne_zero.mpr hcd
+  · rw [weightedSum_sub, hc, hd, sub_self]
 
 end
 

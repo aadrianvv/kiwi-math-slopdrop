@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, and a uniform lower cost bound for nonzero zero-sum relations, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, and uniform cost bounds/separation for nonzero zero-sum relations, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -33,7 +33,7 @@ The proof isolates a largest supporting index. The zero-index case contributes `
 
 ### Uniform relation-cost bound
 
-`one_div_M_le_representationCost_of_weightedSum_zero` proves that every nonzero finitely supported `c` with `weightedSum p c = 0` satisfies `1 / M ≤ representationCost a c`, under the same positivity, strict-monotonicity, and ratio hypotheses. The proof isolates a largest supporting index `i`. The zero-sum equation identifies the earlier sum with `-(c i) * p i`; since `c i ≠ 0`, its absolute value is at least `p i`. The existing earlier-sum estimate therefore gives `p i ≤ M * p i * (earlier cost)`, and positive `p i` cancels to yield `1 / M ≤ earlier cost ≤ total cost`. This is the uniform-discreteness estimate for the relation subgroup used in the completion argument. It does not construct the quotient metric or prove completeness.
+`one_div_M_le_representationCost_of_weightedSum_zero` proves that every nonzero finitely supported `c` with `weightedSum p c = 0` satisfies `1 / M ≤ representationCost a c`, under the same positivity, strict-monotonicity, and ratio hypotheses. The proof isolates a largest supporting index `i`. The zero-sum equation identifies the earlier sum with `-(c i) * p i`; since `c i ≠ 0`, its absolute value is at least `p i`. The existing earlier-sum estimate therefore gives `p i ≤ M * p i * (earlier cost)`, and positive `p i` cancels to yield `1 / M ≤ earlier cost ≤ total cost`. This is the uniform-discreteness estimate for the relation subgroup used in the completion argument. `weightedSum_sub` and `one_div_M_le_representationCost_sub_of_relations` package the direct separation form: distinct relations `c,d` satisfy `1/M ≤ representationCost a (c-d)`. It does not construct the quotient metric or prove completeness.
 
 ## Reproducible verification
 
@@ -44,7 +44,7 @@ lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all three modules, the audit, and the replay script, compiles all three modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints nineteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all three modules, the audit, and the replay script, compiles all three modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 21 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
