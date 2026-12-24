@@ -17,7 +17,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/r229-source.sha256
 mkdir -p "$cold/KiwiLean/R229"
-for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain Sign; do
+for f in Basic Drops Nested LogConcave Drops2 Support Lemma3 Assembly Ratio Chain Sign Central Odd Same Different; do
   lean -j1 -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true \
     -o "$cold/KiwiLean/R229/$f.olean" "KiwiLean/R229/$f.lean" | tee -a "$log"
 done
@@ -41,6 +41,23 @@ required = {
     "KiwiLean.R229.hseq_strict_lower", "KiwiLean.R229.hseq_upper_step",
     "KiwiLean.R229.D_ratio_dropSum", "KiwiLean.R229.upperResidual_nonneg_of_nonneg",
     "KiwiLean.R229.upperResidual_pos_of_pos",
+    "KiwiLean.R229.D_pos_start", "KiwiLean.R229.dropSum_pos_iff",
+    "KiwiLean.R229.Sseq_strict_lower_of_lt_threshold",
+    "KiwiLean.R229.Sseq_strict_upper_of_threshold_le", "KiwiLean.R229.Sseq_flat_of_middle",
+    "KiwiLean.R229.hseq_strict_lower_of_lt_threshold", "KiwiLean.R229.D_eq_zero_of_deg_lt",
+    "KiwiLean.R229.D_eq_zero_of_lt_supportStart", "KiwiLean.R229.p_step_eq_of_middle",
+    "KiwiLean.R229.p_mono", "KiwiLean.R229.upperResidual_nonneg_of_nonneg_of_threshold",
+    "KiwiLean.R229.upperResidual_pos_of_pos_of_threshold",
+    "KiwiLean.R229.hseq_upper_nonpos_of_residual_nonneg",
+    "KiwiLean.R229.hseq_strict_upper_of_residual_pos",
+    "KiwiLean.R229.odd_central_data", "KiwiLean.R229.hseq_strict_central_odd",
+    "KiwiLean.R229.hseq_flat_central_odd", "KiwiLean.R229.hseq_strict_after_flat_central_odd",
+    "KiwiLean.R229.supportStart_cap_eq_threshold", "KiwiLean.R229.hseq_flat_of_shared_head",
+    "KiwiLean.R229.upperResidual_nonneg_at_shared_head",
+    "KiwiLean.R229.upperResidual_nonneg_of_shared_head",
+    "KiwiLean.R229.distinct_central_data", "KiwiLean.R229.hseq_central_step_eq_drop_of_distinct",
+    "KiwiLean.R229.hseq_strict_central_of_distinct", "KiwiLean.R229.hseq_flat_central_of_distinct",
+    "KiwiLean.R229.hseq_strict_upper_of_distinct_flat",
 }
 if missing := required - reports.keys():
     sys.exit(f"Missing axiom reports: {sorted(missing)}")

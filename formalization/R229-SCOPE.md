@@ -129,13 +129,26 @@ where `rank V k` counts the exponent vectors below `V` of total degree `k`.
 - **`hseq_upper_step`** identifies the upper successive difference of `hseq` exactly with `upperResidual`.
 - **`D_ratio_dropSum`** adds the two instances of `D_ratio_nested`; **`upperResidual_nonneg_of_nonneg`** and **`upperResidual_pos_of_pos`** cancel a positive summed drop to propagate nonnegativity and strict positivity of the residual to every later degree.
 
-Replay: `bash replays/check-r229.sh` checks source hashes and builds all eleven modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 77 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all eleven modules, all 77 reports, and all 600 numerical cross-checks.
+`KiwiLean/R229/Central.lean` — explicit support thresholds and shared range interfaces:
+
+- `maxCoord`, `halfCeil`, `supportStart`, and `threshold` define the largest coordinate, the ceiling of half the total degree, the support start `B_V`, and `b = min B_A B_B`.
+- **`D_pos_start`** and **`dropSum_pos_iff`** identify positivity exactly with `B_V ≤ k ≤ n_V` and `b ≤ k ≤ e`.
+- **`Sseq_strict_lower_of_lt_threshold`**, **`Sseq_strict_upper_of_threshold_le`**, and **`Sseq_flat_of_middle`** prove the summed sequence's strict/flat ranges; **`hseq_strict_lower_of_lt_threshold`** completes the union's entire lower range.
+- Single-box middle flatness, rank monotonicity, and threshold-range residual propagation are packaged for the central cases and final upper tail.
+
+`KiwiLean/R229/Odd.lean` — the odd middle-degree case. If one largest coordinate is below `b` and the central interval is nonempty, `odd_central_data` proves `e = 2T+1`, `b = T+1`, and `B_C ≤ T`. The central union step is strict when `T ≤ c`, flat when `c < T`, and a flat central step is followed by strict decrease.
+
+`KiwiLean/R229/Same.lean` — the shared-largest-coordinate case, in head-coordinate form. The common minimum has the same support threshold as the two generators, so all central steps are flat. At the threshold, a generator whose head equals `b` has drop at least the common minimum's drop; hence the upper residual is nonnegative at `b` and at every later degree.
+
+`KiwiLean/R229/Different.lean` — the distinct-largest-coordinate case. Sums over all coordinates except the distinguished head prove `M_C ≤ T`, `c ≤ 2T`, and `B_C ≤ T`. Throughout the central interval the union step equals `D_C k`: it is strict for `k ≤ c` and flat for `c < k`. If a flat central step occurs, the upper residual is positive from `b` onward, giving strict decrease throughout the upper tail.
+
+Replay: `bash replays/check-r229.sh` checks source hashes and builds all fifteen modules sequentially from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`. All 104 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. Independently of Lean, `python3 replays/check-r229-statements.py` re-checks the *statements* on 600 random boxes, including equation (1), `D_nonneg`, `D_pos_iff`, `D_lc`, `D_mono`, the interval comparisons, equation (5), the gain formulas, and the shape of `S`. The strict replay passed all fifteen modules, all 104 reports, and all 600 numerical cross-checks.
 
 ## Not claimed
 
 The unimodality theorem itself and the ranked sharp-threshold companion remain open.
 
-1. **The central assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing, then flat, then strictly decreasing, including the odd middle-degree case analysis. The shape of `S` is checked in `Assembly.lean`; `Sign.lean` now checks the lower-range strict gain and propagation of the upper residual sign. The central plateau, unique-largest-coordinate cases, odd middle-degree step, and final joining of the three ranges remain unformalized. General inequality (4) is available through `D_ratio_nested`.
+1. **The final assembly of §4**: with `S = p_A + p_B` and `h = S - p_C`, that `h` is strictly increasing, then flat, then strictly decreasing. The lower range and all three central-case arguments are now checked in `Central.lean`, `Odd.lean`, `Same.lean`, and `Different.lean`. Transfer from head-coordinate form to arbitrary coordinate positions, the case split itself, and the final joining of the lower, central, and upper ranges remain unformalized. General inequality (4) is available through `D_ratio_nested`.
 2. **Sharpness of the type threshold**: the ranked row also includes an explicit nonunimodal type-three example. That companion is not formalized in the imported development.
 
 Lemma 3 of the manuscript — nonnegativity, support and log-concavity of the truncated drops — and both inequalities (3) and (4) of Lemma 4 are complete. Nothing here is weakened: the statements are the manuscript's.
