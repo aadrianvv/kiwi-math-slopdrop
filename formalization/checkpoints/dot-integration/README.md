@@ -240,6 +240,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [PivotalComparisonWindow](../../KiwiLean/R404/PivotalComparisonWindow.lean) establishes a lower bound of order R^(−5/4) for marked quadrilaterals whose angular mass is bounded below, using the R398 chart and marked Cardy inputs. The narrow-angle upper bound and transfer to the disk event are still required.
 * **48.** [Duplicate](../../KiwiLean/P25b/Duplicate.lean) preserves a faithful configuration after duplicating three blocks. [Graft](../../KiwiLean/P25b/Graft.lean) lifts a local replacement, and [PictureCrop](../../KiwiLean/P25b/PictureCrop.lean) prunes the side trees. [StageMass](../../KiwiLean/P25b/StageMass.lean) gives a natural number measure for decreasing the number of branches above an elastic edge. The termination argument and final assembly remain open.
 
+### Local copies and boundary crossings
+
+* **48.** [LocalCopy](../../KiwiLean/P25b/LocalCopy.lean) cuts the number of branches before a gate while preserving the labelled diagram up to a common group action. [LabelledAge](../../KiwiLean/P25b/LabelledAge.lean) reduces the ranked statement to finding uniformly capped pictures.
+* **7.** [PivotalSquareHex](../../KiwiLean/R404/PivotalSquareHex.lean) and [PivotalOpposition](../../KiwiLean/R404/PivotalOpposition.lean) establish the finite crossing and duality steps for the pivotal event.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

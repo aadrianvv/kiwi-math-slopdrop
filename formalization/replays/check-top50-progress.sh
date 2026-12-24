@@ -60,6 +60,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PivotalRepoint,PivotalReverse,PivotalSwap,PivotalUniform})
       modules+=(KiwiLean.R404.{PivotalAnchor,PivotalAxis,PivotalChannel,PivotalLanding,PivotalLeg,PivotalLinear,PivotalTrace,PivotalTwins})
       modules+=(KiwiLean.R404.{PivotalPin,PivotalWindow,PivotalCollision,PivotalScales,PivotalSeed,PivotalComparisonWindow})
+      modules+=(KiwiLean.R404.{PivotalSquare,PivotalSquareHex,PivotalBoundary,PivotalDuality,PivotalOpposition})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -182,6 +183,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{Charts,Context,Initial,Issued,Prefix,Render,Singles,Restrict,Acts})
       modules+=(KiwiLean.P25b.{FiniteHistory,HistoryPath,HistoryTree,HistoryRepeat})
       modules+=(KiwiLean.P25b.{Peel,ThreeBlocks,Duplicate,Picture,Graft,StageMass,PicturePaths,PictureCrop})
+      modules+=(KiwiLean.P25b.{Strip,StripRules,StageReserve,TrimStrip,LocalCopy})
+      modules+=(KiwiLean.P25b.{Slice,Semantics,Corridor,Document,ReadPicture,LabelledAge})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
