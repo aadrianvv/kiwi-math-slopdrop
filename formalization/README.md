@@ -556,7 +556,7 @@ lake env lean -j1 -DwarningAsError=true KiwiLean/Wave2_5Local.lean
 
 | Result | Scope | Lean entry point |
 |---|---|---|
-| Wave 54.6 | Full: every legal red move is optimal in the convex-hull game. Includes the real-weight generalization, finite minimax recurrence and own-reward conversion. | [`every_exposed_red_is_optimal`](KiwiLean/Wave54_6.lean) |
+| Wave 54.6 | ✅ Full ranked closure: both exposed-red greedy conjectures in score-difference and own-reward forms, plus the arbitrary-type weighted value/loss bounds. | [`wave54_6_ranked_closure`](KiwiLean/Wave54_6Closure.lean); [scope and strict two-module replay](WAVE54-6-SCOPE.md), 10 allowed-axiom reports |
 | Wave 51.7 | Lean proves the matching upper bound, the exact interval threshold $I(4)=41$, and the strict gap from the integer threshold. The prior lower bound is witnessed directly. | [`four_colour_interval_threshold`](KiwiLean/Wave51_7Full.lean) |
 
 To fetch the extra prebuilt imports before compiling the results:

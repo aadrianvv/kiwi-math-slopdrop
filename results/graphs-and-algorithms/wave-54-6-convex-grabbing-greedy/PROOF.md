@@ -1,7 +1,7 @@
 > **ID:** `Wave 54.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2021
 > **Target / Source:** [arXiv:2106.11247](https://arxiv.org/abs/2106.11247)
-> **Verification Status:** ✅ Lean 4 checked. The weighted minimax bound and both exposed-red greedy statements are checked. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ Full ranked Lean closure. The weighted minimax/loss bounds and both exposed-red greedy statements are checked in score-difference and own-reward forms. [Exact Lean scope and strict replay](../../../formalization/WAVE54-6-SCOPE.md).
 > **Scope & Prior-Work Credit:** Authors §5 already prove Greedy/Strong Greedy equivalence and refute no-reveal; retained scope is the proof for the equivalent Greedy pair.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-54-6.md)
@@ -132,3 +132,9 @@ weights) and every exposed globally-maximal move (integer weights) is
 optimal; as a control it reports that an exposed point which is only the
 heaviest *exposed* point is often not optimal. Command and expected output:
 [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+`KiwiLean.Wave54_6.wave54_6_general_ranked_closure` proves the arbitrary-type persistent-game value bounds, the two-sided loss bound, and optimality of every legal globally maximal-reward move. `KiwiLean.Wave54_6.wave54_6_ranked_closure` proves existence and universality for exposed red moves in the actual finite extreme-point convex-hull game, in both score-difference and own-reward forms. No general-position hypothesis or external computation is used.
+
+From `formalization/`, run `./replays/check-wave54-6.sh`. The strict two-module cold replay passes with source hashes, warnings as errors, `--error=hasSorry`, and all 10 required reports using only `propext`, `Classical.choice`, and `Quot.sound`. See [WAVE54-6-SCOPE.md](../../../formalization/WAVE54-6-SCOPE.md).
