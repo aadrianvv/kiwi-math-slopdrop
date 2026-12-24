@@ -1,7 +1,7 @@
 import KiwiLean.R404.Dec24FixedShellBound
 import KiwiLean.R404.Dec24ActualTerminalDifference
 import KiwiLean.R404.TriangularActualShellEq9
-import KiwiLean.R404.Dec24SchoenfliesLatticeFace
+import KiwiLean.R398.OuterFaceCycle
 
 /-! Simultaneous dyadic Fourier bounds for the literal near-critical
 shells. Microscopic radii 1 and 2 have finite support; all other dyadic
@@ -40,8 +40,8 @@ theorem uniform_actual_dyadic_of_ordinary (p : ℝ → Set.Icc (0:ℝ) 1)
     UniformActualDyadicBounds p := by
   intro j D hD
   obtain ⟨t₀,K,k,cShield,c₀,c₁,c₂,c₃,ε,ht₀,hK,hk,hShield,hε,hc₀,hc₀₁,h₁,h₂,h₃,hOrd⟩ := H
-  obtain ⟨E,hE,γ,hγ,finite⟩ := exists_actual_triangular_shell_eq9_from_published ht₀ hK hk hShield hε hc₀ hc₀₁ h₁ h₂ h₃ SchoenfliesGraph.simpleOuterFaceBoundary_native
-  obtain ⟨Etop,hEtop,γtop,hγtop,terminal⟩ := exists_actual_triangular_terminal_diff_from_published ht₀ hK hk hShield hε hc₀ hc₀₁ h₁ h₂ h₃ SchoenfliesGraph.simpleOuterFaceBoundary_native
+  obtain ⟨E,hE,γ,hγ,finite⟩ := exists_actual_triangular_shell_eq9_from_published ht₀ hK hk hShield hε hc₀ hc₀₁ h₁ h₂ h₃ simpleOuterFaceBoundary
+  obtain ⟨Etop,hEtop,γtop,hγtop,terminal⟩ := exists_actual_triangular_terminal_diff_from_published ht₀ hK hk hShield hε hc₀ hc₀₁ h₁ h₂ h₃ simpleOuterFaceBoundary
   obtain ⟨C0,hC0,small0⟩ := fixed_shell_uniform_power (r:=1) (by norm_num) j hD
   obtain ⟨C1,hC1,small1⟩ := fixed_shell_uniform_power (r:=2) (by norm_num) j hD
   let m := max 1 ⌈D*((j+2:ℕ):ℝ)⌉₊
