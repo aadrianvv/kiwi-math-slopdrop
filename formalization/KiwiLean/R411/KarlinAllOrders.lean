@@ -4,7 +4,7 @@ import KiwiLean.R411.KarlinEdges
 import KiwiLean.R411.KarlinPenultimate
 import KiwiLean.R411.KarlinHigh
 
-/-! # Karlin's endpoint conjecture in every order for n ≥ 256
+/-! # Karlin's endpoint conjecture in the terminal orders
 
 At order n−3 the initial comparison runs through distance 0.44.
 Beyond it the trapezoid estimate is beaten by a single-knot test.
@@ -16,7 +16,7 @@ open Spline (sigma)
 
 variable {n k : ℕ} {τ L : ℝ}
 
-theorem third_high (hn : 256 ≤ n) (hL : 2 ≤ L) :
+theorem third_high_of_hundred (hn : 100 ≤ n) (hL : 2 ≤ L) :
     EndpointDominates n (n-3) L := by
   intro F hf
   obtain ⟨G,d,hg,hd,hp,hbound⟩ := left_peak (by omega : n-3 < n) (by linarith) hf
@@ -28,21 +28,28 @@ theorem third_high (hn : 256 ≤ n) (hL : 2 ≤ L) :
     obtain ⟨hl,hu⟩ := third_bounds hd'
     have hb : thirdWidth d ∈ Ioc (0:ℝ) (7/15) := ⟨h.trans hl,by linarith⟩
     have hh := (alternant_exists (by omega : 100 ≤ n) hL hb).pairs (by omega) hL hb
-    have ht : ControlsTerms n (n-3) (thirdWidth d) d := fun hc => third_term hn (by omega) hd' hc
+    have ht : ControlsTerms n (n-3) (thirdWidth d) d := fun hc => third_term_of_hundred hn (by omega) hd' hc
     have he := hh.dominance_of_terms (by omega) ⟨h,hl.le⟩ ht
     obtain ⟨H,hH,hm⟩ := Collar.compare (by omega) hL ⟨hb.1,by linarith⟩ ⟨h.le,hl.le⟩
-      (third_gain hn (by omega) hd') he hg
+      (third_gain_of_hundred hn (by omega) hd') he hg
     exact ⟨H,hH,fun x hx => (hbound x hx).trans hm.le⟩
   have hz := peak_stationary (by omega) hg ⟨h,by linarith [hd.2]⟩ hp
-  have h1 := third_far hn hL hg ⟨h',hd.2⟩ hz
+  have h1 := third_far_of_hundred hn hL hg ⟨h',hd.2⟩ hz
   obtain ⟨H,hh,hH⟩ := third_witness (by omega : 4 ≤ n)
   exact ⟨H,hh.restrict L,fun x hx => (hbound x hx).trans (h1.trans hH)⟩
 
-theorem karlin_third_last (hn : 256 ≤ n) (hτ : 0 ≤ τ) : Karlin n (n-3) τ := by
+theorem karlin_third_last_of_hundred (hn : 100 ≤ n) (hτ : 0 ≤ τ) : Karlin n (n-3) τ := by
   rcases le_total (sigma n) τ with h|h
   · obtain ⟨s,hs,he⟩ := stretch_exists (by omega) h
-    exact karlin_of_dominates (by omega) hs he (third_high hn (by linarith))
-  exact karlin_of_cap (by omega) hτ h (third_low hn hτ h)
+    exact karlin_of_dominates (by omega) hs he (third_high_of_hundred hn (by linarith))
+  exact karlin_of_cap (by omega) hτ h (third_low_of_hundred hn hτ h)
+
+theorem third_high (hn : 256 ≤ n) (hL : 2 ≤ L) :
+    EndpointDominates n (n-3) L :=
+  third_high_of_hundred (by omega) hL
+
+theorem karlin_third_last (hn : 256 ≤ n) (hτ : 0 ≤ τ) : Karlin n (n-3) τ :=
+  karlin_third_last_of_hundred (by omega) hτ
 
 theorem karlin_all_orders (hk : 1 ≤ k) (hr : k < n)
     (range : 256 ≤ n ∨ (50 ≤ k ∧ 50 ≤ n-k)) (hτ : 0 ≤ τ) :
@@ -56,6 +63,6 @@ theorem karlin_all_orders (hk : 1 ≤ k) (hr : k < n)
   · exact karlin_second_last hn hτ
   exact karlin_third_last hn hτ
 
-#print axioms karlin_third_last
+#print axioms karlin_third_last_of_hundred
 #print axioms karlin_all_orders
 end KiwiLean.R411

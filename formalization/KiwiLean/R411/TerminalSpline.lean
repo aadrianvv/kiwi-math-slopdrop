@@ -48,12 +48,12 @@ theorem two_knot_bound (hn : 0 < n) (hu : 0 ≤ u) (hm : 1 ≤ μ) (he : μ^n = 
     mul_le_mul_of_nonneg_left h2 (sub_nonneg.mpr hm),
     mul_nonneg (sub_nonneg.mpr hm) (show 0 ≤ a^n by positivity)]
 
-theorem two_knot_parameters (hn : 256 ≤ n) :
+theorem two_knot_parameters_of_hundred (hn : 100 ≤ n) :
     ∃ u μ : ℝ, 0 < u ∧ 1 ≤ μ ∧ μ^n = 2 ∧
       2^(n-1) * ((μ-1)*(μ*u)^n) ≤ 1 ∧ 0.5+1.98/n ≤ 2*u-μ*u := by
   let μ := Real.exp (Real.log 2/n)
-  let u := (1+5/(n:ℝ))/2
-  have hn' : 256 ≤ (n:ℝ) := by exact_mod_cast hn
+  let u := (1+4.8/(n:ℝ))/2
+  have hn' : 100 ≤ (n:ℝ) := by exact_mod_cast hn
   have hn0 : 0 < n := by omega
   have hp : 0 < u := by unfold u; positivity
   have hm : 1 ≤ μ := Real.one_le_exp_iff.mpr (div_nonneg (Real.log_nonneg (by norm_num)) (by positivity))
@@ -62,15 +62,30 @@ theorem two_knot_parameters (hn : 256 ≤ n) :
       Real.exp_log (by norm_num)]
   have hb := one_add_mul_le_pow (show -2 ≤ μ-1 by linarith) n
   rw [add_sub_cancel,he] at hb
-  have hl : μ-1 ≤ 1/n := by rw [le_div_iff₀ (by positivity)]; linarith
+  have hl : μ-1 ≤ 0.72/n := by
+    have hlog : Real.log 2 ≤ 0.7 := by
+      rw [Real.log_le_iff_le_exp (by norm_num)]
+      refine le_trans ?_ (Real.sum_le_exp_of_nonneg (by norm_num) 5)
+      norm_num [Finset.sum_range_succ,Nat.factorial]
+    have h := Real.add_one_le_exp (-(Real.log 2/n))
+    rw [Real.exp_neg,←one_div,le_div_iff₀ (by positivity)] at h
+    change (-_+1)*μ ≤ 1 at h
+    have hμ : μ ≤ 1.01 := by nlinarith
+    rw [le_div_iff₀ (by positivity)]
+    field_simp at h
+    nlinarith
   refine ⟨u,μ,hp,hm,he,?_,?_⟩
-  · have hh : (2*u)^n ≤ Real.exp 5 := by
-      have hh : 2*u ≤ Real.exp (5/n) := by unfold u; linarith [Real.add_one_le_exp (5/n)]
+  · have hh : (2*u)^n ≤ Real.exp 4.8 := by
+      have hh : 2*u ≤ Real.exp (4.8/n) := by unfold u; linarith [Real.add_one_le_exp (4.8/n)]
       refine (pow_le_pow_left₀ (by positivity) hh n).trans_eq ?_
       rw [←Real.exp_nat_mul,mul_div_cancel₀ _ (by positivity : (n:ℝ) ≠ 0)]
-    have he' : Real.exp 5 ≤ 256 := by
-      rw [show (5:ℝ) = (5:ℕ)*1 by norm_num,Real.exp_nat_mul]
-      exact (pow_le_pow_left₀ (by positivity) exp_one_lt_three.le 5).trans (by norm_num)
+    have he' : Real.exp 4.8 ≤ 130 := by
+      have hh : Real.exp (4.8+0.2) ≤ 156 := by
+        rw [show (4.8:ℝ)+0.2 = (5:ℕ)*1 by norm_num,Real.exp_nat_mul]
+        exact (pow_le_pow_left₀ (by positivity) (show Real.exp 1 ≤ 2.72 by
+          linarith [Real.exp_one_lt_d9]) 5).trans (by norm_num)
+      rw [Real.exp_add] at hh
+      linarith [mul_le_mul_of_nonneg_left (Real.add_one_le_exp 0.2) (Real.exp_pos 4.8).le]
     rw [show 2^(n-1)*((μ-1)*(μ*u)^n) = (μ-1)*(2*u)^n by
       rw [mul_pow,he,mul_pow,show (2:ℝ)^n = 2^(n-1)*2 by rw [←pow_succ,Nat.sub_add_cancel hn0]]
       ring]
@@ -81,10 +96,10 @@ theorem two_knot_parameters (hn : 256 ≤ n) :
   field_simp at hw ⊢
   nlinarith
 
-theorem two_knot (hn : 256 ≤ n) :
+theorem two_knot_of_hundred (hn : 100 ≤ n) :
     ∃ f : ℝ → ℝ, Admissible n f ∧ sigma n * (0.5+1.98/n) ≤
       |iteratedDeriv (n-1) f 0| := by
-  obtain ⟨u,μ,hu,hm,he,hb,hk⟩ := two_knot_parameters hn
+  obtain ⟨u,μ,hu,hm,he,hb,hk⟩ := two_knot_parameters_of_hundred hn
   have hn0 : 0 < n := by omega
   have hμ : 0 < μ := by linarith
   have hu' := le_mul_of_one_le_left hu.le hm
@@ -105,5 +120,15 @@ theorem two_knot (hn : 256 ≤ n) :
   simp [profile,hinge,hu.le,(mul_pos hμ hu).le]
   ring
 
-#print axioms two_knot
+theorem two_knot_parameters (hn : 256 ≤ n) :
+    ∃ u μ : ℝ, 0 < u ∧ 1 ≤ μ ∧ μ^n = 2 ∧
+      2^(n-1) * ((μ-1)*(μ*u)^n) ≤ 1 ∧ 0.5+1.98/n ≤ 2*u-μ*u :=
+  two_knot_parameters_of_hundred (by omega)
+
+theorem two_knot (hn : 256 ≤ n) :
+    ∃ f : ℝ → ℝ, Admissible n f ∧ sigma n * (0.5+1.98/n) ≤
+      |iteratedDeriv (n-1) f 0| :=
+  two_knot_of_hundred (by omega)
+
+#print axioms two_knot_of_hundred
 end KiwiLean.R411.Terminal

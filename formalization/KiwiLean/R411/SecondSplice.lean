@@ -14,11 +14,11 @@ theorem second_D (hn : 2 ≤ n) :
     Nat.cast_sub (by omega : 1 ≤ n),Nat.cast_one,one_pow,D_eval (by omega) (by omega),
     show (1:ℝ)/2 = 0.5 by norm_num] at he
 
-theorem second_splice_gain (hn : 256 ≤ n) (hτ : 0 ≤ τ)
+theorem second_splice_gain_of_hundred (hn : 100 ≤ n) (hτ : 0 ≤ τ)
     (hd : d ∈ Icc (0:ℝ) (0.5-0.8/n)) :
     loss n (2*τ) d * D n (n-2) ≤ τ*d^2/2 := by
   have hn0 : 0 < n := by omega
-  have hn' : 256 ≤ (n:ℝ) := by exact_mod_cast hn
+  have hn' : 100 ≤ (n:ℝ) := by exact_mod_cast hn
   have h : (2*d)^(n-2) ≤ 0.25 := by
     have h1 : 2*d ≤ Real.exp (-(1.6/n)) := by
       linarith [hd.2,Real.add_one_le_exp (-(1.6/n)),show (1.6:ℝ)/n = 2*(0.8/n) by ring]
@@ -64,7 +64,7 @@ theorem second_splice_value (hn : 2 ≤ n) (hf : ContDiff ℝ (n-1:ℕ) F)
   norm_num [Nat.factorial]
   ring
 
-theorem second_splice_endpoint (hn : 256 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
+theorem second_splice_endpoint_of_hundred (hn : 100 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
     (hf : JetClass n τ 0 L F) (hd : d ∈ Icc (0:ℝ) (0.5-0.8/n))
     (hz : iteratedDeriv (n-1) F d = 0) :
     ∃ G : ℝ → ℝ, JetClass n τ 0 L G ∧
@@ -116,8 +116,20 @@ theorem second_splice_endpoint (hn : 256 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (
       ring
     rw [abs_of_nonpos (by linarith),abs_of_nonpos (by linarith)]
     ring
-  have hgain : ε * D n (n-2) ≤ τ*d^2/2 := second_splice_gain hn hl hd
+  have hgain : ε * D n (n-2) ≤ τ*d^2/2 := second_splice_gain_of_hundred hn hl hd
   linarith only [hh,hgain,mul_le_mul_of_nonneg_left hj hp]
 
-#print axioms second_splice_endpoint
+theorem second_splice_gain (hn : 256 ≤ n) (hτ : 0 ≤ τ)
+    (hd : d ∈ Icc (0:ℝ) (0.5-0.8/n)) :
+    loss n (2*τ) d * D n (n-2) ≤ τ*d^2/2 :=
+  second_splice_gain_of_hundred (by omega) hτ hd
+
+theorem second_splice_endpoint (hn : 256 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
+    (hf : JetClass n τ 0 L F) (hd : d ∈ Icc (0:ℝ) (0.5-0.8/n))
+    (hz : iteratedDeriv (n-1) F d = 0) :
+    ∃ G : ℝ → ℝ, JetClass n τ 0 L G ∧
+      |iteratedDeriv (n-2) F d| ≤ |iteratedDeriv (n-2) G 0| :=
+  second_splice_endpoint_of_hundred (by omega) hL hl hu hf hd hz
+
+#print axioms second_splice_endpoint_of_hundred
 end KiwiLean.R411.Terminal

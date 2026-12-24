@@ -209,6 +209,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [PivotalScan](../../KiwiLean/R404/PivotalScan.lean) gives the martingale for the center pivotal event. [PivotalBuild](../../KiwiLean/R404/PivotalBuild.lean) constructs the synchronized scan subject to chart and approximation estimates. [PivotalComparison](../../KiwiLean/R404/PivotalComparison.lean) iterates the bounds over smaller domains. The geometric inputs and comparison with disks remain open.
 * **48.** [RawTree](../../KiwiLean/P25b/RawTree.lean) derives a decomposition with bounded guards from monadic NIP and oligomorphy. [Omissions](../../KiwiLean/P25b/Omissions.lean) controls families of omitted cells. [UniformSplit](../../KiwiLean/P25b/UniformSplit.lean) now supplies a **single** bound on the levels across all trees satisfying the two finite-orbit properties. The [normalization proof](../../KiwiLean/P25b/RankPaths.lean) tracks one record per rank, resetting higher records on each rank drop. Applying these results still requires proving the orbit properties for the guarded operations, performing surgery and decoding the tree embedding.
 
+### Every order for n ≥ 100 and the last order for all n
+
+* **41.** [KarlinHundred](../../KiwiLean/R411/KarlinHundred.lean) covers both endpoints for every order and cap from n = 100 on. [KarlinPenultimateAll](../../KiwiLean/R411/KarlinPenultimateAll.lean) extends the last derivative order down to n = 2. The remaining 4,753 pairs in the [scope audit](../../R411-SCOPE.md) satisfy 3 ≤ n < 100 and 1 ≤ k ≤ n−2. These results use no external numerical certificate.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

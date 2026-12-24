@@ -44,10 +44,10 @@ theorem splice_estimate (hf : ContDiff ℝ m F) (hx : x ∈ Icc 0 d)
     · exact (show Continuous (fun t => loss (m+1) (2*τ) (d-t)) by
         unfold loss; fun_prop).intervalIntegrable _ _
 
-theorem splice_gain (hn : 256 ≤ n) (hτ : 0 ≤ τ) (hd : d ∈ Icc (0:ℝ) (0.5-0.4/n)) :
+theorem splice_gain_of_hundred (hn : 100 ≤ n) (hτ : 0 ≤ τ) (hd : d ∈ Icc (0:ℝ) (0.5-0.4/n)) :
     loss n (2*τ) d * sigma n ≤ τ*d := by
   have hn0 : 0 < n := by omega
-  have hn' : 256 ≤ (n:ℝ) := by exact_mod_cast hn
+  have hn' : 100 ≤ (n:ℝ) := by exact_mod_cast hn
   have h : (2*d)^(n-1) ≤ 0.5 := by
     have h1 : 2*d ≤ Real.exp (-(0.8/n)) := by
       linarith [hd.2,Real.add_one_le_exp (-(0.8/n)),
@@ -69,7 +69,7 @@ theorem splice_gain (hn : 256 ≤ n) (hτ : 0 ≤ τ) (hd : d ∈ Icc (0:ℝ) (0
   rw [he]
   exact mul_le_of_le_one_right (mul_nonneg hτ hd.1) (by linarith)
 
-theorem splice_endpoint (hn : 256 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
+theorem splice_endpoint_of_hundred (hn : 100 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
     (hf : JetClass n τ 0 L F) (hd : d ∈ Icc (0:ℝ) (0.5-0.4/n)) :
     ∃ G : ℝ → ℝ, JetClass n τ 0 L G ∧
       |iteratedDeriv (n-1) F d| ≤ |iteratedDeriv (n-1) G 0| := by
@@ -119,8 +119,18 @@ theorem splice_endpoint (hn : 256 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ
     · rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
     rw [abs_of_nonpos (by linarith),abs_of_nonpos (by linarith)]
     ring
-  have hgain : ε * sigma n ≤ τ*d := splice_gain hn hl hd
+  have hgain : ε * sigma n ≤ τ*d := splice_gain_of_hundred hn hl hd
   linarith only [hh,hgain,mul_le_mul_of_nonneg_left hj hp]
 
-#print axioms splice_endpoint
+theorem splice_gain (hn : 256 ≤ n) (hτ : 0 ≤ τ) (hd : d ∈ Icc (0:ℝ) (0.5-0.4/n)) :
+    loss n (2*τ) d * sigma n ≤ τ*d :=
+  splice_gain_of_hundred (by omega) hτ hd
+
+theorem splice_endpoint (hn : 256 ≤ n) (hL : 2 ≤ L) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
+    (hf : JetClass n τ 0 L F) (hd : d ∈ Icc (0:ℝ) (0.5-0.4/n)) :
+    ∃ G : ℝ → ℝ, JetClass n τ 0 L G ∧
+      |iteratedDeriv (n-1) F d| ≤ |iteratedDeriv (n-1) G 0| :=
+  splice_endpoint_of_hundred (by omega) hL hl hu hf hd
+
+#print axioms splice_endpoint_of_hundred
 end KiwiLean.R411.Terminal

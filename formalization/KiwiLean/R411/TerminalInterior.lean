@@ -16,15 +16,15 @@ theorem T_bound (n : ℕ) (hx : x ∈ Icc (-1:ℝ) 1) : |(T ℝ n).eval x| ≤ 1
   conv => lhs; rw [←Real.cos_arccos hx.1 hx.2,T_real_cos]
   exact Real.abs_cos_le_one _
 
-theorem upper_penultimate (hn : 256 ≤ n) (hτ : 0 ≤ τ)
+theorem upper_penultimate_of_hundred (hn : 100 ≤ n) (hτ : 0 ≤ τ)
     (hf : JetClass n τ (-1) 1 F) (hv : v ∈ Icc (0:ℝ) (0.5+0.4/n)) :
     iteratedDeriv (n-1) F v ≤ sigma n/(2*n) + τ*(0.5+1.47/n) := by
   have hn0 : 0 < n := by omega
-  have hn' : 256 ≤ (n:ℝ) := by exact_mod_cast hn
+  have hn' : 100 ≤ (n:ℝ) := by exact_mod_cast hn
   have hs : 0 < sigma n := by unfold sigma; positivity
   have hs' : 0 < sigma (n+1) := by unfold sigma; positivity
   have hv0 := hv.1
-  have hv' : v ≤ 0.502 := hv.2.trans (by
+  have hv' : v ≤ 0.504 := hv.2.trans (by
     rw [←le_sub_iff_add_le',div_le_iff₀ (by positivity)]
     linarith)
   have hvs : v^2 ≤ 0.25+0.41/n := by
@@ -84,7 +84,7 @@ theorem upper_penultimate (hn : 256 ≤ n) (hτ : 0 ≤ τ)
     linarith
   linarith only [ht',hl,ha',h4]
 
-theorem abs_penultimate (hn : 256 ≤ n) (hτ : 0 ≤ τ)
+theorem abs_penultimate_of_hundred (hn : 100 ≤ n) (hτ : 0 ≤ τ)
     (hf : JetClass n τ (-1) 1 F) (hv : v ∈ Icc (0:ℝ) (0.5+0.4/n)) :
     |iteratedDeriv (n-1) F v| ≤ sigma n/(2*n) + τ*(0.5+1.47/n) := by
   have hh : JetClass n τ (-1) 1 (fun t => -1*F t) := by
@@ -93,11 +93,11 @@ theorem abs_penultimate (hn : 256 ≤ n) (hτ : 0 ≤ τ)
     rw [iteratedDeriv_const_mul_field,iteratedDeriv_const_mul_field,←mul_sub,abs_mul,abs_neg,
       abs_one,one_mul]
     exact hf.2.2 _ hx _ hy
-  have h := upper_penultimate hn hτ hh hv
+  have h := upper_penultimate_of_hundred hn hτ hh hv
   rw [iteratedDeriv_const_mul_field,neg_one_mul] at h
-  exact abs_le.mpr ⟨by linarith,upper_penultimate hn hτ hf hv⟩
+  exact abs_le.mpr ⟨by linarith,upper_penultimate_of_hundred hn hτ hf hv⟩
 
-theorem far_bound {d L : ℝ} (hn : 256 ≤ n) (hτ : 0 ≤ τ) (hL : 2 ≤ L)
+theorem far_bound_of_hundred {d L : ℝ} (hn : 100 ≤ n) (hτ : 0 ≤ τ) (hL : 2 ≤ L)
     (hf : JetClass n τ 0 L F) (hd : d ∈ Icc ((0.5:ℝ)-0.4/n) (L/2)) :
     |iteratedDeriv (n-1) F d| ≤ sigma n/(2*n) + τ*(0.5+1.47/n) := by
   let c := max 1 d
@@ -111,8 +111,23 @@ theorem far_bound {d L : ℝ} (hn : 256 ≤ n) (hτ : 0 ≤ τ) (hL : 2 ≤ L)
     refine ⟨sub_nonneg.mpr (le_max_right _ _),sub_le_iff_le_add.mpr ?_⟩
     exact max_le (by linarith [hd.1]) (le_add_of_nonneg_left (by positivity))
   have hs : |(-1:ℝ)| = 1 := by norm_num
-  have h := abs_penultimate hn hτ (hf.move (by omega) hs hm) hv
+  have h := abs_penultimate_of_hundred hn hτ (hf.move (by omega) hs hm) hv
   rwa [moved_abs hf (by omega) hs,show c+-1*v=d by unfold v; ring] at h
 
-#print axioms far_bound
+theorem upper_penultimate (hn : 256 ≤ n) (hτ : 0 ≤ τ)
+    (hf : JetClass n τ (-1) 1 F) (hv : v ∈ Icc (0:ℝ) (0.5+0.4/n)) :
+    iteratedDeriv (n-1) F v ≤ sigma n/(2*n) + τ*(0.5+1.47/n) :=
+  upper_penultimate_of_hundred (by omega) hτ hf hv
+
+theorem abs_penultimate (hn : 256 ≤ n) (hτ : 0 ≤ τ)
+    (hf : JetClass n τ (-1) 1 F) (hv : v ∈ Icc (0:ℝ) (0.5+0.4/n)) :
+    |iteratedDeriv (n-1) F v| ≤ sigma n/(2*n) + τ*(0.5+1.47/n) :=
+  abs_penultimate_of_hundred (by omega) hτ hf hv
+
+theorem far_bound {d L : ℝ} (hn : 256 ≤ n) (hτ : 0 ≤ τ) (hL : 2 ≤ L)
+    (hf : JetClass n τ 0 L F) (hd : d ∈ Icc ((0.5:ℝ)-0.4/n) (L/2)) :
+    |iteratedDeriv (n-1) F d| ≤ sigma n/(2*n) + τ*(0.5+1.47/n) :=
+  far_bound_of_hundred (by omega) hτ hL hf hd
+
+#print axioms far_bound_of_hundred
 end KiwiLean.R411.Terminal

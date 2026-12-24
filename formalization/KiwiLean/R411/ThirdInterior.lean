@@ -1,4 +1,4 @@
-import KiwiLean.R411.TerminalTrapezoid
+import KiwiLean.R411.TerminalCenters
 
 /-! # Interior stationary jets of order n−3 -/
 namespace KiwiLean.R411.Terminal
@@ -6,6 +6,24 @@ open Set
 open Spline (sigma)
 
 variable {n : ℕ} {v τ : ℝ} {F : ℝ → ℝ}
+
+theorem third_interior_of_hundred (hn : 100 ≤ n) (hτ : 0 ≤ τ)
+    (hf : JetClass n τ (-1) 1 F) (hv : v ∈ Icc (0:ℝ) 1)
+    (hz : iteratedDeriv (n-2) F v = 0) :
+    |iteratedDeriv (n-3) F v| ≤ 0.0015*(sigma n/n) + 0.0041*τ +
+      v*(0.006*(sigma n/n)+0.0054*τ)/2 + τ*v^3/12 := by
+  let g := iteratedDeriv (n-3) F
+  let h := iteratedDeriv (n-2) F
+  let j := iteratedDeriv (n-1) F
+  have hg (t : ℝ) : HasDerivAt g (h t) t := by
+    have hg := ((contDiff_nat_iff_iteratedDeriv.mp hf.1).2 (n-3) (by omega) t).hasDerivAt
+    rwa [←iteratedDeriv_succ,show n-3+1 = n-2 by omega] at hg
+  have hh (t : ℝ) : HasDerivAt h (j t) t := by
+    have hh := ((contDiff_nat_iff_iteratedDeriv.mp hf.1).2 (n-2) (by omega) t).hasDerivAt
+    rwa [←iteratedDeriv_succ,show n-2+1 = n-1 by omega] at hh
+  obtain ⟨hh0,hg0,_⟩ := terminal_centers hn hτ hf
+  refine (trapezoid hv hz hg hh hf.2.2).trans ?_
+  linarith only [hg0,mul_le_mul_of_nonneg_left hh0 hv.1]
 
 theorem third_interior (hn : 256 ≤ n) (hτ : 0 ≤ τ)
     (hf : JetClass n τ (-1) 1 F) (hv : v ∈ Icc (0:ℝ) 1)
@@ -78,5 +96,5 @@ theorem third_interior (hn : 256 ≤ n) (hτ : 0 ≤ τ)
   rw [show 0.003*sigma n/n = 0.003*(sigma n/n) by ring] at hg0 hh0
   linarith only [hg0,hh0,hv',show 0 ≤ sigma n/n by positivity]
 
-#print axioms third_interior
+#print axioms third_interior_of_hundred
 end KiwiLean.R411.Terminal

@@ -1,24 +1,20 @@
 # R411 · Karlin’s endpoint conjecture for large n
 
-[KarlinAllOrders](KiwiLean/R411/KarlinAllOrders.lean) proves the endpoint identity
-in the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
-for real functions and every finite cap τ ≥ 0 in the following two ranges.
+The following cases of the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
+are proved for real functions and every finite cap τ ≥ 0.
 
-* n ≥ 256 and 1 ≤ k < n.
-* k ≥ 50 and n−k ≥ 50.
+* [All orders](KiwiLean/R411/KarlinHundred.lean) for n ≥ 100 and 1 ≤ k < n.
+* [The order k = n−1](KiwiLean/R411/KarlinPenultimateAll.lean) for every n ≥ 2.
 
-The theorem `KiwiLean.R411.karlin_all_orders` proves that the supremum at 1 is
-the greatest of the pointwise suprema on [−1, 1] and that the value at
-−1 is the same. [KarlinEdges](KiwiLean/R411/KarlinEdges.lean) covers the
-orders through n−4 in the stated ranges.
+Both theorems prove that the supremum at 1 is the greatest of the
+pointwise suprema on [−1, 1] and that the value at −1 is the same.
 
-[KarlinPenultimate](KiwiLean/R411/KarlinPenultimate.lean) proves both endpoint
-identities for k = n−1, n ≥ 256 and every nonnegative cap. It uses a
-[two-knot spline](KiwiLean/R411/TerminalSpline.lean) and a separate
-[interior bound](KiwiLean/R411/TerminalInterior.lean).
-
-[KarlinSecondLast](KiwiLean/R411/KarlinSecondLast.lean) covers k = n−2 for
-the same n and caps using a [quadratic integral estimate](KiwiLean/R411/QuadraticMean.lean)
+For k = n−1 the [shifted Taylor splice](KiwiLean/R411/ShiftedSplice.lean)
+reduces the oscillation cost by subtracting a constant. The
+[interior comparison](KiwiLean/R411/MiddlePenultimate.lean) and
+[test functions](KiwiLean/R411/TerminalTest.lean) then work down to n = 2.
+For k = n−2 and n ≥ 100, [KarlinSecondLast](KiwiLean/R411/KarlinSecondLast.lean)
+uses a [quadratic integral estimate](KiwiLean/R411/QuadraticMean.lean)
 and [endpoint witnesses](KiwiLean/R411/SecondWitness.lean).
 
 ## Statement audit
@@ -54,7 +50,7 @@ At order n−3, [the trapezoid estimate](KiwiLean/R411/TerminalTrapezoid.lean)
 controls the [interior](KiwiLean/R411/ThirdInterior.lean), while a
 [refined barrier](KiwiLean/R411/ThirdBarrier.lean) handles points near
 the endpoint. [KarlinAllOrders](KiwiLean/R411/KarlinAllOrders.lean)
-combines both regimes and all orders.
+combines both regimes and all orders for n ≥ 256.
 
 [KarlinFirstQuarter](KiwiLean/R411/KarlinFirstQuarter.lean) adds every
 order with n ≥ 100 and 1 ≤ k ≤ n/4 for every nonnegative cap. The
@@ -76,9 +72,13 @@ through n−26 for n ≥ 100.
 n ≥ 100, for every cap. The central interval and near-endpoint bounds
 also give k = n−4 when the cap is at least the Chebyshev threshold.
 
-For 2 ≤ n < 256 the combined results cover 26,910 of 32,385 pairs
-(n,k) for every nonnegative cap. The remaining cases for these theorems
-are 2 ≤ n < 100 and the last four derivative orders for 100 ≤ n < 256.
+[KarlinHundred](KiwiLean/R411/KarlinHundred.lean) adds the remaining four
+orders for n ≥ 100. The [stationary quadrature](KiwiLean/R411/TerminalQuadrature.lean)
+cancels the cubic coefficient in the integral estimate.
+
+For 2 ≤ n < 256 the combined results cover 27,632 of 32,385 pairs
+(n,k) for every nonnegative cap. The 4,753 remaining pairs have
+3 ≤ n < 100 and 1 ≤ k ≤ n−2.
 The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -89,13 +89,12 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinShort
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinAllOrders.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinBackward.lean
-lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinShort.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders KiwiLean.R411.KarlinBackward KiwiLean.R411.KarlinShort
+lake build KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinHundred.lean
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinPenultimateAll.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinHundred KiwiLean.R411.KarlinPenultimateAll
 ```
 
-The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.
+Both theorems report only `propext`, `Classical.choice` and `Quot.sound`.
 The [progress replay](replays/check-top50-progress.sh) accepts `R411` for
 a wider check of the Karlin development.

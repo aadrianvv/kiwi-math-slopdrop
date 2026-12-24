@@ -7,7 +7,7 @@ open Spline (D sigma chebyshev_endpoint)
 
 variable {n : ℕ} {τ : ℝ}
 
-theorem convex_witness (hn : 256 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n) :
+theorem convex_witness_of_hundred (hn : 100 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n) :
     ∃ G : ℝ → ℝ, JetClass n τ (-1) 1 G ∧
       sigma n/(2*n) + τ*(0.5+1.47/n) ≤ |iteratedDeriv (n-1) G 1| := by
   let v := τ/sigma n
@@ -43,10 +43,10 @@ theorem convex_witness (hn : 256 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n) :
   have he' : v*(sigma n/(2*n)) = τ/(2*n) := by unfold v; field_simp
   have hh' : 0.5 + 1.47/(n:ℝ) + 1/(2*n) ≤ 1 := by
     field_simp
-    linarith [show (256:ℝ) ≤ n by exact_mod_cast hn]
+    linarith [show (100:ℝ) ≤ n by exact_mod_cast hn]
   linarith only [he',mul_le_mul_of_nonneg_left hh' hl,show τ/(2*n) = τ*(1/(2*n)) by ring]
 
-theorem low_transfer (hn : 256 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
+theorem low_transfer_of_hundred (hn : 100 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
     {F : ℝ → ℝ} (hf : JetClass n τ (-1) 1 F) {e : ℝ} (he : |e| = 1) :
     ∃ G : ℝ → ℝ, JetClass n τ (-1) 1 G ∧
     ∀ x ∈ Icc (-1:ℝ) 1, |iteratedDeriv (n-1) F x| ≤ |iteratedDeriv (n-1) G e| := by
@@ -61,14 +61,25 @@ theorem low_transfer (hn : 256 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
     refine ⟨_,hh.move hn' he hm,fun x hx => (hbound x hx).trans ?_⟩
     rwa [moved_abs hh hk he,zero_add,←sq,←sq_abs,he,one_pow]
   rcases le_total d (0.5-0.4/n) with h|h
-  · obtain ⟨H,hh,h⟩ := splice_endpoint hn (by norm_num) hl hu hg ⟨hd.1,h⟩
+  · obtain ⟨H,hh,h⟩ := splice_endpoint_of_hundred hn (by norm_num) hl hu hg ⟨hd.1,h⟩
     have hm (t : ℝ) (ht : t ∈ Icc (-1:ℝ) 1) : 1+(-1)*t ∈ Icc (0:ℝ) 2 :=
       ⟨by linarith [ht.2],by linarith [ht.1]⟩
     have ha : |(-1:ℝ)| = 1 := by norm_num
     refine ⟨_,hh.move hn' ha hm,?_⟩
     rwa [moved_abs hh hk ha,show (1:ℝ)+-1*1=0 by norm_num]
-  obtain ⟨H,hh,hH⟩ := convex_witness hn hl hu
-  exact ⟨H,hh,(far_bound hn hl (by norm_num) hg ⟨h,by linarith [hd.2]⟩).trans hH⟩
+  obtain ⟨H,hh,hH⟩ := convex_witness_of_hundred hn hl hu
+  exact ⟨H,hh,(far_bound_of_hundred hn hl (by norm_num) hg ⟨h,by linarith [hd.2]⟩).trans hH⟩
 
-#print axioms low_transfer
+theorem convex_witness (hn : 256 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n) :
+    ∃ G : ℝ → ℝ, JetClass n τ (-1) 1 G ∧
+      sigma n/(2*n) + τ*(0.5+1.47/n) ≤ |iteratedDeriv (n-1) G 1| :=
+  convex_witness_of_hundred (by omega) hl hu
+
+theorem low_transfer (hn : 256 ≤ n) (hl : 0 ≤ τ) (hu : τ ≤ sigma n)
+    {F : ℝ → ℝ} (hf : JetClass n τ (-1) 1 F) {e : ℝ} (he : |e| = 1) :
+    ∃ G : ℝ → ℝ, JetClass n τ (-1) 1 G ∧
+    ∀ x ∈ Icc (-1:ℝ) 1, |iteratedDeriv (n-1) F x| ≤ |iteratedDeriv (n-1) G e| :=
+  low_transfer_of_hundred (by omega) hl hu hf he
+
+#print axioms low_transfer_of_hundred
 end KiwiLean.R411.Terminal

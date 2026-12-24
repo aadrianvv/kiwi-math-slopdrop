@@ -109,6 +109,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{HalfReference,HalfRatios,HalfFractional,HalfComparisons,KarlinHalf})
       modules+=(KiwiLean.R411.{BackwardReference,BackwardCollar,BackwardComparisons,KarlinBackward})
       modules+=(KiwiLean.R411.{ShortChecks,ShortGeometry,ShortNear,ShortParameters,ShortReference,ShortCentral,KarlinShort})
+      modules+=(KiwiLean.R411.{TerminalCenters,TerminalQuadrature,KarlinHundred})
+      modules+=(KiwiLean.R411.{ShiftedSplice,ExactQuadraticMean,MixedPower,TerminalTest,MiddlePenultimate,KarlinPenultimateAll})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
