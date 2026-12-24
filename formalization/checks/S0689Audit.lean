@@ -3,6 +3,8 @@ import KiwiLean.S0689.General
 import KiwiLean.S0689.Weighted
 import KiwiLean.S0689.Lp
 import KiwiLean.S0689.Quotient
+import KiwiLean.S0689.Generators
+import KiwiLean.S0689.FactorialCyclic
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -73,3 +75,18 @@ import KiwiLean.S0689.Quotient
 #print axioms KiwiLean.S0689.Weighted.dist_quotient_ofFinsupp
 #print axioms KiwiLean.S0689.Weighted.exists_integerClass_dist_lt
 #print axioms KiwiLean.S0689.Weighted.denseRange_integerClass
+#print axioms KiwiLean.S0689.Weighted.integerClass_zsmul
+#print axioms KiwiLean.S0689.Weighted.norm_integerClass_generator_le
+#print axioms KiwiLean.S0689.Weighted.tendsto_integerClass_generator
+#print axioms KiwiLean.S0689.Weighted.integerClass_weightedSum_mem
+#print axioms KiwiLean.S0689.Weighted.eq_top_of_isOpen_of_eventually_generator_mem
+#print axioms KiwiLean.S0689.Weighted.eq_top_of_isOpen_of_tendsto_generator
+#print axioms KiwiLean.S0689.Weighted.topologicalClosure_zmultiples_integerClass_eq_top
+#print axioms KiwiLean.S0689.Weighted.topologicalClosure_zmultiples_integerClass_eq_top_of_tendsto
+#print axioms KiwiLean.S0689.Weighted.dense_cyclic_integerClasses_of_admissible
+#print axioms KiwiLean.S0689.generator_bezout
+#print axioms KiwiLean.S0689.isCoprime_generator_succ
+#print axioms KiwiLean.S0689.weightedSum_pairCoeff
+#print axioms KiwiLean.S0689.exists_tail_weightedSum_eq_one
+#print axioms KiwiLean.S0689.tendsto_weight
+#print axioms KiwiLean.S0689.factorial_dense_cyclic_integerClasses
