@@ -56,6 +56,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PivotalGenerator,PivotalTurn,PivotalBarrier,ClockPowerOrder})
       modules+=(KiwiLean.R404.{PivotalLogChord,PivotalLogMove,PivotalExpMove,PivotalMean,PivotalOneBlock})
       modules+=(KiwiLean.R404.{PivotalScan,PivotalCardy,PivotalComparison,PivotalReveal,PivotalTile,PivotalBuild})
+      modules+=(KiwiLean.R404.{PivotalPhysical,PivotalMirror})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -111,6 +112,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{ShortChecks,ShortGeometry,ShortNear,ShortParameters,ShortReference,ShortCentral,KarlinShort})
       modules+=(KiwiLean.R411.{TerminalCenters,TerminalQuadrature,KarlinHundred})
       modules+=(KiwiLean.R411.{ShiftedSplice,ExactQuadraticMean,MixedPower,TerminalTest,MiddlePenultimate,KarlinPenultimateAll})
+      modules+=(KiwiLean.R411.{SecondHalf,SecondLimit,KarlinSecondLastAll})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -166,6 +168,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{Extensions,SplitContext,ForwardPool})
       modules+=(KiwiLean.P25b.{Avoidance,Operations,TightCut,TightCarrier,RawTree,Holes,Omissions})
       modules+=(KiwiLean.P25b.{RankRecords,RankUnits,RankOperation,RankTree,RankPaths,RankImage,UniformSplit})
+      modules+=(KiwiLean.P25b.{PathRecord,PathCompose,Coordinates,PathFiniteness})
+      modules+=(KiwiLean.P25b.{RepeatHops,RepeatInterval})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

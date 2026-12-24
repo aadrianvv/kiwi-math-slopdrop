@@ -213,6 +213,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinHundred](../../KiwiLean/R411/KarlinHundred.lean) covers both endpoints for every order and cap from n = 100 on. [KarlinPenultimateAll](../../KiwiLean/R411/KarlinPenultimateAll.lean) extends the last derivative order down to n = 2. The remaining 4,753 pairs in the [scope audit](../../R411-SCOPE.md) satisfy 3 ≤ n < 100 and 1 ≤ k ≤ n−2. These results use no external numerical certificate.
 
+### Second-last order, physical scans and repeated transfers
+
+* **7.** [PivotalPhysical](../../KiwiLean/R404/PivotalPhysical.lean) constructs the synchronized scan for sufficiently large domains given the R398 chart and marked Cardy inputs. [PivotalMirror](../../KiwiLean/R404/PivotalMirror.lean) proves reflection invariance of the conformal radius.
+* **41.** [KarlinSecondLastAll](../../KiwiLean/R411/KarlinSecondLastAll.lean) covers k = n−2 for every n ≥ 3 and every cap. This adds 97 pairs and leaves 4,656.
+* **48.** [PathFiniteness](../../KiwiLean/P25b/PathFiniteness.lean) proves finite coding up to bottom units for transfers with fixed endpoints. [RepeatInterval](../../KiwiLean/P25b/RepeatInterval.lean) selects three consecutive contexts with a common idempotent transfer and locates earlier copies of their hidden hop values.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
