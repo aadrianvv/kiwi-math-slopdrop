@@ -529,15 +529,17 @@ Run `bash replays/check-wave56-7.sh` from this directory. The old Python
 certificate replay is independent corroboration, not a premise.
 
 **Sharp distortion and rigidity of the permutohedron graph (Wave 36.5).**
-[`sharp_distortion_and_similarity`](KiwiLean/Wave36_5Sharp.lean) proves the
-matching lower and upper bounds in every size, and classifies all optimal
-edge-normalized embeddings into any real inner product space as affine
-isometric copies of the centered standard orbit. The unnormalized
-classification is checked in [`Wave36_5Similarity`](KiwiLean/Wave36_5Similarity.lean).
-The proof uses exact adjacent-swap distance, a weighted inversion inequality,
-and the weighted interchange Poincaré equality case, all in Lean.
-From this directory, run `lake build KiwiLean.Wave36_5Sharp` and
-`lake env lean -j1 -DwarningAsError=true KiwiLean/Wave36_5Sharp.lean`.
+[`wave36_5_ranked_closure`](KiwiLean/Wave36_5Closure.lean) proves the literal
+product-of-maxima distortion minimum for every `N ≥ 2`, attainment by the
+normalized standard orbit, the universal lower bound for every injective map
+into any real inner-product space, and the if-and-only-if classification of
+all optimal maps up to translation, positive scale, and a linear isometry of
+the sum-zero hyperplane. The exact ranked constant is
+`sqrt (3N(N-1)/(2(N+1)))`; Lean's `P n` has `N = n+1` labels. The inversion
+inequality, weighted interchange Poincaré inequality, and both equality cases
+are proved locally, not assumed from the cited literature. From this
+directory, run `./replays/check-wave36-5.sh`; the strict thirteen-module cold
+replay has 66 allowed-axiom reports. See [the full scope](WAVE36-5-SCOPE.md).
 
 **Full counterexample family for Cushing et al. (Wave 2.5).**
 [`conjecture_1_9_counterexample_family`](KiwiLean/Wave2_5Local.lean) proves that each
@@ -556,6 +558,7 @@ lake env lean -j1 -DwarningAsError=true KiwiLean/Wave2_5Local.lean
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 36.5 | ✅ Full ranked closure: exact permutohedron distortion for every `N ≥ 2`, universal minimality, attainment, and optimal-map uniqueness up to similarity. | [`wave36_5_ranked_closure`](KiwiLean/Wave36_5Closure.lean); [scope and strict thirteen-module replay](WAVE36-5-SCOPE.md), 66 allowed-axiom reports |
 | Wave 54.6 | ✅ Full ranked closure: both exposed-red greedy conjectures in score-difference and own-reward forms, plus the arbitrary-type weighted value/loss bounds. | [`wave54_6_ranked_closure`](KiwiLean/Wave54_6Closure.lean); [scope and strict two-module replay](WAVE54-6-SCOPE.md), 10 allowed-axiom reports |
 | Wave 51.7 | Lean proves the matching upper bound, the exact interval threshold $I(4)=41$, and the strict gap from the integer threshold. The prior lower bound is witnessed directly. | [`four_colour_interval_threshold`](KiwiLean/Wave51_7Full.lean) |
 

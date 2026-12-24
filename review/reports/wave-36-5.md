@@ -106,6 +106,8 @@ value independently formalized by others and all ingredients credited).
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave36_5Closure.lean` now packages the literal finite-pair product-of-maxima distortion, exact standard-orbit attainment, the universal injective-embedding lower bound, and both directions of optimal-map uniqueness up to similarity. `formalization/replays/check-wave36-5.sh` rebuilds all thirteen local modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 66 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE36-5-SCOPE.md`.
+
 Computation role: SANITY-ONLY (the proof is purely mathematical).
 - `checks/permutohedron_distortion.py` (bundled): exact inversion-inequality test $n\le9$,
   symbolic path coefficient. Coverage: all permutations for $n\le9$ — a test, not a proof.
