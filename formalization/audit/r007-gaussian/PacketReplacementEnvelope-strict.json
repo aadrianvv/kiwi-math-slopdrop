@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PacketReplacementEnvelope",
+  "scope": "Replacing a local noise record changes external predictions only through its two exported Gaussian coordinates.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PacketReplacementEnvelope.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PacketCoordinates": "6cdd9c74e36d5fc51c36002f1c28fde67a537638a6c4ae117d36505bece1db8d"
+  },
+  "source_sha256": "a8eee1bf9a742ee44ce02f00c975d2b7e5fd2b6701de9bf7781736a783e5966a",
+  "object_sha256": "48cf561658b14ef5eea26520b89efbe04410fbac906a8ae81ab5f93edc375a90",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PacketReplacementEnvelope\ta8eee1bf9a742ee44ce02f00c975d2b7e5fd2b6701de9bf7781736a783e5966a\t48cf561658b14ef5eea26520b89efbe04410fbac906a8ae81ab5f93edc375a90\t4.484",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_replace_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

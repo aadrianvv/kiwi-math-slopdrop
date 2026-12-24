@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.ArbitraryPinnedEvent",
+  "scope": "Actual stationary and causal two-pin arbitrary monitored white-noise event equality with all countable thresholds.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ArbitraryPinnedEvent.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ArbitraryPinnedMonitors": "362067fe125258753b3686c48c47a061cbe99378b00d0255d90cf89fa2fa84b3",
+    "KiwiLean.R007.PinReadouts": "27fbfb11ac9179f1e269dbcb98a7464d91202a5d3d583e837243aaa4fe13aab1",
+    "KiwiLean.R007.PinBoxes": "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf"
+  },
+  "source_sha256": "f0e9cee49ffb03467f417c7c0c26a964d8cf814d2f86b430724171530c4542a4",
+  "object_sha256": "fab4c7fe1abbae7543e5d05683a09d3dba3e9e79c93aaef5676def90fdeaa915",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ArbitraryPinnedEvent\tf0e9cee49ffb03467f417c7c0c26a964d8cf814d2f86b430724171530c4542a4\tfab4c7fe1abbae7543e5d05683a09d3dba3e9e79c93aaef5676def90fdeaa915\t4.328",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.equal_pinned_monitors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

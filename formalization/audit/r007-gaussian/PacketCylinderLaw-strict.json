@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.PacketCylinderLaw",
+  "scope": "True arbitrary measurable packet and exterior tests share the exact Gaussian product reconstruction law.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PacketCylinderLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PacketTestLaw": "c2b7ed1bda12d0161ea47dabfbedfe569255be372405c230ad8be68f28c15004"
+  },
+  "source_sha256": "247d07203142b54244e1c9fecd39339ea4a10138f05abe85b369bdcbbdf2f3ba",
+  "object_sha256": "fdfb7c83c464e2fdd31820e899a8660f42aa61b16bf129da1f7daffd386fc80a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PacketCylinderLaw\t247d07203142b54244e1c9fecd39339ea4a10138f05abe85b369bdcbbdf2f3ba\tfdfb7c83c464e2fdd31820e899a8660f42aa61b16bf129da1f7daffd386fc80a\t3.745",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.packet_cylinder_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

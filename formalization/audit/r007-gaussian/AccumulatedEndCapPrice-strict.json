@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.AccumulatedEndCapPrice",
+  "scope": "True full-window multiplicative bound on removing both end caps and tapering the remaining threshold.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/AccumulatedEndCapPrice.lean",
+  "source_sha256": "8effefe01245b13d8eb8c23fa702a6298c7cf5daec275e2b82f7f6452673ffca",
+  "object_sha256": "87dc2b5126808e3aad61aaa23681f83efdc00a1e0ce4daece8fb9b20864e7445",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndCapDeletion": "1a21d4f83dee482b5a13627179f3a47b4188b8081abec161bbb915ca92e8cf1f",
+    "KiwiLean.R007.SoftWindowBound": "07c32338f89d0277755bd4c130abf86c08ee97b3888b5f1953e09003646d07da"
+  },
+  "receipt_line": "KiwiLean.R007.AccumulatedEndCapPrice\t8effefe01245b13d8eb8c23fa702a6298c7cf5daec275e2b82f7f6452673ffca\t87dc2b5126808e3aad61aaa23681f83efdc00a1e0ce4daece8fb9b20864e7445\t3.754",
+  "axiom_audit_module": "KiwiLean.R007.AccumulatedEndCapPriceAudit",
+  "axiom_audit_object_sha256": "17092d034535e5fa42bc983dc2eb585471231dd6d5a2754fcf64fd306d1a1625",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.outside_endcap_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
