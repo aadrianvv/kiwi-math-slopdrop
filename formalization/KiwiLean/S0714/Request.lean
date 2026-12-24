@@ -50,6 +50,30 @@ theorem fulfillment_ne_of_conflict {V : Type} [PartialOrder V] {k : ℕ}
   subst j
   exact not_two_fulfillments hr hqq' i ⟨hi, hj⟩
 
+structure Request (V : Type) [PartialOrder V] where
+  pair : V × V
+  not_reverse : ¬pair.2 ≤ pair.1
+
+namespace Request
+
+variable {V : Type} [PartialOrder V]
+
+noncomputable def color {k : ℕ} (r : Fin k → RankedOrder V)
+    (hr : IsRealizer (· ≤ ·) r) (q : Request V) : Fin k :=
+  Classical.choose (exists_fulfillment hr q.not_reverse)
+
+theorem color_spec {k : ℕ} (r : Fin k → RankedOrder V)
+    (hr : IsRealizer (· ≤ ·) r) (q : Request V) :
+    (r (color r hr q)).lt q.pair.1 q.pair.2 :=
+  Classical.choose_spec (exists_fulfillment hr q.not_reverse)
+
+theorem color_ne_of_conflict {k : ℕ} (r : Fin k → RankedOrder V)
+    (hr : IsRealizer (· ≤ ·) r) {q q' : Request V}
+    (h : Conflict q.pair q'.pair) : color r hr q ≠ color r hr q' :=
+  fulfillment_ne_of_conflict hr h (color_spec r hr q) (color_spec r hr q')
+
+end Request
+
 noncomputable def padOrder {V : Type} {k : ℕ} (r : Fin k → RankedOrder V)
     (hk : 0 < k) {l : ℕ} (i : Fin l) : RankedOrder V :=
   r ⟨i.val % k, Nat.mod_lt _ hk⟩

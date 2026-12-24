@@ -87,4 +87,51 @@ theorem exists_unused_color {α β : Type} [Fintype α] [Fintype β] [DecidableE
   rw [← hab]
   exact Finset.mem_image_of_mem f (mem_univ a)
 
+theorem eq_spare_or_selected {d : ℕ} (c : Fin d → Fin (d + 1))
+    (hc : ∀ i j, i ≠ j → c i ≠ c j) (γ : Fin (d + 1)) (hγ : ∀ i, c i ≠ γ)
+    (i : Fin d) (x : Fin (d + 1)) (hx : ∀ j, j ≠ i → x ≠ c j) : x = γ ∨ x = c i := by
+  classical
+  by_cases h : x = γ
+  · exact Or.inl h
+  · right
+    by_contra hi
+    have hcinj : Function.Injective c := by
+      intro j k hjk
+      by_contra hjk'
+      exact hc j k hjk' hjk
+    have himagecard : (univ.image c).card = d := by
+      rw [Finset.card_image_of_injective _ hcinj]
+      simp
+    have hγmem : γ ∉ univ.image c := by
+      simp only [mem_image, mem_univ, true_and, not_exists]
+      exact hγ
+    have hinsertcard : (insert γ (univ.image c)).card = d + 1 := by
+      rw [Finset.card_insert_of_notMem hγmem, himagecard]
+    have huniv : insert γ (univ.image c) = univ := by
+      apply Finset.eq_univ_of_card
+      simp [hinsertcard]
+    have hxall : ∀ j, x ≠ c j := by
+      intro j
+      by_cases hji : j = i
+      · subst j
+        exact hi
+      · exact hx j hji
+    have hxmem : x ∉ insert γ (univ.image c) := by
+      simp only [mem_insert, mem_image, mem_univ, true_and, not_or, not_exists]
+      exact ⟨h, fun j => (hxall j).symm⟩
+    apply hxmem
+    rw [huniv]
+    exact mem_univ x
+
+theorem eq_spare_or_exists_selected {d : ℕ} (c : Fin d → Fin (d + 1))
+    (hc : ∀ i j, i ≠ j → c i ≠ c j) (γ : Fin (d + 1)) (hγ : ∀ i, c i ≠ γ)
+    (hd : 0 < d) (x : Fin (d + 1)) : x = γ ∨ ∃ i, x = c i := by
+  by_cases h : x = γ
+  · exact Or.inl h
+  · right
+    by_contra! hx
+    let i : Fin d := ⟨0, hd⟩
+    have hxi := (eq_spare_or_selected c hc γ hγ i x (fun j _ => hx j)).resolve_left h
+    exact hx i hxi
+
 end KiwiLean.S0714
