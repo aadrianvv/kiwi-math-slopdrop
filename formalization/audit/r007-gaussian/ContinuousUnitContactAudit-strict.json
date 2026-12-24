@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ContinuousUnitContactAudit",
+  "scope": "Independent replay of all-real uniform unit near-contact on arbitrary nonnegative local baseline.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ContinuousUnitContactAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ContinuousUnitContact": "9073d4da9c0aee205bb7169390a21dfb063fbe04304f9f0ce06d7e696d65e61f"
+  },
+  "source_sha256": "0d7385bf98c11d185a0e446da1f4c303cd5c89a67f564f9ccd6c83d606a3ca2b",
+  "object_sha256": "896c0bc1e79fe2e97ba7cefb880d26657f201c4d507f1c4a6c2ce294a19fea31",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ContinuousUnitContactAudit\t0d7385bf98c11d185a0e446da1f4c303cd5c89a67f564f9ccd6c83d606a3ca2b\t896c0bc1e79fe2e97ba7cefb880d26657f201c4d507f1c4a6c2ce294a19fea31\t3.318",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_continuous_unit_contact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

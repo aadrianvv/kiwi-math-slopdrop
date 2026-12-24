@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ActualPacketSectionAudit",
+  "scope": "Independent replay of the free finite Gaussian packet conditional section.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualPacketSectionAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ActualPacketSection": "260f593a6c0196d6d8933ae031696e0f3a75733a129b78d350a697246c4551be"
+  },
+  "source_sha256": "152218b125ec9d77661876d31924031f4b672714056a56f62620ba9b7421c279",
+  "object_sha256": "f278ce67c352946dafa31a4fd1ea2c57fc3d9d3988c96271c2e72f291e39f487",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualPacketSectionAudit\t152218b125ec9d77661876d31924031f4b672714056a56f62620ba9b7421c279\tf278ce67c352946dafa31a4fd1ea2c57fc3d9d3988c96271c2e72f291e39f487\t3.420",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.actual_packet_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

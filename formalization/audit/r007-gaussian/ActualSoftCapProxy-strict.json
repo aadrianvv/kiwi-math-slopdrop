@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ActualSoftCapProxy",
+  "scope": "Stationary path-integrated clipped soft cap asymptotic for every fixed positive pin width.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualSoftCapProxy.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CappedBarrierMarks": "152ca9b6f2939fa9dede4671424e6104467262e37b160b7f49b7ed401c8897aa",
+    "KiwiLean.R007.MarkedCausalLimit": "c97635266dc329231971eb4deab4d3c62a10e80d7125acdf4d373f9cb4158549"
+  },
+  "source_sha256": "757b72d57ab7247a20bc27034b5624dcbf636a599349f25c87e56aead9ea39d7",
+  "object_sha256": "8197a0b3fd9350be256941e42a67d2c7fa9c39767bd039f1863b80b7cb269cd8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualSoftCapProxy\t757b72d57ab7247a20bc27034b5624dcbf636a599349f25c87e56aead9ea39d7\t8197a0b3fd9350be256941e42a67d2c7fa9c39767bd039f1863b80b7cb269cd8\t3.134",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.fixed_soft_cap_proxy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.ShiftedCapEvent",
+  "scope": "Exact measurable shift of both fixed soft end windows.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ShiftedCapEvent.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CapGridTimes": "9eb0f34a69934253a4b20ac3390bfac1a9e0a270416ab6bb0727748e18e064ca",
+    "KiwiLean.R007.CappedBarrierMarks": "152ca9b6f2939fa9dede4671424e6104467262e37b160b7f49b7ed401c8897aa",
+    "KiwiLean.P4a.CausalMarkov": "defe4f1000985bdf82e3b982d5ee63ade2125341bf7d50d2961f60de9cf731f5"
+  },
+  "source_sha256": "3fdccdf0246ddbb2ce015a28510d709e7c6eed63d72b31fae0968a9da5049c2d",
+  "object_sha256": "78f24dad5afbbf7c3da0f345478c269f8efbb57fd8d9d1329328f56f31e4d90b",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ShiftedCapEvent\t3fdccdf0246ddbb2ce015a28510d709e7c6eed63d72b31fae0968a9da5049c2d\t78f24dad5afbbf7c3da0f345478c269f8efbb57fd8d9d1329328f56f31e4d90b\t3.228",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shifted_cap_event",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

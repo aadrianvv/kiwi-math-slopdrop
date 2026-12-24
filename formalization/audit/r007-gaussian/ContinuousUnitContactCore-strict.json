@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.ContinuousUnitContactCore",
+  "scope": "All real times in every moving unit; rational grids with the varying continuous barrier.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ContinuousUnitContactCore.lean",
+  "source_sha256": "b1346701aacc9efd2221d0484d173908ee95d1169bda2e5025805d731d383905",
+  "object_sha256": "891d6d4871eeff4bc531bf91664baba665807a619d88dd12238c31fa6bc88b2e",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "receipt_line": "KiwiLean.R007.ContinuousUnitContactCore\tb1346701aacc9efd2221d0484d173908ee95d1169bda2e5025805d731d383905\t891d6d4871eeff4bc531bf91664baba665807a619d88dd12238c31fa6bc88b2e\t4.393",
+  "axiom_audit_module": "KiwiLean.R007.ContinuousUnitContactCoreAudit",
+  "axiom_audit_object_sha256": "782e7dca2a1582321d3776367f150c505c86545a8ec75d461671a5b7316ee2fb",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.continuous_unit_contact_of_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

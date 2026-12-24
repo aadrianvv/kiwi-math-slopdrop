@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.OutsidePacketPriceAudit",
+  "scope": "Independent direct import audit of actual external Gaussian price.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/OutsidePacketPriceAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.OutsidePacketPrice": "c7c3e3e5e96979686e42dedc0493369fe491e92d11fc67a39a0482572f0f6abd"
+  },
+  "source_sha256": "030fc14d9e65d474fc42534121c2880fd59797ebfa8631078ce77cebbdf0c069",
+  "object_sha256": "4af5d8829b24f14220760296d7509b4860f6a788168b8a20bc720bcf572f57c9",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.OutsidePacketPriceAudit\t030fc14d9e65d474fc42534121c2880fd59797ebfa8631078ce77cebbdf0c069\t4af5d8829b24f14220760296d7509b4860f6a788168b8a20bc720bcf572f57c9\t3.119",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.outside_packet_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
