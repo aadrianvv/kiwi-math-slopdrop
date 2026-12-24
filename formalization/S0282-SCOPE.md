@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, and no-carry transfer; the randomized construction and weighted asymptotics remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, and conditional weighted syndrome-cell selection; the randomized construction and weighted asymptotics remain open.
 
 ## Checked statements
 
@@ -17,6 +17,8 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Progressions.lean` adds the sum-box hypotheses needed by the no-carry map. `constant_of_embedded_shell_threeAP` proves that every equation `embed m x + embed m z = 2 * embed m u` between same-syndrome shell points in the sum box forces `x = u` and `u = z`. Thus the deterministic syndrome and integer-conversion portions of the progression-free construction are checked; existence of a suitable random matrix and all weighted estimates remain separate.
 
+`KiwiLean/S0282/Selection.lean` formalizes the fixed-matrix weighted cell-selection argument. `exists_large_cell_of_weighted_bad_bound` is an abstract finite averaging theorem: from the total-size identity, the Cauchy–Schwarz lower bound on squared cell sizes, and the same-cell bad-pair upper bound, it selects a cell of size at least `N/(2Q)` whose bad count is at most `8(η+Q/N)` times its squared size. The proof splits small and large cells, bounds the small-cell squared-size contribution by `N²/(2Q)`, and derives a strict contradiction if every large cell fails the bad-pair bound. `sum_cell_card` and `div_card_le_sum_cell_card_sq` supply the exact finite-fiber size identity and Cauchy–Schwarz hypothesis. `exists_large_syndrome_cell` specializes the result to `cell E f s` and `sameCellBad f B s`, so it applies directly once the random-matrix expectation/Markov bound is proved.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -25,8 +27,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, and `Progressions.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 21 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, and `Selection.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 25 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The lattice-sphere construction, sign-symmetry variance estimate, random syndrome matrix satisfying the kernel condition, weighted same-cell selection, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. The checked deterministic lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+The lattice-sphere construction, sign-symmetry variance estimate, random syndrome matrix satisfying both the kernel condition and the same-cell bad-pair bound, thin-sumset asymptotics, and weighted pair-mass limit are not formalized. Weighted selection is verified conditionally on that bad-pair bound; the checked lemmas do not themselves construct the required sets `A` and `S`, prove their cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.

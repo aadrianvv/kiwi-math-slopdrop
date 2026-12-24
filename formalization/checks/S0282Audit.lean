@@ -2,6 +2,7 @@ import KiwiLean.S0282.Geometry
 import KiwiLean.S0282.Embedding
 import KiwiLean.S0282.Syndrome
 import KiwiLean.S0282.Progressions
+import KiwiLean.S0282.Selection
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -24,3 +25,7 @@ import KiwiLean.S0282.Progressions
 #print axioms KiwiLean.S0282.inBox_add_of_sumBox
 #print axioms KiwiLean.S0282.inBox_two_smul_of_sumBox
 #print axioms KiwiLean.S0282.constant_of_embedded_shell_threeAP
+#print axioms KiwiLean.S0282.exists_large_cell_of_weighted_bad_bound
+#print axioms KiwiLean.S0282.sum_cell_card
+#print axioms KiwiLean.S0282.div_card_le_sum_cell_card_sq
+#print axioms KiwiLean.S0282.exists_large_syndrome_cell
