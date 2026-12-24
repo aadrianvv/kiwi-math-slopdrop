@@ -66,6 +66,8 @@ found. GitHub not reachable. `NO-EARLIER-MATCH`.
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave2_5Closure.lean` exposes `wave2_5_ranked_closure` with the complete infinite-family quantifiers and actual normalized-curvature infimum. `formalization/replays/check-wave2-5.sh` rebuilds all five local modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 33 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE2-5-SCOPE.md`.
+
 `python3 checks/05c-curvature-counterexample-replay.py` (from the entry folder): exit 0, 0.35 s,
 last line `Normalized minimum: 21/22 - sqrt(209)/22 = 0.29741671387268365 ; conjectured upper
 bound: 16/55` (matches baseline). Code read: builds $\Gamma_2$ by polarization with exact

@@ -542,22 +542,21 @@ directory, run `./replays/check-wave36-5.sh`; the strict thirteen-module cold
 replay has 66 allowed-axiom reports. See [the full scope](WAVE36-5-SCOPE.md).
 
 **Full counterexample family for Cushing et al. (Wave 2.5).**
-[`conjecture_1_9_counterexample_family`](KiwiLean/Wave2_5Local.lean) proves that each
-clique blow-up of a binary cube (dimension at least 5 and clique size at least 2)
-is connected, has degree `(k+1)m-1` and diameter `k`, and has minimum normalized
-Bakry–Émery curvature strictly above the conjectured bound. Lean checks the
-normalization, the exact counts of two-step walks, the elimination of
-distance-two values by completing squares, and the uniform positive margin.
-No finite-instance or external oracle is used. The auxiliary exact radical value
-at 64 vertices is not claimed here. Replay this theorem from this directory:
-
-```bash
-lake build KiwiLean.Wave2_5Local
-lake env lean -j1 -DwarningAsError=true KiwiLean/Wave2_5Local.lean
-```
+[`wave2_5_ranked_closure`](KiwiLean/Wave2_5Closure.lean) proves that every
+clique blow-up of a binary cube with `k ≥ 5` and `m ≥ 2` is connected, has
+degree `(k+1)m-1` and diameter `k`, and has minimum normalized Bakry–Émery
+curvature strictly above the conjectured bound. The graph is an actual finite
+`SimpleGraph`, and `curvature` is the supremum of all valid normalized
+curvature bounds for every real test function. Lean checks the exact
+two-step neighborhoods, distance-two elimination, and uniform positive
+margin without an external oracle. Run `./replays/check-wave2-5.sh`; the
+strict five-module cold replay has 33 allowed-axiom reports. The separate
+64-vertex radical value is outside the ranked claim. See
+[the full scope](WAVE2-5-SCOPE.md).
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 2.5 | ✅ Full ranked closure: the actual clique-blowup graphs for every `k ≥ 5`, `m ≥ 2` are connected with exact degree/diameter and strictly violate the normalized curvature bound. | [`wave2_5_ranked_closure`](KiwiLean/Wave2_5Closure.lean); [scope and strict five-module replay](WAVE2-5-SCOPE.md), 33 allowed-axiom reports |
 | Wave 36.5 | ✅ Full ranked closure: exact permutohedron distortion for every `N ≥ 2`, universal minimality, attainment, and optimal-map uniqueness up to similarity. | [`wave36_5_ranked_closure`](KiwiLean/Wave36_5Closure.lean); [scope and strict thirteen-module replay](WAVE36-5-SCOPE.md), 66 allowed-axiom reports |
 | Wave 54.6 | ✅ Full ranked closure: both exposed-red greedy conjectures in score-difference and own-reward forms, plus the arbitrary-type weighted value/loss bounds. | [`wave54_6_ranked_closure`](KiwiLean/Wave54_6Closure.lean); [scope and strict two-module replay](WAVE54-6-SCOPE.md), 10 allowed-axiom reports |
 | Wave 55.6 | ✅ Full ranked closure: every positive-order spectrum containing `1` is realized by a strictly decreasing sequence in the fixed group `ℤ`, with nonempty intersection and repeated summands allowed. | [`wave55_6_ranked_closure`](KiwiLean/Wave55_6Closure.lean); [scope and strict two-module replay](WAVE55-6-SCOPE.md), 8 allowed-axiom reports |
