@@ -16,13 +16,13 @@ namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Filter MeasureTheory Function Clock
 open scoped ENNReal Topology
 def WindowComparison (p:ℝ→Bias)(L:Bias→ℕ)(K:ℝ) : Prop :=
-  ∀ᶠ R:ℝ in atTop, ∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow (p R) L t →
+  ∀ᶠ R:ℝ in atTop, ∀ c:Site,∀ r t:ℕ,(1 ≤ r) → (r + 1 < t) → embeddedWindow (p R) L t →
     ∀ s : {s:Fin 6→Bool//polyWord s}, (siteLaw (p R)).real (wordEvent c r t s.val) ≤
       K * (siteLaw KiwiLean.R398.Arm.critical).real (relaxedGroup c r t s.val)
 abbrev WordSet := {s:Fin 6→Bool//polyWord s}
 noncomputable local instance : Fintype WordSet := Fintype.ofFinite _
 
-theorem round_of_nolin_words {p:ℝ→Bias}{L:Bias→ℕ}{K C β d:ℝ} (pos:0<d)(kp:0≤K)(cp:0≤C)(bp:0<β)
+theorem round_of_nolin_words {p:ℝ→Bias}{L:Bias→ℕ}{K C β d:ℝ} (_pos:0<d)(kp:0≤K)(_cp:0≤C)(bp:0<β)
     (win:∀ᶠ R:ℝ in atTop,embeddedWindow (p R) L (d*R))
     (words:WindowComparison p L K)(critical:CriticalSix C β) :
     ∃ B:ℝ,0≤B ∧ PublishedRound p d B β := by
@@ -37,8 +37,8 @@ theorem round_of_nolin_words {p:ℝ→Bias}{L:Bias→ℕ}{K C β d:ℝ} (pos:0<d
   by_cases long:128*u<v
   · have far:8*u<v/8:=by linarith
     have eventual:∀ᶠ R:ℝ in atTop,8*u+R⁻¹<v/8:=by
-      have lim:Tendsto (fun R:ℝ=>8*u+R⁻¹) atTop (𝓝 (8*u)):=by simpa using
-        (tendsto_const_nhds (x:=8*u)).add tendsto_inv_atTop_zero
+      have lim:Tendsto (fun R:ℝ=>8*u+R⁻¹) atTop (𝓝 (8*u)):=by
+        simpa only [add_zero] using ((tendsto_const_nhds (x:=8*u)).add (tendsto_inv_atTop_zero : Tendsto (fun R:ℝ=>R⁻¹) atTop (𝓝 0)))
       exact lim.eventually_lt_const far
     filter_upwards [words,win,critical (8*u) (v/8) (by positivity) far,eventual,eventually_gt_atTop (4/u)]
        with R comp ok upper rg big c

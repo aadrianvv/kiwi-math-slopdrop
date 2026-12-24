@@ -11,7 +11,7 @@ namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Filter MeasureTheory Function
 open scoped ENNReal Topology
 theorem shortcut_six_of_round (p:ℝ→Set.Icc (0:ℝ) 1) {D C β:ℝ}
-    (dp:0<D) (cp:0≤C) (bp:0<β) (prior:PublishedRound p D C β) :
+    (dp:0<D) (_cp:0≤C) (bp:0<β) (prior:PublishedRound p D C β) :
     ∃ B:ℝ,0≤B ∧ ∀ δ η:ℝ,0<δ→256*δ≤η→η≤1→∀ᶠ R:ℝ in atTop,∀ c:Site,
       (siteLaw (p R)).real {ω|AnnularShortcutSixArms ω c (2*shortcutGridCells R δ+1) (shortcutTestCells R η)}
         ≤ B*(((2*shortcutGridCells R δ+1:ℕ):ℝ)/(shortcutTestCells R η:ℝ))^(2+β) := by
@@ -35,8 +35,8 @@ theorem shortcut_six_of_round (p:ℝ→Set.Icc (0:ℝ) 1) {D C β:ℝ}
   have estimates:=shortcut_grid_estimates θ δ η th (min_le_left _ _) δp sep
   by_cases small:u<v
   · have rad:∀ᶠ R:ℝ in atTop,u+R⁻¹<v:=by
-      have lim:Tendsto (fun R:ℝ=>u+R⁻¹) atTop (𝓝 u):=by simpa using
-        (tendsto_const_nhds (x:=u)).add tendsto_inv_atTop_zero
+      have lim:Tendsto (fun R:ℝ=>u+R⁻¹) atTop (𝓝 u):=by
+        simpa only [add_zero] using ((tendsto_const_nhds (x:=u)).add (tendsto_inv_atTop_zero : Tendsto (fun R:ℝ=>R⁻¹) atTop (𝓝 0)))
       exact lim.eventually_lt_const small
     filter_upwards [estimates,rad,prior u v up small smallD] with R est gap prob c
     let x:=((2*shortcutGridCells R δ+1:ℕ):ℝ)/(shortcutTestCells R η:ℝ)

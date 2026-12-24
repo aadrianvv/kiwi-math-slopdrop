@@ -42,9 +42,9 @@ theorem nolin_bias_interior {ε:ℝ}(eh:ε<1/2){p:Bias}{n:ℕ}(big:3≤n)
     have two:nolinLength ε p≤2:=Nat.sInf_le badAtTwo
     omega
   by_cases sub:(p:ℝ)<1/2
-  · have h:ε<(p:ℝ):=by simpa only [minority,if_pos sub] using hm
+  · have h:ε<(p:ℝ):=by simpa only [minority,ite_eq_left sub] using hm
     exact ⟨h,by linarith only [h,sub]⟩
-  · have h:ε<1-(p:ℝ):=by simpa only [minority,if_neg sub,unitInterval.coe_symm_eq] using hm
+  · have h:ε<1-(p:ℝ):=by simpa only [minority,ite_eq_right sub,unitInterval.coe_symm_eq] using hm
     exact ⟨by linarith only [h,sub],h⟩
 
 /-- Only the biases bounded away from 0 and 1 by the same ε are needed

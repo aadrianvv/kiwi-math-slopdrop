@@ -17,7 +17,7 @@ structure PublishedNolin (ε K q g η:ℝ) : Prop extends PublishedStrips ε q g
   positive_K : 0≤K
   /-- Exact (6.1) comparison for the *same* ordinary cyclic event at both parameters,
   with either convention for sharing the uncolored endpoints. -/
-  comp : ∃ ν:ℝ,0<ν ∧ ∃ free:Bool,∀ p:Bias,|(p:ℝ)-1/2|<ν→∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow p (nolinLength ε) t →
+  comp : ∃ ν:ℝ,0<ν ∧ ∃ free:Bool,∀ p:Bias,|(p:ℝ)-1/2|<ν→∀ c:Site,∀ r t:ℕ,(1 ≤ r) → (r + 1 < t) → embeddedWindow p (nolinLength ε) t →
     ∀ s:WordSet,(siteLaw p).real (cyclicArmEvent free c r t s.val) ≤
       K * (siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free c r t s.val)
 
@@ -27,8 +27,8 @@ theorem shortcut_inputs_of_published {p:ℝ→Bias}{c K q g η ε C β Λ:ℝ}(q
     (sharp:Sharp (fun R=>Clock.weight (diskExit R)) c)
     (scale:∀ᶠ R:ℝ in atTop, |(p R:ℝ)-1/2| ≤ Λ*R^(-(3/4:ℝ))) :
     ∃ b B,0<b ∧ b≤1 ∧ 0≤B ∧ ShortcutUnitPublishedInputs p b B β := by
-  have limit:Tendsto (fun R:ℝ=>Λ*R^(-(3/4:ℝ))) atTop (𝓝 0):=by simpa only [mul_zero] using
-    (tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<3/4)).const_mul Λ
+  have limit:Tendsto (fun R:ℝ=>Λ*R^(-(3/4:ℝ))) atTop (𝓝 0):=by
+    simpa only [mul_zero] using (tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<3/4)).const_mul Λ
   have prod : ∀ᶠ R:ℝ in atTop, (p R:ℝ)≠1/2→g≤|(p R:ℝ)-1/2| * (nolinLength ε (p R):ℝ)^2*axialFour (nolinLength ε (p R)) := by
     filter_upwards [scale,limit.eventually_lt_const qprior.near] with R bd small diff
     exact qprior.product _ diff (bd.trans_lt small)

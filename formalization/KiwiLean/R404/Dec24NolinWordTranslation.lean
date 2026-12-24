@@ -71,9 +71,9 @@ theorem cyclic_probability_at_origin (p:Bias)(free:Bool)(c:Site)(r t:ℕ)(s:Fin 
 
 theorem uniform_cyclic_comparison_from_origin (L:Bias→ℕ)(free:Bool)(admissible:Bias→Prop)
     (comparison:∀ s:{s:Fin 6→Bool//polyWord s},∃ K:ℝ,0≤K ∧
-       ∀ (p:Bias)(r t:ℕ),admissible p→1≤r→r+1<t→embeddedWindow p L t →
+       ∀ (p:Bias)(r t:ℕ),admissible p→(1 ≤ r) → (r + 1 < t) → embeddedWindow p L t →
        (siteLaw p).real (cyclicArmEvent free 0 r t s.val) ≤ K*(siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free 0 r t s.val)) :
-    ∃ K:ℝ,0≤K ∧ ∀ (p:Bias)(c:Site)(r t:ℕ),admissible p→1≤r→r+1<t→embeddedWindow p L t→
+    ∃ K:ℝ,0≤K ∧ ∀ (p:Bias)(c:Site)(r t:ℕ),admissible p→(1 ≤ r) → (r + 1 < t) → embeddedWindow p L t→
        ∀ s:{s:Fin 6→Bool//polyWord s},(siteLaw p).real (cyclicArmEvent free c r t s.val) ≤
          K*(siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free c r t s.val) := by
   classical

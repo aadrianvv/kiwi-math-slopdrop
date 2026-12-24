@@ -33,8 +33,11 @@ instance linearWindow_neBot (t:ℝ):NeBot (linearWindow t):=by
   have pos(n:ℕ):0<R n:=by dsimp [R];positivity
   have big:Tendsto R atTop atTop:=tendsto_atTop_mono (fun n=>by dsimp [R];linarith)
     (tendsto_natCast_atTop_atTop (R:=ℝ))
-  let P:NearCriticalSpatialPath t:={p:=nearCriticalProbability t,parameter:=fun _=>t,
-    parameter_limit:=tendsto_const_nhds,parameter_eq:=nearCriticalProbability_eventually_eq t}
+  let P : NearCriticalSpatialPath t := {
+    p := nearCriticalProbability t
+    parameter := fun _ => t
+    parameter_limit := tendsto_const_nhds
+    parameter_eq := nearCriticalProbability_eventually_eq t }
   exact (path_linearWindow P R pos big).neBot
 
 theorem roaming_disk_time {a:ℕ→ℝ}{d:ℝ}
@@ -43,7 +46,7 @@ theorem roaming_disk_time {a:ℕ→ℝ}{d:ℝ}
   have big:=radius_in_linearWindow t
   have S:=sharp.comp (integerRadius_diverges.comp big)
   have ratio:Tendsto (fun x:Mesh=>((integerRadius x.1.val:ℝ)/x.1.val)^(3/4:ℝ)) (linearWindow t) (𝓝 1):=by
-    simpa only [Real.one_rpow] using (integerRadius_ratio.comp big).rpow_const (p:=(3/4:ℝ)) (Or.inl one_ne_zero)
+    simpa only [Real.one_rpow,Function.comp_apply] using (integerRadius_ratio.comp big).rpow_const (p:=(3/4:ℝ)) (Or.inl one_ne_zero)
   have both:=(raw_in_linearWindow t).mul (S.mul ratio)
   rw [mul_one] at both
   apply both.congr
