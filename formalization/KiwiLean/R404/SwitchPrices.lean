@@ -46,7 +46,7 @@ theorem critical_prices {d : ℝ} (sharp : Clock.Sharp (fun R => Clock.weight (C
     (ann : AnnularTests) : CriticalPrices :=
   ⟨micro_power sharp,ann.four.power (by norm_num),ann.six.power (by norm_num)⟩
 
-private theorem annular_of_gap {k : ℕ} {e a C : ℝ} (gap : e < a)
+theorem annular_of_gap {k : ℕ} {e a C : ℝ} (gap : e < a)
     (power : ∀ s t : ℕ, 1 ≤ s → s ≤ t → phaseCost critical k 0 s t ≤ C*((s:ℝ)/t)^a) :
     AnnularTest k e := by
   have vanish : Tendsto (fun n : ℕ => C * (n:ℝ)^(-(a-e))) atTop (𝓝 0) := by

@@ -63,7 +63,7 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 
 ### Rank 16 supplies the rank 7 one-arm normalization
 
-The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, two fixed-aspect annulus tests and the GPS trajectory law. This replay is separate from the five-group script.
+The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The three remaining inputs are the sharp critical four-arm law, a fixed-aspect six-arm test and the GPS trajectory law. This replay is separate from the five-group script.
 
 ### Characteristic two, nodal comparison and local pivotal estimates
 
@@ -94,7 +94,7 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 ### Fixed-aspect tests for rank 7
 
-[HexWires](../../KiwiLean/R404/HexWires.lean) connects four prescribed contacts to consecutive neighbors. [SwitchMicro](../../KiwiLean/R404/SwitchMicro.lean) pays a constant probability cost for this local edit. [SwitchComparison](../../KiwiLean/R404/SwitchComparison.lean) switches unrevealed colors. Together with [SwitchPrices](../../KiwiLean/R404/SwitchPrices.lean), this removes the fixed-radius four-arm hypothesis and reduces the moving-radius estimates to two annulus tests. The [joint theorem](../../optional/r404-absolute-arm/README.md) remains conditional.
+[HexWires](../../KiwiLean/R404/HexWires.lean) connects four prescribed contacts to consecutive neighbors. [SwitchMicro](../../KiwiLean/R404/SwitchMicro.lean) pays a constant probability cost for this local edit. [SwitchComparison](../../KiwiLean/R404/SwitchComparison.lean) switches unrevealed colors. Together with [SwitchPrices](../../KiwiLean/R404/SwitchPrices.lean), this removes the fixed-radius four-arm hypothesis and reduces the moving-radius estimates to two annulus tests, of which the four-arm test is derived below. The [joint theorem](../../optional/r404-absolute-arm/README.md) remains conditional.
 
 ### A static alternative to the trajectory law
 
@@ -135,6 +135,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 ### First and second derivatives
 
 * **41.** [KarlinEdges](../../KiwiLean/R411/KarlinEdges.lean) covers 1 ≤ k ≤ n−4 for every n ≥ 256 and every nonnegative cap. The three highest orders and part of the finite range remain open.
+
+### Balanced four-arm estimates at all scales
+
+* **7.** [FourShells](../../KiwiLean/R404/FourShells.lean) deduces the uniform balanced four-arm estimate K(s/t)^(5/4) from the sharp one-site law. The [joint theorem](../../optional/r404-absolute-arm/README.md) now uses only the six-arm test in addition to the one-site law and a spatial limit input. [SixToFive](../../KiwiLean/R404/SixToFive.lean) separately reduces a weaker six-arm estimate with exponent above two to a five-arm area bound.
 
 ## Initial snapshot replay
 

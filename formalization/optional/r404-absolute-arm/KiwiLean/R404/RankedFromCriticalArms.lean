@@ -1,13 +1,13 @@
 import KiwiLean.R404.ShapeFromCriticalArms
 import KiwiLean.R404.GateFromCriticalArms
-import KiwiLean.R404.SwitchPrices
+import KiwiLean.R404.FourShells
 import KiwiLean.R404.StaticAnchor
 import KiwiLean.R404.Dec24R398AbsoluteDisk
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
-Both conclusions use the same one-time laws and fixed-aspect annulus
-tests. The gate comparison follows from first-failure and block estimates.
+Both conclusions use the same one-time laws and fixed-aspect six-arm
+test. The gate comparison follows from first-failure and block estimates.
 Rank 16 supplies the one-arm prefactor and power saving on the same site
 space. Either a single static anchor with a self-dual zoom limit or the
 printed path law supplies the required one-time laws.
@@ -40,11 +40,11 @@ def JointConclusion : Prop :=
 
 theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
     (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
-    (tests : Switch.AnnularTests) (path : SpatialLaws) : JointConclusion := by
+    (six : Switch.AnnularTest 4 (5/2)) (path : SpatialLaws) : JointConclusion := by
   obtain ⟨d,η,hd,hη,disk⟩ := proved_disk_one_arm
   obtain ⟨e,ep,eh,scalar⟩ := nearCritical_profile_from_critical_arms
   obtain ⟨b,bp,_,shape⟩ := shape_companion_from_critical_arms
-  have prices := Switch.critical_prices sharp tests
+  have prices := Switch.critical_prices sharp (Shore.tests_of_six hc sharp six)
   let ε := min e b
   have hp : 0 < ε := lt_min ep bp
   have le : ε ≤ e := min_le_left _ _
@@ -61,14 +61,14 @@ theorem ranked_from_spatial_laws {c : ℝ} (hc : 0 < c)
 
 theorem ranked_from_static_anchor {c : ℝ} (hc : 0 < c)
     (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
-    (tests : Switch.AnnularTests) (source : StaticAnchor) : JointConclusion :=
-  ranked_from_spatial_laws hc sharp tests source.spatial
+    (six : Switch.AnnularTest 4 (5/2)) (source : StaticAnchor) : JointConclusion :=
+  ranked_from_spatial_laws hc sharp six source.spatial
 
 theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
     (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
-    (tests : Switch.AnnularTests)
+    (six : Switch.AnnularTest 4 (5/2))
     (path : Published98 h (fun n => Clock.weight (Clock.diskExit n)) T) : JointConclusion :=
-  ranked_from_spatial_laws hc sharp tests
+  ranked_from_spatial_laws hc sharp six
     (path.signed_from_circle_clock canonical_boundary_circles hc (canonical_annular_sharp sharp))
 
 #print axioms ranked_from_static_anchor

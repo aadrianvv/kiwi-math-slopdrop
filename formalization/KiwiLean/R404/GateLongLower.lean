@@ -6,7 +6,7 @@ noncomputable section
 namespace KiwiLean.R404.Triangular.Nolin.Gates
 open Set MeasureTheory Filter KiwiLean.R398.Arm RectPivotal ArmMenger
 
-private theorem rail_from_window {q : ℝ} {h : ℕ} (hp : 0 < h) {p : Icc (0:ℝ) 1}
+theorem rail_from_window {q : ℝ} {h : ℕ} (hp : 0 < h) {p : Icc (0:ℝ) 1}
     (win : StripWindow p q h) : q^(2*32+1) * q^(2*2+1) ≤ (siteLaw p).real (rail h) := by
   let l := 2*(h:ℤ)
   have hor := win.horizontal hp l (-h) (w:=32*h) (h:=2*h) (j:=32)

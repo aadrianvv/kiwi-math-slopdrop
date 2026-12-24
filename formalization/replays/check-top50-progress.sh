@@ -45,6 +45,8 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{VariableLaw,VariableHarris})
       modules+=(KiwiLean.R404.{SquareAccess,SquareCut,SquareWires,ExteriorToggle})
       modules+=(KiwiLean.R404.{CutPrice,CutSeparation,GateSharp})
+      modules+=(KiwiLean.R404.{FirstRim,FirstRimPrice,RimFan,RimFanExterior,RimFanPayment,ExteriorSharp})
+      modules+=(KiwiLean.R404.{RimFanLoss,ShellStep,ShellIteration,FourShells,SixToFive})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do

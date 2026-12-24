@@ -68,8 +68,8 @@ private theorem spill (odd : hexParity (faces R) e = 1) :
   · exact H (a:=(x,y,false)) (b:=(x-1,y,true)) rfl (by simp)
   exact H (a:=(x,y,false)) (b:=(x,y,true)) rfl (by simp)
 
-private theorem reached {a b : Site} (hs : cutEdgeStart (seed v) = b)
-    (ht : cutEdgeEnd (seed v) = a) (h : hexRelated (faces R) (openSites ω) (seed v) e) :
+private theorem reached {root : CutEdge} {a b : Site} (hs : cutEdgeStart root = b)
+    (ht : cutEdgeEnd root = a) (h : hexRelated (faces R) (openSites ω) root e) :
     Seen (shell R) a b ω (cutEdgeStart e) ∧ Seen (shell R) a b ω (cutEdgeEnd e) := by
   induction h with
   | refl => rw [hs,ht]; exact ⟨.right,.left⟩
@@ -90,19 +90,23 @@ private theorem reached {a b : Site} (hs : cutEdgeStart (seed v) = b)
     obtain ⟨se,ee⟩ := edgeEndpoints_mem_faceSites ein
     exact ⟨seen _ se,seen _ ee⟩
 
-theorem boundary_pair (rp : 2 ≤ R) (col : ω (fstRay v) ≠ ω (sndRay v))
-    (alone : ∀ x, Seen (shell R) (fstRay v) (sndRay v) ω x →
-      adjacent 0 x → x = fstRay v ∨ x = sndRay v) :
-    ∃ x y, Seen (shell R) (fstRay v) (sndRay v) ω x ∧
-      Seen (shell R) (fstRay v) (sndRay v) ω y ∧
+theorem boundary_pair_at {root : CutEdge} {l d : Site}
+    (ends : cutEdgeStart root = d ∧ cutEdgeEnd root = l)
+    (odd : hexParity (faces R) root = 1)
+    (unique : ∀ {edge : CutEdge}, (cutEdgeStart edge = l ∨ cutEdgeStart edge = d) →
+      (cutEdgeEnd edge = l ∨ cutEdgeEnd edge = d) → edge = root)
+    (col : ω l ≠ ω d)
+    (alone : ∀ x, Seen (shell R) l d ω x →
+      adjacent 0 x → x = l ∨ x = d) :
+    ∃ x y, Seen (shell R) l d ω x ∧
+      Seen (shell R) l d ω y ∧
       latticeDist 0 x = R ∧ latticeDist 0 y = R ∧ ω x ≠ ω y := by
-  have odd := seed_odd rp v
-  have cut : isCutEdge (openSites ω) (seed v) := by
-    rw [isCutEdge_iff,(seed_ends _).1,(seed_ends _).2]
+  have cut : isCutEdge (openSites ω) root := by
+    rw [isCutEdge_iff,ends.1,ends.2]
     change ¬ (ω _ = true ↔ ω _ = true)
-    cases e : ω (fstRay v) <;> cases f : ω (sndRay v) <;> simp_all
+    cases e : ω l <;> cases f : ω d <;> simp_all
   obtain ⟨e,he,ne,odd',cut',conn⟩ := hexInterface_other_boundary (spill odd).1 odd cut
-  obtain ⟨x,y⟩ := reached (seed_ends _).1 (seed_ends _).2 conn
+  obtain ⟨x,y⟩ := reached ends.1 ends.2 conn
   obtain ⟨c,out,ec⟩ := (spill odd').2
   rw [mem_faces] at out
   push Not at out
@@ -119,7 +123,7 @@ theorem boundary_pair (rp : 2 ≤ R) (col : ω (fstRay v) ≠ ω (sndRay v))
   have nz : p ≠ 0 := by
     intro eq
     subst p
-    exact ne (seed_unique (alone _ x a) (alone _ y b))
+    exact ne (unique (alone _ x a) (alone _ y b))
   have far : ¬ latticeDist 0 p ≤ R := fun h => miss ⟨h,nz⟩
   have edge {i : Site} (hi : i ∈ hexSites (faces R)) (adj : adjacent p i) : latticeDist 0 i = R := by
     have le : latticeDist 0 i ≤ R := (inside hi).1
@@ -131,6 +135,14 @@ theorem boundary_pair (rp : 2 ≤ R) (col : ω (fstRay v) ≠ ω (sndRay v))
   apply (isCutEdge_iff _ _).mp cut'
   change ω _ = true ↔ ω _ = true
   rw [eq]
+
+theorem boundary_pair (rp : 2 ≤ R) (col : ω (fstRay v) ≠ ω (sndRay v))
+    (alone : ∀ x, Seen (shell R) (fstRay v) (sndRay v) ω x →
+      adjacent 0 x → x = fstRay v ∨ x = sndRay v) :
+    ∃ x y, Seen (shell R) (fstRay v) (sndRay v) ω x ∧
+      Seen (shell R) (fstRay v) (sndRay v) ω y ∧
+      latticeDist 0 x = R ∧ latticeDist 0 y = R ∧ ω x ≠ ω y := by
+  exact boundary_pair_at (seed_ends v) (seed_odd rp v) seed_unique col alone
 
 #print axioms boundary_pair
 end KiwiLean.R404.Triangular.Switch
