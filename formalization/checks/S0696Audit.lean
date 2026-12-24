@@ -14,6 +14,7 @@ import KiwiLean.S0696.Orientability
 import KiwiLean.S0696.Genus
 import KiwiLean.S0696.Flag
 import KiwiLean.S0696.Density
+import KiwiLean.S0696.StellarS0696
 
 #print axioms KiwiLean.S0696.permVec_normSq
 #print axioms KiwiLean.S0696.normSq_add_add_normSq_sub
@@ -173,3 +174,9 @@ import KiwiLean.S0696.Density
 #print axioms KiwiLean.S0696.s0696_parameter_log_bound
 #print axioms KiwiLean.S0696.s0696_one_lt_log_count
 #print axioms KiwiLean.S0696.s0696_density_ranked_exp_bound_counts
+#print axioms KiwiLean.S0696.stellarGraph
+#print axioms KiwiLean.S0696.degree_stellar_none
+#print axioms KiwiLean.S0696.card_edgeFinset_stellar
+#print axioms KiwiLean.S0696.cliqueFree_four_stellar
+#print axioms KiwiLean.S0696.s0696_stellar_data
+#print axioms KiwiLean.S0696.s0696_stellar_counts

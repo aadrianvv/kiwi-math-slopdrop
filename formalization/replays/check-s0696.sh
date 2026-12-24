@@ -63,4 +63,8 @@ lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Flag.olean" KiwiLean/S0696/Flag.lean
 lean -j1 -DwarningAsError=true --error=hasSorry \
   -o "$cold/KiwiLean/S0696/Density.olean" KiwiLean/S0696/Density.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/Stellar.olean" KiwiLean/S0696/Stellar.lean
+lean -j1 -DwarningAsError=true --error=hasSorry \
+  -o "$cold/KiwiLean/S0696/StellarS0696.olean" KiwiLean/S0696/StellarS0696.lean
 lean -j1 -DwarningAsError=true --error=hasSorry checks/S0696Audit.lean
