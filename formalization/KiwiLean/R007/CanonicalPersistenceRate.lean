@@ -20,7 +20,7 @@ theorem log_rate_of_positive_prefactor {F:ℝ→ℝ} {a c:ℝ} (hc:0<c)
   filter_upwards [eventually_gt_atTop (0:ℝ),H.eventually (lt_mem_nhds hc)] with t ht hF
   have hn:F t≠0:=right_ne_zero_of_mul (ne_of_gt hF)
   rw [log_mul (exp_ne_zero _) hn,log_exp]
-  field_simp [ht.ne'] <;> ring
+  field_simp [ht.ne'];ring
 theorem positive_prefactor_unique {F:ℝ→ℝ} {a b c d:ℝ} (hc:0<c) (hd:0<d)
     (H:Tendsto (fun t=>exp (a*t)*F t) atTop (𝓝 c))
     (K:Tendsto (fun t=>exp (b*t)*F t) atTop (𝓝 d)): a=b ∧ c=d := by

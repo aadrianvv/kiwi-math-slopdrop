@@ -8,16 +8,16 @@ noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set MeasureTheory Real
 open scoped ENNReal RealInnerProductSpace
-def outsidePacket (T a b t:ℝ):Driving:=localLoad (Ioc 0 T ∖ Ioc a b) (measurableSet_Ioc.diff measurableSet_Ioc) t
+def outsidePacket (T a b t:ℝ):Driving:=localLoad (Ioc 0 T \ Ioc a b) (measurableSet_Ioc.diff measurableSet_Ioc) t
 
 theorem finite_packet_split {a b T:ℝ} (ha:0≤a) (hb:b≤T) (t:ℝ):
     interior T t=packetLoad a b t+outsidePacket T a b t := by
   apply Lp.ext
   filter_upwards [localLoad_ae (Ioc 0 T) measurableSet_Ioc t,localLoad_ae (Ioc a b) measurableSet_Ioc t,
-    localLoad_ae (Ioc 0 T ∖ Ioc a b) (measurableSet_Ioc.diff measurableSet_Ioc) t,
+    localLoad_ae (Ioc 0 T \ Ioc a b) (measurableSet_Ioc.diff measurableSet_Ioc) t,
     Lp.coeFn_add (packetLoad a b t) (outsidePacket T a b t)] with x w l r s
   rw [s]
-  change localLoad (Ioc 0 T) _ _ x=localLoad (Ioc a b) _ _ x+localLoad (Ioc 0 T ∖ Ioc a b) _ _ x
+  change localLoad (Ioc 0 T) _ _ x=localLoad (Ioc a b) _ _ x+localLoad (Ioc 0 T \ Ioc a b) _ _ x
   rw [w,l,r]
   by_cases h : x∈Ioc a b
   · have g:x∈Ioc 0 T:=⟨ha.trans_lt h.1,h.2.trans hb⟩

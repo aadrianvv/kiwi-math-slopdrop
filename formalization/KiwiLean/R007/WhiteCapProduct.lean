@@ -20,6 +20,7 @@ theorem private_cap_factor {X Y Z L R : Type} [MeasurableSpace X] [MeasurableSpa
   intro y
   have h : Measurable (fun x => H (l y,x)) := mH.comp (measurable_const.prodMk measurable_id)
   have k : Measurable (fun z => K (r y,z)) := mK.comp (measurable_const.prodMk measurable_id)
+  change (∫⁻ v : X × Z, M y*(H (l y,v.1)*K (r y,v.2)) ∂μ.prod κ) = _
   rw [lintegral_const_mul _ (by fun_prop),lintegral_prod_mul h.aemeasurable k.aemeasurable]
 
 #print axioms private_cap_factor

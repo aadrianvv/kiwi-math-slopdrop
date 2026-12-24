@@ -20,7 +20,8 @@ theorem finite_super_endpoint {A : Matrix (Fin 2) (Fin 2) ℝ} (h : (1-A*Aᵀ).P
   refine ⟨p,hp,Finite.ratio S,hm,?_,Eventually.of_forall (fun _=> exp_pos _),Finite.law_withDensity hJ⟩
   rw [memLp_iff,eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr h0).ne' ENNReal.ofReal_ne_top
     hm.aestronglyMeasurable,ENNReal.toReal_ofReal h0.le]
-  simp_rw [Real.enorm_eq_ofReal (exp_pos _).le]
+  have en (x : (Fin 2⊕Fin 2) → ℝ) : 0 ≤ Finite.ratio S x := (exp_pos _).le
+  simp_rw [Real.enorm_eq_ofReal (en _)]
   change ((∫⁻ x, (Finite.likelihood (joint A) x)^(c+1) ∂_)^ _) < ⊤
   rw [Finite.joint_positive_moment hJ hc']
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top

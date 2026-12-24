@@ -1,4 +1,6 @@
-import KiwiLean.R007.KilledReferenceFlow
+import KiwiLean.R007.FiniteEndpointLaw
+import KiwiLean.P4a.PerronAsymptotic
+import KiwiLean.P4a.ShiftKilling
 import KiwiLean.R007.EndpointRectanglePair
 /-! Genuine probabilities for continuous monitoring and positive-measure
 endpoint rectangles, with a strictly positive leading constant, from the
@@ -38,5 +40,4 @@ theorem chosen_perron_rectangles {Ω : Type} [MeasurableSpace Ω] {P : Measure �
   rw [real_inner_smul_right]
   exact congrArg (fun z : ℝ => exp (θ*t)*z)
     (endpointRectangle_pair (hk t ht) (state_meas J hidden _) (state_meas J hidden _) (hl t ht) ma mb)
-#print axioms chosen_perron_rectangles
 end KiwiLean.R007.Gaussian

@@ -20,6 +20,7 @@ theorem disjoint_sheet_inner {S T : Set ℝ} {u v : Driving}
   apply integral_eq_zero_of_ae
   filter_upwards [hu,hv] with x h k
   rw [Real.inner_apply]
+  change u x * v x = (0 : ℝ)
   by_cases a : x∈S
   · rw [k (fun z => Set.disjoint_left.mp st a z),mul_zero]
   · rw [h a,zero_mul]
