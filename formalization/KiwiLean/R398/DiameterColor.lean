@@ -36,7 +36,9 @@ theorem measureReal_eitherColorDiameterEvent {r : ℝ} (hr : 0 ≤ r) :
     simp [flipColors,hz] at hz'
   have he : criticalLaw.real (flipColors ⁻¹' diameterEvent r) =
       criticalLaw.real (diameterEvent r) := by
-    rw [measureReal_def,measureReal_def,← Measure.map_apply measurable_flipColors hm,criticalLaw_map_flip]
+    rw [measureReal_def,measureReal_def,← Measure.map_apply measurable_flipColors hm]
+    have heq : criticalLaw.map flipColors = criticalLaw := criticalLaw_map_flip
+    rw [heq]
   rw [eitherColorDiameterEvent,measureReal_union hd (hm.preimage measurable_flipColors),he,two_mul]
 
 /-- Same exact relative error and doubled prefactor for the origin's own
