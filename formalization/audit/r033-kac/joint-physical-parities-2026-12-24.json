@@ -1,0 +1,36 @@
+{
+  "base": "e3750ee3995bf7b14c07556fd61462a98b8a61d7",
+  "scope": "One common law keeps the complete original coefficient pair couplings and the independent Brownian sign paths, with exact two-cell Hadamard equality almost surely. A physical section priced relative to a rare event gives a multiplicative bound on the actual intersection with original marked level events without posterior independence. Not the final asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.ParityBrownianLift",
+      "sha256": "baaffc08e515c886b0db4e5b1338e07f2d092205ebd793edf954daa38e85977e",
+      "strict_native_exit": 0,
+      "olean_sha256": "584b71d0fd1ae3632724af41776e2749c88a91bee7732c3d65c37867f606a3ab",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.Hadamard": "0afcee37f68db8a1c27580333140cb5b165196708a60b176e56ebb26f975d96e",
+        "KiwiLean.R033.VectorObservationLift": "3f2b41ce679aa36aa4b36c5aa5425d1236da567d7840bc6f9407391bc32e045b",
+        "KiwiLean.P4b.FBMQuarterLaw": "248b9a81aad0e240dcb7c9e27595dbc402748357024c5003f600a5a4d9a6c571"
+      },
+      "axioms_output": "'KiwiLean.R033.brownian_two_cell_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_parity_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ActualConfigCharge",
+      "sha256": "2e13b9d930cb0592832fc84032394920a2c7084dcb141021697f20119769b236",
+      "strict_native_exit": 0,
+      "olean_sha256": "625c5cbb174cf252eeb9410434a22165a518bdef06872564b9fd5628e0241c48",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MarkedLevels": "f66b15ac17ab8019177931a21f3c71233f47e895ee54d2abdb00c452c5d5dcf2"
+      },
+      "axioms_output": "'KiwiLean.R033.actual_config_charge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
