@@ -8,6 +8,7 @@ import KiwiLean.S0689.FactorialCyclic
 import KiwiLean.S0689.PartialSums
 import KiwiLean.S0689.Greedy
 import KiwiLean.S0689.Recovery
+import KiwiLean.S0689.Section
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -128,3 +129,9 @@ import KiwiLean.S0689.Recovery
 #print axioms KiwiLean.S0689.Weighted.greedyUpTo_add_tail_of_max
 #print axioms KiwiLean.S0689.Weighted.greedyUpTo_head_eq_of_cutoff
 #print axioms KiwiLean.S0689.Weighted.greedyUpTo_add_tail_of_cutoff
+#print axioms KiwiLean.S0689.Weighted.greedySectionAt_eq_of_isGreedyCutoff
+#print axioms KiwiLean.S0689.Weighted.canonicalGreedySection_sub_mem_relations
+#print axioms KiwiLean.S0689.Weighted.quotient_canonicalGreedySection
+#print axioms KiwiLean.S0689.Weighted.canonicalGreedySection_eq_of_sub_mem_relations
+#print axioms KiwiLean.S0689.Weighted.continuousAt_canonicalGreedySection_sub
+#print axioms KiwiLean.S0689.Weighted.continuous_canonicalGreedySection
