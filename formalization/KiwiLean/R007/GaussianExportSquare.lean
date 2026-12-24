@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real
-open scoped ENNReal
+open scoped NNReal ENNReal
 def exportSquareBound (B α A:ℝ):ℝ≥0∞ :=
     ENNReal.ofReal (B^2*exp (2*α*(1+2*A)))*(4*ENNReal.ofReal (exp ((4*α*A)^2/4)))
 theorem exportSquareBound_finite (B α A:ℝ):exportSquareBound B α A≠⊤:=by

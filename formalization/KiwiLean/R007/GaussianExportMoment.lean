@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real
-open scoped ENNReal
+open scoped NNReal ENNReal
 private theorem exp_abs_two (s x y:ℝ) (hs:0≤s) :
     exp (s*(|x|+|y|))≤exp ((2*s)*x)+exp (-(2*s)*x)+exp ((2*s)*y)+exp (-(2*s)*y) := by
   have one (a:ℝ):exp ((2*s)*|a|)≤exp ((2*s)*a)+exp (-(2*s)*a) := by
@@ -31,7 +31,7 @@ theorem packet_weight_scalar (α A x y:ℝ) (ap:0≤α) (aa:0≤A) :
     apply exp_le_exp.mpr
     have H:=mul_le_mul_of_nonneg_right L ap
     dsimp [v] at H;nlinarith only [H]
-  rw [exp_add] at E
+  rw [exp_add (2*α*(1+2*A)) ((2*α*A)*(|x|+|y|))] at E
   have M:=exp_abs_two (2*α*A) x y (by positivity)
   rw [show 2*(2*α*A)=4*α*A by ring] at M
   exact E.trans (mul_le_mul_of_nonneg_left M (exp_pos _).le)

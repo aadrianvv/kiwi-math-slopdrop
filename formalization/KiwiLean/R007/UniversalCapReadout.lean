@@ -1,6 +1,5 @@
+import KiwiLean.R007.TranslatedNoiseStencil
 import KiwiLean.R007.UniversalRawSpan
-import KiwiLean.R007.RawWhiteTranslation
-import KiwiLean.R007.RawPositionSpan
 /-! One and the same Borel position test recovers a given compactly
 supported raw noise at every translated microscopic or macroscopic end,
 for either the truncated or stationary field. In particular its choice
@@ -10,13 +9,6 @@ noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real
 open scoped ENNReal
-
-theorem translate_noise_cell (c t h:ℝ):whiteShift c (cellLoad t h)=cellLoad (c+t) h:=by
-  simp only [cellLoad,map_sub,map_smul,shifted_load,add_assoc,add_sub_assoc]
-
-def observedAt : Option ℝ → ℝ → Driving
-  | none => load
-  | some T => interior T
 
 theorem universal_cap_readout {I:Type*} {Ω:I→Type} [∀i,MeasurableSpace (Ω i)]
     {P:∀i,Measure (Ω i)} (J:∀i,Driving →ₗᵢ[ℝ] Lp ℝ 2 (P i)) (c:I→ℝ) (o:I→Option ℝ)
@@ -35,14 +27,8 @@ theorem universal_cap_readout {I:Type*} {Ω:I→Type} [∀i,MeasurableSpace (Ω 
   refine ⟨fun f=>k*f p-f q-f z,((measurable_const.mul (measurable_pi_apply p)).sub
     (measurable_pi_apply q)).sub (measurable_pi_apply z),fun i=>?_⟩
   change ∀ᵐw ∂P i,k*(record i w p)-record i w q-record i w z=J i (whiteShift (c i) (cellLoad t h)) w
-  rw [translate_noise_cell]
-  cases e:o i with
-  | none =>
-    simpa only [record,e,observedAt,k,p,q,z,add_assoc,add_sub_assoc] using (noise_cell_readout (J i) (c i+t) h).symm
-  | some T =>
-    obtain ⟨a0,bT⟩:=ins i T e
-    simpa only [record,e,observedAt,k,p,q,z,add_assoc,add_sub_assoc] using
-      (finite_noise_cell_readout (J i) h0 (by linarith : 0≤c i+t-h) (by linarith : c i+t+h≤T)).symm
-#print axioms translate_noise_cell
-#print axioms universal_cap_readout
+  apply translated_stencil (J i) (c i) t h (o i) h0
+  intro T en
+  obtain ⟨a0,bT⟩:=ins i T en
+  constructor <;> linarith
 end KiwiLean.R007.Gaussian

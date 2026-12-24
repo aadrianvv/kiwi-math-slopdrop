@@ -69,6 +69,6 @@ theorem actual_soft_prefactors {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [Is
     · simpa only [mul_sub] using a.trans_eq (by dsimp [pin];ring)
   obtain ⟨d,hd,_⟩:=soft_cap_limit_algebra (Z:=Z) (A:=A) (B:=B) lb limB (UM.mono fun _ h=>h.2) tlim plim
     (fun n=>one_le_exp (div_nonneg (mul_nonneg (mul_nonneg hc hD) (pow_nonneg qpos.le _)) (sub_nonneg.mpr qsmall.le))) (fun n=>mul_nonneg hu (en n).le) bounds
-  exact ⟨d,(half_pos Cpos).trans_le (le_of_tendsto hd (UM.mono fun _ h=>h.1)),hd⟩
+  exact ⟨d,(half_pos Cpos).trans_le (ge_of_tendsto hd (UM.mono fun _ h=>h.1)),hd⟩
 #print axioms actual_soft_prefactors
 end KiwiLean.R007.Gaussian

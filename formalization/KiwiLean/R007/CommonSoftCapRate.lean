@@ -1,6 +1,6 @@
 import KiwiLean.R007.ChosenMarkPrefactors
 import KiwiLean.R007.ChosenPerronRectangles
-import KiwiLean.R007.WhiteSoftCapProxy
+import KiwiLean.R007.WhiteSoftCapLaw
 import KiwiLean.R007.PinRectangleComparison
 import KiwiLean.R007.FinitePinTransfer
 /-! Simultaneous capture of the finite hard positive prefactor and all the
@@ -28,8 +28,7 @@ theorem common_soft_cap_rate {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [
   have E := H (left_soft_cap_meas L hL D η e) (rightWindowTime L) (right_window_nonneg hL)
     (right_soft_cap_meas L D η e)
   simp_rw [two_soft_caps_eq] at E
-  refine ⟨_,le_of_tendsto E (Eventually.of_forall fun _=>mul_nonneg (exp_pos _).le ENNReal.toReal_nonneg),E.congr' ?_⟩
+  refine ⟨_,ge_of_tendsto E (Eventually.of_forall fun _=>mul_nonneg (exp_pos _).le ENNReal.toReal_nonneg),E.congr' ?_⟩
   filter_upwards [eventually_ge_atTop (0:ℝ)] with S hS
   rw [white_cap_is_causal law L' hL hS]
-#print axioms common_soft_cap_rate
 end KiwiLean.R007.Gaussian

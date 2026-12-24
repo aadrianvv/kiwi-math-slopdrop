@@ -1,6 +1,5 @@
+import KiwiLean.R007.EndCapRawMomentsCore
 import KiwiLean.R007.EndCapRawDensity
-import KiwiLean.R007.GaussianExportSquare
-import KiwiLean.R007.LocalWeightedHolder
 /-! Both compact raw ends together have a uniformly L²-dominated marginal
 under survival, even if the barrier and the test depend on horizon.
 This yields uniform absolute continuity of the joint cap law; no mixing
@@ -17,28 +16,6 @@ theorem actual_endcap_raw_moments {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} 
     let L:=sheetRead J (capArgs T n u)
     let A:={w|∀i,J (interior T (t i)) w≤k i}
     ∀F:((κ⊕Bool)→ℝ)→ℝ≥0∞,Measurable F →
-      (∫⁻x,F x ∂(P.restrict A).map L) ≤ P A*K*((∫⁻x,F x^(2:ℝ) ∂P.map L)^(1/(2:ℝ))) := by
-  obtain ⟨B,α,bp,ap,G⟩:=actual_endcap_raw_density law n
-  let c:=2*exp (n/2:ℝ)
-  let H:=exportSquareBound B α c
-  refine ⟨H^(1/(2:ℝ)), ENNReal.rpow_ne_top_of_nonneg (by norm_num) (exportSquareBound_finite ..), ?_⟩
-  intro T hT ι κ _ t k u ht hk hu L A F mf
-  let w:=fun x:((κ⊕Bool)→ℝ)=>ENNReal.ofReal (B*(1+c*(2+|x (.inr false)|+|x (.inr true)|))^α)
-  have ml:Measurable L:=Measurable.of_eval (fun _=>eval_meas J _)
-  have mw:Measurable w:=by unfold w;fun_prop
-  have E(z:Driving) (h:⟪z,z⟫≤1/2):((‖z‖₊^2:ℝ≥0):ℝ)≤1/2:=by
-    simpa only [NNReal.coe_pow,coe_nnnorm,real_inner_self_eq_norm_sq] using h
-  have env:(∫⁻x,w x^(2:ℝ) ∂P.map L) ≤H:=by
-    rw [lintegral_map (mw.pow_const _) ml]
-    let U:=packetLoad 0 n n;let V:=packetLoad (T-n) T (T-n)
-    exact gaussian_export_square (eval_meas J U) (eval_meas J V) (law U) (law V)
-      (E U (packet_boundary_energy 0 n).2) (E V (packet_boundary_energy (T-n) T).1)
-      bp ap (by dsimp [c];positivity)
-  have dom (s:Set ((κ⊕Bool)→ℝ)) (m:MeasurableSet s):
-      ((P.restrict A).map L) s≤(∫⁻x in s,w x ∂P.map L)*P A:=by
-    rw [Measure.map_apply ml m,Measure.restrict_apply (ml m)]
-    exact G hT t k u ht hk hu s m
-  have lower:=local_weighted_holder (μ:=P.map L) (ν:=(P.restrict A).map L) (P A) mw mf dom
-  exact lower.trans (mul_le_mul_right' (mul_le_mul_left' (ENNReal.rpow_le_rpow env (by norm_num)) _) _)
-#print axioms actual_endcap_raw_moments
+      (∫⁻x,F x ∂(P.restrict A).map L) ≤ P A*K*((∫⁻x,F x^(2:ℝ) ∂P.map L)^(1/(2:ℝ))) :=
+  endcap_moments_of_density law n (actual_endcap_raw_density (J:=J) law n)
 end KiwiLean.R007.Gaussian

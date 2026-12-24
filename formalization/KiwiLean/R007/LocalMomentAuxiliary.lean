@@ -9,7 +9,7 @@ conditioning on global survival is asserted. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
-open Set ProbabilityTheory MeasureTheory Filter Real
+open Set MeasureTheory Filter Real
 open scoped ENNReal
 theorem integral_square_prob {Y:Type*} [MeasurableSpace Y] (ρ:Measure Y)
     [IsProbabilityMeasure ρ] {g:Y→ℝ≥0∞} (mg:Measurable g) :
@@ -33,7 +33,7 @@ theorem local_moment_auxiliary {X Y:Type*} [MeasurableSpace X] [MeasurableSpace 
     _ = ∫⁻x,g x ∂ν :=lintegral_prod _ mf.aemeasurable
     _ ≤ _ :=bound g mg
     _ ≤ K*(∫⁻z,f z^(2:ℝ) ∂μ.prod ρ)^(1/(2:ℝ)) := by
-      apply mul_le_mul_left' _ K
+      apply mul_le_mul_right _ K
       apply ENNReal.rpow_le_rpow _ (by norm_num)
       rw [lintegral_prod _ (mf.pow_const (2:ℝ)).aemeasurable]
       exact lintegral_mono fun x=>integral_square_prob ρ (mf.comp measurable_prodMk_left)

@@ -1,5 +1,5 @@
 import KiwiLean.R007.RawSoftPinEstimate
-import KiwiLean.R007.WhiteSoftCapProxy
+import KiwiLean.R007.WhiteSoftCapLaw
 import KiwiLean.R007.SoftCapApproximation
 /-! Removal of a true exterior Gaussian box costs only O(e) times full
 finite-cap survival, uniformly in both left and right cap widths. -/

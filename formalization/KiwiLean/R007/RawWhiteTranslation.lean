@@ -30,6 +30,7 @@ theorem shifted_past_flux (c : ℝ) : whiteShift c (pastFlux 0)=pastFlux c := by
       (pres.quasiMeasurePreserving.ae_eq_comp (localLoad_ae _ measurableSet_Iic 0))
   apply Lp.ext
   filter_upwards [E,localLoad_ae (Iic c) measurableSet_Iic c] with x a b
+  change pastFlux c x=(Iic c).indicator (fun z=>cusp (z-c)) x at b
   rw [a,b];change (Iic (0:ℝ)).indicator _ (x+(-c))=(Iic c).indicator _ x
   by_cases h : x≤c
   · rw [indicator_of_mem (show x+(-c)∈Iic (0:ℝ) from by change x+(-c)≤0;linarith),
@@ -46,6 +47,7 @@ theorem shifted_future_flux (c : ℝ) : whiteShift c (endNoise 0)=endNoise c := 
       (pres.quasiMeasurePreserving.ae_eq_comp (localLoad_ae _ measurableSet_Ioi 0))
   apply Lp.ext
   filter_upwards [E,localLoad_ae (Ioi c) measurableSet_Ioi c] with x a b
+  change endNoise c x=(Ioi c).indicator (fun z=>cusp (z-c)) x at b
   rw [a,b];change (Ioi (0:ℝ)).indicator _ (x+(-c))=(Ioi c).indicator _ x
   by_cases h : c<x
   · rw [indicator_of_mem (show x+(-c)∈Ioi (0:ℝ) from by change 0<x+(-c);linarith),
@@ -62,7 +64,7 @@ theorem translated_raw_law {Ω ι : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {J : Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P) (u : ι → Driving) (c : ℝ) :
     IdentDistrib (fun w i => J (whiteShift c (u i)) w) (fun w i => J (u i) w) P P :=
-  joint_gram_law law law _ _ (fun i j => (whiteShift c).inner_map_map _ _)
+  joint_gram_law law law _ _ (fun i j => (whiteShift c).inner_map_map (u i) (u j))
 #print axioms shifted_past_flux
 #print axioms shifted_future_flux
 #print axioms shifted_residual

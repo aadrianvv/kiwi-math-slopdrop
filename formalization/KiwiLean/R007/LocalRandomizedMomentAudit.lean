@@ -1,0 +1,2 @@
+import KiwiLean.R007.LocalRandomizedMoment
+#print axioms KiwiLean.R007.Gaussian.actual_local_randomized_moments
