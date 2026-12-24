@@ -71,4 +71,20 @@ theorem exists_monochromatic {α β : Type} [LinearOrder α] [Fintype α]
     have hi : (e i).val ∈ t := (e i).property
     exact (Finset.mem_filter.mp (hts hi)).2
 
+theorem exists_unused_color {α β : Type} [Fintype α] [Fintype β] [DecidableEq β]
+    (f : α → β) (h : Fintype.card α < Fintype.card β) : ∃ b, ∀ a, f a ≠ b := by
+  classical
+  have hcard : (univ.image f).card < (univ : Finset β).card := by
+    calc
+      (univ.image f).card ≤ (univ : Finset α).card := Finset.card_image_le
+      _ = Fintype.card α := by simp
+      _ < Fintype.card β := h
+      _ = (univ : Finset β).card := by simp
+  obtain ⟨b, _, hb⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
+  refine ⟨b, fun a => ?_⟩
+  intro hab
+  apply hb
+  rw [← hab]
+  exact Finset.mem_image_of_mem f (mem_univ a)
+
 end KiwiLean.S0714
