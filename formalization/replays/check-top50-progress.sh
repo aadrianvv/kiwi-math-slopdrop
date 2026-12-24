@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checked advances after the initial Dot snapshot. Pass one or more result IDs
-# for a smaller replay. With no arguments all seven groups are checked.
+# for a smaller replay. With no arguments all eight groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R404 R419 R411 R418 R407 R408 S0005; fi
+if [[ $# == 0 ]]; then set -- R404 R007 R419 R411 R418 R407 R408 S0005; fi
 modules=()
 for result in "$@"; do
   case "$result" in
@@ -68,6 +68,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{SnapshotJumps,SnapshotPadding,SnapshotTests})
       modules+=(KiwiLean.R404.{Dec23GPSOriginScaleLimit,Dec23GPSPhysicalOmittedPrice,CutoffDyadic,CutoffNeutral,CutoffRisk,CutoffBias,CutoffLimit})
       modules+=(KiwiLean.R404.{CutoffPairPrice,CutoffCollisions,CutoffClose,CutoffResponse,CutoffAtoms,CutoffCritical,CutoffFrames,CutoffSnapshot})
+      modules+=(KiwiLean.R404.{CutoffFan,CutoffBypass,CutoffDisks,CutoffProtected,CutoffFifth,CutoffFifthCost})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -202,6 +203,10 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{Strip,StripRules,StageReserve,TrimStrip,LocalCopy})
       modules+=(KiwiLean.P25b.{Slice,Semantics,Corridor,Document,ReadPicture,LabelledAge})
       modules+=(KiwiLean.P25b.{SampleStrip,StretchBound,LongStrip,StageBest,Capping,Ranked})
+      ;;
+    R007)
+      modules+=(KiwiLean.R007.{AllAreaCap,PartitionPrice,CubicBallot,ExactWingTail,ExactWingEnergy})
+      modules+=(KiwiLean.R007.{ForwardCuts,AverageBallot,RobustCount,GraphicalPower})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})

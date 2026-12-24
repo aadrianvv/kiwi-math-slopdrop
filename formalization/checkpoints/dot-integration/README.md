@@ -276,6 +276,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **25.** [Uniform](../../KiwiLean/S0005/Uniform.lean) gives one Borel decoder for the full spatial occupation measure and another for the compact trace, proving the planar reconstruction and refuting the original trace non-recovery conjecture. [ScalarPlane](../../KiwiLean/S0005/ScalarPlane.lean) recovers the first coordinate and the absolute value of the second as a joint occupation measure from one angular coordinate. The [scope note](../../S0005-SCOPE.md) records the remaining endpoint and general scalar claims.
 
+### Partition lower bounds and crossing stability
+
+* **12.** [GraphicalPower](../../KiwiLean/R007/GraphicalPower.lean) gives an unconditional lower bound of c n^(−1/4) for the conjugate comparison at every sufficiently large size and for graphicality at every sufficiently large even size. [AverageBallot](../../KiwiLean/R007/AverageBallot.lean) averages the ballot bound at fixed area, and [RobustCount](../../KiwiLean/R007/RobustCount.lean) injects the resulting partitions into the desired event. This does not yield the conjectured sharp exponents or leading constants.
+* **7.** [CutoffProtected](../../KiwiLean/R404/CutoffProtected.lean) replaces a single-site deletion by a detour around a small disk for a protected crossing. [CutoffFifthCost](../../KiwiLean/R404/CutoffFifthCost.lean) bounds the probability of the exceptional arm event.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
