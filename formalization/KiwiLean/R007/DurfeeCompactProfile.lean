@@ -31,16 +31,16 @@ theorem compact_increments {M C e r:ℝ} (p:0<M) (hc:0≤C) (he:0≤e)
     have H:(j:ℝ)+1≤K:=by exact_mod_cast hj
     have J:0≤(j:ℝ):=by positivity
     have T:|((a:ℝ)+(j:ℝ)+1)-M*b|≤C*s:=abs_le.mpr ⟨by linarith only [L₁,J],by linarith only [R₂,H]⟩
-    rw [Nat.cast_add,show ((a:ℝ)+j+1)/M-b=(((a:ℝ)+j+1)-M*b)/M by field_simp [p.ne']; ring,
+    rw [Nat.cast_add,show ((a:ℝ)+j+1)/M-b=(((a:ℝ)+j+1)-M*b)/M by field_simp [p.ne'],
       abs_div,abs_of_pos p]
-    exact (div_le_iff₀ p).mpr (T.trans_eq (by rw [←Q];field_simp [P.ne'];ring))
+    exact (div_le_iff₀ p).mpr (T.trans_eq (by rw [←Q];field_simp [P.ne']))
   have A:=log_weight_window M p a K he modulus span small
   have B:(K:ℝ)*(2*e*(C/s))≤4*e*C^2:=by
     have H:=mul_le_mul_of_nonneg_right KB (show 0≤2*e*(C/s) by positivity)
     exact H.trans_eq (by field_simp [P.ne'];ring)
   have D:(K:ℝ)/M≤2*C/s:=by
     apply (div_le_iff₀ p).mpr
-    exact KB.trans_eq (by rw [←Q];field_simp [P.ne'];ring)
+    exact KB.trans_eq (by rw [←Q];field_simp [P.ne'])
   let W:=fun i=>log (sideWeight (expTilt M p) i)
   let Z:ℝ:=W (a+K)-W a-(score M (a+K)-score M a)
   have H:|Z|≤4*e*C^2:=A.trans B
@@ -63,7 +63,7 @@ theorem compact_log_ratio {M C e r:ℝ} (p:0<M) (hc:0≤C) (he:0≤e)
     have K:=compact_increments p hc he modulus small u (v-u) hu (H.symm ▸ hv)
     rw [H] at K
     rw [←abs_neg] at K
-    convert K using 2 <;> ring
+    convert K using 2; ring
 
 #print axioms compact_log_ratio
 end KiwiLean.R007.SideCLT

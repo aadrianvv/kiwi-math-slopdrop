@@ -50,6 +50,7 @@ theorem actual_geometric_chunk_lift {Y:Type*} [MeasurableSpace Y] [StandardBorel
   let S:=geometricChunk p w d
   have V:MemLp (fun x:ℝ=>x) 4 S:=geometric_block_fourth p w d nz
   let A:=blockLaw (fun i:Fin d=>p i.val)
+  let : IsProbabilityMeasure A:=by dsimp only [A,blockLaw];infer_instance
   let u:=quantVal S
   let v:=quantVal G
   have P:MeasurePreserving f A S:=physical_letter_statistic p w d

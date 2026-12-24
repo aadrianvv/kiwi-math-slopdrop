@@ -14,7 +14,7 @@ theorem physical_letter_scales (h:ℝ) (hp:0<h) (h1:h≤1):
       (letterVariance p h:ℝ)≤(exp 1)^2 := by
   intro p
   have P:0<(p:ℝ):=geoP_pos p (expSuccess_ne _ _)
-  have ph:(p:ℝ)=1-exp(-h):=rfl
+  have ph:(p:ℝ)=1-exp (-h):=rfl
   have hp0:(p:ℝ)≤h:=by rw [ph];linarith only [Real.add_one_le_exp (-h)]
   have low:1≤h/(p:ℝ):=(one_le_div P).mpr hp0
   have hp':h≤exp h*(p:ℝ):=by
@@ -23,7 +23,7 @@ theorem physical_letter_scales (h:ℝ) (hp:0<h) (h1:h≤1):
   have hi:h/(p:ℝ)≤exp 1:=((div_le_iff₀ P).mpr hp').trans (Real.exp_le_exp.mpr h1)
   have var:(letterVariance p h:ℝ)=(h/(p:ℝ))^2*(1-(p:ℝ)):=by
     change h^2*((1-(p:ℝ))/(p:ℝ)^2)=_;ring
-  have br:exp(-1)≤1-(p:ℝ):=by rw [ph,sub_sub_cancel];exact Real.exp_le_exp.mpr (neg_le_neg h1)
+  have br:exp (-1)≤1-(p:ℝ):=by rw [ph,sub_sub_cancel];exact Real.exp_le_exp.mpr (neg_le_neg h1)
   have C:1≤(h/(p:ℝ))^2:=by simpa only [one_pow] using pow_le_pow_left₀ (by norm_num:0≤(1:ℝ)) low 2
   rw [var]
   exact ⟨low,hi,br.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right C ((Real.exp_pos _).le.trans br)),

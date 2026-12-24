@@ -15,10 +15,13 @@ theorem finite_fourth_bound {ι Ω:Type*} [DecidableEq ι] [MeasurableSpace Ω]
     (center:∀i,μ[a i]=0) (s:Finset ι):
     (∫w,(∑j∈s,a j w)^4 ∂μ)≤(∑j∈s,∫w,a j w^4 ∂μ)+3*(∑j∈s,∫w,a j w^2 ∂μ)^2 := by
   let S(t:Finset ι):Ω→ℝ:=∑i∈t,a i
-  have sm(t:Finset ι):Measurable (S t):=Finset.measurable_sum _ fun j _=>ma j
+  have sEval(t:Finset ι) (w:Ω):S t w=∑j∈t,a j w:=by simp only [S,Finset.sum_apply]
+  have sm(t:Finset ι):Measurable (S t):=by
+    rw [show S t=(fun w=>∑j∈t,a j w) from funext (sEval t)]
+    exact Finset.measurable_sum _ fun j _=>ma j
   have sl(t:Finset ι):MemLp (S t) 4 μ:=memLp_finsetSum' _ fun j _=>lp j
   have zs(t:Finset ι):μ[S t]=0:=by
-    simp only [S,sum_apply]
+    simp only [sEval]
     rw [integral_finsetSum _ (fun j _=>(lp j).integrable (by norm_num))]
     simp only [center,sum_const_zero]
   have sq(t:Finset ι):(∫w,S t w^2 ∂μ)=∑j∈t,∫w,a j w^2 ∂μ := by
@@ -26,7 +29,7 @@ theorem finite_fourth_bound {ι Ω:Type*} [DecidableEq ι] [MeasurableSpace Ω]
     change Var[∑j∈t,a j;μ]=_
     rw [IndepFun.variance_sum (fun j _=>(lp j).mono_exponent (by norm_num)) (fun _ _ _ _ hij=>ind.indepFun hij)]
     exact sum_congr rfl fun j _=>variance_of_integral_eq_zero (ma j).aemeasurable (center j)
-  change (∫w,S s w^4 ∂μ)≤_
+  simp_rw [←sEval s]
   induction s using Finset.induction_on with
   | empty=>simp [S]
   | @insert j t h ih=>

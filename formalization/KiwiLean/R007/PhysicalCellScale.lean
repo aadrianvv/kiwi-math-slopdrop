@@ -18,7 +18,7 @@ theorem exact_cell_variance {h:ℝ} (hp:0<h):
   change h^2*((1-(1-exp (-h)))/(1-exp (-h))^2)=(h/(1-exp (-h))*exp (-h/2))^2
   rw [sub_sub_cancel,mul_pow,div_pow,E];ring
 
-theorem cell_sandwich {h:ℝ} (hp:0<h):exp(-h/2)≤cellSD h ∧ cellSD h≤exp(h/2) :=by
+theorem cell_sandwich {h:ℝ} (hp:0<h):exp (-h/2)≤cellSD h ∧ cellSD h≤exp (h/2) :=by
   let p:=1-exp (-h)
   have P:0<p:=sub_pos.mpr (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hp))
   have a:p≤h:=by dsimp [p];linarith only [Real.add_one_le_exp (-h)]
@@ -27,7 +27,7 @@ theorem cell_sandwich {h:ℝ} (hp:0<h):exp(-h/2)≤cellSD h ∧ cellSD h≤exp(h
     linarith only [Real.add_one_le_exp h]
   have A:1≤h/p:=(one_le_div P).mpr a
   have B:h/p≤exp h:=(div_le_iff₀ P).mpr b
-  change _≤h/p*exp(-h/2) ∧ h/p*exp(-h/2)≤_
+  change _≤h/p*exp (-h/2) ∧ h/p*exp (-h/2)≤_
   constructor
   · simpa only [one_mul] using mul_le_mul_of_nonneg_right A (Real.exp_pos _).le
   · refine (mul_le_mul_of_nonneg_right B (Real.exp_pos _).le).trans_eq ?_
