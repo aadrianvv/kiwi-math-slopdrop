@@ -32,6 +32,7 @@ theorem unitHard_pos : 0 < P.real (unitHard J) := by
   change _ ≤ -a*(exp (-(grid 1 q)/2)+exp (-(1-grid 1 q)/2)) at z
   exact z.trans (by nlinarith only [e,mul_nonneg (exp_pos (1/2)).le (exp_pos (-(1-grid 1 q)/2)).le])
 
+omit [IsProbabilityMeasure P] in
 private theorem patch_observation (l r x : ℝ) :
     ⇑(J (patchLoad l r x)) =ᵐ[P] fun w => J (interior 1 x) w +
       shrink l * exp (-x/2) * J beginNoise w + shrink r * exp (-(1-x)/2) * J (endNoise 1) w := by
