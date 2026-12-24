@@ -36,7 +36,7 @@ theorem pin_box_sandwich (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖�
     pinMass P J T (-b) * P.real (whiteBox J T a b) ≤ P.real (freeGrid J T ∩ whiteBox J T a b) ∧
     P.real (freeGrid J T ∩ whiteBox J T a b) ≤ pinMass P J T (-a) * P.real (whiteBox J T a b) := by
   rw [← pin_factor law,← pin_factor law]
-  have S := split_countable J T (grid T) (grid_mem hT)
+  have S := split_countable J (T:=T) (grid T) (grid_mem hT)
   constructor
   · apply ENNReal.toReal_mono (measure_ne_top P _)
     apply measure_mono_ae

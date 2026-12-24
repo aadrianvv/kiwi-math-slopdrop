@@ -64,7 +64,8 @@ theorem stationary_rectangle_prefactor {Ω : Type} [MeasurableSpace Ω] {P : Mea
   intro A B ma mb ha hb
   let a := indic ν ma
   let b := indic ν mb
-  have hfa : 0 < ⟪a,f⟫ := (real_inner_comm a f).symm ▸ indic_pos ma ha h.f_pos
+  have hfa : 0 < ⟪a,f⟫ := by
+    rw [real_inner_comm]; exact indic_pos ma ha h.f_pos
   have hgb : 0 < ⟪g,b⟫ := indic_pos mb hb h.g_pos
   refine ⟨⟪g,b⟫ * ⟪a,f⟫, mul_pos hgb hfa,?_⟩
   have lim : Tendsto (fun t => ⟪a, Perron.rescaled T θ t b⟫) atTop (𝓝 (⟪g,b⟫ * ⟪a,f⟫)) := by

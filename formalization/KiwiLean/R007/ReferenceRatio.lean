@@ -23,7 +23,7 @@ theorem finite_to_stationary_ratio {Ω Ω' : Type} [MeasurableSpace Ω] [Measura
   obtain ⟨θ,hθ,R⟩ := stationary_rectangle_prefactor law'
   obtain ⟨C,hC,f⟩ := finite_reference_prefactor_at law (white_rectangle_prefactor_at law law' R)
   have nz : 0 < ((noise (Fin 2)).restrict (negative readout)) univ :=
-    Measure.measure_univ_pos.mpr (negative_nonzero (coord_law (0 : Fin 2)))
+    Measure.measure_univ_pos.mpr hidden_negative_nonzero
   obtain ⟨D,hD,H⟩ := R MeasurableSet.univ MeasurableSet.univ nz nz
   have g : Tendsto (fun t => exp (θ*t)*G t) atTop (𝓝 D) := by
     simpa [G,measureReal_def] using H

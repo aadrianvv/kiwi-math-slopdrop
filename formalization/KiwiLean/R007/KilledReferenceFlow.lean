@@ -14,6 +14,17 @@ open scoped ENNReal RealInnerProductSpace
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {J : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
+theorem hidden_negative_nonzero : (noise (Fin 2)).restrict (negative readout) ≠ 0 := by
+  have hr : HasLaw readout (gaussianReal 0 1) (noise (Fin 2)) := coord_law (0 : Fin 2)
+  intro he
+  have hm : (noise (Fin 2)) (negative readout) = 0 := by
+    rw [← Measure.restrict_apply_univ,he]; rfl
+  have hs : gaussianReal 0 1 (Iio 0) = 0 := by
+    rw [← hr.map_eq,Measure.map_apply_of_aemeasurable hr.aemeasurable measurableSet_Iio]
+    exact hm
+  exact (isOpen_Iio.measure_pos volume (nonempty_Iio : (Iio (0:ℝ)).Nonempty)).ne'
+    (gaussianReal_absolutelyContinuous' 0 one_ne_zero hs)
+
 theorem causal_killed_asymptotic :
     let Z := state J hidden
     let ν := (noise (Fin 2)).restrict (negative readout)
@@ -26,7 +37,7 @@ theorem causal_killed_asymptotic :
   have hr : Measurable readout := measurable_pi_apply (0 : Fin 2)
   have Dm : MeasurableSet (negative readout) := measurableSet_lt hr measurable_const
   have nz : (noise (Fin 2)).restrict (negative readout) ≠ 0 :=
-    negative_nonzero (coord_law (0 : Fin 2))
+    hidden_negative_nonzero
   obtain ⟨B,hB,cB,eB⟩ := hidden_continuous law
   obtain ⟨hm,hs⟩ := actual_markov_state J law
   have e : ∀ s, B s =ᵐ[P] readout ∘ Z s := fun s => (eB s).symm
