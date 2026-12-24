@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.PhysicalHardLaw",
+  "scope": "Equality of the all-real nonnegative hard event for the literal difference of two physical white noises and the all-real finite log-sheet event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PhysicalHardLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PhysicalContinuous": "6979ea77c48d65f02dd3f9f3f5ed22eda80df19aaa45c9080eff9a7b115b8111",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "f7ccdae003946346a31e7710572e8b65497077627823ab9ed667d7deb1c73b39",
+  "object_sha256": "6bfeb0edafc248d270311020730246831525383fae8ec5691161cd70fdf38b76",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PhysicalHardLaw\tf7ccdae003946346a31e7710572e8b65497077627823ab9ed667d7deb1c73b39\t6bfeb0edafc248d270311020730246831525383fae8ec5691161cd70fdf38b76\t3.327",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.physical_positive_path_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

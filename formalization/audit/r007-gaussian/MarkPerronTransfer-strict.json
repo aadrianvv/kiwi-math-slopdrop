@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.MarkPerronTransfer",
+  "scope": "Native stationary causal Gaussian persistence with measurable arbitrary past-state and countably many future observations; true rank-one endpoint limit, no positivity assumption on either mark.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkPerronTransfer.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkGridPair": "7d534fa3e6c40717ba075c09cfd2f1f8d2e48d9a64e1a79358e00e4448af822e",
+    "KiwiLean.P4a.PerronAsymptotic": "53c0a3c017efbf9237e32cf46a392464945efa662cace00df31eb8ea78a3b71e"
+  },
+  "source_sha256": "a4740cd27e0909b843defe41f771c76878a6a75af10726943fcf000aa5766ade",
+  "object_sha256": "d69a6058c1d55dabf780ee30d18db9b31ac3cf9372c85b7f137dc893764c3ba7",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkPerronTransfer\ta4740cd27e0909b843defe41f771c76878a6a75af10726943fcf000aa5766ade\td69a6058c1d55dabf780ee30d18db9b31ac3cf9372c85b7f137dc893764c3ba7\t3.642",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.mark_perron_transfer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

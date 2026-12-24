@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.SoftWindowTail",
+  "scope": "True finite white-noise survival at any nonnegative barrier; retaining the soft perturbation only on both fixed end caps approximates the whole event with uniform relative O_D(exp(-ηL)) error.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SoftWindowTail.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ShellSupport": "5c3f1cac96f41d1ba27363fe4e7f7d51ae9c7a9dd6d847259bcc22ac3aec9deb",
+    "KiwiLean.R007.GeometricZoneTail": "5e6a4cc0d6f82be069a38008c6594fb9a040196b7dc94eddb7780b1033b5b555",
+    "KiwiLean.R007.ClippedGeometricBudget": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+  },
+  "source_sha256": "f5030b3361c18bf5cb92a8ea5ea1071aab26f9808346388750925399950975df",
+  "object_sha256": "fd75f9fb13a60a8aadf9040b9887ca0b2582cc9d8b36c5e0ad07a9af4bb0e78a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SoftWindowTail\tf5030b3361c18bf5cb92a8ea5ea1071aab26f9808346388750925399950975df\tfd75f9fb13a60a8aadf9040b9887ca0b2582cc9d8b36c5e0ad07a9af4bb0e78a\t3.357",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_soft_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

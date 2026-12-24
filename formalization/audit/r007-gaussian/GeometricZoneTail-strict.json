@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.GeometricZoneTail",
+  "scope": "Arbitrary genuine Gaussian unit shells: removing the decaying tail beyond L changes the survival mass by a relative factor exponential in D exp(-ηL), uniformly in window length.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/GeometricZoneTail.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.GaussianManyBlocks": "a9d07c5cf14eaa46f4107741d54d171d3a9157d6c5b4d9c45fa12a3186dbe705",
+    "KiwiLean.R007.ClippedGeometricBudget": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+  },
+  "source_sha256": "a4a14933ad4cece53db90c28e2fe98899921a4a7c4f809d9f3fd047f86311f91",
+  "object_sha256": "5e6a4cc0d6f82be069a38008c6594fb9a040196b7dc94eddb7780b1033b5b555",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.GeometricZoneTail\ta4a14933ad4cece53db90c28e2fe98899921a4a7c4f809d9f3fd047f86311f91\t5e6a4cc0d6f82be069a38008c6594fb9a040196b7dc94eddb7780b1033b5b555\t3.443",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.geometric_zone_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
