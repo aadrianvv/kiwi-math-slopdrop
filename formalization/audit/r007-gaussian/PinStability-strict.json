@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.PinStability",
+  "scope": "The actual finite-interval white-noise survival probability is monotone and log-concave in its signed endpoint-wall displacement, uniformly as a structural inequality in duration.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinStability.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinWindowSqueeze": "60594b6a59194bbdcbc94be3522dc352745f103e72ea9dcfab89a3491aeff1d0",
+    "KiwiLean.R007.PinConcavity": "80675cdd39f11ea8f73e2618636d9db0a447b37cbccf824476fda223154b6940",
+    "KiwiLean.R007.CoupledReference": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "33d822a41dd1b3b946a2c6fcf2c13de4e6a5912651f3e365a2b7a7dc9aa0ea14",
+  "object_sha256": "79b72845f781c679092b89449cf79f701007619d58bf9c2caecbbc587d7fc815",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinStability\t33d822a41dd1b3b946a2c6fcf2c13de4e6a5912651f3e365a2b7a7dc9aa0ea14\t79b72845f781c679092b89449cf79f701007619d58bf9c2caecbbc587d7fc815\t2.944",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pinMass_pl",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
