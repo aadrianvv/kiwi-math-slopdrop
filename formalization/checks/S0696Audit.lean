@@ -180,3 +180,11 @@ import KiwiLean.S0696.StellarS0696
 #print axioms KiwiLean.S0696.cliqueFree_four_stellar
 #print axioms KiwiLean.S0696.s0696_stellar_data
 #print axioms KiwiLean.S0696.s0696_stellar_counts
+#print axioms KiwiLean.S0696.stellarEdgeData_none_right
+#print axioms KiwiLean.S0696.stellarEdgeData_nest
+#print axioms KiwiLean.S0696.card_nest
+#print axioms KiwiLean.S0696.card_edgeFinset_nestGraph
+#print axioms KiwiLean.S0696.cliqueFree_four_nestGraph
+#print axioms KiwiLean.S0696.nestGraph_spec
+#print axioms KiwiLean.S0696.s0696_stellarEdgeData
+#print axioms KiwiLean.S0696.s0696_nestGraph_counts

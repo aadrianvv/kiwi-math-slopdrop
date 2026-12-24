@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Ring
 
 namespace KiwiLean.S0696
 
+universe u
+
 open scoped Classical
 
 variable {α : Type*}
@@ -56,9 +58,107 @@ lemma stellarAdj_some_some (G : SimpleGraph α) (u v a b : α) :
     (stellarGraph G u v).Adj (some a) (some b) ↔
       G.Adj a b ∧ ¬((a = u ∧ b = v) ∨ (a = v ∧ b = u)) := Iff.rfl
 
+def CommonPair (G : SimpleGraph α) (a b x y : α) : Prop :=
+  (G.Adj a x ∧ G.Adj b x) ∧ (G.Adj a y ∧ G.Adj b y) ∧
+    x ≠ y ∧ ¬G.Adj x y ∧ ∀ w, G.Adj a w → G.Adj b w → w = x ∨ w = y
+
+def StellarEdgeData (G : SimpleGraph α) (a b x y : α) : Prop :=
+  G.Adj a b ∧ CommonPair G a b x y
+
+lemma commonPair_swap (G : SimpleGraph α) {a b x y : α}
+    (h : CommonPair G a b x y) : CommonPair G b a x y := by
+  rcases h with ⟨⟨hax, hbx⟩, ⟨hay, hby⟩, hxy, hxyadj, hcommon⟩
+  exact ⟨⟨hbx, hax⟩, ⟨hby, hay⟩, hxy, hxyadj,
+    fun w hbw haw => hcommon w haw hbw⟩
+
+lemma stellarEdgeData_swap (G : SimpleGraph α) {a b x y : α}
+    (h : StellarEdgeData G a b x y) : StellarEdgeData G b a x y :=
+  ⟨h.1.symm, commonPair_swap G h.2⟩
+
+lemma stellarEdgeData_none_right (G : SimpleGraph α) {c a x y : α}
+    (h : StellarEdgeData G c a x y) :
+    StellarEdgeData (stellarGraph G c a) none (some a) (some x) (some y) := by
+  rcases h with ⟨hca, ⟨hcx, hax⟩, ⟨hcy, hay⟩, hxy, hxyadj, hcommon⟩
+  have hca_ne : c ≠ a := hca.ne
+  have hxc : x ≠ c := hcx.ne'
+  have hyc : y ≠ c := hcy.ne'
+  constructor
+  · exact Or.inr (Or.inl rfl)
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  · exact Or.inr (Or.inr ⟨hcx, hax⟩)
+  · refine ⟨hax, ?_⟩
+    intro hremove
+    rcases hremove with h | h
+    · exact hca_ne h.1.symm
+    · exact hxc h.2
+  · exact Or.inr (Or.inr ⟨hcy, hay⟩)
+  · refine ⟨hay, ?_⟩
+    intro hremove
+    rcases hremove with h | h
+    · exact hca_ne h.1.symm
+    · exact hyc h.2
+  · simpa using hxy
+  · intro hadj
+    exact hxyadj hadj.1
+  · intro w hwnone hwa
+    cases w with
+    | none => exact (stellarAdj_none_none G c a hwnone).elim
+    | some z =>
+        have hz : z = c ∨ z = a ∨ (G.Adj c z ∧ G.Adj a z) := hwnone
+        rcases hz with rfl | rfl | hz
+        · exact (hwa.2 (Or.inr ⟨rfl, rfl⟩)).elim
+        · exact (G.loopless.irrefl z hwa.1).elim
+        · rcases hcommon z hz.1 hz.2 with h | h
+          · exact Or.inl (congrArg some h)
+          · exact Or.inr (congrArg some h)
+
+def Nest (α : Type u) : ℕ → Type u
+  | 0 => α
+  | k + 1 => Option (Nest α k)
+
+def nestLift (a : α) : (k : ℕ) → Nest α k
+  | 0 => a
+  | k + 1 => some (nestLift a k)
+
+def nestCurrent (v : α) : (k : ℕ) → Nest α k
+  | 0 => v
+  | _k + 1 => none
+
+def nestGraph (G : SimpleGraph α) (u v : α) : (k : ℕ) → SimpleGraph (Nest α k)
+  | 0 => G
+  | k + 1 => stellarGraph (nestGraph G u v k) (nestCurrent v k) (nestLift u k)
+
+lemma stellarEdgeData_nest (G : SimpleGraph α) {u v x y : α}
+    (h : StellarEdgeData G v u x y) (k : ℕ) :
+    StellarEdgeData (nestGraph G u v k) (nestCurrent v k) (nestLift u k)
+      (nestLift x k) (nestLift y k) := by
+  induction k with
+  | zero => exact h
+  | succ k ih =>
+      change StellarEdgeData
+        (stellarGraph (nestGraph G u v k) (nestCurrent v k) (nestLift u k))
+        none (some (nestLift u k)) (some (nestLift x k)) (some (nestLift y k))
+      exact stellarEdgeData_none_right _ ih
+
 noncomputable section
 
 variable [Fintype α]
+
+@[instance_reducible] def nestFintype : (k : ℕ) → Fintype (Nest α k)
+  | 0 => show Fintype α from inferInstance
+  | k + 1 =>
+      letI := nestFintype k
+      show Fintype (Option (Nest α k)) from inferInstance
+
+local instance nestFintypeInst (k : ℕ) : Fintype (Nest α k) := nestFintype k
+
+lemma card_nest (k : ℕ) : Fintype.card (Nest α k) = Fintype.card α + k := by
+  induction k with
+  | zero => simp [Nest]
+  | succ k ih =>
+      change Fintype.card (Option (Nest α k)) = Fintype.card α + (k + 1)
+      rw [Fintype.card_option, ih]
+      omega
 
 lemma mem_stellar_neighborFinset_none (G : SimpleGraph α) (u v : α) (a : Option α) :
     a ∈ (stellarGraph G u v).neighborFinset none ↔
@@ -376,6 +476,39 @@ lemma card_edgeFinset_stellar (G : SimpleGraph α) {u v x y : α}
   rw [Fintype.sum_option, degree_stellar_none G huv hx hy hxy hcommon,
     sum_degree_stellar_some G huv hx hy hxy hcommon] at hsumH
   omega
+
+lemma card_edgeFinset_nestGraph (G : SimpleGraph α) {u v x y : α}
+    (h : StellarEdgeData G v u x y) (k : ℕ) :
+    (nestGraph G u v k).edgeFinset.card = G.edgeFinset.card + 3 * k := by
+  induction k with
+  | zero =>
+      simp [nestGraph]
+      rfl
+  | succ k ih =>
+      have hd := stellarEdgeData_nest G h k
+      rcases hd with ⟨huv, hx, hy, hxy, hxyadj, hcommon⟩
+      change (stellarGraph (nestGraph G u v k) (nestCurrent v k) (nestLift u k)).edgeFinset.card =
+        G.edgeFinset.card + 3 * (k + 1)
+      rw [card_edgeFinset_stellar _ huv hx hy hxy hcommon, ih]
+      ring
+
+lemma cliqueFree_four_nestGraph (G : SimpleGraph α) {u v x y : α}
+    (hG : G.CliqueFree 4) (h : StellarEdgeData G v u x y) (k : ℕ) :
+    (nestGraph G u v k).CliqueFree 4 := by
+  induction k with
+  | zero => exact hG
+  | succ k ih =>
+      have hd := stellarEdgeData_nest G h k
+      rcases hd with ⟨huv, hx, hy, hxy, hxyadj, hcommon⟩
+      change (stellarGraph (nestGraph G u v k) (nestCurrent v k) (nestLift u k)).CliqueFree 4
+      exact cliqueFree_four_stellar _ ih huv hx hy hxy hxyadj hcommon
+
+lemma nestGraph_spec (G : SimpleGraph α) {u v x y : α}
+    (hG : G.CliqueFree 4) (h : StellarEdgeData G v u x y) (k : ℕ) :
+    Fintype.card (Nest α k) = Fintype.card α + k ∧
+    (nestGraph G u v k).edgeFinset.card = G.edgeFinset.card + 3 * k ∧
+    (nestGraph G u v k).CliqueFree 4 :=
+  ⟨card_nest k, card_edgeFinset_nestGraph G h k, cliqueFree_four_nestGraph G hG h k⟩
 
 end
 

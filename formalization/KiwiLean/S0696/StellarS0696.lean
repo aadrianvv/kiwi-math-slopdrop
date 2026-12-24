@@ -39,6 +39,14 @@ local instance stellarAdjDecidable (G : SimpleGraph α) (u v : α) :
 local instance stellarNeighborDecidableEq (G : SimpleGraph α) (v : α) :
     DecidableEq (G.neighborSet v) := Classical.decEq _
 
+local instance stellarNestFintype (D : ℕ) (k : ℕ) :
+    Fintype (Nest (Vertex D (2 * D + 1)) k) := nestFintype k
+
+local instance stellarNestAdjDecidable (D : ℕ) (u v : Vertex D (2 * D + 1)) (k : ℕ) :
+    DecidableRel (nestGraph (s0696Graph D) u v k).Adj := by
+  classical
+  exact Classical.decRel _
+
 lemma exists_third_of_is3Clique {G : SimpleGraph α} {s : Finset α}
     (hs : G.IsNClique 3 s) {u v : α} (hu : u ∈ s) (hv : v ∈ s) (huv : u ≠ v) :
     ∃ x : α, s = {u, v, x} ∧ x ≠ u ∧ x ≠ v ∧ G.Adj u x ∧ G.Adj v x := by
@@ -118,6 +126,13 @@ lemma s0696_stellar_data {u v : Vertex D (2 * D + 1)}
       · exact Or.inr h
   exact ⟨x, y, ⟨hux, hvx⟩, ⟨huy, hvy⟩, hxy, hxyadj, hcommon⟩
 
+lemma s0696_stellarEdgeData {u v : Vertex D (2 * D + 1)}
+    (huv : (s0696Graph D).Adj u v) (hD : 3 ≤ D) :
+    ∃ x y : Vertex D (2 * D + 1),
+      StellarEdgeData (s0696Graph D) v u x y := by
+  obtain ⟨x, y, hx, hy, hxy, hxyadj, hcommon⟩ := s0696_stellar_data huv hD
+  exact ⟨x, y, stellarEdgeData_swap _ ⟨huv, hx, hy, hxy, hxyadj, hcommon⟩⟩
+
 lemma s0696_stellar_counts {u v : Vertex D (2 * D + 1)}
     (huv : (s0696Graph D).Adj u v) (hD : 3 ≤ D) :
     (stellarGraph (s0696Graph D) u v).degree none = 4 ∧
@@ -129,6 +144,16 @@ lemma s0696_stellar_counts {u v : Vertex D (2 * D + 1)}
     card_edgeFinset_stellar (s0696Graph D) huv hx hy hxy hcommon,
     cliqueFree_four_stellar (s0696Graph D) (s0696_cliqueFree_four D)
       huv hx hy hxy hxyadj hcommon⟩
+
+lemma s0696_nestGraph_counts {u v : Vertex D (2 * D + 1)}
+    (huv : (s0696Graph D).Adj u v) (hD : 3 ≤ D) (k : ℕ) :
+    Fintype.card (Nest (Vertex D (2 * D + 1)) k) =
+        Fintype.card (Vertex D (2 * D + 1)) + k ∧
+      (nestGraph (s0696Graph D) u v k).edgeFinset.card =
+        (s0696Graph D).edgeFinset.card + 3 * k ∧
+      (nestGraph (s0696Graph D) u v k).CliqueFree 4 := by
+  obtain ⟨x, y, h⟩ := s0696_stellarEdgeData huv hD
+  exact nestGraph_spec (s0696Graph D) (s0696_cliqueFree_four D) h k
 
 end
 
