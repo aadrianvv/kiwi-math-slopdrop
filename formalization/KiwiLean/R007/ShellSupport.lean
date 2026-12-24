@@ -20,6 +20,6 @@ theorem shell_support : ∃ p : ℝ, 0<p ∧ p≤1 ∧ ∀ {T : ℝ}, 1≤T →
   intro T hT ι inst t j ht hj
   exact shell_from_unit hT hp (fun s => ⇑(J (interior T s))) (eval_process law (interior T))
     (fun _=>eval_meas J _) (fun _=>eval_mean law _) (finite_covariance_nonnegative law T)
-    (fun ha ha' x hx => H ha ha' x hx) t j ht hj
+    (by intro s ha ha' κ instκ x hx; exact H ha ha' x hx) t j ht hj
 #print axioms shell_support
 end KiwiLean.R007.Gaussian
