@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.PinBorelBoxes",
+  "scope": "A measurable common observation event requires every rational cut nonpositive and both exported coordinates to lie in the prescribed closed interval.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinBorelBoxes.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "711a574e899c9f377f35f1d959aa7e6efed18358df5ee0997cff16042462726c",
+  "object_sha256": "d0bbfc3d446997904c59fa8dfc98b203bd72430356ac49aa0b3fe62a089bfdf3",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinBorelBoxes\t711a574e899c9f377f35f1d959aa7e6efed18358df5ee0997cff16042462726c\td0bbfc3d446997904c59fa8dfc98b203bd72430356ac49aa0b3fe62a089bfdf3\t2.221",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.measurable_boxTests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.PinReadouts",
+  "scope": "The signed stationary Markov readouts at the left and right cuts are almost surely the literal Gaussian state coordinates (position minus/plus velocity)/2.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinReadouts.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinGram": "6f8605b445cf388dbad12d290348c2227078b37e976642b57d62bf86810ca436"
+  },
+  "source_sha256": "6000afcfa6f56f2fd0f53dfbce8fe7ef08a5a632693e5c56738a9e0d28ea8c31",
+  "object_sha256": "27fbfb11ac9179f1e269dbcb98a7464d91202a5d3d583e837243aaa4fe13aab1",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinReadouts\t6000afcfa6f56f2fd0f53dfbce8fe7ef08a5a632693e5c56738a9e0d28ea8c31\t27fbfb11ac9179f1e269dbcb98a7464d91202a5d3d583e837243aaa4fe13aab1\t4.814",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.lpin_ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.rpin_ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

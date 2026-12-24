@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.PinEvents",
+  "scope": "For the actual finite monitored path, the joint true two-sided white survival/box probability equals the restricted stationary killed causal measure of its two signed endpoint readouts; no independent endpoint assumption.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinEvents.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinIdentification": "2515b15db0245612e72f5ec5be5445fd71db9b68da482ffcad00d272a62937f8",
+    "KiwiLean.R007.PinBoxes": "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf",
+    "KiwiLean.R007.PinReadouts": "27fbfb11ac9179f1e269dbcb98a7464d91202a5d3d583e837243aaa4fe13aab1",
+    "KiwiLean.R007.PinBorelBoxes": "d0bbfc3d446997904c59fa8dfc98b203bd72430356ac49aa0b3fe62a089bfdf3"
+  },
+  "source_sha256": "4cf0a0e9c324466646ae9a2186e5090cd2688c60b4766d2f272b72a7a325bf04",
+  "object_sha256": "948905e72b9610c1949ba142d8843c917c836854053da93d3486293abf4745e8",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinEvents\t4cf0a0e9c324466646ae9a2186e5090cd2688c60b4766d2f272b72a7a325bf04\t948905e72b9610c1949ba142d8843c917c836854053da93d3486293abf4745e8\t5.089",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.equal_rectangle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
