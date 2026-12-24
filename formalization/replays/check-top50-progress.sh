@@ -14,11 +14,15 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{ProjectionOrient,ProjectionGrid,ProjectionRSW})
       modules+=(KiwiLean.R404.{NolinLengthGuard,CriticalArmDecay,FiniteOSSS,ColumnExploration,SubcriticalSquares})
       modules+=(KiwiLean.R404.{Dec24GPSPivotalWindowCore,NolinLengthFromArms,NolinPrintedStrips})
+      modules+=(KiwiLean.R404.{Dec23ReferenceEvents,UpperProduct,NolinCriticalStrips,NolinMarkerScale})
+      modules+=(KiwiLean.R404.{NolinMarkerFromFour,NolinProfileInputs,CriticalProfileInputs,CriticalShortcutInputs})
       ;;
     R419|P26a)
       modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
       modules+=(KiwiLean.P26a.{ExtendPencil,ExtendDirections,GenericDirections,AlgebraicLemma,Koszul,RigidityMatrix})
       modules+=(KiwiLean.P26a.{RankTransfer,GenericRigidity,FaceIdeal,FaceReduction,FaceRigidity})
+      modules+=(KiwiLean.P26a.{ConeRigidity,GlueRigidity,VertexLinks,ModTwoHomology,SphereRigidity})
+      modules+=(KiwiLean.P26a.{EdgeCount,RigidityBound,FaceNumbers})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -34,6 +38,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{PhaseJacobian,ConvexPhase,StationaryChord,PhaseMonotonicity})
       modules+=(KiwiLean.R411.{PositiveFrequencies,ReciprocalPhase,ReciprocalTail,FractionalUniform})
       modules+=(KiwiLean.R411.{SpectralArgument,KernelPhase,SecondTest,SecondEndpoint,SecondTestTheorem})
+      modules+=(KiwiLean.R411.{RationalSine,RationalReference,RationalFractional,SecondCertificate,SmallRatios,SmallReference})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
