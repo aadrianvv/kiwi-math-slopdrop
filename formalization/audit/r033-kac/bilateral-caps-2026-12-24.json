@@ -1,0 +1,36 @@
+{
+  "base": "cba5f0d7d5d67b4328ba589e94dc7feb0508cc9e",
+  "scope": "For any centered iid unit-variance law, for all sufficiently large even degrees n, strict positivity of the original polynomial everywhere on BOTH |x−1|≤c/(n+1) and |x+1|≤c/(n+1) has probability at least an explicit c'>0, with universal constants. This uses independence of even and odd coefficient blocks, not independence of the two edges. Gaussian block gluing is also strict for arbitrary physical subsets via positivity of the odd-length geometric convolution. Missing: conditioned cap relative weights and limiting all-real-line prefactor.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.BilateralCaps",
+      "sha256": "7d175bc5418cb9f76f4a799ac512d80181f9c1be5a89d1090a5dce8eb31494f1",
+      "strict_native_exit": 0,
+      "olean_sha256": "ca1916e88b8391022d3d6f8435f7a5c82ef7dbaa594515892c2f7e4548f43051",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ParityEdgeCLT": "30876181459d892845058b323db86bf3e4ba820605a59165202a47078815801d"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_positive_both_caps' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianGlobalGluing",
+      "sha256": "8d7f0a2ed624dd909cfefbc8fa7f23d751a7921626f9cd01f9d0fc44bd4d87fa",
+      "strict_native_exit": 0,
+      "olean_sha256": "53614c4c7700e5dd195d43bdde7535e6f667840a68539b2911263012da887010",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.GaussianReadout": "0dd0561d302ebc15a1e534eb71b72fd41e4727658737cd9f05323976c421629a",
+        "KiwiLean.R033.DegreeDrop": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c",
+        "KiwiLean.P4b.BarrierLimit": "5c077e2a54ad7ab6e1904411fa34cc67e26b10db5150cb328cc051d6e4a03eca"
+      },
+      "axioms_output": "'KiwiLean.R033.physical_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.gaussian_kac_global_from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
