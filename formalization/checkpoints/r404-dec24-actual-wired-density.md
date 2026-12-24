@@ -1,0 +1,5 @@
+### Actual first-moment and site-level pieces of the occupation argument
+
+The conditional law is not a freely chosen density: `actual_wired_particle_density` computes the limit of the original microscopic wired-site probability in a moving lattice disk from the uniform one-arm prefactor (#16), including off-centre sites. `canonicalProbe` constructs the comparison object using the actual digital disk and elementary spacing. `mesh_profile_riemann` exactly identifies normalized finite sums with integrals of the floor-cell step densities and performs dominated convergence when domination and pointwise convergence are supplied. These are not a proof of a separate joint near-critical area law.
+
+Lean 4.35.0; Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; warnings and `sorry`s are errors. The adjacent manifest records exact source and olean hashes **and** matching direct dependency receipts for all 229 local modules; SHA-256 `00bcdcaf21813bfbaead7b225fcdf8addf69c05002716cbc80ef3936127db439`. No claim of completion of the full ranked entry.
