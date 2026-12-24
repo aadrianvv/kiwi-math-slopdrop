@@ -11,6 +11,11 @@ The theorem `KiwiLean.R411.karlin_through_n_minus_four` proves that the supremum
 the greatest of the pointwise suprema on [−1, 1] and that the value at
 −1 is the same. In particular every k from 1 to 252 is covered for n = 256.
 
+[KarlinPenultimate](KiwiLean/R411/KarlinPenultimate.lean) proves both endpoint
+identities for k = n−1, n ≥ 256 and every nonnegative cap. It uses a
+[two-knot spline](KiwiLean/R411/TerminalSpline.lean) and a separate
+[interior bound](KiwiLean/R411/TerminalInterior.lean).
+
 ## Statement audit
 
 [JetClass](KiwiLean/R411/IntervalDilation.lean) uses real representatives
@@ -40,8 +45,8 @@ with a supporting functional. [SaturatedPieces](KiwiLean/R411/SaturatedPieces.le
 and [KarlinHigh](KiwiLean/R411/KarlinHigh.lean) establish the required
 alternation and finish the comparison.
 
-This is partial coverage. For n ≥ 256 the three missing orders are
-n−3, n−2 and n−1. For n < 256 only the second range above is covered
+This is partial coverage. For n ≥ 256 the two missing orders are
+n−3 and n−2. For n < 256 only the second range above is covered
 by this theorem. The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -52,11 +57,12 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinEdges
+lake build KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinEdges.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinEdges
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinPenultimate.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinEdges KiwiLean.R411.KarlinPenultimate
 ```
 
-The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.
+Both theorems report only `propext`, `Classical.choice` and `Quot.sound`.
 The [progress replay](replays/check-top50-progress.sh) accepts `R411` for
 a wider check of the Karlin development.

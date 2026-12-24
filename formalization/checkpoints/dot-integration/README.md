@@ -134,11 +134,15 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 ### First and second derivatives
 
-* **41.** [KarlinEdges](../../KiwiLean/R411/KarlinEdges.lean) covers 1 ≤ k ≤ n−4 for every n ≥ 256 and every nonnegative cap. The three highest orders and part of the finite range remain open.
+* **41.** [KarlinEdges](../../KiwiLean/R411/KarlinEdges.lean) covers 1 ≤ k ≤ n−4 for every n ≥ 256 and every nonnegative cap.
 
 ### Balanced four-arm estimates at all scales
 
 * **7.** [FourShells](../../KiwiLean/R404/FourShells.lean) deduces the uniform balanced four-arm estimate K(s/t)^(5/4) from the sharp one-site law. The [joint theorem](../../optional/r404-absolute-arm/README.md) now uses only the six-arm test in addition to the one-site law and a spatial limit input. [SixToFive](../../KiwiLean/R404/SixToFive.lean) separately reduces a weaker six-arm estimate with exponent above two to a five-arm area bound.
+
+### Penultimate derivative
+
+* **41.** [KarlinPenultimate](../../KiwiLean/R411/KarlinPenultimate.lean) proves both endpoint identities at k = n−1 for all n ≥ 256 and every nonnegative cap.
 
 ## Initial snapshot replay
 
