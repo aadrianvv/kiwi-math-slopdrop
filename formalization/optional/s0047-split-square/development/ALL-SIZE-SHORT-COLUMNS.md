@@ -1,0 +1,5 @@
+## Actual large witness: a signed all-size target family
+
+For every integer n≥65, `Shape.ArmPacket.large_short_columns_both` gives *both genuine multiplicities* for `largeTableau n` and every literal target whose fifth row has at least two cells and whose short-column stock passes `Room (armRadius n)`. No cyclic-level, character, finite certification, or semigroup premise is assumed. The proof constructs two real disjoint short-arm witnesses from the target and invokes the fully verified regular staircase. This is not a bound on the number of short columns in an arbitrary target, and not the full ranked problem.
+
+`ShortTail.all_index_masked_dense_of` further packages the four reserved-colour packing, its one jointly chosen short Specht shape, both projected bottom signs, and exact dense residue on the same target under its stated parameter and cyclic-level hypotheses; its finite signed arm seeds and regular triangular levels are supplied elsewhere on this branch. Strict replay and dependency-bound receipt: **772/772**, SHA-256 `d69a6728679611654b50722fd8f64376901f949edc10a0f4d0f05fdf2ae92461`.
