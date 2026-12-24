@@ -1,0 +1,77 @@
+{
+  "base": "136e1aa3ae9e429089ece046896c98f176341219",
+  "scope": "Verifies the two physical signed integral inequalities on an original full iid block; exact original finite polynomial splitting; all moment orders of true Brownian weights; and moving-update invariance of weak limits. No finite-polynomial equivalent or full-row certificate.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.SignedPhysicalPrice",
+      "sha256": "d6fe59e3cfbfc743512f5f95073d482aa92c0dbce3b41b4d87b0a13f23bfdcac",
+      "strict_native_exit": 0,
+      "olean_sha256": "3ca9aa53e1760f556eb7db38c75e02c16e36efb78aac77e1d67456c6a4c32694",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SignMeshPrice": "0dee1e9edfc6202ce131dbad4d68680d387fad19ce929ac477c3e2e48881202f",
+        "KiwiLean.R033.PhysicalParityLaw": "16aab69913dd335f549cd54526ea6a30f6da62308cdaec5c4f501c576aa4ffc1"
+      },
+      "axioms_output": "'KiwiLean.R033.true_two_sign_transforms' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SparseWeightInput",
+      "sha256": "7662163f8529198a8c7417dcd31219af029c1d335b2f459798a21c51f22fe45e",
+      "strict_native_exit": 0,
+      "olean_sha256": "12594c888805fa61bc73eab3d2761c5db2cde6095057442409f51570e344007f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.HeightWeightInput": "8d63808819cbad971337575d3e54ad4a83b7be7b7aa505165498cf6b9536ee62"
+      },
+      "axioms_output": "'KiwiLean.R033.SparseWeightInput' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.AllHeightMoments",
+      "sha256": "883f3bb926ca1047384ea6414e8bf311ab0d6c88508b74f51c80512653c0d44b",
+      "strict_native_exit": 0,
+      "olean_sha256": "d843b565a96f7d8b980badd58eda4aed58310f7f285242c26b410dced303af9e",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.HeightPolynomial": "8a6904455ccf83d6ec78ff9d5f94b25e6ec4db896b01558ad83775cf6a43f988"
+      },
+      "axioms_output": "'KiwiLean.R033.all_physical_height_moments' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SparseWeightReady",
+      "sha256": "62256545fe640ce36a1d106f94b4b5888eb29a017950e6885a763cb0249d0185",
+      "strict_native_exit": 0,
+      "olean_sha256": "6a15cbb68580ef10d8f027be7926eb5e7f4e9108e2db03583a6c44ee044b93c4",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SparseWeightInput": "12594c888805fa61bc73eab3d2761c5db2cde6095057442409f51570e344007f",
+        "KiwiLean.R033.AllHeightMoments": "d843b565a96f7d8b980badd58eda4aed58310f7f285242c26b410dced303af9e"
+      },
+      "axioms_output": "'KiwiLean.R033.sparse_weight_ready' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MovingPrefixInvariant",
+      "sha256": "3c75e842a8d5c72b109c4f91f602db72f0e20745196cdf061f64477f729ecbc7",
+      "strict_native_exit": 0,
+      "olean_sha256": "cea4e7ce3117e7924fc48a64cff2acfb1251a587bfb3e6eca1341763ddceb10d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.MovingDecisions": "dfa5bb46c4b6f242de02d58e311f1fd8f99dcb830975942389e29ee743f33898",
+        "KiwiLean.R033.PrefixResampling": "12cb38f1fb5727f96bd24c6b21dd8e3ba9907f5ddc1ba9a62f60183592b187bb"
+      },
+      "axioms_output": "'KiwiLean.R033.moving_prefix_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ThreePieceRead",
+      "sha256": "89acfb030d27ba40ed392d5fedd5f48b0b403235d472548a920f94afd3efb7dd",
+      "strict_native_exit": 0,
+      "olean_sha256": "cf115f2a05aa521da949d9f36874001f3748b6e3b73b8015593dba310d2c1788",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ShiftedKacRead": "77edc3d866be0339f4aae2ed324f58780cbbdb60f7fdebcd308dcee0e136aed8"
+      },
+      "axioms_output": "'KiwiLean.R033.three_piece_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.three_piece_Kac' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
