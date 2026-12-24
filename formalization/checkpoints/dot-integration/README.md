@@ -194,6 +194,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **41.** [KarlinBackward](../../KiwiLean/R411/KarlinBackward.lean) covers every 1 ≤ k ≤ n−26 for n ≥ 100 and every nonnegative cap. Combined with all orders for n ≥ 256, this leaves 8,751 pairs below n = 256 outside the all-cap results.
 * **48.** [GapTree](../../KiwiLean/P25b/GapTree.lean) proves well-quasi-ordering for ordered binary trees with bounded priorities and well-quasi-ordered labels. The application to labelled ages is open.
 
+### Short complementary orders and the initial split
+
+* **41.** [KarlinShort](../../KiwiLean/R411/KarlinShort.lean) adds 3,276 pairs below n = 256 for every cap. This leaves 5,475 pairs in that range. The last four orders for n ≥ 100 and n < 256 account for 624 of those.
+* **48.** [ForwardSplit](../../KiwiLean/P25b/ForwardSplit.lean) proves the online forward Ramseyan split by cutting paths according to principal left ideal sizes. [ForwardTree](../../KiwiLean/P25b/ForwardTree.lean) lifts it to finite trees with all tuple lengths simultaneously. Its height still depends on the tree. [Placement](../../KiwiLean/P25b/Placement.lean) proves the placement dichotomy under the five-row and local map hypotheses. The surgery and decoding in the ranked result remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

@@ -72,9 +72,13 @@ this range.
 by measuring the distance n−k from the last order. It extends the range
 through n−26 for n ≥ 100.
 
-For 2 ≤ n < 256 the combined results cover 23,634 of 32,385 pairs
+[KarlinShort](KiwiLean/R411/KarlinShort.lean) extends this through n−5 for
+n ≥ 100, for every cap. The central interval and near-endpoint bounds
+also give k = n−4 when the cap is at least the Chebyshev threshold.
+
+For 2 ≤ n < 256 the combined results cover 26,910 of 32,385 pairs
 (n,k) for every nonnegative cap. The remaining cases for these theorems
-are 2 ≤ n < 100 and the last 25 derivative orders for 100 ≤ n < 256.
+are 2 ≤ n < 100 and the last four derivative orders for 100 ≤ n < 256.
 The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
@@ -85,10 +89,11 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinBackward
+lake build KiwiLean.R411.KarlinShort
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinAllOrders.lean
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinBackward.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders KiwiLean.R411.KarlinBackward
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinShort.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders KiwiLean.R411.KarlinBackward KiwiLean.R411.KarlinShort
 ```
 
 The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.

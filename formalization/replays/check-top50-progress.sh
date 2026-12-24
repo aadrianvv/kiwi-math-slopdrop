@@ -105,6 +105,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{NarrowGaps,NarrowCentral,NarrowSlope,KarlinNarrow,QuarterNear,QuarterDecay,QuarterCollar,KarlinFirstQuarter})
       modules+=(KiwiLean.R411.{HalfReference,HalfRatios,HalfFractional,HalfComparisons,KarlinHalf})
       modules+=(KiwiLean.R411.{BackwardReference,BackwardCollar,BackwardComparisons,KarlinBackward})
+      modules+=(KiwiLean.R411.{ShortChecks,ShortGeometry,ShortNear,ShortParameters,ShortReference,ShortCentral,KarlinShort})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -155,6 +156,8 @@ for result in "$@"; do
       ;;
     R408|P25b)
       modules+=(KiwiLean.P25b.{MinimalBad,GapTree})
+      modules+=(KiwiLean.P25b.{ForwardCuts,ForwardSplit,ForwardTests,ForwardTree})
+      modules+=(KiwiLean.P25b.{FiveRows,LocalMaps,SeparateRows,Placement})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
