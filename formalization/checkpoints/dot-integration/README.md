@@ -358,6 +358,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **12.** [LowerTransfer](../../KiwiLean/R007/LowerTransfer.lean) gives a lower bound with a positive margin on the central cuts for unconditioned geometric arrays. [BallotEnergy](../../KiwiLean/R007/BallotEnergy.lean) bounds the probability of satisfying the weighted ballot inequalities from an initial buffer. Conditioning on the exact area is still necessary.
 * **34 · R420.** [Exchange](../../KiwiLean/R420/Exchange.lean) and [Prolong](../../KiwiLean/R420/Prolong.lean) address the algebraic steps in degree-one detection. [Transfer](../../KiwiLean/R420/Transfer.lean) carries detection to real coordinates by taking coefficients in a basis of the field extension. [Bidegree](../../KiwiLean/R420/Bidegree.lean) proves the vanishing argument in the natural-coordinate proof by comparing a single polynomial coefficient.
 
+### Generic reconstruction, simultaneous marks and geometric cut bounds
+
+* **34 · R420.** [Generic](../../KiwiLean/R420/Generic.lean) proves both derivative generation and labeled affine reconstruction under exactly the generic homology-sphere hypotheses. [Scope and replay](../../P26b-SCOPE.md) distinguishes this theorem from the open natural-coordinate case.
+* **7.** [MixAnnularScale](../../KiwiLean/R404/MixAnnularScale.lean) transfers the conditional laws at a bounded number of separated marked sites to laws conditioned on annuli. It retains the mark bits and remote observations.
+* **12.** [FullCuts](../../KiwiLean/R007/FullCuts.lean) combines the central event with two weighted ballot estimates to cover the full range of geometric cuts.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
