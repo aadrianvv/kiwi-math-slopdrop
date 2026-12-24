@@ -39,7 +39,8 @@ theorem true_gaussian_weight_price (d p:ℕ) (w:ℕ→ℝ) {a:ℝ}(a0:0≤a)(W:�
   have S:(V:ℝ)≤(d:ℝ)*a^2:=by
     have E:=sum_le_sum (s:=range d) (fun i hi=>sq_le_sq.mpr ((W i hi).trans_eq (abs_of_nonneg a0).symm))
     change (↑(∑i∈range d,squarePrice w i):ℝ)≤_
-    rw [NNReal.coe_sum];simpa only [sum_const,nsmul_eq_mul,card_range] using E
+    have sqval (i:ℕ):((squarePrice w i:NNReal):ℝ)=w i^2:=rfl
+    rw [NNReal.coe_sum];simp_rw [sqval];simpa only [sum_const,nsmul_eq_mul,card_range] using E
   have B:sqrt (V:ℝ)≤a*sqrt (d:ℝ):=by
     apply Real.sqrt_le_iff.mpr ⟨mul_nonneg a0 (Real.sqrt_nonneg _),?_⟩
     rw [mul_pow,Real.sq_sqrt (Nat.cast_nonneg d),mul_comm];exact S

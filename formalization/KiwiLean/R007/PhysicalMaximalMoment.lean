@@ -12,6 +12,7 @@ namespace KiwiLean.R007.BlockFourier
 open ProbabilityTheory MeasureTheory Filter Finset Real KiwiLean.R007.Moments KiwiLean.R033
 open scoped ENNReal MeasureTheory ProbabilityTheory
 
+set_option maxHeartbeats 400000 in
 theorem simultaneous_prefix_price {m l:ℕ}(hm:0<m)(hl:0<l)
     (h:ℕ→ℝ) (hp:∀j,0<h j)(cap:∀i:Fin (m*l),h i.val≤1)
     (Q:Measure (Fin m→CellRow l))[IsProbabilityMeasure Q]
@@ -30,21 +31,24 @@ theorem simultaneous_prefix_price {m l:ℕ}(hm:0<m)(hl:0<l)
           (m:ℝ)*((l:ℝ)+1)*(residualConst p*(sqrt (l:ℝ))^p)):=by
   intro M
   let D:=fun (g:Fin m) (z:Fin m→CellRow l)=>rowResidual h hp g.val (z g)
-  let W:=fun (g:Fin m) (t:Fin (l+1)) (z:Fin m→CellRow l)=>coupledPrefix h hp g t.val (by omega) (z g)
+  let W:Fin m→Fin (l+1)→(Fin m→CellRow l)→ℝ:=fun (g:Fin m) (t:Fin (l+1)) (z:Fin m→CellRow l)=>coupledPrefix h hp g t.val (by omega) (z g)
   let S:=fun (g:Fin m) (z:Fin m→CellRow l)=>∑j:Fin g.val,D (j.castLE g.isLt.le) z
   let U:=((K^47)^p*exp (2^p*A*(V+B)))
   let Vloc:=residualConst p*(sqrt (l:ℝ))^p
   have Krow(g:Fin m)(i:ℕ)(hi:i∈range l):h (rowOffset l g i)≤1:=cap (finProdFinEquiv (g,⟨i,mem_range.mp hi⟩))
-  have centerD (g:Fin m): (∫z,D g z ∂Q)=0:=(true_row_centered h hp g l (fun z=>z g) (raw g).1 (raw g).2).2
+  have centerD (g:Fin m): (∫z,D g z ∂Q)=0:=(true_row_centered (Ω:=Fin m→CellRow l) (Q:=Q) h hp g.val l (fun (z:Fin m→CellRow l)=>z g) (raw g).1 (raw g).2).2
   have IW (g:Fin m)(u:Fin (l+1)): Integrable (fun z=>|W g u z|^p) Q ∧ (∫z,|W g u z|^p ∂Q)≤Vloc:=
-    true_row_prefix_price h hp g l p (Krow g) (by omega) ev _ (raw g).1 (raw g).2 u.val (by omega)
-  have DI(g:Fin m):Integrable (fun z=>|D g z|^p) Q:=(IW g ⟨l,Nat.lt_succ_self _⟩).1
-  have DH(g:Fin m):(∫z,|D g z|^p ∂Q)≤B*K^(24*p):=
-    le_trans (b:=Vloc) (IW g ⟨l,Nat.lt_succ_self _⟩).2 high
+    true_row_prefix_price (Ω:=Fin m→CellRow l) (Q:=Q) h hp g.val l p (Krow g) (by omega) ev (fun (z:Fin m→CellRow l)=>z g) (raw g).1 (raw g).2 u.val (by omega)
+  have full(g:Fin m):W g ⟨l,Nat.lt_succ_self _⟩=D g:=by rfl
+  have terminal(g:Fin m):Integrable (fun z=>|D g z|^p) Q ∧ (∫z,|D g z|^p ∂Q)≤Vloc:=by
+    have H:=IW g ⟨l,Nat.lt_succ_self _⟩
+    rw [full g] at H;exact H
+  have DI(g:Fin m):Integrable (fun z=>|D g z|^p) Q:=(terminal g).1
+  have DH(g:Fin m):(∫z,|D g z|^p ∂Q)≤B*K^(24*p):=(terminal g).2.trans high
   have ID:iIndepFun D Q:=ind.comp (fun g z=>rowResidual h hp g.val z) (fun g=>rowResidual_meas h hp g.val)
   have md(g:Fin m):Measurable (D g):=(rowResidual_meas h hp g.val).comp (measurable_pi_apply g)
   have IS(g:Fin m):Integrable (fun z=>|S g z|^p) Q ∧ (∫z,|S g z|^p ∂Q)≤U:=
-    realised_boundary_price D md ID p four ev K A V B K1 V0 B0 centerD DI bound var DH g.val g.isLt.le
+    realised_boundary_price (Ω:=Fin m→CellRow l) (P:=Q) D md ID p four ev K A V B K1 V0 B0 centerD DI bound var DH g.val g.isLt.le
   have MF:Measurable M:=(runAbs_meas _).comp (Measurable.of_eval (physical_path_meas h hp))
   have witness(z:Fin m→CellRow l):∃g:Fin m,∃t:Fin (l+1),M z=|S g z+W g t z|:=extremal_prefix_split hm hl h hp z
   exact two_level_envelope Q m l p U Vloc M MF (fun z=>runAbs_nonneg _ _) S W witness IS IW

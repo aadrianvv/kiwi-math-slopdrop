@@ -34,10 +34,10 @@ theorem true_clock_limit (M:ℕ→ℝ) (P:∀n,0<M n) (large:Tendsto M atTop atT
     apply squeeze_zero (fun n=>?_ ) (fun n=>?_ ) (tendsto_const_nhds.div_atTop large : Tendsto (fun n=>(1:ℝ)/M n) atTop (𝓝 0))
     · have h:=(physical_clock_error (P n) (d n)).1
       apply sub_nonneg.mpr
-      exact (div_le_iff₀ (P n)).mpr (by dsimp only [V];linarith only [h, mul_comm (M n) (clock _)])
+      exact (div_le_iff₀ (P n)).mpr (by dsimp only [V];rw [mul_comm];exact sub_nonneg.mp h)
     · have h:=(physical_clock_error (P n) (d n)).2
       apply (le_div_iff₀ (P n)).mpr
-      calc _=M n*clock ((d n:ℝ)/M n)-V n:=by dsimp only [g];field_simp [(P n).ne'];ring
+      calc _=M n*clock ((d n:ℝ)/M n)-V n:=by dsimp only [g];field_simp [(P n).ne']
            _≤1:=h
   have C: Tendsto (fun n=>clock ((d n:ℝ)/M n)) atTop (𝓝 (clock b)):=(clock_continuousAt bp).tendsto.comp scale
   have T:=C.sub H;rw [sub_zero] at T

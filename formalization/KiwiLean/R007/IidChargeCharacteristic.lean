@@ -11,10 +11,11 @@ open KiwiLean.R404 (latticePhase norm_latticePhase)
 
 def doubleChargeLaw (μ:Measure ℕ):Measure ℕ:=(μ.prod μ).map (fun q:ℕ×ℕ=>q.1+q.2)
 instance (μ:Measure ℕ)[IsProbabilityMeasure μ]:IsProbabilityMeasure (doubleChargeLaw μ):=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  by unfold doubleChargeLaw;infer_instance
 theorem char_double (μ:Measure ℕ)[IsProbabilityMeasure μ] (θ:ℝ):
     (∫k,latticePhase θ k ∂doubleChargeLaw μ)=(∫k,latticePhase θ k ∂μ)^2:=by
-  rw [doubleChargeLaw,integral_map (measurable_fst.add measurable_snd).aemeasurable (measurable_of_countable _).aestronglyMeasurable]
+  have m:Measurable (fun q:ℕ×ℕ=>q.1+q.2):=by fun_prop
+  rw [doubleChargeLaw,integral_map m.aemeasurable (measurable_of_countable (latticePhase θ)).aestronglyMeasurable]
   have add (a b:ℕ):latticePhase θ (a+b)=latticePhase θ a*latticePhase θ b:=by
     unfold latticePhase;rw [←Complex.exp_add];push_cast;congr 1;ring
   simp_rw [add]
@@ -22,8 +23,8 @@ theorem char_double (μ:Measure ℕ)[IsProbabilityMeasure μ] (θ:ℝ):
 theorem double_atom_modulus (μ:Measure ℕ) [IsProbabilityMeasure μ] (n:ℕ)(θ:ℝ):
     ‖atomIntegrand (doubleChargeLaw μ) n θ‖ ≤ ‖atomIntegrand μ n θ‖:=by
   have B:‖∫k,latticePhase θ k ∂μ‖≤1:=(norm_integral_le_integral_norm _).trans (by simp)
-  simp only [atomIntegrand_norm,char_double,norm_pow,sq]
-  exact mul_le_of_le_one_left (norm_nonneg _) B
+  rw [atomIntegrand_norm,atomIntegrand_norm,char_double,sq,norm_mul]
+  exact mul_le_of_le_one_left (norm_nonneg (∫k,latticePhase θ k ∂μ)) B
 
 theorem double_atom_centered {d:ℕ} (b n:ℕ) (p:Fin d→unitInterval) (t s:ℝ):
     atomIntegrand (doubleChargeLaw (chargeLaw b p)) n (t/s)=

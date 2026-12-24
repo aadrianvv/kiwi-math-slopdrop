@@ -22,11 +22,11 @@ theorem observed_durfee_cuts {d:ℕ}(h:ℕ→ℝ)(hp:∀i,0<h i)(x:Fin d→ℕ)(
   actual_durfee_weighted_error k L n lp _ _ (fun t ht=>pref_le_runAbs _ (ht.trans hn))
 
 theorem marked_dyadic_path {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsProbabilityMeasure P]
-    (j:ℕ)(h:ℕ→ℝ)(hp:∀i,0<h i)(cap:∀i<fullLength j,h i≤1)
+    (j origin:ℕ)(h:ℕ→ℝ)(hp:∀i,0<h i)(cap:∀i<fullLength j,h i≤1)
     (J:Lp ℝ 2 (volume:Measure ℝ)→ₗᵢ[ℝ]Lp ℝ 2 P)
     (hJ:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P):
     let l:=chunkLength j;let m:=chunkCount j;let d:=m*l
-    let W:=fun w:Ω=>fun i:Fin d=>J (weightedCellLoad (fullLength j) i.val h) w
+    let W:=fun w:Ω=>fun i:Fin d=>J (weightedCellLoad origin i.val h) w
     ∃Q:Measure (Ω×(Fin m→CellRow l)), IsProbabilityMeasure Q ∧
        MeasurePreserving Prod.fst Q P ∧
        MeasurePreserving (fun z:Ω×(Fin m→CellRow l)=>originalPath z.2) Q
@@ -39,7 +39,7 @@ theorem marked_dyadic_path {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsProb
   let v:=fun i=>letterVariance (expSuccess (h i) (hp i)) (h i)
   obtain ⟨μ,pm,X,Y,price⟩:=dyadic_original_path j h hp cap
   let _:IsProbabilityMeasure μ:=pm
-  have WL:MeasurePreserving W P (normalCells v d):=physical_white_cells J hJ (fullLength j) d h hp
+  have WL:MeasurePreserving W P (normalCells v d):=physical_white_cells J hJ origin d h hp
   obtain ⟨Q,pQ,S,T,e⟩:=lift_equal_cell_vectors P μ W normalPath WL.measurable Y.measurable (WL.map_eq.trans Y.map_eq.symm)
   refine ⟨Q,pQ,S,X.comp T,?_⟩
   intro p large ev F
