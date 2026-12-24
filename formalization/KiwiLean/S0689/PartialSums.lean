@@ -98,6 +98,20 @@ theorem abs_partialSum_div_lt_of_cost_lt
     _ < (p n : ℝ) * (1 / 8) := mul_lt_mul_of_pos_left hMε hpn
     _ = 1 / 8 * (p n : ℝ) := by ring
 
+theorem tailNorm_le_weightedNorm (A : PositiveWeights) {k : ℕ → ℤ}
+    (hk : SummableWeighted A k) (n : ℕ) : tailNorm A k n ≤ weightedNorm A k := by
+  rw [tailNorm_eq_tsum_compl_range]
+  unfold weightedNorm
+  exact Summable.tsum_subtype_le (weightTerm A k) {x | x ∉ range n}
+    (fun i ↦ weightTerm_nonneg A k i) hk
+
+theorem tailNorm_le_representationCost (A : PositiveWeights) (c : ℕ →₀ ℤ) (n : ℕ) :
+    tailNorm A (fun i ↦ c i) n ≤ General.representationCost A.coeff c := by
+  calc
+    tailNorm A (fun i ↦ c i) n ≤ weightedNorm A (fun i ↦ c i) :=
+      tailNorm_le_weightedNorm A (ofFinsupp A c).property n
+    _ = General.representationCost A.coeff c := weightedNorm_ofFinsupp A c
+
 theorem one_add_le_of_strictMono_int {p : ℕ → ℤ} (hp0 : p 0 = 1)
     (hp : StrictMono p) (n : ℕ) : ((n + 1 : ℕ) : ℤ) ≤ p n := by
   induction n with
@@ -214,6 +228,22 @@ theorem exists_isGreedyCutoff
     (hk : SummableWeighted A k) {ε : ℝ} (hε : 0 < ε) :
     ∃ n : ℕ, IsGreedyCutoff p A k ε n := by
   exact (eventually_isGreedyCutoff hp0 hp hM hratio hk hε).exists
+
+theorem isGreedyCutoff_of_cost_lt
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ}
+    (hp : ∀ j, 0 < p j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (c : ℕ →₀ ℤ) {ε : ℝ}
+    (hcost : General.representationCost A.coeff c < ε) (hMε : M * ε < 1 / 8) (n : ℕ) :
+    IsGreedyCutoff p A (fun i ↦ c i) ε n := by
+  have hpn : 0 < (p n : ℝ) := by exact_mod_cast hp n
+  rw [IsGreedyCutoff]
+  constructor
+  · rw [cast_intPartialSum]
+    have h := (div_lt_iff₀ hpn).mp
+      (abs_partialSum_div_lt_of_cost_lt hp hM hratio c n hcost hMε)
+    nlinarith
+  · exact (tailNorm_le_representationCost A c n).trans_lt hcost
 
 end
 
