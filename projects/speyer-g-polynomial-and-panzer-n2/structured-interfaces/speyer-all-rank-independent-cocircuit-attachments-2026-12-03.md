@@ -2,6 +2,10 @@
 
 Checked proof, 3 December 2026.
 
+> **Verification campaign (2026-12):** SCOPE-CHANGED (group P2f): conditional on the mixed Chern comparison — [report](../../../review/reports/p2f.md)
+
+> **⚠ OPEN GAP (verification campaign):** this proof uses the [rank-two receiver bridge](rank-two-receiver-bridge.md), whose mixed Chern comparison $`B(U,V)\ge B(U-e,V-e)+B(U-e,V/e)`$ (and the two-witness common-hyperplane comparison built on it) is taken from [the rank-six folder](../rank-six/speyer-all-rank-penultimate-large-cocircuits-2026-12-03.md). That file itself lists open obligations (i)–(iii) for this step (star factorization of $`\mathcal Q_U`$, nonnegativity of the mixed degrees, and the pushforward of the right-threshold branch); the [rank-six verification update](../rank-six/rank-six-verification-update-2026-12-09.md) addresses them only "at draft level", and the rank-six group is not cleared. The theorem below is therefore conditional on that comparison. The campaign review checked the comparison numerically on all elementary strong quotients with at most seven elements before contraction (6,074 cases, no failure); this is evidence, not a proof. The reference to "condition (2) of the shared-receiver theorem" could not be resolved: [shared-receiver-accounting.md](shared-receiver-accounting.md) has no numbered conditions.
+
 **Theorem.** Let $`M`$ have rank $`r\ge6`$ and every cocircuit of original matroid rank at least $`r-2`$. Put $`a=r-3`$ and fix $`3\le i<r`$. A low cocircuit $`C`$ has rank $`a+1`$; its attachment is the flat $`\mathrm{cl}_M(C)-C`$. Assume:
 
 1. Every rank-$`a`$ attachment of a low cocircuit has at most $`a+i-3`$ elements.

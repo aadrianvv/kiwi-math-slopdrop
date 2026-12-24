@@ -2,13 +2,14 @@
 > **Field:** Discrete geometry and tilings · **Source Year:** 2011
 > **Target / Source:** [MathOverflow 73734](https://mathoverflow.net/q/73734)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** [Demoted before release: parent solved] Dec 5, 2026 Lean PR #174012 already proved the original M=9n O(n) claim on MO 73734. Retained only for the variable-M O(n + n^2/M) extension and 2n-1 construction.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** [Demoted before release: parent solved] The original M=9n O(n) claim on MO 73734 (centers not all collinear) has a complete Lean proof in public pull request #174012 of the lefttosolve2/open-math-agents repository (opened 2026-12-01 20:51 UTC, merged 2026-12-05 03:41 UTC; an independent Lean proof is in pull request #173222, opened 2026-12-01 19:40 UTC). Retained only for the variable-M O(n + n^2/M) extension and the 2n-1 construction; for centers with no three collinear the variable-M bound is a direct corollary of the Szemerédi–Trotter rich-point bound.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-47-1.md)
 
 ---
 
 # The common points of many pencils of lines
-**Exact answer to [Sukhada Fadnavis, MathOverflow 73734](https://mathoverflow.net/questions/73734/intersection-of-pencils-in-mathcalr2?r=31) (2011).** The common set of $`9n`$ pencils has $`O(n)`$ points. This holds for distinct centers merely not all collinear; no general-position hypothesis is needed. More generally, if $`M\ge3`$ distinct centers are not all collinear and each pencil has at most $`n`$ lines, then
+**Answer to [Sukhada Fadnavis, MathOverflow 73734](https://mathoverflow.net/questions/73734/intersection-of-pencils-in-mathcalr2?r=31) (2011).** The common set of $`9n`$ pencils has $`O(n)`$ points (this case is already proved in Lean in the pull requests credited above and in the last section). This holds for distinct centers merely not all collinear; no general-position hypothesis is needed. More generally, if $`M\ge3`$ distinct centers are not all collinear and each pencil has at most $`n`$ lines, then
 
 ```math
 |S|=O\left(n+\frac{n^2}{M}\right)
@@ -74,4 +75,6 @@ On the horizontal axis mark $`(i,0)`$ for $`1\le i\le n`$. Mark also $`(i/2,1/2)
 
 ## Prior and scope
 
-The standard incidence theorem and its rich-line consequence are prior. The thread contains a prior projective regular-polygon example for $`n`$ pencils and mentions a withdrawn incomplete attempt, but does not state a proof for noncollinear centers with arbitrary collinear subcollections. The [Left to Solve record](https://lefttosolve.com/p/mo-73734) explicitly formalizes the “not all collinear” case and was marked open when checked. Exact ID, author, line-pencil and weighted incidence searches across the internal archive, literature and indexed agent/GitHub/Lean sources found no matching answer. The rich-center versus weighted-incidence argument and the $`2n-1`$ construction are the contributions; no exact optimal constant is claimed.
+The standard incidence theorem and its rich-line consequence are prior. The thread contains a prior projective regular-polygon example for $`n`$ pencils and mentions a withdrawn incomplete attempt, but does not state a proof for noncollinear centers with arbitrary collinear subcollections.
+
+The original question ($`M=9n`$, centers not all collinear) is settled by complete Lean proofs on the [Left to Solve record](https://lefttosolve.com/p/mo-73734): pull request [#174012](https://github.com/lefttosolve2/open-math-agents/pull/174012) of the lefttosolve2/open-math-agents repository (opened 2026-12-01 20:51 UTC, merged 2026-12-05 03:41 UTC; bound $`|S|\le 4\cdot 10^7 n`$, via a rich-line estimate and a second-moment count of center pairs) and the unmerged pull request #173222 (opened 2026-12-01 19:40 UTC). Both are specific to $`9n`$ pencils. When no three centers are collinear, the variable-$`M`$ bound is a direct corollary of the Szemerédi–Trotter bound for points incident to at least $`M`$ of $`Mn`$ lines. For four non-collinear $`n`$-pencils the number of common points can be $`\Omega(n^{3/2})`$ (Alon–Ruzsa–Solymosi, [arXiv:1802.06405](https://arxiv.org/abs/1802.06405)); Roche-Newton and Warren ([arXiv:1805.09188](https://arxiv.org/abs/1805.09188)) prove $`O(n^{11/6})`$ in that case and give $`m`$ pencils in general position with $`\Omega_m(n^{3/2})`$ common points. New here: the bound $`O(n+n^2/M)`$ for any number $`M\ge 3`$ of pencils whose centers are only required not to be all collinear (the rich-center versus weighted-incidence split), and the $`2n-1`$ construction for arbitrarily many pencils, which uses collinear centers and so answers the asker's comment only under the "not all collinear" reading. No exact optimal constant is claimed.

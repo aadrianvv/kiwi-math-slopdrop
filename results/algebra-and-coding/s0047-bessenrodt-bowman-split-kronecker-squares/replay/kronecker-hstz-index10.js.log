@@ -1,0 +1,7 @@
+PASS M10 {
+  regimes: 52,
+  nodes: 5537081,
+  allocationPrunes: 989341,
+  bandPrunes: 1516192,
+  completeProfileChecks: 245808
+}

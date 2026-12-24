@@ -1,0 +1,34 @@
+# Quadratic-speed monotone decomposable graph classes with oscillating connectedness
+
+**Theorem.** For each integer \(r\ge2\) there is one graph class \(\mathcal A_r\) closed under taking arbitrary subgraphs and under disjoint unions, containing all \(r\)-partite graphs and no \(K_{r+2}\), whose labeled speed satisfies
+\[
+ \log_2 |(\mathcal A_r)_n|=\frac{r-1}{2r}n^2+O_r(n^{3/2}\log(n+2)).
+\]
+In each of the two models, uniform labeled graphs and uniform isomorphism types, the connectedness probabilities have liminf zero and limsup one. The zero subsequence even has probability \(2^{-\Omega(n\log n)}\). Thus the positive-entropy actual limit-one results for bridge-addable or substitution-closed hereditary classes do not extend to mere monotonicity and decomposability, at any positive proper Alekseev–Bollobás–Thomason entropy value.
+
+The connection to [Cameron, BCC15.8](https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=25) is the distinction between an actual limit and exclusion of strictly intermediate limits, not a result for a single forbidden induced graph. [Bell–Bender–Cameron–Richmond, EJC 7 (2000) R33, Theorem 1(a)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v7i1r33/pdf/#page=3) give limsup one at radius zero and show that every liminf, including zero, is realizable by suitable decomposable abstract component-count sequences. The point here is realizing this strongest oscillation in one subgraph-closed class of ordinary simple graphs at each indicated entropy, simultaneously for both sampling conventions. The result is not stated for a finite forbidden list or for Cameron's separate oligomorphic orbit-sequence conjectures. Related smoothness hypotheses for general hereditary families appear in [Yuditsky, *Typical Structure of Hereditary Graph Families. I. Apex-free Families*, §2.3](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rsa.21271#page=4), but our assertion is specifically about the reach of an actual connectedness limit. Targeted hereditary and monotone connectedness searches did not locate the above realization.
+
+## 1. Staircase definition and entropy
+
+Take a sequence of integer orders \(N_j=rm_j\) increasing to infinity, with \(N_0\ge4\), and define \(g(n)=4\) for \(n\le N_0\) and \(g(n)=N_{j-1}+1\) for \(N_{j-1}<n\le N_j\). Write \(g_j=N_{j-1}+1\). Choose \(m_j\) so large that \(m_j\ge32r\), \(N_j>N_{j-1}+1\), and
+\[
+ (17r)^{g_j+1}\le \tfrac12\sqrt{m_j}.
+\]
+The class \(\mathcal A_r\) consists of all graphs for which every connected component of order \(n\) admits an \(r\)-part partition, with \(r-1\) independent parts and with no cycle of length at most \(g(n)\) inside the remaining part. Parts may be empty; cross edges are arbitrary. This is decomposable by definition. It is also monotone: restrict the partition to each component of a subgraph, which has no greater order, and use that \(g\) is nondecreasing. All \(r\)-partite graphs qualify. The special part is triangle-free, so a clique contains at most two of its vertices and at most one vertex in each independent part; hence \(K_{r+2}\) never occurs.
+
+Set \(\gamma=(r-1)/(2r)\). Fixing a balanced \(r\)-partition of \([n]\) and choosing all cross edges proves the lower bound \(2^{\gamma n^2-O_r(1)}\). For the upper bound, encode the partition into connected components at cost \(O(n\log n)\), and an ordered \(r\)-partition for each component at cost \(O_r(n)\) overall. For a component of size \(s\) there are at most \(\gamma s^2\) cross pairs by Cauchy–Schwarz. In a special part of size \(m\), no \(C_4\) implies \(\sum_v\binom{\deg(v)}2\le\binom m2\); Cauchy–Schwarz then gives \(O(m^{3/2})\) edges. Thus its edge description costs \(O(m^{3/2}\log(m+2))\). Summing over the parts and components gives the asserted upper entropy bound, using \(\sum s^2\le n^2\) and \(\sum m^{3/2}\le n^{3/2}\).
+
+## 2. Connectedness tends to zero immediately after each jump
+
+At order \(N=N_j=rm\), first count labeled connected graphs by fixing a balanced \(r\)-partition into \(m=m_j\) vertices per part. On the special part start with a uniform graph on \(m\) vertices with exactly \(M=8rm\) edges. For any fixed length \(\ell\), an individual \(\ell\)-cycle is present with probability at most \((M/\binom m2)^\ell\), and \(M/\binom m2\le17r/m\). Summing over cycles of length up to \(g_j\) gives mean at most \((17r)^{g_j+1}\). At least half the graphs therefore have at most \(\sqrt m\) such cycles. Delete one edge for each such cycle, which creates no new cycles; from a given resulting graph there are at most \(\sum_{q\le\sqrt m}\binom{\binom m2}{q}=2^{O(\sqrt m\log m)}\) possible preimages. Since \(\log_2\binom{\binom m2}{8rm}=8rm\log_2m+O_r(m)\), the allowable special parts number at least \(2^{8rm\log_2m-O_r(m)}\).
+
+Force at most \(N\) cross edges to make the full graph connected: choose anchors in two different parts, connect the first anchor to every vertex outside its part, and the second to every vertex of the first part. All other cross pairs are freely chosen. The number of labeled connected graphs of this stage is at least \(2^{\gamma N^2+8N\log_2N-O_r(N)}\). Each gives a distinct labeled type at order \(n=N+1\) by adding an isolated final label; their isomorphism classes also inject by adding an isolate, since the nontrivial connected component recovers the source. Dividing by at most \(N!\) for stage isomorphism types, the **unlabelled** denominator at order \(n\) is already at least
+\[
+  2^{\gamma n^2+7n\log_2n-O_r(n)}.
+\]
+
+On the other hand, at \(n=N_j+1\) a *connected* member must use \(g(n)=n\), so its special part must be a forest. There are at most \(r^n\) ordered part assignments, at most \(n^n\) labeled forests on a specified subset (encode the parent of each vertex toward the least label in its tree, fixing roots), and at most \(2^{\gamma n^2}\) cross-edge choices. This bounds even the labeled numerator by \(2^{\gamma n^2+n\log_2n+O_r(n)}\). The isomorphism-type numerator is no larger, and the labeled denominator is no smaller than the isomorphism-type denominator. Hence both connectedness probabilities tend to zero on this subsequence, with the claimed bound.
+
+## 3. Limsup one
+
+The labeled exponential series and the unlabelled ordinary series for the whole class each have radius zero: the entropy lower bound persists after dividing the labeled counts by \(n!\), and the number of unlabelled graphs is at least the labeled count divided by \(n!\). The corresponding series of connected members has radius zero as well, by the set and multiset formulas for a decomposable class (a positive radius for the connected series implies a positive radius for the total series). Apply the zero-radius case of Bell–Bender–Cameron–Richmond, Theorem 1(a), under each sampling convention.

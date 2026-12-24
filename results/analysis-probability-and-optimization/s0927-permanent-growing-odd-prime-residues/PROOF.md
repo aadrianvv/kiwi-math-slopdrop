@@ -1,0 +1,48 @@
+# Uniform permanent residues for growing primes below the square-root scale
+
+Research draft, 18 December 2026. Proposed proof, not externally refereed.
+
+**Theorem.** Fix \(\eta<1\). Let \(p=p_n\) be any sequence of odd primes with \(p=o(\sqrt n)\), and let \(A_n\) be an \(n\times n\) matrix of arbitrary independent \(\mathbb F_p\)-valued entries, each of which has every atom of probability at most \(\eta\). Then the permanent tends to uniform in total variation on \(\mathbb F_p\), uniformly over the entry laws. If \(p\to\infty\), the same holds for residues modulo the **integer** prime power \(q=p^k=o(\sqrt n)\), with arbitrary \(k=k_n\ge1\), provided the atom bound is on each entry's residue modulo \(p\). This is not an assertion about nonuniform laws over extension fields.
+
+This is a growing-modulus companion to the [fixed-odd-prime W10.3 theorem](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/main/results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md), not another solution of the fixed-modulus Barbados question. [Sun–Yang–Zeng, arXiv:2608.06391v2](https://arxiv.org/abs/2608.06391) allow arbitrary growing field orders for *whole-field-uniform* input, while [Hunter–Kwan–Sauermann, arXiv:2603.15856, Theorem 1.4](https://arxiv.org/pdf/2603.15856#page=3) treat arbitrary i.i.d. laws over each fixed prime with a fixed-prime limit bound. [Vinh (2012)](https://doi.org/10.1137/110835050) treats restricted sets including sufficiently long intervals, not two-point input in this range. Our minor propagation is the complement-disjoint construction of [Tao–Vu (2009), §6](https://arxiv.org/pdf/0804.2362#page=9), here using nonvanishing over \(\mathbb F_p\) instead of magnitude over \(\mathbb R\). The key modulus-dependent input is the Fourier bound below; its final sum incurs no factor \(p\). A targeted search did not locate a preceding uniform theorem for the stated growing-prime range with atom-capped input.
+
+## 1. Two elementary linear-form estimates
+
+Represent any variable \(X\) as the result of choosing with an independent fair coin between two independent candidates with the law of \(X\). The result has the original law. If the largest atom modulo \(p\) is at most \(\eta\), the candidates differ modulo \(p\) with probability at least \(1-\eta\). Use independent representations for all variables. For a linear form with \(s\) nonzero coefficients over \(\mathbb F_p\), the number \(a\) of such active candidate pairs among its \(s\) inputs is at least \((1-\eta)s/2\) except with probability \(e^{-c_\eta s}\). Conditional on all candidates, the active terms are independent two-point uniform summands with nonzero steps, and all other terms are deterministic.
+
+For each nonzero character indexed by \(h\pmod p\), its conditional Fourier modulus is \(\prod_{i=1}^a |\cos(\pi h d_i/p)|\) for nonzero steps \(d_i\pmod p\). Hölder's inequality over the nonzero characters gives
+\[
+ \sum_{h=1}^{p-1}\prod_{i=1}^a |\cos(\pi h d_i/p)|
+ \le \sum_{h=1}^{p-1}|\cos(\pi h/p)|^a
+ \le 2\sum_{j\ge1}e^{-c a j^2/p^2}.                                \tag{1}
+\]
+The first inequality uses permutation of nonzero residues by each \(d_i\); the second uses the distance to the nearest multiple of \(p\). It follows by Fourier inversion (divide this sum by \(p\)) and the candidate tail bound that the linear form has largest atom at most \(1/p+C_\eta/\sqrt{s}\). For total variation the Fourier bound is half the sum in (1), so the form tends to uniform whenever \(s/p^2\to\infty\), with no additional logarithmic requirement. Any deterministic shift or conditioning on the other independent summands is harmless. The same total variation estimate holds modulo an integer prime power \(q\) for \(s\) **unit** coefficients, because the active steps then are units modulo \(q\) and also permute the \(q-1\) nonzero residues. Condition on the inactive coins (which need not be deterministic modulo \(q\)) or simply bound their Fourier factors by one. Then replace \(p\) by \(q\) in (1).
+
+## 2. Many nonzero cofactors
+
+Write \(A_j\subset[n]\) for a column set of size \(j\), and call it good if the permanent on the first \(j\) rows and those columns is nonzero in \(\mathbb F_p\). The empty set is good. Suppose a good \(A_j\) has been selected using only the first \(j\) rows. For each new column \(i\notin A_j\), the extended permanent on \(A_j\cup\{i\}\) has the new-row entry in column \(i\) with the same nonzero coefficient \(\operatorname{per}(A_j)\); all other terms in the new-row expansion depend only on the new entries in \(A_j\). Conditional on those entries, the good-extension indicators for all \(i\) are therefore independent, each having success probability at least \(1-\eta\). In particular, failure of every extension in any specified set of \(r\) candidate columns has conditional probability at most \(\eta^r\).
+
+Take an integer \(L\to\infty\) with \(L=o(\log n)\). For any prescribed block \(B\subset[n]\) of size \(2L\), grow good sets greedily, preferring columns outside \(B\) whenever possible, until reaching size \(n-L\). By a union bound over sizes, the probability of ever failing to find any good extension is at most \(\sum_{j=0}^{n-L-1}\eta^{n-j}=O_\eta(\eta^L)\). Let \(H=\lfloor(1-\eta)L/4\rfloor\). Before the first failure to choose outside \(B\), the number \(r\) of remaining outside columns decreases by one at every step. Thus a first such failure while \(r>H\) has probability at most \(\sum_{r>H}\eta^r\). On its complement, at \(r=H\) there are \(L+H\) steps left. Whenever \(r>0\) and the current set is good, the chance to decrease \(r\) is at least \(1-\eta\), so the chance of not filling the remaining \(H\) outside columns during the next \(L\) steps, without losing goodness, is \(e^{-c_\eta L}\) by conditional Bernoulli domination. Formally declare a decrease trial successful after either filling the outside columns or losing goodness, then each trial still has conditional success probability at least \(1-\eta\); loss of goodness has already been bounded. Therefore with probability \(1-O_\eta(e^{-c_\eta L})\) a good set at size \(n-L\) has its complement contained in \(B\). Apply this to \(\lfloor n/(2L)\rfloor\) disjoint prescribed blocks. By Markov's inequality on the number of failures, with probability \(1-O_\eta(e^{-c_\eta L})\) at least a fixed fraction succeed. This gives at least \(n/(5L)\) good sets whose complements are pairwise disjoint (for large \(n\)).
+
+Now suppose there are \(N\) such good sets at size \(j\), for \(n-L\le j<n-1\). From each choose one child by adjoining a column \(h_i\) from its complement. The children still have disjoint complements, their pivots \(h_i\) are distinct, and each child linear form on the next row has a nonzero pivot coefficient. Put \(T=\lfloor n^{1/8}\rfloor\). If at least half of the child forms have at least \(T\) nonzero coefficients, each of these fails with probability at most \(1/p+C_\eta/\sqrt T\) by the first estimate of §1. Markov's inequality bounds the probability of retaining fewer than \(N/4\) of all children by \(O_\eta(1/p+T^{-1/2})\).
+
+Otherwise take at least \(N/2\) forms with fewer than \(T\) nonzero coefficients. Form the incidence array between these forms and their selected pivot columns. The row degrees are at most \(T\); at least half the pivot columns have degree at most \(2T\). Retain the forms corresponding to those pivots, and expose all next-row entries outside that retained pivot set. Each retained form is nonzero with probability at least \(1-\eta\) by its own pivot. The number of nonzero retained forms, as a function of independent unexposed entries, changes by at most \(2T\) upon changing one entry. The bounded-differences inequality thus gives at least \((1-\eta)N/8\) nonzero children except with probability \(\exp(-c_\eta N/T^2)\). Both cases preserve a fraction \(\gamma_\eta>0\) of the disjoint family, uniformly in the current good sets and all entry laws.
+
+Iterate the preceding conditional estimate through size \(n-1\), taking integer parts and, if necessary, slightly decreasing the fixed retained fraction. The family still has size at least
+\[
+ N_*=\frac{n}{C_\eta L}e^{-C_\eta L}\ge n^{3/4}
+\]
+for all sufficiently large \(n\), except on an event of probability
+\[
+ O_\eta(e^{-c_\eta L})+
+ O_\eta\!\left(L\left(p^{-1}+T^{-1/2}+e^{-c_\eta n^{3/4}/T^2}\right)\right).                 \tag{2}
+\]
+At size \(n-1\) the distinctly omitted columns give that many nonzero cofactors of the last row. None of these choices uses any last-row entries.
+
+## 3. Growing-modulus conclusion
+
+First suppose \(p\to\infty\). Write \(M=p\) in the field-prime assertion, or \(M=q=p^k\) in the integer prime-power assertion. Under \(M=o(\sqrt n)\), choose
+\[
+ L=\left\lfloor\min\!\left(\sqrt p,\sqrt{\log(n/M^2)}\right)\right\rfloor
+\]
+for all sufficiently large \(n\). Then \(L\to\infty\), \(L=o(\log n)\), and (2) tends to zero. Also \(N_*/M^2\to\infty\), since \(\log(n/M^2)\to\infty\) and \(C_\eta L+\log(C_\eta L)=o(\log(n/M^2))\). Expand the permanent along the last row. Its \(N_*\) nonzero cofactors modulo \(p\) are units when working modulo \(M=p^k\), and all are independent of that row. Apply the total variation estimate of §1 to these terms. This proves both growing-prime assertions. For bounded primes the theorem follows from the fixed-prime result cited above, uniformly on every finite set of odd primes. The general prime sequence follows by taking from any putatively failing subsequence either a constant-prime subsubsequence or one on which \(p\to\infty\). No result is claimed at the square-root scale itself.

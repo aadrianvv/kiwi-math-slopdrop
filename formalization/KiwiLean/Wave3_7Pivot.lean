@@ -110,7 +110,7 @@ private theorem hilbert_step (n : ℕ) :
   rw [map_mul,map_add,← C_eq_natCast,C_1]
   ring
 
-private theorem hilbert_coeff_pos (n j : ℕ) (hj : j ≤ n) :
+theorem hilbert_coeff_pos (n j : ℕ) (hj : j ≤ n) :
     0 < (preHilbertPoly ℚ n 0).coeff j := by
   induction n generalizing j with
   | zero =>
@@ -151,13 +151,14 @@ def capResidueMinus (n : ℕ) (P x : ℚ) : ℚ :=
 private def pivotWeight (p j : ℕ) :=
   gridPivot p (Polynomial.bernoulli (j+1)).eval / (j+1:ℚ)
 
-private def primitivePivotPoly (n p : ℕ) : ℚ[X] :=
-  ∑ j ∈ range (n+1), monomial j ((preHilbertPoly ℚ n 0).coeff j * pivotWeight p j)
+/-- Polynomial obtained by weighting each Bernoulli index in the cap formula. -/
+def weightedPrimitivePoly (n : ℕ) (w : ℕ → ℚ) : ℚ[X] :=
+  ∑ j ∈ range (n+1), monomial j ((preHilbertPoly ℚ n 0).coeff j * w j)
 
-private theorem coeff_primitivePivotPoly (n p j : ℕ) :
-    (primitivePivotPoly n p).coeff j = (preHilbertPoly ℚ n 0).coeff j * pivotWeight p j := by
+private theorem coeff_weightedPrimitivePoly (n : ℕ) (w : ℕ → ℚ) (j : ℕ) :
+    (weightedPrimitivePoly n w).coeff j = (preHilbertPoly ℚ n 0).coeff j * w j := by
   classical
-  unfold primitivePivotPoly
+  unfold weightedPrimitivePoly
   rw [finsetSum_coeff]
   by_cases hj : j < n+1
   · rw [sum_eq_single_of_mem j (mem_range.mpr hj) (fun k _ hk => coeff_monomial_of_ne _ hk.symm),coeff_monomial_same]
@@ -165,9 +166,11 @@ private theorem coeff_primitivePivotPoly (n p j : ℕ) :
     rw [coeff_eq_zero_of_natDegree_lt (by rwa [natDegree_preHilbertPoly]),zero_mul]
     exact sum_eq_zero fun k hk => coeff_monomial_of_ne _ (by have := mem_range.mp hk; omega)
 
+private def primitivePivotPoly (n p : ℕ) : ℚ[X] := weightedPrimitivePoly n (pivotWeight p)
+
 private theorem eval_primitivePivotPoly (n p : ℕ) (P : ℚ) :
     (primitivePivotPoly n p).eval P = gridPivot p (primitiveValue n P) := by
-  simp only [primitivePivotPoly,eval_finsetSum,eval_monomial,gridPivot,pivotWeight,
+  simp only [primitivePivotPoly,weightedPrimitivePoly,eval_finsetSum,eval_monomial,gridPivot,pivotWeight,
     gridMean,primitiveValue,mul_sum,div_eq_mul_inv,sum_mul]
   rw [sum_comm]
   apply sum_congr rfl
@@ -203,33 +206,40 @@ theorem capPivotMinus_eval (n p : ℕ) (P : ℚ) :
   unfold capResidueMinus
   rw [capPivotMinus,eval_sub,eval_primitivePivotPoly,eval_primitivePivotPoly,gridPivot_sub]
 
-private theorem capPivotPlus_coeff (n p j : ℕ) :
-    (capPivotPlus n p).coeff j = -(preHilbertPoly ℚ (n+1) 0).coeff j * pivotWeight p j := by
-  rw [capPivotPlus,coeff_neg,coeff_primitivePivotPoly,neg_mul]
+/-- Plus-cap polynomial for a general weight on the Bernoulli indices. -/
+def weightedCapPlus (n : ℕ) (w : ℕ → ℚ) : ℚ[X] := -weightedPrimitivePoly (n+1) w
 
-private theorem capPivotMinus_coeff (n p j : ℕ) :
-    (capPivotMinus n p).coeff j = ((preHilbertPoly ℚ (n+1) 0).coeff j -
-      (preHilbertPoly ℚ n 0).coeff j) * pivotWeight p j := by
-  rw [capPivotMinus,coeff_sub,coeff_primitivePivotPoly,coeff_primitivePivotPoly,sub_mul]
+/-- Complementary cap polynomial with the same weights. -/
+def weightedCapMinus (n : ℕ) (w : ℕ → ℚ) : ℚ[X] :=
+  weightedPrimitivePoly (n+1) w - weightedPrimitivePoly n w
+
+private theorem weightedCapPlus_coeff (n : ℕ) (w : ℕ → ℚ) (j : ℕ) :
+    (weightedCapPlus n w).coeff j = -(preHilbertPoly ℚ (n+1) 0).coeff j * w j := by
+  rw [weightedCapPlus,coeff_neg,coeff_weightedPrimitivePoly,neg_mul]
+
+private theorem weightedCapMinus_coeff (n : ℕ) (w : ℕ → ℚ) (j : ℕ) :
+    (weightedCapMinus n w).coeff j = ((preHilbertPoly ℚ (n+1) 0).coeff j -
+      (preHilbertPoly ℚ n 0).coeff j) * w j := by
+  rw [weightedCapMinus,coeff_sub,coeff_weightedPrimitivePoly,coeff_weightedPrimitivePoly,sub_mul]
 
 /-- In every positive degree, the two complementary cap pivot polynomials
 have identical support and, on their support, strictly opposite signs. -/
-theorem capPivot_coeff_sign (n p j : ℕ) (hj : 0<j) :
-    ((capPivotPlus n p).coeff j = 0 ∧ (capPivotMinus n p).coeff j = 0) ∨
-    (capPivotPlus n p).coeff j * (capPivotMinus n p).coeff j < 0 := by
-  rw [capPivotPlus_coeff,capPivotMinus_coeff]
+theorem weightedCap_coeff_sign (n : ℕ) (w : ℕ → ℚ) (j : ℕ) (hj : 0<j) :
+    ((weightedCapPlus n w).coeff j = 0 ∧ (weightedCapMinus n w).coeff j = 0) ∨
+    (weightedCapPlus n w).coeff j * (weightedCapMinus n w).coeff j < 0 := by
+  rw [weightedCapPlus_coeff,weightedCapMinus_coeff]
   by_cases h : j ≤ n+1
   · have a := hilbert_coeff_pos (n+1) j h
     have b := hilbert_delta_pos n j hj h
-    by_cases hw : pivotWeight p j = 0
+    by_cases hw : w j = 0
     · simp [hw]
     · right
-      rw [show -(preHilbertPoly ℚ (n+1) 0).coeff j * pivotWeight p j *
+      rw [show -(preHilbertPoly ℚ (n+1) 0).coeff j * w j *
           (((preHilbertPoly ℚ (n+1) 0).coeff j - (preHilbertPoly ℚ n 0).coeff j) *
-          pivotWeight p j) =
+          w j) =
           -((preHilbertPoly ℚ (n+1) 0).coeff j *
           ((preHilbertPoly ℚ (n+1) 0).coeff j - (preHilbertPoly ℚ n 0).coeff j) *
-          pivotWeight p j ^ 2) by ring]
+          w j ^ 2) by ring]
       exact neg_neg_of_pos (mul_pos (mul_pos a b) (sq_pos_of_ne_zero hw))
   · have big : (preHilbertPoly ℚ (n+1) 0).coeff j = 0 :=
       coeff_eq_zero_of_natDegree_lt (by rw [natDegree_preHilbertPoly]; omega)
@@ -239,41 +249,40 @@ theorem capPivot_coeff_sign (n p j : ℕ) (hj : 0<j) :
 
 /-- The leading nonzero coefficients have strictly opposite signs and the
 two polynomials have the same positive degree. -/
-theorem capPivot_leading_sign (n p : ℕ) (hp : 0 < p) :
-    0 < (capPivotPlus n p).natDegree ∧
-    (capPivotPlus n p).natDegree = (capPivotMinus n p).natDegree ∧
-    (capPivotPlus n p).leadingCoeff * (capPivotMinus n p).leadingCoeff < 0 := by
-  have hw : 0 < pivotWeight p 1 := div_pos (quadratic_pivot_pos p hp) (by norm_num)
-  have plus1 : (capPivotPlus n p).coeff 1 ≠ 0 := by
-    rw [capPivotPlus_coeff]
-    exact (mul_neg_of_neg_of_pos (neg_neg_of_pos (hilbert_coeff_pos (n+1) 1 (by omega))) hw).ne
-  have minus1 : (capPivotMinus n p).coeff 1 ≠ 0 := by
-    rw [capPivotMinus_coeff]
-    exact (mul_pos (hilbert_delta_pos n 1 (by omega) (by omega)) hw).ne'
-  let j := (capPivotPlus n p).natDegree
-  let k := (capPivotMinus n p).natDegree
+theorem weightedCap_leading_sign (n : ℕ) (w : ℕ → ℚ) (hw : w 1 ≠ 0) :
+    0 < (weightedCapPlus n w).natDegree ∧
+    (weightedCapPlus n w).natDegree = (weightedCapMinus n w).natDegree ∧
+    (weightedCapPlus n w).leadingCoeff * (weightedCapMinus n w).leadingCoeff < 0 := by
+  have plus1 : (weightedCapPlus n w).coeff 1 ≠ 0 := by
+    rw [weightedCapPlus_coeff]
+    exact mul_ne_zero (neg_ne_zero.mpr (hilbert_coeff_pos (n+1) 1 (by omega)).ne') hw
+  have minus1 : (weightedCapMinus n w).coeff 1 ≠ 0 := by
+    rw [weightedCapMinus_coeff]
+    exact mul_ne_zero (hilbert_delta_pos n 1 (by omega) (by omega)).ne' hw
+  let j := (weightedCapPlus n w).natDegree
+  let k := (weightedCapMinus n w).natDegree
   have hj : 0 < j := Nat.zero_lt_of_lt (le_natDegree_of_ne_zero plus1)
   have hk : 0 < k := Nat.zero_lt_of_lt (le_natDegree_of_ne_zero minus1)
-  have hj' : (capPivotPlus n p).coeff j ≠ 0 := leadingCoeff_ne_zero.mpr (ne_zero_of_natDegree_gt hj)
-  have hk' : (capPivotMinus n p).coeff k ≠ 0 := leadingCoeff_ne_zero.mpr (ne_zero_of_natDegree_gt hk)
-  have hpj := (capPivot_coeff_sign n p j hj).resolve_left (fun h => hj' h.1)
-  have hpk := (capPivot_coeff_sign n p k hk).resolve_left (fun h => hk' h.2)
+  have hj' : (weightedCapPlus n w).coeff j ≠ 0 := leadingCoeff_ne_zero.mpr (ne_zero_of_natDegree_gt hj)
+  have hk' : (weightedCapMinus n w).coeff k ≠ 0 := leadingCoeff_ne_zero.mpr (ne_zero_of_natDegree_gt hk)
+  have hpj := (weightedCap_coeff_sign n w j hj).resolve_left (fun h => hj' h.1)
+  have hpk := (weightedCap_coeff_sign n w k hk).resolve_left (fun h => hk' h.2)
   have hle : j ≤ k := le_natDegree_of_ne_zero (right_ne_zero_of_mul (ne_of_lt hpj))
   have hge : k ≤ j := le_natDegree_of_ne_zero (left_ne_zero_of_mul (ne_of_lt hpk))
   have hjk : j = k := le_antisymm hle hge
   refine ⟨hj,hjk,?_⟩
-  change (capPivotPlus n p).coeff j * (capPivotMinus n p).coeff k < 0
+  change (weightedCapPlus n w).coeff j * (weightedCapMinus n w).coeff k < 0
   rwa [← hjk]
 /-- A common positive integer dilation gives opposite nonzero pivots
 for the exact two cap residues. -/
-theorem cap_opposite_pivots (n p : ℕ) (hp : 2 ≤ p) :
+theorem weightedCaps_opposite (n p : ℕ) (w : ℕ → ℚ) (hp : 2 ≤ p) (hw : w 1 ≠ 0) :
     ∃ U : ℕ, 0 < U ∧
-      gridPivot p (capResiduePlus n (p*U)) * gridPivot p (capResidueMinus n (p*U)) < 0 := by
-  obtain ⟨hd,hde,hc⟩ := capPivot_leading_sign n p (by omega)
-  let F := capPivotPlus n p * capPivotMinus n p
+      (weightedCapPlus n w).eval ((p:ℚ)*U) * (weightedCapMinus n w).eval ((p:ℚ)*U) < 0 := by
+  obtain ⟨hd,hde,hc⟩ := weightedCap_leading_sign n w hw
+  let F := weightedCapPlus n w * weightedCapMinus n w
   have hd' : 0 < F.degree := by
     apply natDegree_pos_iff_degree_pos.mp
-    have hm : 0 < (capPivotMinus n p).natDegree := hde ▸ hd
+    have hm : 0 < (weightedCapMinus n w).natDegree := hde ▸ hd
     dsimp only [F]
     rw [natDegree_mul (ne_zero_of_natDegree_gt hd) (ne_zero_of_natDegree_gt hm)]
     omega
@@ -296,8 +305,32 @@ theorem cap_opposite_pivots (n p : ℕ) (hp : 2 ≤ p) :
   refine ⟨V,hVp,?_⟩
   have h := hB _ hlarge
   dsimp only [F] at h
-  rwa [eval_mul,capPivotPlus_eval,capPivotMinus_eval] at h
+  rwa [eval_mul] at h
 
+/-- The divisor transform is one instance of the weighted sign argument. -/
+theorem capPivot_coeff_sign (n p j : ℕ) (hj : 0<j) :
+    ((capPivotPlus n p).coeff j = 0 ∧ (capPivotMinus n p).coeff j = 0) ∨
+    (capPivotPlus n p).coeff j * (capPivotMinus n p).coeff j < 0 :=
+  weightedCap_coeff_sign n (pivotWeight p) j hj
+
+/-- The two divisor pivots have opposite leading signs. -/
+theorem capPivot_leading_sign (n p : ℕ) (hp : 0 < p) :
+    0 < (capPivotPlus n p).natDegree ∧
+    (capPivotPlus n p).natDegree = (capPivotMinus n p).natDegree ∧
+    (capPivotPlus n p).leadingCoeff * (capPivotMinus n p).leadingCoeff < 0 :=
+  weightedCap_leading_sign n (pivotWeight p)
+    (div_pos (quadratic_pivot_pos p hp) (by norm_num)).ne'
+
+/-- The actual divisor pivots have opposite signs at a common integer scale. -/
+theorem cap_opposite_pivots (n p : ℕ) (hp : 2 ≤ p) :
+    ∃ U : ℕ, 0 < U ∧
+      gridPivot p (capResiduePlus n (p*U)) * gridPivot p (capResidueMinus n (p*U)) < 0 := by
+  obtain ⟨U, hU, h⟩ := weightedCaps_opposite n p (pivotWeight p) hp
+    (div_pos (quadratic_pivot_pos p (by omega)) (by norm_num)).ne'
+  change (capPivotPlus n p).eval ((p:ℚ)*U) * (capPivotMinus n p).eval ((p:ℚ)*U) < 0 at h
+  exact ⟨U, hU, by simpa only [capPivotPlus_eval, capPivotMinus_eval] using h⟩
+
+#print axioms weightedCaps_opposite
 #print axioms gridPivot_bernoulli
 #print axioms capPivot_leading_sign
 #print axioms cap_opposite_pivots

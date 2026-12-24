@@ -1,8 +1,9 @@
 > **ID:** `Wave 56.1` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2024
 > **Target / Source:** [arXiv:2408.12865](https://arxiv.org/abs/2408.12865)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-56-1.md)
 
 ---
 
@@ -45,4 +46,8 @@ For an alphabet of size $`q\ge1`$ there are $`O(q^5)`$ states per boundary. If t
 
 ## Verification
 
-The separate replay uses literal permutation generation and prefix/suffix tests, and tests the intermediate word transfer directly on cap alphabets with repeated letters. The written proof, not the finite replay, establishes the unbounded result.
+The replay [`checks/check_four_records.py`](checks/check_four_records.py) (added in the verification campaign; Python 3 standard library) implements the word transfer and the finite-difference formula literally and compares them with brute force: the word transfer against direct enumeration of words with repeated letters (all signatures, n ≤ 5, q ≤ 4), and the four-variable formula against literal permutation generation and prefix/suffix record tests for every signature with n ≤ 6 and both alternating signatures for n = 7, 8. `python3 checks/check_four_records.py` runs in about 2 s and ends with `all checks passed`; `python3 checks/check_four_records.py 8 9` (all signatures to n = 8, alternating to n = 9) takes about 30 s. The written proof, not the finite replay, establishes the unbounded result.
+
+## Prior work and what is new
+
+The question is the first direction in the concluding remarks (§7) of Han–Kitaev–Zhang: "exploring the simultaneous control of three or four maxima/minima statistics, akin to the approach in [5] for separable permutations" ([5] = Chen–Kitaev–Zhang, Discrete Appl. Math. 355 (2024) 169–179). Their Theorem 5.2 gives exponential generating functions for the joint pairs (lrmax, rlmax) and (lrmin, rlmin) on alternating permutations. The decomposition of words into a packed word and an increasing injection, and the recovery of the packed (here: permutation) term by finite differences, are standard. New here: an exact polynomial-time transfer computing the full four-variable record distribution for permutations with any prescribed up–down signature, alternating ones included. No generating function or closed form is given, so the answer is algorithmic rather than of the generating-function type of [5]. No earlier treatment of the four-record joint distribution was found. A later record, Z. He, Zenodo [10.5281/zenodo.25066846](https://doi.org/10.5281/zenodo.25066846) (created 2026-12-10 18:46 UTC, after this collection's public release), gives a different transfer for the same four-variable distribution on alternating permutations (at most four states per gap count) and extends it to the flat-POP avoiders of Han–Kitaev–Zhang's Figure 2; it does not treat general signatures.

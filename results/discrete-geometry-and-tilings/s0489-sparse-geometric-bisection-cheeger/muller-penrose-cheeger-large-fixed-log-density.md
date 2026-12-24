@@ -1,0 +1,64 @@
+# Sharp Cheeger cuts at a large fixed logarithmic density
+
+Research manuscript, 19 December 2026. Independent review requested. A same-package companion to the [sparse bisection theorem and its weighted macroscopic cut proof](PROOF.md).
+
+[Müller–Penrose, *Optimal Cheeger cuts and bisections of random geometric graphs*, §2, Theorems 2.1–2.2](https://arxiv.org/pdf/1805.08669#page=6) prove the exact sharp Cheeger limit and shape laws assuming \(nr_n^d\gg\log n\). [Penrose's Bath symposium “Open problems” slide, PDF p. 13](https://bathsymposium.ac.uk/wp-content/uploads/2021/07/MathewPenrose-1.pdf#page=13) asks if the limit can be extended to \(r_n=c(\log n/n)^{1/d}\) for large fixed \(c\). We answer yes for all four balances and the original domain, density and radial-kernel hypotheses. The problem for all radii just above the exact connectivity threshold is not asserted. In contrast to bisection, cuts with vanishingly small sides must actually be ruled out. Previous strong-law and order results cited by Müller–Penrose are not claimed new.
+
+## 1. Statement
+
+Use \(d\ge2\), bounded connected Lipschitz \(D\), continuous probability density \(\rho\) on \(D\) with \(0<\inf_D\rho\le\sup_D\rho<\infty\), and nonnegative nonincreasing \(\phi\) continuous near zero with \(\phi(0)>0\) and \(\sigma_\phi=\int_{\mathbb R^d}\phi(|z|)|z_1|dz<\infty\), as in the main theorem. Write \(\operatorname{deg}(x)=\sum_{y\ne x}\phi(|x-y|/r_n)\). For \(v=1,2\), let \(w_{n,v}(Y)\) be the fraction of total vertex mass in \(Y\), with vertex weights \(1\) if \(v=1\) and \(\operatorname{deg}(x)\) if \(v=2\). Put \(b_1(s)=\min(s,1-s)\) and \(b_2(s)=s(1-s)\). The graph optimum \(\operatorname{CHE}_{v,b}\) minimizes the total undirected crossing weight divided by \(b_b(w_{n,v}(Y))\) over nonempty proper sets \(Y\). The continuum weight fraction is \(w_v(A)=\int_A\rho^v/\int_D\rho^v\), and the continuum optimum minimizes \(\operatorname{Per}_{\rho^2}(A;D)/b_b(w_v(A))\) over \(0<w_v(A)<1\).
+
+There is \(C_0<\infty\), depending on the fixed model parameters, such that if \(r_n\to0\) and \(nr_n^d\ge C_0\log n\) eventually, then almost surely for all four \((v,b)\),
+\[
+ \frac{\operatorname{CHE}_{v,b}}{n^2r_n^{d+1}}
+  \ \longrightarrow\ 
+ \frac{\sigma_\phi}{2}
+    \inf_{0<w_v(A)<1}\frac{\operatorname{Per}_{\rho^2}(A;D)}{b_b(w_v(A))}.
+ \tag{1}
+\]
+Every weak subsequential limit of \(n^{-1}\sum_{x\in Y_n}\delta_x\) for optimizing or asymptotically optimizing cuts is a restriction \(\mu|_A\) to a minimizer of the indicated continuum ratio. All balances here are symmetric in \(Y,Y^c\).
+
+The original theorem, applied to \(\max(r_n,n^{-1/(2d)})\), gives the limiting value on indices \(r_n>n^{-1/(2d)}\). We still cover shape convergence for asymptotically optimizing sequences there using the dense-index macroscopic argument of the Lipschitz-domain companion and the dense-index degree estimate below. The Poisson bounded-difference concentration is only needed on the other indices.
+
+## 2. Coarse chart regularity excludes microscopic minimizers
+
+There is a finite cover of \(D\) by bi-Lipschitz images \(U_j\subset D\) of open unit cubes. In a Lipschitz boundary chart take the band of a fixed small positive height above its boundary graph over a smaller base cube; the flattening map \((x',t)\mapsto(x',g(x')+t)\), with scale and rotation, is bi-Lipschitz, and the band contains a relative interior neighborhood of its boundary center. Finitely many such bands cover a collar, and finitely many interior cubes cover the remaining compact part. For each chart divide its parameter cube into cubes of common side \(\ell\asymp r_n\), taking the fixed proportionality small enough that points in the same or neighboring parameter cells have distance at most \(c_1r_n\), with \(\phi(c_1)>0\). Their masses are between fixed positive constants times \(r_n^d\), by the chart distortion and the density bounds. A Chernoff bound and union bound over the chart cells show that almost surely all such counts are between \(c n r_n^d\) and \(C n r_n^d\) eventually: the exception probability is at most \(C r_n^{-d}\exp(-c n r_n^d)\), summable for \(C_0\) sufficiently large. Positivity on chart cliques gives every vertex degree at least \(c n r_n^d\).
+
+We also have a uniform upper bound \(Cnr_n^d\) on every weighted degree. At each dyadic radius \(s=2^j r_n\) up to a fixed bounding diameter, every ambient grid cell of side comparable to \(s\) has at most \(Cns^d\) points eventually, by Chernoff (increase the threshold constant if necessary) and the polynomial total union. Hence the ball of any such radius about any given point has at most \(Cns^d\) points. Sum the monotone weight bound over distance annuli and use \(\int_0^\infty \phi(u)u^{d-1}\,du<\infty\); radii greater than the bounding diameter need no count estimate. The same occupancy estimates can be taken simultaneously for the first \(n+\lceil n^{3/4}\rceil\) iid points, and for mean-\(n\) Poisson cell counts. This preserves the constants and summability. Thus normalized degree balances are uniformly comparable to cardinality balances for both sides.
+
+Now suppose \(Y_n\) has smaller cardinality, \(s_n=|Y_n|/n\to0\), and its Cheeger ratio divided by \(n^2r_n^{d+1}\) remains bounded. Its unnormalized cut \(C_n\) is at most \(C n^2r_n^{d+1}s_n\) by degree comparability. Some chart contains at least a fixed fraction of its points; there let \(u_i\in[0,1]\) be the red fraction in each chart cell. With all chart cell occupancies comparable to \(n\ell^d\), the chart mean \(\ell^d\sum u_i\) is comparable to \(s_n\). The within-cell cliques and full edges between neighboring chart cells imply
+\[
+  \ell^d\sum_i u_i(1-u_i)\le C r_n s_n,\qquad
+  \ell^{d-1}\sum_{i\sim j}|u_i-u_j|\le C s_n .
+\tag{2}
+\]
+Indeed each contributing edge in these cell systems has weight at least \(\phi(c_1)\), and a pair of fractions \(u_i,u_j\) has crossing fraction at least \(|u_i-u_j|\). By coarea choose a threshold in \([1/4,3/4]\) whose binary parameter-cell set has relative perimeter at most \(Cs_n\). Every such threshold has volume comparable to \(s_n\), since the first inequality in (2) bounds the mass error by \(O(r_n s_n)\). Relative isoperimetry on the unit cube then bounds the same perimeter below by \(c s_n^{(d-1)/d}\), a contradiction. Thus any sequence of cuts of bounded scaled ratio has both empirical sides bounded away from zero. This argument uses coarse cells for a magnitude bound only; they need not resolve the exact surface tension.
+
+## 3. Convergence of graph degree masses for arbitrary macroscopic labels
+
+Set \(m_\phi=\int_{\mathbb R^d}\phi(|z|)\,dz\). We have the aggregate bound
+\[
+ \frac1n\sum_{i=1}^{n}\left|
+      \frac{\operatorname{deg}(X_i)}{n r_n^d}-m_\phi\rho(X_i)\right|
+                       \longrightarrow0\quad\text{a.s.}
+ \tag{3}
+\]
+Here is a proof to guarantee uniformity over arbitrary subsets of vertices. For a fixed truncation \(\phi_R=\phi\,1_{[0,R]}\), use the mean-\(n\) Poisson sample obtained by taking an independent Poisson number of the given iid sequence. Its size differs from \(n\) by at most \(n^{3/4}\) eventually, by Chernoff. On the ambient grid of side comparable to \(r_n\) cap each Poisson cell at \(Cnr_n^d\) points using a deterministic ordering. There are \(O(r_n^{-d})\) independent cell inputs, and the cap fails only summably often by §2. For the untruncated *sample* and the truncated kernel, Mecke and the Poisson variance formula show that the expectation of the left side of (3) (with the sum over that Poisson sample, and \(m_{\phi_R}\)) tends to zero: the normalized local sum has variance \(O_R((nr_n^d)^{-1})\) conditional on its central position, and its mean tends to \(m_{\phi_R}\rho(x)\) for every \(x\in D\). Uniform boundedness for the means and dominated convergence suffice. On the capped sample the aggregate is uniformly bounded, and it agrees with the uncapped one off the cap exception, so its expectation also tends to zero.
+
+Changing one capped cell changes the aggregate by at most \(C_R r_n^d\). There are \(O(nr_n^d)\) added or removed terms of bounded size before division by \(n\); at only \(O_R(nr_n^d)\) other vertices can a normalized degree change, each by \(O_R(1)\). McDiarmid bounds a fixed nonzero deviation by \(\exp(-c_R r_n^{-d})\), summable on these indices. Passing between the Poisson and iid samples changes the aggregate by \(o(1)\): the at most \(n^{3/4}\) extra vertices each have degree \(O(nr_n^d)\) in the larger sample by coarse occupancy, and the summed degree change of the common vertices is at most the sum of those degrees. The extra vertices’ own terms are negligible as well. This proves (3) for fixed \(R\). Finally the uniform degree tail beyond \(Rr_n\) is at most \(C n r_n^d \sum_{j\ge0}\phi(2^jR)(2^{j+1}R)^d\), which is \(o_R(nr_n^d)\) by the same dyadic comparison as before. Let dyadic \(R\to\infty\) to prove (3) on the indices \(r_n\le n^{-1/(2d)}\). On the larger-radius indices fix a compact interior strip \(D^{-a}\), a kernel truncation \(R\), and cells of side asymptotic to \(\delta r_n\). Counts in every full cell differ from their means by a relative \(o(1)\), almost surely, by Chernoff and \(nr_n^d\ge\sqrt n\). For a vertex in \(D^{-a}\) and large \(n\), its entire radius-\(Rr_n\) neighborhood uses full interior cells. Bracket \(\phi_R\) on each cell by its values at the nearest and furthest possible distances, and use uniform continuity of \(\rho\) on \(D^{-a/2}\). The upper and lower lattice Riemann sums differ from \(m_{\phi_R}\rho(x)\) by a term tending uniformly to zero as \(\delta\downarrow0\): after scaling the cells they have diameter \(O(\delta)\), with arbitrary shift of their origin, and the monotone radial kernel is bounded and Riemann integrable on its compact support. The self-exclusion costs \(O(1/(nr_n^d))\). The neglected boundary-strip vertices have uniformly bounded normalized degree and a fraction tending to zero as \(a\downarrow0\). The same dyadic tail bound finishes (3) for the dense indices as well.
+
+If empirical selected-point measures tend weakly to a restriction \(\mu|_A\), (3) implies \(w_{n,2}(Y_n)\to w_2(A)\). The denominator converges similarly using all points, by the iid law for \(\rho(X_i)\). In passing to the weak limit in the numerator, \(\rho\) may lack a continuous extension to \(\partial D\); truncate to compact inner strips and use dominated convergence and the iid bound on the mass of their complements. For \(v=1\) the convergence to \(w_1(A)\) is direct.
+
+## 4. Sharp comparison and minimizing shapes
+
+The parity lower bound for macroscopic cuts in §2 of the Lipschitz-domain bisection companion does not need exact balance for its compactness and energy conclusions. Explicitly, it says that for **any** sequence of labelings \(Y_n\) of bounded normalized cost whose selected-point measures tend to \(\lambda\), one has \(\lambda=\mu|_A\) for a set \(A\) and
+\[
+       \liminf_n\frac{\operatorname{Cut}(Y_n)}{n^2r_n^{d+1}}
+          \ge \frac{\sigma_\phi}{2}\operatorname{Per}_{\rho^2}(A;D).
+\tag{4}
+\]
+To see this extension of the wording of that proof, for each fixed resolution its common interpolated indicators on the interior boxes give TV distance at most \(C\alpha\) from \(\lambda\) when the small retained-point deficit is \(\alpha\). Their global perimeter is bounded by the local measure lower bound there. Take the same sequence of resolutions with \(\alpha\downarrow0\) and constants tending to \(\sigma_\phi/2\), then use BV compactness for the indicators and perimeter lower semicontinuity. No mass equality enters these steps; it was used only to identify \(\mu(A)=1/2\) in the bisection setting.
+
+For the upper bound in (1), choose a continuum admissible set, approximate by a regular ambient recovery set as in §3 of that companion, preserving the mass to arbitrarily small error and with no boundary overlap, and use the points lying in the set. The sharp upper cut weight for this fixed set is exactly the recovery estimate there, including the radial tail. There is no exact cardinality adjustment for Cheeger. Both balances converge to their continuum counterparts by (3) and the law of large numbers. Let the comparator approach the continuum infimum.
+
+For the lower bound take minimizing cuts, or asymptotically minimizing ones. Their scaled ratio is bounded by the upper proof, so their two sides stay macroscopic by §2. Their cut costs are also bounded after normalization. Along any subsequence realizing a liminf, extract an empirical weak limit and apply (4). The limiting balance is positive and converges by §3. Dividing (4) by that balance gives the claimed lower bound, and equality of the optimal values forces every such \(A\) to be a continuum minimizer. This identifies the weak limit of every subsequence of optimizing cuts that has one, and completes (1).

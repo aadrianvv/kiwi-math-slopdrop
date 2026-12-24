@@ -1,0 +1,8 @@
+'KiwiLean.S0012.finite_power_actual_uniform_dimension_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_positive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_all_log_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_positive_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_distinct_with_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_fullMassHausdorffDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.heavy_positive_every_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0012.actual_uniform_cones' depends on axioms: [propext, Classical.choice, Quot.sound]

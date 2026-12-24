@@ -1,0 +1,66 @@
+# Local finite-valence rigidity for Rudin orthogonality on the Bergman disk
+
+Research note, 18 December 2026. Let \(dA\) be normalized planar area on the unit disk. For a nonconstant \(\phi\in H^\infty(\mathbb D)\), suppose that \(1,\phi,\phi^2,\ldots\) are pairwise orthogonal in \(A^2(\mathbb D)\). Normalize \(\|\phi\|_\infty=1\).
+
+**Theorem.**
+1. If \(\phi\) is pointwise finite-valent on even one nonempty open subset of its image (the valence need not be a priori uniformly bounded there), then \(\phi(z)=c z^m\) for \(|c|=1\) and \(m\ge1\). In particular this resolves the entire finite-valent case. It also covers every symbol continuous on the closed disk whose boundary image has empty interior, for example every Hölder-\(\alpha\) symbol on the closed disk with \(\alpha>1/2\).
+2. Unconditionally, \(\phi\) has no nonzero critical value and no nonzero isolated inverse singular value. Here an inverse singular value is an element of the complement of the set of values in \(\mathbb D\) having an evenly covered neighborhood. In particular if this relatively closed singular set is countable (not merely if the list of critical values is countable), then \(\phi(z)=c z^m\).
+3. Consequently a nonmonomial solution would be infinite-valent on a dense \(G_\delta\) subset of its image and would have a nonempty, relatively closed, no-isolated-points set of inverse singularities in \(\mathbb D\setminus\{0\}\). The general infinite-valence problem is not settled here.
+
+Guo and Zheng [*Rudin orthogonality problem on the Bergman space*, JFA 261 (2011), 51–68](https://math.vanderbilt.edu/zhengd/2011Rudin%20orthogonality%20problem%20on%20the%20Bergman%20space.pdf) formulate the bounded analytic problem and solve it for univalent symbols and for symbols holomorphic near the closed disk (Theorems 1.1 and 4.1). Their Theorem 2.2 uses a radial generalized Nevanlinna counting function. Lemma 3.1 there also proves polynomiality for a finite list of globally holomorphic functions with radial squared total norm, via a finite-rank argument. The local generator, continuation through the source logarithm, and fibre-count conclusions below do not assume global inverse branches. We use only the elementary radial density reduction, and only *closure* of the image, not surjectivity from essential radiality alone. The Hardy problem and its Bishop/Sundberg counterexamples concern boundary measure; the recent [Qi–He Fock-space analogue](https://arxiv.org/abs/2612.19796) concerns Gaussian area and unbounded entire functions, not this bounded disk result. Searches for finite-valent disk solutions, including both mathematical repositories, found no exact overlap.
+
+## 1. Radial density and the critical-value obstruction
+
+Since \(\langle\phi,1\rangle=\phi(0)\), we have \(\phi(0)=0\). The measure \(\mu=\phi_*dA\) on the closed target disk has all off-diagonal mixed moments zero. Its mixed moments are therefore unchanged by every rotation, which implies rotation invariance by polynomial approximation in \(w,\bar w\) on the closed disk. Its support equals \(\overline{\phi(\mathbb D)}\): any open set meeting the image has a nonempty open preimage. This support is all of the closed disk, because the modulus along paths in the image from zero attains values arbitrarily close to one, and the support is invariant under rotations.
+
+By the area formula, \(\mu\) is absolutely continuous with density
+\[
+ \rho(w)=\sum_{\phi(z)=w}|\phi'(z)|^{-2}\quad\text{a.e.}
+\]
+where the countable set of critical values can be discarded. One can apply the formula on a countable partition of local univalence charts outside the countable critical set. We choose an a.e. radial representative \(\rho(w)=q(|w|)\); then \(\int_0^1 r q(r)\,dr<\infty\).
+
+Suppose \(\phi(z_0)=w_0\ne0\) with local multiplicity \(k\ge2\). A conformal local source coordinate writes \(\phi=w_0+\zeta^k\), with inverse coordinate derivative bounded away from zero near zero. Consequently \(\rho(w)\ge c|w-w_0|^{-2+2/k}\) almost everywhere in a small punctured disk. Put \(r_0=|w_0|>0\). For almost every \(r\ne r_0\) close to \(r_0\), take a positive-length angular interval of width comparable to \(|r-r_0|\) in which \(|re^{i\theta}-w_0|\le C|r-r_0|\). Fubini and radiality give \(q(r)\ge c'|r-r_0|^{-2+2/k}\). The exponent is at least \(1\), contradicting radial integrability. This is independent of all valence assumptions.
+
+## 2. A finite sheet patch forces a power of a linear function
+
+Suppose all fibres in a nonempty open subset \(O\) of the image have finite cardinality. The sets \(\{w\in O:\#\phi^{-1}(w)\le n\}\) are relatively closed: any finite list of distinct preimages persists under small perturbations, by using disjoint source neighborhoods and openness. They cover \(O\), so Baire gives a disk on which the valence is bounded by some \(n\). Pick a smaller disk avoiding zero, and a point there with maximal valence \(N\) on that disk. By Section 1 all its preimages are regular. Shrinking around the point gives a simply connected disk \(W\) with exactly \(N\) inverse branches \(g_1,\ldots,g_N\) and no other preimages: these branches persist and leave no room under the local maximum.
+
+Define \(F(w)=(g'_1(w),\ldots,g'_N(w))\) on \(W\). Its squared norm equals \(\rho\) there, a.e. It is real analytic and its angular derivative vanishes: that derivative is zero distributionally against tests compactly supported in \(W\), because the a.e. radial representative is rotation invariant. For the inner product linear in the first entry, this gives
+\[
+ \langle wF'(w),F(w)\rangle=\langle F(w),wF'(w)\rangle .
+\]
+Polarization gives \(\langle wF'(w),F(v)\rangle=\langle F(w),vF'(v)\rangle\) for \(w,v\in W\). More explicitly, their difference is holomorphic in \(w\) and antiholomorphic in \(v\); vanishing on the diagonal kills every Taylor coefficient at a common center, and the identities extend on the connected product. Let \(E=\operatorname{span}\{F(w):w\in W\}\). The rule \(AF(w)=wF'(w)\) defines a linear map on \(E\): the derivative lies in \(E\), and the polarized identity makes the proposed image of any linear relation orthogonal to \(E\). The same identity makes \(A\) Hermitian.
+
+Use a fixed branch of \(\log w\) on \(W\). The linear equation \(wF'=AF\) decomposes each component of \(F\) into a finite sum of real powers \(w^\lambda\), one per distinct eigenvalue of \(A\) that appears. Integrating a fixed inverse branch gives
+\[
+ g(w)=c+B\log w+\sum_{s\ne0} A_s\,\exp(s\log w)
+                                                                    \tag{1}
+\]
+with finitely many distinct real \(s\). This is a *local inverse identity*; we do not assert the actual inverse stays in the disk under continuation across arbitrary target paths.
+
+Instead work on the connected universal cover of \(U=\mathbb D\setminus\phi^{-1}(0)\) **in the source**. The log of \(\phi\) on the cover can be chosen to agree with the one in (1) at the base point on that inverse branch. The identity
+\[
+ z=c+B L(z)+\sum_{s\ne0} A_s e^{sL(z)},\qquad e^{L(z)}=\phi(z)        \tag{2}
+\]
+then holds throughout the cover by the holomorphic identity theorem, where \(z\) denotes the projected source coordinate. Let \(m\) be the multiplicity of the zero at 0. Continuing along a loop around that zero shifts \(L\) by \(2\pi i m\) and leaves \(z\) unchanged. Subtract (2); the constant function and the finitely many distinct exponentials in \(L\) are linearly independent on an open set, as is seen by differentiating at a point and using a Vandermonde matrix. Thus \(B=0\) and \(m s\in\mathbb Z\) whenever \(A_s\ne0\).
+
+As \(z\to0\), \(\operatorname{Re}L(z)=\log|\phi(z)|\to-\infty\). Any smallest negative exponent in (2) would dominate the other terms in modulus and make it unbounded. Therefore all surviving powers have positive exponent, and \(c=0\). Any other zero \(a\) would now give \(a=0\) by the same limit, since the magnitudes of all remaining terms vanish regardless of their phases. Thus \(\phi\) has only its zero of order \(m\) at zero. The factor \(\phi(z)/z^m\) is nonvanishing on the simply connected disk, so there is a holomorphic \(m\)-th root \(h\) of \(\phi\), with \(h'(0)\ne0\), chosen to agree with \(e^{L/m}\) at the base point. Equation (2) becomes \(P(h(z))=z\) for a polynomial \(P\) with \(P(0)=0\). In particular \(P'(0)\ne0\) and \(h\) maps the disk into itself.
+
+For every \(|\xi|=1\), there exist \(z_n\in\mathbb D\) with \(\phi(z_n)\to\xi\), by the support conclusion. Along a subsequence \(h(z_n)\to\eta\) on the unit circle with \(\eta^m=\xi\), and \(z_n=P(h(z_n))\to P(\eta)\). We must have \(|P(\eta)|=1\), since if \(P(\eta)\) were interior then continuity of \(h\) there would give \(h(P(\eta))=\eta\), impossible. Infinitely many such \(\eta\) force the trigonometric polynomial \(|P(e^{it})|^2\) to equal 1 identically. A polynomial whose squared modulus is constant on the circle is a monomial: if its outermost nonzero exponents were \(a<b\), the Fourier coefficient at \(b-a\) would be the nonzero product of those two coefficients, with one conjugated. Now \(P'(0)\ne0\) forces this monomial to be linear. This proves the first statement, with the original normalization restored if desired.
+
+If \(\phi\) is continuous on the closed disk and its boundary image has empty interior, some image point is outside the compact boundary image, and a small closed target disk about it stays separated from the latter. Its preimage lies in a compact subdisk, so all fibres there are finite by discreteness of the zeros of \(\phi-w\). Hölder exponent \(\alpha>1/2\) ensures empty interior by a covering of the domain circle by \(O(1/r)\) arcs whose image diameters are \(O(r^\alpha)\). Finally, in the nonmonomial case, each relatively closed valence-at-most-\(n\) set has empty interior, so that infinite valence is a dense \(G_\delta\) in the image.
+
+## 3. Isolated inverse singularities cannot be off zero
+
+Let \(S\subset\mathbb D\) be the complement of the set of values admitting an evenly covered neighborhood under \(\phi\), taken onto that neighborhood. It is relatively closed. If \(w_0\in S\setminus\{0\}\) is isolated in \(S\), choose a disk \(U\) of radius \(\epsilon\) about \(w_0\) in \(\mathbb D\setminus\{0\}\) with \(U\cap S=\{w_0\}\). The preimage of \(U\setminus\{w_0\}\) covers that punctured disk by definition. Each connected component is conformally a finite power cover of the punctured disk, or its universal cover: this is the standard covering-space classification for fundamental group \(\mathbb Z\), equipped with the pullback complex structure under the covering.
+
+In a finite component the lifted parametrization \(g:\mathbb D^*\to\mathbb D\) is injective and satisfies \(\phi(g(t))=w_0+\epsilon t^k\). It extends at 0 by boundedness, and \(g(0)\) is inside the disk by the maximum principle. No other point of the component maps to that value of \(g\), since its target \(\phi\)-value is never \(w_0\); thus the extension \(g\) is injective and regular at 0. The absence of nonzero critical values forces \(k=1\). If all components were finite, each such extension would give one disjoint full branch on \(U\); every preimage of \(w_0\) has a local regular branch and matches one of these components over a smaller punctured disk. Distinct extensions cannot meet at a preimage of \(w_0\), by the uniqueness of the local inverse there. Hence \(U\) would be evenly covered, a contradiction.
+
+So some component is universal, with injective holomorphic parametrization \(g:\{\operatorname{Re}\zeta>0\}\to\mathbb D\) satisfying \(\phi(g(\zeta))=w_0+\epsilon e^{-\zeta}\). For \(\operatorname{Re}\zeta=s\to\infty\) and \(|\operatorname{Im}\zeta|\le\pi\), the map \(\kappa(\zeta)=(\zeta-1)/(\zeta+1)\) has \(1-|\kappa(\zeta)|\asymp s^{-1}\), \(|\kappa'(\zeta)|\asymp s^{-2}\). Apply the Koebe lower derivative distortion bound to the univalent disk map \(g\circ\kappa^{-1}\); this gives \(|g'(\zeta)|\gtrsim s^{-3}\) uniformly in the given range. For each \(w\) close to but distinct from \(w_0\), choose the logarithm lift with \(|\operatorname{Im}\zeta|\le\pi\). Its inverse derivative contribution gives
+\[
+ \rho(w)\ge c |w-w_0|^{-2}\big[\log(\epsilon/|w-w_0|)\big]^{-6}
+\quad\text{a.e. near }w_0.
+\]
+This is radially nonintegrable: the same angular intervals in Section 1 force a lower bound by a constant times \(|r-r_0|^{-2}[\log(\epsilon/|r-r_0|)]^{-6}\) at almost every nearby \(r\). To see the constants directly, restrict angles to a fixed small multiple of \(|r-r_0|\), so the planar distance is between \(|r-r_0|\) and a fixed constant times \(|r-r_0|\). This excludes every isolated nonzero inverse singularity.
+
+If \(S\) is countable then \(S\setminus\{0\}\), relatively closed in \(\mathbb D^*\), is locally compact and would have an isolated point when nonempty, by Baire. Thus \(S\subset\{0\}\). The connected source \(\mathbb D\setminus\phi^{-1}(0)\) then covers \(\mathbb D^*\); the induced subgroup of \(\pi_1(\mathbb D^*)=\mathbb Z\) contains the nonzero winding \(m\) of a loop around 0 in the source, so the cover has finite degree. Section 2 applies. The same argument shows that the relatively closed nonzero singular set of any nonmonomial solution is nonempty and has no isolated points.

@@ -1,5 +1,7 @@
 # A connected family of weighted fair diagrams
 
+> **Verification campaign (2026-12):** VERIFIED (a connected family; nothing about repairability) — [report](../../review/reports/p1e.md)
+
 **Theorem.** Fix an eight-group input in three dimensions in affine general position, with stocks A = 8(k−2), B = 6, C = D = 5, where k≥3. There is a compact connected family of limiting regular diagrams, with fractional allocations, meeting both ends of the weight interval [0,1]. Each member balances total and A masses and gives equal values in its eight cells of
 
 ```math
@@ -18,7 +20,7 @@ Write W_n for the reduced permutation representation on the n leaves. Its associ
 w_1(\lambda _h)^2 w_{2(n-2)}(E_h\oplus E_h).
 ```
 
-On the fiber the second factor is the product of the corresponding top classes of the two smaller trees. Its fiber integral mod 2 is 1 by induction; integrating the first factor on RP² also gives 1. The base h=1 is just the tautological calculation on RP². In particular for n=8 this is a rank-14 bundle with odd Euler number mod 2. Compare the binary configuration-space construction in [Karasev–Hubard–Aronov, §6.3](https://arxiv.org/abs/1306.2741).
+On the fiber the second factor is the product of the corresponding top classes of the two smaller trees. Its fiber integral mod 2 is 1 by induction; integrating the first factor on RP² also gives 1. The base h=1 is just the tautological calculation on RP². In particular for n=8 this is a rank-14 bundle with odd Euler number mod 2. This is the binary-tree (wreath product of spheres) argument for n=2^h recorded in [Karasev–Hubard–Aronov, §5.4, see also §6.3](https://arxiv.org/abs/1306.2741), specialized to d=3.
 
 ### Continuation lemma
 
@@ -37,3 +39,9 @@ A limit record is still a valid diagram and allocation. Indeed, the sites remain
 ### Consequences for a hypothetical counterexample
 
 At t=0 a common positive value would force B>1 in all eight cells, and a common negative value would force D>1 in all eight cells, both impossible. Hence B,D are not overfull. If C were also nowhere overfull, the full witness flow would round, so C is overfull somewhere on any counterexample. At t=1 exchange C,D. In the interior, [weighted Hall localization](09-weighted-Hall-localization.md) gives four C- and four D-dominant cells with overflows u,v and tu=(1−t)v. On a counterexample u=1/4 for t<1/4 and v=1/4 for t>3/4. At t=1/2 if both overflows are strict, at most three cells are cross-positive. These are restrictions on a counterexample's family, not a proof of a partition.
+
+## Prior work and what is new
+
+- **Not new.** The nonvanishing mod 2 of the top Stiefel–Whitney class of the (d−1)-fold sum of the reduced permutation bundle over the wreath product of spheres for n=2^h ([Karasev–Hubard–Aronov](https://arxiv.org/abs/1306.2741), §5.4, attributed there to earlier work; iterated convex equipartitions of this kind are also studied by Blagojević–Sadovek, [arXiv:2305.10711](https://arxiv.org/abs/2305.10711)); continuous equal-mass site-indexed power diagrams (KHA §2); the continuation lemma is the classical Leray–Schauder/Whyburn continuation argument (for a general formulation see the Pötzsche–Skiba reference in [PRIORITY.md](PRIORITY.md)); components equal quasicomponents in compact Hausdorff spaces.
+- **New here.** The application to the weighted functional F_t on the eight-group saturated stock, the recording in the diagonal quotient that makes the limiting family consist of actual power diagrams, and the endpoint restrictions on a hypothetical counterexample. No earlier statement was found (see the report).
+- **Reproducibility.** No computation is used.

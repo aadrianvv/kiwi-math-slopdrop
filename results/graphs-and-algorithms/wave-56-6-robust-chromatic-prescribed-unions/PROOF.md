@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/prescribed-robust-union-replay.py`](checks/prescribed-robust-union-replay.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits source Thm. 5(iv) factor-1 sharpness; retained scope is arbitrary prescribed-factor amplification/interval.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-56-6.md)
 
 ---
 
@@ -23,7 +24,7 @@ In particular, if all $`q_i\ge2`$, the union can be strictly below, equal to, or
 
 Take optimal robust colorings of the factors. The induced union inside each intersection cell is a union of $`k`$ pseudoforests. Such a union has an edge partition into $`k`$ pseudoforests, by assigning each edge to one factor containing it. So it requires at most $`b_k`$ colors, and disjoint palettes across at most $`Q`$ cells give the upper bound. The lower endpoint follows by monotonicity.
 
-The density bound $`e(X[U])\le k|U|`$ for all subsets $`U`$ lets one peel vertices with degree at most $`2k-1`$; the remaining core, if any, is $`2k`$-regular. In a spanning tree of each component, take vertices in an order where nonroots precede their parent. Greedily color each nonroot with a color having at most one earlier neighbor, and the final root with a color having at most two earlier neighbors. This yields forests before each component root and pseudoforests afterward. Reinserting the peeled vertices in reverse similarly keeps all color classes pseudoforests. This proves $`b_k\le k`$; this upper-bound argument is already in our Wave 51 companion, not part of the new claim. The previously used decomposition of $`K_{2k+1}`$ into $`k`$ two-factors gives $`b_k\ge \lceil(2k+1)/3\rceil`$, as classes of a clique have capacity three. These bounds agree at $`k=2,3`$.
+The density bound $`e(X[U])\le k|U|`$ for all subsets $`U`$ lets one peel vertices with degree at most $`2k-1`$; the remaining core, if any, is $`2k`$-regular. In a spanning tree of each component, take vertices in an order where nonroots precede their parent. Greedily color each nonroot with a color having at most one earlier neighbor, and the final root with a color having at most two earlier neighbors. This yields forests before each component root and pseudoforests afterward. Reinserting the peeled vertices in reverse similarly keeps all color classes pseudoforests. This proves $`b_k\le k`$; this upper-bound argument is already in the companion section of [Wave 51.5](../wave-51-5-bacso-patkos-tuza-vizer-robust-line-graph/PROOF.md), not part of the new claim. The previously used decomposition of $`K_{2k+1}`$ into $`k`$ two-factors gives $`b_k\ge \lceil(2k+1)/3\rceil`$, as classes of a clique have capacity three. These bounds agree at $`k=2,3`$.
 
 ## Sharpness: amplify one cell without losing any colors across cells
 
@@ -38,3 +39,39 @@ To enforce exact prescribed factor values, add private disjoint vertex blocks: o
 Start with only the private blocks, where the union parameter is $`\max_iq_i`$, and then add the main graph's edges one at a time to their factors until the construction is finished. Every factor stays at its prescribed value: the private block is always present, and the main factor remains a subgraph of its final robust $`q_i`$-colorable graph. The union parameter is monotone and increases by at most one per edge addition, because one endpoint of the added edge can be given a new singleton color. The complete integer interval is thereby obtained.
 
 The amplification argument concerns the original prescribed-factor comparison, not the unrelated line-graph question answered in Wave 51.
+
+## Prior work and what is new
+
+Source: G. Bacsó, B. Patkós, Zs. Tuza, M. Vizer, *The robust chromatic number of graphs*,
+Graphs Combin. 40 (2024), article 89 ([arXiv:2305.01923](https://arxiv.org/abs/2305.01923),
+3 May 2023). In the arXiv version, Problem 3 asks (i) for matching lower and upper bounds on
+$`\chi_1(G_1\cup\dots\cup G_k)`$ and (ii), for $`k,t\ge2`$, for a comparison with
+$`\prod_i\chi_1(G_i)`$ when every $`\chi_1(G_i)\ge t`$. Prior ingredients: the pseudoforest
+characterization (Proposition 1(i)), monotonicity and disjoint-union rule (Theorem 5(i),(ii)),
+$`\chi_1(K_n)=\lceil n/3\rceil`$ (Example 1), and Theorem 5(iv): always
+$`\chi_1(G_1\cup\dots\cup G_k)\le(2k+1)\prod_i\chi_1(G_i)`$, and for some graphs
+$`\chi_1(G_1\cup\dots\cup G_k)\ge\tfrac{2k+1}{3}\prod_i\chi_1(G_i)`$ (Hamilton decomposition of
+$`K_{2k+1}`$, all factors equal to 1). The coefficient
+improvement $`2k+1\to b_k\le k`$ is the companion section of Wave 51.5 of this collection.
+What this writeup adds: for every prescribed tuple $`(q_1,\dots,q_k)`$ the exact set of
+attainable union values is $`[\max_i q_i,\,b_kQ]`$ (amplification by primary cells and the
+one-edge-at-a-time interpolation), which answers Problem 3(ii) completely and reduces
+Problem 3(i) to the single constant $`b_k`$ (exact for $`k=2,3`$). Searches of arXiv, Zenodo
+and the two follow-ups ([arXiv:2305.01927](https://arxiv.org/abs/2305.01927),
+[arXiv:2401.08324](https://arxiv.org/abs/2401.08324)) found no earlier statement of this kind.
+
+## Reproducibility
+
+Computation role: SANITY-ONLY (the lower bound is the written primary-cell argument).
+
+```
+python3 checks/prescribed-robust-union-replay.py
+```
+
+Standard library only; runtime under 0.1 s. Expected output: six lines, for the tuples
+(1,2), (2,2), (2,3), (1,1,2), (1,2,2), (2,2,2), ending
+`(2, 2, 2): all factors have the explicit colorings; sharp endpoints 2 and 24.` The script
+checks that the circular-distance classes of $`K_{2k+1}`$ ($`k=2,3`$) are pseudoforests, that
+each colour class of the stated colouring of every factor induces a pseudoforest, that
+distinct cells differ in some coordinate, that $`M>2(kQ-1)`$, and that $`K_{3,2}`$ is not a
+pseudoforest. The printed endpoints are the theorem's values, not computed optima.

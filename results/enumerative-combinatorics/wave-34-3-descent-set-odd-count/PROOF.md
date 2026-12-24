@@ -1,15 +1,17 @@
 > **ID:** `Wave 34.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2022
 > **Target / Source:** [MathOverflow 419698](https://mathoverflow.net/q/419698)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Tikhomirov’s Apr 2022 MO comments (f(63) and weight-6 ratio), PR #88642 (n <= 6), and 2009 binary-digit reduction; retained scope is the arbitrary-n rank formula.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
+> **Scope & Prior-Work Credit:** Question: R. Stanley, MO 419698 (5 Apr 2022). Credits the binary-digit and chain-parity reduction (Chebikin–Ehrenborg–Pylyavskyy–Readdy 2009, §2; Ehrenborg–Fox 2014, Thm 3.2), Tikhomirov’s Apr 2022 MO comment (exact f(63) and the six-ones ratio), Taylor’s MO comments and PR #88642 (n <= 6); retained scope is the arbitrary-n two-rank GF(2) formula. Two Zenodo records of 10 Dec 2026 by Z. He (25029547: f(63) by middle-rank cancellation; 25030319: an all-n half-cube Walsh formula) are parallel work.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.25029547](https://doi.org/10.5281/zenodo.25029547)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-34-3.md)
 
 ---
 
 # An exact two-rank formula for the number of odd descent-set counts
 
-**Target.** [Amdeberhan, MathOverflow 419698](https://mathoverflow.net/questions/419698/number-of-sets-s-for-which-number-of-permutations-in-s-n-with-descent-set-s)
+**Target.** [Stanley, MathOverflow 419698](https://mathoverflow.net/questions/419698/number-of-sets-s-for-which-number-of-permutations-in-s-n-with-descent-set-s)
 asks for a formula or recurrence for the number f(n) of descent sets S
 whose exact descent-class cardinality is odd. The Boolean rank
 (popcount) reduction and the values for at most five binary ones are
@@ -18,7 +20,10 @@ A [Left to Solve formalization report](https://lefttosolve.com/p/mo-419698)
 records only six small n-values and explicitly identifies this mismatch
 with the arbitrary-n question. Our result is an all-n rank formula,
 removing two entire middle layers from the exponential summation, and
-an exact evaluation f(63)=2,290,502,554,263,486,464.
+a recomputation of f(63)=2,290,502,554,263,486,464, a value already given
+by Mikhail Tikhomirov in a comment on the question (6 April 2022) as
+2^36·11·1031·2939. *(Verification campaign: the question was asked by
+Richard Stanley, not Amdeberhan; the f(63) value is not new.)*
 Novelty is a bounded search judgment, not a prioritized publication claim.
 
 ## 1. Parity and the Boolean lattice (prior reduction)
@@ -125,3 +130,17 @@ giving (2^62−30,680,909,900,414,976)/2 =
 integer is multiplied by 2^{n−63}. The C++ replay uses binary Gaussian
 elimination; the alternate version eliminates the transposed system
 first.
+
+> **Verification campaign note.** The C++ replay described here is not
+> bundled in this repository. The value agrees with Tikhomirov's 2022
+> value; the bundled script `checks/check_odd_descent_counts.py` checks
+> the formula of Section 2 for h ≤ 5 (see Reproducibility) but does not
+> redo the h = 6 evaluation.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+The question is Richard Stanley's (MathOverflow 419698, 5 April 2022). The reduction of Section 1 is Chebikin–Ehrenborg–Pylyavskyy–Readdy, *Cyclotomic factors of the descent set polynomial*, J. Combin. Theory Ser. A 116 (2009) 247–264 ([arXiv 0705.2451](https://arxiv.org/abs/0705.2451)), Theorem 2.1 and Lemmas 2.6–2.8, with the proportions for at most five binary ones in their Table 1; the parity of $`\beta_n(S)`$ as a reduced Euler characteristic of an induced subcomplex of the Boolean order complex is Ehrenborg–Fox, *The descent set polynomial revisited* ([arXiv 1408.6858](https://arxiv.org/abs/1408.6858)), Theorem 3.2, and their concluding remarks ask for the six-ones case. In the comments on the question, Tikhomirov gave $`f(63)=2^{36}\cdot11\cdot1031\cdot2939`$ (6 April 2022) and Taylor described the chain/sublattice reformulation and size data (6 and 11 April 2022). Two Zenodo records by Z. He, both created on 10 December 2026 shortly before this collection's public release, overlap with this file: [10.5281/zenodo.25029547](https://doi.org/10.5281/zenodo.25029547) (02:11 UTC) computes $`f(63)`$ by summing out the middle rank of the six-element Boolean lattice and then an affine phase over the next rank, the same mechanism as Sections 2–3 here specialised to h = 6; [10.5281/zenodo.25030319](https://doi.org/10.5281/zenodo.25030319) (03:13 UTC) gives a different exact formula for every n, with the subset-size refinement, via one Walsh transform on a half cube of size $`2^{N}`$, $`N=2^{h-1}-1`$. What only this file has: the general two-consecutive-rank GF(2) formula, which for every h ≥ 3 sums over $`2^{m-u-v}`$ subsets of the remaining ranks. What only the records have: the size refinement and the half-cube Walsh formula (25030319), and the explicit orbit tables for h = 6 (25029547).
+
+## Reproducibility
+
+`python3 checks/check_odd_descent_counts.py` (standard library; about 1.3 s) recomputes $`f(n)`$ for n ≤ 15 from exact descent-class counts (matching the values in the question), checks the chain-parity reduction for n ≤ 15, checks the two-rank formula against brute force for h = 3, 4 (all admissible r) and for h = 5 against $`f(31)=2^{17}\cdot13\cdot307`$, and checks the arithmetic identity between the f(63) of Section 3 and Tikhomirov's value. It does not redo the h = 6 evaluation. Computation role: SANITY-ONLY for the formula (proved in Section 2); the f(63) value rests on the unbundled C++ computation and on its agreement with two independent computations (Tikhomirov 2022; He, Zenodo 25029547).

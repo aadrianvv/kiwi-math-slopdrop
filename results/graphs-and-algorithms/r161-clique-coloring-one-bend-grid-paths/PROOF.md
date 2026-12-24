@@ -1,0 +1,33 @@
+# Two-clique-coloring one-bend grid paths is NP-complete
+
+[Bonomo, Mazzoleni and Stein, §4](https://arxiv.org/abs/1602.06723), ask for the computational complexity of 2-clique-coloring and 3-clique-coloring $B_1$-EPG graphs. We answer the first question. [Bacsó et al.](https://doi.org/10.1137/S0895480199359995) already proved NP-completeness on subcubic graphs. Here the point is to realize the constraints as intersections of one-bend grid paths in a single orientation. See the [source notes](SOURCES.md).
+
+A grid path is a vertex of the graph. Two vertices are adjacent exactly when their paths share a grid edge. A $B_1$-EPG representation has at most one bend per path. A 2-clique-coloring assigns two available colors to the vertices so that every inclusion-maximal clique of size at least two uses both colors.
+
+**Theorem.** Deciding 2-clique-colorability is NP-complete even given a representation with every path an L of a single orientation. In the hard instances every clique has a common grid edge. The graphs have maximum degree at most three and degeneracy at most two. The triangles are vertex-disjoint, can be required to have pairwise distance at least any prescribed constant, and deleting their edges leaves a forest. Counting 2-clique-colorings with named colors is #P-complete under polynomial-time Turing reductions even with these restrictions.
+
+For membership on general $B_1$-EPG input, we use the edge-or-claw characterization of Golumbic, Lipshteyn and Stern, stated as Theorem 2 of [Bonomo et al.](https://arxiv.org/abs/1602.06723). Each maximal clique either consists of all paths using a grid edge, or of all paths using at least two of three specified grid edges incident with a grid point. Maximality gives the word “all” since any two two-element subsets of three intersect. Compress the distinct coordinate values of all endpoints and bends in each axis to consecutive integers. This preserves edge intersections by preserving positive overlaps, so there are polynomially many candidates. Test each for maximality and the coloring condition. This proves NP and #P membership for represented graphs. If the graph alone is supplied with the class promised, NP membership follows by guessing the compressed representation as well. In the maximum-degree-three case even the verification without a drawing is immediate.
+
+## Encoding not-all-equal triples
+
+Use the positive Boolean constraint $\mathrm{NAE}(x,y,z)$, allowing repeated variables. Satisfiability for conjunctions of this one relation is NP-complete by [Schaefer’s dichotomy](https://doi.org/10.1145/800133.804350). Indeed neither constant assignment works, and the relation is not closed under AND, OR, majority or ternary XOR. For the first two use distinct unit vectors and their complements respectively. For the last two use all three unit vectors. We may assume all variables occur.
+
+For each variable make a path of vertices alternating between occurrence vertices $U_i$ and intervening vertices, starting and ending at occurrences. Give the occurrences globally distinct consecutive indices $i=1,\ldots,N$, grouping occurrences of the same variable consecutively. For each triple make a triangle, with a different vertex $T_i$ for each of its three occurrences. Join each $U_i$ to $T_i$ by a path of even length $s+2$, using private internal vertices, where $s\ge0$ is fixed and even.
+
+The only triangles are the specified ones. Indeed their edges are the only edges outside the forest of variable paths with pendant paths ending at the vertices $T_i$, and no two $T_i$ have a common forest neighbor. Hence the maximal cliques of size at least two are the triangles and the individual forest edges. Colors alternate on all forest edges, forcing every occurrence and every corresponding triangle vertex for a given variable to have one common color. Conversely, for any assignment the coloring of the forest is then unique. The triangles enforce exactly the NAE constraints, giving a bijection.
+
+The graph is subcubic. The vertices of degree three have induced maximum degree at most two, proving the degeneracy assertion. Distinct triangles have distance at least $2(s+2)$.
+
+## One orientation suffices
+
+Represent every vertex by two positive-length arms extending right and up from its bend. Use a distinct horizontal row for each variable and each triple. Put all variable rows below all triple rows, with $s$ intermediate rows $y_1<\cdots<y_s$ between the two groups. Space the designated rows at least four units apart. For occurrence $i$ let $x_i=8i$.
+
+* On the variable row, use the horizontal interval $[x_i-2,x_i+3]$ for $U_i$. For consecutive occurrences of the same variable use $[x_i+2,x_i+7]$ for the intervening vertex. Give each of these paths a vertical arm of length one at its left end.
+* On the triple row use $[x_i,8N+2]$ for $T_i$ and a vertical arm of length one at $x_i$. The three horizontal intervals of a triple contain the same final grid edge.
+* For the internal vertices joining $U_i$ to $T_i$, write $y_0$ for the variable row and $y_{s+1}$ for the triple row. At each $(x_i,y_j)$ for $0\le j\le s$ start a horizontal arm of length one and a vertical arm ending at height $y_{j+1}+1$.
+
+On the variable row the first internal vertex meets just $U_i$ along its horizontal arm. The intervening intervals overlap only their two intended occurrence intervals. On intermediate rows the unit arms in different columns are disjoint. The vertical stubs of the variable paths and intervening vertices have pairwise distinct abscissae congruent to $6$ or $2$ modulo eight. On column $x_i$ consecutive vertical arms of the joining path, including the final arm of $T_i$, share one edge, and no nonconsecutive arms meet. Perpendicular crossings never give adjacency. Thus the representation realizes exactly the specified graph, in a grid of linear side length for fixed $s$. Every triangle shares a grid edge, which also proves the common-edge property for all cliques.
+
+## Counting
+
+Given a graph $H$, use a variable $F$ and one variable $X_v$ per vertex. For each edge $uv$ impose $\mathrm{NAE}(F,X_u,X_v)$. For either fixed value of $F$, the vertices with $X_v=F$ form an arbitrary independent set, bijectively. Isolated vertices may be removed first, multiplying the independent-set count by two per removed vertex, and the edgeless case is immediate. The preceding construction therefore gives exactly twice the independent-set count on the remaining graph. Counting independent sets is #P-complete by the equivalent vertex-cover problem of [Valiant](https://doi.org/10.1137/0208032). This proves the counting assertion.

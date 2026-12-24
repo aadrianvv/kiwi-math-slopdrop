@@ -1,5 +1,7 @@
 # Weighted simultaneous partitions localize the eight-group Hall failure
 
+> **Verification campaign (2026-12):** VERIFIED (one sentence at t=1/2 clarified) — [report](../../review/reports/p1e.md)
+
 This proves a precise necessary condition for failure of support-based rounding at a two-weight fair division. The argument works in the full even saturated family (2r(k−2),2r−2,r+1,r+1), in R³, with r≥2, even though first-plane recursion can fail.
 
 ## Run a two-weight fair division
@@ -59,6 +61,12 @@ with the B-eligible rows including every cross-positive one.
 Two consequences:
 
 - If t<1/r and u<1/r, then v=t u/(1−t)<1/[r(r−1)]. Cross masses are positive in both directions, so b_H,b_J≥1 for a failing cut. The displayed left-hand side is at most (r−1)(u+v)<1. Thus there is no failure. In this parameter range, the only possible obstruction is exact concentration of all C into its r dominant cells, u=1/r (the reverse holds for t>1−1/r).
-- At t=1/2 we have u=v<1/r. Failure requires b<r, so all cross-positive mass lies in fewer than r cells in total. For r=4, spreading cross-positive mass across four or more cells gives a full witness flow.
+- At t=1/2 we have u=v. (The value u=v=1/r is not excluded by the equations; it puts all r+1 points of C on r cells and direct rounding then fails outright. It is outside the standing assumption u,v<1/r of this section.) Under that assumption, failure requires b<r, so all cross-positive mass lies in fewer than r cells in total. For r=4, spreading cross-positive mass across four or more cells gives a full witness flow.
 
 All these conditions concern positive limiting point eligibility and therefore suffice for exact rounding when met. They do not prove existence of a weighted zero avoiding the residual concentration. For example, with r=4 and u=v=1/5 the abstract mass conditions permit a Hall obstruction: concentrate each cross mass in one opposite cell (B masses there 3/5 and in other cells 4/5); a single B point eligible only in the two cross cells, together with all C,D points, gives a deficient cut. This is merely an abstract eligible-allocation example, not a geometric counterexample.
+
+## Prior work and what is new
+
+- **Not new.** The continuous equalization of total mass, A mass and one continuous functional for any number of convex parts is [Akopyan–Avvakumov–Karasev, Theorem 7.1](https://arxiv.org/abs/1804.03057) (an appendix result of the published version; its hypotheses are checked in [08](08-signed-witness-criterion.md)); the convex parts have disjoint interiors, so the pairwise-separator limit of the [common rounding step](README.md#two-common-elementary-steps) applies. The displayed cut condition is max-flow min-cut for the network points → (cell, color) slots of capacity one → cells of capacity two.
+- **New here.** The two-weight functional F_t on the saturated even stocks and the localization of every Hall failure (all of C and D selected, exactly b−1 B points, every cross-positive cell B-eligible, and the inequality (r−b_H)u+(r−b_J)v≥1). No earlier statement was found (see the report).
+- **Reproducibility.** No computation is used. The localization was tested in the verification campaign on random abstract eligibility supports satisfying the stated mass conditions (scratch check, see the report). The geometric realization of the closing abstract example is [12](12-geometric-bad-zero-and-repair.md).

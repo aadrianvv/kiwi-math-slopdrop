@@ -28,6 +28,433 @@ exact match from a separately checked lemma or a restricted version. Use no
 computation explicitly. Run `lake build` and inspect the theorem's
 `#print axioms` output before marking it verified.
 
+## P5a sharp logarithmic orders for increasing subsequences in walks
+
+[The Lean entry point](KiwiLean/P5a.lean) covers the original weak-order
+statement on the first $n$ positions, including time zero:
+
+- [Universal upper bound](KiwiLean/P5a/FineSharp.lean): mean order at most
+  $\sqrt n (\log n)^{3/2}$ for any centered iid real increments of finite
+  positive variance.
+- [Lattice-through-zero law](KiwiLean/P5a/LatticeSelector.lean): sharp mean
+  order $\sqrt n (\log n)^{3/2}$ for arbitrary real lattice spacing,
+  including a possible atom at zero.
+- [Spread-out law](KiwiLean/P5a/SpreadOrder.lean): sharp mean order
+  $\sqrt n (\log n)^{3/4}$ when some convolution power has a nonzero
+  absolutely continuous component. No density regularity is assumed.
+- Both sharp orders include tightness in both directions and the
+  almost-sure and mean logarithmic exponents. The [ABP probability
+  threshold](KiwiLean/P5a/ABPQuestion.lean) includes all exponents above
+  $3/2$ and the simple-walk obstruction below $3/2$.
+
+[The finite fair-word selector](KiwiLean/P5a/RecordSelector.lean) discharges
+the shared assumption of the lower-bound transfers. No critical unit
+constant, leading constant, or almost-sure constant-factor estimate is
+claimed.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P5a/*.lean | sort -u)
+bash replays/check-p5a.sh
+```
+
+## P5b strict subsequences of continuous walks
+
+[The ranked Lean theorems](KiwiLean/P5b/Ranked.lean) cover centered Gaussian,
+symmetric uniform and centered Laplace increments at every positive
+parameter. For the strict LIS through positions $S_0,\ldots,S_{n-1}$, the
+mean order is exactly $\sqrt n (\log n)^{3/4}$. The normalized score for
+Mendonça's two-term prediction tends to zero in expectation, in probability
+and almost surely. [The canonical iid models](KiwiLean/P5b/Models.lean)
+instantiate all three laws without supplied walk hypotheses.
+
+[The no-ties theorem](KiwiLean/P5b/Strict.lean) identifies strict and weak
+lengths at all horizons almost surely. [The general density comparison](KiwiLean/P5b/Comparison.lean)
+reuses P5a and requires no regularity or bound on the density.
+
+```bash
+bash replays/check-p5b.sh
+```
+
+## P5d fixed-covariance walk exponents
+
+[The cell count](KiwiLean/P5d/CellCount.lean) is the maximum number of
+time cells with a single compatible monotone selection on a continuous path.
+Its superlevel sets are closed. [The second-moment bound](KiwiLean/P5d/CellMoment.lean)
+transfers the upper bound along weakly convergent path laws, and the
+[discrete block estimate](KiwiLean/P5d/DiscreteBlocks.lean) relates these
+counts to increasing subsequences on a walk grid. The [first-crossing
+estimate](KiwiLean/P5d/ResidualTail.lean) pays a single factor two over all
+mesh blocks. The [finite-word estimates](KiwiLean/P5d/DisjointBlocks.lean)
+give geometric decay for failure across disjoint iid blocks, and the
+[geometric tail bounds](KiwiLean/P5d/TailMoment.lean) bound second moments
+and maxima. [The dyadic invariance theorem](KiwiLean/P5d/DyadicLaw.lean)
+checks weak convergence of the actual polygonal walk laws and a
+fixed-scale second-moment upper bound.
+[Existence and uniqueness](KiwiLean/P5d/BrownianExistence.lean) now construct
+the covariance-matched continuous Gaussian comparison law on path space
+directly from the walk assumptions. [The exponent upper bound](KiwiLean/P5d/IIDUpper.lean)
+starts only from the walk assumptions and checks that the Brownian
+expected cell counts have a limiting exponent. That exponent bounds
+both weak and strict walk subsequence counts from above, in expectation
+and almost surely. [The matching lower transfer](KiwiLean/P5d/GainAssembly.lean)
+now constructs the sharp Gaussian gap certificates from the walk
+assumptions. [The fixed-covariance theorem](KiwiLean/P5d/CanonicalExponent.lean)
+proves equality of the strict and weak walk exponents with the Brownian
+cell-count exponent, in expectation and almost surely, for every centered
+iid walk with finite second moments and positive-definite covariance.
+[Compact attainment](KiwiLean/P5d/AttainedExponent.lean) checks that the
+same exponent is the greatest Hausdorff dimension for strict and weak
+Brownian restrictions, attained by one compact set with each coordinate
+strictly increasing. [The high-dimensional theorem](KiwiLean/P5d/HighDimension.lean)
+checks $d\gamma(I_d)\to1$, including a realization of the signed-axis walk
+and the corresponding almost-sure and mean exponent bounds.
+[Finite Gaussian approximation](KiwiLean/P5d/CanonicalApproximation.lean)
+checks the stated $O(\log m/m)$ error for the continuous cells and the strict
+and weak integer Gaussian samples. [The Gaussian walk theorem](KiwiLean/P5d/GaussianLogLog.lean)
+checks the $O(\log\log n)$ error for both orders in expectation and almost
+surely for Gaussian increments. [The exponential-moment theorem](KiwiLean/P5d/ExponentialRate.lean)
+now proves the same log-log rate under the general local exponential-moment
+hypothesis, with a [signed-axis specialization](KiwiLean/P5d/SimpleLogLog.lean).
+The proof uses [finite Gaussian replacement](../projects/monotone-subsequences-of-walks/supporting/walks/finite-replacement.md),
+not a strong-coupling hypothesis. [The full ranked statement](KiwiLean/P5d/FullFixedCovariance.lean)
+combines these conclusions and establishes attainment for both Hausdorff
+and upper Minkowski dimension. Companion results about other cone orders,
+continuity moduli and projections are outside this badge.
+[Covariance invariance](KiwiLean/P5d/CanonicalBrownian.lean) checks that
+the comparison law depends only on the increment covariance matrix.
+[Finite Gaussian expectations](KiwiLean/P5d/FiniteGaussian.lean) identify
+the sampled integer Gaussian walk with finite-dimensional Gaussian
+integrals. [Covariance continuity of the path law](KiwiLean/P5d/CovarianceLaw.lean)
+and [the finite-gap semicontinuity lemmas](KiwiLean/P5d/GapContinuity.lean)
+are checked separately. [Coupling comparison](KiwiLean/P5d/StrongCompare.lean)
+does not establish the existence of a strong coupling.
+[The two-sided transfer](KiwiLean/P5d/TwoSided.lean) proves both
+walk exponent limits from the sharp Gaussian gap certificates,
+which the matching lower transfer now supplies.
+[The clustering estimate](KiwiLean/P5d/ClusterTail.lean) and
+[the coupled-mean bound](KiwiLean/P5d/CoupledMean.lean) control intermediate
+terms for that estimate. [The oscillation estimate](KiwiLean/P5d/GaussianExcursion.lean)
+bounds between-grid deviations under the continuous comparison law.
+
+```bash
+lake build KiwiLean.P5d.CellMoment KiwiLean.P5d.DiscreteBlocks
+lake build KiwiLean.P5d.ResidualTail KiwiLean.P5d.DisjointBlocks KiwiLean.P5d.TailMoment
+lake build KiwiLean.P5d.IIDUpper KiwiLean.P5d.FiniteGaussian KiwiLean.P5d.TwoSided
+lake env lean -DwarningAsError=true KiwiLean/P5d/IIDUpper.lean
+bash replays/check-p5d.sh
+```
+
+## P5e strict planar and cone bounds
+
+[Ordered hits](KiwiLean/P5e/OrderedLimit.lean) satisfy a uniform bound that
+passes from Gaussian walk meshes to continuous paths. The
+[planar Gaussian law](KiwiLean/P5e/WienerMesh.lean) therefore rules out
+order-preserving tracking of any straight segment with positive horizontal
+length, almost surely. The [adaptive extension](KiwiLean/P5e/AdaptiveTail.lean)
+also rules out arbitrarily fine approximate tracking with varying meshes,
+origins and directions when the geometric parameters stay bounded and the
+horizontal length stays bounded away from zero.
+[The segment probability bound](KiwiLean/P5e/SegmentTest.lean) removes the
+fixed box and makes the probability arbitrarily small as tolerance shrinks.
+[The square-visit bound](KiwiLean/P5e/VisitTail.lean) controls occupied time
+cells simultaneously over all spatial squares, with a squared logarithm
+and arbitrarily high polynomial tail decay. These are the two path
+estimates in Section 1. [The regular-lineage theorem](KiwiLean/P5e/RegularLineage.lean)
+checks the simultaneous Section 2 bound: almost surely, all sufficiently
+deep lineages have at most one exceptional level per ten levels.
+[The small-branching count](KiwiLean/P5e/SmallBranching.lean) checks the
+sparse side of Section 4, including that the remaining paths have many
+large regular levels. [The spatial count](KiwiLean/P5e/TileTail.lean)
+checks a strict exponential saving for dyadic cells with many bend-or-gap
+ancestors. [Witness separation](KiwiLean/P5e/SideSpan.lean) and
+[segment forcing](KiwiLean/P5e/TileRealization.lean) check local pieces of
+the geometric transfer. [The two-grid spatial cover](KiwiLean/P5e/TileCover.lean)
+checks a strict exponent saving for charged points, and
+[the metric-covering conclusion](KiwiLean/P5e/TimeCover.lean) transfers a
+sparse-time-or-spatial-charge decomposition to the all-small-radius covering
+bound of exponent below one half.
+[The standard planar upper theorem](KiwiLean/P5e/StandardUpper.lean)
+now discharges the geometric decomposition and proves the strict upper
+bound simultaneously for all monotone restrictions, as well as
+$\gamma_2<1/2$. [The walk upper bound](KiwiLean/P5e/PlanarWalkUpper.lean)
+gives the corresponding eventual power bound for every centered iid
+walk of covariance $c I_2$, $c>0$.
+
+```bash
+lake build KiwiLean.P5e.SegmentTest KiwiLean.P5e.VisitTail KiwiLean.P5e.RegularLineage KiwiLean.P5e.CombineCounts
+lake build KiwiLean.P5e.StandardUpper KiwiLean.P5e.PlanarWalkUpper
+lake env lean -DwarningAsError=true KiwiLean/P5e/SegmentTest.lean
+lake env lean -DwarningAsError=true KiwiLean/P5e/VisitTail.lean
+```
+
+### Planar lower bound and walk lower powers
+
+[The finite insertion bound](KiwiLean/P5e/BonusGroups.lean) gives probability
+at least `(1/16)^32` for 32 successful blocks under the stated iid, reward,
+and cap assumptions. [The clipped duration estimate](KiwiLean/P5e/HorizonThreshold.lean)
+controls the time budget under a cubic-scale duration tail.
+[The continuation bound](KiwiLean/P5e/RestartComposition.lean) combines
+a stopped prefix with an exit condition that depends on the stopping
+position, assuming the stated product law. [Uniform tube support](KiwiLean/P5e/TubeSupport.lean)
+gives a positive probability, uniform over planar target paths starting at zero
+with a fixed Lipschitz bound, that the actual standard Wiener path stays inside
+a prescribed tube. [The finite-horizon transfer](KiwiLean/P5e/HorizonRate.lean)
+converts the stopped reward estimates into an exponent inequality.
+[The stopped-path assembly](KiwiLean/P5e/PlanarLower.lean) supplies the
+required estimates, including the planar cone exit tail and the compact
+entrance estimate. [The planar endpoints](KiwiLean/P5e/PlanarBounds.lean)
+verify $1/3<\gamma_2<1/2$ for the Brownian expected cell-count exponent.
+They also verify a power above $1/3$ for strict and weak subsequences in
+centered iid isotropic walks, in expectation and almost surely, including
+an explicit signed-axis specialization. The power bound does not require
+the sharp P5d comparison. With that comparison, [the exact walk transfer](KiwiLean/P5e/PlanarWalkExponent.lean)
+now identifies the strict and weak walk exponents, in expectation and
+almost surely, with this same exponent, including signed-axis walks.
+[Planar dimension maxima](KiwiLean/P5e/PlanarDimensionMaxima.lean) checks
+that a single compact strictly ordered set attains this exponent as both
+Hausdorff and upper Minkowski dimension, and maximizes both dimensions
+among all weakly monotone sets.
+
+### General cones and the explicit wedge formula
+
+[The cone interval](KiwiLean/P5e/ConeRanked.lean) applies to every closed
+convex pointed cone with nonempty interior in dimension at least two and
+positive definite Brownian covariance. Lean checks the attained first
+Dirichlet eigenvalue of the whitened exterior and the two-sided exit powers.
+For the original cone order, the limiting expected dyadic cell-count
+exponent lies strictly above the greedy exit exponent and below one half.
+[The wedge specialization](KiwiLean/P5e/WedgeRanked.lean) evaluates the
+greedy exponent in terms of the whitened aperture. The separate
+[cone walk transfer](KiwiLean/P5e/ConeWalkUpper.lean) is conditional on a sharp
+strict lower rate, and is not asserted unconditionally here.
+
+```bash
+bash replays/check-p5e.sh --full       # whole ranked entry and explicit wedge formula
+bash replays/check-p5e.sh --exact      # exact planar walks and attained dimensions
+bash replays/check-p5e.sh --direct     # Brownian bounds and direct walk lower powers
+bash replays/check-p5e.sh --brownian   # Brownian lower-bound closure only
+```
+
+## P6a linear extension rates
+
+[The two limits](KiwiLean/P6a.lean) hold at every fixed interior density.
+[Mesh counts](KiwiLean/P6a/GridVolume.lean) give the clique-polytope volume.
+[Discrete pyramids](KiwiLean/P6a/Pyramid.lean) give a volume product bound
+for a clique polytope and the complementary [stable-set polytope](KiwiLean/P6a/StableVolume.lean).
+The [graph](KiwiLean/P6a/PolytopeStability.lean) and
+[poset](KiwiLean/P6a/PosetStability.lean) stability theorems use finite
+tolerances for edit distance and part proportions at every interior density.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P6a/*.lean | sort -u)
+bash replays/check-p6a.sh
+```
+
+## P6b relative linear-extension asymptotics
+
+[The rounded poset constructions](KiwiLean/P6b/FloorParts.lean) satisfy the
+finite density thresholds for both extrema, and Lean checks their
+[relative Stirling estimate](KiwiLean/P6b/FloorEntropy.lean) and the
+[first-order rounding-phase exponent](KiwiLean/P6b/RoundingPhase.lean).
+The [finite near-multipartite upper bound](KiwiLean/P6b/ChamberCover.lean)
+uses integer mesh counting and an explicit permutation-tail bound.
+[The asymptotic near-multipartite bound](KiwiLean/P6b/MultipartiteAsymptotic.lean)
+and the [one- and two-vertex deletion estimates](KiwiLean/P6b/DeletionProfile.lean)
+are checked. The [mesh fiber bounds](KiwiLean/P6b/ReinsertionFiber.lean) bound
+the contribution outside the exceptional projected set.
+[The sharp graph theorem](KiwiLean/P6b/SharpGraph.lean) checks the global
+upper bound on each open density branch. It uses both deletion inequalities
+to rule out internal edges in the selected records. [The leading poset
+scales](KiwiLean/P6b/Leading.lean) then give both polynomial factors and the
+one-sided limit bounds. The [sharp graph witnesses](KiwiLean/P6b/SharpWitness.lean)
+attain the graph upper constant. For irrational small-part mass, there is a
+[common subsequence](KiwiLean/P6b/IrrationalExtrema.lean) on which both
+normalized poset extrema tend to one. In particular, the upper extremum has
+limit superior one and the lower extremum has limit inferior one. Lean
+also [rules out convergence](KiwiLean/P6b/IrrationalNonconvergence.lean):
+at half-integer phase, the sharp graph bound is uniformly unattainable
+because saturation would force the small part too close to an integer.
+At [reciprocal densities](KiwiLean/P6b/Reciprocal.lean) $p=1/k$, $k\ge 2$,
+both extremal ratios and the normalized graph maximum converge to one with
+the stated sharp normalizer. For two parts, [the finite candidate
+constructions](KiwiLean/P6b/TwoPartCandidates.lean) and the [loss bound for
+selected edges](KiwiLean/P6b/TwoPartEdgeCost.lean) are checked. The latter uses
+the [pair-polytope volume bound](KiwiLean/P6b/PairSweepTheorem.lean), which is
+[strict for disjoint edges](KiwiLean/P6b/PairSweepStrict.lean).
+[Phase constructions](KiwiLean/P6b/TwoPartMaxima.lean) for two parts and
+[profile constructions](KiwiLean/P6b/ProfileLower.lean) for three or more
+parts now give the candidate bounds for both actual poset extrema.
+The [factorial upper estimate](KiwiLean/P6b/SpreadUpper.lean) checks the
+large-class correction under its explicit mass and collision hypotheses.
+For the two-part converse, the [localized mixed-edge estimate](KiwiLean/P6b/TwoPartLocalized.lean)
+accounts for all tested edges after restoring the factorial normalization.
+[The midpoint shuffle estimate](KiwiLean/P6b/ShuffleRealization.lean) checks that
+almost all masks respect all sparse cross-comparisons simultaneously, with
+an explicit bound on the mass lost after forcing fixed slots.
+[The forcing bound](KiwiLean/P6b/ShuffleUniform.lean) is uniform for any
+fixed number of prescribed slots, for either chain. For exact optimizer
+classification, Lean checks the [incomparability equality case](KiwiLean/P6b/IncomparabilityStar.lean):
+at least one incomparable pair and exactly one more extension than
+incomparable pairs force a star, with the distinguished point incomparable
+to a consecutive segment of the remaining chain. The same file checks
+the comparison-star equality in the corresponding upper bound.
+[Uniform directions between almost completely joined layers](KiwiLean/P6b/MissingDirection.lean)
+and the [finite strict comparison with the missing-star candidate](KiwiLean/P6b/ExactStarEnvelope.lean)
+are also checked. The latter takes the per-size word counts and the
+nonstar remainder bound as hypotheses.
+For three or more parts, [the full phase limits](KiwiLean/P6b/ProfileLimits.lean)
+now check the matching upper bounds over arbitrary configurations. With the
+explicit phase factor, both poset extrema and the attained graph maximum
+have the stated asymptotic equivalents. For $0<p\le1/2$,
+[exact optimizer localization](KiwiLean/P6b/ExactLocalization.lean)
+now checks the near-saturation reduction for both objectives: there are
+boundedly many internal edges, sublinearly many missing cross-edges, and
+at least one of these two counts is zero. The [inversion recovery
+and single-boundary star argument](KiwiLean/P6b/ExactWordInversion.lean)
+and [prescribed assignment count](KiwiLean/P6b/ExactWordAssignment.lean)
+are checked steps towards the exact local comparison. For $1/2<p<1$,
+[the full two-part phase theorem](KiwiLean/P6b/TwoPartLimits.lean)
+checks both poset extrema and the attained graph maximum, with the
+distinct phase factors. The [resonance example](KiwiLean/P6b/TwoPartResonance.lean)
+checks the ratio $27/25$ at $p=17/25$ along $n\equiv3\pmod5$.
+The [missing-edge minimum and equality case](KiwiLean/P6b/ExactOrderEquality.lean)
+now check, as do [attainment and the complete minimum value formula at
+reciprocal densities](KiwiLean/P6b/ExactMinimumValues.lean).
+[The exact sorted lists](KiwiLean/P6b/ExactLists.lean) check both optimal
+values, all winning ties, and the structural recipes for every fixed
+$0<p\le1/2$ and all sufficiently large $n$. The
+[exact-count version](KiwiLean/P6b/ExactLevels.lean) compares directly at
+the two rounded comparison levels. [The nonstar remainder](KiwiLean/P6b/ExactNonstarRemainder.lean)
+and [the full fan counts](KiwiLean/P6b/ExactFanEquality.lean) discharge
+the counting estimates used in the upper optimizer theorem. The
+result gives the original eventual classification, not an effective
+onset in $n$.
+
+```bash
+bash replays/check-p6b.sh
+```
+
+## P6c Fishburn–Trotter extremizers
+
+[The affine classification](KiwiLean/P6c.lean) checks attainment, the
+two-sided order $n^{-r}$ of the maximum divided by $n!$, and all maximizing
+orders at exact comparison counts $m=an+b$. Lean handles the complete join
+(with its exact maximum), the fixed shortfall, and the noninteger slope.
+The separate uniform companion for varying comparison counts is not covered.
+
+```bash
+./replays/check-p6c.sh
+```
+
+## P16a prime supports
+
+[The exponent theorem](KiwiLean/P16a.lean) covers the full polynomial range of the
+excess, with a prescribed witness size uniform in the input family. The
+[collection lemma](KiwiLean/P16a/Collection.lean) lets later thinning retain
+a surplus even when the bicycles overlap. The [uniform estimate](KiwiLean/P16a/Uniform.lean)
+also allows the exponent to vary with n. It implies the moderate-deviation
+equivalent above the transition scale. The [full logarithmic equivalent](KiwiLean/P16a/LogEquivalent.lean)
+also covers the transition and all smaller values of log(n/t). The theorem
+`prime_support_log` needs only π(n) < k eventually and k/n → 0.
+The [quantile theorem](KiwiLean/P16a/Quantile.lean) bounds f directly using the
+t-th largest number of distinct prime factors. The [explicit equivalent](KiwiLean/P16a/QuantileEquivalent.lean)
+includes the endpoint where log(n/t) is little-o of log log n.
+
+The [dense equivalent](KiwiLean/P16a/DenseEquivalent.lean) handles
+log log n ≪ log(n/t) ≪ √(log n log log n), where both comparisons here
+mean little-o. Its two lower bounds come from a single prime-factor level
+and from paired products sharing a prime.
+
+The [transition theorem](KiwiLean/P16a/Transition.lean) proves both
+branches of the leading constant for each fixed 0 < c < √2.
+The upper bound groups full prime powers into two blocks. The lower
+bound uses deletion of overloaded sets in a random sample.
+
+The [global lower bound](KiwiLean/P16a/GlobalLower.lean) is uniform
+for 1 ≤ t ≤ n/2. It uses the shifted exponent evaluated at log(t log n)/log n,
+capped at 1, and both dense contributions.
+The [subcritical upper bound](KiwiLean/P16a/GlobalSubcritical.lean) reaches
+log(n/t) ≤ √(log n log log n). The [tilted bound](KiwiLean/P16a/TiltedUpper.lean)
+covers log t ≥ 0.505 log n and uses the same witness size for singles and pairs.
+
+The [global theorem](KiwiLean/P16a/GlobalUpper.lean) combines these estimates
+with the crossover bound. For every positive excess t = o(n) it gives
+Q ≪ f ≪ Q min{log Q, log(2 + t/π(∛n))}. The [corollary](KiwiLean/P16a/LogFactor.lean)
+states the error directly as a factor O(log f). The key [graph lemma](KiwiLean/P16a/Forest.lean)
+finds s units of excess in a graph with v vertices and v + u edges using
+at most 1000s(1 + v/u) log(2 + u/s) edges when 1 ≤ s ≤ u/4.
+
+The [small-excess result](KiwiLean/P16a/SharpEquivalent.lean) uses
+[PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
+at its Lean 4.35.0 release. Only the pairing of the large primes requires
+`MediumPNT`. That import brings in additional Mathlib modules, so the
+following build uses the full Mathlib cache.
+
+```bash
+lake exe cache get
+bash replays/check-p16a.sh
+```
+
+## P15c digital discrepancy
+
+[The four statements](KiwiLean/P15c.lean) cover nets of least quality t, nets
+with arbitrary generators and both corresponding sequence bounds. The star
+discrepancy is in count units. Fixed permutations of the digits include
+digital shifts. The [Fourier argument](KiwiLean/P15c/FourierKernel.lean)
+uses a finite sum over roots of unity and a second-moment bound.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P15c/*.lean | sort -u)
+bash replays/check-p15c.sh
+```
+
+## P7a extremal booksize
+
+[The Lean statements](KiwiLean/P7a.lean) give the sharp fixed-deficit formula and the
+growing-deficit asymptotic. The [finite argument](../projects/extremal-booksize/supporting/deficit/lean.md)
+uses a single cutoff and a membership count to avoid a subsequence extraction.
+The [two-sided bound](KiwiLean/P7a/Fixed.lean) also covers the weak edge threshold.
+
+```bash
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/P7a/*.lean | sort -u)
+bash replays/check-p7a.sh
+```
+
+## R011 constant unions and intersections
+
+[`acz_union` and `acz_intersection`](KiwiLean/R011Union.lean) give the sharp
+maximum for every admissible size. [`acz_equality`, `acz_small_equality` and
+`zero_equality`](KiwiLean/R011Equality.lean) classify the extremizers in the
+intersection formulation. [`R011.lean`](KiwiLean/R011.lean) gives the equivalent
+maximum over the free-coordinate count and the equality criterion in both
+formulations. [The proof](../results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/lean-proof.md) replaces the
+original entropy argument and numerical search with counting and exact
+binomial comparisons.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/R011*.lean | sort -u)
+bash replays/check-r011.sh
+```
+
+## R052 large holes
+
+The [four statements](KiwiLean/R052.lean) cover the entire ranked entry.
+
+- `valtr_even` gives the conjectured even dimensions. The [deletion proof](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-proof.md) proves `large_holes` in general position for every dimension at least three.
+- `valtr_nongeneric` gives the closed-hull result without general position, including the plane. The [ordered proof](../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/lean-extension.md) uses a second induction on the slope of a linear bound.
+- `valtr_bounded_unions` allows a fixed number of overlapping classes. Each bound counts points of one class, and the hole is empty in the whole union.
+
+```bash
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' KiwiLean/R052/*.lean | sort -u)
+bash replays/check-r052.sh
+```
+
+## P3a positive weights
+
+The positive-weight existence classification checks in both directions, with the singleton boundary case. The [separate replay](p3a-existence/README.md) pins the external Lean library used for the S-unit theorem. Run it with `--supplement` to check the full ranked claim, including the prescribed-constant criterion, the general least-onset procedure with every minimizing set, and the three exact dyadic examples with uniqueness.
+
 ## Full integration replay
 
 Run from this directory. The scope register covers both Lean tracks, including
@@ -326,3 +753,69 @@ edge, and the level-one triangle exception. It proves both pivot cases by
 dyadic elimination, then applies the real spectral theorem. The root
 multiplicity result and the exact dyadic adjacency description are checked
 without an external replay premise. See the [proof packet](../results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md).
+
+
+## R001: prescribed Ehrhart fluctuations and face indices
+
+[The characterization](KiwiLean/R001/FullCharacterization.lean) checks both
+directions in every dimension at least two for the actual lattice counts.
+It includes the common integer scale, exact face indices, and existence with
+origin symmetry. The [period spectrum](KiwiLean/R001/PeriodSpectrum.lean)
+also checks every attainable least period and the componentwise minimal
+suffix-LCM indices. Run `bash replays/check-r001.sh` from `formalization/`.
+The ordinary polynomial part and the least achievable scale are not claimed.
+
+
+## P11a: Ford's eleven-divisor endpoint separation
+
+[The Lean statements](KiwiLean/P11a/Main.lean) obtain logarithmic powers one and
+two at the square and fourth-power endpoints, and rule out any interval-only
+order in Ford's range. The prime estimates come from the pinned
+PrimeNumberTheoremAnd dependency. Run `bash replays/check-p11a.sh` from
+`formalization/` to replay the proof and check the axioms.
+
+## P9a: uniform quantitative lattice Helly bound (partial)
+
+[The finite-family reduction](KiwiLean/P9a/LatticeHelly.lean) reduces the
+quantitative Helly bound to a vertex estimate for lattice polytopes.
+[Integral slices](KiwiLean/P9a/LatticeSlice.lean) and [parity](KiwiLean/P9a/LatticeParity.lean)
+supply the finite combinatorial steps. [The uniform induction](KiwiLean/P9a/UniformReduction.lean)
+derives the claimed bound for all positive dimensions and point counts
+from a total-point vertex estimate and a bound on parallel lattice layers.
+[The polynomial width theorem](KiwiLean/P9a/PolynomialWidth.lean) checks
+the latter directly: all $L$ lattice points lie on at most
+$17d^4 L^{1/d}$ parallel lattice hyperplanes. The remaining Lean input is
+the total-point vertex estimate with coefficient eventually at most $2^d$.
+
+```bash
+lake build KiwiLean.P9a.PolynomialWidth
+lake env lean -DwarningAsError=true KiwiLean/P9a/PolynomialWidth.lean
+```
+
+## S0001: Aldous’s nonreversible meeting-time conjecture
+
+[Complete signed-generator theorem](KiwiLean/S0001/MeetingFinal.lean) verifies the stronger bound M ≤ 40(n−1)H and the original 160 bound; [cycle sharpness](KiwiLean/S0001/CutCycle.lean) verifies the known sharp order. See [scope and replay](S0001-SCOPE.md).
+
+## S0006: Rademacher–Vempala random-section convexity
+
+[All four manuscript scopes](S0006-SCOPE.md) are verified: the two-plane and affine counterexample, the fixed-dimensional obstruction, the proportional-dimensional theorem, and the exact crossover probability and distance limits. See the [strict replay script](replays/check-s0006.sh).
+
+## S0007: Kemeny’s eventual exact barbell maximizer
+
+[All four manuscript scopes](S0007-SCOPE.md) are verified, including the actual finite graph maximum, asymptotic error, and unrestricted stability and edit characterization. See the [strict replay script](replays/check-s0007.sh).
+
+## S0004: Ellipse maximizes planar convex-position probability
+
+[Full manuscript scope](S0004-SCOPE.md) verified, including the actual normalized iid law and the directional equality characterization. External Alexandrov–Fenchel source licensed and pinned; see the [strict replay script](replays/check-s0004.sh).
+
+## S0002: Schäffer’s unrestricted girth conjecture
+
+[Full ranked scope](S0002-SCOPE.md) verified, including strict unrestricted girth and nonellipsoidal equality at 2π. [Strict replay](replays/check-s0002.sh).
+
+## S0012: Galton–Watson flow dimension
+
+[Both ranked scopes](S0012-SCOPE.md) are verified: the strictly positive intrinsic heavy-tailed witness on actual boundary measures, and the general finite-extra-power strict dimension-drop theorem. [Strict replay](replays/check-s0012.sh).
+
+## R412: fixed-host metric embeddings
+
+[Exact ranked scope](R412-SCOPE.md) covers the original fixed-host approximation algorithm, including actual graph input, strictly positive metric subdivisions, uniform expected polynomial bit work, and the approximation guarantee. [Strict replay](replays/check-r412.sh).

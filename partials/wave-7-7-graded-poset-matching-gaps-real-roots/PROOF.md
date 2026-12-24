@@ -2,13 +2,14 @@
 > **Field:** Posets, set systems and topology · **Source Year:** 2024
 > **Target / Source:** [Original or related source](https://arxiv.org/abs/2412.07164)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-7-7.md)
 
 ---
 
 # Real-rooted order polytopes of layered posets with matching gaps (Wave 7 #7)
 
-**Scope.** The conjecture asks for real-rooted Ehrhart h-star for every graded poset ([Liu–Xin–Zhang, Open Problem 1.3](https://arxiv.org/abs/2412.07164)). The following unrestricted-height family has a direct proof. General graded posets remain open.
+**Scope.** The conjecture asks for real-rooted Ehrhart h-star for every graded poset ([Liu–Xin–Zhang, Open Problem 1.3](https://arxiv.org/abs/2412.07164)). The following unrestricted-height family has a direct proof. General graded posets remain open. The question goes back to Stembridge ([*Counterexamples to the poset conjectures of Neggers, Stanley, and Stembridge*](https://dept.math.lsa.umich.edu/~jrs/papers/pocon.pdf), Trans. AMS 359 (2007), Section 7, question 1) and Ferroni–Higashitani (Section 6), as Liu–Xin–Zhang note; for naturally labelled graded posets the h-star polynomial is the W-polynomial (descent enumerator of linear extensions), known to be symmetric and unimodal (Gasharov 1998 for rank at most 2; Reiner–Welker and Brändén in general).
 
 ## Family and statement
 Take levels L_1,...,L_h, with endpoints of sizes at least two and all strict internal levels of size at least three, with no upper bound. On each consecutive pair of levels, order every cross-level pair except a matching M_i. Assume also that no vertex is in two omitted pairs anywhere (so the union of M_i is a matching). Elements two or more levels apart are comparable in level order. There are no within-level comparisons. The h-star polynomial of the order polytope has only real negative zeros (or is constant). For h=2 this covers every matching deletion from every complete bipartite height-two poset, with no restriction of equinumerous levels or a full matching.
@@ -89,6 +90,10 @@ The symmetric matrix
 has positive definite Hermitian imaginary part, since the identical diagonal case has smallest imaginary eigenvalue Im g−|Im s|>0 and −Im a≥0 adds to the lower diagonal. Multiplying it by v=(1,−s/(g−a)) gives (g−s²/(g−a),0), so the imaginary part of v* M v, which is Im(F_i/G_i), is positive. This keeps the transfer ratio in the upper half-plane through every internal level. At the arbitrary last width only nonvanishing of F_h is needed. Thus H(z)=w^(N−h)F_h(x) cannot vanish for Im z>0. The coefficients are real and nonnegative and H(0)=1, so all roots are real and negative.
 
 ## Prior art, checks and limit of the method
+**What is new here.** Real-rootedness for this family: formula (1) and the two-state transfer with the real-axis Turán bound. The single poset with h=2, two levels of size three and a perfect matching omitted is the six-element crown, covered by [Cao–Fu](https://arxiv.org/abs/2610.40496) (posted 29 October 2026); no other member of the family was located in the literature.
+
+**Checks (review, not bundled).** Formula (1) was compared with a brute-force descent count over all linear extensions for 400 random members with up to 16 elements (all equal), and real-rootedness of (1) was confirmed by exact Sturm counts on the squarefree parts for 115 random members with heights 2 to 8, widths up to 12 and up to 65 elements; 45 of them have a repeated root, which the theorem allows.
+
 Stanley's descent formula and consecutive Eulerian real-rootedness/interlacing are classical; for the latter one can also induct from A_{j+1}=(1+j t)A_j+t(1−t)A'_j by evaluating at consecutive roots. Unequal-index Turán expressions were studied for right-half-plane nonvanishing by [Chasse–Grabarek–Visontai](https://arxiv.org/abs/1405.1638); the argument here uses positivity on the whole real axis in the different P_j coordinate. The candidate contributions are this family and its transfer. [Cao–Fu](https://arxiv.org/abs/2610.40496) dealt with cyclically alternating crown posets, whose cover graph is a cycle; do not identify their crown convention with the complete bipartite minus perfect matching family here (the two coincide in the three-by-three cycle case). [Braun–Jal](https://arxiv.org/abs/2607.00922) treat width-two generalized snakes, not this arbitrary-height and unbounded-width family with unrestricted endpoints. Targeted searches did not locate the same matching-gap family theorem, but naming conventions and overlap with other families should be checked before a priority claim.
 
 A simple low-width square identity is unnecessary: the real-axis Turán argument and real-pencil step remove all upper bounds on widths. The global matching restriction still matters. Arbitrary incomparabilities between consecutive ranks do not satisfy enumeration (1). When omissions share endpoints on adjacent boundaries, the inversion choices need not be independent; the transfer above does not cover that setting.

@@ -2,7 +2,8 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2022
 > **Target / Source:** [Kalinowski–Pilśniak Conjecture 5.1](https://home.agh.edu.pl/~pilsniak/46.pdf#page=10)
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/check-distinguishing-core.py`](checks/check-distinguishing-core.py)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-49-7.md)
 
 ---
 
@@ -53,3 +54,9 @@ checks/check-distinguishing-core.py needs only the Python standard library. It e
 ## Scope and prior work
 
 The 2022 source provides the example, the traceable graph tool, and the unrestricted (possibly disconnected) f(n,d) theorem. Lehner–Pilśniak–Stawiski's distinct conjecture on finite regular graphs is settled in stronger list form in Kwaśny–Stawiski, [arXiv:2207.14728v3, Theorem 3](https://arxiv.org/abs/2207.14728v3); that theorem does not evaluate these mixed-degree connected extremal graphs. Exact title, authors, article number, related extremal-result searches, public proof registry site queries and archive checks returned no match to the catalogue or the exact eventual connected theorem. This is not a comprehensive originality guarantee. We leave open both evaluation of the catalogue for general $`(d,\delta)`$ and the uniform-in-n conjectured threshold. No full published solve is counted.
+
+## Prior work, computation role and replay (verification campaign)
+
+Source: R. Kalinowski, M. Pilśniak, *Extremal graphs for the distinguishing index*, Discrete Math. 345 (2022) 112905, §5: $`g(n,d,\delta)=\max\{\|G\|: G \text{ admissible}, |G|=n, \delta(G)\ge\delta, D'(G)>d\}`$ and Conjecture 5.1, $`g(n,d,\delta)=\binom{n-d\delta-1}{2}+\delta(d\delta+1)`$ for $`n\ge d\delta+\delta+1`$, with $`K_\delta+(K_{n-d\delta-\delta-1}\cup\overline{K}_{d\delta+1})`$ the unique connected extremal graph. The disconnected remark above follows from the source's Theorem 1.3 (for d = 2 and n ≥ 8, $`K_{n-3}\cup K_3`$ has $`D'>2`$ and size $`f(n,2)=\binom{n-3}{2}+3`$). Ingredients used as black boxes: Pilśniak's theorem that traceable graphs on at least seven vertices have $`D'\le2`$ (Ars Math. Contemp. 13 (2017) 259–274; Theorem 2.2 of the source) and the Bondy–Chvátal closure argument for Hamilton paths (proved in place). What this writeup adds: the reduction of the eventual connected extremal problem, for each fixed $`(d,\delta)`$, to a finite motif catalogue, and its evaluation at $`d=\delta=2`$, which proves the connected form of Conjecture 5.1 for $`d=\delta=2`$ and $`n\ge216000`$ (value $`\binom{n-5}{2}+10`$, unique extremal graph $`K_2+(K_{n-7}\cup\overline{K}_5)`$). A search in December 2026 (Zenodo, web, citing literature of the source) found no earlier treatment of Conjecture 5.1.
+
+What rests on computation: only the values $`\tau=5`$, $`\sigma=10`$ and the uniqueness of the maximizing motif for $`d=\delta=2`$, i.e. that no bad motif has at most four outer vertices and that the independent five-vertex motif with one class of dimension two is the only bad motif on five (THEOREM-CRITICAL for the $`d=\delta=2`$ statement). The general reduction and the threshold are pure proofs. Replay: `python3 checks/check-distinguishing-core.py` (standard library, under 1 s) prints the single obstruction and `Independent exhaustive quotient: [1, 2, 4, 11, 34] Counter({'cases': 103085, 'bad': 1})`. The nauty-based cross-check and the n = 7, 8, 9 screen mentioned above are not bundled.

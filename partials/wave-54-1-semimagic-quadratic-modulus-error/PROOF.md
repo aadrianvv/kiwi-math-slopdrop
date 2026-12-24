@@ -4,10 +4,72 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/semimagic_binary_balance.py`](checks/semimagic_binary_balance.py), [`checks/semimagic_linear_balance.py`](checks/semimagic_linear_balance.py), [`checks/semimagic_round_transport.py`](checks/semimagic_round_transport.py)) · Lean 4 not started
 > **Supporting Proofs:** [`supporting/54.01-linear-balance.md`](supporting/54.01-linear-balance.md), [`supporting/54.01-binary-balance.md`](supporting/54.01-binary-balance.md)
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-54-1.md)
+> **Independent overlapping work.** There is partial overlap with M. Öztürk ([preprint "Permutation length of semimagic matrices modulo m"](https://github.com/MstfOztrk/semimagic-permutation-length)). The preprint gives the leading term and a quadratic modulus error; this entry improves the error to linear.
 
 ---
 
-# 54.01 | Quadratic rather than cubic modulus error for semimagic permutation length
+# Linear modulus error for semimagic permutation length
+
+## Statement (verification campaign)
+
+**Source.** Gerry Myerson's comment of 5 December 2026 (22:03 UTC) under
+[MathOverflow 518449](https://mathoverflow.net/q/518449) (a question by M. Öztürk about the
+modulus-3 case): "For $`n\times n`$ semi-magics modulo $`m`$, we have the easy upper bound
+$`(m-1)n`$, and the harder question of finding a sharp upper bound." The question itself
+concerns only $`m=3`$.
+
+**Definitions.** For $`m\ge2`$, $`n\ge1`$ and $`d\in\mathbb Z/m\mathbb Z`$, an $`n\times n`$ matrix
+over $`\mathbb Z/m\mathbb Z`$ is semimagic with common sum $`d`$ if every row and column sums to
+$`d`$. Its length is the least $`L`$ with $`A=\sum_{t=1}^L c_tP_{\pi_t}`$, $`c_t\in\mathbb Z/m\mathbb Z`$,
+$`P_\pi`$ permutation matrices; $`B_m(n,d)`$ is the largest length over such matrices.
+
+**Theorem (what this entry establishes).** For all $`m\ge2`$, $`n\ge1`$ and every $`d`$:
+
+1. (this file, Steps 1–2) $`B_m(n,d)\le(m-1)(\lceil2n/m\rceil+9)+8(m-1)(m-2)`$;
+2. ([`supporting/54.01-linear-balance.md`](supporting/54.01-linear-balance.md), using the rounding
+   of Step 1 and the signed transport lemma of
+   [`supporting/54.01-binary-balance.md`](supporting/54.01-binary-balance.md))
+   $`B_m(n,d)\le(m-1)\lfloor2n/m\rfloor+1+4300m`$;
+3. (lower bound, Öztürk's construction completed to an arbitrary common sum) for $`n\ge m`$,
+   $`B_m(n,d)\ge\lceil(2-2/m)(n-1)\rceil`$.
+
+Hence $`B_m(n,d)=(2-2/m)n+O(m)`$ uniformly in $`n,m,d`$. The exact finite maximum (Myerson's
+sharp-bound question) is **not** determined. The ranked contribution is item 2; item 1 is the
+same order of error as Öztürk's §5 (see below), and the intermediate $`O(m\log m)`$ bound of the
+binary file is superseded by item 2.
+
+## Prior work and what is new (verification campaign)
+
+- Leading coefficient $`2-2/m`$, the designated-cell lower bound and a cubic additive error:
+  M. Öztürk, *Permutation length of semimagic matrices modulo m*, preprint dated 6 December
+  2026, Theorem 1 (GitHub repository `MstfOztrk/semimagic-permutation-length`, file
+  `paper/semimagic-permutation-length-en.md`, first committed 6 December 2026, 14:50 UTC).
+- The quadratic additive error of item 1, by the same protected (iterated-rounding) choice of
+  pairs $`(b,a_e-b)`$ as Step 1 here, is in the same preprint, §5 "Sparse rounding variant"
+  (bound $`2(m-1)n/m+8(m-1)+16(m-1)^2`$). Step 2's direct block completion differs from
+  Öztürk's correction by a modular lift, but gives the same order.
+- The baseline $`(m-1)n`$ is Leep–Myerson, *Marriage, Magic, and Solitaire*, Amer. Math.
+  Monthly 106 (1999) 419–429, §9.
+- **What this entry adds:** the $`O(m)`$ additive error of item 2 (two-level anchor/digit
+  aggregation in the rounding and signed two-level transport). No other work containing an
+  additive error below $`O(m^2)`$ was found (searches in the review report).
+
+## Reproducibility (verification campaign)
+
+The proof does not depend on computation (role: SANITY-ONLY). From this directory:
+`python3 checks/semimagic_round_transport.py` (~2 s, "48 instances verified by rational
+arithmetic"), `python3 checks/semimagic_binary_balance.py` (~10 s, "1322 signed residue-zero
+vectors and 60 entire matrices passed exactly"), `python3 checks/semimagic_linear_balance.py`
+(~55 s, last line "66 entire matrices passed exactly, including transport and Hall
+reconstruction"). Dependencies: Python 3 with `sympy`. The scripts run the constructions on
+random matrices with $`n\le3`$ and assert the intermediate bounds and exact reconstruction; at
+these sizes the displayed upper bounds are far above the trivial $`(m-1)n`$, so they test the
+construction, not the size of the bound.
+
+---
+
+## Historical quadratic-error proof and alternative completion
 
 **Audit correction:** The current version of Öztürk §5 already states the per-color protected rounding and quadratic additive order. This earlier draft is retained for its alternative completion and as a historical pass, not as evidence of priority. See 54.01-linear-balance.md for the surviving linear-error claim.
 

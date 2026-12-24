@@ -2,7 +2,9 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2021
 > **Target / Source:** [Yap–Wehlau–Zaguia, Electron. J. Combin. 28(3), P3.18, §8](https://arxiv.org/abs/2101.12061)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_signed_displacement.py`](checks/replay_signed_displacement.py)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Answers the two requests of Yap–Wehlau–Zaguia (EJC 28(3) (2021) #P3.18, §8): a finite transfer matrix (rational generating function) for S_(k,n) for each fixed k, and no k >= 3 has |S_(k,n)| = |Av_n(R_ℓ)| for all n. The case k = 2, ℓ = 4 is Gao–Kitaev's observation (EJC 26(3) (2019) #P3.26; OEIS A214663) with Yap–Wehlau–Zaguia's bijection; k = 0, 1 match R_2, R_3 trivially.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-10-7.md)
 
 ---
 
@@ -63,3 +65,11 @@ For each h∈{1−k,...,1+k} outside C, insert h into C and subtract one from al
 ```
 
 For k=0 the same definitions give a single self-loop. For all k the starting state specifies exactly the nonpositive chosen integers. Transitions add one unused positive value, and final emptiness states exactly that the first n positive values, and no others, were chosen. The tracked excess is the stated prefix sum at every step. Conversely every permitted permutation supplies the unique transition history with those choices. This proves the formula.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+The questions are in Yap–Wehlau–Zaguia, *Permutations avoiding certain partially-ordered patterns*, Electron. J. Combin. 28(3) (2021) #P3.18 ([arXiv 2101.12061](https://arxiv.org/abs/2101.12061)), §8 ("It could also be interesting to enumerate $`S_{k,n}`$ … for all $`k\ge3`$, and check if there exist any $`k`$ and $`\ell`$ such that $`|S_{k,n}|=|\mathrm{Av}_n(R_\ell)|`$ for all $`n\ge1`$"); $`R_\ell`$ is the POP of size $`\ell`$ with the single relation "first > last" (their Definition 5.1). The equality for $`k=2`$, $`\ell=4`$ was observed by Gao and Kitaev (Electron. J. Combin. 26(3) (2019) #P3.26) and is OEIS [A214663](https://oeis.org/A214663) (generating function $`1/(1-x-x^2-3x^3-x^4)`$); Yap–Wehlau–Zaguia give a bijection. For $`k=0`$ and $`k=1`$ the sequences are $`1`$ and the Fibonacci numbers, equal to $`|\mathrm{Av}_n(R_2)|`$ and $`|\mathrm{Av}_n(R_3)|`$, so the answer to the second request is exactly: matches occur for $`k\le2`$ (with $`\ell=k+2`$) and for no $`k\ge3`$. Reviewer's remark: a state $`(U,V)`$ is the Frobenius-type (Maya diagram) description of the partition of size $`D_i`$ attached to the prefix set $`A_i`$, so the reachable states are the partitions of size at most $`k`$ (checked: 1, 2, 4, 7, 12, 19, 30, 45 states for $`k=0,\dots,7`$). Transfer matrices of this kind are standard; what this file adds is their use for $`S_{k,n}`$ at every $`k`$ and the complement argument that rules out every match for $`k\ge3`$. The sequences for $`k=3,4,5`$ (1, 2, 6, 20, 48, 121, 313, …; 1, 2, 6, 24, 84, 236, 673, …; 1, 2, 6, 24, 100, 364, 1140, …) are not in the OEIS, and no earlier treatment of either request was found (negative search result; queries in the review report).
+
+## Reproducibility
+
+`python3 checks/replay_signed_displacement.py` (standard library; about 0.1 s) builds the transfer for $`k=0,\dots,9`$, checks it against brute-force prefix-sum maxima for $`n\le8`$, checks the $`k=2`$ values against A214663, and checks $`n!/2<|S_{k,n}|<n!`$ at the first deficit length for the $`k\ge3`$ cases with $`n\le8`$. Expected first line: `All n=0..8: transfer agrees with brute displacement counts at k=0..9`. The script's last two checks (compositions of ones, twos and threes, and linear-extension counts of four-element posets) concern other §8 questions and are not used here. Computation role: SANITY-ONLY (both parts of the theorem are proved in the text).

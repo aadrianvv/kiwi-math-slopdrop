@@ -1,0 +1,41 @@
+# No population or utilization threshold for Bondi–Whitt’s closed-network bottleneck rule
+
+Proposed proof, 18 December 2026. Companion to [the open-network variability counterexamples](PROOF.md), but addressing a separate printed closed-network conjecture.
+
+**Original target.** A. B. Bondi and W. Whitt, [*The influence of service-time variability in a closed network of queues*](https://www.columbia.edu/~ww2040/Bondi1986.pdf#page=11), *Performance Evaluation* 6 (1986), 219–234, printed p. 229, just before §5, conjecture population and relative-utilization thresholds beyond which their rule (CS3) applies. The rule, stated on [printed p. 220](https://www.columbia.edu/~ww2040/Bondi1986.pdf#page=2), is that the bottleneck’s stationary mean queue length is nonincreasing in each service-time CV when the closed population is sufficiently large. The conjecture is for the general class of one-class closed FCFS networks described in the paper, not a claim that the particular two-queue cyclic examples in §4 fail.
+
+**Counterexample.** In one fixed four-node routing topology, for every population \(K\ge3\) and for arbitrarily large ratios of bottleneck to every other utilization, making either the bottleneck service or one other node’s service more variable strictly **increases** the stationary mean number at the bottleneck. The service means and the entire utilization vector stay fixed in each comparison. One may hold the amplitude of the changed bottleneck law fixed as the utilization ratios tend to infinity. Both versions use independent primitives and one customer class.
+
+## 1. Exact saturation, not a large-population approximation
+
+Call the nodes \(Z,V_1,V_2,G\). On completion at \(Z\), independently choose the detour \(Z\to V_1\to V_2\to G\) with probability \(p\in(0,1)\), and otherwise go directly \(Z\to G\). All jobs return from \(G\) to \(Z\). The nodes have single FCFS servers and no separate finite buffer limits beyond the fixed population. The service laws in this order are
+$$1+\eta U,\qquad \tfrac12+\delta+\epsilon V,\qquad \tfrac12,\qquad h,$$
+where new \(U,V\) are independent fair signs, independent of all routes. For now take \(0<h\le1/4\), \(0\le\delta\le1/32\), \(0\le\eta,\epsilon\le1/8\). Write \(t_i\) for consecutive completions at \(Z\). Without assuming it is busy, \(t_{i+1}-t_i\ge1-\eta\ge7/8\).
+
+Starting with all jobs at \(Z\), no detour job has to wait at \(V_1\): gaps are at least \(7/8\) and its services are at most \(21/32\). Consequently the arrivals to \(V_2\) have gaps at least \(7/8-2\epsilon\ge5/8\), and \(V_2\) also never incurs waiting. Hence the G arrival of departure \(i\) is \(g_i=t_i+D_i\), with \(D_i=0\) for bypass and \(D_i=1+\delta+\epsilon V_i\) for detour.
+
+Departures separated by at least two indices have G arrival gaps at least \(2(1-\eta)-(1+\delta+\epsilon)\ge19/32>2h\). Consecutive same-route gaps are at least \(5/8>2h\); a bypass followed by a detour is farther apart still. Thus the only G arrivals that can be less than \(h\) apart are consecutive detour/bypass pairs. Such close pairs do not overlap, and every other job is more than \(2h\) from each job in the pair. Each close pair is served without interference, and no waiting time at G exceeds \(h\). Its combined wait is \((h-|g_{i+1}-g_i|)_+\), including at an exact tie under either order. No separate simultaneous-arrival convention influences any count used below.
+
+Each job is consequently away from \(Z\) for no more than \(1+\delta+\epsilon+2h\le53/32<2(7/8)\). At every time at most two completions at \(Z\) can still have jobs out of \(Z\). This bound was proved from a minimum completion gap, not from continuous service. It implies continuous service for \(K\ge3\). The actual \(Z\) completion gaps are therefore exactly successive iid \(Z\) service times, with mean one.
+
+There is a stationary closed version: take the two-sided equilibrium renewal clock for \(Z\) completions with interval law \(1+\eta U\), mark completions independently with routes and detour services, and construct the three other queues by the isolated singleton/pair rule above. At all times their total population is at most two. The residual time at \(Z\) is the forward recurrence time of this clock and its population is \(K\) minus the population of the other nodes. FCFS there serves the chronological return stream, with at least one customer whenever the clock starts a new service. As customers are indistinguishable and routes are fresh at completions, the unlabeled state just constructed gives the stationary queueing system, not an exogenous approximation to it. An empty-outside start gives the same stationary time averages by ordinary renewal rewards. Even initial finite outside backlogs do not affect these averages: \(V_1\) must clear once the initial jobs are dealt with since its deterministic bound on service times is less than the lower gap, and then \(V_2\) clears by the corresponding \(5/8>1/2\) bound. Thereafter the regular G arrivals obey a deterministic count bound \(C+(t-s)/(1-\eta)\) on every interval \((s,t]\), since they differ by a bounded displacement from the \(Z\) completions. As \(h<1-\eta\), any finite carryover backlog at G clears in finite time. From a first clearing time, starting empty at G can only drop a possible first member of an isolated pair; the separation conclusions then hold throughout. No assumption of a nonlattice clock or of fixed-time convergence from a deterministic phase is needed.
+
+## 2. The exact wrong sign and the quantifiers
+
+Using the saturated rate-one renewal clock, the G waiting population is
+$$p(1-p)\,E\bigl(h-|\eta U-\delta-\epsilon V|\bigr)_+.$$
+Indeed a consecutive detour and bypass appear with probability \(p(1-p)\); membership and the independent gap and service marks have the ordinary Palm laws, and their summed waiting area is as above. The mean busy populations of \(V_1,V_2,G\) are \(p(1/2+\delta),p/2,h\), respectively. Therefore the closed bottleneck has
+$$
+ E N_Z=K-p(1+\delta)-h-p(1-p)\,E\bigl(h-|\eta U-\delta-\epsilon V|\bigr)_+ .\tag{1}
+$$
+The formula also gives the mean number waiting at \(Z\) by subtracting one.
+
+For \(\delta=0\) and one of \(\eta,\epsilon\) set to zero, increasing the other from zero to any \(u\in(0,1/8]\) raises (1) strictly by \(p(1-p)\min(h,u)\). The service CV at \(Z\) is \(\eta\) and at \(V_1\) is \(\epsilon/(1/2+\delta)\); each example varies exactly one law and is a mean-preserving spread. If desired, use \(0<h\le1/16,\ \delta=h/2,\ u=1/8\) to eliminate all exact G arrival ties in each compared system: the baseline pair wait is \(h-\delta>0\), and either single perturbation gives \(|\eta U-\delta-\epsilon V|\ge u-\delta>h\), so the perturbed pair never waits.
+
+In every one of these comparisons, including for every \(K\ge3\), the utilization vector is exactly
+$$\bigl(1,\ p(1/2+\delta),\ p/2,\ h\bigr),$$
+because departure and return throughput is one and detour throughput is \(p\). Thus there is a unique bottleneck. At \(\delta=0\) its relative utilizations are \(2/p,\ 2/p,\ 1/h\); these exceed any prescribed finite bound by choosing positive \(p,h\) small, without changing the topology and while taking \(u=1/8\) fixed. For each such fixed choice \(p,h,u\), the sign is wrong for **all** \(K\ge3\), so no larger population in that same instance repairs it. The offset positive tie-free version works at arbitrarily large ratios as well. In particular raising both population and relative utilization does not guarantee (CS3).
+
+## 3. Prior scope
+
+The open approximation deleting a saturated bottleneck is old: the authors use it in §4, and cite [Whitt, *Open and Closed Models for Networks of Queues*, 1984, §9.1–2](https://www.columbia.edu/~ww2040/OpenAndClosedNetworks1984.pdf), where it is motivated and justified as a large-population limit. The new point is an exactly saturated finite closed system whose downstream merge reverses the needed variability ordering at every larger population. This does not contradict the special two-node cyclic large-population comparison on printed p. 228, or Theorem 5.1’s separate utilization comparison in that special model. Targeted searches for (CS3), its threshold wording, and arbitrary-bottleneck variability reversals did not locate this counterexample.

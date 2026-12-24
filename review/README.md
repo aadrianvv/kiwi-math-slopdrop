@@ -1,13 +1,12 @@
-# Verification campaign (from December 2026)
+# Literature assessments and proof reports
 
-This directory is the ledger of a review of every ranked entry of this repository
-([`RANKING.md`](../RANKING.md), 268 contributions), going down the ranking, in parallel
-with the Lean 4 formalization in [`formalization/`](../formalization/). Reviews are done by
-independent AI reviewer agents under a human-set brief and a coordinating agent. **An AI
-review is not peer review**: a `VERIFIED` verdict below means that the review described here
-found no remaining gap, nothing stronger.
+**✓ in the ranking means a novelty assessment is available.** It opens the prior-work section of an original report or a result-specific [literature note](PRIOR-WORK.md#leading-results-and-related-work). Reviews can identify overlap, a narrower contribution or uncertain priority. A dash means no assessment is linked.
 
-- [`LEDGER.md`](LEDGER.md) — one row per result: verdict, scope change, prior-work class,
+**Status** records the proof method and [Lean verification](../formalization/SCOPES.md). Only ✅ denotes full Lean coverage of the ranked statement. The [ledger](LEDGER.md) separately preserves the original campaign’s proof verdicts. Those AI reports describe what the reviewers checked and do not constitute peer review.
+
+- [Literature check on the top 20 and 22 related results](PRIOR-WORK.md#leading-results-and-related-work) — comparisons, qualifications and search limits.
+- [Linked assessments with unresolved priority](INCUMBENT-HOLDS.md) — both mathematical proofs checked; exact priority remains unresolved.
+- [`LEDGER.md`](LEDGER.md) — one row per ranked result except explicitly unreviewed drafts: verdict, scope change, prior-work class,
   replay status, and the evidence report.
 - [`reports/`](reports/) — the evidence, one file per result ID.
 - [`second-reads/`](second-reads/) — three additional independent reads made early in the
@@ -21,9 +20,10 @@ found no remaining gap, nothing stronger.
 - [`ARCHIVE-REQUESTS.md`](ARCHIVE-REQUESTS.md) — material the original proof-development
   agent is asked to supply: unbundled replays, dropped or replaced references, scripts
   that do not run as shipped.
-- [`computation-roles.tsv`](computation-roles.tsv) — for every entry with bundled code, whether
+- [`computation-roles.tsv`](computation-roles.tsv) — for the original entries with bundled code, whether
   the proof depends on the computation (🖥️) or the code is a check the proof does not
   need (⚙️), and whether that comes from a review report or from a light reading.
+- [Additional computation roles](../integration/computation-roles.tsv) and [replay results](replay-additions.tsv) cover the imported programs. The latter records an execution check, with no mathematical verdict.
 - [`MOVES-2026-12.tsv`](MOVES-2026-12.tsv) — old and new location of the 115 entries moved out
   of the former `slop-corner/` shelf. [`tools/check_links.py`](tools/check_links.py) checks
   every relative link.
@@ -37,10 +37,10 @@ found no remaining gap, nothing stronger.
 - [`tools/sync_shared.py`](tools/sync_shared.py) and [`tools/build_readme.py`](tools/build_readme.py)
   — apply the reviewers' requested edits and status icons to the catalog, ranking and
   READMEs, and rebuild the generated parts of the READMEs (overview table, compact ranking,
-  field table and review status in the root README; rank order in the folder indexes). After integrating a batch run, in order:
-  `sync_shared.py`, `build_ledger.py`, `build_readme.py`.
+  field table and review status in the root README; rank order in the folder indexes). After integrating a batch, run
+  `sync_shared.py` and `check_links.py`. The sync command rebuilds both the ledger and the indexes. Use the stable id in [ranking.tsv](../integration/ranking.tsv) for new reports. Resolve scope changes before publishing a proof verdict. For literature-only assessments, add a result row to PRIOR-WORK.md with its novelty anchor, public ID and manuscript link, following the existing examples. Rebuild the indexes and ledger. The original campaign reports remain unchanged.
 
-## What each review checks
+## What the original proof reports check
 
 1. **Statement and scope.** The theorem is restated with all quantifiers and compared with
    the question in the source (conventions, indexing, edge cases) and, where a Lean

@@ -3,7 +3,8 @@
 > **Target / Source:** [MathOverflow 428283](https://mathoverflow.net/q/428283)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Exact computability via Kac–Ward is prior; retained scope is the four-sector order-n asymptotic.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-47-4.md)
 
 ---
 
@@ -24,7 +25,7 @@ For odd $`n`$, odd $`\ell`$ has no trivial cycles; even $`\ell`$ has only $`h=00
 
 ## An exact count at every size
 
-At a row, let $`p,q`$ be the incoming and outgoing vertical edge masks, and $`g`$ the horizontal edge mask. With cyclic shift $`R`$ sending bit $`j`$ to $`j+1\bmod n`$, even degree requires $`q=p\oplus g\oplus Rg`$. Give this transition weight $`z^{|g|+|q|} x^{g_{n-1}}`$ in $`\mathbb Z[z,x]/(x^2-1)`$. Sum over the $`n`$-step closed paths $`p_0\to\cdots\to p_n=p_0`$, multiplying the contribution by $`y^{|p_0|\bmod2}`$ in the additional quotient $`y^2=1`$. The coefficient of $`z^\ell x^{h_x}y^{h_y}`$, after reducing both exponents to 0 or 1, is exactly $`A_h(n,\ell)`$: the two parities count crossings of the corresponding seams, and every edge is recorded once. This recurrence and a face-boundary enumeration agree at $`n=3,4`$. Exact counting through Ising determinants is known: [Cimasoni and Duminil-Copin, §2](https://arxiv.org/abs/1101.5559) already treat the same four sectors with $`z`$ as edge weight. The new part here is the fixed-size asymptotic, not the existence of exact coefficient formulas.
+At a row, let $`p,q`$ be the incoming and outgoing vertical edge masks, and $`g`$ the horizontal edge mask. With cyclic shift $`R`$ sending bit $`j`$ to $`j+1\bmod n`$, even degree requires $`q=p\oplus g\oplus Rg`$. Give this transition weight $`z^{|g|+|q|} x^{g_{n-1}}`$ in $`\mathbb Z[z,x]/(x^2-1)`$. Sum over the $`n`$-step closed paths $`p_0\to\cdots\to p_n=p_0`$, multiplying the contribution by $`y^{|p_0|\bmod2}`$ in the additional quotient $`y^2=1`$. The coefficient of $`z^\ell x^{h_x}y^{h_y}`$, after reducing both exponents to 0 or 1, is exactly $`A_h(n,\ell)`$: the two parities count crossings of the corresponding seams, and every edge is recorded once. This recurrence and a face-boundary enumeration agree at $`n=3,4`$. Exact counting through Ising determinants is known: [Cimasoni and Duminil-Copin, §2, Proposition 2.1](https://arxiv.org/abs/1209.0951) (Electron. J. Probab. 18 (2013), paper 44, from Cimasoni's generalized Kac–Ward formula, J. Stat. Mech. 2010) already express the four homology-sector generating functions of even subgraphs through Kac–Ward determinants, with $`z`$ as edge weight. The new part here is the fixed-size asymptotic, not the existence of exact coefficient formulas.
 
 ## Upper bound
 
@@ -62,4 +63,6 @@ At every step choosing squares, a fixed winding support and the rectangle if nee
 
 ## Novelty and replay scope
 
-The source asks for the numbers and the ratio, and explicitly specifies geometric cycles over $`\mathbb Z/2`$ in the comments. The exact enumerator is included for usability, while homology-sector Kac–Ward formulas are prior. Searches under the exact question, terms “sparse homology sectors”, and public formal repositories did not locate the displayed fixed-size asymptotics. Internal dedup returned no hits. The full regime $`\ell/n\to\infty`$ is handled by the recurrence but no asymptotic is claimed there. The statistical estimate is not a count for connected simple cycles.
+The source asks for the numbers and the ratio, and explicitly specifies geometric cycles over $`\mathbb Z/2`$ in the comments. The exact enumerator is included for usability, while homology-sector Kac–Ward formulas are prior. Searches under the exact question, terms “sparse homology sectors”, and public formal repositories did not locate the displayed fixed-size asymptotics. Internal dedup returned no hits. The full regime $`\ell/n\to\infty`$ is handled by the recurrence but no asymptotic is claimed there. The asymptotic is new only as far as these searches go; the four-sector exact generating functions are the Kac–Ward results cited above.
+
+**Checks (review, not bundled).** An independent row-transfer count agrees with a brute-force enumeration of the whole cycle space (all $`2^{n^2+1}`$ even edge sets) for every size and sector at $`n=3,4`$. The same transfer, truncated at size $`2n`$, confirms $`A_{10}(n,n)=A_{01}(n,n)=n`$, $`A_{11}(n,2n)=n\binom{2n}{n}-n^2`$ (51, 264, 1235, 5508) and the vanishing conditions for $`n=3,\dots,6`$. The asymptotic itself is not checked numerically. The statistical estimate is not a count for connected simple cycles.

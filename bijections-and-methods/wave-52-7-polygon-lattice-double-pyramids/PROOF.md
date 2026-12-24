@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check_double_pyramids.py`](checks/check_double_pyramids.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Kagey (Apr 5, 2021) for the triangle-grid bijection to 4-element subsets; retained scope is the unified square/hexagon extension and centered companion.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-52-7.md)
 
 ---
 
@@ -66,6 +67,17 @@ r [\binom{N-r+2}{2} + 7 \binom{N-r+1}{2} + \binom{N-r}{2}].
 ```
 
 The stated formula follows from ordinary binomial convolution (or the generating series x(1+7x+x²)/(1−x)^5 for N≥0).
+
+## Prior work and what is new
+
+- **Triangle case.** The bijection between 4-element subsets of $`\{1,\dots,n+2\}`$ and equilateral triangles in the $`n`$-points-per-side triangular grid is Kagey's: applet and blog post of 5 April 2021, and P. Kagey, *A proof without words: triangles in the triangular grid*, [arXiv:2211.00186](https://arxiv.org/abs/2211.00186) (2022). The count itself is classical (OEIS [A000332](https://oeis.org/A000332), comment of I. Larrosa Cañestro, 2002, with L. Reid's proof linked there).
+- **Square and hexagon counts.** The counts $`\sum_k k(n-k)^2`$ (OEIS [A002415](https://oeis.org/A002415); proof in the comments of [A051602](https://oeis.org/A051602)) and $`(n(n+1)/2)^2`$ for hexagons (OEIS [A000537](https://oeis.org/A000537), comment of 2006) are classical, by the same "k inscribed shapes per bounding box" argument the source displays as a sum.
+- **Centered triangular grid.** The values $`1,12,51,145,330,\dots`$ and the generating function $`x(1+7x+x^2)/(1-x)^5`$ are OEIS [A236770](https://oeis.org/A236770) (B. Berselli, 2014), defined there by the formula $`n(n+1)(3n^2+3n-2)/8`$ with no geometric interpretation; the identification with equilateral triangles in the centered triangular grid was not found elsewhere.
+- **What this entry adds.** The identification of the three four-dimensional polytopes as the join $`J(P)`$ (two successive lattice pyramids) over the base polygon, with one bijection of the same form in all three cases, and the centered-triangular-grid count with proof.
+
+## Reproducibility
+
+`python3 checks/check_double_pyramids.py` (standard library only; about 0.5 s) brute-forces, for $`N=1,\dots,10`$, the equilateral triangles, squares and regular hexagons in the triangular, square and centered hexagonal grids and the equilateral triangles in the centered triangular grid, asserts the four closed forms above and prints one line per $`N`$, ending `10 715 1210 3025 4510`. The computation is SANITY-ONLY: the proofs above do not use it.
 
 ## Checks and prior scope
 

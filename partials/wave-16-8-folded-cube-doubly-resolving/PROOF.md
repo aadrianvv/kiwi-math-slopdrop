@@ -4,6 +4,7 @@
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_folded_cube_resolving.py`](checks/replay_folded_cube_resolving.py)) · Lean 4 not started
 > **Scope & Prior-Work Credit:** Credits Lü–Ye Thm. 4.7 linear upper bound (Thm. 4.4 is ordinary metric dimension); Conj. 7.1 and Q7.2 remain open.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-16-8.md)
 
 ---
 
@@ -148,7 +149,15 @@ of entropy gives the lower bound, also consistent with Lü–Ye
 Theorem 4.4. No asymptotic equality, limit of ratios, or priority
 certificate is claimed.
 
-## Prior art and checks
+## Prior work and what is new
+
+- **Source.** Y. Lü, Q. Ye, *A bridge between the minimal doubly resolving set problem in (folded) hypercubes and the coin weighing problem*, Discrete Appl. Math. 309 (2022) 147–159, doi:10.1016/j.dam.2021.11.016 (arXiv:2012.00396). Conjecture 7.1 ($`\beta(F_n)\le\Psi(F_n)\le\beta(F_n)+1`$) and Question 7.2 (limits of $`\beta,\Psi,\varphi`$ ratios between $`F_{2n}`$ and $`F_{2n-1}`$) are in §7. Their Theorem 2.3 gives $`\Psi\le\beta+\varphi`$, Lemmas 4.5–4.6 give linear bounds on $`\varphi(F_n)`$, and Theorem 4.7 the resulting linear bounds $`\Psi(F_n)\le n/2+o(n)`$ ($`n`$ odd), $`n+o(n)`$ ($`n`$ even).
+- **The lower bound is known.** $`\Psi\ge\beta`$ and Lü–Ye Lemma 4.1 with Theorem 4.4 ($`\beta(F_n)\ge\beta(Q_n)=(2+o(1))n/\log_2n`$, from the coin-weighing results of Erdős–Rényi, Lindström and Cantor–Mills) already give $`\Psi(F_n)\ge(2-o(1))n/\log_2 n`$; the entropy proof above is the standard Erdős–Rényi counting argument.
+- **What this writeup adds.** The upper bound $`\Psi(F_n)\le(4+o(1))n/\log_2n`$ for both parities, so $`\Psi(F_n)=\Theta(n/\log n)`$, improving Lü–Ye Theorem 4.7 from linear to the correct order. Neither Conjecture 7.1 nor Question 7.2 is settled.
+
+The original section follows.
+
+### Prior art and checks (original text)
 
 Lü–Ye's ordinary metric-dimension lower bound and their sharp
 odd-dimensional ordinary metric result are not ours. Their
@@ -160,3 +169,12 @@ for the folded doubly resolving number. Priority is provisional.
 The separate replay verifies 43,500 distance identities, 290
 exact sign-sum tables and 54 exact block-profile witness
 probabilities; the asymptotic theorem uses the proof above.
+
+## Reproducibility
+
+Role: **SANITY-ONLY** — the asymptotic theorem uses no computation. `checks/replay_folded_cube_resolving.py` (standard library only) checks the signed-difference identity $`\tfrac12(|B+A|-|B-A|)=\mathrm{sgn}(AB)\min(|A|,|B|)`$ against folded distances on 43,500 random triples ($`2\le n\le30`$), the point-probability bound $`\max_c\Pr(|A|=c)\le2/\sqrt s`$ and the alternative $`|A|=|c|`$ or $`|B|=|c|`$ exactly for $`s\le20`$, and the $`1/48`$ witness probability exactly on 54 sample block profiles.
+
+```
+python3 checks/replay_folded_cube_resolving.py
+# expected: 43500 folded distance identities; 290 exact sign-sum tables; 54 exact block-profile witness probabilities   (about 3 s)
+```

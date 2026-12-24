@@ -2,7 +2,8 @@
 > **Field:** Posets, set systems and topology · **Source Year:** 2026
 > **Target / Source:** [Felsner–Hodor–Ortali–Wolff (2026), Section 6](https://arxiv.org/abs/2605.20877)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_poset_grid_atlas.py`](checks/replay_poset_grid_atlas.py)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-17-4.md)
 
 ---
 
@@ -17,8 +18,12 @@ of chains, and give the sharp worst case of their query budget
 at each dimension and fixed storage multiplier. This does not
 compute their invariant on arbitrary input posets. Their separate
 item 2 (unbounded atlas thickness in dimension three) was already
-settled from Fishburn's partition thickness and explicitly
-formalized by the Omega Institute; it is not counted here.
+settled: the tight set of a plane map induces a subposet of
+dimension at most two, so atlas thickness is at least Fishburn's
+thickness, and Fishburn (*Thicknesses of ordered sets*, SIAM J.
+Discrete Math. 3 (1990) 489–501) gives dimension-3 posets of
+unbounded thickness. It is not counted here (the case
+$`d=3,\ j=2`$ of the chart bound below gives another such family).
 
 For $`P=[m]^d`$ with the coordinatewise order and $`m\ge2`$,
 let $`s_j(P)`$ be the smallest number of linear extensions in a
@@ -103,7 +108,7 @@ use a linear extension inside that group. The index is
 nondecreasing under comparabilities, and e_i is a minimum of
 its group. A point is after or equal to e_i precisely when it
 is above or equal to e_i in Q. This is the chain-order device
-also underlying the source's Lemma 2.13.
+also underlying the source's Lemma 11 (numbering of arXiv v3).
 
 For each group and each chain, lift its order of $`[m]^I`$
 to P by comparing projections first, then extending the
@@ -160,12 +165,24 @@ the standard example $`S_d`$ (use the vectors of ranks
 d=1 it is a chain. Hence $`t(k)=d`$ for m sufficiently large
 at fixed d,k; the converse upper bound d comes from a realizer.
 
-## Priority limit
+## Prior work and what is new
 
-The source's Lemmas 9 and 2.13, the classical product-grid
-dimension, and the Fishburn/Omega dimension-three separation
-are prior. Searches by title, principal-upset certificates,
+The source's Lemma 9 (chart normalization; the lexicographic
+tie-break in Section 4 makes its tie handling explicit) and the
+chain-order device of its Lemma 11 (v3; cited earlier as "Lemma 2.13"), the classical product-grid
+dimension, and the dimension-three separation (Fishburn 1990,
+via atlas thickness $`\ge`$ thickness) are prior. Searches by title, principal-upset certificates,
 space/query tradeoff, product of chains and public agent-proof
 indices did not locate the two sharp exponents above. These
 are substantial answers for the family and the worst-case
 query barrier, not a result computing $`t(k)`$ on all posets.
+What this writeup adds: the two growth exponents on $`[m]^d`$
+(the pigeonhole lower bounds of Sections 2 and 4 and the matching
+coordinate-group constructions) and the consequence $`t(k)=d`$ on
+large grids.
+
+**Computation.** The proof uses no computation. The bundled
+`checks/replay_poset_grid_atlas.py` (Python 3 standard library,
+about 1 s, prints the three counts and exits 0) is a sanity
+check (SANITY-ONLY) of the Section 1 criterion, the Section 3
+constructions and the Section 4 normalization on small grids.

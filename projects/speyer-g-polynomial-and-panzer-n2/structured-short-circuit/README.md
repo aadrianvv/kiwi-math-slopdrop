@@ -1,5 +1,7 @@
 # Paving deletion and structured short circuits
 
+> **Verification campaign (2026-12):** SCOPE-CHANGED (group P2f: this folder and [structured-interfaces](../structured-interfaces/README.md)) — [report](../../../review/reports/p2f.md)
+
 Throughout, a **short circuit** is a circuit of size less than the matroid's rank. The attached proofs establish the following results at their precise stated scopes.
 
 | Result | Full proof |
@@ -21,3 +23,18 @@ As a consequence of the laminar-block statement, the positivity conclusion also 
 Fresh exact replays passed the 12 paving-deletion cubic examples in ranks four through six, the 56 live circuit-hyperplane fixtures (24 with disconnected restriction after contraction), and the structural rank-table checks of the uniform-core, nullity-two and laminar examples. The latter runs verify their example hypotheses and are not proofs that the infinite classes are exhaustive. The ordinary positivity of a matroid with a paving deletion also follows from the corrected known criterion on its dual. The first result is the **stronger deletion–contraction inequality**, not a claim of new coverage of paving-deletion positivity. None of the audit claims determines publication priority.
 
 [At most three short circuits](three-short-circuits.md) · [Spanning-overlap peeling](spanning-overlap-peeling.md) · [Uniform block plus peelable overlaps](uniform-peeling-hybrid.md)
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+**Known-criterion lemma.** Let $`M`$ be simple of rank $`r\ge3`$, and call a circuit short if it has fewer than $`r`$ elements. If no two disjoint cyclic sets $`X_1,X_2`$ with $`r(X_1\cup X_2)=r(X_1)+r(X_2)`$ both contain a short circuit, then every nonempty cyclic restriction of $`M`$ is connected. Indeed a cyclic part without a short circuit has rank at least $`r-1`$, and every nonempty cyclic set of a simple matroid has rank at least two, so a separation would need two parts of total rank at least $`r+1`$. Complements of proper flats of $`M^*`$ are exactly the nonempty cyclic sets of $`M`$, so $`M^*`$ then satisfies the hypothesis of [Fink–Shaw–Speyer v2, Theorem 1.5](https://arxiv.org/abs/2411.19521v2) (arXiv v2, 25 March 2026), and nonnegativity of $`\omega`$ for all matroids ([Berget–Fink, arXiv:2412.11759, Theorem E](https://arxiv.org/abs/2412.11759), 16 December 2024) gives $`g_M=g_{M^*}\ge0`$. This is the same deduction the [prior-art comparison](../PRIORITY.md) already applies to paving deletions and to high girth.
+
+Consequences for the register above:
+
+* **Paving deletion.** Positivity of $`M`$ is known (as stated above). For a *split* parent the inequality itself is also known: [Gao–Xie, arXiv:2609.35550](https://arxiv.org/abs/2609.35550) (28 September 2026), Theorem 1.2, write $`g_M=g_{M\setminus e}+g_{M/e}+t\,g_{N}`$ with $`N`$ a connected elementary split matroid, so the correction is nonnegative by their Theorem 1.1. The note extends the inequality from split parents to all parents with a paving deletion; the bundled [Vámos witness](../checks/verify-vamos-paving-deletion.py) has a paving deletion and a non-split connected parent, and its correction is $`7t^2+9t^3+3t^4\ge0`$ (computed in the campaign review).
+* **Uniform core.** The positivity conclusion is a consequence of the lemma (two disjoint short circuits lie in the connected uniform restriction). New: the marked inequality for every mark in the core.
+* **Nullity two.** If the core restriction is connected, or there is at most one short circuit, positivity follows from the lemma; otherwise the forest theorem applies. New: the marked inequality at the chosen mark.
+* **At most three short circuits.** The triangle case (three pairwise intersecting short circuits) is covered by the lemma; the forest case by the forest theorem. The proof file also had a dependency on the proposed rank-six chain, now replaced by the [low-rank theorem](../proofs/low-rank.md) (see the repair note in that file).
+* **Forest, laminar closures, spanning-overlap peeling, uniform-peeling hybrid.** These classes contain matroids with two skew short-circuit-bearing cyclic sets, which the lemma does not cover, and they are not contained in the split class in general (two skew short circuits of total rank at most $`r-2`$ give nested proper cyclic flats). No published statement covering them was found. No explicit member was exhibited that is at the same time outside split matroids, outside characteristic-zero representable matroids and outside [Fink–Shaw–Speyer v2, Theorem 1.5](https://arxiv.org/abs/2411.19521v2) in both orientations; for the near-spanning cocircuit class such a family is given in the [prior-art comparison](../PRIORITY.md).
+* Paving matroids themselves are covered by [Wang, arXiv:2609.30597](https://arxiv.org/abs/2609.30597) (24 September 2026) and by Gao–Xie; the proofs here use that as their base case.
+
+**Replays.** The "fresh exact replays" described above (12 paving-deletion cubic examples, 56 circuit-hyperplane fixtures, rank-table checks of the uniform-core, nullity-two and laminar examples) and the checker `verify_spanning_short_circuit_triangle.py` named in the peeling note are not bundled in this packet. None of the proofs depends on them.

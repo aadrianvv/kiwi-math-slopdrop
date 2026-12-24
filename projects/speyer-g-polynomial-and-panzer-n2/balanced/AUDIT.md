@@ -1,5 +1,7 @@
 # Balanced antepenultimate coefficient: independent dependency audit
 
+> **Verification campaign (2026-12):** GAP-OPEN — [report](../../../review/reports/p2h.md). Read this file as a dependency map written alongside the drafts, not as an independent clearance. Its verdict ("found no invalid step") and its instruction to disregard the drafts' open-status sentences do not change the status: the argument is still "proposed; not independently cleared". The steps that have not been independently checked are listed in [README.md](README.md) under "Status of each part". The scripts this file says were "freshly ran" are not bundled.
+
 ## Verdict and target
 
 The target is $`g_{r-2}(M)\ge0`$ for a matroid of rank $`r\ge3`$ and corank $`r`$. I traced both required branches and found no invalid step. This is an internal mathematical audit, not a novelty or external peer-review claim. The proof does not treat the antepenultimate coefficient of every unequal-rank/corank matroid. The crowded-cut theorem does give a separate sufficient condition in the orientation with rank at least corank.

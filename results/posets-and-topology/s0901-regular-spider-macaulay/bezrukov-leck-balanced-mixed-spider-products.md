@@ -1,0 +1,32 @@
+# Balanced mixed products of regular spiders are Macaulay
+
+Research note, 19 December 2026. A partial answer in the same project as the existing two-factor classification, not a second result about two factors.
+
+**Theorem.** Let \(P(a,\ell)\) consist of \(a\ge1\) chains of edge length \(\ell\ge1\) with their largest elements identified. For any number \(n\) of factors, if the arm counts \(a_1,\ldots,a_n\) differ by at most one, then \(\prod_i P(a_i,\ell)\) is Macaulay. Equivalently, the tensor product of the rings
+\[
+ R(a_i,\ell)=k[x_{i,1},\ldots,x_{i,a_i}]
+  /(x_{i,s}^{\ell+1}:1\le s\le a_i;\ x_{i,s}x_{i,t}:s\ne t)
+\]
+is Macaulay over every field, in the sense of admitting an order on monomial images that compresses every graded ideal. With arbitrary arm counts the explicit restricted order below still has the nested-shadow property; minimal shadow size is not proved in general.
+
+[Bezrukov–Leck (2000), p.85 after Theorem 26](https://doi.org/10.1007/978-1-4757-6048-4_6) pose the common-length conjecture with unrestricted arm counts; see also their [*Macaulay Posets*, §4.1, pp.22–23](https://www.combinatorics.org/files/Surveys/ds12/ds12v1-2004.pdf#page=23) and [Kuzmanovski (2025), discussion before Problem 6.5](https://link.springer.com/article/10.1007/s10801-025-01472-w). [Bezrukov–Elsässer (2000)](https://doi.org/10.1006/jcta.1999.2994) prove equal-arm-count powers, using precisely the block order invoked here. Common length one with all arm counts was already known. The existing [two-factor note](PROOF.md) gives the stronger classification in that separate scope; neither theorem settles three or more genuinely branching factors with arbitrary arm-count gaps.
+
+## 1. Exact block order and the initial restriction
+
+Use the order duals, where the head is the common least vertex. Put \(M=\max_i a_i\). In the ambient power \(P(M,\ell)^{*\,n}\), label the arms \(0,1,\ldots,M-1\), putting the head in block \(0\) along with arm \(0\). Every other coordinate block is one arm, without the head. Whole product blocks have label vectors \(b=(b_1,\ldots,b_n)\). The Bezrukov–Elsässer lower-shadow Macaulay order on this dual power is block-first: starts follow the **lexicographic hyperrectangle chaser order**. This follows by reversing the original level orders and relabelling arm \(j\) in those orders by \(M-1-j\). In the original order the greatest head belongs to the last leg block and starts follow the lexicographic border chaser. The two orders and their reversal are explicitly described in [Kuzmanovski, Definitions 3.1.1, 3.1.3, 3.2.3 and §4.2 after Theorem 4.2.6](https://link.springer.com/article/10.1007/s10801-025-01472-w), citing Bezrukov–Elsässer. We use no details of their ordering within a block.
+
+The two facts needed about the start order are that it first compares \(\max_i b_i\), and at equal positive maximum \(m\) compares the mask \((1_{b_i=m})_{i=1}^n\) in increasing lexicographic order, before making further comparisons. It also extends the coordinatewise partial order: for distinct comparable label vectors, at the largest label at which their masks differ, a decrease in a coordinate replaces a \(1\) by a \(0\), without an opposite first change. The coordinate order in the lex comparison can be chosen by permuting the equal ambient factors.
+
+In factor \(i\) retain precisely arms \(0,\ldots,a_i-1\). This defines a rank-preserving downset \(S\) of the dual ambient power, and it is a union of whole blocks. If the counts differ by at most one, each \(a_i\) is \(M-1\) or \(M\), unless all already equal \(M\). Put the factors with \(a_i=M-1\) before the \(a_i=M\) factors in the mask lexicographic order. All blocks with maximum below \(M-1\) are retained. For maximum \(M-1\), a block is retained exactly when its mask is zero on all initial short-factor coordinates. All these masks precede every mask with a \(1\) on a short-factor coordinate. Hence retained blocks are an initial part of the full block sequence, and retained elements in each rank are a prefix of that rank. For \(M=1\) all factors already agree.
+
+Any ambient prefix of a retained rank, of any specified size, is now the same prefix as in the entire rank. Its lower shadow stays in \(S\) because \(S\) is a downset; the ambient lower-shadow optimum is automatically no larger than that of any competing subset of \(S\). Its shadow is an ambient prefix and hence a retained prefix. This proves the claimed Macaulay order. Bezrukov's Dual Lemma ([Kuzmanovski, Lemma 2.2.4](https://link.springer.com/article/10.1007/s10801-025-01472-w)) transfers upper versus lower shadow and dual orientations. The rankwise monomial correspondence for a monomial ideal and the tensor-product correspondence there give precisely the stated rings.
+
+## 2. What survives unrestricted arm-count gaps
+
+For arbitrary positive \(a_i\), still retain the first \(a_i\) arms in each factor, so \(S\) is the same sort of downset. If \(F\) is a full ambient rank prefix, then
+\[
+               \partial(F\cap S)=(\partial F)\cap S
+\]
+for the immediate lower shadow. For a point \(y\) on the right, take \(x\in F\) of which it is an immediate predecessor. If \(x\notin S\), \(x\) has exactly one invalid arm coordinate \(j\), since a cover changes just one coordinate. That coordinate has depth one and descends to the common head in \(y\); positive-depth predecessors never change arms. Replace \(x_j\) by the depth-one point of arm \(0\) in the same factor. The resulting \(x'\) is retained, still covers \(y\), and belongs to a strictly earlier block since its label vector decreases in coordinate \(j\) alone. Thus \(x'\in F\cap S\). The other inclusion follows because \(S\) is downward closed. Every restricted rank prefix is an intersection of this form, and its shadow is therefore a restricted prefix.
+
+When \(\min_i a_i\le M-2\), the direct initial-block argument really stops: an invalid block with single nonzero label \(a_i\) in a shortest factor precedes a valid block with single nonzero label \(M-1\) in a longest factor. Both blocks contain an element of rank \(n\ell\) in the dual, so even rankwise, initiality fails. Nestedness alone does not supply minimal shadows. No result for the full mixed-arm conjecture is inferred.

@@ -1,0 +1,18 @@
+Lean 4.35.0; warningAsError=true; --error=hasSorry; combined scope audit
+Wed Dec 23 01:28:50 UTC 2026
+e93ee79e510fb886f14d5336eeee53704e44e00ab6811b414a9f2cf08d8c3c2a  KiwiLean/S0007/ScopeAudit.lean
+'KiwiLean.S0007.eventual_exact_barbell_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.eventual_exact_barbell_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.eventual_exact_barbell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.kemenyMaximum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.aldous_fill_asymptotic_kemeny_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.stability_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.stability_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.kemeny_barbell_stability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.lostSlots_eq_missing_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.negligible_slots_iff_missing_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.finite_geodesic_barbell_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.finite_geodesic_undirected_edit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.edited_corridor_graph_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.S0007.near_clique_pair_edit_to_barbell' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

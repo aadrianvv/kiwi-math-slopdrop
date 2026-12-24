@@ -1,0 +1,149 @@
+id	icon	scripts	basis
+R001	⚙️	self-posed/r001-ehrhart-coefficient-fluctuations/check.py	Supplementary checks for examples or identities.
+R002	⚙️	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py	Supplementary checks for examples or identities.
+R003	⚙️	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py	Supplementary checks for examples or identities.
+R004	⚙️	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py	Supplementary checks for examples or identities.
+R007	⚙️	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/check.py	Supplementary checks for examples or identities.
+R011	🖥️	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/check.py | results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equal_small.py	Integer exclusions for t from 9 through 255 and small equality cases.
+R014	🖥️	projects/brownian-ranks-and-first-passage/supporting/laggard/check.py	The tighter interval for the laggard coefficient uses exact twelve-rival integrals.
+R018	⚙️	projects/linear-extensions-and-order-polytopes/supporting/extensions/resonance.py	Supplementary checks for examples or identities.
+R019	⚙️	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py | projects/linear-extensions-and-order-polytopes/supporting/extensions/switch_check.py	Supplementary checks for examples or identities.
+R032	⚙️	projects/extremal-booksize/supporting/patterns/kincheck.py	The Kinser test concerns a separate obstruction. The ranked threshold formula does not use it.
+R036	🖥️	partials/r036-towers-of-boolean-cubes/boundary.py | partials/r036-towers-of-boolean-cubes/check.py | partials/r036-towers-of-boolean-cubes/four.py	Finite boundary and four-level estimates use exhaustive rational checks.
+R047	⚙️	projects/random-matching-counts-modulo-integers/supporting/algebra/check.py	Supplementary checks for examples or identities.
+R054	🖥️	projects/extremal-booksize/supporting/threshold/check.py | projects/extremal-booksize/supporting/threshold/grid.py	The quadratic grid bound uses 43 checked identities.
+R056	🖥️	projects/monotone-subsequences-of-walks/supporting/ultra/certificate.py | projects/monotone-subsequences-of-walks/supporting/ultra/profile_check.py	Narrow exponent bounds use interval certificates. The wider bounds are analytic.
+R061	⚙️	partials/r061-pach-tardos-cross-intersecting-vectors/mixed/check.py	Supplementary checks for examples or identities.
+R072	⚙️	results/posets-and-topology/r041-boolean-cutset-thresholds/check.py	Finite colex tests and exploratory quadrature. The characterized constant does not require the decimal.
+R073	⚙️	partials/r073-triangle-free-multiple-covers/check.py	Supplementary checks for examples or identities.
+R075	⚙️	results/posets-and-topology/r075-clique-intersecting-hypergraphs/check.py	Supplementary checks for examples or identities.
+R076	⚙️	results/analysis-probability-and-optimization/r076-condorcet-winner-probability/check.py	Supplementary checks for examples or identities.
+R078	⚙️	partials/r078-gaps-between-sums-of-two-squares/check.py	Supplementary checks for examples or identities.
+R079	⚙️	projects/extremal-booksize/supporting/regular/check.py	Supplementary checks for examples or identities.
+R080	⚙️	results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/check.py	Supplementary checks for examples or identities.
+R081	⚙️	projects/linear-extensions-and-order-polytopes/supporting/extensions/check.py	Supplementary checks for examples or identities.
+R088	⚙️	partials/r088-minimal-strong-digraphs/check.cpp	Supplementary checks for examples or identities.
+R092	⚙️	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py	Supplementary checks for examples or identities.
+R096	⚙️	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/check.py	Supplementary checks for examples or identities.
+R097	⚙️	projects/extremal-booksize/supporting/booksize/check.py	Supplementary checks for examples or identities.
+R099	⚙️	projects/linear-extensions-and-order-polytopes/supporting/grids/check.py	Supplementary checks for examples or identities.
+R100	⚙️	results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/check.py	Supplementary checks for examples or identities.
+R101	⚙️	results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/verify.py	Checks an explicit coefficient table. The general recursion does not use the table.
+R102	🖥️	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_check.py	The extension through 3/10 uses an integer interval certificate.
+R104	⚙️	results/graphs-and-algorithms/r104-even-cycles-with-leaves/check_four.py	The earlier small-case check is retained for comparison.
+R106	⚙️	results/enumerative-combinatorics/r106-period-sets-of-words/check.py | results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.py	The period-set asymptotic does not require the separate numerical last-border oscillation certificate.
+R112	🖥️	results/graphs-and-algorithms/r112-weighted-adjacency-spread/verify.py	The transition brackets use rational bisection and comparisons.
+R114	⚙️	projects/linear-extensions-and-order-polytopes/supporting/grids/check_single.py	Supplementary checks for examples or identities.
+R117	🖥️	results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/checks/replay.py	The parity asymptotics use the finite rational inequalities in the replay.
+R118	⚙️	partials/r118-tamari-rowmotion/check.py	Small stack tests supplement the conjugacy and finite order proofs.
+R119	⚙️	results/graphs-and-algorithms/r119-chip-firing-maximum-periods/check.py	Supplementary checks for examples or identities.
+R120	⚙️	partials/r120-sumset-races/checks/rounding.py | partials/r120-sumset-races/quadratic/check_subquadratic.py	Supplementary checks for examples or identities.
+R126	⚙️	projects/random-matching-counts-modulo-integers/supporting/algebra/hafcheck.py	Supplementary checks for examples or identities.
+R130	⚙️	partials/r130-folded-cube-measurements/checks/replay.py	Supplementary checks for examples or identities.
+R133	⚙️	projects/extremal-booksize/supporting/books/check.py	Supplementary checks for examples or identities.
+R136	🖥️	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/check.py | results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equal_small.py | self-posed/r136-weighted-constant-cross-intersections/weighted_check.py	Uses the finite exclusions in R011. The additional weighted check is supplementary.
+R139	⚙️	projects/coplanarity-on-smooth-manifolds/supporting/extremal/checks/identities.py	Supplementary checks for examples or identities.
+R140	⚙️	partials/r140-binary-extension-complexity/check.py	Supplementary checks for examples or identities.
+R142	⚙️	results/number-theory-and-additive/r142-one-repeated-modulus/check.py	Supplementary checks for examples or identities.
+R148	⚙️	results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/checks/replay.py	Reproduces the five initial path counts, also directly enumerable.
+R149	⚙️	self-posed/r149-border-probabilities/check.py	Supplementary checks for examples or identities.
+R150	⚙️	self-posed/r150-many-periods-on-one-graph/timer_check.py	Supplementary checks for examples or identities.
+R152	⚙️	self-posed/r152-small-basic-periods/hierarchy.py	Supplementary checks for examples or identities.
+R153	⚙️	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py	Supplementary checks for examples or identities.
+R155	⚙️	projects/speyer-g-polynomial-and-panzer-n2/supporting/matroid/check_panzer.py	Supplementary checks for examples or identities.
+R156	🖥️	projects/quantitative-helly-numbers/supporting/geom26/check.py	The low-dimensional constructions use finite rank and choice tests.
+R159	⚙️	results/graphs-and-algorithms/r119-chip-firing-maximum-periods/check.py	Supplementary checks for examples or identities.
+R161	⚙️	results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/check.py	Supplementary checks for examples or identities.
+R164	🖥️	partials/r164-star-discrepancy-constant/check.py	The stated numerical coefficient uses rational inequalities for the split and events.
+R166	🖥️	self-posed/r166-alzer-berg-boundary/verify.py	Strict concavity uses 2,500 interval boxes.
+R169	⚙️	results/number-theory-and-additive/r142-one-repeated-modulus/check.py	Supplementary checks for examples or identities.
+R171	🖥️	partials/r171-two-direction-rook-covers/checkcover.py | partials/r171-two-direction-rook-covers/verify_flags.py	A finite six-vertex certificate is used for the lower bound.
+R174	⚙️	partials/r174-weighted-ehrhart-series/check_fibers.py	Supplementary checks for examples or identities.
+R176	⚙️	projects/coplanarity-on-smooth-manifolds/supporting/extremal/checks/identities.py	Supplementary checks for examples or identities.
+R177	🖥️	results/enumerative-combinatorics/r177-laudones-inequality/checks/laudone.py	Finite path states and inequalities are checked in the Laudone certificate.
+R181	⚙️	partials/r181-matching-gaps-in-layered-posets/check_matching.py	Supplementary checks for examples or identities.
+R183	🖥️	partials/r183-letac-an-isolated-point/checks/replay.py | partials/r183-letac-an-isolated-point/checks/trinomials.py	The three-point extension uses exact polynomial gcd tests.
+R184	🖥️	partials/r184-letac-three-points/checks/four.py	The reduced-gap-four case relies on the exact common-root test.
+R188	⚙️	partials/r188-double-fundamental-bijection/period_two.cpp	Implementation for counting examples. Complexity bounds follow from the algorithm.
+R400	🖥️	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	Theorem-critical finite word, winding and strict rational barrier certificates.
+R411	🖥️	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py | results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	Exact finite-order and rational spline inequalities; the low-orders replay is redundant.
+R413	🖥️	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	Theorem-critical finite sign certificates for the one-block proof used by the many-block theorem.
+R484	🖥️	results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	Theorem-critical rational sign checks for all 640 cells and both large-dimension starts.
+R487	🖥️	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp | results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py	Theorem-critical exact tested-board enumeration and finite rational inequalities.
+R490	⚙️	results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	Supplementary exact checks of the enumerated Kazhdan–Lusztig values and small minors.
+R503	⚙️	results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	Supplementary exact finite-depth checks of the walk score identities.
+R505	🖥️	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	Theorem-critical finite exhaustive verification of primitive orbital types.
+R514	🖥️	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	Theorem-critical exact determinant and apolar identities; replay matches the frozen output.
+R549	⚙️	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py | results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py	Supplementary exact checks; not an asymptotic proof dependency.
+R552	⚙️	results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py	Supplementary exact checks; not an asymptotic proof dependency.
+R553	⚙️	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py | results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js | results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js	Supplementary exact checks; not an asymptotic proof dependency.
+R554	⚙️	results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py | results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py	Supplementary exact checks; not an asymptotic proof dependency.
+R556	🖥️	results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py	The HALF and endpoint sign certificates enter the dense proof. The sparse proof and the new below-half argument do not use their finite numerical checks.
+R557	⚙️	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py | results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py | results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py | results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py | results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	Supplementary exact checks; not an asymptotic proof dependency.
+R576	🖥️	results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py	The proof requires the exact rational Bernstein sign certificate.
+R575	⚙️	results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py	Supplementary exact checks; not an asymptotic proof dependency.
+S0002	🖥️	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-interval-verifier.js | results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-laurent-verifier.js	Exact finite certificate for the unrestricted girth proof; both independent verifiers passed.
+S0047	🖥️	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-hstz-index10.js | results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-all-verifier.js | results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-index-12.js | results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-indices-11-14.js | results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify-fast.js | results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify.js	Essential exact finite representation-theoretic certificates; full independent fast replay passed. Plain verifier independently compared at small degrees, not full search.
+S0044	🖥️	results/analysis-probability-and-optimization/s0044-carlen-frank-lieb-optimal-exponent/coefficient-certificate.py	Exact 324-coefficient positivity identity reproduced from the embedded manuscript script.
+S0091	⚙️	results/algebra-and-coding/s0091-holleben-nicklasson-gorenstein-roller-coaster/holleben-nicklasson-g-quadratic-gorenstein-odd-midpoint-replay.js	Exact source verifier replayed; see report for role.
+S0123	🖥️	results/posets-and-topology/s0123-stanley-coxeter-bruhat-symmetric-chains/stanley-strong-bruhat-symmetric-chains-root-orbit-replay.js	Exact source verifier replayed; see report for role.
+S0217	🖥️	results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/ilardi-quartic-four-color-tensor-replay.js	Exact source verifier replayed; see report for role.
+S0223	🖥️	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-betti-sharp-bottom-ideal-replay.js | results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-minimal-betti-counterexample-replay.js	Exact source verifier replayed; see report for role.
+S0309	🖥️	results/analysis-probability-and-optimization/s0309-quantum-graph-nodal-surplus-counterexample/variance-enclosure.js	Replayed manuscript-derived numerical certificate.
+S0324	⚙️	results/number-theory-and-additive/s0324-cameron-oligomorphic-derangement-law/lognormal-certificate.py	Replayed manuscript-derived numerical certificate.
+S0327	⚙️	results/analysis-probability-and-optimization/s0327-bgs-logarithmic-szego/determinant-check.py	Supplementary exact finite determinants using SymPy; not proof of the general theorem.
+S0357	⚙️	results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/caviglia-sammartano-infinite-check.js	Replayed manuscript-derived numerical certificate.
+S0377	⚙️	results/analysis-probability-and-optimization/s0377-madden-excited-walk-exact-speed/three-cookie-replay.js	Supplementary manuscript-derived replays.
+S0386	⚙️	results/algebra-and-coding/s0386-intrinsic-lex-betti-all-characteristics/finite-field-replay.py	Supplementary manuscript-derived replays.
+S0387	🖥️	results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/psl7-small-field.py | results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/symplectic-small-residue.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0391	🖥️	results/discrete-geometry-and-tilings/s0391-ball-exact-lp-embedding-dimension/combinatorial-gate.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0410	⚙️	results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/boij-migliore-miro-roig-nagel-zanello-ternary-interval-replay.js	Exact source verifier replayed; see report for role.
+S0450	🖥️	results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/variational-certificate.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+R212	🖥️	results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/weighted-centroid-replay.js	Essential exact finite interval certificate for the new weighted-centroid lower bound; original exponent theorem is analytic.
+S0471	⚙️	results/analysis-probability-and-optimization/s0471-tto-model-dimension/truncated-toeplitz-exact-model-dimension-verify.js	Exact source verifier replayed; see report for role.
+S0477	🖥️	results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/median-ma1-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0497	⚙️	results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-replay.py	Exact source verifier replayed; see report for role.
+S0507	🖥️	results/discrete-geometry-and-tilings/s0507-mahler-nonglobal-local-minima/hansen-exact-replay.py | results/discrete-geometry-and-tilings/s0507-mahler-nonglobal-local-minima/fhsz-exact-replay.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0536	⚙️	self-posed/s0536-linial-meshulam-terminal-torsion/terminal-site-replay.js	Exact source verifier replayed; see report for role.
+S0562	🖥️	results/analysis-probability-and-optimization/s0562-sylvester-walk-next-size/finite-five-label-replay.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0585	🖥️	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-ab.py | results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-direct.py | results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-extra.py | results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-windows.py | results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-lr14-replay.py | results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-lr14-rows-replay.py | results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/terminal.py	All six extracted exact rank checks independently replayed to exit zero; independent terminal check confirms rank60. Logs retained, NumPy needed for H5 block.
+S0614	⚙️	results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/boij-froberg-lundqvist-weak-lefschetz-nonternary-replay.js | results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/strong-lefschetz-powers-uniform-monomial-ci-all-prime-sporadic.js | results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/strong-lefschetz-powers-uniform-monomial-ci-sporadic-replay.js | results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/weak-lefschetz-seven-quadratic-variables-replay.js	Exact source verifier replayed; see report for role.
+S0625	🖥️	results/analysis-probability-and-optimization/s0625-aldous-fill-kemeny-regular-parity-growing-degree/finite-regular-parity-check.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0631	🖥️	results/analysis-probability-and-optimization/s0631-holroyd-liggett-hard-core-renewal-density/renewal-density-check.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0649	🖥️	results/posets-and-topology/s0649-kimble-split-dimension-chain-products/exact-poset-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0665	🖥️	results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-support/mixed-replay.py | results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-support/uniform-punctual-replay.py | results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-support/punctual-replay.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0703	⚙️	self-posed/s0703-cameron-compatible-vector-orders/cameron-compatible-orders-replay.js	Exact source verifier replayed; see report for role.
+S0711	⚙️	results/posets-and-topology/s0711-cameron-complementary-proper-divisor-designs/cameron-complementary-proper-divisor-designs-verify.js	Exact source verifier replayed; see report for role.
+S0737	⚙️	results/graphs-and-algorithms/s0737-teufl-wagner-path-cycle/cpc-rooted-forest-verify.js	Exact source verifier replayed; see report for role.
+S0765	⚙️	results/algebra-and-coding/s0765-symmetric-power-character-dimensions/savitt-stanley-symmetric-power-dimension-replay.js	Exact source verifier replayed; see report for role.
+S0743	🖥️	results/discrete-geometry-and-tilings/s0743-edmonds-equifacetal-centers/equifacetal-symmetry-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0772	🖥️	results/analysis-probability-and-optimization/s0772-heveling-reitzner-voronoi-variance-counterexample/isotropic-disk-certificate.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0803	🖥️	results/algebra-and-coding/s0803-bapat-lal-real-q-permanent/coherent-certificate-replay.js	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0813	⚙️	results/graphs-and-algorithms/s0813-propp-hypercube-matching-congruences/propp-hypercube-prime-line-congruences-replay.js	Exact source verifier replayed; see report for role.
+S0878	⚙️	results/graphs-and-algorithms/s0878-rainbow-spanning-tree-k4-chain/rainbow-k4-local-tables-check.js	Exact source verifier replayed; see report for role.
+S0835	🖥️	results/analysis-probability-and-optimization/s0835-van-der-laan-work-repair-periodic-optimality/rational-threshold-replay.py	Manuscript-derived replays for exact finite checks; essential for the indicated finite certificate only.
+S0921	⚙️	results/graphs-and-algorithms/s0921-propp-gram-determinants/propp-aztec-fool-gram-determinants-replay.js | results/graphs-and-algorithms/s0921-propp-gram-determinants/propp-honeycomb-gram-determinants-replay.js	Exact source verifier replayed; see report for role.
+S0971	⚙️	results/algebra-and-coding/s0971-geramita-harima-shin-cubic-betti/geramita-harima-shin-cubic-gorenstein-greatest-betti-replay.js	Exact source verifier replayed; see report for role.
+S1085	⚙️	results/analysis-probability-and-optimization/s1085-polyhedral-boundary-riesz/riesz-tetrahedron-box-toeplitz-check.py	Exact source verifier replayed; see report for role.
+S1108	⚙️	results/discrete-geometry-and-tilings/s1108-mitchell-logarithmic-triangulation-count/mitchell-logarithmic-polygons-exact-triangulation-replay.js	Exact source verifier replayed; see report for role.
+S1076	🖥️	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/five-denominator-primes.js | results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/six-denominator-primes-higher-periods.js | results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/three-denominator-primes.js	Exact derived replay from reviewed proof, independent execution.
+S1091	⚙️	results/discrete-geometry-and-tilings/s1091-fejes-toth-hyperbolic-saturation/checks/verify-K0887.js	Exact derived replay from reviewed proof, independent execution.
+S1093	⚙️	results/discrete-geometry-and-tilings/s1093-lutwak-local-phase/checks/verify-K1267.py	Exact derived replay from reviewed proof, independent execution.
+S1124	⚙️	results/graphs-and-algorithms/s1124-raanes-sphere-products-five/checks/verify-K0697.py	Exact derived replay from reviewed proof, independent execution.
+S0895	⚙️	results/analysis-probability-and-optimization/s0895-barnard-centered-divided-difference-width/checks/verify-K0074.py	Exact derived replay from reviewed proof, independent execution.
+S1140	⚙️	results/graphs-and-algorithms/s1140-akbari-cameron-line-graph-rank/akbari-cameron-line-graph-rank-replay.js	Exact source verifier replayed; see report for role.
+S1149	⚙️	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-gap-two-check.js | results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-large-gap-check.py | results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-rational-check.py	Exact source verifier replayed; see report for role.
+S1213	🖥️	results/number-theory-and-additive/s1213-lombardo-verzobio-hasse-one-place-semistability/checks/check.js	Exact derived replay from reviewed proof, independent execution.
+S1214	⚙️	results/number-theory-and-additive/s1214-hare-jankauskas-littlewood-all-conjectured-admissible-pairs/checks/check.py	Exact derived replay from reviewed proof, independent execution.
+S1220	⚙️	results/enumerative-combinatorics/s1220-pebody-ternary-set-deck/checks/check.py	Exact derived replay from reviewed proof, independent execution.
+S1277	🖥️	results/posets-and-topology/s1277-frankl-four/frankl-four-checker.py | results/posets-and-topology/s1277-frankl-four/frankl-four-equality-checker.py	Exact source verifier replayed; see report for role.
+S1312	⚙️	results/algebra-and-coding/s1312-caret-asymptotic/caret-rectangular-check.js | results/algebra-and-coding/s1312-caret-asymptotic/checks/signed.py	Exact source verifier replayed; see report for role.
+S1323	⚙️	results/algebra-and-coding/s1323-brown-coset-poset-building-weyl-inversion/checks/check.js	Exact derived replay from reviewed proof, independent execution.
+S1341	⚙️	results/discrete-geometry-and-tilings/s1341-triangle-simplicial-median/checks/verify-K0337.py	Exact derived replay from reviewed proof, independent execution.
+S1380	🖥️	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-eight-shaking-certificate.py | results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-shaking-certificate.py | results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-six-shaking-certificate.py	Exact source verifier replayed; see report for role.
+S1386	⚙️	results/number-theory-and-additive/s1386-reflection-three-deck-abelian/cyclic-reflection-three-deck-verify.js | results/number-theory-and-additive/s1386-reflection-three-deck-abelian/finite-abelian-reflection-three-deck-verify.js	Exact source verifier replayed; see report for role.
+S1415	⚙️	results/number-theory-and-additive/s1415-jing-wu-general-sum-free/sumfree-filter-check.js	Exact source verifier replayed; see report for role.
+S1460	⚙️	results/posets-and-topology/s1460-bailey-desarguesian-plane-derangements/bailey-desarguesian-affine-plane-derangements-verify.js	Exact source verifier replayed; see report for role.
+S1513	⚙️	results/algebra-and-coding/s1513-froberg-mixed-offset/froberg-six-eight-linear-replay.js	Exact source verifier replayed; see report for role.
+S1534	⚙️	results/number-theory-and-additive/s1534-long-wagner-cube-free-five-eighths/long-wagner-certificate.py	Exact source verifier replayed; see report for role.
+S1539	⚙️	results/number-theory-and-additive/s1539-cameron-preece-prime-four-ap/cameron-preece-prime-four-ap-replay.js	Exact source verifier replayed; see report for role.

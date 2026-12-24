@@ -8,10 +8,23 @@ namespace KiwiLean.Wave3_7
 open Finset Set Polynomial
 noncomputable section
 
-private theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
+/-- Place a finite list of prepared grafts and positive-offset cuts on one lattice host. -/
+theorem realize_requests_with_charts (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
     (cuts : List ℕ) (p : ℕ) (hp : 0<p) (hm : ∀ m ∈ cuts, 0<m) :
-    ∃ (K : Set (HostAxis d → ℝ)) (B : ℚ[X]), IsRationalPolytope K ∧ Convex ℝ K ∧
-      (interior K).Nonempty ∧ ∀ k : ℕ, 0<k →
+    ∃ (K : Set (HostAxis d → ℝ)) (B : ℚ[X])
+      (chart : Fin grafts.length → LatticeLinearEquiv (HostAxis d))
+      (apex : Fin grafts.length → HostAxis d → ℤ),
+      IsRationalPolytope K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧
+      (∀ i : Fin grafts.length,
+        let D := (grafts.get i).2
+        let O := {x | chartHeight (chart i) D.height x <
+          chartLevel (chart i) (apex i) D.height D.baseHeight}
+        K ∩ O = ((chart i).place (apex i) '' graftCap D.height D.freeRegion D.baseHeight) ∩ O) ∧
+      (∀ i : Fin cuts.length, ∃ (L : LatticeLinearEquiv (HostAxis d)) (t : HostAxis d → ℤ),
+        IsExposed ℝ K (L.place t '' graftSection (cutHeightOn (HostAxis d) p)
+          (closedOrthant (HostAxis d)) (cuts.get i))) ∧
+      Nonempty (RequestTrace grafts cuts p K) ∧
+      ∀ k : ℕ, 0<k →
       ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
         (grafts.map fun g => ((dilatedLattice k g.1).ncard:ℚ)).sum -
         (cuts.map fun m => (Nat.card (StrictCut (Fintype.card (HostAxis d)) p (m*k)):ℚ)).sum := by
@@ -54,12 +67,27 @@ private theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxi
   have outside {x} (hx : x∈G) (s : I) :
       x ∉ requestedNeighborhood grafts cuts p chart apex s :=
     fun h => Set.disjoint_left.mp (hdis (idx s)) hx (incl s h)
-  obtain ⟨K,hcv,hr,_,hkeep,B,hB⟩ := realize_graft_and_cut_requests P
+  obtain ⟨K,hcv,hr,_,hkeep,hsites,hfacets,htrace,B,hB⟩ := realize_graft_and_cut_requests_with_charts P
     (lowerChainHost_integral ..) (lowerChainHost_convex ..) grafts cuts p hp
     (fun i => hm _ (List.get_mem ..)) chart apex (fun s => lowerChainHost_in_orthant d N T (site s))
     inside disjoint x₀ (hG hx₀) (outside hx₀)
   have gsub : G⊆K := fun x hx => hkeep x (hG hx) (outside hx)
-  exact ⟨K,B,hr,hcv,⟨x₀,interior_maximal gsub hopen hx₀⟩,hB⟩
+  exact ⟨K,B,fun i => chart (.inl i),fun i => apex (.inl i),
+    hr,hcv,⟨x₀,interior_maximal gsub hopen hx₀⟩,hsites,
+    (fun i => ⟨chart (.inr i),apex (.inr i),hfacets i⟩),⟨htrace.choose⟩,hB⟩
+
+/-- Count-only projection of the same disjoint assembly. -/
+theorem realize_requests (d : ℕ) (grafts : List (GraftRequest (HostAxis d)))
+    (cuts : List ℕ) (p : ℕ) (hp : 0<p) (hm : ∀ m ∈ cuts, 0<m) :
+    ∃ (K : Set (HostAxis d → ℝ)) (B : ℚ[X]), IsRationalPolytope K ∧ Convex ℝ K ∧
+      (interior K).Nonempty ∧ ∀ k : ℕ, 0<k →
+      ((dilatedLattice k K).ncard:ℚ) = B.eval (k:ℚ) +
+        (grafts.map fun g => ((dilatedLattice k g.1).ncard:ℚ)).sum -
+        (cuts.map fun m => (Nat.card (StrictCut (Fintype.card (HostAxis d)) p (m*k)):ℚ)).sum := by
+  obtain ⟨K,B,_,_,hr,hcv,hint,_,_,_,hB⟩ := realize_requests_with_charts d grafts cuts p hp hm
+  exact ⟨K,B,hr,hcv,hint,hB⟩
+
+#print axioms realize_requests_with_charts
 
 /-- All prescribed lower periods and the penultimate period occur in the count
 of one full-dimensional convex rational polytope, modulo an ordinary polynomial.

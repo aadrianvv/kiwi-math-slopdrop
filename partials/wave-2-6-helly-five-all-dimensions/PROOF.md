@@ -3,8 +3,8 @@
 > **Target / Source:** [Averkov et al., 2016 preprint](https://arxiv.org/abs/1602.07839)
 > **Verification Status:** ✅ Fully verified in Lean 4 · [exact scope and replay](../../formalization/SCOPES.md)
 > **Supporting Proofs:** [`supporting/06-Helly-five-dimension-four.md`](supporting/06-Helly-five-dimension-four.md), [`supporting/06b-Helly-five-dimension-lift.md`](supporting/06b-Helly-five-dimension-lift.md), [`supporting/06h-Helly-five-dimension-three.md`](supporting/06h-Helly-five-dimension-three.md)
-> **Scope & Prior-Work Credit:** c(Z²,5)=7 is due to Chestnut–Hildebrand–Zenklusen (Lemma 5.2) and Averkov et al. (Fig. 3); d=1 is elementary; the recurrence and c(Zᵈ,4)=2^(d+1) are Averkov et al. Thms. 2 and 5. Retained scope: the exact k=5 values for d ≥ 3 (18 for d=3, 2^(d+1)+5 for d≥4); other k unclaimed.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; Lean coverage is described above.
+> **Scope & Prior-Work Credit:** Known result: [H. Dong, Paper 28](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/papers/quantitative-helly-five/note.tex) (23 Nov 2026), proves both five-point quantities for every positive dimension, with Lean files. Dimension one is elementary; the planar value is due to Chestnut–Hildebrand–Zenklusen and Averkov et al. This separate verification includes an inequivalent 37-vertex witness in dimension four. No new exact value is claimed.
+> **Epistemic Status:** Historical verification companion. The badge records formal coverage of the statement, not priority.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-2-6.md)
 
 ---
@@ -39,7 +39,7 @@ Theorem 5: $`c(\mathbb Z^d,4)=2^{d+1}`$ for $`d\ge2`$.
 | $`g(\mathbb Z^d,5)`$ | 2 | 7 | 18 | $`2^{d+1}+5`$ |
 | $`c(\mathbb Z^d,5)`$ | 2 | 7 | 18 | $`2^{d+1}+5`$ |
 
-The values for $`d=1,2`$ are known (see *Prior work*); the contribution is $`d\ge3`$.
+Here and below the exact values are prior work. [Dong, Paper 28](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/papers/quantitative-helly-five/note.tex) also gives the general charge bound, the five-point theorem and the opposite-orthant lift.
 For $`d\ge2`$, $`c(\mathbb Z^d,5)=\max\{2^{d+1}-1,\ g_d(5)\}`$ by the two facts above,
 so it suffices to determine $`g_d(5)`$.
 
@@ -61,14 +61,12 @@ so it suffices to determine $`g_d(5)`$.
 ## Overview
 
 The exact value of c(Z^d,5) is 2 for d=1, 7 for d=2, 18 for d=3,
-and **2^(d+1)+5 for every d≥4**. This completes the k=5 target
-following [Averkov et al. (2016)](https://arxiv.org/abs/1602.07839).
-Their Figure 3 already gives d=2, and Chestnut–Hildebrand–Zenklusen
+and **2^(d+1)+5 for every d≥4**. Figure 3 of [Averkov et al. (2016)](https://arxiv.org/abs/1602.07839) already gives d=2, and Chestnut–Hildebrand–Zenklusen
 proved c(Z^2,5)=7 by hand (Lemma 5.2 and Fig. 1). In d=1 the two extreme interval
 bounds determine the common lattice interval, and two half-lines
 are needed for a bounded nonempty intersection. The d=3 proof is
 06h. The general upper bound and the d=4 witness P are in 06.
-Here is the missing higher-dimensional construction.
+The higher-dimensional construction follows.
 
 ## Two 16-vertex empty subpolytopes of P
 
@@ -153,11 +151,13 @@ Q± ⊆ P are lattice polytopes all of whose lattice points are vertices and tha
 of P lies in both; the lift then has |vert P| + (|Q+∩ℤ|+|Q−∩ℤ|)(2^r−1) vertices and the
 same nonvertex lattice points as P.)
 
-## Prior work and what is new
+<a name="prior-work-and-what-is-new"></a>
+
+## Prior work and what is distinct here
 
 - **Definitions, recurrence and k ≤ 4.** G. Averkov, B. González Merino, M. Henze,
   I. Paschke and S. Weltge, *Tight bounds on discrete quantitative Helly numbers*,
-  Adv. Appl. Math. 89 (2017) 76–101 ([arXiv:1602.07839](https://arxiv.org/abs/1602.07839)):
+  [arXiv:1602.07839v1](https://arxiv.org/pdf/1602.07839v1) (numbering used here; the [journal article](https://doi.org/10.1016/j.aam.2017.04.003) lists M. Schymura instead of M. Henze):
   Definition 1 ($`c(S,k)`$), the polytopal description $`g(S,k)`$ and recurrence (5) in
   Theorem 2, $`c(\mathbb Z^n,k)`$ for $`k\le4`$ in Theorem 5, Lemma 9 (used in 06h), and
   Figure 3 ($`g(\mathbb Z^2,k)=c(\mathbb Z^2,k)`$ for $`k\le30`$ from Castryck's polygon
@@ -170,15 +170,9 @@ same nonvertex lattice points as P.)
   first proof of non-monotonicity in $`k`$.
 - **d = 1.** $`g(\mathbb Z,k)=2`$ for all $`k`$ (noted in the proof of Averkov et al.,
   Theorem 3), so $`c(\mathbb Z,5)=2`$ by (4) of Theorem 2.
-- **Method.** Sorting vertices into the $`2^d`$ parity classes and charging same-parity
-  pairs to lattice midpoints is the classical Doignon argument; Chestnut et al. use it for
-  $`c(2,5)`$. The XOR-signature case analysis in 06/06h, the 37-vertex witness and the
-  opposite-orthant lift were not found in the literature.
-- **What is new here.** $`c(\mathbb Z^3,5)=18`$ and $`c(\mathbb Z^d,5)=2^{d+1}+5`$ for every
-  $`d\ge4`$ (with $`g(\mathbb Z^d,5)`$ equal to these values). Searches (arXiv API for
-  "quantitative Helly", "Doignon-Bell-Scarf", "quantitative Doignon"; web searches for
-  exact values with $`k=5`$; zbMATH) found no earlier determination for $`d\ge3`$; this is a
-  negative search result, not a priority certificate.
+- **All dimensions, including the formal statements.** [Horace Dong, Paper 28, Theorem 1](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/papers/quantitative-helly-five/note.tex) proves both exact quantities in every positive dimension. The [statement file](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean/Research/TaskT/HellyFive/Challenge.lean) and [proof entry points](https://github.com/Horace-Maxwell/ai4math-results/blob/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean/Research/TaskT/HellyFive/Proof.lean) include both extremal claims. The three-dimensional 18-point list is the same here, and both approaches use parity and midpoints, two empty 16-vertex subpolytopes and the opposite-orthant lift.
+- **Different four-dimensional witness.** In each 37-vertex polytope the five nonvertex lattice points are the coordinate vectors. A lattice equivalence would have to permute them, hence act by that coordinate permutation on their affine span. Among the five vertices of the form $`2e_j-e_i`$, the multiplicities of the doubled coordinate, in decreasing order, are $`(4,1,0,0,0)`$ in Dong's list and $`(1,1,1,1,1)`$ in [06](supporting/06-Helly-five-dimension-four.md). Thus the two witnesses are inequivalent. This is a distinction between examples, not a new value of either extremal function.
+- **Scope here.** The proof, exact certificates and [Lean files](../../formalization/KiwiLean/Wave2_6AllDimensions.lean) are retained as a separate verification. For the distinct attainment result with variable point count, see [P9b](../../projects/quantitative-helly-numbers/p9b-exact-small-counts.md).
 
 ## Reproducibility
 

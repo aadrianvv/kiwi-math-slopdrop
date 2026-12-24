@@ -1,0 +1,17 @@
+Third-party Lean source: Brunn–Minkowski for Kiwi
+
+The three Lean files in this directory are adapted from Jonathan Ho's
+isoperimetric project, https://github.com/hojonathanho/isoperimetric,
+at commit 29768f8beeaf17295cdf3853d37da35d7e2b0a5f.
+
+Upstream files: Isoperimetric/Basic.lean,
+Isoperimetric/PrekopaLeindler.lean, and Isoperimetric/BrunnMinkowski.lean.
+The upstream project credits Terence Tao's exposition for the proof route:
+https://terrytao.wordpress.com/2011/09/16/the-brunn-minkowski-inequality-for-nilpotent-groups/
+
+This derivative retains Apache-2.0; see the accompanying LICENSE.
+Changes: namespace and imports were adjusted for Kiwi, compatible Lean
+4.35.0 proof syntax was used in PrekopaLeindler, and the unused Euclidean
+wrapper was omitted. The coordinate Brunn–Minkowski theorem statement
+and its original proof body were retained. No upstream endorsement is
+implied.

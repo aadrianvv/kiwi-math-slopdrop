@@ -3,12 +3,14 @@
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/350931)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-toroidal-ribbon-parity.py`](checks/check-toroidal-ribbon-parity.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Self-posed variant on the plain m×n torus (edges glued without shift). Planar parity: Pak (2000), Moore–Pak (2002); 3×3 toroidal counterexample: MO 350931 comments. The poser's own torus has a shift; for that cylindric setting the height-parity question is treated in Alexandersson–Kantarci Oğuz (2023, §5). New here: the d-periodicity theorem on plain tori, odd-height constructions and the prime-power classification.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-49-6.md)
 
 ---
 
 # Toroidal ribbon height parity is controlled by Fourier twists
 
-**49.06, exact follow-up to [Alexandersson's 2020 ribbon-tiling question](https://mathoverflow.net/questions/350931/tiling-rectangle-with-trominoes-an-invariant).** The planar parity theorem is known. The toroidal assertion as posed is false, with a $`3\times3`$ counterexample already given in the comments. Here we give a sharp dimension criterion for every odd prime-power ribbon length on tori with both dimensions at least the ribbon length, and a Fourier obstruction for all odd lengths. Neither the old counterexample nor the planar parity is scored as new.
+**49.06, exact follow-up to [Alexandersson's 2020 ribbon-tiling question](https://mathoverflow.net/questions/350931/tiling-rectangle-with-trominoes-an-invariant).** The planar parity theorem is known. The toroidal assertion as posed is false, with a $`3\times3`$ counterexample already given in the comments. Here we give a sharp dimension criterion for every odd prime-power ribbon length on tori with both dimensions at least the ribbon length, and a Fourier obstruction for all odd lengths. Neither the old counterexample nor the planar parity is scored as new. The question's author added in a comment (22 Jan 2020) that the torus he has in mind is not the plain gluing but carries a shift; that cylindric setting is studied in [Alexandersson–Kantarci Oğuz, *Cylindric Schur functions*, arXiv:2311.07382](https://arxiv.org/abs/2311.07382), §5 (Theorem 23, Corollary 24: the total height parity is tiling-independent for good pairs and for inner-strict cylindric diagrams; Example 18: it can vary in general). The plain torus treated here is a different, self-posed variant.
 
 Take an $`m\times n`$ toroidal square grid, $`m,n\ge2`$. A length-$`k`$ ribbon, $`k>1`$ odd, is a path of $`k`$ distinct cells with successive steps east or north, taken modulo the periods. The parity of its height is the parity of its north steps (equivalently: measure its height in a lift to the plane). When both dimensions are at least $`k`$, this agrees with the parity of the number of rows met minus one. For a tiling write $`V_j`$ for the total number of north steps at position $`j`$ in its paths. Set $`B_0=0,\ B_j=V_j-V_{k-j}`$ for $`1\le j<k`$, and $`d=\gcd(k,m,n)`$.
 
@@ -56,8 +58,23 @@ For $`k=p^a`$ and $`d=p^b>1`$, take $`u=d-1`$. Both step counts $`u`$ and $`d-u=
 
 For even parity, take any factorization $`k=a_0b_0`$ with $`a_0\mid m,\ b_0\mid n`$, obtained by distributing each prime exponent of $`k`$; this works for all odd $`k`$ with $`k\mid mn`$. On the $`(a_0,b_0)`$ quotient torus follow a path that goes east $`a_0-1`$ times on each row, then north once to the next row, with the next row starting at the previous endpoint's column. This visits every quotient cell exactly once, using $`b_0-1`$ north steps, even because $`k`$ is odd. Its translates from all cells of the kernel of reduction modulo $`a_0,b_0`$ tile the original torus.
 
+## Prior work and what is new
+
+- Planar parity and the sine invariants: I. Pak, *Ribbon tile invariants*, Trans. Amer. Math. Soc. 352 (2000) 5525–5561; C. Moore and I. Pak, *Ribbon tile invariants from the signed area*, J. Combin. Theory Ser. A 98 (2002) 1–16 (Proposition 3.3: signed area $`2\sum_k a_k\sin(2\pi ka/n)`$ for $`\pm1`$ step labels; Proposition 3.4: additivity over a tiling of a simply connected region).
+- Torus with plain gluing: the 3×3 counterexample is in the comments of MO 350931 (Ville Salo, 22 Jan 2020).
+- Cylindric (shifted) tori, which is the setting the source's author had in mind: Alexandersson–Kantarci Oğuz (2023), §5, as quoted above. Their invariant is a pairing count on the boundary word, not a signed area, and their setting is not the plain torus.
+- The diagonal step-word construction is related to Trotter–Erdős, J. Graph Theory 2 (1978) 137–142.
+- New here: transporting the signed-area identity to the plain torus through the commuting affine holonomy (centred at a common fixed point), the resulting $`d`$-periodicity of $`B`$ with $`d=\gcd(k,m,n)`$, the odd-height tilings for $`k\mid m,n`$, and the classification for odd prime-power $`k`$ with $`m,n\ge k`$.
+
 ## Novelty and checks
 
 Moore–Pak §3 and Pak’s original ribbon invariants establish the planar ingredients; the [public Lean proof for the precise rectangle problem](https://github.com/lefttosolve2/open-math-agents/pull/25707) formalizes the planar $`k=3`$ result only. Its source file was checked separately from the dashboard. The $`3\times3`$ toroidal failure was known from the original question’s comments. The new candidate is the holonomy/Fourier theorem and full prime-power classification for dimensions at least the ribbon length; searches for toroidal versions of signed area, ribbon height parity and the exact dimension condition did not show a matching theorem. The origin may be centered because of commuting affine deck rotations, not merely because the torus is compact.
 
 The diagonal-periodic step word is related to [Trotter–Erdős's directed torus Hamiltonicity criterion](https://doi.org/10.1002/JGT.3190020206). Here only order divisible by $`k/d`$, rather than a Hamiltonian orbit on the full torus, is needed, and the truncation parity and multiple-crossing seam operation are part of the argument. Exact replay: 150 expanded odd torus tilings, 26 exhaustive small parity checks, and 250 prime-power constructions.
+
+**Replay (verification campaign, 2026-12).** Role: SANITY-ONLY — the proof does not use the computation. `python3 checks/check-toroidal-ribbon-parity.py` (standard library only, about 15 s) builds the odd tilings of §2 for k = 3, 5, 7, 9, 11, 15 on k·a × k·b tori (a, b ≤ 5) and checks partition and odd parity, enumerates all ribbon tilings of small tori (k = 3, 5, area ≤ 42) and checks that both parities occur exactly when k divides both sides, and checks the prime-power construction of §3 on 250 tori. Expected output:
+
+```
+150 expanded odd-torus tilings and 26 exact small-torus parity enumerations verified.
+250 prime-power tori verified, including partially shared divisors and multiple seam crossings.
+```

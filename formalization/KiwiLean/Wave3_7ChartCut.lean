@@ -140,6 +140,17 @@ def cutFamily (L : List (ChartCutSite P₀)) (P : Set (J → ℝ)) : Set (J → 
   | [] => P
   | s::L => s.cut (cutFamily L P)
 
+theorem mem_cutFamily_iff (L : List (ChartCutSite P₀)) (P : Set (J → ℝ)) (x : J → ℝ) :
+    x ∈ cutFamily L P ↔ x ∈ P ∧ ∀ s ∈ L,
+      (s.offset:ℝ) ≤ cutHeightOn J s.p ((s.chart.place s.apex).symm x) := by
+  induction L with
+  | nil => simp [cutFamily]
+  | cons s L ih =>
+    change (x ∈ cutFamily L P ∧ _) ↔ _
+    rw [ih]
+    simp only [List.mem_cons, forall_eq_or_imp]
+    tauto
+
 /-- The cut family preserves every unused point. Disjointness guarantees
 each cut sees its original closed corner neighborhood. -/
 theorem cut_family_count (h₀ : IsIntegralPolytope P₀) (hconv : Convex ℝ P₀)

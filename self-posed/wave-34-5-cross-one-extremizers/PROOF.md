@@ -2,8 +2,9 @@
 > **Field:** Posets, set systems and topology · **Source Year:** —
 > **Target / Source:** [Self-posed](https://arxiv.org/abs/1712.01763)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/cross_one_extremizers.py`](checks/cross_one_extremizers.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Melo–Winter (2019 Thm. 3.1, 3/4 gap) and Alon–Lubetzky (2006, prototypes); retained scope is the l=1 exhaustive classification.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Product bound 2^(n−1): Frankl–Rödl, as eq. (1) of Alon–Lubetzky (2006); the four maximizer types are Alon–Lubetzky's extremal family (5) at l=1, which they prove only for l ≥ l0; 3/4 gap: Melo–Winter (2019, Thm. 3.1). Retained scope: proof of that classification at l=1, the sharp 3/4 stability and the count.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-34-5.md)
 
 ---
 
@@ -138,3 +139,29 @@ n2^{n-1}+2\binom n2 2^{n-2}+6\binom n3 2^{n-3}+6\binom n4 2^{n-4},
 ```
 
 omitting terms whose core is too large.
+
+## Prior work and what is new
+
+The bound $`|\mathcal A||\mathcal B|\le2^{n-1}`$ is due to Frankl and
+Rödl and is equation (1) of
+[Alon–Lubetzky](https://arxiv.org/abs/math/0608173). The four types
+in the table are exactly the extremal family (5) of Alon–Lubetzky's
+Theorem 1.1 at $`\ell=1`$ (parameters $`\kappa\in\{1,2\}`$,
+$`0\le\tau\le\kappa`$); they prove that every maximizer has this form
+only for $`\ell\ge\ell_0`$ with $`\ell_0`$ unspecified, and ask whether it
+holds for all $`\ell`$ (Section 7). The 3/4 gap for binary points of an
+affine slice is Melo–Winter, J. Combin. Theory Ser. A 164 (2019),
+Theorem 3.1 ([arXiv:1712.01763](https://arxiv.org/abs/1712.01763)).
+What this file adds: a proof of the Alon–Lubetzky classification at
+$`\ell=1`$, the sharp 3/4 containment statement, and the count of
+labelled ordered maximizers. A note on the same MathOverflow question
+(Z. He, Zenodo 10.5281/zenodo.25029734, created 10 December 2026,
+02:24 UTC) describes all inclusion-maximal pairs by rectangle
+partitions and exact-cover systems and proves the product bound; it
+does not classify the product maximizers or treat stability.
+
+**Computation.** The proof uses no computation (SANITY-ONLY). The
+bundled `checks/cross_one_extremizers.py` (Python 3 standard library,
+under 0.1 s, exit 0) enumerates every family on $`n\le4`$ points, checks
+that the maximizers are exactly the listed pairs (1, 6, 30, 134 of
+them) and that every pair above 3/4 lies in one of them.

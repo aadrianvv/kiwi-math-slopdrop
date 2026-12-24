@@ -2,7 +2,8 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2025
 > **Target / Source:** [MathOverflow 486548](https://mathoverflow.net/q/486548)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/doubly_alternating.py`](checks/doubly_alternating.py)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-34-7.md)
 
 ---
 
@@ -70,3 +71,29 @@ j≥3 contributes the stated error. For any fixed j the coefficient
 is a polynomial in n separately for even and odd n, by truncating
 U to degree j and expanding its power. The same tail bound
 justifies all fixed orders of expansion.
+
+## Prior work and what is new
+
+- The exact generating function is Stanley's: R. P. Stanley, *Alternating permutations and
+  symmetric functions*, J. Combin. Theory Ser. A 114 (2007), Theorem 3.1
+  ([arXiv:math/0603520](https://arxiv.org/abs/math/0603520)); it is restated as (2.2) in
+  Gessel–Zhuang ([arXiv:2306.15785](https://arxiv.org/abs/2306.15785)). The sequence is
+  OEIS [A007999](https://oeis.org/A007999).
+- The leading behaviour g_n ~ E_n²/n! was conjectured by Stanley in Addendum 3 of the
+  MathOverflow question ("these remaining terms seem asymptotically negligible ... this needs
+  to be proved"). The asymptotic of the Euler numbers from the poles of sec x + tan x is
+  classical (see Stanley's survey [arXiv:0912.4240](https://arxiv.org/abs/0912.4240), (1.10),
+  and Flajolet–Sedgewick, *Analytic Combinatorics*, Example IV.35).
+- New here: the uniform tail bound that proves Stanley's conjectured leading term, and the two
+  explicit correction terms (parity-dependent at order n^-2). No earlier proof of the leading
+  term or of the corrections was found (search December 2026; see the review report). The
+  main question of the thread (the growth rate L of the number of descent-set pairs) is not
+  addressed here; a MathOverflow answer of October 2026 states L = 4.
+
+## Reproducibility
+
+`python3 checks/doubly_alternating.py` (standard library only, under one second) compares the
+exact formula above with brute-force counts for n ≤ 8 and prints, for n = 30, 31, 60, 61, 100,
+101, the ratio g_n/p_n, the three-term prediction and n³ times their difference (bounded,
+about 10 for even and 0.6 for odd n). The proof does not depend on this computation; it is a
+sanity check.

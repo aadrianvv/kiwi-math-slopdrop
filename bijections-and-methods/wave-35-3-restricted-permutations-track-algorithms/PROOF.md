@@ -2,15 +2,16 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2022
 > **Target / Source:** [Spahn–Zeilberger (2022), restricted permutations (arXiv:2211.02550)](https://arxiv.org/abs/2211.02550)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/restricted_permutations_tracks.py`](checks/restricted_permutations_tracks.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Source corrected to Spahn–Zeilberger arXiv:2211.02550 (fixing earlier dark-matter ID). Aug 2026 holonomicity and residue relabeling unclaimed; retained scope is the O(n^6) arithmetic-operation bound for signed and unsigned (3,3) DP.
+> **Scope & Prior-Work Credit:** Source: Spahn–Zeilberger, arXiv:2211.02550 (Enumer. Combin. Appl. 3(2) (2023) S2R10), postscript request. The inclusion–exclusion over value blocks is theirs; the residue relabeling and the block weights are also in J. S. Padhi, arXiv:2608.11290 (Aug 2026), §5, who proves holonomicity. Retained: the constant-work-per-state DP and its O(n^(2r)) arithmetic-operation bound (O(n^6) for the requested (3,3) cases), signed and absolute, with implementation.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-35-3.md)
 
 ---
 
 # Exact track algorithms for restricted permutations
 
 **Scope.** This answers the explicit algorithm-design-and-implementation request
-at the end of §9 in [Spahn–Zeilberger (2023)](https://arxiv.org/abs/2211.02550):
+at the end of the postscript of [Spahn–Zeilberger (Enumer. Combin. Appl. 3(2) (2023) S2R10; arXiv:2211.02550)](https://arxiv.org/abs/2211.02550), "design and implement O(n^6) algorithms to compute a_{3,3}(n) and b_{3,3}(n)":
 compute both $`a_{3,3}(n)`$ and $`b_{3,3}(n)`$ in $`O(n^6)`$ arithmetic operations.
 It is an algorithm answer, not a claim to have newly established holonomicity.
 
@@ -81,25 +82,36 @@ orientations, at most $`(4r)^n`$; the final factorial weights give at most
 $`O(n\log n)`$-bit integers even before cancellation. Empty chains may be
 dropped and the case $`n\le\max(r,s)`$ simply gives $`n!`$.
 
-**Prior-work boundary.** The 2023 paper already uses inclusion–exclusion
+## Prior work and what is new
+
+The 2023 paper already uses inclusion–exclusion
 and tilings, and its postscript discusses Matsuo's $`O(n^4)`$ treatment of
 the $`(2,2)`$ signed case and the subsequent unsigned computation. It
 explicitly solicits the implemented $`O(n^6)`$ algorithms at $`(3,3)`$.
-[Jaideep Sai Padhi's 2026 proof](https://github.com/jaideepsaipadhi/restricted-permutations-holonomicity),
-[acknowledged on Zeilberger's page](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/perms.html),
-already solves the separate holonomicity question and uses the same residue
-relabeling idea. The contribution asserted here is only the exact algorithm
+J. S. Padhi, *Solutions to five challenge problems in enumerative and algorithmic combinatorics*, [arXiv:2608.11290](https://arxiv.org/abs/2608.11290) (August 2026), §5,
+solves the separate holonomicity question (Challenge 3; also [acknowledged on Zeilberger's page](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/perms.html), code at [GitHub](https://github.com/jaideepsaipadhi/restricted-permutations-holonomicity)).
+His proof uses the same residue relabeling (his interleaving bijection, Definition 5.2 and Proposition 5.5,
+which for $`(2,2)`$ is Matsuo's bijection) and an inclusion–exclusion over value blocks with the same block weights
+($`(-1)^{\ell-1}`$, and $`2(-1)^{\ell-1}`$ for $`\ell\ge2`$ in the absolute case; his (5)–(6)); it gives no arithmetic-complexity bound.
+The contribution asserted here is only the exact algorithm
 with the constant-per-state alternating suffix recurrence and complexity
 bound. The public tabs [A189282](https://oeis.org/A189282) and
 [A117574](https://oeis.org/A117574) already contain much longer
-numerical runs; Padhi contributed later signed terms, and Kotesovec
+numerical runs (to $`n=87`$ and $`n=80`$); Padhi contributed later signed terms, and Kotesovec
 provided Mathematica code. The novelty claim is not the term values or
 the first program to produce them, but the stated recurrence and its
 arithmetic complexity. No matching complexity proof with implementation
-for both variants was located in the checked sources. Reinspect the
-2026 Padhi term-generation method if its source becomes public; this
-is not a priority certification.
+for both variants was located in the checked sources (December 2026; see the review report).
+The method by which the later OEIS terms were generated was not inspected.
 
-**Replay.** Run `python checks/restricted_permutations_tracks.py --check`.
-The replay matches both published OEIS tables at $`n=10,15,20`$.
-The runtime theorem does not depend on these numerical checks.
+## Reproducibility
+
+Computation role: SANITY-ONLY (the complexity theorem is proved above; the script tests the counting identity).
+From the entry directory, `python3 checks/restricted_permutations_tracks.py --check` (standard library only; about 1 s)
+compares both variants with exhaustive enumeration for $`0\le n\le8`$, $`1\le r,s\le4`$ (288 counts), prints
+$`(a_{3,3}(n),b_{3,3}(n))`$ for $`n=10,15,20,25,30`$ and asserts the OEIS values at $`n=10,15,20`$.
+Expected first and last lines: `288 signed/absolute counts versus exhaustive permutations through n=8: passed` and
+`Both OEIS tabulations agree at n=10,15,20.` The values printed for $`n=25,30`$ also agree with the OEIS b-files.
+A single term: `python3 checks/restricted_permutations_tracks.py N [--r R] [--s S] [--absolute]`
+(defaults $`r=s=3`$); $`N=40`$ takes about 1 s for each variant. Run with no arguments the script exits with
+`error: provide n or --check`.

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: dataset
+title: kiwi-math-slopdrop
+version: "v2.0.0"
+doi: "10.5281/zenodo.25137867"
+message: >-
+  Use this citation for the v2.0.0 archive. For a particular contribution, also
+  give its stable ID, manuscript title and a link pinned to the commit you read.
+authors:
+  - family-names: Vázquez Velasco
+    given-names: Adrián
+    website: https://github.com/aadrianvv
+date-released: "2026-12-12"
+url: https://github.com/aadrianvv/kiwi-math-slopdrop
+repository-code: https://github.com/aadrianvv/kiwi-math-slopdrop
+abstract: >-
+  A curated collection of AI-assisted mathematical proofs, counterexamples
+  and partial results, with literature assessments, computational checks and Lean
+  formalizations. The ranking records proposed contributions. Novelty assessments and
+  formal verification are recorded separately. The mathematical texts and catalogs
+  are licensed under CC BY 4.0. Code and structured data files are licensed
+  under MIT as detailed in LICENSE.
+license: "CC-BY-4.0"

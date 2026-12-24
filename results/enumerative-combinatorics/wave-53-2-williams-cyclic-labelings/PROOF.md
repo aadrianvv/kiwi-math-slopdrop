@@ -2,7 +2,10 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [Nathan Williams, OWR 2026, pp. 144–145 Problem 3(1)–(2)](https://doi.org/10.4171/OWR/2026/2)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/cyclic_labelings.cpp`](checks/cyclic_labelings.cpp), [`checks/cyclic_labelings_literal.cpp`](checks/cyclic_labelings_literal.cpp)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Exact subset recurrence, counts through n = 8, subset-DP completion test for partial numerical labels, and a product lower bound. The same recurrence, the counts through n = 7, the same lower bound and an equivalent completion test (plus an upper bound, polynomial special cases and disconnectedness of the local-move graph on K6) are in Z. He, Zenodo 10.5281/zenodo.24807904 (created 2026-12-04 01:53 UTC); the n = 8 count is not in that note.
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.24807904](https://doi.org/10.5281/zenodo.24807904)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-53-2.md)
 
 ---
 
@@ -79,7 +82,7 @@ give 4,218,480 for the report's stated definition. For $`n\le 8`$,
 the largest possible order count is $`28!<2^{128}`$, so all unsigned
 arithmetic in the replay is exact. The orientation convention is
 also cross-checked against the published $`n=3,4,5`$ counts. Both
-programs are in `Checks/`; the $`n=7,8`$ counts use the subset recurrence.
+programs are in `checks/`; the $`n=7,8`$ counts use the subset recurrence.
 
 For a simple lower estimate, sort edges $`(i,j)`$ by decreasing $`i+j`$;
 equal-sum layers can be permuted freely since no triangle contains
@@ -88,3 +91,38 @@ $`(jk,ik,ij)`$, a permitted rotation. If $`b_s`$ is the size of layer $`s`$,
 this yields $`\prod_s b_s!`$ admissible orders and hence
 $`\log|X_n|\ge N\log n-O(N)`$ by convexity of $`b\log b`$ and the $`O(n)`$
 layers. This estimate is not asserted to be asymptotically sharp.
+
+## Prior work and what is new
+
+- The problem, the definition of $`X_n`$, the counts $`|X_3|,|X_4|,|X_5| = 3, 48, 5150`$ and the
+  tentative $`|X_6| = 4{,}218{,}360`$ are Williams's (Oberwolfach Report 2/2026, open problem
+  session, §3 "The Full Twist", pp. 144–145; remark (i) also notes that reverse lexicographic order
+  is a cyclic labeling; the endpoint-sum family used in the lower bound above is a different one).
+- Defant and Williams, *Noncrossing combinatorics, the full twist, and decategorification of knot
+  invariants*, [arXiv:2608.06225](https://arxiv.org/abs/2608.06225) (August 2026), §5.3, identify
+  cyclic labelings with the EL-shelling reflection orders of the noncrossing partition lattice and
+  record the same four counts (again with 4,218,360 for $`n=6`$); they give no recurrence.
+- The same subset recurrence, the counts through $`n=7`$ (including the correction of the
+  $`n=6`$ value to 4,218,480), the same endpoint-sum lower bound and an equivalent subset-DP
+  completion criterion for partial numerical labels are in Z. He, *Cyclic edge labels: enumeration,
+  completion and local moves*, Zenodo
+  [10.5281/zenodo.24807904](https://doi.org/10.5281/zenodo.24807904) (created 2026-12-04 01:53 UTC).
+  That note also gives an upper bound $`|X_n|/N! \le (|X_k|/m_k!)^{N/m_k}`$ for $`3\le k\le n`$, where $`m_k=\binom{k}{2}`$, polynomial criteria in two
+  special cases, and a proof that the local-move graph of Problem (2) is disconnected on $`K_6`$; none
+  of these is claimed here.
+- Not in that note: the value $`|X_8| = 1{,}989{,}939{,}413{,}819{,}392`$. No other earlier work on
+  these labelings was found (OEIS has no sequence beginning 3, 48, 5150).
+
+## Reproducibility
+
+Both checks are standard C++17 (tested with g++ 13):
+
+```
+g++ -O2 -std=c++17 -o cl checks/cyclic_labelings.cpp && for n in 3 4 5 6 7 8; do ./cl $n 2>/dev/null; done
+g++ -O2 -std=c++17 -o cll checks/cyclic_labelings_literal.cpp && ./cll
+```
+
+The first prints the table above (n = 8 takes about 20 s and about 270 MB; per-level state counts go
+to standard error). The second recounts n = 3,…,6 by direct triangle testing (about 14 s) and
+asserts the same values. The counts are the content of the enumeration claim (theorem-critical for
+the table); the recurrence and completion criterion are proved in the text.

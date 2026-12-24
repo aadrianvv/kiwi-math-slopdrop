@@ -1,0 +1,1411 @@
+{
+  "compiler": "Lean 4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "external_XTT_licensed_source_revision": "35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5",
+  "root": "S0004ProbScopeAudit",
+  "modules": [
+    {
+      "module": "AFEquality.Support",
+      "root": "xtt",
+      "source": "AFEquality/Support.lean",
+      "source_sha256": "9eebc28e114a7eb9dfd3b2f88314d54c7bd1f10b41274e2de4542288195ecbed",
+      "internal_imports": [],
+      "object_sha256": "be82a2e31bd869589826119aad4bbb051b250cd7c158e43cc08d6cd21caf5646",
+      "strict_receipt_sha256": "2ab1f78ac360b574f62a0ca80bf448c57efae0280cc72954688c98c475d97a1c",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Geometry",
+      "root": "xtt",
+      "source": "AFEquality/Geometry.lean",
+      "source_sha256": "12f276d5f57c51d3bdbabf9f35778c0dd8ccd4b3f518bb8bbab78471ff68626b",
+      "internal_imports": [
+        "AFEquality.Support"
+      ],
+      "object_sha256": "2ac28cf57480169ad1dcc96a0c6f5bfcfe5bf524414520dba52a69bbcfbac6d4",
+      "strict_receipt_sha256": "8951fce2e11785f8d7cf59a6ef785155b742d2e1340dedf93eb47d11d1c6ff20",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.MixedVolume",
+      "root": "xtt",
+      "source": "AFEquality/MixedVolume.lean",
+      "source_sha256": "3ce1e700e3e1c1327e0a6e89c4d4a0b6f3589a8a56d4977276e6b39360ec66af",
+      "internal_imports": [
+        "AFEquality.Geometry"
+      ],
+      "object_sha256": "c4d047feef3f3574040855f74e752f335a1594b07803c92b286419a74034fcd0",
+      "strict_receipt_sha256": "35f635ddaadd340e7890c391fb7471442b618065adaa83a7d59d7e1084cfc04c",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Continuity",
+      "root": "xtt",
+      "source": "AFEquality/Continuity.lean",
+      "source_sha256": "92b48ccf691265213c1b4321ecafe06014bee9568e27255f00b1b457d77d715e",
+      "internal_imports": [
+        "AFEquality.MixedVolume"
+      ],
+      "object_sha256": "953c11bb60e35c6f702f8814a613ae724d03c2b8c4853248f8368a0254b0817a",
+      "strict_receipt_sha256": "e6eb0d77e02cc517825b68a9a42007f6891992cbe54f2829ebe85b29f9c98fa7",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.BlaschkeSelection",
+      "root": "xtt",
+      "source": "AFEquality/BlaschkeSelection.lean",
+      "source_sha256": "44a0d3d40967655cff0fa03e46b6ac5ab97d41f180c2cb3487d4adf9e87f536a",
+      "internal_imports": [
+        "AFEquality.Continuity"
+      ],
+      "object_sha256": "8e23f5939feb8aabc338ac51e38c532f651e5c82c989f7cb02aefbfd22d15749",
+      "strict_receipt_sha256": "7dfad094906e7e21bcd66823b399d967e31796642bc5d1756851bbe961aa11cc",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004ProbGlobalCompact",
+      "root": "bridge",
+      "source": "S0004ProbGlobalCompact.lean",
+      "source_sha256": "ba99becedc7a3282d2852d43dcdf667dddd9b95aaa29e70e2cf978ed70616009",
+      "internal_imports": [
+        "AFEquality.BlaschkeSelection"
+      ],
+      "object_sha256": "b2eb1046749232bb731248ef316d49bb59794d9144a297b8730fcaa599a42cb5",
+      "strict_log_sha256": "7014183cd543b3184100a42ab85df9ca6b796a1408dcfd523445adee6dd5b10d",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbOrbit",
+      "root": "bridge",
+      "source": "S0004ProbOrbit.lean",
+      "source_sha256": "38868b490f3b5521587545e3e022914b9690a2f530b95a7289f6763ab39fa8e5",
+      "internal_imports": [
+        "S0004ProbGlobalCompact"
+      ],
+      "object_sha256": "2dcc3ad54335284f5e08e847bff13f8df87976b53aab376dae44ee8dc24366cb",
+      "strict_log_sha256": "a5f748a7e0783fa007d2a510c350a1a40be16a1e21b90a92a87de613cb62151d",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbFrameRigidity",
+      "root": "bridge",
+      "source": "S0004ProbFrameRigidity.lean",
+      "source_sha256": "19f4d624a2f5c5b9bf7b56152b5036749a2dde081875c0bb815bf318d459f1c3",
+      "internal_imports": [
+        "S0004ProbOrbit"
+      ],
+      "object_sha256": "85f70fa3da24f8851339c4122fc4e78591f96d78c203282fcf499bc9980c4680",
+      "strict_log_sha256": "51327759e957124cbf2db9806e46360257dae1a8f0c06f167cd188785f93ad01",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "IIDDisintegration",
+      "root": "iid",
+      "source": "IIDDisintegration.lean",
+      "source_sha256": "53d19f7c9c39430a85462fb9e15c5cf8d86781d013b082bcba7382ec799c5f24",
+      "internal_imports": [],
+      "object_sha256": "68676fe6a14d259542a7f6dbfcda298c95c1e90017932a298aa443a36f6cc694",
+      "replay_object_sha256": "68676fe6a14d259542a7f6dbfcda298c95c1e90017932a298aa443a36f6cc694",
+      "strict_receipt_sha256": "0bcd3b1d5a6aac23b863259088a0f80a06c8bbc7c56c082f80178ea4a5c54129",
+      "strict_log_sha256": "1b2c264191649cca6f166b3ca5898c1f1d4fed125b8bcba89c98c293bba9ad06",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "OrientedHull",
+      "root": "iid",
+      "source": "OrientedHull.lean",
+      "source_sha256": "e6ddc74268aec5c8233b4f5d2904216c5417a05f3fefa45c64f34f8b816ea953",
+      "internal_imports": [
+        "IIDDisintegration"
+      ],
+      "object_sha256": "ff2982bbd5ba41a879231886120054f9b3e6b602f5e7d0a10dbe1af9a4c0e9a8",
+      "replay_object_sha256": "ff2982bbd5ba41a879231886120054f9b3e6b602f5e7d0a10dbe1af9a4c0e9a8",
+      "strict_receipt_sha256": "62e0cb49fba5dcf8d584c66b926d6810af1d0ec8c2f292fc5075dd2dd9c0bc48",
+      "strict_log_sha256": "b0f90d652da4067ad450bad5bf5a77033ba783faa1c7d51c2193a195512aa856",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.ClusterVolume",
+      "root": "project",
+      "source": "KiwiLean/S0004/ClusterVolume.lean",
+      "source_sha256": "15dccb3b5d7c68f85b1da839006a601b0999407810edf77f7dafaf02861e9986",
+      "internal_imports": [],
+      "object_sha256": "0fbf9c00f37630cae45f8e9b788ab7a269ff1f5875badad968e67a238997e5ed",
+      "replay_object_sha256": "0fbf9c00f37630cae45f8e9b788ab7a269ff1f5875badad968e67a238997e5ed",
+      "strict_receipt_sha256": "2420da464cbb94bd543ca0b5694b0d20cdeef06dec81bc203c4d791ddf06fa51",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.GreenDeterminant",
+      "root": "project",
+      "source": "KiwiLean/S0004/GreenDeterminant.lean",
+      "source_sha256": "2284453cff01b697e6e98f355b382ec3d3f835181ae79168cd8719fc9b427a4e",
+      "internal_imports": [
+        "KiwiLean.S0004.ClusterVolume"
+      ],
+      "object_sha256": "3830be8fde3e0b7c906b6f318f3ca3656ce79f1d625a3e76ef4d7599943da50b",
+      "replay_object_sha256": "3830be8fde3e0b7c906b6f318f3ca3656ce79f1d625a3e76ef4d7599943da50b",
+      "strict_receipt_sha256": "45688b25a4f3716f4d91a447a5d50df64b930c272e24147cac6742c4bfead407",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.MinkowskiChains",
+      "root": "project",
+      "source": "KiwiLean/S0004/MinkowskiChains.lean",
+      "source_sha256": "5344d2ec03df910e08f1a8b916df34537d389b2ee3f681266806c1656c5f196e",
+      "internal_imports": [],
+      "object_sha256": "87f7fec0fcf42c4c4aa2427c17a22f402ca92408275035119dcb50d9ba96042a",
+      "replay_object_sha256": "87f7fec0fcf42c4c4aa2427c17a22f402ca92408275035119dcb50d9ba96042a",
+      "strict_receipt_sha256": "d4e5118ffb4c19667861d064ee55f07e1a4aab25563a2f90be8585cab03ec445",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.ChainGeometry",
+      "root": "project",
+      "source": "KiwiLean/S0004/ChainGeometry.lean",
+      "source_sha256": "91f8a20355b6d6068d275578d33a6ee761cea303ff521fd7e9db5accaf8aab3f",
+      "internal_imports": [
+        "KiwiLean.S0004.MinkowskiChains"
+      ],
+      "object_sha256": "809aa799b46c3581c9f44c9f5c245fc9281cb837350f8d2eda5ffe3d813bb18e",
+      "replay_object_sha256": "809aa799b46c3581c9f44c9f5c245fc9281cb837350f8d2eda5ffe3d813bb18e",
+      "strict_receipt_sha256": "ab640451db82820f40d7692c37b5597af6e6d77677ab0a56f232e1b316b50624",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.GreenChains",
+      "root": "project",
+      "source": "KiwiLean/S0004/GreenChains.lean",
+      "source_sha256": "ec8043bb548a8469b769e34cfcf65f6c26fc6dec9c0955abd2b8c4b68e7f389b",
+      "internal_imports": [
+        "KiwiLean.S0004.GreenDeterminant",
+        "KiwiLean.S0004.ChainGeometry"
+      ],
+      "object_sha256": "35aa670717ecf002c8b6601224ef6d16a2a3f4c1c3b62b6787f9aae104a1549d",
+      "replay_object_sha256": "35aa670717ecf002c8b6601224ef6d16a2a3f4c1c3b62b6787f9aae104a1549d",
+      "strict_receipt_sha256": "e2ea5793f964d47c8e5a4586023170cd795be21fa59d16ad076641f75a5b3da1",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.Projection",
+      "root": "project",
+      "source": "KiwiLean/S0004/Projection.lean",
+      "source_sha256": "6f2ba6f7ee27760e104fa7b8227b74b03d85ca228637bc18c75c873d71691a89",
+      "internal_imports": [
+        "KiwiLean.S0004.GreenChains"
+      ],
+      "object_sha256": "dd159ef3ad0cf3796ff2cfdef6cf41284517090d5c99c6900e2e97549fee00bd",
+      "replay_object_sha256": "dd159ef3ad0cf3796ff2cfdef6cf41284517090d5c99c6900e2e97549fee00bd",
+      "strict_receipt_sha256": "ff971b3043a02f2f68794d2861cdc6e179b799e2e252ffbe053a2266fb24a6aa",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.OrderedSubset",
+      "root": "project",
+      "source": "KiwiLean/S0004/OrderedSubset.lean",
+      "source_sha256": "1b7b39595237c983a7ca50d4d4d56de58ce6614956023bd543017700019b4824",
+      "internal_imports": [
+        "KiwiLean.S0004.Projection"
+      ],
+      "object_sha256": "3262610a8db13d3ceb4088c76fe594edf03c20b9e966fcd29997949888f2274e",
+      "replay_object_sha256": "3262610a8db13d3ceb4088c76fe594edf03c20b9e966fcd29997949888f2274e",
+      "strict_receipt_sha256": "41bd22b7f88aa5b4f7ef9ec50a22c77a782563bbad83bfeebc73e1edf06b793e",
+      "strict_log_sha256": "1cf0d965d5324d2b21f3d8ebddcbaaef4f9971c53018ef3e8772f5cb4e871388",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.PolygonalCluster",
+      "root": "project",
+      "source": "KiwiLean/S0004/PolygonalCluster.lean",
+      "source_sha256": "0e29bb7b98c92255cb770dd50e36ee9ea0c88355e02e34922c87de8392bab0a0",
+      "internal_imports": [
+        "KiwiLean.S0004.GreenChains"
+      ],
+      "object_sha256": "621ccccebe7298b64783bf6e6c40d71244dd814e3eb62d04d21f8613a989d33f",
+      "replay_object_sha256": "621ccccebe7298b64783bf6e6c40d71244dd814e3eb62d04d21f8613a989d33f",
+      "strict_receipt_sha256": "b9ccad0f747f37973f6342ae6f6f1989e3cea09f2ddc8c199915e4471cbdb47b",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.ClusterAveraging",
+      "root": "project",
+      "source": "KiwiLean/S0004/ClusterAveraging.lean",
+      "source_sha256": "c44f4c26b0ff4647e67d4b7198d2c0074da71b495fcf53e8f74da2d66b1a04e2",
+      "internal_imports": [
+        "KiwiLean.S0004.PolygonalCluster"
+      ],
+      "object_sha256": "a5c7eed550a26f2b6b0ad524eeb683c788bc6b79c8028b626c9be316a5b82de9",
+      "replay_object_sha256": "a5c7eed550a26f2b6b0ad524eeb683c788bc6b79c8028b626c9be316a5b82de9",
+      "strict_receipt_sha256": "790506fd07e4f0abd675dcf498bc7342f821dabac85ad3acd622726f73469ae5",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "ConditionalChains",
+      "root": "iid",
+      "source": "ConditionalChains.lean",
+      "source_sha256": "a5a6c075b0de3a89f0b0123118831a89c3b91edd8edd7fb5299a3b13e8053411",
+      "internal_imports": [
+        "OrientedHull",
+        "KiwiLean.S0004.OrderedSubset",
+        "KiwiLean.S0004.ClusterAveraging"
+      ],
+      "object_sha256": "c7bd9b9de3cff75fefd82f0f32ef3503e93bf6d688b9c53828bf2df05ae21af4",
+      "replay_object_sha256": "c7bd9b9de3cff75fefd82f0f32ef3503e93bf6d688b9c53828bf2df05ae21af4",
+      "strict_receipt_sha256": "b34ec12697a5bc45e4df25600ab791d77118a4a0de52324ccb6f4d3e3eb00122",
+      "strict_log_sha256": "c6c4aa931186c71d4dcdaa11b7df931d7c4daadeaa6b2f03cd53aaa970b9e02b",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "ConditionalMass",
+      "root": "iid",
+      "source": "ConditionalMass.lean",
+      "source_sha256": "5e92799bd9bd220fd0c805f189a7435c5a05e7ca761d80a7ee24e8f5c6e89c51",
+      "internal_imports": [
+        "ConditionalChains"
+      ],
+      "object_sha256": "755b9409f6424c4ea126de76de143c3c5fe06f20666a36c7a41cc8fdf3888327",
+      "replay_object_sha256": "755b9409f6424c4ea126de76de143c3c5fe06f20666a36c7a41cc8fdf3888327",
+      "strict_receipt_sha256": "1ce2bc9f66b6c36a494391ca022500e82b53d72904dbd5a296819ed2d2e970fe",
+      "strict_log_sha256": "b50b45deaa82454893ae7aefd86f5b41213109b673a91d076355bab4a66c2e06",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "MovingAxis",
+      "root": "iid",
+      "source": "MovingAxis.lean",
+      "source_sha256": "1f3cbdb132fedf827c5ef5d0df5e407f28d53e84f0d13045687785f81c39a0a0",
+      "internal_imports": [
+        "ConditionalMass"
+      ],
+      "object_sha256": "24c9669e256a2aaaac5ac2f0dd66018d2f402636d28312841353cf11b930e522",
+      "replay_object_sha256": "24c9669e256a2aaaac5ac2f0dd66018d2f402636d28312841353cf11b930e522",
+      "strict_receipt_sha256": "3c4bc3e972f39f66eb3c4287450a4e437e5bcdac18881836fd77fc6f98d0aa7b",
+      "strict_log_sha256": "e471763358fe35466dbaa95e276132533ff2497dd5f7e9b7364d4f8ef58849be",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "S0004FibreData",
+      "root": "bridge",
+      "source": "S0004FibreData.lean",
+      "source_sha256": "9c77f4c32180dab599a7026b8841a74f6c2140c2df98cb257e34a7a9c514a464",
+      "internal_imports": [
+        "KiwiLean.S0004.OrderedSubset"
+      ],
+      "object_sha256": "3d4d99fda56fb7bc3b8bec5a155b62365f223855f7704aa2752f5ff4cf37f68f",
+      "strict_log_sha256": "818149cb648aa2a72b694d651c0ece6a14119f265451433b8b0b510c80222278",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004PhysicalCeilings",
+      "root": "bridge",
+      "source": "S0004PhysicalCeilings.lean",
+      "source_sha256": "4f4dad7dfab894fd951c45dc2f7c9e592461806159978b84aced4f318c85a91e",
+      "internal_imports": [
+        "S0004FibreData",
+        "KiwiLean.S0004.ClusterAveraging"
+      ],
+      "object_sha256": "5e14ed4c8c07e55b6e65abd3a59d6c8e5e9ceb1bdeb9aa8ab25321dfaf44bea7",
+      "strict_log_sha256": "b817aeffb8f3584fe7678600017f86751764ef58c78cfaf86e33dae8e73d9f6c",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "PhysicalIntegral",
+      "root": "iid",
+      "source": "PhysicalIntegral.lean",
+      "source_sha256": "6de60e2653e4746bc6554fe7414206f9b4b1bd59686c0086da125c66e38cd321",
+      "internal_imports": [
+        "MovingAxis",
+        "S0004PhysicalCeilings"
+      ],
+      "object_sha256": "4ae42002ee5bb1068ab79dfeb8dc38907efd674e1d75316d0654f8fd1ff5dfff",
+      "strict_log_sha256": "90075035f21de3e18573eb3437fda98789a42a0d782e8ecd0ee87bc2c5f3dfb6",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbChordProfiles",
+      "root": "bridge",
+      "source": "S0004ProbChordProfiles.lean",
+      "source_sha256": "dec293cbb00cec8927b87e283b6ae0e3fc252114a0e723062d37625bcc07361b",
+      "internal_imports": [
+        "PhysicalIntegral"
+      ],
+      "object_sha256": "26c01611ed4f5c5a8b147f1cceb2e2b21a120fc1c1563a0cb0791a01b4d36a74",
+      "strict_log_sha256": "d5a5e01e4598168db0c3de8f53d8c7b41e3efa1fbe6a934b7bd52c9f3e06cf4a",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbSymmetral",
+      "root": "bridge",
+      "source": "S0004ProbSymmetral.lean",
+      "source_sha256": "9f66b201cb8cfff50395915dbbe8ba7804e95f5d0c96963a2edcd5e26771a147",
+      "internal_imports": [
+        "S0004ProbChordProfiles"
+      ],
+      "object_sha256": "2882c9f828947256cdb5b3e0f49ebfdb23fd46c1209fffc664e12a61d31793b3",
+      "strict_log_sha256": "9a3249685352952f30fd31a6b1abee5ebd80619aeb4b3891d179530e98d4920d",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbChartAlgebra",
+      "root": "bridge",
+      "source": "S0004ProbChartAlgebra.lean",
+      "source_sha256": "d3eabf62ff1f746c02379e9b1f7b55b70f194a11f38463a071661b17f207e73e",
+      "internal_imports": [
+        "S0004ProbFrameRigidity",
+        "S0004ProbSymmetral"
+      ],
+      "object_sha256": "7e623e8490b6633f86dc68ca5b21d7a922ff6db684c62e7948ddc062ce54a2be",
+      "strict_log_sha256": "c0081b0d8755f4b301815e55b452e797b9d5399d05dda0b2f96143f7627b1c25",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbScore",
+      "root": "bridge",
+      "source": "S0004ProbScore.lean",
+      "source_sha256": "2db8e9b3c824e13dd3ad919d9c36f84ec7e276510098e9c3cbab352a2f81ce5e",
+      "internal_imports": [
+        "S0004ProbChartAlgebra"
+      ],
+      "object_sha256": "0adcc13912160e98712f44f7a31f4d8dbc68e535f5108d9ec25e9826e91e0d9e",
+      "strict_log_sha256": "516ba723170d61d6173d1ddedf37a3ae8b92ab38f747ea369e809aa156816d3c",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbNormalization",
+      "root": "bridge",
+      "source": "S0004ProbNormalization.lean",
+      "source_sha256": "00374136fec868b1abb16f82f456656c9c0e27ce98bb1c5c264f1da5511d8e4b",
+      "internal_imports": [
+        "S0004ProbScore"
+      ],
+      "object_sha256": "844be0507c5c2ffa4266579a9cf92f30adccaf0e7ea0ab90b5f9bcff4e96f51e",
+      "strict_log_sha256": "7d6e912158e74a44e1a21305445c587f838ea90aba1afa564032c3bc220355db",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbDirectionalCore",
+      "root": "bridge",
+      "source": "S0004ProbDirectionalCore.lean",
+      "source_sha256": "1b42f8ccb68f60f7e5a546e34127c8e75a8a15f6ad1c0bae69278f61eef9b267",
+      "internal_imports": [
+        "S0004ProbScore"
+      ],
+      "object_sha256": "abc1c730c3334519d5cf01aba6d347a75e804022a4a6cc2656b452b717430f5e",
+      "strict_log_sha256": "a659eeee602125cbfd6646c0c9c04727eb5582287059359cf02d05ce941f8747",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbContinuity",
+      "root": "bridge",
+      "source": "S0004ProbContinuity.lean",
+      "source_sha256": "55ab6b249e32506d02108e05c0fb6dea26c28dbe0b8510dcb43ba8390fa47238",
+      "internal_imports": [],
+      "object_sha256": "4bcf0e990aafac9ae07808ca89163798dd4c95298785d5a65288ae6dc00448af",
+      "replay_object_sha256": "4bcf0e990aafac9ae07808ca89163798dd4c95298785d5a65288ae6dc00448af",
+      "strict_receipt_sha256": "dea75661b4adca12150fcc1e44acfe97aec93d7e9c3d0234a8bb896d42fd8970",
+      "strict_log_sha256": "f247844e97f0b9006fa293b8232fcd116e7e58caf5430cfd7a417894e22254bc",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "OrderTypeLaw",
+      "root": "iid",
+      "source": "OrderTypeLaw.lean",
+      "source_sha256": "bc1f4269024f26ed4ed929364cc929867435785d0a3c1441280847078fbb0d6a",
+      "internal_imports": [
+        "OrientedHull",
+        "S0004ProbContinuity",
+        "KiwiLean.S0004.GreenDeterminant"
+      ],
+      "object_sha256": "fff98bda0a8faa5af31b6822e28ac4ac4d3f1d0d75f0dcab59831fe97f693c45",
+      "replay_object_sha256": "fff98bda0a8faa5af31b6822e28ac4ac4d3f1d0d75f0dcab59831fe97f693c45",
+      "strict_receipt_sha256": "484e55fa98a127b885fdddca1f1883161dab96cb9529ab23a4d8453b4bfdb07e",
+      "strict_log_sha256": "3e78a59aa016bea20be17c1bf9f60e8519e46b45cb5a08cd71082c95ef273628",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.SubsetVolume",
+      "root": "project",
+      "source": "KiwiLean/S0004/SubsetVolume.lean",
+      "source_sha256": "1e2136514fab52ca862eea60dd66d35be356674e1534d3995d106b8b236f34f5",
+      "internal_imports": [
+        "KiwiLean.S0004.Projection"
+      ],
+      "object_sha256": "360881e32003acc547131f205f1b60854e1ae15135e3059ebed474025df9f74a",
+      "strict_log_sha256": "003a08fa6297849ce1ad8d5aefca72f16681dd69e2f5b948bb4a3e1057253423",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "AFEquality.Extrusion",
+      "root": "xtt",
+      "source": "AFEquality/Extrusion.lean",
+      "source_sha256": "e5ededcf6151492381a1bc8c07a3cf7135a64534e7c6a559915a2902ba670742",
+      "internal_imports": [
+        "AFEquality.MixedVolume"
+      ],
+      "object_sha256": "cadbde620acb23a03cc99a4d9ea872befb34bb59f997d2d773082bdbb4772269",
+      "strict_receipt_sha256": "4d73a99d88df6a7a19688de2d80b19642b44f33e900d4d17d9c4f827bcb56d1a",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004BoxAxis",
+      "root": "bridge",
+      "source": "S0004BoxAxis.lean",
+      "source_sha256": "149a1c0c5361cd8ebcf9243021d823a910f65ff825cb524f5612b3c6732ad683",
+      "internal_imports": [
+        "KiwiLean.S0004.SubsetVolume",
+        "AFEquality.Extrusion"
+      ],
+      "object_sha256": "8416046df53ce2a114d8b3600046fde29696d51343cea69622fa623765068668",
+      "strict_log_sha256": "fee1ac3023b33a48749118a3628c98fc04766a2ee4878bddb22e4d9f472c5a0f",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "KiwiLean.S0004.SquareCoefficient",
+      "root": "project",
+      "source": "KiwiLean/S0004/SquareCoefficient.lean",
+      "source_sha256": "8bbe013f6a6a057a22827ee4b9fbf2b507779b9ba65416cb8889d410b84ef141",
+      "internal_imports": [],
+      "object_sha256": "c28d9d70cc36a7488d573367dc6dbc9c1c3dfe1f9b0e3f66c7de024c84ee1411",
+      "replay_object_sha256": "c28d9d70cc36a7488d573367dc6dbc9c1c3dfe1f9b0e3f66c7de024c84ee1411",
+      "strict_receipt_sha256": "c29e3f8d62f7bd1437ffa0ed1d3d27e5d3f44fbd1093533ec0df911da7cce2fb",
+      "strict_log_sha256": "ff1b0a2360b884a19933cec6e73512d8c3fcf0362f3147a23a3b3bf3ec719973",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "S0004BoxPolynomial",
+      "root": "bridge",
+      "source": "S0004BoxPolynomial.lean",
+      "source_sha256": "6d7a18eb1826a20a5508bf517b3fef1ee7317773a2edf44494655303fbc0b053",
+      "internal_imports": [
+        "S0004BoxAxis",
+        "KiwiLean.S0004.SquareCoefficient"
+      ],
+      "object_sha256": "ee6a3fad00fab85cb13e6ff1cdabf7791222ab709273c6282b5e9a8a9db6c9e0",
+      "strict_log_sha256": "69b09e0257334e2316505ad94b2a840470cf5ab4090f0872e8a3e798c067db07",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004DoubleBody",
+      "root": "bridge",
+      "source": "S0004DoubleBody.lean",
+      "source_sha256": "dc6c3f0fa5b415bb3df909746ae4b365a674c880dc92164d3c446cbec3d59efd",
+      "internal_imports": [
+        "S0004BoxPolynomial"
+      ],
+      "object_sha256": "670b58997569e9b7172c460a7f9682122b0bb1a25f1b85ad24879080eeaa136b",
+      "strict_log_sha256": "9b332b7c5375cc5ae7e85eb95c4a6696e22b92e9843a852bc9e542ec445c251f",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004SquarePolarization",
+      "root": "bridge",
+      "source": "S0004SquarePolarization.lean",
+      "source_sha256": "a31f6b8f47c827a938602dcda27dad0be2bf84ff8e57f943b966978964916f45",
+      "internal_imports": [
+        "KiwiLean.S0004.SquareCoefficient"
+      ],
+      "object_sha256": "9e4cfc07a1f3689e64a7b6a55a883984a632b002af7e79fd85b5ed7d3edb22a0",
+      "strict_log_sha256": "b5b6a379f500020a081977c4b43fbdbc06f92b8e44636c7da0fd3a7d3d51ac55",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "KiwiLean.S0004.ConvexChainBody",
+      "root": "project",
+      "source": "KiwiLean/S0004/ConvexChainBody.lean",
+      "source_sha256": "6843d5799f6d72bd575e801549f770372cd6c28a4f667a0c8684f46900e346e0",
+      "internal_imports": [
+        "KiwiLean.S0004.ChainGeometry"
+      ],
+      "object_sha256": "77af85510eb3dd920949d07da14296500846c73f44e0a1b2d71bd082a5a61ed6",
+      "strict_log_sha256": "52fb5ad6cfbc744049d1ad96b36ca98a8682d79a9158d00aab93219758112c74",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004PolarizedProduct",
+      "root": "bridge",
+      "source": "S0004PolarizedProduct.lean",
+      "source_sha256": "10ddb6650c954756f56fc6d7ecdd6136f45448f559bb1ee200cb612fa848e2d9",
+      "internal_imports": [
+        "S0004DoubleBody",
+        "S0004SquarePolarization",
+        "KiwiLean.S0004.ConvexChainBody",
+        "KiwiLean.S0004.OrderedSubset"
+      ],
+      "object_sha256": "d16c561678fa9757813d3ebee02956fb0d01a7fcb06ce007d322602d87cd456e",
+      "strict_log_sha256": "df119bd1ec3ed9b4c968ebcfb2f8038d45fb75b8043d36aa916c6f8485be4f54",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "AFEquality.Statements",
+      "root": "xtt",
+      "source": "AFEquality/Statements.lean",
+      "source_sha256": "5ed7e090d6749332125c88c993b5daf0563768b9ac016202cbd13d59c9b7fa51",
+      "internal_imports": [
+        "AFEquality.MixedVolume"
+      ],
+      "object_sha256": "50b09f6bf38575f908de73c9ec25768e9307478c93956c97c6eaff1bb9b72f10",
+      "strict_receipt_sha256": "a7fb64ac3e9734bc83f529ec2b9bba3e1cd7c24d45c0b8825a6a0c845b7b2dd1",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.MeasureUniqueness",
+      "root": "xtt",
+      "source": "AFEquality/MeasureUniqueness.lean",
+      "source_sha256": "3463cbdda97f852a93626b1193233c483c2cf625e5e1b294ec8215bebb0bf09a",
+      "internal_imports": [
+        "AFEquality.Statements"
+      ],
+      "object_sha256": "fd20a383af345d47377c347dd471ee8a5137879f1a37111e8d6cc40e7fd68b74",
+      "strict_receipt_sha256": "0be5d9a19d7c2a86436e76d82ef56619d78d693871fa7c1395c71b57bc422e74",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Approximation",
+      "root": "xtt",
+      "source": "AFEquality/Approximation.lean",
+      "source_sha256": "e26dbeb906bab9a6f2df61c20ec9f15a1db2334a8bd013da2dbc18b92ec5a61e",
+      "internal_imports": [
+        "AFEquality.MeasureUniqueness",
+        "AFEquality.Continuity"
+      ],
+      "object_sha256": "729ae50b081c7be3a5fcdeb992dfd4b7562cb562eeac5142f7d04265dc0243c4",
+      "strict_receipt_sha256": "69f010643b73591c5e321c1763cb27b95ad05e25a3c01f877e4b1e8b525c7307",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PolytopeFormula",
+      "root": "xtt",
+      "source": "AFEquality/PolytopeFormula.lean",
+      "source_sha256": "86ad59904c1584e021a2669a647714040004ff192c562d0c21066901e94610ab",
+      "internal_imports": [
+        "AFEquality.Approximation"
+      ],
+      "object_sha256": "03d3f667a1ada3c21027863a1ff2ed0c29838c280783a8f736b1ae18bdaa60ee",
+      "strict_receipt_sha256": "10f04687710198a582100adcf46310de67a505b034e8696420e74adb24b24bc7",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SimpleSupportFan",
+      "root": "xtt",
+      "source": "AFEquality/SimpleSupportFan.lean",
+      "source_sha256": "cb76efff61939939a2e2a9daf2052050a7dd18ff1960e7f4fa09e42c2b651824",
+      "internal_imports": [
+        "AFEquality.PolytopeFormula"
+      ],
+      "object_sha256": "e85fd63ba479c347fa99c864c37ce50f6543a0cc89d2deafdb5d56896511933d",
+      "strict_receipt_sha256": "df9fafedea3215a31f98ae805e601f736a42c488c731e0724d7c6d3f6b46078c",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Auxiliary",
+      "root": "xtt",
+      "source": "AFEquality/Auxiliary.lean",
+      "source_sha256": "c42f6739f473fca527751dabc957fb0e750b7b4bc8ea492f741ae63e90d105f0",
+      "internal_imports": [
+        "AFEquality.PolytopeFormula"
+      ],
+      "object_sha256": "f3636f37a79c6b504d37da5bbc1fe178e93d127e8363f4c43bb0b1ddf9b41d09",
+      "strict_receipt_sha256": "5dde212aaf41edebe443539c44910ec2fcb42ce223132efc271573ffc34526d7",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SupportDetermination",
+      "root": "xtt",
+      "source": "AFEquality/SupportDetermination.lean",
+      "source_sha256": "15a51f51c2f8c5f5feddd68bde52fd7eebc930e6fa4c3475917ec7c26aa710f9",
+      "internal_imports": [
+        "AFEquality.SimpleSupportFan",
+        "AFEquality.Auxiliary"
+      ],
+      "object_sha256": "1417bfa503fd0878d6b0319e8850c148c61a42a6f89a501327141b51a40d13b6",
+      "strict_receipt_sha256": "2b33c77fe04f9737a29aa752244acbed65a5e8fe2095235d8457ee05f8cc04a9",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SupportPerturbation",
+      "root": "xtt",
+      "source": "AFEquality/SupportPerturbation.lean",
+      "source_sha256": "694db64f44093eb59bc759dbe39e47b0f42c28a0a91986b6932859d12d3a49fb",
+      "internal_imports": [
+        "AFEquality.SimpleSupportFan",
+        "AFEquality.Auxiliary"
+      ],
+      "object_sha256": "ae99111879230b5610476083b5c317fec141afc273985f4a63bb0136b2d4afe8",
+      "strict_receipt_sha256": "e5b4194841adfe490e7168b536c2312a952a8bb44aa136b8faa11c8fba85f59d",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SupportLinear",
+      "root": "xtt",
+      "source": "AFEquality/SupportLinear.lean",
+      "source_sha256": "500ea8f59f05647ccf67b1fafa9cc696400e5c30c087d1149518edb527a74bf2",
+      "internal_imports": [
+        "AFEquality.SupportDetermination",
+        "AFEquality.SupportPerturbation"
+      ],
+      "object_sha256": "470393329cd2e92daf77fac6b26c1c694ededf8a76af0ca900a932114984b6e1",
+      "strict_receipt_sha256": "cd4f5231ac0f3b737f9925f44fae126b8c3c49861b38338ebf8da4d51871c269",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PolytopalDifferences",
+      "root": "xtt",
+      "source": "AFEquality/PolytopalDifferences.lean",
+      "source_sha256": "ab933cf73f84fed8196d2cae71d524374f650ed150f77aa0d84f98ab6422ad57",
+      "internal_imports": [
+        "AFEquality.Approximation"
+      ],
+      "object_sha256": "c7853a664e21ae24a0bc7d21181854bd4ec0718895fd8c34e3e8daa5998ab8f7",
+      "strict_receipt_sha256": "a5a0ba9e8b40e6fa262de1b3ab0a51e83ce780cb1209511357f761b120ba9d22",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Translations",
+      "root": "xtt",
+      "source": "AFEquality/Translations.lean",
+      "source_sha256": "e950e962a6c5cd6af948d542634b7f1d7ee7e1152e06bf21b0758fadae279e84",
+      "internal_imports": [
+        "AFEquality.Statements"
+      ],
+      "object_sha256": "c1cd1723326210bc49105594bb68d700a79fcb97021622f4c6b6973ce60c7bff",
+      "strict_receipt_sha256": "1b2dbea894934e5633a5924370748327d99fe3008468c53587447b8612603427",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.CenteredTests",
+      "root": "xtt",
+      "source": "AFEquality/CenteredTests.lean",
+      "source_sha256": "b855835354f0fe363fb97037aea23494cd58d62d146ba6bee1f875866edc4673",
+      "internal_imports": [
+        "AFEquality.Auxiliary",
+        "AFEquality.Translations"
+      ],
+      "object_sha256": "fff90041b9527e00f025c14ff033c85e892f53538526bfdfa2f4428882dc67b3",
+      "strict_receipt_sha256": "a763f44d9858155738478cb91ddde667c435b509d4bdd7f43dcd152703339afe",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FixedPencil",
+      "root": "xtt",
+      "source": "AFEquality/FixedPencil.lean",
+      "source_sha256": "e5560df271b9a68d607b287a99ea9f2c76c36a658beb265606e134b38e7c0a93",
+      "internal_imports": [
+        "AFEquality.Auxiliary"
+      ],
+      "object_sha256": "16088c91079057d559bfae0aff78bda904c8122c69d05e5430d34bd4c8028fec",
+      "strict_receipt_sha256": "fd3d24fb4881e594c8b00588039c54cc9ec9c64f8abbb08ac549c88aa309772a",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.LineMeasure",
+      "root": "xtt",
+      "source": "AFEquality/LineMeasure.lean",
+      "source_sha256": "c2d42a4973e45549de08cba4d5aeaa6d11c95566bf9692126f1d173f7638d76a",
+      "internal_imports": [
+        "AFEquality.MeasureUniqueness"
+      ],
+      "object_sha256": "d305973cb2d25a5e916d36de643ec20a143d1a5a0606b51a2522e2c04d459fea",
+      "strict_receipt_sha256": "3064559db469d0f850458927693ba85e4c59915f7d8bf4cc6794bbcc909098aa",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetInduction",
+      "root": "xtt",
+      "source": "AFEquality/FacetInduction.lean",
+      "source_sha256": "50bb221eaa965452a14770866620f41ec954b23ad672d94b20fa7cb88249b424",
+      "internal_imports": [
+        "AFEquality.PolytopalDifferences",
+        "AFEquality.CenteredTests",
+        "AFEquality.FixedPencil",
+        "AFEquality.LineMeasure"
+      ],
+      "object_sha256": "c9ec2a4ea97c12186d260cc9239a54088cd91d084c9d899748755ec582a2d940",
+      "strict_receipt_sha256": "228b649b0b530132f6ebbba2124360397ae9321c7f9731dd370f94fe798869b5",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetChart",
+      "root": "xtt",
+      "source": "AFEquality/FacetChart.lean",
+      "source_sha256": "5ff7e23b876feea6b83e1eb1eb2a0694bcdd26e28493526504e259d7cb69b32f",
+      "internal_imports": [
+        "AFEquality.PolytopeFormula"
+      ],
+      "object_sha256": "40b4e7f32dfe7a5c2924468c57cba0fafc0e3bd3d7ef888a69f98fd03208a266",
+      "strict_receipt_sha256": "9a19044c7694e5d85b95054c88f60b710e531545f78fb3bc0e209c6c5d36b32f",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetWeightsAll",
+      "root": "xtt",
+      "source": "AFEquality/FacetWeightsAll.lean",
+      "source_sha256": "1773e086da156a9cb91580a39f4a88eaf7dfbebfdcdb47acf62fb811306988dd",
+      "internal_imports": [
+        "AFEquality.FacetInduction",
+        "AFEquality.FacetChart"
+      ],
+      "object_sha256": "811d88f541684c4eb8a6b76edc944ee2ca627cb0a6c250aa4db22153b0b111ff",
+      "strict_receipt_sha256": "a4c7f4daa5a83ef24de22b449a697fd158882a2b8cb990b5959d80493b5e2b11",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetNormals",
+      "root": "xtt",
+      "source": "AFEquality/FacetNormals.lean",
+      "source_sha256": "47e1f89dd6940cce0b1a6aa752189969c90cc77ddd8c630b3f59183ab8b6fda7",
+      "internal_imports": [
+        "AFEquality.SupportDetermination"
+      ],
+      "object_sha256": "955bbb89e27d3e8923f4a6392a80556ede7ac62cdfe787caa5ed4570007dfe24",
+      "strict_receipt_sha256": "22e36c32a4029dc5c5e12d20818874036009a0250685c858919eeda880a77105",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetReindexing",
+      "root": "xtt",
+      "source": "AFEquality/FacetReindexing.lean",
+      "source_sha256": "434da76450e354bdd324d11daeff5de104c920c04eb6f56feb0dc9bbc2f1aa93",
+      "internal_imports": [
+        "AFEquality.FacetWeightsAll",
+        "AFEquality.FacetNormals",
+        "AFEquality.CenteredTests"
+      ],
+      "object_sha256": "856cc7c6673e4a9b009491b24204395c74fbe67b76706118bc3a09b20a1ad024",
+      "strict_receipt_sha256": "98353d6a0d2267d0d579a28b0341aba3d43032f4b0aa5322e8f4b171a6facd7f",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.EqualityCriterion",
+      "root": "xtt",
+      "source": "AFEquality/EqualityCriterion.lean",
+      "source_sha256": "93188f3d04078676ce6f4d2690ed6e1f0afbbeeeeabb393647ef69ba5838f167",
+      "internal_imports": [
+        "AFEquality.MeasureUniqueness",
+        "AFEquality.Translations"
+      ],
+      "object_sha256": "0af1b27deea28b3cd5d379f03a5ea3c0612df6dde9a7358aa70301d6bd765281",
+      "strict_receipt_sha256": "e42db6b5410ed5906f30d1956216279c31ff80e055d1f1bf0e68535352bafe41",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Degenerate",
+      "root": "xtt",
+      "source": "AFEquality/Degenerate.lean",
+      "source_sha256": "83372684d6af30121b2288f56960727926c6eafb9dc631e00c1ac1d801c2036a",
+      "internal_imports": [
+        "AFEquality.EqualityCriterion"
+      ],
+      "object_sha256": "16ab0c70fc048976f2f35856e3977390da04b66247aa6f41d82ff5a57e4dd3ad",
+      "strict_receipt_sha256": "3dd4527ae328836c0c833f2373e565744611d569a22f76683c241100237ade7c",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PolytopalInequality",
+      "root": "xtt",
+      "source": "AFEquality/PolytopalInequality.lean",
+      "source_sha256": "18f3e886cc694ef966a6aee04e242b402d5b8602e246f49d068a2495861cd619",
+      "internal_imports": [],
+      "object_sha256": "a38b779b862b7ee2af934c9b48e3919242ce7a002dacba49b2299a4c62b26480",
+      "strict_receipt_sha256": "cab7a7bbcdc5476a8c8b7f9b9f850c567f6f3f728750ff5b162ca080039562f8",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SignedFacetMatrix",
+      "root": "xtt",
+      "source": "AFEquality/SignedFacetMatrix.lean",
+      "source_sha256": "5dbc38653ab37e62a12e67f92c1b6beaee85eb1186a2f6a67ec01e0068aa352a",
+      "internal_imports": [
+        "AFEquality.PolytopalInequality"
+      ],
+      "object_sha256": "ca6dcd116f1829198c3f1ec704002195744b73e42619d6aa09c4ef0ee76801b6",
+      "strict_receipt_sha256": "be48e2fc5de340b5ad7c267e87ee789f1469e45614544a1cd7805f66d70585d1",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetMatrixRows",
+      "root": "xtt",
+      "source": "AFEquality/FacetMatrixRows.lean",
+      "source_sha256": "679f590e9792ffd384761d95ab4acca1c5fe66d7108389e3a1297925dd7e577c",
+      "internal_imports": [
+        "AFEquality.SupportLinear",
+        "AFEquality.FacetReindexing",
+        "AFEquality.Degenerate",
+        "AFEquality.SignedFacetMatrix"
+      ],
+      "object_sha256": "c8e4c1ea41135b81ba8a796d1e161fb3ff88b3416fee5af2f7032ead54300b3d",
+      "strict_receipt_sha256": "73511ab198cb4410ce3fdb9f8c05c07f7d5bf8a7936bea1a655c741953b27391",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetInterior",
+      "root": "xtt",
+      "source": "AFEquality/FacetInterior.lean",
+      "source_sha256": "1fb6e699af46fb4068f9547b052a606e3f13a93edc8788645cdf97fbcc4c7276",
+      "internal_imports": [
+        "AFEquality.SimpleSupportFan",
+        "AFEquality.FacetChart"
+      ],
+      "object_sha256": "96ca60aae2e9bdeee04a3cba1bb1ce696967ebd6c1824433207a6938377f16b5",
+      "strict_receipt_sha256": "796c2ec476f7937a3f588c1168e8f9dd88e36098f268ffecf1d920f0588603d5",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.RadialApproximation",
+      "root": "xtt",
+      "source": "AFEquality/RadialApproximation.lean",
+      "source_sha256": "68cc834d81cd3de1270fb9d8211120b348398d2fee51ec7ce1acea053092e832",
+      "internal_imports": [
+        "AFEquality.MeasureUniqueness"
+      ],
+      "object_sha256": "ca4db813d4606b996c9dcafaf11aaa95691462a73d3fc66933e1ab66a34977fd",
+      "strict_receipt_sha256": "402be4bcbb249e2894b03ee3d123088a6fdb8e3c784646b590b9f0fe252baa4b",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.Sufficiency",
+      "root": "xtt",
+      "source": "AFEquality/Sufficiency.lean",
+      "source_sha256": "a0109a694499cff865cec53544d208751da17b69d8dc65d1f03c031ffa84159d",
+      "internal_imports": [
+        "AFEquality.Degenerate",
+        "AFEquality.RadialApproximation"
+      ],
+      "object_sha256": "596d33d98481d86af2fe4bd1e0c2ad7a5d83498df75f6e004035b6efd58aeb3b",
+      "strict_receipt_sha256": "d21cde139d9aa7d8c2c8afba027cc773fdaa48909255d96322930f6c6246a44f",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PolytopeReduction",
+      "root": "xtt",
+      "source": "AFEquality/PolytopeReduction.lean",
+      "source_sha256": "cdf7d330823d106ee7fe323632a496ace1f41965a3a35edd02076dd07a168006",
+      "internal_imports": [
+        "AFEquality.Approximation",
+        "AFEquality.Sufficiency"
+      ],
+      "object_sha256": "6ef43057192864053077c83b0df38851171ba89d06aa56d18d470c3c835d0460",
+      "strict_receipt_sha256": "f6ca9b0a45bfc26955b5fc67fc5c44833bfb0a4ec43a25bd27dc9092b797e35a",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PolytopalFacetChart",
+      "root": "xtt",
+      "source": "AFEquality/PolytopalFacetChart.lean",
+      "source_sha256": "d0b152011c4308593499876f51dc8d88633398e50584dc6c49fc693a14ff84b4",
+      "internal_imports": [
+        "AFEquality.PolytopalInequality",
+        "AFEquality.FacetChart",
+        "AFEquality.SimpleSupportFan",
+        "AFEquality.CenteredTests",
+        "AFEquality.PolytopeReduction"
+      ],
+      "object_sha256": "afa82962ca5d56537c4f18d4d42180c2757a449624c891229ebe07d08ebc6f92",
+      "strict_receipt_sha256": "b8d09b92ec110718eeeaeccf4e578229172cef97a9242d347a6413beac0e6a4b",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetVariation",
+      "root": "xtt",
+      "source": "AFEquality/FacetVariation.lean",
+      "source_sha256": "97a4de82988a5c3ff8fee37c1ba9d78a4865b4f70cebaecd34c6b1461cda830f",
+      "internal_imports": [
+        "AFEquality.SupportDetermination",
+        "AFEquality.PolytopalFacetChart"
+      ],
+      "object_sha256": "07ac3596cd49c81dec0b37b26006e5d1acfeb083393d489573f058067997ed96",
+      "strict_receipt_sha256": "9977943d08e35c1336f311e1792e8b81cf7bc4849c3a4648d89556b39f9ba040",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.UpperAreaComparison",
+      "root": "xtt",
+      "source": "AFEquality/UpperAreaComparison.lean",
+      "source_sha256": "f642d52ce81ca3f1dce6ae8dccffd05ab34277a3915a386bbd46922d2b5b6b47",
+      "internal_imports": [
+        "AFEquality.Sufficiency"
+      ],
+      "object_sha256": "9814cc63edb7b561d73414d8fa745cece4cbaad97f94fb636802e23b23cd0479",
+      "strict_receipt_sha256": "70f69507a809fac5ff4ea080b7c312bc868cb678ae510e658c242b7b46c57a1e",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.StrictMixedMonotonicity",
+      "root": "xtt",
+      "source": "AFEquality/StrictMixedMonotonicity.lean",
+      "source_sha256": "7044cead27f13b18c39e1e0037b107d6e3358409502a012b0b27290bf0b378d8",
+      "internal_imports": [
+        "AFEquality.UpperAreaComparison",
+        "AFEquality.PolytopalDifferences"
+      ],
+      "object_sha256": "5fa6ef40e2bf8e859895860bcdee10a8f40460b0333beb80e09eab1c0ef8fe8a",
+      "strict_receipt_sha256": "ce2af2c825692b29aba0cd8ffa56d270d27c7d8634e31299bf0a97257134c5ee",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PositiveFacetMatrix",
+      "root": "xtt",
+      "source": "AFEquality/PositiveFacetMatrix.lean",
+      "source_sha256": "a4993d6c27bd2572b59c88e7960a681af7e3601e36b218901174ff17b8101283",
+      "internal_imports": [
+        "AFEquality.FacetMatrixRows",
+        "AFEquality.FacetInterior",
+        "AFEquality.FacetVariation",
+        "AFEquality.StrictMixedMonotonicity"
+      ],
+      "object_sha256": "fe7adc2d6f837b968ff8950abe014175229834f8036f0b38f891228cb5555a0d",
+      "strict_receipt_sha256": "486f83f7de943e8703907e52542ab9f7a7df3b9c19f023222f8753cd2a41f960",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.TightPresentation",
+      "root": "xtt",
+      "source": "AFEquality/TightPresentation.lean",
+      "source_sha256": "b7d5ac01aa4502c99d4d8f3eef0b29e47fd02659821082511a17ee45fce48442",
+      "internal_imports": [
+        "AFEquality.FacetInterior",
+        "AFEquality.SupportDetermination"
+      ],
+      "object_sha256": "64ea900a65b61a87eba5f4d4d57119857151a9c46ebd8d3ac6acbf94c1a1e75c",
+      "strict_receipt_sha256": "73f62e2d1593c0b551ed2d453b664cb811017b6599562bb4aef4d759c9a710ff",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SimpleFacetChart",
+      "root": "xtt",
+      "source": "AFEquality/SimpleFacetChart.lean",
+      "source_sha256": "875995a04eb11b19f5bf8a6665a0353595450d294c7f5374b9ad2ac50b53443b",
+      "internal_imports": [
+        "AFEquality.TightPresentation",
+        "AFEquality.SupportLinear"
+      ],
+      "object_sha256": "9d7efe2f8ff0283caf29c1e7a9aff6d4015ceccdba5c39182d1f39a20d3d3ebc",
+      "strict_receipt_sha256": "876a807aff31ad71b0efb687820fb2324fdbc897b6dda6514bc365c63433e8b7",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.FacetConnectivity",
+      "root": "xtt",
+      "source": "AFEquality/FacetConnectivity.lean",
+      "source_sha256": "546114d915f8a0fe8ecc03f68c1b746891e6162b33f411fabcc909352188ce83",
+      "internal_imports": [
+        "AFEquality.SimpleSupportFan"
+      ],
+      "object_sha256": "30b83d53f8383a91222ebbd5e6adec145fd00b79ae810f84b781383e867d9f26",
+      "strict_receipt_sha256": "05c7295d933e6876bccbfb3f8aa2d3f1bb393e939a092d84ab71fb7bf6318d80",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.SimpleChartInequality",
+      "root": "xtt",
+      "source": "AFEquality/SimpleChartInequality.lean",
+      "source_sha256": "34b42aaa777a9e6b7305a9d06d5def3b36cfb31dbf9d918d201d797415d0f99d",
+      "internal_imports": [
+        "AFEquality.PositiveFacetMatrix",
+        "AFEquality.SimpleFacetChart",
+        "AFEquality.FacetConnectivity"
+      ],
+      "object_sha256": "8b8a67b0926180ecb61b1fe462b6174641a341908c6e5fa27b84d51ea05109a0",
+      "strict_receipt_sha256": "7bbd9e1fe5da8cdd16fd78fd9afc4e7e93f44f4365c32f9fcf2efec8a375530a",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.PlanarInequality",
+      "root": "xtt",
+      "source": "AFEquality/PlanarInequality.lean",
+      "source_sha256": "2785dec4b607be8995a839ae2161c6643298e34a38727318206cbad8ab3786b0",
+      "internal_imports": [
+        "AFEquality.Statements",
+        "AFEquality.Extrusion"
+      ],
+      "object_sha256": "daf499847b02db05d481310884fc99074d095c491160d87e7105e23eed7876fe",
+      "strict_receipt_sha256": "0a32faedd4116321937da7718be6496f523952b686895f337ab5cb5b1b261dd6",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "AFEquality.OrdinaryInequality",
+      "root": "xtt",
+      "source": "AFEquality/OrdinaryInequality.lean",
+      "source_sha256": "727f1cb2fc4c05861d7d0cbd82a0b2bf07b2f31794cc149da2e08181cb70be23",
+      "internal_imports": [
+        "AFEquality.SimpleChartInequality",
+        "AFEquality.PlanarInequality"
+      ],
+      "object_sha256": "ec2fb1ae062073077e1e8369ae5a6f8140daca0a1bba83fd31ea5547153337f0",
+      "strict_receipt_sha256": "72c6f5bb6ea90c87d969b47715a42d1a14505257beecabfcc5735a4b4c2c7857",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "KiwiLean.S0004.AFInterpolation",
+      "root": "project",
+      "source": "KiwiLean/S0004/AFInterpolation.lean",
+      "source_sha256": "8ce68b51f4822d0caeef6e1cd500806a4bd33aad6a96f808fce07ad045a07b7e",
+      "internal_imports": [],
+      "object_sha256": "55e048bc26a5f2a3c4b20507f0af4ef8d4fb93d56e64fd86c6a10ffb876e85ac",
+      "strict_log_sha256": "21cb89ae30a13edb86fdd77dcaf8829c4dedc26354485d7353ea2f728ddddcc0",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004MixedBrunn",
+      "root": "bridge",
+      "source": "S0004MixedBrunn.lean",
+      "source_sha256": "e7dfb3fdbc57e73ab3533b7c4a532f02228b45c0fc8197daf8b25339099aa340",
+      "internal_imports": [
+        "AFEquality.OrdinaryInequality",
+        "AFEquality.EqualityCriterion",
+        "KiwiLean.S0004.AFInterpolation"
+      ],
+      "object_sha256": "eed348927adda78328477305613295b2c8b98f3650a7c822f0256e62d5114720",
+      "strict_receipt_sha256": "6b4af70ac990f0acf872d767bfdb2ee1d0c0b28c6750dde39d854a9c5623f5b5",
+      "strict_log_sha256": "983325b7122a3d01c35f40f92704684cc9dfe2bae0ba882cf2e37287ff6674f8",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004FibreComparison",
+      "root": "bridge",
+      "source": "S0004FibreComparison.lean",
+      "source_sha256": "d279278f7316c59b1c6fce525636a888e61c2e34992cf2aa58c37106083343e4",
+      "internal_imports": [
+        "S0004FibreData",
+        "S0004PolarizedProduct",
+        "S0004MixedBrunn",
+        "KiwiLean.S0004.ClusterAveraging"
+      ],
+      "object_sha256": "8ed2ff08103c680217c4f6d6601062c13c4c6b8998f4060f268c611b268c065c",
+      "strict_receipt_sha256": "d397a042537d4fa5ce62647b2ff9226a3b4b76e2d16da4fec34eaaac43ffafcd",
+      "strict_log_sha256": "00d206da3829afdb83298c29c98a884d84201fe99a48d0efee0ac7c3c86a39d4",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "KiwiLean.ThirdParty.HoBrunnMinkowski.Basic",
+      "root": "project",
+      "source": "KiwiLean/ThirdParty/HoBrunnMinkowski/Basic.lean",
+      "source_sha256": "998c3ef5f416a5c03228c3d9dd55e2c9269dd91a6368f6d74de8651c40534cc7",
+      "internal_imports": [],
+      "object_sha256": "b4a25b7b65ae32c8d3d36d49badd8887b1c223d37abc9a9d47b4b969702676f4",
+      "strict_log_sha256": "20d19661ef10000a8428555b121c38e32047fff48a99a5814670e0b2abe37632",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "KiwiLean.ThirdParty.HoBrunnMinkowski.PrekopaLeindler",
+      "root": "project",
+      "source": "KiwiLean/ThirdParty/HoBrunnMinkowski/PrekopaLeindler.lean",
+      "source_sha256": "f74af0bfb413d21ccedb94e79e7d1cdcb3b970ea00000a346e9d4a4ff5025775",
+      "internal_imports": [
+        "KiwiLean.ThirdParty.HoBrunnMinkowski.Basic"
+      ],
+      "object_sha256": "e7053607e1dcb2075e115d719f1cc12767591d46436bb40038132528c110c479",
+      "strict_log_sha256": "723551cfc66f3784eeebf66c3beaea8c90e36df214a63215ffdbc46143e19783",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004EndpointMarginal",
+      "root": "bridge",
+      "source": "S0004EndpointMarginal.lean",
+      "source_sha256": "92498457fa385160ed8bea75fc17b137896457b9db886160edc99fda0f8cc162",
+      "internal_imports": [
+        "S0004FibreData",
+        "KiwiLean.ThirdParty.HoBrunnMinkowski.PrekopaLeindler"
+      ],
+      "object_sha256": "48aaa287d5afe987a4ffb3ce354eb32f76d1fa6d9f5064b9c172be8f7359b9b4",
+      "strict_log_sha256": "f0520181241369c99a0e81bbf422f48142f55cd58a3c3134e6a2c250357317e9",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "KiwiLean.S0004.Strictness",
+      "root": "project",
+      "source": "KiwiLean/S0004/Strictness.lean",
+      "source_sha256": "1134d4f2615e70f5f82418bcf4b253730be3286699cd275cc5595308e7dfe4c4",
+      "internal_imports": [],
+      "object_sha256": "478e6d13a0616b18ca3dc818da011be8a7e068dcd1de813229ced753b9016ad5",
+      "replay_object_sha256": "478e6d13a0616b18ca3dc818da011be8a7e068dcd1de813229ced753b9016ad5",
+      "strict_receipt_sha256": "3559cbe6dc37669fad67a0a22ac83a5810df13e970f2c33ccc0ce51d269b9ce4",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "S0004QuasiconcaveLimit",
+      "root": "bridge",
+      "source": "S0004QuasiconcaveLimit.lean",
+      "source_sha256": "58655bb6c551b16fc579460238a50dd362d71098c5d3c8fc5937c0ca0cb6a0fd",
+      "internal_imports": [
+        "KiwiLean.S0004.Strictness"
+      ],
+      "object_sha256": "6eaf0ede442476f8e5e95471137d7d07e59edff05d0b462a08d9740b80e069fb",
+      "strict_log_sha256": "10e9e4f06483c35da1f378ba0a48a5aa251dfaaa7feea26bfec3f92ac764257e",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004SteinerFibre",
+      "root": "bridge",
+      "source": "S0004SteinerFibre.lean",
+      "source_sha256": "f5e3930908803b80b3c53d23d9bbd10f882cde0a3129184e7539ce3d24fc4df3",
+      "internal_imports": [
+        "S0004FibreComparison",
+        "S0004EndpointMarginal",
+        "S0004PhysicalCeilings",
+        "S0004QuasiconcaveLimit"
+      ],
+      "object_sha256": "e4f58b33fb4b09f8625f19c9e9514e423bfcc0452c8f20c393b36b7fdb8d4bf5",
+      "strict_receipt_sha256": "57c35f88dec76a494e42d70fd2d8f0339ed3f9eea8a3d197c88b77a9c545b787",
+      "strict_log_sha256": "a79fb118d3ccac5386747dc930a673483747432b8b2863999ea41630bd62d85f",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "SteinerIID",
+      "root": "iid",
+      "source": "SteinerIID.lean",
+      "source_sha256": "1533e904156eb05b7fb317b0831b3b9d7afd91c73e611b01220ee082e46eb05b",
+      "internal_imports": [
+        "PhysicalIntegral",
+        "S0004SteinerFibre"
+      ],
+      "object_sha256": "1e6d8da0c0a35e1724364a207cd1644255852f62501129b382ac5654523482a1",
+      "strict_log_sha256": "d285b0c20b9cac31ce2264891770357e2573e4f47e6416b3f022524144f4e6c6",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "SteinerGap",
+      "root": "iid",
+      "source": "SteinerGap.lean",
+      "source_sha256": "0951d71fc05668c0c26a9c8c02684626b4c06879c066822cdd604b44a85e4a2d",
+      "internal_imports": [
+        "OrderTypeLaw",
+        "SteinerIID"
+      ],
+      "object_sha256": "01a514c1fe1ebc45a2ebe4192d6a85e702778b28551589c482e1b31d610c5ad4",
+      "strict_log_sha256": "9e51b4735bfbb15bdbe77c7d445884d3c138c14d8a3c5ae57e389d68d5816170",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "KiwiLean.S0004.SelectedCluster",
+      "root": "project",
+      "source": "KiwiLean/S0004/SelectedCluster.lean",
+      "source_sha256": "6caf6d57db46b4beb62753850f29be04364eb57d5d74b8e6f9d0a8b164cd886d",
+      "internal_imports": [
+        "KiwiLean.S0004.OrderedSubset",
+        "KiwiLean.S0004.ClusterAveraging"
+      ],
+      "object_sha256": "e2756c4a77a711c8ddfb1beecd457686e73fd6d80f01eaa34644273de81738f5",
+      "strict_log_sha256": "fda6978d256492dda3af8358f0961b5449c6c289bd64ab038970542aea6a2e93",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "KiwiLean.S0004.ShiftedAverage",
+      "root": "project",
+      "source": "KiwiLean/S0004/ShiftedAverage.lean",
+      "source_sha256": "6c61230509a62aa74979d894c3a67cc7998cbe60eab1caf47cba5f4a59ab58ed",
+      "internal_imports": [],
+      "object_sha256": "a4b08d070350a3868d2e4674e953f856615b7eb14e8a435bc149387b42afb568",
+      "replay_object_sha256": "a4b08d070350a3868d2e4674e953f856615b7eb14e8a435bc149387b42afb568",
+      "strict_receipt_sha256": "f039f5e05f721253f48c297196c858178e2af8d45a8e0bf091e28c227184ed23",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "KiwiLean.S0004.ClusterPolynomial",
+      "root": "project",
+      "source": "KiwiLean/S0004/ClusterPolynomial.lean",
+      "source_sha256": "cbbaf544ca5eaa4bea6578908926f28b47d797cb003a490f2bf6d668ab7a4dee",
+      "internal_imports": [
+        "KiwiLean.S0004.ShiftedAverage",
+        "KiwiLean.S0004.Strictness"
+      ],
+      "object_sha256": "ec6f85183bd153918fed36e757edff472e55bd2d811bb62bec8f30c873919d87",
+      "replay_object_sha256": "ec6f85183bd153918fed36e757edff472e55bd2d811bb62bec8f30c873919d87",
+      "strict_receipt_sha256": "40137a3cd7ecb534d1f833105f9e2449c2e4fc7731d1058e4b3b5d2dd3d136dc",
+      "strict_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "isolated-strict-replay-byte-identical-to-imported-object"
+    },
+    {
+      "module": "S0004StrictAverage",
+      "root": "bridge",
+      "source": "S0004StrictAverage.lean",
+      "source_sha256": "00447f8d6ed4bce19eafafe87621925dd43125fed62db2c2afa5fdb8b39f5f87",
+      "internal_imports": [
+        "KiwiLean.S0004.SelectedCluster",
+        "KiwiLean.S0004.ClusterPolynomial",
+        "S0004QuasiconcaveLimit"
+      ],
+      "object_sha256": "1b2397a9f818e399ede0d1408baa8f18e41f7539422bd697fe886a7c4c5e18c9",
+      "strict_log_sha256": "faf5e89934951700fe839138e88393c5f310ada15e4076d2809665482cbf115b",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004StrictPhysical",
+      "root": "bridge",
+      "source": "S0004StrictPhysical.lean",
+      "source_sha256": "a5ea8a8160c295d1567bc0ebdc3cac1a673541e019f9358ccb8a971e5522c3ef",
+      "internal_imports": [
+        "S0004SteinerFibre",
+        "S0004StrictAverage"
+      ],
+      "object_sha256": "460aa180d797daac5363218a024d81fbb03aaa6054ca3f4081c1eda24333f63b",
+      "strict_receipt_sha256": "7549a9cdf2f9c43db581a031d3fccb34e76e9b7b65a2db4694afdcadeaf2daa7",
+      "strict_log_sha256": "eda7358039d848ea960a71ddcbdb44333d985627871e31962055cc187d4ac326",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "StrictTransfer",
+      "root": "iid",
+      "source": "StrictTransfer.lean",
+      "source_sha256": "b08a8a66ca8b4d0c4c1081bac845d8a974f6612931fc50d040396c428631fc26",
+      "internal_imports": [
+        "SteinerGap",
+        "S0004StrictPhysical"
+      ],
+      "object_sha256": "5ffdab339933e7cbd3c7d090e311b959c7fb35b2a4073a637970aada67b79728",
+      "strict_log_sha256": "7fd94085c4522f11bd09c4cf780721f393e53f8ea7bf5845f2936cd9d3ff76f8",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbNoGain",
+      "root": "bridge",
+      "source": "S0004ProbNoGain.lean",
+      "source_sha256": "34f09c265bdae02aa44f8aa6846b64056ecf03aa827f217662deb7c89d67fc65",
+      "internal_imports": [
+        "S0004ProbDirectionalCore",
+        "StrictTransfer"
+      ],
+      "object_sha256": "83a73bb6e9f0c85653463c6a57c1fbc40118c145426032e5e5fcd8eef6839741",
+      "strict_log_sha256": "a07acd8e6ce303b79d645268f2bb4cf23c0098ec520ab3bae63af3b1f1136c2f",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbEndpoint",
+      "root": "bridge",
+      "source": "S0004ProbEndpoint.lean",
+      "source_sha256": "814b430efe01bfcf1623137ac67ea015dae8830c9efbdc8158165fb498184c1a",
+      "internal_imports": [
+        "S0004ProbNormalization",
+        "S0004ProbNoGain"
+      ],
+      "object_sha256": "62267eca94dd9d708676464f5f0d733cb599c342c51cfb6a07031f9a246fbc7c",
+      "strict_receipt_sha256": "e96b4e2781f808334c334e2852cc3d5e70072a15a30055fba16706eb8dd01f4d",
+      "strict_log_sha256": "db011f612ef6c56974d515139d13b4f59783bce90e8c136b3c469b0bc173c68d",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004ProbUnitDisk",
+      "root": "bridge",
+      "source": "S0004ProbUnitDisk.lean",
+      "source_sha256": "6d8affad9828990197a76308a985b5046e92ac9f3e1dccb4bcc856519f16dd8b",
+      "internal_imports": [
+        "S0004ProbEndpoint"
+      ],
+      "object_sha256": "8089111bf0ca7bf851bc8eef23bdbf632bdf1976d9bb851c6f9fd14533dca5dd",
+      "strict_receipt_sha256": "2af5f323a0a86a325e1a19aac21b09f8c9eb703ef9c580c8ad0b77c302edd5c4",
+      "strict_log_sha256": "2b8d42dc44e48e33a9b6bd28bc86d17d8307fca0cb1197399ba54d3ef232b3b1",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004ProbCartesianFrame",
+      "root": "bridge",
+      "source": "S0004ProbCartesianFrame.lean",
+      "source_sha256": "31e9c5f4f056abd71cfb3c6ee3b9f784483868b45d59581bf65c8aee374c7a70",
+      "internal_imports": [
+        "S0004ProbNormalization"
+      ],
+      "object_sha256": "db60b625fcebf667e972da10518bd44ce37456f33a1290b15a8ffae5a9b07d0b",
+      "strict_receipt_sha256": "d3da9663dbbe673c7b1d6e84a8c12e273736ee97142909543230cc212d2e949b",
+      "strict_log_sha256": "97a8b27e2225830ccb4a025505cc3a2d9e9652e62db1d1c00cb10255686d3924",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004ProbPlanarStatement",
+      "root": "bridge",
+      "source": "S0004ProbPlanarStatement.lean",
+      "source_sha256": "60e761fcaa5114352cfbe13bd863465cffe9bc3d397c43b2f1f8eb980ccf9e82",
+      "internal_imports": [
+        "S0004ProbUnitDisk",
+        "S0004ProbCartesianFrame"
+      ],
+      "object_sha256": "a5d454b2d5174a06ba35b440c322d84a93380b3fe803e003ae56ca69f3e449f4",
+      "strict_receipt_sha256": "494ce6f4c233d8a7cc2bb02554eb4b2f31903010f60f245513e76de4efa8616e",
+      "strict_log_sha256": "c862b1c0ae3f80792cb565045f31dd70804a4ed3d2cd17b084758242d9566f29",
+      "evidence": "individual-source-object-strict-receipt"
+    },
+    {
+      "module": "S0004ProbDirectional",
+      "root": "bridge",
+      "source": "S0004ProbDirectional.lean",
+      "source_sha256": "07ef74417192a546180752b81187f215f9e6cf0e31f0618ece582054756902bf",
+      "internal_imports": [
+        "S0004ProbNoGain"
+      ],
+      "object_sha256": "6a205d093a18ee8cd6357b923c57e17d4705d5a609a0860db45b6f88ed25f80c",
+      "strict_log_sha256": "bbe283a38073980c018379af385f8964ff3e216fbb7a166c1bbdb579c89f2c32",
+      "evidence": "individual-source-matched-strict-exit"
+    },
+    {
+      "module": "S0004ProbScopeAudit",
+      "root": "bridge",
+      "source": "S0004ProbScopeAudit.lean",
+      "source_sha256": "51b11e85d26ae64cba522f6e85e70d27fee4786f97e17394f5a94044f4cd5183",
+      "internal_imports": [
+        "S0004ProbPlanarStatement",
+        "S0004ProbDirectional"
+      ],
+      "object_sha256": "22ddb61e7f689c6d00ab650a76823acabe7d3c78b073f10f662fd20773057885",
+      "strict_log_sha256": "e61fa4549332703e4b3c6d3abafc0234d289e143cad83548b484a26f1115fd7b",
+      "evidence": "individual-source-matched-strict-exit"
+    }
+  ],
+  "missing": [],
+  "stale_import_chronology": [],
+  "source_newer_than_object": [],
+  "historical_dependency_hash_mismatches": [],
+  "modules_lacking_individual_source_hash_receipt": []
+}

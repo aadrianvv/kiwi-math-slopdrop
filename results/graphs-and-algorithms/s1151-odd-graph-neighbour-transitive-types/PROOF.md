@@ -1,0 +1,44 @@
+# Which primitive types occur for neighbour-transitive Odd-graph codes?
+
+[Crnković–Hawtin–Mostarac–Švob, JCTA 204 (2024), 105850, Problem 1.9](https://www.sciencedirect.com/science/article/abs/pii/S0097316523001188) asks, by primitive O’Nan–Scott type, whether there are neighbour-transitive codes of minimum distance at least three in Odd graphs with the full point automorphism group of that type. This is [Problem 1.7 in the July 2023 preprint, p. 4](https://arxiv.org/pdf/2307.09752#page=4). The [Hawtin–Praeger 2024 chapter, Problem 5.6.8, p. 38](https://arxiv.org/pdf/2407.09803#page=38) separately asks for such a code with primitive, not 2-homogeneous, point action.
+
+**Answer.** Of the eight primitive types, precisely AS (almost simple) and PA (product action) occur. The AS case is already exemplified by the projective hyperplane codes in the original paper, Theorem 1.2(2). The new PA constructions below have exact minimum distance tending to infinity and give an affirmative answer to Problem 5.6.8. The affine type HA is impossible by a primitive prime divisor. This answers existence by *type*, not by a prescribed group within a type or the 2-homogeneous classification problem of the same paper.
+
+## 1. A necessary divisibility condition and the excluded types
+
+Let \(|\Omega|=2k+1\) with \(k\ge2\), and let \(G=\operatorname{Aut}(C)^\Omega\) for a neighbour-transitive code \(C\) of minimum graph distance \(\delta\ge3\) in \(O_{k+1}=K(2k+1,k)\). The natural automorphism group of this graph is the symmetric group on \(\Omega\), as in the original paper, §2. Each neighbour of a fixed codeword \(X\) is a \(k\)-set of the form \((\Omega\setminus X)\setminus\{u\}\) for \(u\in\Omega\setminus X\). All such neighbours are outside \(C\), and are adjacent to exactly one codeword: shared neighbours would give distance at most two. The map from the set of distance-one vertices to their unique codeword is therefore \(G\)-equivariant. Given any two neighbours of \(X\), a group element carrying one to the other must stabilize \(X\). Thus the word stabilizer is transitive on the \(k+1\) omitted points, so
+\[
+       k+1=\frac{|\Omega|+1}{2}\quad\text{divides}\quad |G_X|\quad\text{and hence}\quad |G|.
+\tag{1}
+\]
+
+Use the standard eight-type O’Nan–Scott convention; see [Liebeck–Praeger–Saxl (1988)](https://doi.org/10.1017/S144678870003216X), [Praeger (1993)](https://doi.org/10.1112/jlms/s2-47.2.227) and [Giudici–Pearce–Praeger, Table 1](https://link.springer.com/content/pdf/10.1007%2Fs10801-012-0350-8.pdf#page=6). In HS and HC, at least one minimal normal subgroup is regular and is a positive power of a nonabelian simple group \(T\), so the degree is a positive power of \(|T|\). In TW the socle is itself such a regular power. In SD and CD the degree is likewise a positive power of \(|T|\), by taking the index of the full diagonal or of the product of full diagonals in the socle. All five degrees are even by the odd-order theorem. In type HA the degree would be \(p^d=|\Omega|\), \(p\) an odd prime, and \(G\le\operatorname{AGL}_d(p)\); the only non-\(p\) prime divisors in this affine group's order come from the factors \(p^j-1\) for \(1\le j\le d\). Apply [Zsigmondy's theorem](https://doi.org/10.1007/BF01692444) to \(p^{2d}-1\). Except when \(d=1\) and \(p+1\) is a power of two, there is a prime \(\ell\) of order \(2d\) for \(p\) modulo \(\ell\). It is odd and divides \(p^d+1\), so it divides \((p^d+1)/2\), but it cannot divide \(|\operatorname{AGL}_d(p)|\). The other Zsigmondy exception, \(p=2,2d=6\), has even degree and is irrelevant. In the remaining affine exception \(d=1,\ p+1=2^h\), the case \(p=3\) gives \(k=1\) (a complete graph, no code of size at least two with \(\delta\ge3\)). For \(p\ge7\) the required divisor is \(2^{h-1}\ge4\), whereas the affine order \(p(p-1)\) has exactly one factor of two. This contradicts (1) in every affine case.
+
+The AS examples can be taken from the original paper: the hyperplanes on the nonzero vectors in \(\mathbb F_2^d\), with full group \(\operatorname{P\Gamma L}_d(2)=\operatorname{PSL}_d(2)\), or simply the seven Fano lines when \(d=3\). The hyperplane stabilizer acts transitively on the complementary affine half-space, the hyperplanes form one orbit, and distinct hyperplanes have graph distance \(2^{d-1}-1\) (see the distance calculation below). These are credited instances, not part of the new constructions.
+
+## 2. Product action from the negative Pell equation
+
+Take any solution \(m^2-2s^2=-1\) with \(m\ge7\) from
+\[
+       m+s\sqrt2=(1+\sqrt2)(3+2\sqrt2)^j,\qquad j=1,2,\ldots .
+\]
+The first solution here is \((m,s)=(7,5)\), both coordinates stay odd, and \(5\le s<m\). Let \(\Omega=[m]\times[m]\), \(k=(m^2-1)/2\), and let \(C\) be the complements of all rectangles \(A\times B\) with \(|A|=|B|=s\). Every complement has size \(m^2-s^2=k\). The group \(S_m\wr S_2\) in product action is transitive on the rectangles, and the rectangle stabilizer is transitive on the \(s^2\) points of the rectangle. Consequently it is transitive on the graph neighbours of the corresponding codeword. Once \(\delta\ge3\) is checked, these are all outside neighbours, and this proves neighbour-transitivity.
+
+For any \(k\)-sets \(X,Y\) on \(2k+1\) points the Odd-graph distance is
+\[
+ d_O(X,Y)=\min\{\,2(k-|X\cap Y|),\ 2|X\cap Y|+1\,\}.
+\tag{2}
+\]
+Indeed, any two consecutive graph steps change at most one point of a \(k\)-set, since endpoints with a common neighbour have union of size at most \(k+1\). This gives the even lower bound for the number of steps. If a path is odd, its last step goes from a set disjoint from \(Y\) and gives the odd lower bound by the even prefix. Each one-point swap can be implemented in two steps through the complement of the union, proving the even upper bound. For the odd upper bound, first go by \(|X\cap Y|\) such swaps to a \(k\)-set in \(\Omega\setminus Y\) containing \(X\setminus Y\), and then take the final disjointness edge.
+
+If the two rectangle complements are distinct, their intersection size is the rectangle intersection size minus one, because \(2s^2=m^2+1\). The largest possible rectangle intersection for distinct rectangles is \(s(s-1)\); this is attained by changing one chosen label in just one coordinate. The smallest possible is \((2s-m)^2\), simultaneously attaining the minimum intersection in both coordinate sets. It follows from (2) that the exact minimum graph distance is
+\[
+       \min\{\,2s,\ 2(2s-m)^2-1\,\}=2s .
+\]
+For the equality, \(m<\sqrt2\,s\) implies \((2s-m)^2>(2-\sqrt2)^2s^2>s^2/3\ge s+1\) for \(s\ge5\). Thus \(\delta=10\) for the first code in \(O_{25}\) and grows without bound.
+
+To identify the full group, use the probability that two specified distinct points are both in a uniformly chosen complementary rectangle. Put \(x=s/m\) and \(y=s(s-1)/(m(m-1))\), so \(0<y<x\). The probability is \(xy\) if the points agree in exactly one coordinate, and \(y^2\) if they differ in both. The code therefore recovers the rook graph, in which the maximal cliques are exactly the rows and columns (three pairwise adjacent points already lie in one such line). An automorphism either preserves or interchanges the two families: the cliques in one family are mutually disjoint and every clique meets every clique in the other family. Consequently the full code group is exactly \(S_m\wr S_2\) in product action.
+
+For clarity this action is primitive, not only transitive. Its point stabilizer has the two nontrivial orbits of Hamming distances one and two from that point. If a nontrivial invariant equivalence relation identifies any distance-one pair, it identifies every such pair and hence all vertices by rook-graph connectivity. If it identifies only a distance-two pair with the fixed point, its class contains that whole orbit; the orbit includes an adjacent pair, reducing to the preceding case. The group has unique minimal normal subgroup \(A_m^2\): it is minimal by simplicity of each factor and their interchange, and any normal subgroup disjoint from it would centralize it, whereas its centralizer is trivial (each natural \(A_m\) is 2-transitive and the factor swap does not centralize either factor). Its point stabilizer inside the socle is \(A_{m-1}^2\), a proper nontrivial product of point stabilizers. This is type PA under the stated convention. Two orbits on unordered pairs also show it is not 2-homogeneous, as required in Hawtin–Praeger's Problem 5.6.8.
+
+A focused priority search for the numbered problems and product-action Odd-graph codes found the original and the 2024 chapter posing the questions, but not this Pell construction or the affine exclusion. [The companion on imprimitive point action](crnkovic-hawtin-imprimitive-odd-graph-codes.md) concerns the original Problem 1.10 and the chapter's Problem 5.6.11, not type PA.

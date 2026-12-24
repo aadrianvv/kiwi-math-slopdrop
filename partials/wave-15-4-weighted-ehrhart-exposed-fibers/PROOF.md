@@ -3,6 +3,7 @@
 > **Target / Source:** [Self-posed](https://doi.org/10.1007/s00026-026-00822-0)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/replay_weighted_ehrhart_polygons.py`](checks/replay_weighted_ehrhart_polygons.py), [`checks/scan_weighted_ehrhart_polygons.py`](checks/scan_weighted_ehrhart_polygons.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-15-4.md)
 
 ---
 
@@ -11,6 +12,14 @@
 Source: *Ehrhart functions of weighted lattice points*, Annals of
 Combinatorics (2026), Definition 1.4, Theorem 2.4, §6.
 https://doi.org/10.1007/s00026-026-00822-0
+
+(J. A. De Loera, C. E. Valencia, R. H. Villarreal, C. Wang; arXiv:2412.17679,
+published in Ann. Comb. on 5 May 2026. Their §6 asks for "a sufficient and
+necessary condition" for positivity of the numerator of the q-weighted
+Ehrhart series, beyond the sufficient condition of Theorem 2.4, and
+"perhaps … a classification of those polytopes that have compatible
+triangulations"; their Example 2.5 shows that compatibility is not
+necessary in general.)
 
 **Scope.** Exact answer to both geometric questions in §6 on the
 substantial subclass in which every vertex of the input polytope maps
@@ -200,3 +209,18 @@ weight directions. Exploratory 3-dimensional scans on a 3-by-3-by-3
 grid found 362 instances with reduced denominator degree four, all
 positive, and 794 with greater degree, all nonpositive. This is not
 a proof of the converse outside the theorem's domains.
+
+**Reproducibility (verification campaign).** From this directory,
+`python3 checks/replay_weighted_ehrhart_polygons.py` (standard library,
+about 0.2 s) prints `168 polygons, 1176 exact weighted numerator and
+denominator checks passed`: for every convex lattice polygon in
+$`\{0,1,2\}^2`$ and seven scalar weights it computes the first terms of the
+weighted Ehrhart series exactly, multiplies by the predicted denominator,
+cancels every factor that divides the numerator, and asserts both the
+predicted reduced denominator and the predicted sign pattern.
+`python3 checks/scan_weighted_ehrhart_polygons.py` (about 0.6 s) is a seeded
+random scan of polygons in $`\{0,\dots,4\}^2`$ and prints a counter of
+(reduced denominator degree, has a negative coefficient); in the replay all
+degree-3 cases are nonnegative and all others have a negative coefficient.
+The three-dimensional scans mentioned above are not bundled and could not be
+replayed. All computation is SANITY-ONLY: the proofs do not use it.

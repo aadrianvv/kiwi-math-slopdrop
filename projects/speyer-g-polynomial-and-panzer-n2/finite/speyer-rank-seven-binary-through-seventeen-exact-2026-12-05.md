@@ -1,5 +1,7 @@
 # Exact binary rank-seven coefficient check through seventeen points
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2l.md). Every catalogue through 16 points and the 17-point rank-five and rank-six slices were regenerated and rescored in review. The 17-point rank-seven slice was replayed only on one generation shard in 256; see [REPLAY.md](REPLAY.md).
+
 5 December 2026. Finite, computer-assisted proof, with no triangle restriction. Every coefficient is nonnegative for every binary matroid of rank or corank **seven** on at most 17 elements. The new rank-seven, 17-element slice includes **3,622,591** three-connected isomorphism classes. This does not imply full rank-seven positivity at arbitrary size, or the same bound for nonbinary matroids.
 
 ## Exact covering list

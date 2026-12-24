@@ -57,6 +57,11 @@ private theorem upper_lattice_count (K : Set (J → ℝ)) (hK : IsRationalPolyto
   rw [Nat.add_mul,one_mul,Nat.mul_assoc]
   omega
 
+/-- Every positive dilate of a rational polytope has finitely many lattice points. -/
+theorem rational_dilatedLattice_finite (K : Set (J → ℝ)) (hK : IsRationalPolytope K)
+    (k : ℕ) (hk : 0 < k) : (dilatedLattice k K).Finite :=
+  ((upper_lattice_count K hK).choose_spec k hk).1
+
 private theorem lower_lattice_count (K : Set (J → ℝ)) (hint : (interior K).Nonempty) :
     ∃ D₀ : ℕ, 0<D₀ ∧ ∀ D : ℕ, D₀≤D → ∀ t : ℕ, 0<t →
       (dilatedLattice (D*t) K).Finite →

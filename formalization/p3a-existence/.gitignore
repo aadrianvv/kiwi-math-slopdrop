@@ -1,0 +1,9 @@
+/lean-smoke-v4.35.0/
+/p3a-subspace-replay
+/proof/KiwiLean/
+/proof/recovery-logs/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir

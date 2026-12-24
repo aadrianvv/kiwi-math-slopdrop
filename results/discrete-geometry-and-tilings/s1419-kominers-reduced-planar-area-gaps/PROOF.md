@@ -1,0 +1,19 @@
+# Two width gaps strictly outperform the exact one-gap area optimum
+
+**Theorem.** There are planar reduced convex bodies of minimum Euclidean width \(1\) with exactly two positive-width-gap components modulo \(\pi\) whose area strictly exceeds \(0.7945785086\ldots\), the exact maximum among all one-gap reduced bodies. In fact they can be arbitrarily close to the one-gap optimizer \(K_*\). Thus a global area maximizer, if it exists, must have at least two gap components. We do not identify the unrestricted supremum or assert attainment.
+
+Here a positive width gap is a component of the open set of normal directions of width \(>1\) in the projective normal circle. Use [the exact one-gap optimizer](kominers-reduced-bodies-one-width-gap-exact-area-maximum.md) and [the local disk perturbation](kominers-reduced-planar-bodies-disk-not-local-area-maximum.md). Both are in the same fixed-width Euclidean package around [Kominers’s §7 questions](https://arxiv.org/html/2606.28612#S7).
+
+The one-gap optimizer has a width-one active interval \([0,2m_*]\) and its antipodal copy. On the central subinterval \(|\theta-m_*|<t_*\), where \(t_*>0\), its curvature profile is \(r_*=0\), so the support-curvature densities on **both** antipodal arcs are identically \(1/2\). Choose \(0<\sigma<t_*/2\). In the disk construction use the same gap of angular radius \(\varepsilon\), the same \(g\) and the same ramps, but take the fixed cutoff to be one for \(|\theta|\le\sigma/2\) and zero for \(|\theta|\ge\sigma\). The ramps end at \(|\theta|=\varepsilon+O(\varepsilon)<\sigma/2\) for small \(\varepsilon\). On the unchanged tail its derivative and second derivative are \(O_\sigma(\varepsilon^2)\); hence the curvature bound and area coefficient in that construction are unchanged.
+
+Add the resulting support perturbation \(\delta h=(W_\varepsilon-1)/2+g_\varepsilon\) to \(h_{K_*}\), rotated so its two supported neighborhoods are centered at \(m_*,m_*+\pi\). Inside both neighborhoods the old support-curvature measure is \((1/2)d\theta\), exactly as for the disk, so the new curvature there is identical to that of the perturbed disk and nonnegative. Outside these neighborhoods the old support function and atoms are unchanged, with the perturbation identically zero near the neighborhood boundaries. Thus the sum is a convex-body support function. Its only new width gap is the prescribed one: in the chosen neighborhoods the old width was one, the antipodal sum of the perturbation is \(W_\varepsilon-1\), and all other widths are unchanged.
+
+This body is reduced. In every open width-one interval its support faces are singletons, since the support function is differentiable there; any width-one subbody must keep every such contact. The two vertices supporting directions in the old gap are unchanged limits of these contacts. On the new gaps the support-curvature density is zero, so the contact is a fixed vertex; its endpoint without a curvature atom is a limit of contacts in the open width-one interval just outside. Hence all supporting values, including the gap values, must be preserved, and no proper subbody has width one.
+
+Finally, for support functions with possibly atomic curvature, integration by parts gives
+\[
+ A(h+\delta h)-A(h)
+   =\int \delta h\,d(h+h'')
+       +\frac12\int_0^{2\pi}\bigl((\delta h)^2-(\delta h')^2\bigr)\,d\theta.
+\]
+Both terms agree exactly with those for the local disk perturbation, because \(\delta h\) is supported where \(h_{K_*}+h_{K_*}''=\tfrac12\) and the quadratic term depends only on \(\delta h\). Its area gain is therefore \(\varepsilon^3/24+O_\sigma(\varepsilon^4)>0\). The support perturbation is \(O_\sigma(\varepsilon^2)\) in supremum norm, giving arbitrary closeness. Zero-gap bodies have constant width and area at most \(\pi/4\), so neither zero nor one gap can attain the unrestricted maximum.

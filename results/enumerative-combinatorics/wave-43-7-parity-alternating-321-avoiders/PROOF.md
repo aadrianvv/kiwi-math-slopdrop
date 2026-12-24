@@ -3,6 +3,9 @@
 > **Target / Source:** [MathOverflow 424040](https://mathoverflow.net/q/424040)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/parity-avoiders-fast.cpp`](checks/parity-avoiders-fast.cpp), [`checks/replay-parity-avoiders.py`](checks/replay-parity-avoiders.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Answers MO 424040 (Alexandersson, 2022; OEIS A354208, A355089) with an exact residue-queue recurrence and an O*(φ^n) bound. The same two-queue recurrence (both patterns, any modulus and shift) with an O(poly(n)(9/5)^n) bound is in Z. He, Zenodo [10.5281/zenodo.24981967](https://doi.org/10.5281/zenodo.24981967) (created 8 Dec 2026, 17:10 UTC). Only here: the periodic-subsequence pruning giving O*(φ^n) (O*(ρ_m^n) for modulus m) and the growth bound > 2.1. Terms: Albert (n ≤ 29), Taylor (n ≤ 50, 2022), Alexandersson (A355089 to n = 42).
+> **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.24981967](https://doi.org/10.5281/zenodo.24981967)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication.
+> **Verification campaign (2026-12):** VERIFIED (the recurrence is also in a December 2026 Zenodo note, see Prior work) — [report](../../../review/reports/wave-43-7.md)
 
 ---
 
@@ -11,6 +14,8 @@
 **Theorem.** The number of 321-avoiding permutations of [n] that preserve parity can be computed exactly in O*(φ^n) time and space, where φ=(1+√5)/2 and O* suppresses polynomial factors. This answers [Per Alexandersson's 2022 request for a faster recursion](https://mathoverflow.net/questions/424040/321-avoiding-and-parity-alternating-permutations) (A354208). The same algorithm, with one flag changed at even n, counts 123-avoiding parity-alternating permutations for every n.
 
 More generally, for fixed m≥2 and arbitrary residue offset c modulo m, the method counts 321-avoiders with π(i)−i=c mod m in O*(ρ_m^n), where ρ_m is the positive root of ρ_m^m=ρ_m^{m−1}+⋯+1. In particular it works for parity reversal as well as preservation. No claim is made for algebraicity of the ordinary generating function or the exact exponential growth rate of the counted permutations.
+
+**Statement (verification campaign).** For $`m\ge2`$ and $`c\in\mathbb Z/m`$ let $`N_m(n,c)`$ be the number of 321-avoiding $`\pi\in S_n`$ with $`\pi(i)-i\equiv c\pmod m`$ for all $`i`$. The recurrence below computes $`N_m(n,c)`$ exactly, with $`O^*(\rho_m^n)`$ states and transitions (bit operations up to polynomial factors); $`\rho_2=\varphi`$. A354208 is $`N_2(n,0)`$ and the parity-preserving 123-avoiders (A355089) are $`N_2(n,(n+1)\bmod 2)`$. Separately, $`\lim_n N_2(n,0)^{1/n}`$ exists and exceeds $`2.1`$. The source asks "Can one find some more efficient way of generating the above sequence? A generating function, or a recursion?", where the existing method listed all 321-avoiders.
 
 ## Two increasing lists
 
@@ -47,6 +52,24 @@ The direct sum of two parity-preserving 321-avoiders stays in the class, and eve
 
 Reversing the position order turns 123 avoidance into 321 avoidance. It changes the parity condition by n+1 mod 2. Thus for odd n use c=0, and for even n use c=1. This gives exact counts also for the even orders not covered by the original post's observation.
 
+*(Verification campaign: even-order 123 counts were already computed by enumeration — Albert in the MO thread, and A355089 to $`n=42`$ by Alexandersson, Sep 2026; the recurrence reproduces all of them, see Reproducibility.)*
+
+## Prior work and what is new
+
+*Verification campaign.* (1) Z. He, "A residue-queue count for parity-preserving pattern avoidance", Zenodo [10.5281/zenodo.24981967](https://doi.org/10.5281/zenodo.24981967), created 8 Dec 2026, 17:10 UTC: the same bi-increasing decomposition, the same pair of residue queues with the same four flag transitions, the same reversal with shift $`(n+1)\bmod2`$ for 123, and the same general modulus/shift; its state bound uses only the length pruning $`h\le n-i`$ and gives $`O(\mathrm{poly}(n)(9/5)^n)`$ deterministic bit operations; it also notes that direct sums give growth at least $`171238^{1/20}\approx1.83>9/5`$. Only in this file: the periodic-subsequence pruning and the resulting $`O^*(\varphi^n)`$ and $`O^*(\rho_m^n)`$ bounds, and the growth bound $`>2.1`$ from the indecomposable decomposition through $`n=36`$. (2) Peter J. Taylor computed A354208 to $`n=50`$ in June 2022 (OEIS b-file); $`a(50)\approx5\cdot10^{15}`$ is far beyond listing, so a non-enumerative method existed then; He cites a "bitmask recursion" by Taylor accompanying the thread, which the campaign could not locate (the surviving MO comments describe only a bitmask DFS). (3) The bi-increasing characterization of 321-avoiders is standard (Reifegerste, [arXiv:math/0212247](https://arxiv.org/abs/math/0212247)).
+
 Known ingredients: the two increasing subsequences (the standard bi-increasing description of 321-avoiders), the earliest-embedding bound for alternating words, and the published coefficient data in the thread and [OEIS A354208](https://oeis.org/A354208). The target specifically asks for an efficient recursion, not a closed form. Prior thread methods enumerate individual permutations by DFS, and OEIS lists a table through n=50 but no matching recurrence in its indexed record. A targeted search of the exact source ID, sequence identifier, and description with public GitHub, Left to Solve, Lean and agent-proof registry terms did not locate the same algorithm. Priority remains provisional. The ordered pair of parity queues with suffix pruning is the new counting mechanism.
 
-Replay with `python checks/replay-parity-avoiders.py`; a compact C++ implementation is also included for larger orders.
+## Reproducibility
+
+Role: **SANITY-ONLY** (correctness of the recurrence and the complexity bound are proved in the text) except that the growth bound $`>2.1`$ uses the exact coefficients through $`n=36`$, which the script checks against the published values and recomputes (**THEOREM-CRITICAL** for that one claim).
+
+```
+cd results/enumerative-combinatorics/wave-43-7-parity-alternating-321-avoiders
+python3 checks/replay-parity-avoiders.py            # about 20 s
+g++ -O2 -std=c++20 -o /tmp/pf checks/parity-avoiders-fast.cpp
+/tmp/pf 50 0     # A354208(50): 5049662543694447, about 30 s
+/tmp/pf 42 1     # A355089(42): 7199881546166 (123-avoiders, even n uses flag 1)
+```
+
+The Python script asserts the 37 published terms $`n\le36`$ of A354208, brute-force agreement for 321 and 123 with $`n\le9`$, and $`\sum_{j\le36}b_j(10/21)^j>1`$ in exact rationals; it then prints `(count, visited states)` for $`n=30,36,40,44`$, ending with `44 (38030408176110, 6752094)`. The C++ program needs C++20 (`std::bit_width`, `std::popcount`) and 128-bit integers (valid to $`n\le60`$). The campaign checked $`n=50`$ against the OEIS b-file of A354208 and $`n=30,36,40,41,42`$ against the b-file of A355089.

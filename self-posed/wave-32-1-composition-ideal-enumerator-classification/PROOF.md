@@ -2,8 +2,9 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** —
 > **Target / Source:** [Self-posed](https://arxiv.org/abs/2602.16355)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/composition_enumerator_classification.py`](checks/composition_enumerator_classification.py), [`checks/composition_rank_screen.py`](checks/composition_rank_screen.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Credits Vatter v4 and Zhang–Zhang (Nov 2026, bitonic unimodality & monotone-arm factorization); retained scope is equality converses, signature test, and binary exceptions.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Credits Vatter v4 (Conjecture 2.6), Zhang–Zhang arXiv:2611.28619 (Nov 2026: the maximum-split identity (2.2) for arbitrary arms, and one-descent/bitonic unimodality) and Yonezu (Zenodo 23954556, 4 Nov 2026: unimodality for $`(a,b)^m`$, which contains the binary hosts $`(2,1)^m`$); retained scope is the refined signature classification, the binary ordinary-rank equality classification, and unimodality for binary hosts with at most one run of ones of length at least three.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-32-1.md)
 
 ---
 
@@ -72,7 +73,8 @@ Suppose $`r\ne s`$ and a complex number $`\zeta`$ is a root of both $`g_r`$ and 
 ## Limits and prior work
 
 - Vatter [Conjecture 2.6](https://arxiv.org/html/2602.16355v4) asks **unimodality**, not equality. The equivalence classifications here are self-posed and do not enter the published-question solve column.
-- Z. Zhang and Y. Zhang [arXiv:2611.28619](https://arxiv.org/html/2611.28619) prove unimodality for one descent and bitonic hosts, including their peak-factor identities for monotone arms. Chen's [SSRN 7385218](https://doi.org/10.2139/ssrn.7385218) is cited there for monotone-arm results. Neither provides the arbitrary-alphabet refined equality converse or ordinary binary equality test above in the material located. The multiplication identity alone should not be advertised as the contribution.
+- Y. Zhang and Z. Zhang [arXiv:2611.28619](https://arxiv.org/abs/2611.28619) (v1 21 Nov 2026, v2 27 Nov 2026) prove unimodality for one-descent and bitonic hosts. Their Lemma 2.1, eq. (2.2), states $`F_{XMY}=A+B+(S_M-1)AB`$ for **arbitrary** arms $`X,Y`$ with $`M\ge\max X,\max Y`$; this is equivalent to the ordinary-rank (one-variable) case of $`B_M(XMY)=B_M(X)B_M(Y)`$ above, and their proof is the same longest-prefix argument. Iterating it over all copies of the maximum and refining by letters is immediate, so the factorization is not new. They cite Chen's [SSRN 7385218](https://doi.org/10.2139/ssrn.7385218) for unimodality of every host with at most six parts and for log-concavity results on bitonic hosts (not opened in review). Neither paper states the refined equality converse or the binary equality test above.
+- R. Yonezu, [Zenodo 23954556](https://zenodo.org/records/23954556) (created 4 Nov 2026), proves unimodality for every alternating host $`(a,b)^m`$ with $`a>b\ge1`$, via the earliest-embedding recurrence $`F_m=P+QF_{m-1}`$ and a computer-assisted log-concavity certificate. Its binary instances $`(2,1)^m`$ (runs $`0,1,\ldots,1`$) are special cases of the application below; it has no equality classification.
 - Exact-term searches including GitHub, AIRR, IsItSolved, and Davis' register did not locate either equality classification. This is a limited prior-art claim, not external priority certification.
 - Unimodality holds in the replay for the screened binary representatives and in 10,000 seeded general hosts. This is not a proof, even for the binary case. The ordinary (unrefined) equality classification for parts at least three has not been determined.
 
@@ -99,3 +101,16 @@ F=(1+x+\cdots+x^r)(1+x^2G)+x^{r+1}G,
 by multiplying $`B`$ by $`\phi_r`$ in the numerator formula. For $`r=0`$ this is $`1+(x+x^2)G`$, unimodal by uniform convolution and $`f_0=f_1=1`$. For $`r\ge1`$ the rank difference at $`j\ge1`$ is $`g_{j-2}-b_{j-r-1}`$. Put $`i=j-r-1`$; the larger argument is $`i+r-1=j-2`$. Negative $`i`$ gives a nonnegative difference because $`b_i=0`$. For $`i=0`$ it also holds as $`b_0=0`$. When $`i\ge1`$ and $`i+r-1\le m`$, we have $`b_i=g_{i-2}-(g_i-g_{i-1})\le g_{i-2}\le g_{i+r-1}`$. When $`i\ge m+2`$, the inequalities reverse: $`b_i\ge g_{i-2}\ge g_{i+r-1}`$. In the remaining consecutive interval ($`i+r-1\ge m`$, $`i\le m+1`$), the first term $`g_{i+r-1}`$ is nonincreasing and the second $`b_i`$ is nondecreasing. Thus all differences are plus-then-minus as claimed.
 
 The first run alone corresponds to a string of ones, so its $`F`$ is the uniform interval polynomial. The induction then adds each remaining run using the preceding product's unimodality. In particular it applies for at most one long run. The unrestricted binary problem would follow if all products of $`\phi_r`$ were unimodal; no proof of that product statement is claimed.
+
+## Prior work and what is new
+
+Not new: the question (Vatter, arXiv:2602.16355v4, Conjecture 2.6), the formula $`F=(1-B)/(1-\sum z_a)`$ by first-failing words (a standard automaton count), the split at a maximum (Zhang–Zhang, arXiv:2611.28619, Lemma 2.1, eq. (2.2), stated for the ordinary rank polynomial and arbitrary arms), strong unimodality of log-concave kernels (Ibragimov; Keilson–Gerber), and unimodality for one-descent and bitonic hosts (Zhang–Zhang) and for $`(a,b)^m`$ (Yonezu, Zenodo 23954556, 4 Nov 2026), the latter including the binary hosts $`(2,1)^m`$.
+
+What this writeup adds (no earlier match found in the review's searches): the converse direction for refined enumerators (irreducibility of the block factors and the recursive signature test, with the class-count recursion for $`H_m`$); the complete classification of equal ordinary rank polynomials for hosts with parts at most two, with the partition count; and unimodality for every binary host with at most one run of ones of length at least three, an unbounded class not contained in the one-descent, bitonic or $`(a,b)^m`$ families.
+
+## Reproducibility
+
+The proofs do not rely on computation; the bundled scripts are sanity checks (`SANITY-ONLY`). From this directory, with Python 3 and no extra packages:
+
+- `python3 checks/composition_enumerator_classification.py` — checks the signature criterion in both directions for all 3280 hosts over $`\{1,2,3\}`$ with at most 7 parts (443 classes), and the binary classification, the factor identity and the partition count for all 28656 binary hosts of weight at most 20 (independent brute force through weight 13). About 3 s.
+- `python3 checks/composition_rank_screen.py` — cross-checks the dynamic program against brute force on 5461 hosts, finds no valley in 33149 binary hosts of length at most 15 (up to reversal) or in 10000 seeded random hosts. About 20 s.

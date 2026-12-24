@@ -1,3 +1,34 @@
+# P1. Colorful convex partitions
+
+[Overview](../../README.md) | [Ranking](../../RANKING.md) | [Projects](../../projects/README.md) | [Fields](../../README.md#results-by-field)
+
+**Project rank 41** — 7 chapters.
+
+Prime-group profiles and further composite cases give a substantial partial result. The general composite problem remains.
+
+[Supporting notes, data and checks](../../integration/FILES.md#p1)
+
+A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method and Lean coverage. [Status key](../../README.md#reading-the-tables)
+
+| # | Result | ID | Status | Rev. |
+|---:|:---|:---:|:---:|:---:|
+| | **Tier 4. Flagships** (1) | | | |
+| **1086.** | [Prime-group colorful partition theorem](../../projects/colorful-convex-partitions/02-prime-groups.md) | P1a | 🟡 | [✓](../../review/reports/p1a.md#5-prior-work) |
+| | **Tier 5. Major advances** (1) | | | |
+| **1769.** | [Composite group counts in three dimensions](../../projects/colorful-convex-partitions/README.md#theorem-register) | P1b | 🖥️ | [✓](../../review/reports/p1b.md#5-prior-work) |
+| | **Tier 6. Strong general results** (3) | | | |
+| **1888.** | [Clustered-majority theorem](../../projects/colorful-convex-partitions/01-clustered-majority.md) | P1d | ⚙️ | [✓](../../review/reports/p1d.md#5-prior-work) |
+| **1930.** | [First-cut obstructions for colorful convex partitions](../../projects/colorful-convex-partitions/06-three-group-obstruction-and-dimension-lift.md) | P1c | 🖥️ | [✓](../../review/reports/p1c.md#5-prior-work) |
+| **1975.** | [Prime-power colorful partitions by splitting a color into digit packets](../../projects/colorful-convex-partitions/p1g-prime-power-partitions.md) | P1g | ⬜ | [✓](../../review/reports/r165.md#5-prior-work) |
+| | **Tier 8. Strong specialized results** (1) | | | |
+| **2161.** | [Stock conditions, supercell rounding and bridge criteria](../../projects/colorful-convex-partitions/21-remainder-closure.md) | P1e | ⚙️ | [✓](../../review/reports/p1e.md#5-prior-work) |
+| | **Tier 14. Companions and limited advances** (1) | | | |
+| **2353.** | [Barriers to local repair](../../projects/colorful-convex-partitions/19-characteristic-barrier.md) | P1f | 🖥️ | [✓](../../review/reports/p1f.md#5-prior-work) |
+
+---
+
+<!-- original project guide -->
+
 > **Project ID:** `P1` · **Shelf:** Deep Project Packet · **Field:** Discrete geometry and tilings
 > **Primary Source:** [Holmsen–Kynčl–Valculescu (2016), Conj. 3 (arXiv:1602.02264)](https://arxiv.org/abs/1602.02264)
 > **Verification Status:** 🖥️ Computer-assisted in part; computations bundled inside packet · Lean 4 not started
@@ -18,10 +49,10 @@ This edition contains the proofs approved in the audit, with their actual hypoth
 | Clustered-majority theorem | [All group counts in three dimensions](01-clustered-majority.md). Fixed saturated minority stock and a common center in the stated radial general position; up to one group's quota of majority points may be arbitrary outliers. |
 | Prime group theorem | [Every prime group count](02-prime-groups.md), all dimensions, sizes and feasible palettes. [Single power diagram](03-generic-power-diagrams.md) under the stronger genericity specified there. |
 | Plane recursion fails | [Exact regular eight-group example and size transfer](04-no-binary-first-cut.md); [minimal three-group example and dimension lift](06-three-group-obstruction-and-dimension-lift.md). Each is a positive partition result with a negative first-cut result, not a counterexample to existence. |
-| Replication | [Approximate-to-exact majority transfer](05-majority-replication.md) for a fixed finite template and exact minority assignments with sublinear majority discrepancy. |
+| Replication | [Approximate-to-exact majority transfer](05-majority-replication.md) for a fixed finite template and exact minority assignments with sublinear majority discrepancy. Its persistence part gives the same size transfer of the eight-group obstruction as [04](04-no-binary-first-cut.md). |
 | Three-dimensional count coverage | All sizes for 1–7, 10–15, 30 and every prime or twice a prime; for group size three, 1–15 and 30 plus all primes and twice-primes. Palettes with two heavy colors (BRSZ Theorem 4) and rainbow palettes merging to four colors (Kano–Kynčl Theorem 4) are prior; new are the single-heavy palettes at k≥4 and the five-class rainbow palettes. See dependency chain below. |
-| Further sufficient stock conditions | [Whole-color ray packing at prime powers](U8-prime-power-ray-packing.md); [signed two-witness criterion for arbitrary group count](08-signed-witness-criterion.md). |
-| Saturated eight-group geometry | [Conditional four-plus-four cut and 15 exact palette certificates](U2-four-groups-all-sizes-and-eight-reduction.md); [planar 2+3+3 minority split](17-planar-minority.md) and [intersection-based sufficient conditions](18-near-separation.md). |
+| Further sufficient stock conditions | [Whole-color ray packing at prime powers](U8-prime-power-ray-packing.md); [signed two-witness criterion for arbitrary group count](08-signed-witness-criterion.md). Uses Akopyan–Avvakumov–Karasev Theorem 7.1 (any n) and Karasev–Hubard–Aronov Theorem 1.10 (prime powers); the k=d cases are Kano–Kynčl Theorem 4, and the r=2 family of U8 is contained in the all-count families of 08. |
+| Saturated eight-group geometry | [Fifteen exact palette certificates](U2-four-groups-all-sizes-and-eight-reduction.md) give eight groups at every size k≥4 for every single-heavy four-color palette except (8k−16,6,5,5) (13 of the 15 profiles are also in the families of [08](08-signed-witness-criterion.md)); for (8k−16,6,5,5) only sufficient conditions: intersecting hulls of the two five-point colors (U2) or the [near-separation criterion](18-near-separation.md). [Planar 2+3+3 minority split](17-planar-minority.md); its clustered three-dimensional consequence is a special case of the clustered-majority theorem. |
 | Rounding and its limits | [Weighted Hall localization](09-weighted-Hall-localization.md), [one-pair combinatorial pooling](10-combinatorial-pooling.md), [geometric repair criterion](11-geometric-repair-criterion.md), [exact bad diagram that admits a repair](12-geometric-bad-zero-and-repair.md), [anchored obstruction](13-anchored-pooling-obstruction.md), and [valid solution in a different chart](14-obstructed-chart-with-valid-solution.md). |
 | Limits of particular techniques | [Local-cloning characteristic barrier](19-characteristic-barrier.md) and [contact-only repair obstruction](20-first-contact-obstruction.md). |
 

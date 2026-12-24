@@ -2,11 +2,13 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** 2026
 > **Target / Source:** [arXiv:2607.04094](https://arxiv.org/abs/2607.04094)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-arrow-triple-series.py`](checks/check-arrow-triple-series.py)) · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Question: Fu–Yang, arXiv 2607.04094v2, §6 (after Table 2). Decomposition: Archer–Laudone, arXiv 2603.04218, Theorem 3.5 (Fu–Yang Lemma 2.2). The same theorem (an exact polynomial-time state recurrence through this decomposition for both occurrence distributions, joint distribution included, with the Catalan and large Schröder specializations) is in Z. He, Zenodo 10.5281/zenodo.24668598 (created 2026-11-30 05:40 UTC). Retained scope beyond that record: the algebraic first-moment system and the asymptotics E[#132] ~ K n^(5/2), E[#312] ~ K' n^(3/2). No closed form for either bivariate series is given.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (known result for the recurrence: the same theorem is in Z. He, Zenodo 10.5281/zenodo.24668598, 30 Nov 2026; first-moment asymptotics retained) — [report](../../../review/reports/wave-51-1.md)
 
 ---
 
-# The 132 and 312 occurrence series on (12;1→3)-avoiders
+# First-moment asymptotics for 132 and 312 occurrences on (12;1→3)-avoiders
 
 **Theorem.** Both bivariate generating functions requested in [Fu–Yang, §6](https://arxiv.org/html/2607.04094v2#S6) are determined by the fixed six-parameter coefficient recurrence below. It simultaneously computes the joint distribution of the two statistics, for every length and without generating the avoidance class. The coefficient arithmetic uses polynomial time and space in the maximum length (coarse worst-case bounds). No algebraic closed form in x and q is asserted or needed for the coefficient calculation.
 
@@ -45,7 +47,7 @@ Each record has two coordinates O(n³), three O(n²), and one O(n), hence O(n^13
 
 ## Table check and prior boundary
 
-Direct Foata-inverse arrow avoidance and occurrence counting independently reproduce every joint state for n≤8. For example, the 312 polynomial at n=5 is $`42+15q+13q^2+10q^3+5q^4+2q^5+3q^6`$, after which coefficients are zero. The arXiv HTML rendering of Table 4 shows extra values after degree six in that row; our claim is about the coefficients, not about whether the extra entries originated in the authors' PDF or its conversion. Both series specialize to the previously known Catalan and large Schröder counts at 0 and 1, respectively. Neither those specializations, nor the Av(321) arrow-occurrence table, are new claims here. The exact all-length distribution recurrences and short independent verifier are the contribution. Targeted searches by title, arXiv ID, named series, and public proof PR registry turned up the posed calculation but no prior matching recurrence; pre-Wave51 internal scan found no target match.
+Direct Foata-inverse arrow avoidance and occurrence counting independently reproduce every joint state for n≤8. For example, the 312 polynomial at n=5 is $`42+15q+13q^2+10q^3+5q^4+2q^5+3q^6`$, after which coefficients are zero. The arXiv HTML rendering of Table 4 shows extra values after degree six in that row; our claim is about the coefficients, not about whether the extra entries originated in the authors' PDF or its conversion. Both series specialize to the previously known Catalan and large Schröder counts at 0 and 1, respectively. Neither those specializations, nor the Av(321) arrow-occurrence table, are new claims here. The exact all-length distribution recurrences and short independent verifier are the contribution. Targeted searches by title, arXiv ID, named series, and public proof PR registry turned up the posed calculation but no prior matching recurrence; pre-Wave51 internal scan found no target match. *(Verification campaign: a matching recurrence does exist in an earlier record; see "Prior work and what is new" below.)*
 
 ## The two expected counts have different powers of n
 
@@ -74,3 +76,15 @@ The local square-root coefficient estimate gives $`[z^n]T\sim (w/(4\sqrt\pi))\rh
 ```
 
 In each case the relative error is $`O(n^{-1/2})`$ by the next exponent in the local expansion. This companion contrast comes from the same recurrence and is not scored as a separate slot.
+
+## Prior work and what is new (verification campaign, 2026-12)
+
+The question is Fu–Yang, [arXiv 2607.04094v2](https://arxiv.org/abs/2607.04094v2) (22 Sep 2026), §6: "It might be of independent interest to calculate $`S^{132}(q,x)`$, $`S^{312}(q,x)`$, and investigate the Tables 3 and 4". The decomposition is Archer–Laudone, [arXiv 2603.04218](https://arxiv.org/abs/2603.04218), Theorem 3.5, as restated in Fu–Yang's Lemma 2.2; the specializations at q = 0 (Catalan, Fu–Yang Theorem 3.2) and q = 1 (large Schröder, Archer–Laudone Theorem 3.5) are theirs.
+
+The same theorem is in Z. He, *Classical occurrence counts on arrow avoiders*, Zenodo [10.5281/zenodo.24668598](https://doi.org/10.5281/zenodo.24668598) (record created 2026-11-30 05:40 UTC): Theorem 1 there determines both series coefficient by coefficient by a state recurrence through the same last-value decomposition (state: side lengths, increasing pairs across and right of the maximum, all increasing pairs, and the two occurrence counts; update rule (4) there), notes that the full state gives the joint distribution, counts polynomially many states, and rederives both specializations. The state coordinates differ from this file's (inversions and occurrences not using the maximum here), but the recurrence is the same in substance, and both have been checked against exhaustive enumeration. So the headline recurrence is a known result and this file gives an independent derivation of it.
+
+What this file adds beyond that record: the algebraic system for the six first-moment generating functions and the resulting asymptotics $`\mathbb E[\#132]\sim \frac{4\sqrt{2\pi}\,c^2}{w^5}n^{5/2}`$ and $`\mathbb E[\#312]\sim\frac{4\sqrt\pi(2+\sqrt2)c}{w^3}n^{3/2}`$. No earlier source for these was found (negative search result; queries in the review report). Neither this file nor the record gives a closed form for $`S^{132}`$ or $`S^{312}`$.
+
+## Reproducibility
+
+`python3 checks/check-arrow-triple-series.py` (standard library only; about 0.5 s) compares every joint state of the recurrence with exhaustive enumeration of arrow avoiders for n ≤ 8, prints the 132 and 312 distributions for n ≤ 7 (equal to Fu–Yang's Tables 3 and 4 for n ≤ 6) and the state counts and totals for n ≤ 10 (totals 1, 2, 6, 22, 90, 394, 1806, 8558, 41586, 206098), and checks the six first-moment recursions against the state totals through n = 10. Computation role: SANITY-ONLY (the recurrence and the moment system are proved in the text).

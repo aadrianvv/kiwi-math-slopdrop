@@ -4,6 +4,7 @@
 > **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. The coherent flag-choice clause fails on the six-element crown; this does not establish a general non-realizability claim for abstract flag complexes. [Lean scope and replay](../../../formalization/SCOPES.md).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-17-6.md)
 ---
 
 # Crown gamma vectors cannot be face vectors of flag complexes
@@ -121,3 +122,13 @@ including relevant public agent-assisted proof indexes,
 did not locate these answers. No assertion about all-preorder
 balanced realizability or original flag-polytopal realization
 follows from the obstruction.
+
+## Statement, Lean coverage and prior work (verification campaign)
+
+**Statement.** Source: the release page of *Preorder polytopes: matching endpoint pairs, flag spheres and the Athanasiadis–Chapoton conjectures* (Evidence Press, 15 Nov 2026; Zenodo [24235777](https://zenodo.org/records/24235777)), "most valuable next projects", item 2: "Can the matchings be chosen coherently so that the complex whose faces count the gamma-coefficients is flag, or balanced?" Here $`\gamma_j(\tau)`$ is the number of pairs $`(A,B)`$ of disjoint $`j`$-sets with a bijection $`\phi:A\to B`$, $`a\le_\tau\phi(a)`$ (release, Theorem 3.4). This note proves: (1) for every crown on $`2k\ge6`$ elements no flag simplicial complex at all has face vector $`\gamma`$, so in particular no coherent choice is flag; (2) for every finite preorder the lexicographically least matchings form a simplicial complex with face vector $`\gamma`$; (3) for every poset of height at most two this complex is balanced. Balanced realizations for preorders of larger height, and flag-sphere realization of $`H_\tau`$ for preorders with a crown, are not addressed.
+
+**Lean coverage (🟡).** [`formalization/KiwiLean/Wave17_6.lean`](../../../formalization/KiwiLean/Wave17_6.lean) proves, for the six-element crown only, `crown_counts` ($`\gamma=(1,6,9,1)`$) and `no_flag_representatives`: no set of matchings containing exactly one matching for each matchable endpoint pair is flag (every clique of its one-skeleton a face). Not covered by Lean: the statement for all $`k\ge3`$, the stronger statement (1) about arbitrary flag complexes, and parts (2) and (3).
+
+**Prior work and what is new.** The matchable-pair formula for $`\gamma`$ is from the Evidence Press release (Theorem 3.4) and, in another form, Y. Zhong, [arXiv:2611.16858](https://arxiv.org/abs/2611.16858) (12 Nov 2026); preorder polytopes and the flag-sphere conjecture 5.1(d) are from C. A. Athanasiadis and F. Chapoton, [arXiv:2605.26916](https://arxiv.org/abs/2605.26916). The release's own crown result (Proposition 5.7: no flag regular unimodular triangulation of its two polytopes) is a different statement. The realization theorem used in §1 is N. Aisbett and V. Volodin, *Geometric realization of γ-vectors of subdivided cross polytopes*, Electron. J. Combin. 27(2) (2020) P2.43, [doi:10.37236/9301](https://doi.org/10.37236/9301), which the authors describe as partially solving a conjecture of Nevo and Petersen (that γ-vectors of flag spheres are f-vectors of balanced complexes; f-vectors of flag complexes are f-vectors of balanced complexes by Frohmader's theorem). Kőnig's theorem is used in §3. No earlier answer to the release's question was found; parts (1)–(3) are short arguments.
+
+**Reproducibility.** [`checks/replay_crown_gamma_complex.py`](checks/replay_crown_gamma_complex.py) is SANITY-ONLY (the proofs do not use it). It checks the crown γ-polynomials for $`3\le k\le9`$, hereditary closure and the cover coloring of the lexicographic complex on 300 seeded random bipartite graphs, and that no graph on six vertices with nine edges has exactly one triangle (the $`k=3`$ case of (1)). Command: `python3 checks/replay_crown_gamma_complex.py` (standard library only); expected output `7 crown gamma vectors; 300 canonical balanced complexes; 5005 six-vertex nine-edge graphs`; under 1 s.

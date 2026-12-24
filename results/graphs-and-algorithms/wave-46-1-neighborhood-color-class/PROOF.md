@@ -2,14 +2,17 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2023
 > **Target / Source:** [MathOverflow 445777](https://mathoverflow.net/q/445777)
 > **Verification Status:** 🟡 Partial Lean 4 coverage of this entry. An 11-vertex noncomplete class-H graph answers the edited existence question; the infinite family is not formalized. [Lean scope and replay](../../../formalization/SCOPES.md).
-> **Scope & Prior-Work Credit:** Exact neighborhood class theorem for MO 445777.
+> **Scope & Prior-Work Credit:** Answers MO 445777 positively for the edited class H (hence also for the original class G): the complements of the Andrásfai graphs on 6r−1 vertices, r ≥ 2, are noncomplete members, with chromatic number 3r. The three-deletion matching property used is also a case of Zhang–Sun's theorem on 3-factor-critical vertex-transitive graphs.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-46-1.md)
 
 ---
 
 # Noncomplete graphs with all prescribed neighborhood color classes
 
-**Answer to [Alma Arjuna, MathOverflow 445777](https://mathoverflow.net/questions/445777/example-of-graph-with-strange-property?r=31) (2023, target sharpened in 2024).** The stronger class H in the edited question does contain noncomplete graphs. The complement of each Andrásfai graph on $`6r-1`$ vertices, $`r\ge2`$, is an example, with chromatic number $`3r`$. In particular the 11-vertex example has chromatic number 6. The neighborhood condition is realized for *every* vertex and *every* nonempty independent subset of its neighborhood, not just those occurring in a previously given optimal coloring.
+**Answer to [Alma Arjuna, MathOverflow 445777](https://mathoverflow.net/questions/445777/example-of-graph-with-strange-property?r=31) (April 2023, target sharpened to the class H in September 2023).** The stronger class H in the edited question does contain noncomplete graphs. The complement of each Andrásfai graph on $`6r-1`$ vertices, $`r\ge2`$, is an example, with chromatic number $`3r`$. In particular the 11-vertex example has chromatic number 6. The neighborhood condition is realized for *every* vertex and *every* nonempty independent subset of its neighborhood, not just those occurring in a previously given optimal coloring.
+
+**Statement.** Colorings are proper colorings with $`\chi(G)`$ colors. The edited question (revisions of September 2023) defines $`G\in\mathcal H`$ if for every vertex $`v`$ and every nonempty independent set $`S\subseteq N(v)`$ there is an optimal coloring $`c`$ in which no vertex other than $`v`$ has color $`c(v)`$ and $`S=c^{-1}(\alpha)\cap N(v)`$ for some color $`\alpha`$, and asks whether some noncomplete graph lies in $`\mathcal H`$. **Theorem.** For every $`r\ge2`$ the complement $`G`$ of the Andrásfai graph on $`N=6r-1`$ vertices is a noncomplete graph in $`\mathcal H`$ with $`\chi(G)=3r`$. Since $`\mathcal H\subseteq\mathcal G`$ (rename colors), this also gives noncomplete members of the original class $`\mathcal G`$.
 
 ## Matching criterion
 
@@ -29,6 +32,10 @@ Delete three vertices from the ordinary cycle. The intervening paths have even t
  
 The only remaining case is two odd paths each of size one. Start the cyclic labels so that the deleted vertices are $`0,2,4`$ and the singletons $`1,3`$. Use the edges $`(1,5)`$ and $`(3,10)`$, with positive gaps $`4`$ and $`7`$. This is possible for $`N\ge11`$. The ranges $`6,\dots,9`$ and $`11,\dots,N-1`$ have even sizes, and their consecutive pairs complete the matching. This proves the claimed three-deletion property for every even $`k\ge4`$.
 
-## Prior and scope
+## Prior work and what is new
 
-The published question's weaker necessary conditions (vertex/edge criticality, neighborhood restrictions) are not claimed. The Andrásfai graphs are classical; see [Łuczak–Polcyn–Reiher](https://arxiv.org/abs/2002.01498). Their three-deletion matching property also follows from the more general known theorem of [Zhang–Sun](https://arxiv.org/abs/1212.3940) (connected odd-order vertex-transitive graphs other than cycles). The specific construction answering the prescribed-neighborhood optimal coloring question is the contribution. No matching answer located in the original/unanswered thread, parallel discussion, or indexed literature and public proof/Lean searches. No minimum order or minimum noncomplete chromatic number is asserted.
+The question (Math.SE 4660329, March 2023, and MO 445777, April 2023, edited to the class $`\mathcal H`$ in September 2023) has no answer on either site; the comments give necessary conditions only. The published question's weaker necessary conditions (vertex/edge criticality, neighborhood restrictions) are not claimed. The Andrásfai graphs are classical; see [Łuczak–Polcyn–Reiher](https://arxiv.org/abs/2002.01498). Their three-deletion matching property also follows from the more general known theorem of [Zhang–Sun](https://arxiv.org/abs/1212.3940) (H. Zhang and W. Sun, *3-factor-criticality of vertex-transitive graphs*: a connected vertex-transitive graph of odd order at least 5 is 3-factor-critical if and only if it is not a cycle); the Andrásfai graphs are circulants, hence vertex-transitive, and are not cycles for $`N\ge11`$. The explicit matching argument above is a self-contained replacement. The specific construction answering the prescribed-neighborhood optimal coloring question is the contribution. No matching answer located in the original/unanswered thread, parallel discussion, or indexed literature and public proof/Lean searches. No minimum order or minimum noncomplete chromatic number is asserted.
+
+## Reproducibility
+
+The proof is by hand; the 11-vertex case is checked in Lean ([`Wave46_1`](../../../formalization/KiwiLean/Wave46_1.lean), theorem `noncomplete_class_H`). The script is **SANITY-ONLY**: `python3 checks/check-color-neighborhood-odd-complement.py` (Python 3, standard library, under 1 s) verifies the two neighborhood cases by exhaustive perfect-matching search for $`N=11,17,23`$, all three-vertex deletions through $`0`$ for these orders, and the explicit matchings of the case analysis for every deletion $`\{0,a,b\}`$ and every $`N=11,17,\dots,101`$. Expected last line, exit 0: `29880 direct 3-deletion perfect-matching witnesses up to order 101.`

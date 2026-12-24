@@ -1,0 +1,19 @@
+Third-party Lean source: ordinary Macaulay growth for Kiwi
+
+Applicable notice from the upstream repository:
+
+Fermat's Last Theorem in Lean 4
+Copyright 2026 Anthropic, PBC
+
+This repository is made available under the Apache License, Version 2.0 (see the file LICENSE).
+
+Applicable acknowledgment for the Mathlib dependency and terminology:
+
+Mathlib — https://github.com/leanprover-community/mathlib4
+Copyright (c) the respective Mathlib authors, as recorded in the headers of the Mathlib source files.
+Released under the Apache License, Version 2.0.
+
+The included Lean changes adapt a small portion of the Anthropic project at
+6e837e75355538c7f80bab5b956861e86c4eacc2. The full Apache-2.0 license is
+included here, along with pinned source and change details in SOURCE.md.
+No affiliation or endorsement is implied.

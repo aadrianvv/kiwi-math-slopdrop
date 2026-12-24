@@ -2,13 +2,14 @@
 > **Field:** Permutations, words and enumeration · **Source Year:** —
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/463675)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof, pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-49-5.md)
 
 ---
 
 # Finite-size reversal in the Mallows fixed-point curve
 
-**49.05, exact finite-size follow-up to [MathOverflow 463675](https://mathoverflow.net/questions/463675/relationship-between-fixed-points-and-inversions-in-permutations).** The original uniform inversion-layer assertion was already refuted on the thread. He’s published infinite-size limits already imply a counterexample to the revised Mallows monotonicity conjecture for sufficiently large odd orders. The contribution here is exact, entirely finite, and every odd size $`n\ge3`$, with signed derivative information and the next coefficient.
+**49.05, exact finite-size follow-up to [MathOverflow 463675](https://mathoverflow.net/questions/463675/relationship-between-fixed-points-and-inversions-in-permutations).** The original uniform inversion-layer assertion was already refuted on the thread. He, Müller and Verstraaten’s published infinite-size limits already imply a counterexample to the revised Mallows monotonicity conjecture for sufficiently large odd orders. The contribution here is exact, entirely finite, and every odd size $`n\ge3`$, with signed derivative information and the next coefficient.
 
 Let $`\pi`$ be Mallows on $`S_n`$, with mass proportional to $`q^{\mathrm{inv}(\pi)}`$, and $`F_n(q)=\mathbb E_q\mathrm{fix}(\pi)`$. For $`n\ge2`$,
 
@@ -52,4 +53,8 @@ Finally, the finite rational functions have analytic Taylor series in $`x`$ near
 
 ## Published overlap
 
-[He, *Cycles in Mallows random permutations*, Theorem 1.6](https://doi.org/10.1002/rsa.21169), gives the different infinite-size behavior across parity and first-order large-$`q`$ terms, with $`n\to\infty`$ before $`q\to\infty`$. In particular the odd-order limit rises from $`1/2`$ near $`q=1`$ to $`1`$ as $`q\to\infty`$, implying violation at some pair of finite parameters for all sufficiently large odd sizes. We do not present that existential conclusion as novel. The finite-all-odd assertion, next coefficients, and derivative use no infinite-size limit. The question's separate uniform inverse-mean conjecture (Peter Taylor's formula) was answered by [Pinsky's 2025 preprint](https://arxiv.org/abs/2505.02058) and is not included in this count.
+[J. He, T. Müller and T. W. Verstraaten, *Cycles in Mallows random permutations*, Random Structures Algorithms 63 (2023) 1054–1099, Theorem 1.6](https://doi.org/10.1002/rsa.21169) ([arXiv:2201.11610](https://arxiv.org/abs/2201.11610)) gives the different infinite-size behavior across parity and first-order large-$`q`$ terms, with $`n\to\infty`$ before $`q\to\infty`$. In particular the odd-order limit rises from $`1/2`$ near $`q=1`$ to $`1`$ as $`q\to\infty`$, implying violation at some pair of finite parameters for all sufficiently large odd sizes. We do not present that existential conclusion as novel. The finite-all-odd assertion, next coefficients, and derivative use no infinite-size limit. The question's separate uniform inverse-mean conjecture (Peter Taylor's formula) was answered by [Pinsky's 2025 preprint](https://arxiv.org/abs/2505.02058) and is not included in this count.
+
+## Prior work and what is new
+
+Known: the question and the revised (Mallows) monotonicity conjecture are on MathOverflow 463675 (2024); the infinite-size odd/even limits $`c_o,c_e`$ with $`c_o\to1/2`$ as $`q\downarrow1`$, $`c_o\to1`$ and $`c_o=1-2/q+o(1/q)`$ as $`q\to\infty`$ are Theorem 1.6 of He–Müller–Verstraaten, which already imply a violation for all large odd $`n`$. The value $`F'_n(1)=-(n+1)/6`$ is the covariance of fixed points and inversions under the uniform measure; it can also be read off Pinsky's exact formula for the expected inversion number given $`k`$ fixed points (arXiv:2505.02058). What this note adds: an elementary finite proof that the conjecture fails for every odd $`n\ge3`$ (a single size such as $`n=3`$ already refutes it as stated), the second-order large-$`q`$ coefficients for every fixed $`n`$, and the existence of an interior minimum. No earlier finite-size statement was found in the review's searches. The review recomputed $`F_n`$ exactly for $`2\le n\le8`$ (all claimed values, derivatives and expansions agree; for odd $`n=3,5,7`$ the derivative has exactly one zero in $`q>1`$, for even $`n\le8`$ none).

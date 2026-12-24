@@ -2,6 +2,11 @@
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2b.md)
 
+**Lean 4 (✅):** [`speyer_penultimate_nonnegative`](../../../formalization/KiwiLean/SpeyerP2bFull.lean)
+checks the full statement below for the actual g-polynomial, including the signed-sum cancellation.
+Only `propext`, `Classical.choice`, and `Quot.sound` are used.
+[Replay](../../../formalization/replays/check-speyer-p2b.sh).
+
 **Theorem.** For a matroid $`M`$, let $`d=\min(\mathrm{rk}\,M,\mathrm{corank}\,M)`$. If $`d\ge2`$, then $`[t^{d-1}]g_M(t)\ge0`$. Here “penultimate” refers to the nominal bound $`d`$, not to the actual degree of the polynomial. This does not claim nonnegativity in other degrees.
 
 The argument below gives the complete allocation, with full proofs of the geometric and grouping inputs in the linked companion manuscripts. See [the verification record](../VERIFICATION.md) for what the audit checked.

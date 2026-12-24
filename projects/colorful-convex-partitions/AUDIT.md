@@ -18,7 +18,8 @@ Run the following using Python 3 from this directory. The symbolic clustered-maj
 | `colorful-eight-nonhierarchical-exact-replay-2026-12-05.py` | No feasible binary first cut, all four-point determinants nonzero (minimum absolute value 300), and 28 hull separations of the displayed grouping. |
 | `colorful-eight-regular-exact-replay-2026-12-05.py` | Same no-cut conclusion and exact strict regular scoring margin 7131 for a second grouping of the same input. |
 | `colorful-three-nonhierarchical-minimal-replay-2026-12-05.py` | No feasible first cut, minimum determinant 1, exact regular scoring margin 999935. |
-| `check-fixed-halving-certificates.py` | The 15 listed eight-group line-avoidance directions avoid every corresponding exact bad box. |
+| `check-fixed-halving-certificates.py` | THEOREM-CRITICAL (eight groups, sizes k≥4, U2): the 15 listed eight-group line-avoidance directions avoid every corresponding exact bad box at k=4; the transfer to all k≥4 is by hand. |
+| `colorful-check-weighted-halving-2026-12-05.py` | Search script and functions used by the verifier; with argument 8 it regenerates the n=8 lines of the log (about 6 s). |
 | `colorful-factor-switch-3d-counts-2026-12-05.py` | THEOREM-CRITICAL (counts 9, 12, 15, 30 at size three; 12, 30 at all sizes): All 2, 3, 9 and 80 terminal rainbow palettes at counts 9, 12, 15 and 30; all 53 and 785 hard ordinary palettes at counts 12 and 30. |
 | `colorful-eight-realized-bad-fair-zero-2026-12-05.py` | A general-position bad fair zero with Hall capacity 10 for 11 points; exact weak separators for the repair. |
 | `colorful-eight-all-coarsenings-exact-replay-2026-12-05.py` | 4,139 proper coarsenings and 271,249 eligible assignments; 155 separated assignments with multiple pools, no single-pool repair. |
@@ -27,5 +28,6 @@ Run the following using Python 3 from this directory. The symbolic clustered-maj
 | `check-prime-groups-small-cases.py` | SANITY-ONLY (2026-12 campaign): brute-force n=3, d=3 instances (incl. the Kano–Suzuki profile (2,2,2,2,1)) admit colorful hull-disjoint partitions. |
 | `check-first-cut-independent.py` | Independent re-check (2026-12 campaign) of both no-first-cut certificates with the general Holmsen–Kynčl–Valculescu count criterion. |
 | `check-first-contact-example.py` | SANITY-ONLY (2026-12 campaign): exact instance of the first-contact obstruction (note 20). |
+| `check-two-center-samples.py` | SANITY-ONLY: three retained weighted-center samples admit 8 admissible minor-side masks each (ledger 21); not a theorem on real clusters. |
 
 The exact arithmetic scripts verify the finite objects stated in their companion proofs. They are not substitutes for the topological or analytic steps.

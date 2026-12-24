@@ -282,6 +282,71 @@ theorem lowerChainHost_in_orthant (d N T j : ℕ) :
       linarith only [hr]
   | inr i => rw [lowerChainPlace_inv_interval]; exact (hx.2 i).1
 
+/-- The lower-chain box starts at the lattice origin. -/
+theorem lowerChainHost_zero (d N T : ℕ) : (0 : HostAxis d → ℝ) ∈ lowerChainHost d N T := by
+  refine ⟨?_,fun i ↦ ⟨le_rfl,by positivity⟩⟩
+  apply subset_convexHull ℝ _
+  refine ⟨(0 : Fin (N+3)),?_⟩
+  funext i
+  fin_cases i <;> simp [scaledVertex,chainHeight]
+
+/-- Every point of the original host has nonnegative horizontal coordinate
+and height at most a simple integral bound. -/
+theorem lowerChainHost_xy_bounds (d N T : ℕ) {x : HostAxis d → ℝ} (hx : x ∈ lowerChainHost d N T) :
+    0 ≤ x (.inl 0) ∧ x (.inl 1) ≤ (T:ℝ)*(N+3)^2 := by
+  constructor
+  · let f : (Fin 2 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 0
+    have hh : convexHull ℝ (range fun q : Fin (N+3) => scaledVertex T q) ⊆
+        {x : Fin 2 → ℝ | 0 ≤ f x} := by
+      apply convexHull_min _ (convex_halfSpace_ge f.isLinear _)
+      rintro _ ⟨q,rfl⟩
+      change 0 ≤ (T:ℝ)*q.val
+      positivity
+    exact hh hx.1
+  · let f : (Fin 2 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 1
+    have hh : convexHull ℝ (range fun q : Fin (N+3) => scaledVertex T q) ⊆
+        {x : Fin 2 → ℝ | f x ≤ (T:ℝ)*(N+3)^2} := by
+      apply convexHull_min _ (convex_halfSpace_le f.isLinear _)
+      rintro _ ⟨q,rfl⟩
+      change (T:ℝ)*(chainHeight q:ℝ) ≤ _
+      have hq : (q.val:ℝ) ≤ (N:ℝ)+3 := by exact_mod_cast q.isLt.le
+      have hh : 2*(chainHeight q:ℝ) = (q.val:ℝ)*((q.val:ℝ)-1) := by
+        exact_mod_cast chainHeight_twice q.val
+      have hsq : (q.val:ℝ)^2 ≤ ((N:ℝ)+3)^2 :=
+        pow_le_pow_left₀ (Nat.cast_nonneg _) hq _
+      exact mul_le_mul_of_nonneg_left (by nlinarith [Nat.cast_nonneg (α := ℝ) q.val]) (by positivity)
+    exact hh hx.1
+
+/-- An upper-left displacement from the origin, with nonnegative interval
+coordinates, belongs to every positively indexed lower corner chart. -/
+theorem lowerChain_upper_left_in_orthant (d N T j : ℕ) (hj : 0 < j) {x : HostAxis d → ℝ}
+    (hx : x (.inl 0) ≤ 0) (hy : 0 ≤ x (.inl 1)) (hrest : ∀ i, 0 ≤ x (.inr i)) :
+    x ∈ lowerChainPlace d T j '' closedOrthant (HostAxis d) := by
+  have hzero := lowerChainHost_in_orthant d N T j (lowerChainHost_zero d N T)
+  obtain ⟨z,hz,hz0⟩ := hzero
+  have he : z = (lowerChainPlace d T j).symm (0 : HostAxis d → ℝ) := by
+    rw [← hz0,AffineEquiv.symm_apply_apply]
+  rw [he] at hz
+  refine ⟨(lowerChainPlace d T j).symm x,?_,AffineEquiv.apply_symm_apply _ _⟩
+  intro i
+  rcases i with i | i
+  · fin_cases i
+    · change 0 ≤ (lowerChainPlace d T j).symm x (.inl 0)
+      have h := hz (.inl 0)
+      rw [lowerChainPlace_inv_left] at h ⊢
+      have hm := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg (α := ℝ) j) hx
+      simp only [Pi.zero_apply,mul_zero,sub_zero] at h
+      linarith
+    · change 0 ≤ (lowerChainPlace d T j).symm x (.inl 1)
+      have h := hz (.inl 1)
+      rw [lowerChainPlace_inv_right] at h ⊢
+      have hj' : 0 ≤ (j:ℝ)-1 := by exact sub_nonneg.mpr (by exact_mod_cast hj)
+      have hm := mul_nonpos_of_nonneg_of_nonpos hj' hx
+      simp only [Pi.zero_apply,mul_zero,sub_zero] at h
+      linarith
+  · rw [lowerChainPlace_inv_interval]
+    exact hrest i
+
 private theorem scaledVertex_prev (T j : ℕ) (hj : 0<j) :
     (scaledVertex T (j-1)) 0 = (T:ℝ)*j-T ∧
     (scaledVertex T (j-1)) 1 = (T:ℝ)*(chainHeight j:ℝ)-(T:ℝ)*((j:ℝ)-1) := by

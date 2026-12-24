@@ -1,5 +1,7 @@
 # Rank-six quartic: verification update
 
+> **Verification campaign (2026-12):** GAP-OPEN (group P2g; proposed, not cleared) — [report](../../../review/reports/p2g.md)
+
 **Candidate proof, not an independently cleared theorem.** This note records the 9 December follow-up audit of the rank-six quartic. It does not change the status of the balanced antepenultimate draft, assert a rank-seven result, or extend the conjecture to arbitrary rank.
 
 ## What was checked

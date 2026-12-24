@@ -1,4 +1,7 @@
 # A computer-free 2+3+3 split for any planar minority configuration
+
+> **Verification campaign (2026-12):** VERIFIED (targeted read; no Lean) — [register notes](../../review/notes/p1-register-notes.md). The three-dimensional consequence is a special case of Theorem B of [01](01-clustered-majority.md); the new content is the planar 2+3+3 split.
+
 This strengthens the exhaustive convex-necklace result, removing convex position entirely.
 
 ## Planar theorem
@@ -28,3 +31,11 @@ The argument with coincident swap events is unchanged: at any fixed rank there i
 
 ## Lift to a 3D majority cloud
 Suppose the minority rays from p all intersect a plane forwards and their intersection points are in general position there. Lift the two planar cuts to planes through p. They now give the required strict assignments of all relevant minorities. Because there is a positive geometric margin for those finite minor labels, the two planes may be tilted slightly and translated slightly without changing them. For all majority points in a sufficiently small ball around p, use the first plane to capture the required 2a or 3a majority points and then the second plane for the remaining counts. Choose directions arbitrarily close to the given directions to avoid tied majority projections, then put the offset between ranks. Each macro region now has its exact full stock and refines by the established two- and three-group cases.
+
+## Prior work and what is new
+
+- **Scope of the 3D consequence.** Inputs whose majority is clustered at a point p from which all minority rays meet a common plane forwards, with the projected minorities in general position, are a special case of [01](01-clustered-majority.md), Theorem B (any group count, any minority stock with each color at most n, no hemisphere condition, up to one quota of outliers; radial general position there is exactly general position of the projections here). For the saturated eight-group stock this note therefore adds a different template (2+3+3 instead of a binary hierarchy), not new inputs.
+- **The "convex-necklace result"** mentioned in the opening line is not part of this edition and could not be traced; the planar theorem above does not use it.
+- **Not new.** Discrete planar ham-sandwich cuts by small balls and a limit; rotating a direction and tracking the extreme k-set through single exchanges is the standard continuity argument (compare Holmsen–Kynčl–Valculescu, [arXiv:1602.02264](https://arxiv.org/abs/1602.02264), Observation 10, which HKV attribute to Bespamyatnikh–Kirkpatrick–Snoeyink, Lemma 3). Recursive color-balanced line cuts of planar multicolored sets (each part even, no color above half, part sizes not prescribed) are [Biniaz–Maheshwari–Nandy–Smid, Comput. Geom. 2017](https://doi.org/10.1016/j.comgeo.2017.02.004) (Balanced Cut Theorem); they do not give the prescribed sizes 4, 6, 6 with caps 2, 3, 3.
+- **New here.** The planar statement itself: sixteen points of colors 6, 5, 5 always admit two successive line cuts into 4, 6, 6 points with caps 2, 3, 3. A targeted search (arXiv, Zenodo, MathOverflow, web; 2026-12) found no earlier statement.
+- **Reproducibility.** No computation is used. In the verification campaign the planar statement was tested by exhaustive line-cut search on 500 seeded random configurations (uniform, convex position, color clusters, mixed clusters, two circles) and on about 20,000 configurations visited by an adversarial local search minimizing the number of solutions; every instance had solutions starting with the four and solutions starting with the six (scratch check, see the register notes).

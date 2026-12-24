@@ -2,16 +2,19 @@
 > **Field:** Posets, set systems and topology · **Source Year:** —
 > **Target / Source:** Self-posed
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/height_three_nci.py`](checks/height_three_nci.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** Left-linear construction for all height <= 3 only (Wilhelm 2026 height-4 counterexample and finite census credited).
+> **Scope & Prior-Work Credit:** Left-linear construction for all height <= 3 only (Wilhelm 2026: the counterexample lattices have height 4; Amarilli–Monet–Suciu 2024 census credited).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-40-2.md)
 ---
 
 # Every lattice of height at most three has a left-linear NCI construction
 
-**Theorem.** Every finite lattice with at least two elements whose longest chain has at most three strict steps admits a winning left-linear dot-algebra expression: the lattice minus its top can be built from principal downsets with nonzero Möbius value by adding a disjoint leaf or subtracting a contained leaf. Consequently the minimum possible height of a counterexample to either form is exactly four: the lower bound is this theorem and explicit height-four counterexamples are already available. The algorithm is constructive and needs only a polynomial number of leaf moves.
+**Theorem.** Every finite lattice with at least two elements whose longest chain has at most three strict steps admits a winning left-linear dot-algebra expression: the lattice minus its top can be built from principal downsets with nonzero Möbius value by adding a disjoint leaf or subtracting a contained leaf. Consequently the minimum possible height of a counterexample to either form is exactly four: the lower bound is this theorem, and Wilhelm's counterexample lattices $`P_{p,\mathfrak m}`$ have height four ($`\top`$, points, the elements $`c_{i,j,z}`$, the elements $`b_{i,j}`$, $`\bot`$; [arXiv:2608.27416](https://arxiv.org/abs/2608.27416) §2 and Cor. 8.2 for the general form, [arXiv:2608.19414](https://arxiv.org/abs/2608.19414) for the left-linear form). Those counterexamples exist by a first-moment argument and are not explicit. The algorithm is constructive and needs only a polynomial number of leaf moves.
 
-This is a structural restriction on the unresolved minimum in [Wilhelm 2026, §9](https://arxiv.org/html/2608.27416v2#S9). The original conjecture is already false, and Wave 39's separate result supplied an explicit height-four example. We record this as the exact structural theorem, not as another original refutation or as a numerical minimum.
+This is a structural restriction on the unresolved minimum in [Wilhelm 2026, §9](https://arxiv.org/html/2608.27416v2#S9). The original conjecture is already false (Wilhelm, by height-four lattices).
+
+> **Verification campaign note:** an earlier version said here that "Wave 39's separate result supplied an explicit height-four example". No such entry exists in this collection and no explicit height-four counterexample was found in the literature; the sentence was replaced. We record this as the exact structural theorem, not as another original refutation or as a numerical minimum.
 
 ## Leaf structure
 
@@ -39,4 +42,15 @@ The construction moves O(m·A+m) leaves: rearranging before one coatom needs at 
 
 ## Prior and scope
 
-[Amarilli–Monet–Suciu](https://arxiv.org/abs/2401.16210) formulated the general problem; Wilhelm proved general counterexamples. Their Boolean-lattice one-cancellation proof uses adjacent-pair moves; it is a related approach, not the height-three left-linear scheduling argument here. Arévalo's finite census already establishes winnability through 15 elements without a height bound. The present structural result covers arbitrary sizes under the height restriction, but does not extend that numerical lower bound for unrestricted lattices. Scoped exact-phrase, lattice-depth and paper searches did not locate the same explicit left-linear construction. This is not a priority guarantee.
+[Amarilli–Monet–Suciu](https://arxiv.org/abs/2401.16210) formulated the general problem; Wilhelm proved general counterexamples. Their Boolean-lattice one-cancellation proof uses adjacent-pair moves; it is a related approach, not the height-three left-linear scheduling argument here. Amarilli–Monet–Suciu (§7) report a brute-force check of the (left-linear) conjecture on all intersection lattices over a base set of at most five elements. *(An earlier version cited "Arévalo's finite census … through 15 elements"; no such source could be located, so the claim is withdrawn here.)* The present structural result covers arbitrary sizes under the height restriction, but does not extend that numerical lower bound for unrestricted lattices. Scoped exact-phrase, lattice-depth and paper searches did not locate the same explicit left-linear construction. This is not a priority guarantee.
+
+## Prior work and what is new
+
+- Problem and formulation: A. Amarilli, M. Monet, D. Suciu, *The Non-Cancelling Intersections Conjecture*, [arXiv:2401.16210](https://arxiv.org/abs/2401.16210) (2024): the conjecture, its lattice/Boolean reformulations, the case of no cancelling intersections (Fact 4.8, with a left-linear variant noted in §7), the one-zero case on Boolean lattices (Theorem 6.2), and a computer search up to base sets of size five (§7). The lattice formulation used here (leaves $`S_v`$ = principal downsets of $`v\ne\top`$ with $`\mu(v,\top)\ne0`$, target $`P\setminus\{\top\}`$; left-linear = toggle sequence) is that of H. Wilhelm, [arXiv:2608.19414](https://arxiv.org/abs/2608.19414) §3 and [arXiv:2608.27416](https://arxiv.org/abs/2608.27416) Def. 3.1.
+- Counterexamples: Wilhelm, arXiv:2608.19414 (left-linear, Aug 2026) and arXiv:2608.27416 (general, Aug 2026), both on lattices of height four; his §9 asks for the smallest counterexample (by size), which remains open.
+- Other sufficient conditions: M. S. Yang, *A join-tree sufficient condition for the NCI conjecture*, Zenodo [22082890](https://zenodo.org/records/22082890) (24 Aug 2026), gives a left-linear construction when the maximal non-cancelling intersections admit a join tree whose separators are non-cancelling; it does not cover height-three lattices in general (for instance a cancelled bottom used as a separator).
+- What this note adds: the height $`\le 3`$ theorem (every such lattice has a winning left-linear expression, with $`O(mA+m)`$ moves), hence that height four is the minimum height of a counterexample for both forms. No earlier statement of the height-three case was found.
+
+## Reproducibility
+
+The proof does not depend on computation. [`checks/height_three_nci.py`](checks/height_three_nci.py) (SANITY-ONLY) runs the two constructions of the proof on every height-$`\le3`$ incidence structure with at most six coatoms (shared atoms given by sets of at least two coatoms, any two sharing at most one coatom pair, which is exactly the lattice condition; private atoms merged into their coatom), asserting legality of every disjoint union and subset complement and that the final state is $`P\setminus\{\top\}`$. Command (Python 3, standard library only): `python3 checks/height_three_nci.py`; expected output `188255 small distinct linear incidence families replayed; 3465127 legal leaf moves`; about 3–15 s. The families are enumerated with labelled coatoms (not up to isomorphism).

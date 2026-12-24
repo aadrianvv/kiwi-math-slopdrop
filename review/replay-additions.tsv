@@ -1,0 +1,194 @@
+exit	script	seconds	last_line
+0	partials/r036-towers-of-boolean-cubes/boundary.py	0.0	4 232 6
+0	partials/r036-towers-of-boolean-cubes/check.py	0.5	verified posets 7
+0	partials/r036-towers-of-boolean-cubes/four.py	7.9	Internal pairs, end pairs, possible tight ends: 18794 47 1
+0	partials/r061-pach-tardos-cross-intersecting-vectors/mixed/check.py	0.6	All 225 cases passed
+0	partials/r073-triangle-free-multiple-covers/check.py	0.0	10 [10, 0, -10, 0, -2, 0, 2, 0, -2, 0, 2, 0]
+0	partials/r078-gaps-between-sums-of-two-squares/check.py	0.1	Dyadic residues, odd local factors, and modulus cost checked: 578/585
+0	partials/r088-minimal-strong-digraphs/check.cpp	1.6	n=6 1296 9270 13530 3600 120
+0	partials/r118-tamari-rowmotion/check.py	1.1	250 PL and 250 exact positive rational tests passed
+0	partials/r120-sumset-races/checks/rounding.py	0.3	194304 roundings, 9551 strictly up, 9420 strictly down
+0	partials/r120-sumset-races/quadratic/check_subquadratic.py	0.4	97200 endpoint checks, 1497 differential checks
+0	partials/r130-folded-cube-measurements/checks/replay.py	0.4	Calibration profiles checked 512
+0	partials/r140-binary-extension-complexity/check.py	1.8	Wedge facets 62, vertices 1600, binary coordinates 34 before restricting to 31
+0	partials/r164-star-discrepancy-constant/check.py	0.0	Verified c* > 0.06659 by rational arithmetic for the proposed split.
+0	partials/r171-two-direction-rook-covers/checkcover.py	0.5	19228 4492125 1748/2475
+0	partials/r171-two-direction-rook-covers/verify_flags.py	1.9	405264 13377118233/20000000000 0.66885591165
+0	partials/r174-weighted-ehrhart-series/check_fibers.py	0.3	Projected octahedra checked by reduced denominator degree {4: 556, 5: 69}
+0	partials/r181-matching-gaps-in-layered-posets/check_matching.py	1.1	42 weighted comparisons with direct linear-extension enumeration
+0	partials/r183-letac-an-isolated-point/checks/replay.py	0.1	Numerical majorants verified.
+0	partials/r183-letac-an-isolated-point/checks/trinomials.py	2.8	Spacing 3, common-zero tests passed: 15408
+0	partials/r184-letac-three-points/checks/four.py	7.9	Spacing 4, common-zero tests passed: 88122
+0	partials/r188-double-fundamental-bijection/period_two.cpp	3.0	13 2 1747
+0	projects/brownian-ranks-and-first-passage/supporting/laggard/check.py	13.8	Outward rounded to millionths: 1422036 1449329
+0	projects/coplanarity-on-smooth-manifolds/supporting/extremal/checks/identities.py	0.8	One-direction limit -a**2*c*x**4 + 4*a*b*d*x**4 + 2*a*d*x**3 + c*x**2 + d*x**4
+0	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/larcher/check.py	0.3	Dimension 4 checked at [4, 6]
+0	projects/discrepancy-of-digital-and-hybrid-sequences/supporting/necklaces/semi-check.py	2.9	Passed 2 16
+0	projects/extremal-booksize/supporting/books/check.py	0.0	Three densities and triangle enlargements checked
+0	projects/extremal-booksize/supporting/booksize/check.py	0.2	Checked 21 row optimizations and 42 integer grid envelopes.
+0	projects/extremal-booksize/supporting/patterns/kincheck.py	1.1	All union substitutions satisfy the Kinser inequalities.
+0	projects/extremal-booksize/supporting/regular/check.py	0.5	Checked 6 tripartite graphs, 42 grid blow-ups and 27 J(a,b) graphs.
+0	projects/extremal-booksize/supporting/threshold/check.py	0.0	Checked 20 constructions with surplus 9 h^2
+0	projects/extremal-booksize/supporting/threshold/grid.py	0.2	Verified all 43 grid identities with integer arithmetic.
+0	projects/fractional-brownian-persistence-and-conditioning/supporting/fractional/abundo_check.py	2.6	1/4 323/250 integral on [0,10] below 89/500
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/check.py	6.7	7 96428
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/resonance.py	0.9	Profile comparisons passed: 9/10, 5/6, ratio 27/25.
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/sparse_check.py	1.2	12 208012 1048320 544320
+0	projects/linear-extensions-and-order-polytopes/supporting/extensions/switch_check.py	0.2	Exact strict ratio tests 33739
+0	projects/linear-extensions-and-order-polytopes/supporting/grids/check.py	1.1	4 2 16 24024 816816
+0	projects/linear-extensions-and-order-polytopes/supporting/grids/check_single.py	0.6	6 1671643033734960 924 135800
+0	projects/monotone-subsequences-of-walks/supporting/ultra/certificate.py	0.3	160009878 160000000
+0	projects/monotone-subsequences-of-walks/supporting/ultra/profile_check.py	13.5	verified grid points 11526
+0	projects/quantitative-helly-numbers/supporting/geom26/check.py	0.6	PASS: dimension 4, 40 vertices, 6 nonvertices
+0	projects/random-matching-counts-modulo-integers/supporting/algebra/check.py	0.4	Passed 2325 double-fusion comparisons and 150 pairs of bilinear expansions.
+0	projects/random-matching-counts-modulo-integers/supporting/algebra/hafcheck.py	17.0	16 12 500
+0	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check.py	3.9	(2, 4) 8 normalized patterns 2048 constant 64
+0	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_hitting.py	0.3	F_3: 72 cosets tested for each of 36 pencils
+0	projects/random-sandpiles-and-smith-laws/supporting/algebranew/check_window.py	0.4	18 exact Fourier and 54 weighted isolation checks passed
+0	projects/speyer-g-polynomial-and-panzer-n2/supporting/matroid/check_panzer.py	0.4	PASS n=6, s=1, 254 cyclic flats
+0	results/algebra-and-coding/r100-combinatorial-batch-codes-with-fixed-item-excess/check.py	0.4	Cycle cases checked: 176
+0	results/analysis-probability-and-optimization/r076-condorcet-winner-probability/check.py	2.3	1000 exact slice checks passed
+0	results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/check.py	1.5	Sizes 1 to 18: 361844 ordered pairs, 192030 with unequal Durfee sides, 148448 with the first dominating the second
+0	results/enumerative-combinatorics/r080-factorial-speeds-of-permutation-tuples/check.py	0.2	4 55681
+0	results/enumerative-combinatorics/r106-period-sets-of-words/check.py	0.6	Checks passed through length 18 [1, 1, 2, 3, 4, 6, 8, 10, 13, 17, 21, 27, 30, 37, 47, 57, 62, 75, 87]
+0	results/enumerative-combinatorics/r106-period-sets-of-words/oscillation.py	0.0	3/2 1020064 1020065 in units of 10^(-7)
+0	results/enumerative-combinatorics/r117-cyclic-pattern-avoidance/checks/replay.py	4.0	Cyclic and last-singleton counts verified through size 13
+0	results/enumerative-combinatorics/r177-laudones-inequality/checks/laudone.py	4.4	All certificate inequalities hold.
+0	results/graphs-and-algorithms/r101-cayley-tree-packings/cayley/verify.py	3.1	Coefficient identities verified.
+0	results/graphs-and-algorithms/r104-even-cycles-with-leaves/check_four.py	3.4	|V|=8   triples=70   quadruples=35
+0	results/graphs-and-algorithms/r112-weighted-adjacency-spread/verify.py	0.1	Phase brackets passed
+0	results/graphs-and-algorithms/r119-chip-firing-maximum-periods/check.py	2.7	Checked schedules on all 1606 strongly connected digraphs of order 4.
+0	results/graphs-and-algorithms/r161-clique-coloring-one-bend-grid-paths/check.py	0.2	203 partitions, 609 grid drawings, 2430 color assignments checked
+0	results/number-theory-and-additive/r142-one-repeated-modulus/check.py	0.9	(4, 9) 164269 common-3 families
+0	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/check.py	23.3	No feasible parameters for 9 <= t <= 255.
+0	results/posets-and-topology/r011-ahlswede-cai-zhang-constant-union-conjecture/equal_small.py	15.9	7 [128, 6832, 11130, 868, 2, 2, 2, 1]
+0	results/posets-and-topology/r041-boolean-cutset-thresholds/check.py	3.0	mesh = 8000  ODE estimate 2.6067565
+0	results/posets-and-topology/r075-clique-intersecting-hypergraphs/check.py	7.2	6 4 32767
+0	self-posed/r001-ehrhart-coefficient-fluctuations/check.py	1.2	full rational ranks for periods 2 through 30
+0	self-posed/r136-weighted-constant-cross-intersections/weighted_check.py	4.9	6 210 696032 134138
+0	self-posed/r149-border-probabilities/check.py	0.3	lambda_2(10) = 0.000975777344131688076604
+0	self-posed/r150-many-periods-on-one-graph/timer_check.py	0.6	Depth 4: periods 61 through 185
+0	self-posed/r152-small-basic-periods/hierarchy.py	0.9	All chain counts agree for n=1,...,19
+0	self-posed/r166-alzer-berg-boundary/verify.py	66.7	PASS
+0	results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/checks/general.py	3.7	t = 2 : upper millionths 528280 16199
+0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py	7.8	[('collar barrier', 13430), ('collar polynomial', 260), ('fractional', 5156), ('gamma', 13683), ('pairs', 18879), ('spline', 40)]
+0	results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-low-orders.py	3.3	[('fractional', 240), ('spline', 10)]
+0	results/discrete-geometry-and-tilings/r413-sharp-block-slicing/check_coefficients.py	0.1	8 99 968
+0	results/discrete-geometry-and-tilings/r484-sharp-polar-zonoid/check_caps.py	21.4	Passed all 640 cells and both large-n starts.
+0	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_boards.cpp	3.3	min_D*factorial (no full row/col, m=1,...,2n-3): 3600 5760 6480 5760 3600 3360 2784 1152 624
+0	results/analysis-probability-and-optimization/r487-anderson-weber-adjacent/check_margins.py	0.1	checked: 124 minimum at: 7 minimum margin floored in millionths: 1237
+0	results/enumerative-combinatorics/r490-kazhdan-lusztig-two-positive/check.py	0.0	-0.006259749013 < immanant < -0.006259749012
+0	results/analysis-probability-and-optimization/r503-manhattan-redner/check-score.js	0.1	Verified the score identities, symmetry and bound through 9 steps.
+0	results/posets-and-topology/r505-cameron-primitive-product/verify-primitive-product.py	1.3	size: 6 initial, pass-five, pass-six: 169911 3591 3
+0	results/algebra-and-coding/r514-codimension-three-lefschetz/check_quartic.py	0.1	  degree-7 rank (listed operators only) 15 forced cubic (3, 0, 0)
+0	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check.py	22.542	Regular graphs: 22966 independent exposure states: 620518
+0	results/graphs-and-algorithms/r549-kahn-fixed-size-independent-sets/check_edge_budget.py	3.25	Endpoint constructions: 30
+0	results/graphs-and-algorithms/r552-upper-matching-catalan-range/check.py	11.727	All labeled d>=2 regular graphs n<=8: 46935 additional products: 630 local-test prefixes: 773161
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-internal-split.py	8.497	split bounds 532440
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-latin-tensor.js	0.274	[{"model":"S3","frac":0,"tens":864,"colour":42496,"spatial":23808,"point":35712,"fail":0},{"model":"intercalate","frac":192,"tens":864,"colour":42496,"spatial":
+0	results/number-theory-and-additive/r553-random-cyclic-progression-covers/check-unrestricted-parity.js	1.975	{"lo":2,"hi":9,"cases":347480,"spatial":3012832,"pointed":6568356,"colorings":11742688,"failures":0,"omitted":718144}
+0	results/graphs-and-algorithms/r554-maximum-induced-expander/check-cubic-sdp.py	1.511	compressed k=128: H=32896, n has 32900 bits, all checks pass
+0	results/graphs-and-algorithms/r554-maximum-induced-expander/check-fast-peel.py	4.684	constant checks ok
+0	results/graphs-and-algorithms/r556-boesch-spanning-tree-maximizers/check-half.py	1.172	5 log intervals and 183 positive certificates verified
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-half.py	13.059	All simultaneous-direction and Hamilton packing checks passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-host.py	65.594	All regular-host replays passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular-core.py	9.174	Regular simultaneous-direction core checks passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check-regular.py	32.578	All direct regular/co-regular graph replays passed.
+0	results/graphs-and-algorithms/r557-hamilton-deletion-tree-spectra/check.py	8.307	36 exact-cofactor replays passed
+0	results/graphs-and-algorithms/r575-cut-polytope-fast-witness/check.py	2.236	Exhaustive cases [(3, 343), (4, 15625), (5, 59049)] and 7000 seeded higher-order weighted cases passed.
+0	results/discrete-geometry-and-tilings/r576-soddy-packing-exponent/check.py	1.191	(18, 14, 11, 0) 777 (805, 22)
+0	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-interval-verifier.js	7.1	{"count":2701,"denominator":"1208925819614629174706176","minNumerator":"309443338677791705961545","maxNumerator":"1748343925195130983768200","smallest":[29,15],
+0	results/discrete-geometry-and-tilings/s0002-schaffer-girth/schaffer-girth-laurent-verifier.js	4.8	{ lo: [ 29, 15 ], hi: [ 0, 0 ], passes: 2701 }
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-hstz-index10.js		Full exact index-10 check passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-all-verifier.js		Staircase and critical-hook checks passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-index-12.js		Full index-12 check passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-indices-11-14.js		Full indices-11/14 check passed.
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify-fast.js	1012.5	All 55 fixed witness degrees n=10..64 passed (12,308,042 partitions).
+0	results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/kronecker-refined-hstz-verify.js		Small n10..16 direct oracle comparison passed; full plain search not rerun, equivalent exact fast verifier passed.
+0	results/analysis-probability-and-optimization/s0044-carlen-frank-lieb-optimal-exponent/coefficient-certificate.py		324 exact coefficient slots verified
+0	results/algebra-and-coding/s0091-holleben-nicklasson-gorenstein-roller-coaster/holleben-nicklasson-g-quadratic-gorenstein-odd-midpoint-replay.js	0.1	}
+0	results/posets-and-topology/s0123-stanley-coxeter-bruhat-symmetric-chains/stanley-strong-bruhat-symmetric-chains-root-orbit-replay.js	0.1	}
+0	results/algebra-and-coding/s0217-quadratic-gorenstein-quartic-constant/ilardi-quartic-four-color-tensor-replay.js	0.9	{ rows: 2646, cols: 2401, rank: 2401 }
+0	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-betti-sharp-bottom-ideal-replay.js	0.1	}
+0	results/algebra-and-coding/s0223-peeva-stillman-toric-betti-extremality/peeva-stillman-toric-minimal-betti-counterexample-replay.js	0.1	}
+0	results/analysis-probability-and-optimization/s0309-quantum-graph-nodal-surplus-counterexample/variance-enclosure.js	0.4	[[0.3730781272903399,0.40949023691320846],[0.21969645350289319,0.3363764728456241]]
+0	results/number-theory-and-additive/s0324-cameron-oligomorphic-derangement-law/lognormal-certificate.py	0.3	Passed exact checks
+0	results/analysis-probability-and-optimization/s0327-bgs-logarithmic-szego/determinant-check.py	0.4	Exact determinant checks passed
+0	results/algebra-and-coding/s0357-caviglia-sammartano-infinite-betti/caviglia-sammartano-infinite-check.js	0.9	]
+0	results/analysis-probability-and-optimization/s0377-madden-excited-walk-exact-speed/three-cookie-replay.js	1.3	}
+0	results/algebra-and-coding/s0386-intrinsic-lex-betti-all-characteristics/finite-field-replay.py	0.4	35 84
+0	results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/psl7-small-field.py	0.0	PASS: irreducible degree seven; 13 witnesses; 15 partitions
+0	results/algebra-and-coding/s0387-shumyatsky-coprime-commutators-families/symplectic-small-residue.js	0.1	53 14 0
+0	results/discrete-geometry-and-tilings/s0391-ball-exact-lp-embedding-dimension/combinatorial-gate.py	0.0	K0277 gate certificate passed
+0	results/algebra-and-coding/s0410-ternary-pure-o-interval-counterexample/boij-migliore-miro-roig-nagel-zanello-ternary-interval-replay.js	0.2	}
+0	results/discrete-geometry-and-tilings/s0450-barany-roldan-pensado-planar-avoidance/variational-certificate.js	0.2	1588 303 25001379603009173347
+0	results/analysis-probability-and-optimization/r212-uniform-binary-agreement-subtrees/supporting/weighted-centroid-replay.js	0.8	dy [ '315035624', '962368413' ]
+0	results/analysis-probability-and-optimization/s0471-tto-model-dimension/truncated-toeplitz-exact-model-dimension-verify.js	0.1	7 56
+0	results/analysis-probability-and-optimization/s0477-shepp-slepian-sharp-persistence/median-ma1-replay.js	1.8	Median bracket and both integer quadratures verified
+0	results/algebra-and-coding/s0497-stanley-supersolvable-matroids/stanley-modular-uniform-replay.py	0.5	PASS two uniform quotient factors over GF(5), independent rank and leading-term polynomials: (1, 8, 36, 100, 207, 248, 205)
+0	results/discrete-geometry-and-tilings/s0507-mahler-nonglobal-local-minima/hansen-exact-replay.py	0.3	12 272 6 85/24 85/24 47/12 4 85/24 4 85/24 47/12
+0	results/discrete-geometry-and-tilings/s0507-mahler-nonglobal-local-minima/fhsz-exact-replay.py	0.0	[(1, 896), (2, 768), (3, 768), (4, 768), (5, 768)]
+0	self-posed/s0536-linial-meshulam-terminal-torsion/terminal-site-replay.js	0.1	Passed exact checks
+0	results/analysis-probability-and-optimization/s0562-sylvester-walk-next-size/finite-five-label-replay.py	0.0	Passed exact checks
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-ab.py	not recorded	A/B OK
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-direct.py	not recorded	direct ranks OK
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-extra.py	not recorded	C, twins, and rows OK
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-equal-windows.py	not recorded	all windows OK
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-lr14-replay.py	not recorded	all checks passed
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/froberg-lr14-rows-replay.py	not recorded	r 13 [0, 4, 5, 0] [(11, 9, 20), (11, 10, 20), (11, 11, 20), (11, 12, 20), (11, 13, 20), (12, 11, 22), (12, 12, 22), (12, 13, 22), (13, 12, 24), (13, 13, 24), (1
+0	results/algebra-and-coding/s0585-froberg-five-seven-equal/checks/terminal.py	not recorded	terminal rank 60
+0	results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/boij-froberg-lundqvist-weak-lefschetz-nonternary-replay.js	0.3	{ n: 5, d: 4, k: 3, i: 14, domain: 2535, target: 2651, rank: 2535 }
+0	results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/strong-lefschetz-powers-uniform-monomial-ci-all-prime-sporadic.js	0.1	}
+0	results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/strong-lefschetz-powers-uniform-monomial-ci-sporadic-replay.js	0.1	{"n":3,"d":3,"k":2,"hilbert":[1,3,6,10,15,21,22,18,9,3],"maps":45}
+0	results/algebra-and-coding/s0614-problem-h-monomial-ci-powers-lefschetz/weak-lefschetz-seven-quadratic-variables-replay.js	0.7	}
+0	results/analysis-probability-and-optimization/s0625-aldous-fill-kemeny-regular-parity-growing-degree/finite-regular-parity-check.py	0.1	Passed exact checks
+0	results/analysis-probability-and-optimization/s0631-holroyd-liggett-hard-core-renewal-density/renewal-density-check.py	0.1	Passed exact checks
+0	results/posets-and-topology/s0649-kimble-split-dimension-chain-products/exact-poset-replay.js	0.1	Passed exact checks
+0	results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-support/mixed-replay.py	0.0	Passed exact checks
+0	results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-support/uniform-punctual-replay.py	0.0	5 4 4 3 9
+0	results/algebra-and-coding/s0665-lefschetz-cubic-ci-curvilinear-support/punctual-replay.py	0.0	3 2 6 23297976
+0	self-posed/s0703-cameron-compatible-vector-orders/cameron-compatible-orders-replay.js	1.3	ternary: 362880 [["012",[2520,228,1]],["021",[2520,228,1]],["102",[576,144,0]],["120",[2520,228,0]],["201",[576,144,0]],["210",[2520,228,0]]]
+0	results/posets-and-topology/s0711-cameron-complementary-proper-divisor-designs/cameron-complementary-proper-divisor-designs-verify.js	0.2	PASS 65 260 516 128
+0	results/graphs-and-algorithms/s0737-teufl-wagner-path-cycle/cpc-rooted-forest-verify.js	0.5	[{"n":1,"forests":1,"triples":0,"extensions":0,"minors":0},{"n":2,"forests":2,"triples":0,"extensions":0,"minors":0},{"n":3,"forests":6,"triples":1,"extensions"
+0	results/algebra-and-coding/s0765-symmetric-power-character-dimensions/savitt-stanley-symmetric-power-dimension-replay.js	0.2	1,2,3,5,7,11,13,19,23,29,35,45,51,62,69,79,90,106,118,134,146,161,176,195,212,233,255,277,293,315,337,370,395,421
+0	results/discrete-geometry-and-tilings/s0743-edmonds-equifacetal-centers/equifacetal-symmetry-replay.js	0.1	}
+0	results/analysis-probability-and-optimization/s0772-heveling-reitzner-voronoi-variance-counterexample/isotropic-disk-certificate.py	0.0	0.04979515831832431
+0	results/algebra-and-coding/s0803-bapat-lal-real-q-permanent/coherent-certificate-replay.js	1.0	PASS local {"count":3610,"depth":6}
+0	results/graphs-and-algorithms/s0813-propp-hypercube-matching-congruences/propp-hypercube-prime-line-congruences-replay.js	0.8	{ comparisons: 38, stabilization: 20 }
+0	results/graphs-and-algorithms/s0878-rainbow-spanning-tree-k4-chain/rainbow-k4-local-tables-check.js	0.1	}
+0	results/analysis-probability-and-optimization/s0835-van-der-laan-work-repair-periodic-optimality/rational-threshold-replay.py	0.0	Passed exact checks
+0	results/graphs-and-algorithms/s0921-propp-gram-determinants/propp-aztec-fool-gram-determinants-replay.js	0.4	}
+0	results/graphs-and-algorithms/s0921-propp-gram-determinants/propp-honeycomb-gram-determinants-replay.js	0.2	{ checked: 256, printed: '813189888' }
+0	results/algebra-and-coding/s0971-geramita-harima-shin-cubic-betti/geramita-harima-shin-cubic-gorenstein-greatest-betti-replay.js	0.6	13 13,152,818,2680,5955,9456,11004,9456,5955,2680,818,152
+0	results/analysis-probability-and-optimization/s1085-polyhedral-boundary-riesz/riesz-tetrahedron-box-toeplitz-check.py	20.7	1-t 256 0.81633 (-0.589877-0.708639j) (0.665565+0.59824j)
+0	results/discrete-geometry-and-tilings/s1108-mitchell-logarithmic-triangulation-count/mitchell-logarithmic-polygons-exact-triangulation-replay.js	0.4	]
+0	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/five-denominator-primes.js	11.11	17 [ 6, 82, 17257, 4705, 0 ]
+0	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/six-denominator-primes-higher-periods.js	0.09	[ [ 8, [ 3, 7, 11, 19, 23 ] ] ] 121 7201 [ [ 3, 1, 2, 88090640 ], [ 3, 3, 2, 688450 ] ]
+0	results/number-theory-and-additive/s1076-flynn-poonen-schaefer-denominator-primes/checks/three-denominator-primes.js	0.24	]
+0	results/discrete-geometry-and-tilings/s1091-fejes-toth-hyperbolic-saturation/checks/verify-K0887.js	0.10	317 894427190 2 [ '1684479992264357431219823', '1883851811626902198681600' ]
+0	results/discrete-geometry-and-tilings/s1093-lutwak-local-phase/checks/verify-K1267.py	0.24	1983/500500000 894/15640625 4617/62562500 -729/15640625
+0	results/graphs-and-algorithms/s1124-raanes-sphere-products-five/checks/verify-K0697.py	0.02	Certificate passes
+0	results/analysis-probability-and-optimization/s0895-barnard-centered-divided-difference-width/checks/verify-K0074.py	0.80	PASS: exact width difference at tau=99/100 is positive
+0	results/graphs-and-algorithms/s1140-akbari-cameron-line-graph-rank/akbari-cameron-line-graph-rank-replay.js	0.6	[[2,11,179,13,7,3,4,["4,4,2","4,5,3"]],[3,24,93941,212,129,103,8,["4,3,2"]]]
+0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-gap-two-check.js	0.1	16 0 0 0 0 0
+0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-large-gap-check.py	0.1	gap>=3 all exact word checks pass
+0	results/analysis-probability-and-optimization/s1149-bernoulli-jacobi-rational-spectrum/tridiagonal-rational-check.py	0.1	[1, 1, 2, 5, 6, 17, 25, 53, 102, 178, 378, 658, 1335, 2503, 4753, 9362, 17430, 34372]
+0	results/number-theory-and-additive/s1213-lombardo-verzobio-hasse-one-place-semistability/checks/check.js	0.09	7 216 0
+0	results/number-theory-and-additive/s1214-hare-jankauskas-littlewood-all-conjectured-admissible-pairs/checks/check.py	0.35	count 8
+0	results/enumerative-combinatorics/s1220-pebody-ternary-set-deck/checks/check.py	0.68	7 6 164 243 6
+0	results/posets-and-topology/s1277-frankl-four/frankl-four-checker.py	independent replay	upper_exit=0
+0	results/posets-and-topology/s1277-frankl-four/frankl-four-equality-checker.py	independent replay	equality_exit=0
+0	results/algebra-and-coding/s1312-caret-asymptotic/caret-rectangular-check.js	0.1	Passed exact checks
+0	results/algebra-and-coding/s1323-brown-coset-poset-building-weyl-inversion/checks/check.js	0.08	PASS (nine Weyl rows, eight order-three witnesses)
+0	results/discrete-geometry-and-tilings/s1341-triangle-simplicial-median/checks/verify-K0337.py	3.31	all certificate polynomials PASS
+0	results/algebra-and-coding/s1312-caret-asymptotic/checks/signed.py	0.08	Passed exact checks
+0	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-eight-shaking-certificate.py	independent replay	6 2 2 15 221112 15010907136 2 16054764
+0	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-shaking-certificate.py	independent replay	5 1 2 15 23220 30954444 2 77418
+0	results/analysis-probability-and-optimization/s1380-sylvester-six-seven-eight-shaking/sylvester-six-shaking-certificate.py	independent replay	4 2 0 10 4228 546000 1 2487
+0	results/number-theory-and-additive/s1386-reflection-three-deck-abelian/cyclic-reflection-three-deck-verify.js	3.1	{"n":25,"num":337594,"coincidences":17465,"witness":null}
+0	results/number-theory-and-additive/s1386-reflection-three-deck-abelian/finite-abelian-reflection-three-deck-verify.js	4.3	{"factors":[8,2],"n":16,"num":1043,"coincidences":177,"witness":[[[0,0],[3,0],[4,0],[2,1],[3,1],[5,1],[6,1],[7,1]],[[0,0],[4,0],[7,0],[2,1],[3,1],[5,1],[6,1],[7
+0	results/number-theory-and-additive/s1415-jing-wu-general-sum-free/sumfree-filter-check.js	0.2	99476 exact tests
+0	results/posets-and-topology/s1460-bailey-desarguesian-plane-derangements/bailey-desarguesian-affine-plane-derangements-verify.js	0.2	total 5900
+0	results/algebra-and-coding/s1513-froberg-mixed-offset/froberg-six-eight-linear-replay.js	39.3	[ 'PASS', 2815 ]
+0	results/number-theory-and-additive/s1534-long-wagner-cube-free-five-eighths/long-wagner-certificate.py	1.5	179 [14, 8, 4, 2, 1] 18
+0	results/number-theory-and-additive/s1539-cameron-preece-prime-four-ap/cameron-preece-prime-four-ap-replay.js	2.2	summary {"4":[11934,1934712,2],"5":[931,89840,0],"6":[14,1080,0]}

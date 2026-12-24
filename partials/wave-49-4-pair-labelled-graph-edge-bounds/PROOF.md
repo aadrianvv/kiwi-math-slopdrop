@@ -3,6 +3,7 @@
 > **Target / Source:** [MathOverflow 499542](https://mathoverflow.net/q/499542)
 > **Verification Status:** ⚙️ Computational checks bundled ([`checks/check-pair-labelled-edge-bounds.py`](checks/check-pair-labelled-edge-bounds.py)) · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-49-4.md)
 
 ---
 
@@ -62,6 +63,17 @@ Also $`s_{bc}\ge\tfrac12-\delta_{bc}-t_{bc}-O(1/n)`$, since the mean of $`X`$ is
 
 Consequently $`\bar\delta\ge1/66-O(1/n)`$. A uniformly sampled ordered distinct quadruple produces a uniformly sampled disjoint pair of pair-vertices. There are $`3\binom n4`$ such potential graph edges, of which a fraction $`1/2+\bar\delta`$ are present. This yields the lower bound $`(1/2+1/66)\cdot(1/8)n^4-O(n^3)= (17/264)n^4-O(n^3)`$. Intersecting-pair edges can only increase the total.
 
-## Prior-work check
+## Prior work and what is new
 
-The exact problem and sample values are Wiesner's. Ravsky's original answer already characterizes the local constraints by vertex covers and proves distinct lower and upper bounds of order $`n^4`$. The new content is the global lower-bound incompatibility even after optimizing the local covers independently, and an improved explicit construction. Exact target and archive search turned up no identical result; the bounded novelty check is not an exhaustive literature guarantee. No union-closed conjecture claim is made.
+The problem, the ILP values $`3,15,32,83,138`$ ($`n=3,\dots,7`$) and the union-closed motivation are F. Wiesner's ([MathOverflow 499542](https://mathoverflow.net/q/499542), August 2025). A. Ravsky's answer ([499653](https://mathoverflow.net/a/499653)) gives the Kőnig vertex-cover reformulation of each local constraint, used here. It also proves $`f(n)\ge(n-m-1)(n-1)n(n+1)/8\sim n^4/16`$ and, by making the pair labels of the edges of a high-degree auxiliary graph universal, $`f(n)\le(n^2e-ne-e^2-e)/2\sim3n^4/32`$. The asker's follow-up [MathOverflow 499794](https://mathoverflow.net/q/499794) studies the complementary cluster-graph version and does not contain these bounds. **New here:** the lower constant $`17/264`$, from the orientation/tournament incompatibility of the local covers, and the upper constant $`9/128`$, from a clique on the nonedges of a low-degree circulant. No other work giving either constant was found (MathOverflow thread and linked questions, arXiv, Zenodo API; December 2026). This is a negative search result, not a priority claim. The exact constant is open. No union-closed conjecture claim is made.
+
+## Reproducibility
+
+The proof is analytic. The bundled script is a **sanity check** (role: sanity-only). For $`3\le n\le100`$ it checks that the circulant construction's star covers have size $`\le m-1`$ for every anchor pair, and for $`n\le12`$ it computes the local maximum nonedge matchings directly. It also checks the scalar inequalities $`t\le4\delta`$ and $`\delta-z+t-2st\le3\delta`$ on a rational grid, the three-vertex tournament path fact, and the order of the constants.
+
+```
+cd partials/wave-49-4-pair-labelled-graph-edge-bounds
+python3 checks/check-pair-labelled-edge-bounds.py   # standard library only; about 3 s
+```
+
+Expected output: `166,649 star covers; 285 exact local matchings; scalar inequalities and all three-vertex tournaments verified.`

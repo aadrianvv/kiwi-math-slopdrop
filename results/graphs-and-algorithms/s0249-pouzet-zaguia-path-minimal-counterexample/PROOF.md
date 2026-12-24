@@ -1,0 +1,35 @@
+# Arbitrarily long induced paths without any path-minimal subgraph
+
+A simple graph is *path-minimal* if it contains finite induced paths of unbounded length and embeds inducedly into every induced subgraph having that property. Pouzet–Zaguia [Problems 1(i), ALGOS 2020, PDF p.2](https://ceur-ws.org/Vol-2925/short4.pdf#page=2), repeated in [the 2021 DMTCS paper, p.2](https://dmtcs.episciences.org/articles/9124/download#page=2), ask whether every graph containing such paths contains an induced path-minimal graph. **The answer is no**, already for a countable connected graph of diameter two. This does not concern the different notion of minimality for an age, or Problems 1(ii)–(iv).
+
+The paper's positive family uses a finite alphabet and recurrent path labels with a fixed cross-block rule. Here the cross-block edges recover comparisons of real phases. Once two graphs contain enough long runs, induced embeddings must preserve the phases exactly, so no whole block can be discarded by a self-copy. The theorem on incomparability graphs and the theorem on unbounded *isometric* paths in their §§5–6 therefore retain their exact separate scopes.
+
+## 1. A graph in which all long induced paths lie in single blocks
+
+Fix an irrational \(\alpha\in(0,1)\). For \(i=1,2,\ldots\) take a finite path \(P_i\) on locations \(0,1,\ldots,2i+20\). Call even locations *signals*, with phases
+\[
+x(i,2j)=\{1/(i+2)+j\alpha\}\in(0,1),
+\]
+and odd locations *guards*. These are construction descriptions, not graph labels. The phase sets of distinct blocks are disjoint: the starting phases are distinct rationals whose nonzero differences cannot be multiples of \(\alpha\) modulo one. Within a block phases are distinct as well.
+
+The induced graph on each block is exactly its path. Between different blocks every pair involving a guard is an edge, and a pair of signals of phases \(x,y\) is an edge if and only if \(x+y\ge1\). This defines an ordinary simple undirected graph \(G\). A guard in a third block connects any given pair by a walk of length two, so the diameter is two. The blocks themselves give the unbounded induced paths.
+
+Any induced path meeting two or more blocks has at most nine vertices. If it has a guard in block \(B\), it has at most two vertices outside \(B\), since that guard sees all of them. An outside vertex sees all guards in \(B\), so there are at most two guards in \(B\). Removing the at most two outside vertices leaves at most three consecutive runs within \(B\); each alternates types and has at most one more signal than guard. The total is at most \(2+2+5=9\). If the path has only signals, take its vertex \(v\) with largest phase and let \(B\) be its block. Every path vertex \(u\) outside \(B\) has a neighbor on the path (a signal of phase at most that of \(v\)), so the sum rule makes \(u\) adjacent to \(v\). There are at most two such vertices; all others are independent as signals in \(B\), giving at most five vertices. Thus a path with at least ten vertices lies in one block and, since its induced graph is connected, is a consecutive segment there.
+
+## 2. Phase rigidity on unions of long segments
+
+Let \(H\) be induced on one consecutive segment in each of infinitely many distinct blocks, every segment having at least ten vertices and the segment lengths tending to infinity along an enumeration. We show that **every induced embedding \(H\to G\) keeps each such segment in its own block**.
+
+By §1 the image of each segment is a consecutive segment in a single block, with orientation either forward or reversed along the integer path. Two source segments cannot image into the same block: a guard in one is adjacent to every vertex in the other, while vertices within one target block have degree at most two there.
+
+We repeatedly use that every sufficiently long consecutive run of an irrational rotation meets any fixed nonempty open arc, uniformly in its starting phase. The initial orbit of the rotation is dense; a sufficiently long finite initial segment is an arbitrarily fine net, and rotating this net gives a net with the same mesh. This applies to the signal phases of arbitrarily long consecutive source *and* image segments, independently of the orientation of the embedding.
+
+A source guard cannot map to a signal with phase \(a<1\). Choose another sufficiently long image segment, which by the net property contains a target signal of phase \(b<1-a\). The source guard is adjacent to all vertices of that segment's preimage, but its putative image is not adjacent to the chosen target signal. Hence guards map to guards. Since every segment alternates and its image is consecutive, signals map to signals as well.
+
+Now let \(x<x'\) be any two source signal phases, possibly in the same source block. Choose a signal in a sufficiently long third segment, outside both blocks under comparison, with phase \(z\) satisfying \(1-x'<z<1-x\). The corresponding vertex is adjacent to \(x'\) and not to \(x\). Its image is in a block distinct from both comparison images, so the sum rule implies \(f(x)<f(x')\), where \(f\) sends each source signal phase to its image phase. Both the domain and image phase sets are dense in \((0,1)\) by the net property. This order-preserving bijection between dense subsets extends uniquely to an increasing homeomorphism \([0,1]\to[0,1]\) fixing the endpoints, hence to an orientation-preserving circle homeomorphism fixing \(0\).
+
+One of the two segment orientations occurs along a sequence of source segments of unbounded lengths. Write its sign as \(\epsilon\in\{+1,-1\}\). For each pair of successive signals on any of these segments, in forward source order we have \(f(R_\alpha(x))=R_{\epsilon\alpha}(f(x))\) on the circle, where \(R_\theta\) is rotation by \(\theta\). The starting phases of these pairs are dense: in each long run drop only the last signal, then apply the same net property. Continuity extends this identity to the entire circle. Because \(f(0)=0\), it gives \(f(\{k\alpha\})=\{\epsilon k\alpha\}\). The negative sign reverses the order of the distinct two nonzero phases \(\{\alpha\}\) and \(\{2\alpha\}\) in \((0,1)\), impossible. With the positive sign, a dense orbit is fixed, so \(f\) is the identity. Each segment contains a signal; no signal of its phase exists in any different block. This proves the claimed rigidity.
+
+## 3. No path-minimal induced subgraph
+
+Let \(K\) be any induced subgraph of \(G\) containing finite induced paths of unbounded lengths. By §1 and finiteness of every block, recursively choose longer and longer consecutive path segments of size at least ten in distinct blocks of \(K\). Their induced union is a graph \(H\) as in §2. Delete one entire segment to obtain \(J\subseteq H\), still with unbounded induced paths. By §2 there is no induced embedding \(H\to J\) (nor into \(G\) with that block removed). If \(K\) were path-minimal, \(K\) would embed into this \(J\), and composition with the inclusion \(H\subseteq K\) would contradict the obstruction. Therefore no such \(K\) is path-minimal.

@@ -4,7 +4,7 @@ Signed-off proof. The only analytic route presented below is the one checked in 
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/p3a.md)
 
-> **Lean 4 (🟡):** The [general constructive direction](../../formalization/KiwiLean/P3aConstructive.lean) produces an infinite positive set for every indexed list of powers whose exponents contain zero and tile a finite cyclic group. The [prescribed-constant construction](../../formalization/KiwiLean/P3aConstants.lean) realizes the valuation conditions simultaneously. The analytic necessity direction and the least-onset classification remain open in Lean.
+> **Lean 4 (✅):** The [full P3a replay](../../formalization/p3a-existence/README.md) checks both directions of the positive-weight existence classification, the common-base finite digit kernel, and the ranked constants and onset supplement.
 
 ## Setup and notation (added in the verification campaign)
 
@@ -21,6 +21,8 @@ so tuples are **ordered** and entries may repeat. "Eventually a positive constan
 *Restated theorem.* For $`d\ge2`$: an infinite $`A\subseteq\mathbb Z_{>0}`$ with $`R_A`$ eventually equal to a positive constant exists **iff** there are an integer $`b\ge2`$ and a set $`B\subseteq\mathbb Z_{\ge0}`$ of $`d`$ distinct exponents with $`\{k_1,\ldots,k_d\}=\{b^\beta:\beta\in B\}`$ (so the weights are pairwise distinct and $`1`$ is one of them) such that $`B`$ tiles $`\mathbb Z/N`$ for some $`N\ge1`$. The admissible eventual constants for such a list are determined in the [constants supplement](weighted-representations-constants.md). Examples: $`(1,2,32)`$ is admissible ($`\{0,1,5\}`$ tiles $`\mathbb Z/3`$), while $`(1,1,2)`$, $`(1,2,3)`$, $`(1,2,6)`$ and $`(1,2,8)`$ are not.
 
 Symbols used below: $`F(z)=\sum_{a\in A-\min A}z^a`$; $`P`$ the numerator of the representation series; $`U`$ the nontorsion part, $`H=F/U`$; $`e(n)`$, $`e_R(n)`$ Euler exponents; $`S`$ the finite set of relevant primes, $`m=|S|`$; $`\mathbf x=(x_p)_{p\in S}`$; $`D(\mathbf x)=\sum_i\mathbf x^{v(k_i)}`$, $`d=D(\mathbf 1)`$; $`E,E_R`$ the valuation generating series; $`s_n`$ the order of $`P`$ (equivalently of $`R`$) at a primitive $`n`$-th root of unity, $`n>1`$, and $`s_1=-1`$; $`f(n)`$ the radial orders of Section 1. Further expansions of the most compressed steps are collected in the section *Reviewer's expansions* at the end.
+
+The full positive-weight existence classification below is [kernel-checked in Lean](../../formalization/p3a-existence/README.md), including the singleton case. The same replay covers the constants and onset supplement.
 
 ## Theorem
 

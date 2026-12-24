@@ -1,0 +1,10 @@
+import KiwiLean.S0002.SchafferActualTheorems
+#print axioms KiwiLean.S0002.PhysicalFourier.schaffer_actual_counterexample
+#print axioms KiwiLean.S0002.PhysicalFourier.schaffer_actual_noneuclidean_equality
+#print axioms KiwiLean.S0002.PhysicalFourier.schaffer_full_ranked_scope
+#print axioms KiwiLean.S0002.PhysicalFourier.unrestricted_second_variation_ge_pi_over_six
+#print axioms KiwiLean.S0002.Arclength.actual_girth_infimum
+#print axioms KiwiLean.S0002.PhysicalFourier.NegativeTrial.negative_actual_endpoint
+#print axioms KiwiLean.S0002.PhysicalFourier.uniform_near_round
+#print axioms KiwiLean.S0002.FamilyHessian.blend_energy_uniform_strong
+#print axioms KiwiLean.S0002.PhysicalFourier.interpolant_radial_analyticOnNhd

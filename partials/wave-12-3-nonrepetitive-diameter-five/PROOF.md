@@ -1,8 +1,9 @@
 > **ID:** `Wave 12.3` · **Category:** Partial Theorem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2017
 > **Target / Source:** [Original or related source](https://sites.google.com/site/sophiespirkl/open-problems/2017-open-problems-for-the-barbados-graph-theory-workshop)
-> **Verification Status:** ⬜ Pure proof · Lean 4 not started
+> **Verification Status:** ⚙️ Pure proof; sanity check bundled · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-12-3.md)
 
 ---
 
@@ -86,7 +87,23 @@ and establish the polynomial identity.
 formula, with exponential-in-branch-count set partition enumeration
 as written. It is not asserted to be polynomial time in arbitrary
 trees, or even in the size of all diameter-five trees. The replay
-independently checks the formula by enumerating full vertex colorings
+[`checks/check_diameter5_polynomial.py`](checks/check_diameter5_polynomial.py)
+(added in the verification campaign; the original replay was not bundled)
+checks the formula against brute force over colour-class partitions
 and all even-vertex paths. Targeted searches did not locate the
 formula; prior work on the minimum number of colors is a different
 problem.
+
+## Statement and scope (verification campaign)
+
+Source: V. Sivaraman, in *Open problems for the 2017 Barbados graph theory workshop* ([problem list](https://web.math.princeton.edu/~pds/barbados17/openproblems2017.html)), the nonrepetitive colouring problem, item (d): "Compute the nonrepetitive chromatic polynomial of trees. This should imply the known fact that every tree can be nonrepetitively 4-colored." Here $`P_T(z)`$ is the number of colourings $`V(T)\to\{1,\dots,z\}`$ such that no path with an even number of vertices has its first half coloured like its second half. The formula above computes $`P_T(z)`$ for **every tree of diameter at most five** (unbounded order and degrees); trees of diameter at least six, and the "imply 4-colourability" part of item (d), are not addressed. Nothing about roots is proved in this file.
+
+## Prior work and what is new
+
+No earlier computation of the nonrepetitive chromatic polynomial of any family of trees was found (verification campaign, December 2026): the survey D. R. Wood, *Nonrepetitive graph colouring*, Electron. J. Combin. DS24 (2021), arXiv [2009.02001](https://arxiv.org/abs/2009.02001), treats counting only through Rosenfeld's counting method for existence bounds. The colouring analysis (proper colouring plus the 4- and 6-vertex paths through the centre edge, inclusion–exclusion on leaf colours) is elementary. What this writeup adds: the closed partition formula for diameter at most five.
+
+## Reproducibility
+
+- **Role:** SANITY-ONLY (the proof above is complete without it).
+- **Command:** `python3 checks/check_diameter5_polynomial.py [MAXN]` (needs `networkx`, `sympy`).
+- **Expected output:** `all 75 trees of diameter <= 5 and order <= 9 : formula == brute-force polynomial` (about 5 s); with `MAXN=10`, 133 trees (about 40 s).

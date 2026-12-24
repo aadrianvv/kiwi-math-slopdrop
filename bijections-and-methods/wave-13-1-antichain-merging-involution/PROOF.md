@@ -4,12 +4,21 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Scope & Prior-Work Credit:** Antichain count/theorem is prior (arXiv:1206.3922); retained contribution is the requested bijective/involution method.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED (theorem unchanged; credit and statement made precise) — [report](../../review/reports/wave-13-1.md)
 
 ---
 
 # An involutive proof of the two-antichain proper-merging formula
 
 **Published method request.** On [his open-problems page](https://hmuehle.github.io/en/main_en.html) Henri Mühle asks for a bijective proof for A215582 in place of the generating-function argument in [§4, Theorem 4.1 of his 2012 preprint (2014 publication)](https://arxiv.org/abs/1206.3922). His page is undated. The numerical count and the connected-component interpretation are prior. The new proof candidate pairs the signed objects for exactly the published sum and identifies the uncanceled objects bijectively with the mergings. This is a sign-reversing involution, not a purported bijection to a signed set treated as unsigned. A direct positive model is also given below.
+
+**Statement (verification campaign).** Mühle ([arXiv:1206.3922](https://arxiv.org/abs/1206.3922), Discrete Math. 327 (2014) 118–129, §2.2) calls a pair $`(R,S)`$ with $`R\subseteq P\times Q`$, $`S\subseteq Q\times P`$ a merging of posets $`P,Q`$ if the relation they generate together with the two orders is a quasi-order restricting to the given orders, and proper if $`R\cap S^{-1}=\emptyset`$; for posets these are exactly the partial orders on $`P\sqcup Q`$ inducing the given orders. Theorem 4.1 there states that the number of proper mergings of an $`m`$-antichain and an $`n`$-antichain is
+
+```math
+A^{\bullet}_{m,n}=\sum_{i+j+k=m}{m\choose i,j,k}(-1)^k\left(2^i+2^j-1\right)^n ,
+```
+
+proved with a bivariate exponential generating function $`G(x,y)=\exp(2B_c(x,y)-x-y)`$ (component flipping; the generating function is credited there to C. Krattenthaler). Mühle's open-problems page asks for a bijective proof of the case $`m=n`$ (OEIS A215582); the paper's introduction says no bijection to a known object was found. This file gives, for all $`m,n\ge0`$, a sign-reversing involution on a signed set whose signed count is the right-hand side and whose fixed points are in explicit bijection with the proper mergings. This is a combinatorial proof of the alternating sum in the usual involution sense; it does not identify the mergings with a previously studied family of objects, which is one possible reading of "bijective" on the source page.
 
 Let A and B be disjoint labeled antichains of sizes m,n. A proper merging is a poset on their union inducing their original orders. A strict chain of length three is impossible because its first and last vertices would be in the same part; hence every nonisolated vertex has exclusively incoming or exclusively outgoing arcs. Conversely, any collection of directed cross-edges with this property extends uniquely to a proper merging by adding the reflexive pairs.
 
@@ -46,7 +55,7 @@ a(n)=2\cdot2^{n^2}-1+
 2 n^2\,2^{(n-1)^2}+O(n^3 2^{n^2-3n}).
 ```
 
-This companion refinement is a self-posed asymptotic, not a second published solve. No matching first-correction formula identified in the initial check; priority unverified.
+This companion refinement is a self-posed asymptotic, not a second published solve. No matching first-correction formula identified in the initial check; priority unverified. (Verification campaign: both displayed expansions were compared with the exact values of the formula for $`n\le40`$; the normalised remainders stay bounded, e.g. the remainder over $`n^3 2^{n^2-3n}`$ tends to $`8`$.)
 
 ### All fixed exponential orders
 
@@ -77,3 +86,9 @@ least $`n^2/(2(R+2))`$, against at most $`2^{2n}`$ supports.
 In particular $`g_{11}=1`$ and $`g_{12}=g_{21}=1`$; the next
 explicit contribution after the singleton term is
 $`4n\binom n2\,2^{(n-1)(n-2)}`$.
+
+## Prior work and what is new (verification campaign)
+
+The enumeration (Theorem 4.1), the description of a proper merging of two antichains through the connected components of its Hasse diagram, and the generating-function proof are in H. Mühle, *Counting proper mergings of chains and antichains*, [arXiv:1206.3922](https://arxiv.org/abs/1206.3922) (2012), Discrete Math. 327 (2014) 118–129; the generating function is credited there to C. Krattenthaler. The limit $`a(n)/2^{n^2}\to2`$ is V. Kotesovec's (OEIS [A215582](https://oeis.org/A215582), 2012). What this writeup adds: a sign-reversing involution (inclusion–exclusion on unused "source" vertices) proving the alternating sum combinatorially for all $`m,n`$, with the positive sources/sinks/isolates model as fixed points, and a self-posed asymptotic expansion of $`a(n)`$ to every fixed exponential order. A December 2026 search (arXiv, citing works of 1206.3922, OEIS, MathOverflow/MSE, Zenodo) found no earlier combinatorial proof of the formula and no earlier expansion beyond Kotesovec's limit; this is a negative search result.
+
+**Reproducibility.** The proof needs no computation and none is bundled. In the verification campaign a scratch script enumerated all signed objects for $`m,n\le3`$, checked that the map is a sign-reversing involution whose fixed points map injectively onto the proper mergings, and compared the count with brute-force enumeration of mergings and with the formula (all agree; the values for $`m=n`$ are $`1,3,35,1275`$).

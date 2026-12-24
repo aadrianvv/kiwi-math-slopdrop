@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Kiwi source: 0ee2c633484554e3e12ec3b0d008241f59294159
+Manuscript blob: 83b57907a2ada879de128042e863fe505cbbe3c5
+b572557f9835c747b10683b89d5a7105a6e60f7c4662161e848628d340dd3de1  KiwiLean/R412/RationalRows.lean
+Direct check using pinned mathlib and dependency oleans present on LEAN_PATH.
+lean -j1 -DwarningAsError=true --error=hasSorry -o KiwiLean/R412/RationalRows.olean KiwiLean/R412/RationalRows.lean
+'KiwiLean.R412.Adaptive.RawMatrix.covers' depends on axioms: [propext, Quot.sound]
+'KiwiLean.R412.Adaptive.RawMatrix.no_repetition' depends on axioms: [propext, Quot.sound]
+'KiwiLean.R412.Adaptive.RawMatrix.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KiwiLean.R412.Adaptive.RawMatrix.Represents.compile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0

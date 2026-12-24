@@ -4,6 +4,7 @@
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
 
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-42-3.md)
 ---
 
 # Balanced upper-set recursion still has superpolynomially many distinct inputs
@@ -20,4 +21,12 @@ Take the first filter (slots 0 and 1), then take the intersection child of that 
 
 Taking the second filter instead (slots 2 and 3), and again its intersection child, has exactly the same behavior except that component $`t`$ is absent: the chosen main vertices cannot reach it, and there are no relations from any other bit component to it. This yields the stage-$`(t+1)`$ state for $`S`$. Both calls use exact equal halves and encounter more than one minimum. Induction reaches all $`2^k`$ final states, distinguished by which labeled bit-component quartets survive. Caching cannot erase the need to visit these distinct states.
 
-**Checks and prior art.** The short replay independently computes the full recursion from the transitively closed order on small instances, including every extra intersection not used by the argument. All comparisons use a single linear extension. The old source example gives exponentially many calls before memoization, not exponentially many distinct inputs; the question identifies this exact distinction. The exact-ID and mathematical-scope internal search returned zero earlier matches. Searches of primary material, the known formal proof record, and public proof/agent repositories located the optimal-strategy theorem but no matching fixed-rule lower bound. Priority is not certified.
+**Checks and prior art.** The short replay independently computes the full recursion from the transitively closed order on small instances, including every extra intersection not used by the argument.
+
+> **Verification campaign note:** the replay described in this paragraph is not bundled with this entry. The proof does not depend on it. The reviewer's independent scratch replay (k = 1,…,5, n = 12,…,84) found all 2^k final states and 26, 66, 146, 302, 602 distinct inputs in total; see the review report. All comparisons use a single linear extension. The old source example gives exponentially many calls before memoization, not exponentially many distinct inputs; the question identifies this exact distinction. The exact-ID and mathematical-scope internal search returned zero earlier matches. Searches of primary material, the known formal proof record, and public proof/agent repositories located the optimal-strategy theorem but no matching fixed-rule lower bound. Priority is not certified.
+
+## Prior work and what is new
+
+- **Source.** J. Renders, [MO 326141](https://mathoverflow.net/questions/326141) (13 Mar 2019), asks how many distinct upper sets the recursion $`X\mapsto(\uparrow I,\uparrow J,\uparrow I\cap\uparrow J)`$ (with $`I,J`$ the two halves of the list of minimal elements) visits, for the best choice of splits and, as a fallback, for the posted balanced scheme. The question already gives an example with $`\Theta(3^n)`$ calls before memoization. The pseudocode does not specify the order of the list of minima; the theorem above fixes it by a linear extension (equivalently, by the labels of the elements). The MO thread has no answers (checked Dec 2026).
+- **Best-split clause.** Settled positively by a Lean-checked proof at Left to Solve ([problem page](https://lefttosolve.com/p/mo-326141), [PR 42549](https://github.com/lefttosolve2/open-math-agents/pull/42549), 28 Nov 2026): $`(n+1)^2`$ sets suffice, using principal upper sets and tails of a linear extension. That is a different (adaptive) splitting rule and does not bear on the fixed balanced scheme.
+- **What this note adds.** A lower bound of $`2^k`$ distinct inputs on $`2(k+1)(k+2)`$ elements, i.e. $`2^{\Omega(\sqrt n)}`$, for the fixed balanced scheme. No earlier treatment of the fixed scheme was found. Whether the fixed scheme can be forced to visit $`2^{\Omega(n)}`$ sets remains open.

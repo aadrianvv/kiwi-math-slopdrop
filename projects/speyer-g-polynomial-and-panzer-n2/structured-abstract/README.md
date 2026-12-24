@@ -1,5 +1,7 @@
 # Two exact tools for abstract interface constructions
 
+> **Verification campaign (2026-12):** VERIFIED (reviewed with the exact tools, group P2i) — [report](../../../review/reports/p2i.md)
+
 Neither result below assumes that a collection of local cap modules has the advertised $`g`$-polynomial. The tools do not assert absolute or marked positivity of whole interface families by themselves.
 
 1. [Disjoint-cap transfer](disjoint-cap-transfer.md): an exact indicator identity and valuation transfer, also on marked faces with valid marks, for the abstract pure and distinct-plane constructions. This is a geometric reduction to separate caps, not a proof of their local formulas.

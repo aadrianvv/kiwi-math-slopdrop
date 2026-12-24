@@ -1,0 +1,31 @@
+# Large families have at most two Witt completions
+
+Same-package companion to [Rowlinson's threshold](PROOF.md). A completion is a Witt design on the fixed labelled ground set extending the family, not an isomorphism class.
+
+**Marked case.** Every admissible family of at least \(126\) septads on \(23\) points has one or two \(S(4,7,23)\) completions. It has two exactly when some pair of unmarked points belongs either both or neither to every family member. The pair is then unique and its transposition interchanges the completions. The sharp unique-completion threshold is \(142\).
+
+**Unmarked case.** For octads on \(24\) points with pairwise intersection in \(\{0,2,4\}\), the sharp existence threshold for \(S(5,8,24)\) is \(376\). Above that threshold the same one-or-two/transposition criterion holds (now any pair is eligible), and the unique-completion threshold is \(408\). The maximum two-design overlap for the large Witt design belongs to Hasan's earlier intersection spectrum; we do not claim that numerical overlap as new.
+
+## 1. The unmarked existence count
+
+The Type II extension and regular conflict components of the main proof apply now to all octads, with no fixed bit. The only isolated choices within each tetrad component are empty or full, by the local degree rules. Thus \(d_4^6\) gives \(15\) isolated octads, \(d_8^3,e_8^3\) give \(3\), \(d_{16}e_8\) gives \(1\), and all other nonempty tetrad systems give none. With \(a_8=759-4a_4\), the largest independent-set upper bound among non-Golay spaces is \((735+15)/2=375\) in \(d_4^6\); all others have \(a_8\le711\) and at most \(3\) isolates. In the tetrad-free case all \(759\) octads meet in at most four points, and \(759\binom85=\binom{24}5\), so they constitute \(S(5,8,24)\). Conversely a Steiner \(S(5,8,24)\) has intersection counts \(n_0=30,n_1=0,n_2=448,n_3=0,n_4=280\) around each block by the five incidence equations for levels \(0,\ldots,4\); its octads therefore extend to a Type II space which must be tetrad-free.
+
+For \(d_4^6\), there are \(45=(735-15)/16\) octad-bearing nonzero quotient cosets, each of support four and inducing a \(4\)-cube by flips of the four active tetrads. Take eight of one parity per cube and all fifteen isolated octads. As in the marked proof, choose \(a,b,a+b\) in the two-dimensional quotient on any fixed four groups, take lifts whose sum uses an odd number of tetrads by choosing one flip, then select those parity classes. The isolates span the even-tetrad subspace, so the resulting \(375\) octads span a tetrad and cannot extend to Witt.
+
+## 2. Bound on all possible completions of a large family
+
+Work inside one extended Golay space \(C\) giving a completion, and form \(U\) as the span of the prescribed octads and the all-ones vector. Pairings with \(U\) define the annihilator
+\[
+  W=\{x+C:x\text{ is even and }x\cdot u=0\text{ for all }u\in U\}.
+\]
+It has dimension \(12-\dim U\), by the perfect pairing of the even space modulo \(C\) with \(C/\langle\mathbf1\rangle\).
+
+Every nonzero even coset mod \(C\) has a representative of weight \(2\) or \(4\). Puncture any coordinate: the Golay space then has \(4096\) vectors, minimum distance \(7\), and disjoint radius-three balls with \(1+23+253+1771=2048\) vectors each, covering the whole punctured space. Lift back and use the even parity. Weight-two representatives are unique, and cannot coincide modulo \(C\) with a weight-four representative, by minimum distance eight.
+
+A weight-four coset cannot be in \(W\) for the asserted large sizes. In a Witt design the numbers of octads through a fixed \(i\)-set for \(i=1,\ldots,5\) are \(253,77,21,5,1\). Above a fixed tetrad the numbers for intersection sizes \(0,1,2,3,4\) are \(130,320,240,64,5\), giving \(375\) even intersections in all. If the mark is outside the tetrad, the corresponding through-mark counts are \(52,112,72,16,1\), giving \(125\) even intersections. If the mark lies inside, count intersections with the other three points; these are \(80,120,48,5\), so odd intersection with those three (and hence even with the whole tetrad) again gives \(125\). These numbers follow by counting subsets of the designated points of each size within the octads, using the five incidence numbers above.
+
+Thus all nonzero cosets of \(W\) are represented by pairs. Two distinct pairs must meet or their sum would be of weight four, and two intersecting pairs give the third pair of their triangle. Therefore if \(\dim W\ge2\), the words of \(U\) must have three designated bits all equal. Only \(231\) octads satisfy this in the unmarked case (by counting all-present and all-absent); at most \(85\) do in the marked case, or \(21\) if the mark lies in the triple. Hence \(\dim W\le1\).
+
+If \(W=0\), \(U=C\) and the completion is unique. Otherwise \(U\) is the common hyperplane of the two extensions \(C\) and its coordinate transposition on the unique pair representing the nonzero coset: the swap fixes exactly the words whose bits coincide on that pair and changes \(C\), since a codeword with differing bits changes by a weight-two vector. These are the only two doubly even self-dual extensions of the hyperplane, since its orthogonal quotient is a nonsingular split quadratic plane over \(\mathbb F_2\) with exactly two singular lines. Both extensions are Golay. In the marked case the pair cannot contain the mark because then at most \(77\) marked octads have equal bits. For two unmarked coordinates, \(253-2\cdot77+2\cdot21=141\) marked octads have equal bits. Without a mark the corresponding count is \(759-2\cdot253+2\cdot77=407\). Taking these full sets of common blocks gives the sharp witnesses, and the criterion applies to every intermediate size in the stated ranges.
+
+**Priority.** The marked embedding question is the authentic 1999 Rowlinson problem. The large-design companion extends its method. Z. Hasan, [Intersection of the Steiner systems of \(M_{24}\)](https://doi.org/10.1016/0012-365X(89)90183-0), *Discrete Math.* **78** (1989), 267–289, and [Behavior of Steiner systems of \(M_{24}\)](https://doi.org/10.1016/0012-365X(90)90383-S), study intersection spectra of already completed \(S(5,8,24)\) designs. We distinguish that prior from the existence threshold for arbitrary admissible families and the marked one-or-two completion law. No separate tally for this companion.

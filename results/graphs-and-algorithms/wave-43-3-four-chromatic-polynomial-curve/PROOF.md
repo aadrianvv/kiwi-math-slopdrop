@@ -2,14 +2,15 @@
 > **Field:** Graphs, algorithms and games · **Source Year:** 2026
 > **Target / Source:** [MathOverflow 511419](https://mathoverflow.net/q/511419)
 > **Verification Status:** 🖥️ Computer-assisted proof; computation bundled ([`checks/replay-polynomial-curve-fast.cpp`](checks/replay-polynomial-curve-fast.cpp), [`checks/replay-polynomial-curve-rational.py`](checks/replay-polynomial-curve-rational.py)) · Lean 4 not started
-> **Scope & Prior-Work Credit:** May 2026 MO 511419 thread already posts spindle polynomial and compact reduction; retained scope is the exact chromatic upper certificate.
+> **Scope & Prior-Work Credit:** Answers the four-colour clause of MO 511419 (the five-colour clause is open). The polynomial (Peter Taylor, comment of 4 June 2026) and the reduction to a bounded interval (Paul Cusson, comment and answer of 20 and 23 May 2026) are in the MO thread; the 3-degeneracy certificate giving the upper bound 4 is the new part.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-43-3.md)
 
 ---
 
 # A polynomial whose unit-distance graph has chromatic number four
 
-**Exact scope.** [MathOverflow 511419](https://mathoverflow.net/questions/511419/are-there-real-polynomials-p-q-with-chi-gamma-p-4-chi-gamma-q-5) explicitly asks for polynomial graph examples of chromatic numbers four and five. This answers **the four-color existence clause**. The five-color existence clause remains open in this draft.
+**Exact scope.** [MathOverflow 511419](https://mathoverflow.net/questions/511419/are-there-real-polynomials-p-q-with-chi-gamma-p-4-chi-gamma-q-5) (18 May 2026) asks: for a real polynomial $`p`$ let $`\Gamma_p=\{(x,p(x)):x\in\mathbb R\}`$ with two points adjacent when their Euclidean distance is exactly 1 (the induced subgraph of the unit-distance graph of the plane); "Are there real polynomials $`p,q`$ with $`\chi(\Gamma_p)=4,\chi(\Gamma_q)=5`$?" This answers **the four-color existence clause**. The five-color existence clause remains open in this draft.
 
 **Theorem.** For
 
@@ -61,7 +62,29 @@ Thus no finite subgraph has minimum degree four, giving finite 4-colorability by
 
 ## Novelty and accounting
 
+### Prior work and what is new
+
+- **In the MO thread.** Peter Taylor's comment (4 June 2026) gives $`p_{\mathrm{Moser}}(x)=\frac4{\sqrt{11}}(72x^4-72x^2+19)x^2`$, the Lagrange interpolation of an embedded Moser spindle, so $`\chi(\Gamma_p)\ge4`$, and remarks that an upper bound "is not necessarily straightforward". Paul Cusson's comment (20 May 2026) and answer (23 May 2026) show that every vertex outside a compact set has degree 2 and that $`\chi(\Gamma_p)`$ equals the chromatic number of the part over a compact interval $`[a,b]`$; the tail argument above is an explicit instance of this reduction with $`[a,b]\subseteq[-1,1]`$. The lower bound and the Moser spindle (Moser and Moser, 1961) are not new.
+- **What this writeup adds.** The upper bound: every finite subgraph of $`\Gamma_p`$ is 3-degenerate, certified by an exact rational interval computation, hence $`\chi(\Gamma_p)=4`$ (with de Bruijn–Erdős), and the remark that the upper bound persists for nearby polynomials of degree at most six. No earlier or parallel record of this upper bound was found (searches listed in the review report).
+
 The linked question, comments, and answer already contained the explicit lower-bound polynomial and an observation about simplifying tails; neither contained the 4-colorability proof. Searches by title, exact identifier, Moser polynomial and certificate keywords, including indexed public proof repositories, surfaced related Hadwiger–Nelson work (e.g. Fischer's coloring of the Moser number field, not a coloring of this real curve), not the matching all-real upper bound. No claim is made about priority outside the sources checked.
+
+## Reproducibility
+
+The upper bound is **THEOREM-CRITICAL** computation: the peeling of the 1024 cells of $`[-1,1]`$ is the proof. The lower bound (seven points on the curve, eleven unit edges) is a hand computation.
+
+- Exact verifier (the certificate): `python3 checks/replay-polynomial-curve-rational.py` (Python 3, standard library only, `fractions.Fraction`; about 2–4 s). Expected output, ending with exit status 0:
+  ```
+  1024 -> 824
+  824 -> 796
+  796 -> 584
+  584 -> 358
+  358 -> 170
+  170 -> 90
+  90 -> 0
+  ```
+  Every interval operation is exact rational arithmetic; the script asserts that each round removes at least one cell and stops when no cell is active.
+- Ancillary floating-point replay with outward rounding: `g++ -O2 -std=c++17 -o fast checks/replay-polynomial-curve-fast.cpp && ./fast 1024` reproduces the same sequence; `./fast` with no argument uses 2048 cells and prints `2048 -> 1642 -> 1584 -> 1162 -> 698 -> 322 -> 164 -> 0` (one round per line), exit 0, under 0.1 s.
 
 ## Stability of the upper bound
 

@@ -1,0 +1,32 @@
+# Branching-walk max-recursion fixed points are nonendogenous below the maximal displacement
+
+**Theorem.** Let \((A_i)_{1\le i\le N}\) be any random finite or countable list of real shifts, and suppose \(\mathbb P(\sup_i A_i>0)>0\). Consider any proper real-valued solution of
+\[
+                  X\ \stackrel{\rm d}{=}\ \sup_{1\le i\le N}(A_i+X_i),  \tag{1}
+\]
+where the \(X_i\) are independent copies of \(X\) independent of the full shift list. In its invariant recursive tree process, let \(\mathcal F_k\) be the innovation information through depth \(k-1\), and \(\mathcal F_\infty\) the information of all innovations. For any \(\delta>0\) with
+\[
+                        p=\mathbb P\{\exists i:A_i\ge\delta\}>0
+\]
+the root conditional law, given any \(\mathcal F_k\) or given \(\mathcal F_\infty\), assigns at most \(1/(1+p)\) mass to every closed interval of length \(\delta/2\). Its essential right endpoint is \(+\infty\) almost surely. In particular the root is not measurable with respect to the innovations: the process is not endogenous.
+
+**Original scope.** This answers [Aldous–Bandyopadhyay Open Problem 49, *Ann. Appl. Probab.* 15 (2005), p. 1084](https://www.stat.berkeley.edu/~aldous/Papers/me107.pdf#page=38), already present in [the January 2004 preprint, PDF p. 38](https://arxiv.org/pdf/math/0401388v1#page=38). Their equation (54) has \(A_i=\xi_i-\gamma\), where \(\gamma\) is the finite branching-random-walk speed in their supercritical setting. Their Lemma 47 gives \(\gamma<\operatorname{ess\,sup}\xi_1\) under their stated conditions (including the case of an infinite upper endpoint), so the theorem applies to **every** finite solution under those conditions. No existence of a finite solution or convergence of centered generation maxima is assumed or asserted. Their Proposition 48 already gives nonendogeny for an exact exponential right-tail asymptotic or for an actual centered-maximum limit under the stated extra assumptions. Their Lemma 27 and §5.4 use conditional anti-concentration in the former case. The new point is that the fixed-point identity itself supplies a uniform tail ratio, with no tail regularity. The [prior multiplicative tail-ratio argument](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3354ebe13de0c252aa5e91e571d1fe92b492ba41/research/major-open-problems-2026-12-16/probability/aldous-bandyopadhyay-finite-mean-moment-boundary.md#1-a-tail-ratio-rules-out-endogenous-nonminimal-solutions) treats expanding edges in the discounted-tree setting using a vanishing maximal path weight; independent thinning removes that restriction for this max-additive recursion. Related prior [Alsmeyer–Biggins–Meiners, *The functional equation of the smoothing transform*, Corollary 2.4 and Theorem 8.3](https://arxiv.org/pdf/0906.3133#page=14) identifies the conditional laws and gives nonendogeny in its overlapping min-type class under (A1)–(A5), after changing variables \(Y=e^{-X}\), \(T_i=e^{A_i}\). Those conditions include characteristic-exponent and smoothing-transform hypotheses not used here; their result on additive endogeny addresses the different Open Problem 18. Targeted searches did not locate the full Proposition 48 extension under Lemma 47 alone.
+
+## Proof
+
+Write \(q(t)=\mathbb P(X>t)\). On the event defining \(p\), select the *first index* with \(A_i\ge\delta\). This choice uses only the shift list, so its independent \(X_i\) copy still has law \(X\) conditional on the shift list. By (1),
+\[
+                             q(t+\delta)\ge p\,q(t),\qquad t\in\mathbb R. \tag{2}
+\]
+The hypothesis \(\mathbb P(\sup_i A_i>0)>0\) ensures there is such a \(\delta\), even if the supremum is not attained.
+
+The same ratio holds for a supremum \(M=\sup_i (s_i+X_i)\) with any deterministic real shifts \(s_i\) and independent copies \(X_i\). In fact, for the two cutoffs \(t,t+\delta\), the corresponding individual exceedance probabilities satisfy \(b_i\ge p a_i\), by (2). For finitely many indices, independently retaining each independent Bernoulli event with probability \(p\) gives independent events of probabilities \(p a_i\); conditional on at least one original success, the chance of at least one retained success is at least \(p\). Independent Bernoulli events of probabilities \(b_i\) dominate those retained events by coupling each coordinate. Thus
+\(\mathbb P(M>t+\delta)\ge p\,\mathbb P(M>t)\). For countably many indices this follows by increasing finite truncations, since a strict exceedance of a supremum is the union of individual strict exceedances. A closed interval \([a,a+\delta/2]\) is contained in \(\{M>a-\delta/2\}\) and is disjoint from \(\{M>a+\delta/2\}\), so
+\[
+         \mathbb P(M\in[a,a+\delta/2])\le\frac{1}{1+p}.                \tag{3}
+\]
+There are no atom or endpoint restrictions in this argument.
+
+In the invariant recursive tree process the marks at generation \(k\) are independent copies of \(X\), independent of the innovations at all smaller depths. The active members of that generation are selected by those earlier innovations only. Expanding (1) down the tree writes the root as the supremum of the generation-\(k\) marks plus the corresponding path sums of shifts. This equality holds almost surely in the recursive tree realization, and expansion works for countable lists because suprema associate over the countable descendants. Given \(\mathcal F_k\) the path sums and the set of active indices are deterministic, so (2) is inherited uniformly by the conditional right tail. A proper solution rules out an empty offspring list of positive probability, with the convention that the empty supremum is \(-\infty\).
+
+Conditional expectations of each strict exceedance converge almost surely as \(k\to\infty\), by martingale convergence. Taking countably many rational levels simultaneously (including their translates by \(\delta\)), then using right continuity of the conditional tail, proves that (2) holds for the full-innovation conditional law at every threshold almost surely. Equation (3) follows for both kinds of conditional laws. Because a proper probability law has positive right tail at some finite level, iteration of (2) forces it to have unbounded right support. In particular the full-innovation conditional law is not a point mass. Alternatively, if \(X,X'\) are conditionally independent root copies given the same complete innovations, then (3) gives \(\mathbb P(|X-X'|>\delta/4\mid\mathcal F_\infty)\ge p/(1+p)\) almost surely. This proves the claimed nonendogeny.

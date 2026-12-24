@@ -3,12 +3,20 @@
 > **Target / Source:** [Self-posed research target](https://mathoverflow.net/q/177985)
 > **Verification Status:** ⬜ Pure proof · Lean 4 not started
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and not yet Lean-verified.
+> **Scope & Prior-Work Credit:** Exact maximizers for every target residue at all primes $`p\ge10^6`$, with exponentially small relative error. The sharp exponent $`2G/(\pi\log 2)\approx0.841267`$ is not new: it equals Shparlinski's 2007 upper exponent $`1-\rho\approx0.8413`$ exactly, and the matching lower bound is the Riemann sum of Zaimi's 2014 MathOverflow witness.
+> **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-45-4.md)
 
 ---
 
 # The exact extremizers of prime-field subset parity bias
 
 **Scope.** [MathOverflow 177985 (2014)](https://mathoverflow.net/questions/177985/) asked for a base-2 exponent $`1/2+o(1)`$ when the marked set has about half the field. The question reports Shparlinski's upper exponent $`0.8413`$, and Zaimi's response has the right Fourier product and central-set witness. The thread's displayed weaker lower estimate by itself does not exceed $`1/2`$, but taking the logarithmic Riemann sum in that same witness does. The new candidate in this note is the **exact maximizer classification for every fixed target residue** at all sufficiently large primes, with exponentially small error for the extremal value. Count this as one exact follow-up, not a second credit for the prior Fourier method or an assertion about arbitrary source subsets.
+
+**Statement.** For a prime $`p`$, $`b\in\mathbb F_p`$ and $`T\subseteq\mathbb F_p`$, the source's bias is
+
+```math
+\mathrm{Bias}_b(T)=\Bigl|\#\{D\subseteq\mathbb F_p:\textstyle\sum_{x\in D}x=b,\ |D\cap T|\ \text{even}\}-\#\{D\subseteq\mathbb F_p:\textstyle\sum_{x\in D}x=b,\ |D\cap T|\ \text{odd}\}\Bigr|.
+```
 
 For odd primes $`p`$, write $`I_p=\{t\in\mathbb F_p:p/4<t<3p/4\}`$ using representatives from 0 to $`p-1`$, and put $`P_p=\prod_{t\in I_p}|\tan(\pi t/p)|`$. For each $`b\in\mathbb F_p`$, maximize bias over nonempty marked $`T\subseteq\mathbb F_p`$. For every prime $`p\ge10^6`$, the maximizing sets are:
 * if $`b=0`$, precisely all multiplicative dilates of $`I_p`$;
@@ -63,13 +71,19 @@ p^{-1}\log P_p\longrightarrow
 
 The only singularity is logarithmic and the grid avoids it by at least $`1/(2p)`$; summing the decreasing logarithmic envelope in a radius $`\delta`$ contributes $`O(\delta\log(1/\delta)+(\log p)/p)`$ after normalization. The final integral is the usual Catalan integral by substituting $`t\mapsto\pi/2-t`$, then substituting $`y=\tan t`$ on $`[0,\pi/4]`$ and expanding $`1/(1+y^2)`$.
 
-## Novelty boundary
+## Prior work and what is new
 
-Checked the question/answer/visible comments, exact question ID and wording, and indexed searches for the Fourier/tangent-extremizer, Catalan exponent and public Lean/agent results. The Fourier reduction and base witness are prior; the Riemann-sum exponent is implicit in that witness and is not claimed alone. The asserted contribution is controlling all other frequencies uniformly and classifying exact optimizers for each residue. No direct match located in the sources checked; this is not a priority certification.
+- **Fourier reduction and witness.** G. Zaimi's answer to [MathOverflow 177985](https://mathoverflow.net/q/177985) (August 2014) gives the formula $`\frac2p\sum_r\zeta^{-rb}R(rT)`$, the observation that $`0\in T`$ forces bias $`0`$, and the witness $`T=I_p`$ at $`b=0`$ with $`\mathrm{Bias}\ge 2^{cp}`$.
+- **Sharp exponent.** The upper exponent $`0.8413`$ quoted in the question comes from I. E. Shparlinski, *Bounds on the Fourier coefficients of the weighted sum function*, Inform. Process. Lett. 103 (2007) 83–87, [doi:10.1016/j.ipl.2007.02.011](https://doi.org/10.1016/j.ipl.2007.02.011). The bound there is on the Fourier coefficients of the Savický–Žák weighted sum function: $`\max|\hat g|\le2^{(-\rho+o(1))p}`$ with $`\rho=\frac{4}{\pi\log2}L(\pi/4)`$, $`L(x)=-\int_0^x\log\cos\theta\,d\theta`$ (as quoted in J. Li and C. Luo, Inform. Process. Lett. 116 (2016) 331–336, [arXiv:1412.6268](https://arxiv.org/abs/1412.6268), §5). Since $`L(\pi/4)=\frac\pi4\log2-\frac G2`$, we get $`1-\rho=2G/(\pi\log2)`$ exactly. So the exponent above is Shparlinski's exponent, and the Riemann sum of Zaimi's witness shows that it is sharp. Neither source states this explicitly, but it is a two-line consequence of them, and this note does not claim it as new. Li–Luo's Conjecture 5.3 (max Fourier coefficient $`2^{(-\rho+o(1))m}`$ for their simplified function) is about $`\hat g`$, not the bias, and is not addressed here.
+- **What is new here:** uniform control of every frequency other than the dominant pair, which gives the exact set of maximizers for each residue $`b`$ (all dilates of $`I_p`$ at $`b=0`$; the single dilate with $`rb\equiv(p\pm1)/2`$ otherwise) and the maximum up to a factor $`1+O(e^{-\eta p})`$, with the explicit threshold $`p\ge10^6`$.
+
+Searches (December 2026): the question, answer and comments; arXiv, zbMATH and the Zenodo API for the weighted sum function, subset-sum parity bias in prime fields and the question number. No other work giving the maximizers was found. This is a negative search result, not a priority claim.
 
 ## Replays
 
 Exhaustive enumeration up to prime 19 records genuine small-prime exceptions, so the theorem is intentionally eventual. For primes 23, 31, 43 and 61, every nondilate within three edits of the central set (54,751 nonempty candidates before excluding any dilates) loses strictly at every residue to a suitable dilate in exact integer subset-sum dynamic programming. Dilation covers the corresponding neighborhoods around every dilate. Additional exact checks on the predicted central-set value and its strongest nonzero residue run through prime 1009. These are checks of the proof, not a claim that the eventual theorem starts at 23.
+
+*Verification campaign note.* The proof uses no computation (role: none); the threshold $`p\ge10^6`$ is analytic. The replays described in this section are not bundled with the entry. As an independent sanity check, the review computed $`\mathrm{Bias}_b(T)`$ for **every** $`T\subseteq\{1,\dots,p-1\}`$ and every $`b`$ at $`p\in\{3,5,7,11,13,17,19,23\}`$ (floating-point Fourier formula with relative tolerance $`10^{-9}`$; biases are integers, and the $`b=0`$ values $`116,312,2400,6884,58420`$ for $`T=I_p`$ agree with an exact subset-sum DP). The stated classification holds exactly for $`p=11,13,17,19,23`$ and fails only for $`p=3,5,7`$.
 
 ## A conservative explicit threshold
 
