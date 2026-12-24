@@ -8,7 +8,7 @@ open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.I
 open scoped ENNReal
 def independentPinMass (a b : ℝ) : ℝ := ((gaussianReal 0 (1/2)).real (Icc a b))^2
 theorem independentPinMass_pos {a b : ℝ} (h : a < b) : 0 < independentPinMass a b := by
-  letI : (gaussianReal 0 (1/2)).IsOpenPosMeasure :=
+  let : (gaussianReal 0 (1/2)).IsOpenPosMeasure :=
     (gaussianReal_absolutelyContinuous' 0 (by norm_num : (1/2 : ℝ≥0) ≠ 0)).isOpenPosMeasure
   have p := isOpen_Ioo.measure_pos (gaussianReal 0 (1/2)) (nonempty_Ioo.mpr h)
   exact pow_pos (ENNReal.toReal_pos (p.trans_le (measure_mono Ioo_subset_Icc_self)).ne' (measure_ne_top _ _)) _

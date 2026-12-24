@@ -22,7 +22,7 @@ theorem mirror_orthogonal (s t T : ℝ) :
   rw [A,B,Real.inner_apply]
   by_cases z : x∈Ioc 1 (exp T)
   · have nz : f x∉Ioc 1 (exp T) := fun y => by dsimp [f] at y; linarith [y.1,z.1]
-    simp [physicalFun,Function.comp_def,z,nz]
+    simp [physicalFun,z,nz]
   · simp [physicalFun,z]
 
 def sumWeight (T t : ℝ) : Driving := (sqrt 2)⁻¹ • (physicalLoad T t + whiteMirror (physicalLoad T t))
@@ -37,7 +37,8 @@ theorem diff_gram (s t T : ℝ) : ⟪diffWeight T s,diffWeight T t⟫=⟪physica
   nlinarith only [E]
 theorem sum_diff_orthogonal (s t T : ℝ) : ⟪sumWeight T s,diffWeight T t⟫=0 := by
   simp only [sumWeight,diffWeight,real_inner_smul_left,real_inner_smul_right,inner_add_left,inner_sub_right,
-    mirror_orthogonal,ortho',whiteMirror.inner_map_map,sub_zero,zero_sub,add_neg_cancel,mul_zero]
+    mirror_orthogonal,ortho',whiteMirror.inner_map_map]
+  ring
 variable {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}
     {J : Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)} {J' : Driving →ₗᵢ[ℝ] (Lp ℝ 2 Q)}
 theorem actual_noise_pair (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P) (T : ℝ) :
@@ -53,7 +54,9 @@ theorem physical_difference_eval (J : Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (T s 
   filter_upwards [Lp.coeFn_smul ((sqrt 2)⁻¹) (A-B),Lp.coeFn_sub A B] with w h₁ h₂
   change ((sqrt 2)⁻¹ • (A-B)) w=_
   rw [h₁];change (sqrt 2)⁻¹*(A-B) w=_
-  rw [h₂];ring
+  rw [h₂]
+  change (sqrt 2)⁻¹*(A w-B w)=(A w-B w)/sqrt 2
+  ring
 theorem physical_difference_joint [IsProbabilityMeasure P]
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (law' : ∀ u, HasLaw ⇑(J' u) (gaussianReal 0 (‖u‖₊^2)) Q)

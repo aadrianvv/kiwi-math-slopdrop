@@ -21,6 +21,7 @@ private theorem lpin_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   rw [H]
   change 1/2 * (A-B) w = _
   rw [K]
+  change 1/2 * (A w - B w) = (A w - B w)/2
   ring
 private theorem rpin_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     (J : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)) (t : ℝ) :
@@ -33,6 +34,7 @@ private theorem rpin_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   rw [H]
   change 1/2 * (A+B) w = _
   rw [K]
+  change 1/2 * (A w + B w) = (A w + B w)/2
   ring
 
 private def boxTests (a b : ℝ) : Set ((ℚ ⊕ Bool) → ℝ) :=
@@ -43,7 +45,7 @@ private theorem measurable_boxTests (a b : ℝ) : MeasurableSet (boxTests a b) :
   · simp only [ofPred_forall];exact MeasurableSet.iInter fun e => (measurable_pi_apply _) measurableSet_Icc
 
 theorem equal_rectangle {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+    {P : Measure Ω} {P' : Measure Ω'}
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)} {J' : KiwiLean.P4a.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P')}
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (law' : ∀ u, HasLaw ⇑(J' u) (gaussianReal 0 (‖u‖₊^2)) P')
@@ -57,6 +59,7 @@ theorem equal_rectangle {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω
     have l : Measurable leftRead := by unfold leftRead;fun_prop
     have r : Measurable rightRead := by unfold rightRead;fun_prop
     exact ((l.comp (state_meas J' hidden 0)) measurableSet_Icc).inter ((r.comp (state_meas J' hidden T)) measurableSet_Icc)
+  change P.real (freeGrid J T ∩ whiteBox J T a b) = (P'.restrict (window Z readout (grid T) 0)).real _
   rw [measureReal_restrict_apply hm]
   apply congrArg ENNReal.toReal
   have H := (white_causal_joint_law law law' hT).measure_mem_eq (s:=boxTests a b) (measurable_boxTests a b)
