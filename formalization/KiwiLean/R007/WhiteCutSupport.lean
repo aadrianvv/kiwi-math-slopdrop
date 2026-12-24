@@ -21,8 +21,8 @@ theorem disjoint_sheet_inner {S T : Set ℝ} {u v : Driving}
   filter_upwards [hu,hv] with x h k
   rw [Real.inner_apply]
   by_cases a : x∈S
-  · rw [k (fun z => Set.disjoint_left.mp st a z),zero_mul]
-  · rw [h a,mul_zero]
+  · rw [k (fun z => Set.disjoint_left.mp st a z),mul_zero]
+  · rw [h a,zero_mul]
 
 theorem supported_residual {S : Set ℝ} {u p : Driving} (hu : sheetSupported S u)
     (hp : sheetSupported S p) : sheetSupported S (fluxResidual u p) := by
@@ -50,13 +50,13 @@ theorem past_residual_middle {c t : ℝ} (h : c≤t) {u : Driving} (hu : sheetSu
     ⟪fluxResidual u (pastFlux c),load t⟫=0 := by
   rw [full_cut_position c t,inner_add_right,residual_past_transmission _ h,zero_add]
   exact disjoint_sheet_inner (supported_residual hu (restricted_support _ measurableSet_Iic c))
-    (restricted_support _ measurableSet_Ioi t) (Set.disjoint_left.mpr fun _ x y => y.not_ge x)
+    (restricted_support _ measurableSet_Ioi t) (Set.Iic_disjoint_Ioi le_rfl)
 
 theorem future_residual_middle {c t : ℝ} (h : t≤c) {u : Driving} (hu : sheetSupported (Ioi c) u) :
     ⟪fluxResidual u (endNoise c),load t⟫=0 := by
   rw [full_cut_position c t,inner_add_right,residual_future_transmission _ h,add_zero]
   exact disjoint_sheet_inner (supported_residual hu (restricted_support _ measurableSet_Ioi c))
-    (restricted_support _ measurableSet_Iic t) (Set.disjoint_left.mpr fun _ x y => x.not_ge y)
+    (restricted_support _ measurableSet_Iic t) (Set.Iic_disjoint_Ioi le_rfl).symm
 #print axioms past_residual_middle
 #print axioms future_residual_middle
 end KiwiLean.R007.Gaussian

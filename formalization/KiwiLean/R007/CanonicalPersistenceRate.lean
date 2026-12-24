@@ -17,7 +17,7 @@ theorem log_rate_of_positive_prefactor {F:ℝ→ℝ} {a c:ℝ} (hc:0<c)
   have L:Tendsto (fun t:ℝ=>a-log (exp (a*t)*F t)/t) atTop (𝓝 a):=by
     simpa only [sub_zero] using tendsto_const_nhds.sub E
   refine L.congr' ?_
-  filter_upwards [eventually_gt_atTop (0:ℝ),H.eventually (gt_mem_nhds hc)] with t ht hF
+  filter_upwards [eventually_gt_atTop (0:ℝ),H.eventually (lt_mem_nhds hc)] with t ht hF
   have hn:F t≠0:=right_ne_zero_of_mul (ne_of_gt hF)
   rw [log_mul (exp_ne_zero _) hn,log_exp]
   field_simp [ht.ne'] <;> ring

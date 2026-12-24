@@ -40,7 +40,9 @@ private theorem cusp_integral {u v : ℝ} (huv : u≤v) :
 
 private theorem cusp_primitive_step (z : ℝ) :
     cuspPrimitive z/2+cuspVelocity z=if 0<z then 2*cusp 0 else 0 := by
-  by_cases h : 0<z <;> (simp [cuspPrimitive,cuspVelocity,h];ring)
+  by_cases h : 0<z
+  · simp only [cuspPrimitive,cuspVelocity,ite_eq_left h];ring
+  · simp only [cuspPrimitive,cuspVelocity,ite_eq_right h];ring
 
 /-- The white-noise load of `(a,b]` equals an integral of the true two-sided
 position loads and the increment of their twice-velocity loads, pointwise. -/
