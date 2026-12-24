@@ -38,6 +38,12 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 
 [ProfileFromCriticalArms](../../KiwiLean/R404/ProfileFromCriticalArms.lean) and [ShapeFromCriticalArms](../../KiwiLean/R404/ShapeFromCriticalArms.lean) prove the scalar profile and the shape companion from the same five inputs. These are the disk four-arm normalization, the one-arm prefactor with power error, the critical paper limits, a centered gate lower bound at one threshold and the printed GPS law. The [pinned topology provider](../../optional/r404-schoenflies/README.md) supplies the interior charts. The replay verifies its hashes before using it. [ProfileFromFourWords](../../KiwiLean/R404/ProfileFromFourWords.lean) gives an alternative with four-word hypotheses. [GateSimpleArms](../../KiwiLean/R404/GateSimpleArms.lean) proves critical separation for opposite colors across the boundary band.
 
+### From interpolation and geometry to estimates
+
+* **7.** [GateAllArms](../../KiwiLean/R404/GateAllArms.lean) proves simultaneous critical separation for all four arms in a boundary band. [GateTransport](../../KiwiLean/R404/GateTransport.lean) and [GateRouting](../../KiwiLean/R404/GateRouting.lean) extend the arms along specified chains of balls.
+* **34.** [RationalChains](../../KiwiLean/P26a/RationalChains.lean) transfers cochain exactness from mod two to characteristic zero. [StarExact](../../KiwiLean/P26a/StarExact.lean) proves the homogeneous cochain step for the stars of faces.
+* **41.** [NearInterpolation](../../KiwiLean/R411/NearInterpolation.lean) proves the first bound of (9) together with both options in (10), assuming the local expansion and monotonicity of the weighted remainders. [CentralTheorem](../../KiwiLean/R411/CentralTheorem.lean) proves (11) from the node equation and pointwise interpolation. [StationaryComparison](../../KiwiLean/R411/StationaryComparison.lean) excludes a stationary competitor under these hypotheses for k ≥ 38 and n−k ≥ 26 when n ≥ 256 or both orders are at least 50. The endpoint test is chosen before the nodes and competitor.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
