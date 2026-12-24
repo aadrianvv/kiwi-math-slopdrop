@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.EndCapDeletionAudit",
+  "scope": "Separate strict audit of finite cap replacement on the real Gaussian sheet; standard axioms only.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/EndCapDeletionAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndCapDeletion": "1a21d4f83dee482b5a13627179f3a47b4188b8081abec161bbb915ca92e8cf1f"
+  },
+  "source_sha256": "b7f7a1a5978b5f037d11fcc85d1df4832c0da25ca9969055b29236d7fef41c94",
+  "object_sha256": "018bd31dc25d084c43f72cb927cccf0a002d6456641ebf9139afe4cd8992c89c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.EndCapDeletionAudit\tb7f7a1a5978b5f037d11fcc85d1df4832c0da25ca9969055b29236d7fef41c94\t018bd31dc25d084c43f72cb927cccf0a002d6456641ebf9139afe4cd8992c89c\t2.837",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_end_cap_deletion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

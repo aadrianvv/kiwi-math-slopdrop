@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.FinitePositionTent",
+  "scope": "Every triple strictly inside the finite white-noise window recovers exactly the same raw signed tent load as its stationary counterpart.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FinitePositionTent.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.LocalNoiseTent": "83048315d921a091a0a2b81d59bd900e06317842efc78ef3c3318d5783b46f93",
+    "KiwiLean.R007.WhiteLoads": "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787"
+  },
+  "source_sha256": "b22b5cc34f1b0aeb9293fd0505755ef254d917be5c75267944a168aae90c4a47",
+  "object_sha256": "820b0be79f6fca5a7434779bb133d0bba1b1d35a81cb9dd7d4931122f95b7b9c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FinitePositionTent\tb22b5cc34f1b0aeb9293fd0505755ef254d917be5c75267944a168aae90c4a47\t820b0be79f6fca5a7434779bb133d0bba1b1d35a81cb9dd7d4931122f95b7b9c\t4.523",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_cell_load",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_noise_cell_readout",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
