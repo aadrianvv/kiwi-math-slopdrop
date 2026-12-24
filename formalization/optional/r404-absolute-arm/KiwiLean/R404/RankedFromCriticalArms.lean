@@ -4,14 +4,15 @@ import KiwiLean.R404.FiveArea
 import KiwiLean.R404.StaticAnchor
 import KiwiLean.R404.VariableArmWindow
 import KiwiLean.R404.Dec24R398AbsoluteDisk
+import KiwiLean.R404.PivotalDiskOrder
+import KiwiLean.R404.SnapshotTests
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
-Both conclusions use the same one-time laws and two-sided critical
-disk four-arm bounds. The gate comparison follows from first-failure and block estimates.
-Rank 16 supplies the one-arm prefactor and power saving on the same site
-space. Either a single negative snapshot on integer meshes or the
-printed path law supplies the required one-time laws.
+The two-sided critical four-arm bound follows from the marked
+pivotal comparison. Rank 16 supplies the one-arm prefactor and
+power saving on the same site space. A single weak limit at a
+negative tilt on integer meshes suffices for both conclusions.
 -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Shape
@@ -80,6 +81,46 @@ theorem ranked_from_bounded_snapshot {c U a : ℝ} {q : ℕ → GPSMarks.Bias} {
   have source : StaticAnchor := ⟨q,v,a,ap,base,raw,stable.zoom ap base raw⟩
   exact source.spatial
 
+/-- The two-sided estimate uses the same charts as the proved one-arm result. -/
+theorem proved_disk_four_arms :
+    ∃ c U : ℝ, 0 < c ∧ 0 < U ∧ ∀ᶠ R : ℝ in atTop,
+      c ≤ Clock.weight (Clock.diskExit R) * R^(5/4:ℝ) ∧
+      Clock.weight (Clock.diskExit R) * R^(5/4:ℝ) ≤ U := by
+  have charts := KiwiLean.R398.Arm.Transform.Stop.Peel.domainCharts
+  obtain ⟨c,cp,lo⟩ := PivotalAngle.disk_lower charts
+  obtain ⟨U,up,hi⟩ := PivotalAngle.disk_upper charts
+  exact ⟨c,U,cp,up,lo.and hi⟩
+
+/-- A convergent sequence at a strictly negative tilt on integer meshes
+suffices without any additional arm estimates. -/
+theorem ranked_from_snapshot {a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
+    (ap : 0 < a) (base : Tendsto (natBiasLaw q) atTop (𝓝 v))
+    (raw : Tendsto (fun n : ℕ => ((q n:ℝ)-1/2)*((n+1:ℕ):ℝ)^(3/4:ℝ)) atTop (𝓝 (-a))) :
+    JointConclusion := by
+  obtain ⟨c,U,hc,_,bounds⟩ := proved_disk_four_arms
+  exact ranked_from_bounded_snapshot hc bounds ap base raw
+
+/-- In particular, one can take the explicit bias with tilt −1. -/
+theorem ranked_from_one_limit {v : Law}
+    (base : Tendsto (nearState (-1)) atTop (𝓝 v)) : JointConclusion := by
+  let q := fun n => nearCriticalProbability (-1) (meshRadius n)
+  have eq : natBiasLaw q = nearState (-1) := by
+    funext n
+    simp [q,natBiasLaw,nearState,meshRadius]
+  rw [← eq] at base
+  apply ranked_from_snapshot zero_lt_one base
+  simpa only [q,meshRadius,Nat.cast_add,Nat.cast_one] using fixed_raw (-1) mesh_pos mesh_big
+
+/-- The remaining comparisons can be stated using only individual
+probabilities of finite intersections of lattice crossing events. -/
+theorem ranked_from_finite_tests
+    (tests : ∀ S : Finset Snapshot.Index, ∀ t u : ℚ, 0 < t → t < u → u < 1 →
+      limsup (Snapshot.probability (-1) S t) atTop ≤
+        liminf (Snapshot.probability (-1) S u) atTop) :
+    JointConclusion := by
+  obtain ⟨_,lim⟩ := (Snapshot.snapshot_iff (-1)).mpr tests
+  exact ranked_from_one_limit lim
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -102,6 +143,10 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
   ranked_from_spatial_laws hc sharp
     (path.signed_from_circle_clock canonical_boundary_circles hc (canonical_annular_sharp sharp))
 
+#print axioms proved_disk_four_arms
+#print axioms ranked_from_snapshot
+#print axioms ranked_from_one_limit
+#print axioms ranked_from_finite_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

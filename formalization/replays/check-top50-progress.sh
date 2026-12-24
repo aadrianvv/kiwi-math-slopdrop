@@ -62,6 +62,10 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{PivotalPin,PivotalWindow,PivotalCollision,PivotalScales,PivotalSeed,PivotalComparisonWindow})
       modules+=(KiwiLean.R404.{PivotalSquare,PivotalSquareHex,PivotalBoundary,PivotalDuality,PivotalOpposition})
       modules+=(KiwiLean.R404.{PivotalRegular,PivotalPassage,PivotalCorePrice,PivotalDiskLower})
+      modules+=(KiwiLean.R404.{PivotalGapArm,PivotalGapPrice,PivotalGapBound,PivotalBootstrap})
+      modules+=(KiwiLean.R404.{PivotalSelect,PivotalNet,PivotalBox,PivotalRimWalk,PivotalInterlace,PivotalOrder})
+      modules+=(KiwiLean.R404.{PivotalRanks,PivotalSentinels,PivotalLines,PivotalLanded,PivotalDiskStep,PivotalDiskOrder})
+      modules+=(KiwiLean.R404.{SnapshotJumps,SnapshotPadding,SnapshotTests})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -194,6 +198,8 @@ for result in "$@"; do
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})
       modules+=(KiwiLean.S0005.{Determination,Radial,CompactDecoder,PlaneLaw,Occupation})
+      modules+=(KiwiLean.S0005.{ModeMoments,ModeNorms,ModeBounds,ModeDecay,ModeL2,ModeRecovery})
+      modules+=(KiwiLean.S0005.{Scaling,ModeMeasurable,PlanarMoments,RawMoments,HeatStein,HeatGradient,HeatLaplacian,HeatGrowth})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

@@ -257,6 +257,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **25.** [PlaneLaw](../../KiwiLean/S0005/PlaneLaw.lean) gives one Borel decoder on the union of all compactly supported planar laws. [Occupation](../../KiwiLean/S0005/Occupation.lean) recovers the planar occupation measure when the even radial moments and integer angular frequencies are recoverable. [PairAverage](../../KiwiLean/S0005/PairAverage.lean) gives a sufficient criterion for the latter step. The Brownian calculation is still required.
 * **41.** [ScoreWitness](../../KiwiLean/R411/ScoreWitness.lean) proves the tabulated derivative lower bounds for every remaining pair using integer-checked rational enclosures for the two endpoint tests.
 
+### Critical four-arm bounds and Brownian moment recovery
+
+* **7.** [Disk order](../../KiwiLean/R404/PivotalDiskOrder.lean) gives two-sided bounds for the critical disk four-arm weight. The [optional ranked module](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) supplies the domain charts and proves the bounds unconditionally. What remains is weak convergence of the single sequence of laws at tilt −1. [SnapshotTests](../../KiwiLean/R404/SnapshotTests.lean) proves that this is equivalent to countably many comparisons for finite intersections of padded crossings.
+* **25.** [ModeRecovery](../../KiwiLean/S0005/ModeRecovery.lean) derives all even radial levels from the angular modes under the joint moment identities. [RawMoments](../../KiwiLean/S0005/RawMoments.lean) proves integrability for the Brownian law. [HeatLaplacian](../../KiwiLean/S0005/HeatLaplacian.lean) computes the second derivatives needed in the Gaussian transition formula.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
