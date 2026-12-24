@@ -55,6 +55,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{VariableArmSum,VariableArmUnion,VariableArmMismatch,VariableArmNet,VariableArmGuard,VariableArmStability,VariableArmWindow})
       modules+=(KiwiLean.R404.{PivotalGenerator,PivotalTurn,PivotalBarrier,ClockPowerOrder})
       modules+=(KiwiLean.R404.{PivotalLogChord,PivotalLogMove,PivotalExpMove,PivotalMean,PivotalOneBlock})
+      modules+=(KiwiLean.R404.{PivotalScan,PivotalCardy,PivotalComparison,PivotalReveal,PivotalTile,PivotalBuild})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -161,6 +162,8 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{ForwardCuts,ForwardSplit,ForwardTests,ForwardTree})
       modules+=(KiwiLean.P25b.{FiveRows,LocalMaps,SeparateRows,Placement})
       modules+=(KiwiLean.P25b.{Extensions,SplitContext,ForwardPool})
+      modules+=(KiwiLean.P25b.{Avoidance,Operations,TightCut,TightCarrier,RawTree,Holes,Omissions})
+      modules+=(KiwiLean.P25b.{RankRecords,RankUnits,RankOperation,RankTree,RankPaths,RankImage,UniformSplit})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

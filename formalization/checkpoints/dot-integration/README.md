@@ -204,6 +204,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** The [joint theorem](../../optional/r404-absolute-arm/README.md) now accepts eventual positive upper and lower bounds on the normalized critical four-arm probability, together with convergence of a single sequence of laws at negative scaled tilt. [PivotalOneBlock](../../KiwiLean/R404/PivotalOneBlock.lean) proves two inequalities for the expected corrected angular weights under the Cardy moment and separation estimates. Neither of the two remaining inputs to the joint theorem is claimed here.
 * **48.** [SplitContext](../../KiwiLean/P25b/SplitContext.lean) gives a single assignment of all side leaves under the idempotent context hypotheses. [ForwardPool](../../KiwiLean/P25b/ForwardPool.lean) proves that a fixed finite set of edge and hop values and a bounded number of levels suffice to bound all displayed path products, even in an infinite monoid.
 
+### Synchronized exploration and uniform normalization
+
+* **7.** [PivotalScan](../../KiwiLean/R404/PivotalScan.lean) gives the martingale for the center pivotal event. [PivotalBuild](../../KiwiLean/R404/PivotalBuild.lean) constructs the synchronized scan subject to chart and approximation estimates. [PivotalComparison](../../KiwiLean/R404/PivotalComparison.lean) iterates the bounds over smaller domains. The geometric inputs and comparison with disks remain open.
+* **48.** [RawTree](../../KiwiLean/P25b/RawTree.lean) derives a decomposition with bounded guards from monadic NIP and oligomorphy. [Omissions](../../KiwiLean/P25b/Omissions.lean) controls families of omitted cells. [UniformSplit](../../KiwiLean/P25b/UniformSplit.lean) now supplies a **single** bound on the levels across all trees satisfying the two finite-orbit properties. The [normalization proof](../../KiwiLean/P25b/RankPaths.lean) tracks one record per rank, resetting higher records on each rank drop. Applying these results still requires proving the orbit properties for the guarded operations, performing surgery and decoding the tree embedding.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
