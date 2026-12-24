@@ -23,3 +23,13 @@ For truncated noise, the independent exterior coefficients at 0 and T are simply
 
 
 No additional all-time identification of the velocity law is required by this reduction: the already established joint law of all central positions with P_l and F_r includes X(l),X(r), hence also F_l=X(l)−P_l and P_r=X(r)−F_r. The grid contains both endpoints (take 0 and any rational greater than its duration). The formula with state coordinates follows by a deterministic change of variables.
+
+## Local marginal control needs only two ordinary Gaussian coordinates
+
+In the conditional local density estimate one can also avoid a supremum of a Brownian primitive. Fix a noise block I=(a,b] of length at most two inside [0,T], moving with T if desired. Define U_a,U_b by integrating k(·−a) and k(·−b) over I against its raw white sheet. To the left of I, the **entire** contribution of that sheet at t≤a is exp(-(a-t)/2)U_a. To the right it is exp(-(t-b)/2)U_b. Thus deletion of the tests *inside* I leaves a problem in only two Gaussian numbers. Both have variance at most one half, uniformly.
+
+Take any baseline nonnegative wall, in particular the nonconstant soft wall of the manuscript. Resample I independently, and call the replacement good if both replacement coordinates have absolute value at most 2. A union bound and Chebyshev give probability at least 3/4, with no assumption that the pair is independent. For a fixed old sheet, all outside tests that passed still pass under the good replacement if their walls are raised by (2+|U_a|+|U_b|)exp(-dist(t,I)/2). Dropping the at-most-two unit blocks covering I increases baseline survival by a fixed factor: Gaussian positive association gives P(outside)P(local)≤P(all), and the uniform negative-unit mass gives a positive lower bound for P(local). The polynomial middle-wall price applies to the remaining arbitrary countable tests, with the displayed perturbation bounded by e(2+|U_a|+|U_b|) exp(-|t-a|/2). Fubini over the independent replacement now gives the local marginal domination
+```
+d Law(W_I | acceptance) / d Law(W_I) <= C (1+|U_a|+|U_b|)^C .
+```
+Here the comparison holds almost everywhere under the unconditioned local sheet law; it is uniform in the window, location and baseline wall subject to the stated uniform unit estimate. In particular conditional L^p is controlled by unconditional L^(2p) by Cauchy-Schwarz, with all moments supplied by just two scalar normals. No assumption on the within-block primitive of the exceptional sheet is necessary. For several independent channels one sums the finitely many exported absolute coordinates. This improvement is specific to the exponential cusp tails.

@@ -42,7 +42,6 @@ theorem physical_continuous_reference {Ω : Type} [MeasurableSpace Ω] {P : Meas
     exact eval_cov law _ _
   have K (s t : ℝ) : Var[fun w => X s w-X t w;P] ≤ |s-t|^(2*(1:ℝ)) := by
     rw [variance_fun_sub (Lp.memLp _) (Lp.memLp _),var,var]
-    change _-2*cov[⇑(J (v s)),⇑(J (v t));P]+_ ≤ _
     rw [eval_cov law,mul_one,Real.rpow_two]
     simp only [v,diff_gram,physical_log_gram]
     rw [real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq]

@@ -23,13 +23,11 @@ theorem left_projection_pos {l r : ℝ} (h : l<r) :
   apply pin_read_pos leftRead (by unfold leftRead;fun_prop) h
   refine ⟨![-1,-1-(l+r)],by norm_num,?_⟩
   simp [leftRead]
-  ring
 theorem right_projection_pos {l r : ℝ} (h : l<r) :
     0 < ((noise (Fin 2)).restrict (({z : State | z 0 < 0}))) (rightRead ⁻¹' Icc l r) := by
   apply pin_read_pos rightRead (by unfold rightRead;fun_prop) h
   refine ⟨![-1,1+(l+r)],by norm_num,?_⟩
   simp [rightRead]
-  ring
 
 #print axioms left_projection_pos
 #print axioms right_projection_pos
