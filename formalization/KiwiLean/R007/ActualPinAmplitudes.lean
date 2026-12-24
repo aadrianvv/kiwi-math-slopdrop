@@ -35,7 +35,7 @@ theorem actual_pin_amplitudes {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   obtain ⟨conc,cont⟩ := pin_amplitude_continuous pos pl
   refine ⟨θ,C,hθ,pos,mon,conc,cont,?_⟩
   intro D d hd
-  exact moving_pin_limit cont (Eventually.of_forall (fun t => fun _ _ hab =>
+  exact moving_pin_limit (F:=fun t x => a t*pinMass P J t x) cont (Eventually.of_forall (fun t => fun _ _ hab =>
     mul_le_mul_of_nonneg_left (pinMass_mono J t hab) (exp_pos (θ*t)).le)) h hd
 #print axioms actual_pin_amplitudes
 end KiwiLean.R007.Gaussian
