@@ -35,13 +35,13 @@ theorem BoundaryCircle.inner {D:Set Site}{R C:ℝ}(B:BoundaryCircle D R C){x:Sit
   have path:=disk_walk (r:=r) (by exact norm_nonneg _) (x:=x) (le_rfl:euclideanRadius x≤r)
   obtain ⟨y,coast,route⟩:=firstCoast (D:=D) B.origin path (Or.inl outside)
   have size:euclideanRadius y≤r:=route.target_mem.1
-  exact small.not_ge (B.coast_bound coast).1.trans size
+  exact small.not_ge ((B.coast_bound coast).1.trans size)
 
 theorem BoundaryCircle.outer {D:Set Site}{R C:ℝ}(B:BoundaryCircle D R C){x:Site}
     (inside:x∈D):euclideanRadius x≤R+(C+1) := by
   classical
   let F:=B.sites_finite.toFinset
-  have mem (y:Site) : y∈F↔y∈D:=Set.Finite.mem_toFinset _
+  have mem (y:Site) : y∈F↔y∈D:=by simp [F]
   obtain ⟨s,inS,big⟩:=Finset.exists_max_image F euclideanRadius ⟨x,(mem _).mpr inside⟩
   obtain ⟨t,e,gt⟩:=outward s
   have ne:t∉D:=fun h=>gt.not_ge (big t ((mem t).mpr h))

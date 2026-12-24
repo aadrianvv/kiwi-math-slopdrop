@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24MultipointNormalizedBias
 import KiwiLean.R404.Dec24OpenStripWindow
 import KiwiLean.R404.Dec23StripCircuitCore
 /-! Multipoint open circuit supplier with a single lower bound for an

@@ -11,6 +11,7 @@ variable [MetrizableSpace Bound]
 local instance mixEndMetric : MetricSpace Bound := TopologicalSpace.metrizableSpaceMetric Bound
 local instance mixEndSecond : SecondCountableTopology State := (quad_state_compact_metric (X:=GPSPlane.Plane)).2.2
 variable {T:Type*} [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
+omit [MetrizableSpace Bound] in
 theorem mixed_labels_exact (R:ℝ)(rp:0<R)(p q:Bias) :
     ProbabilityMeasure.map (⟨shortcutUniformProduct,inferInstance⟩ : ProbabilityMeasure (Site → ℝ))
       (fun z=>(boundaryFullEncode R rp (shortcutThresholdConfig p z), encode R rp (shortcutThresholdConfig q z))) =
@@ -58,7 +59,8 @@ theorem mixed_ordinary_all_meshes {a:ℕ→ℝ}{d:ℝ} (P:BoundaryIntegerPathPri
   have eq:(cs n).val*R n=integerRadius (R n):=div_mul_cancel₀ _ (rp n).ne'
   have same {a b:ℝ}(e:a=b)(ha:0<a)(hb:0<b):
        (p (R n)).map (mixedEncode a ha)=(p (R n)).map (mixedEncode b hb):=by cases e;rfl
-  exact same eq.symm _ _
+  change (p (R n)).map (mixedEncode (integerRadius (R n)) (integerRadius_pos _)) = _
+  exact same eq.symm (integerRadius_pos _) (mul_pos (cs n).2 (rp n))
 #print axioms mixed_labels_exact
 #print axioms mixed_ordinary_all_meshes
 end KiwiLean.R404.Triangular.DiskThreshold

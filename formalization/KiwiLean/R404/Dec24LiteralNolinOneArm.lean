@@ -12,14 +12,14 @@ def oneMarker (n:ℕ) : Set Config := {ω| ∃ a b v:Site, adjacent 0 a ∧ adja
   latticeDist 0 v=n ∧ Walk (openSites ω∩axialInterior 0 0 n) a b}
 private theorem site_zero_of_level {a:Site}(h:latticeDist 0 a=0) : a=0 := by
   rcases a with ⟨i,j⟩
-  have E:max i.natAbs j.natAbs=0:=by simpa only [latticeDist,sub_zero] using h
+  have E:max i.natAbs j.natAbs=0:=by simpa only [latticeDist,sub_zero,siteRadius] using h
   have i0:i.natAbs=0:=Nat.eq_zero_of_le_zero ((le_max_left _ _).trans E.le)
   have j0:j.natAbs=0:=Nat.eq_zero_of_le_zero ((le_max_right _ _).trans E.le)
   exact Prod.ext (Int.natAbs_eq_zero.mp i0) (Int.natAbs_eq_zero.mp j0)
 theorem colored_in_marker {n:ℕ}(hn:1<n) : fullPlaneArm 0 n ⊆ oneMarker n := by
   rintro ω ⟨x,far,w⟩
   obtain ⟨P⟩:=clip_axial (c:=0) (r:=0) (t:=n) (by omega) w (by simp [latticeDist,siteRadius]) far
-  exact ⟨P.first,P.last,P.leave,site_zero_of_level P.entryLevel ▸ P.entryStep,P.exitStep,P.exitLevel,P.traverse⟩
+  exact ⟨P.first,P.last,P.leave,(by simpa only [site_zero_of_level P.entryLevel] using P.entryStep),P.exitStep,P.exitLevel,P.traverse⟩
 theorem marker_with_root {n:ℕ} :
     {ω:Config|ω 0=true} ∩ oneMarker (n+1) ⊆ fullPlaneArm 0 n := by
   rintro ω ⟨o,a,b,v,e,f,lev,w⟩
@@ -34,14 +34,20 @@ theorem marker_reads (n:ℕ):ReadsColors (boxAround 0 n) (oneMarker n) := by
       exact ⟨(he (show x∈boxAround 0 n from inX.2.le)).symm.trans h,inX⟩
     · rintro ⟨h,inX⟩
       exact ⟨(he (show x∈boxAround 0 n from inX.2.le)).trans h,inX⟩
-  simp only [oneMarker,mem_setOf_eq,eq]
+  simp only [oneMarker,mem_ofPred_eq,eq]
 theorem marker_increasing (n:ℕ):IncreasingColors (oneMarker n) := by
   rintro ω ν ⟨a,b,v,e,f,lev,w⟩ bigger
-  exact ⟨a,b,v,e,f,lev,w.mono (fun x hx=>⟨bigger x hx.1,hx.2⟩)⟩
+  refine ⟨a,b,v,e,f,lev,?_⟩
+  apply w.mono
+  rintro x ⟨hx,hlevel⟩
+  exact ⟨bigger x hx,hlevel⟩
 theorem origin_factor {p:Set.Icc (0:ℝ) 1}(n:ℕ) :
     (p:ℝ)*(siteLaw p).real (oneMarker (n+1)) ≤ (siteLaw p).real (fullPlaneArm 0 n) := by
   rw [← open_site_mass p 0]
-  have read:ReadsColors {0} {ω:Config|ω 0=true} := fun _ _ he=>by rw [show _ = _ from he (mem_singleton _)]
+  have read:ReadsColors {0} {ω:Config|ω 0=true} := by
+    intro ω ν he
+    change (ω 0=true) ↔ (ν 0=true)
+    rw [he (show (0:Site)∈({0}:Set Site) from mem_singleton _)]
   have inc:IncreasingColors {ω:Config|ω 0=true}:=fun _ _ h up=>up 0 h
   exact (siteLaw_finite_harris p (finite_singleton _) (finite_boxAround 0 _) read (marker_reads _) inc
      (marker_increasing _)).trans (measureReal_mono marker_with_root)

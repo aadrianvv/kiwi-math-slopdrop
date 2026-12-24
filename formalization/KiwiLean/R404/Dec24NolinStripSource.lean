@@ -1,6 +1,5 @@
 import KiwiLean.R404.Dec24LengthCalibration
 import KiwiLean.R404.Dec24NolinRectangleTrim
-import KiwiLean.R404.TriangularMultipointLimitInputs
 /-! Precisely Nolin’s ordinary (3.4) strip crossings and (7.13) lower length product,
 without any six-arm or FISHER supplier. The comparison (6.1) of six-word events
 is only needed in the separate shortcut branch. -/
@@ -27,19 +26,4 @@ structure PublishedStrips (ε:ℝ) (q g η:ℝ) : Prop where
   product : ∀ p:Bias, (p:ℝ)≠1/2 → |(p:ℝ)-1/2|<η →
      g≤|(p:ℝ)-1/2| * (nolinLength ε p:ℝ)^2*axialFour (nolinLength ε p)
 
-theorem bounded_parameter {ι : Type*}
-    {z : ι → PhysicalPlane} {o : ι} {lam : ℝ} (f : NearCriticalMultipointPath z o lam) :
-    ∀ᶠ R : ℝ in atTop, |(f.p R:ℝ)-1/2| ≤(|lam|+1)*R^(-(3/4:ℝ)) := by
-  have h := (Metric.tendsto_nhds.mp f.parameter_limit) 1 one_pos
-  filter_upwards [h,f.parameter_eq,eventually_gt_atTop (0:ℝ)] with R hR he R0
-  have h' : |f.parameter R-lam|<1 := by simpa only [Real.dist_eq] using hR
-  have absP : |f.parameter R| ≤|lam|+1 := by
-    calc
-      _ = |(f.parameter R-lam)+lam| := by rw [sub_add_cancel]
-      _ ≤ |f.parameter R-lam|+|lam| := abs_add_le _ _
-      _ ≤ _ := by linarith only [h']
-  rw [he,add_sub_cancel_left,abs_mul,abs_of_nonneg (Real.rpow_nonneg R0.le _)]
-  exact mul_le_mul_of_nonneg_right absP (Real.rpow_nonneg R0.le _)
-
-#print axioms bounded_parameter
 end KiwiLean.R404.Triangular.OrdinaryArms

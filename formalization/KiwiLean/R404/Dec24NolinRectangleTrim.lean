@@ -37,7 +37,9 @@ theorem strip_trim {n:ℕ} (hn:1≤n) :
     refine ⟨s,t,hs,by simpa using ht,P.mono ?_⟩
     rintro z ⟨⟨c,_,_,dy,uy⟩,slab⟩
     refine ⟨c,⟨?_,?_⟩⟩
-    · simpa only [zero_add] using slab
+    · change 0 ≤ z.1 ∧ z.1 ≤ 0+((803*n:ℕ):ℤ)
+      change 0 ≤ z.1 ∧ z.1 ≤ ((803*n:ℕ):ℤ) at slab
+      simpa only [zero_add] using slab
     · change 0 ≤ z.2 ∧ z.2 ≤ 0+(n:ℤ)
       change z.2< -1+((n+2:ℕ):ℤ) at uy
       push_cast at uy
