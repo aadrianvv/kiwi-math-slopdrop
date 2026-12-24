@@ -1,0 +1,39 @@
+{
+  "base": "2ac7cf59e63faa90d395636ebfbb2325bab82a36",
+  "scope": "For actual Gaussian Kac coefficients the probability of nonpositivity throughout a compact hyperbolic chart is at least stationary-sech survival on the matching interval. For arbitrary centered iid variance-one coefficients, standardized even and odd partial sums obey a simultaneous strict two-window screen with an explicit positive limiting normal mass. These facts do not close the all-real-line leading equivalent.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.PolynomialPersistence",
+      "sha256": "d0fac889877606c18a54b03ad7b3f4ac6c2403b6e4c0f890b163ece7258ae6a1",
+      "strict_native_exit": 0,
+      "olean_sha256": "e254283592b0bc0eb40055f9b6b67c42e8284dbfe538f7968d1b094ae14e55f0",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.FiniteKacComparison": "84b095a4c267814fc9a3113ce491247e3a457a97a5375d86984b728530671d8f",
+        "KiwiLean.R033.GaussianReadout": "0dd0561d302ebc15a1e534eb71b72fd41e4727658737cd9f05323976c421629a",
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.P4b.ShiftBarrier": "8d1c1aecf17c5dab567fd3f3536f8454c87631577f8ba4639dd17211411ab631",
+        "KiwiLean.P4b.GridPersistence": "82afd4ba2976e82a6222ece6d5cea7fcc9c7a29081e582cac5e05a2c8a399189",
+        "KiwiLean.P4b.OrthantEnergy": "21bfb555dafb1f9cb59be1979a1cc93f4c1f820e52446a3c2796b2bf54985b64"
+      },
+      "axioms_output": "'KiwiLean.R033.actual_polynomial_persistence' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ParityEdgeCLT",
+      "sha256": "70e783d6bedfb4a4591efdaef014ed0d702699c1e83169eda709e91202713b2f",
+      "strict_native_exit": 0,
+      "olean_sha256": "30876181459d892845058b323db86bf3e4ba820605a59165202a47078815801d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.EndpointCapCLT": "97cf7ab3bdccb4016f493bb64efdc2c4195f877eaae6f7a3baadc867f9ff02f2"
+      },
+      "axioms_output": "'KiwiLean.R033.parity_screen_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
