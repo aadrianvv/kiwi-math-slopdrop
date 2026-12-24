@@ -10,6 +10,7 @@ import KiwiLean.S0689.Greedy
 import KiwiLean.S0689.Recovery
 import KiwiLean.S0689.Section
 import KiwiLean.S0689.FixedPoint
+import KiwiLean.S0689.Dimension
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -143,3 +144,10 @@ import KiwiLean.S0689.FixedPoint
 #print axioms KiwiLean.S0689.Weighted.continuous_seq_coord
 #print axioms KiwiLean.S0689.Weighted.totallySeparatedSpace_seq
 #print axioms KiwiLean.S0689.Weighted.totallySeparatedSpace_relations_quotient
+#print axioms KiwiLean.S0689.Weighted.zeroDimensionalSpace_pi
+#print axioms KiwiLean.S0689.Weighted.zeroDimensionalSpace_prod
+#print axioms KiwiLean.S0689.Weighted.hasSmallInductiveDimensionLE_one_prod_real
+#print axioms KiwiLean.S0689.Weighted.isInducing_coordNorm
+#print axioms KiwiLean.S0689.Weighted.hasSmallInductiveDimensionLE_one_seq
+#print axioms KiwiLean.S0689.Weighted.hasSmallInductiveDimensionLE_one_relations_quotient
+#print axioms KiwiLean.S0689.Weighted.smallInductiveDimension_le_one_relations_quotient
