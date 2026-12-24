@@ -13,24 +13,24 @@ local instance mixEndSecond : SecondCountableTopology State := (quad_state_compa
 variable {T:Type*} [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
 theorem mixed_labels_exact (R:ℝ)(rp:0<R)(p q:Bias) :
     ProbabilityMeasure.map (⟨shortcutUniformProduct,inferInstance⟩ : ProbabilityMeasure (Site → ℝ))
-      (fun z=>(fullEncode R rp (shortcutThresholdConfig p z), encode R rp (shortcutThresholdConfig q z))) =
+      (fun z=>(boundaryFullEncode R rp (shortcutThresholdConfig p z), encode R rp (shortcutThresholdConfig q z))) =
       (markPair p q).map (mixedEncode R rp) := by
   apply Subtype.ext
-  let f := fun z:Site→ℝ=>(fullEncode R rp (shortcutThresholdConfig p z),encode R rp (shortcutThresholdConfig q z))
-  have mf:Measurable f:=((continuous_fullEncode _ _).measurable.comp (measurePreserving_shortcutThresholdConfig p).measurable).prodMk
+  let f := fun z:Site→ℝ=>(boundaryFullEncode R rp (shortcutThresholdConfig p z),encode R rp (shortcutThresholdConfig q z))
+  have mf:Measurable f:=((continuous_boundaryFullEncode _ _).measurable.comp (measurePreserving_shortcutThresholdConfig p).measurable).prodMk
     ((continuous_encode _ _).measurable.comp (measurePreserving_shortcutThresholdConfig q).measurable)
   change shortcutUniformProduct.map f = (markLaw.map (setPair p q)).map (mixedEncode R rp)
   rw [←measurePreserving_realLabels.map_eq,Measure.map_map mf measurePreserving_realLabels.measurable,
     Measure.map_map (continuous_mixedEncode R rp).measurable (measurable_setPair p q)]
   apply congrArg (fun g : Marks→Bound×State => markLaw.map g)
   funext m
-  exact Prod.ext (congrArg (fullEncode R rp) (realLabels_threshold p m)) (congrArg (encode R rp) (realLabels_threshold q m))
+  exact Prod.ext (congrArg (boundaryFullEncode R rp) (realLabels_threshold p m)) (congrArg (encode R rp) (realLabels_threshold q m))
 
 theorem mixed_ordinary_all_meshes {a:ℕ→ℝ}{d:ℝ} (P:BoundaryIntegerPathPrior literalSource a T)
     (dp:0<d)(sharp:Tendsto (fun n:ℕ=>a n*(n:ℝ)^(5/4:ℝ)) atTop (𝓝 d)) (t:ℝ) :
     ∃ Q:ProbabilityMeasure (Bound×State),∀(R:ℕ→ℝ)(rp:∀i,0<R i),Tendsto R atTop atTop →
      Tendsto (fun i=>ProbabilityMeasure.map (⟨shortcutUniformProduct,inferInstance⟩:ProbabilityMeasure (Site→ℝ))
-       (fun z=>(fullEncode (R i) (rp i) (shortcutThresholdConfig critical z),
+       (fun z=>(boundaryFullEncode (R i) (rp i) (shortcutThresholdConfig critical z),
          encode (R i) (rp i) (shortcutThresholdConfig (nearCriticalProbability t (R i)) z)))) atTop (𝓝 Q) := by
   let u:=P.limit.map (fun x=>(P.eval x 0,P.eval x (t*d)))
   let p:=fun r:ℝ=>markPair critical (nearCriticalProbability t r)

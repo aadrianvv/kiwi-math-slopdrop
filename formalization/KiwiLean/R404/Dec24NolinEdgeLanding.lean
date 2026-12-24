@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec24SortedAxialPaths
+import KiwiLean.R404.Dec24TriangularMidpoint
 /-! Why the midpoint used for cyclic order is literal: in Nolin's axial
 coordinates it lies on the rhombus of radius t-1/2. Distinct paths that
 are disjoint only on the open annulus still have distinct such points,
@@ -48,20 +49,11 @@ theorem midpoint_on_rim {c:Site}{r t:ℕ}{V:Set Site}(p:AxialPath c r t V):
     rw [int_axial];convert mid using 2 <;> dsimp <;> ring
   omega
 
-private theorem same_midpoint {a b x y:Site}(p:adjacent a b)(q:adjacent x y)(eq:a+b=x+y) :
-    (a=x ∧ b=y) ∨ (a=y ∧ b=x) := by
-  have h:=congrArg Prod.fst eq;have k:=congrArg Prod.snd eq
-  change a.1+b.1=x.1+y.1 at h;change a.2+b.2=x.2+y.2 at k
-  simp only [Prod.ext_iff]
-  rcases p with ⟨p1,p2⟩|⟨p2,p1⟩|⟨p2,p1⟩ <;>
-    rcases q with ⟨q1,q2⟩|⟨q2,q1⟩|⟨q2,q1⟩ <;>
-    rw [abs_eq (by norm_num : (0:ℤ)≤1)] at p1 q1 <;> omega
-
 theorem distinct_midpoints {c:Site}{r t:ℕ}{V W:Set Site}(p:AxialPath c r t V)(q:AxialPath c r t W)
     (dis:Disjoint (V∩axialInterior c r t) (W∩axialInterior c r t)):
     p.last+p.leave≠q.last+q.leave := by
   intro eq
-  rcases same_midpoint p.exitStep q.exitStep eq with ⟨last,_⟩|⟨swap,_⟩
+  rcases adjacent_midpoint_unique p.exitStep q.exitStep eq with ⟨last,_⟩|⟨swap,_⟩
   · exact (Set.disjoint_left.mp dis) p.traverse.target_mem (last.symm ▸ q.traverse.target_mem)
   · have lt:latticeDist c p.last<t:=p.traverse.target_mem.2.2
     rw [swap,q.exitLevel] at lt

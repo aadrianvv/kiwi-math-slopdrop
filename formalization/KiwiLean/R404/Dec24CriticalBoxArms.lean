@@ -14,9 +14,9 @@ def BoxPowers (p:Set.Icc (0:ℝ) 1)(k K:ℝ)(n:ℕ):Prop :=
 theorem critical_box_powers {c:ℝ}(cp:0<c)
     (sharp:Tendsto (fun r:ℝ=>r^armExponent*diskProb r) atTop (𝓝 c)) :
     ∃ k K:ℝ,0<k ∧ 0<K ∧ ∀ n:ℕ,0<n → BoxPowers critical k K n := by
-  obtain ⟨x,tail⟩:=eventually_atTop.mp ((sharp.eventually_gt_const (half_lt_self cp)).and
+  obtain ⟨x,tail⟩:=eventually_atTop.mp ((sharp.eventually_const_lt (half_lt_self cp)).and
     (sharp.eventually_lt_const (show c<c+1 by linarith)))
-  let D:=max x 2
+  let D:ℝ:=max x 2
   have D2:2≤D:=le_max_right _ _
   have dp:0<D:=by linarith only [D2]
   have ex:0<armExponent:=by norm_num [armExponent]

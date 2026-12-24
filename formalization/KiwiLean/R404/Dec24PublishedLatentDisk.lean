@@ -16,8 +16,8 @@ theorem mixed_from_separated_published_disk
     (P:PublishedBoundaryPath separatedToRaw literalSource (fun n=>Clock.weight (Clock.diskExit n)) T) (t:ℝ) :
     ∃ Q:ProbabilityMeasure (Bound×State),∀(R:ℕ→ℝ)(rp:∀i,0<R i),Tendsto R atTop atTop →
      Tendsto (fun i=>ProbabilityMeasure.map (⟨shortcutUniformProduct,inferInstance⟩:ProbabilityMeasure (Site→ℝ))
-       (fun z=>(fullEncode (R i) (rp i) (shortcutThresholdConfig critical z),
-         encode (R i) (rp i) (shortcutThresholdConfig (nearCriticalProbability t (R i)) z)))) atTop (𝓝 Q) := by
+       (fun z=>(boundaryFullEncode (R i) (rp i) (shortcutThresholdConfig critical z),
+         GPSPlane.encode (R i) (rp i) (shortcutThresholdConfig (nearCriticalProbability t (R i)) z)))) atTop (𝓝 Q) := by
   let : MetrizableSpace Bound := separatedToRaw.symm.isEmbedding.metrizableSpace
   exact mixed_ordinary_all_meshes (P.toPrior separatedToRaw literalSource _) positive
     ((Clock.center_from_physical_annuli geom positive sharp).comp tendsto_natCast_atTop_atTop) t
