@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, and completeness of the closed relation quotient, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, completeness of the closed relation quotient, exact quotient norm/distances, and density of the canonical integer image, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -57,7 +57,13 @@ The finite-support embedding `ofFinsupp A c` is injective and additive, and `wei
 
 ### Closed relation quotient
 
-`KiwiLean/S0689/Quotient.lean` defines `relations p A` as the additive subgroup of finite-support sequences whose exact integer weighted sum is zero. It proves `one_div_M_le_dist_of_mem_relations`, transferring the uniform relation-cost bound to arbitrary distinct elements of this subgroup. For closedness, if `x` is in the closure but not the subgroup, choose a subgroup point `y` within `1/(3M)` and then another subgroup point `z` within `min (1/(3M)) (dist x y / 2)`. The second choice forces `z ≠ y`, while the triangle inequality gives `dist y z < 1/M`, contradicting uniform separation. Thus `isClosed_relations` holds. With the verified `NormedAddCommGroup (Seq A)` and `CompleteSpace (Seq A)` instances, mathlib's closed-subgroup quotient construction now yields `completeSpace_relations_quotient : CompleteSpace (Seq A ⧸ relations p A)`. This proves completeness of the quotient metric space, but does not yet identify its norm with the integer representation infimum or construct the greedy section.
+`KiwiLean/S0689/Quotient.lean` defines `relations p A` as the additive subgroup of finite-support sequences whose exact integer weighted sum is zero. It proves `one_div_M_le_dist_of_mem_relations`, transferring the uniform relation-cost bound to arbitrary distinct elements of this subgroup. For closedness, if `x` is in the closure but not the subgroup, choose a subgroup point `y` within `1/(3M)` and then another subgroup point `z` within `min (1/(3M)) (dist x y / 2)`. The second choice forces `z ≠ y`, while the triangle inequality gives `dist y z < 1/M`, contradicting uniform separation. Thus `isClosed_relations` holds. With the verified `NormedAddCommGroup (Seq A)` and `CompleteSpace (Seq A)` instances, mathlib's closed-subgroup quotient construction now yields `completeSpace_relations_quotient : CompleteSpace (Seq A ⧸ relations p A)`. This proves completeness of the quotient metric space.
+
+### Exact quotient norm and dense integer image
+
+`norm_quotient_ofFinsupp` identifies the quotient norm of `ofFinsupp A c` with `General.norm p A.coeff (General.weightedSum p c)`. The proof rewrites the quotient norm as `Metric.infDist` and proves that its distance set is literally the set of finite representation costs: a representation `d` of the same integer gives the relation `c-d`, and conversely every relation `d` gives the representation `c-d`. No additional generator hypothesis is needed for this set equality. `dist_quotient_ofFinsupp` derives the corresponding pairwise distance formula.
+
+The canonical map `integerClass p A x` uses `Finsupp.single 0 x`. Under `p 0 = 1`, `norm_integerClass` and `dist_integerClass` identify its norm and distances with the general integer norm, `integerClass_add` proves additivity, and `quotient_ofFinsupp_eq_integerClass` shows that every finite-support quotient class is the integer class of its weighted sum. Finally, `exists_integerClass_dist_lt` approximates an arbitrary quotient representative by a finite-support sequence and uses `QuotientAddGroup.norm_mk_le_norm`; `denseRange_integerClass` packages this as `DenseRange (integerClass p A)`. Thus the checked quotient is exactly the completed integer metric space on its dense canonical integer image. The stable greedy section and the topological partition arguments remain open.
 
 ## Reproducible verification
 
@@ -68,8 +74,8 @@ lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General 
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all six modules, the audit, and the replay script, compiles all six modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 61 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all six modules, the audit, and the replay script, compiles all six modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 69 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The exact quotient norm formula, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The quotient norm and distances are exactly identified with the integer representation infimum, and the canonical integer image is dense. The stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.

@@ -65,3 +65,11 @@ import KiwiLean.S0689.Quotient
 #print axioms KiwiLean.S0689.Weighted.one_div_M_le_dist_of_mem_relations
 #print axioms KiwiLean.S0689.Weighted.isClosed_relations
 #print axioms KiwiLean.S0689.Weighted.completeSpace_relations_quotient
+#print axioms KiwiLean.S0689.Weighted.norm_quotient_ofFinsupp
+#print axioms KiwiLean.S0689.Weighted.norm_integerClass
+#print axioms KiwiLean.S0689.Weighted.integerClass_add
+#print axioms KiwiLean.S0689.Weighted.dist_integerClass
+#print axioms KiwiLean.S0689.Weighted.quotient_ofFinsupp_eq_integerClass
+#print axioms KiwiLean.S0689.Weighted.dist_quotient_ofFinsupp
+#print axioms KiwiLean.S0689.Weighted.exists_integerClass_dist_lt
+#print axioms KiwiLean.S0689.Weighted.denseRange_integerClass

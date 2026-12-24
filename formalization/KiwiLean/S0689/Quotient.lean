@@ -77,6 +77,89 @@ theorem isClosed_relations
         nlinarith
   exact (not_lt_of_ge hbound) hlt
 
+theorem norm_quotient_ofFinsupp (p : ℕ → ℤ) (A : PositiveWeights) (c : ℕ →₀ ℤ) :
+    ‖(ofFinsupp A c : Seq A ⧸ relations p A)‖ =
+      General.norm p A.coeff (General.weightedSum p c) := by
+  rw [QuotientAddGroup.norm_mk, Metric.infDist_eq_iInf, ← sInf_image']
+  unfold General.norm
+  congr 1
+  symm
+  ext r
+  constructor
+  · rintro ⟨d, hd, rfl⟩
+    have hmem : ofFinsupp A (c - d) ∈ relations p A := by
+      refine ⟨c - d, rfl, ?_⟩
+      rw [General.weightedSum_sub, hd, sub_self]
+    refine ⟨ofFinsupp A (c - d), hmem, ?_⟩
+    rw [dist_ofFinsupp, show c - (c - d) = d by abel]
+  · rintro ⟨y, ⟨d, rfl, hd⟩, rfl⟩
+    refine ⟨c - d, ?_, ?_⟩
+    · rw [General.weightedSum_sub, hd, sub_zero]
+    · exact (dist_ofFinsupp A c d).symm
+
+def integerClass (p : ℕ → ℤ) (A : PositiveWeights) (x : ℤ) : Seq A ⧸ relations p A :=
+  (ofFinsupp A (Finsupp.single 0 x) : Seq A ⧸ relations p A)
+
+theorem norm_integerClass {p : ℕ → ℤ} {A : PositiveWeights} (hp0 : p 0 = 1) (x : ℤ) :
+    ‖integerClass p A x‖ = General.norm p A.coeff x := by
+  rw [integerClass, norm_quotient_ofFinsupp, General.weightedSum_single_zero hp0]
+
+theorem integerClass_add {p : ℕ → ℤ} {A : PositiveWeights} (x y : ℤ) :
+    integerClass p A (x + y) = integerClass p A x + integerClass p A y := by
+  have h : Finsupp.single 0 (x + y) =
+      Finsupp.single 0 x + Finsupp.single 0 y := by
+    ext i
+    by_cases hi : i = 0 <;> simp [hi]
+  simp only [integerClass]
+  rw [h, ofFinsupp_add, QuotientAddGroup.mk_add]
+
+theorem dist_integerClass {p : ℕ → ℤ} {A : PositiveWeights} (hp0 : p 0 = 1) (x y : ℤ) :
+    dist (integerClass p A x) (integerClass p A y) = General.norm p A.coeff (x - y) := by
+  rw [dist_eq_norm]
+  change ‖(ofFinsupp A (Finsupp.single 0 x) : Seq A ⧸ relations p A) -
+    (ofFinsupp A (Finsupp.single 0 y) : Seq A ⧸ relations p A)‖ = _
+  rw [← QuotientAddGroup.mk_sub, ← ofFinsupp_sub, norm_quotient_ofFinsupp,
+    General.weightedSum_sub, General.weightedSum_single_zero hp0,
+    General.weightedSum_single_zero hp0]
+
+theorem quotient_ofFinsupp_eq_integerClass {p : ℕ → ℤ} {A : PositiveWeights}
+    (hp0 : p 0 = 1) (c : ℕ →₀ ℤ) :
+    (ofFinsupp A c : Seq A ⧸ relations p A) =
+      integerClass p A (General.weightedSum p c) := by
+  rw [integerClass, QuotientAddGroup.eq_iff_sub_mem]
+  refine ⟨c - Finsupp.single 0 (General.weightedSum p c), by simp, ?_⟩
+  rw [General.weightedSum_sub, General.weightedSum_single_zero hp0, sub_self]
+
+theorem dist_quotient_ofFinsupp {p : ℕ → ℤ} {A : PositiveWeights} (c d : ℕ →₀ ℤ) :
+    dist (ofFinsupp A c : Seq A ⧸ relations p A) (ofFinsupp A d : Seq A ⧸ relations p A) =
+      General.norm p A.coeff (General.weightedSum p c - General.weightedSum p d) := by
+  rw [dist_eq_norm, ← QuotientAddGroup.mk_sub, ← ofFinsupp_sub,
+    norm_quotient_ofFinsupp, General.weightedSum_sub]
+
+theorem exists_integerClass_dist_lt {p : ℕ → ℤ} {A : PositiveWeights}
+    (hp0 : p 0 = 1) (q : Seq A ⧸ relations p A) {ε : ℝ} (hε : 0 < ε) :
+    ∃ x : ℤ, dist (integerClass p A x) q < ε := by
+  obtain ⟨m, hm⟩ := Quot.exists_rep q
+  obtain ⟨c, hc⟩ := exists_ofFinsupp_dist_lt A m hε
+  refine ⟨General.weightedSum p c, ?_⟩
+  rw [← quotient_ofFinsupp_eq_integerClass hp0 c, ← hm]
+  calc
+    dist (ofFinsupp A c : Seq A ⧸ relations p A) (m : Seq A ⧸ relations p A) =
+        ‖(ofFinsupp A c : Seq A ⧸ relations p A) - (m : Seq A ⧸ relations p A)‖ :=
+      dist_eq_norm _ _
+    _ = ‖((ofFinsupp A c - m : Seq A) : Seq A ⧸ relations p A)‖ := by
+      rw [QuotientAddGroup.mk_sub]
+    _ ≤ ‖ofFinsupp A c - m‖ := QuotientAddGroup.norm_mk_le_norm
+    _ = dist (ofFinsupp A c) m := (dist_eq_norm _ _).symm
+    _ < ε := hc
+
+theorem denseRange_integerClass {p : ℕ → ℤ} {A : PositiveWeights} (hp0 : p 0 = 1) :
+    DenseRange (integerClass p A) := by
+  rw [Metric.denseRange_iff]
+  intro q ε hε
+  obtain ⟨x, hx⟩ := exists_integerClass_dist_lt hp0 q hε
+  exact ⟨x, by simpa only [dist_comm] using hx⟩
+
 theorem completeSpace_relations_quotient
     {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ}
     (hp0 : p 0 = 1) (hp : StrictMono p) (hM : 0 < M)
