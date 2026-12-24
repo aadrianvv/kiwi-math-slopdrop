@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, and local/global sign bad-pair bounds; literal shell-pair assembly, asymptotic parameters, and the weighted pair-mass limit remain open.
+Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, local/global sign bounds, and the literal finite random shell-cell theorem; progression-free sum assembly, weighted good-pair mass, asymptotic parameters, and the final limit remain open.
 
 ## Checked statements
 
@@ -31,6 +31,8 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/SignTransfer.lean` transfers the local estimate to the whole sphere without probability measures. `sourceMap` sends `(x,y,σ,τ)` to `(σx,τy)`. `card_sourceBad` sums the local bad counts over all base pairs, while `card_sourceBad_eq_sphereBad_mul_signPairs` proves that every target bad pair has exactly `4^d` source preimages by an explicit `card_bij` using involutivity. Cancelling this positive fiber factor in `card_sphereBad_le` proves `sphereBad.card ≤ N² * (4dm^4/w²)` for every `w > 0`.
 
+`KiwiLean/S0282/Shell.lean` connects this to the literal norm shell. `energy_add_cast` proves `energy (x+y) = energy x + energy y + 2 * inner x y`, so on the radius-`R` sphere the shell deviation is exactly `2 * inner x y`. `shellBadPairs_eq_sphereBad` identifies the literal norm-shell bad set with `sphereBad`. `exists_large_shell_cell_of_random` then assembles the finite construction: given a nonempty sphere, `d > 0`, `w > 0`, `2m < q`, and `4(t+1)(dq)^t < q^ℓ`, it returns a `NoShortKernel` matrix and a cell of size at least `N/(2Q)` whose literal shell-bad count is at most `8(4dm^4/w²+Q/N)` times its squared size.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -39,8 +41,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, and `SignTransfer.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 92 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, and `Shell.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 95 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Identification of `sphereBad` with the literal norm-shell bad pairs, asymptotic choice of parameters, thin-sumset asymptotics, and the weighted pair-mass limit are not formalized. The large sphere, local and global sign bounds, and finite random-matrix/weighted-selection arguments are verified; the checked lemmas do not themselves construct the required integer sets `A` and `S`, prove their final cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+Progression-free shell-sum assembly, conversion of the bad-pair bound to weighted good-pair mass, asymptotic choice of parameters, thin-sumset asymptotics, and the final weighted pair-mass limit are not formalized. The large sphere, literal shell bad-pair bound, and finite random-cell theorem are verified; the checked lemmas do not themselves construct the required integer sets `A` and `S`, prove their final cardinalities, or establish any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.

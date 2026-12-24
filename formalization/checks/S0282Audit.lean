@@ -9,6 +9,7 @@ import KiwiLean.S0282.Pairs
 import KiwiLean.S0282.Sphere
 import KiwiLean.S0282.Sign
 import KiwiLean.S0282.SignTransfer
+import KiwiLean.S0282.Shell
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -102,3 +103,6 @@ import KiwiLean.S0282.SignTransfer
 #print axioms KiwiLean.S0282.card_sourceBad_eq_sphereBad_mul_signPairs
 #print axioms KiwiLean.S0282.card_sourceBad_mul_w_sq_le
 #print axioms KiwiLean.S0282.card_sphereBad_le
+#print axioms KiwiLean.S0282.energy_add_cast
+#print axioms KiwiLean.S0282.shellBadPairs_eq_sphereBad
+#print axioms KiwiLean.S0282.exists_large_shell_cell_of_random
