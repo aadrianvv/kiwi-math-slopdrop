@@ -6,7 +6,7 @@ annulus. Integer flooring at the root and outer window cancels exactly. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.RecordCross
 open Set Filter Real Metric MeasureTheory KiwiLean.R398.Arm Pivotal
-open scoped ENNReal Classical Topology
+open scoped ENNReal NNReal Classical Topology
 
 def patchCoordinate (x:ℝ×ℝ)(i:Fin 2):ℝ:=
   ![(areaAxialChart.symm x).re,(areaAxialChart.symm x).im] i
@@ -20,7 +20,7 @@ theorem measurable_fixedGpsTile {m:ℕ}(β h:ℝ)(j:CartesianDeck m):MeasurableS
     · exact Complex.continuous_re.comp areaAxialChart.symm.continuous
     · exact Complex.continuous_im.comp areaAxialChart.symm.continuous
   unfold fixedGpsTile
-  simp only [setOf_and,setOf_forall]
+  simp only [ofPred_and,ofPred_forall]
   exact (measurableSet_le continuous_norm.measurable measurable_const).inter
     (MeasurableSet.iInter (fun i=>(measurableSet_le measurable_const ((P i).div_const _).measurable).inter
       (measurableSet_lt ((P i).div_const _).measurable measurable_const)))
@@ -32,7 +32,7 @@ theorem fixedGpsTile_exact {m:ℕ}{β h R A:ℝ}(bp:0≤β)(hp:0<h)(rp:0<R)
      areaPoint R z∈fixedGpsTile β h j ↔ z∈reservoirCore 0 ⌊β*R⌋₊ ∧ deckIndex m R h z=j:=by
   have coord (i:Fin 2):patchCoordinate (areaPoint R z) i=(scaledEquilateral R z) i:=by
     unfold patchCoordinate areaPoint
-    rw [areaAxialChart.symm_apply_apply]
+    rw [areaAxialChart.symm_apply_apply,←unscale_actual_center rp z,inv_smul_smul₀ rp.ne']
     fin_cases i <;> rfl
   change (‖areaPoint R z‖≤β/20 ∧ _) ↔ _
   rw [←site_in_fixed_axial_core z rp bp]
@@ -64,9 +64,7 @@ theorem exact_old_circle_weight {m:ℕ}{β h R A e b:ℝ}(bp:0≤β)(hp:0<h)(rp:
   intro z zw zj
   have ow:=fixed_deck_contains_every_site hp he A0 size (inside z zw)
   rw [zj] at ow
-  have cv:R • asComplex (scaledEquilateral R z)=center z:=by
-    change R • (R⁻¹ • center z)=center z
-    rw [smul_smul,mul_inv_cancel₀ rp.ne',one_smul]
+  have cv:R • asComplex (scaledEquilateral R z)=center z := unscale_actual_center rp z
   rw [←cv,dist_smul₀,Real.norm_eq_abs,abs_of_pos rp,asComplex_dist]
   exact (mul_le_mul_of_nonneg_left ((show dist _ _≤e from ow).trans eb) rp.le).trans_eq (by ring)
 
