@@ -24,12 +24,12 @@ theorem areaIntegrand_anti:AntitoneOn areaIntegrand (Ici 0):=by
   rcases hx.eq_or_lt with rfl|px
   · by_cases y0:y=0
     · simp [y0]
-    · have py:0<y:=lt_of_le_of_ne hxy y0.symm
-      simp only [areaIntegrand,ite_eq_right y0,ite_eq_left rfl]
+    · have py:0<y:=lt_of_le_of_ne hxy (Ne.symm y0)
+      simp only [areaIntegrand,ite_eq_right y0,if_true]
       apply (div_le_one (sub_pos.mpr (one_lt_exp_iff.mpr py))).mpr
       linarith only [add_one_le_exp y]
   · have py:0<y:=px.trans_le hxy
-    have H:=Real.convexOn_exp.secant_mono (a:=0) (Set.mem_univ _) (Set.mem_univ _) (Set.mem_univ _)
+    have H:=convexOn_exp.secant_mono (a:=0) (Set.mem_univ _) (Set.mem_univ _) (Set.mem_univ _)
       px.ne' py.ne' hxy
     simp only [sub_zero,exp_zero] at H
     have B:0<(exp x-1)/x:=div_pos (sub_pos.mpr (one_lt_exp_iff.mpr px)) px
@@ -61,7 +61,10 @@ theorem true_area_centering {M:ℝ} (hp:0<M) (d:ℕ):
     have Z:=ant.integral_le_sum (a:=d)
     simpa only [zero_add,f,intervalIntegral.integral_comp_div areaIntegrand hp.ne',zero_div,smul_eq_mul] using Z
   have T:U+f d=1+S:=by
-    simpa only [Nat.cast_succ, Nat.cast_zero, f, zero_div, areaIntegrand, ite_eq_left rfl] using shifted_telescope (fun j=>f j) d
+    have T0:f (0:ℕ)=1:=by simp [f,areaIntegrand]
+    have K:=shifted_telescope (fun j=>f j) d
+    rw [T0] at K
+    simpa only [U,S,Nat.cast_succ] using K
   have N:0≤f d:=areaIntegrand_nonneg (div_nonneg (Nat.cast_nonneg _) hp.le)
   have O: (d:ℝ)^2+2*M*S=targetArea M d:=by
     have K(i:ℕ):M*f ((i:ℝ)+1)=((i:ℝ)+1)/(exp (((i:ℝ)+1)/M)-1):=by
@@ -70,7 +73,7 @@ theorem true_area_centering {M:ℝ} (hp:0<M) (d:ℕ):
     change (d:ℝ)^2+2*M*(∑i∈range d,f ((i:ℝ)+1))=_
     rw [mul_assoc,Finset.mul_sum];simp only [K,targetArea]
   have R:M^2*continuumArea ((d:ℝ)/M)=(d:ℝ)^2+2*M*(M*I):=by
-    dsimp only [continuumArea,I];field_simp [hp.ne'];ring
+    dsimp only [continuumArea,I];field_simp [hp.ne'] <;> ring
   rw [R,←O]
   constructor <;> nlinarith only [mul_le_mul_of_nonneg_left A hp.le,mul_le_mul_of_nonneg_left B hp.le,
     congrArg (fun x:ℝ=>M*x) T,mul_nonneg hp.le N]

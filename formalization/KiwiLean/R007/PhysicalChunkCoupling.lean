@@ -68,12 +68,12 @@ theorem physical_chunk_coupling {Y:Type*} [MeasurableSpace Y] [StandardBorelSpac
   have k2:0≤(k:ℝ)^2:=sq_nonneg _
   have k4:0≤(6:ℝ)*(k:ℝ)^4:=by positivity
   have r0:|-1/r|=(k:ℝ)^6:=by
-    rw [abs_of_nonpos (by dsimp [r];positivity : -1/r≤0)]
+    rw [abs_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by norm_num) rp.le : -1/r≤0)]
     dsimp [r];field_simp
   rw [r0]
   have F':1+9*((∫z,z^4 ∂geometricChunk p w d)+(∫z,z^4 ∂gaussianReal 0 1))≤
       1+9*(fourthConstant+∫z,z^4 ∂gaussianReal 0 1):=by linarith only [F]
-  have T':=((mul_le_mul_of_nonneg_left T (show 0≤(4/3:ℝ)*((k:ℝ)^6)^3 by positivity)).add_right (3*r))
+  have T':=add_le_add (mul_le_mul_of_nonneg_left T (show 0≤(4/3:ℝ)*((k:ℝ)^6)^3 by positivity)) (le_refl (3*r))
   apply (add_le_add (div_le_div_of_nonneg_right F' k2) (mul_le_mul_of_nonneg_left T' k4)).trans_eq
   dsimp only [r,transportConstant];field_simp [kp'.ne'];ring
 

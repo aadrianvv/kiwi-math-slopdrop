@@ -14,7 +14,7 @@ theorem abs_add_upper (x y:ℝ) (p:ℕ):
   · have H:|x+y|≤2*|y|:=(abs_add_le ..).trans (by linarith)
     have K:=pow_le_pow_left₀ (abs_nonneg _) H p
     rw [mul_pow] at K
-    have B:=mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (pow_nonneg (abs_nonneg x) p)) (show (0:ℝ)≤2^p by positivity)
+    have B:2^p*|y|^p≤2^p*(|x|^p+|y|^p):=mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (pow_nonneg (abs_nonneg x) p)) (show (0:ℝ)≤2^p by positivity)
     exact K.trans B
   · have H:|x+y|≤2*|x|:=(abs_add_le ..).trans (by linarith)
     have K:=pow_le_pow_left₀ (abs_nonneg _) H p
@@ -40,7 +40,7 @@ theorem row_abs_int (ν:ℕ→Measure ℝ) [∀i,IsProbabilityMeasure (ν i)]
     (p:ℕ) (H:∀i,Integrable (fun x:ℝ=>|x|^p) (ν i)) (n:ℕ):
     Integrable (fun x:ℝ=>|x|^p) (arraySumLaw ν n):=by
   induction n with
-  | zero=>change Integrable _ (Measure.dirac 0);exact integrable_dirac
+  | zero=>change Integrable (fun x:ℝ=>|x|^p) (Measure.dirac (0:ℝ));exact integrable_dirac
   | succ n ih=>exact conv_abs_int _ _ p (H _) ih
 
 theorem row_moment_bound (ν:ℕ→Measure ℝ) [∀i,IsProbabilityMeasure (ν i)]
@@ -66,12 +66,12 @@ theorem prefix_charge {Ω:Type*} [MeasurableSpace Ω] {μ:Measure Ω} [IsProbabi
     {n:ℕ} (S:Fin (n+1)→Ω→ℝ) (ma:∀j,Measurable (S j)) {p:ℕ}
     (H:∀j,Integrable (fun w=>|S j w|^p) μ) {K:ℝ} (B:∀j,∫w,|S j w|^p ∂μ≤K):
     ∃F:Ω→ℝ, Measurable F ∧ Integrable F μ ∧ (∀w j,|S j w|^p≤F w) ∧ (∫w,F w ∂μ)≤(n+1)*K:=by
-  let F:=fun w=>∑j:Fin(n+1),|S j w|^p
+  let F:=fun w=>∑j:Fin (n+1),|S j w|^p
   refine ⟨F,Finset.measurable_fun_sum _ (fun j _=>(ma j).abs.pow_const _),
     integrable_finsetSum _ (fun j _=>H j),fun w j=>single_le_sum (f:=fun i=>|S i w|^p) (fun _ _=>by positivity) (mem_univ j),?_⟩
   unfold F
   rw [integral_finsetSum _ (fun j _=>H j)]
-  calc _≤∑_j:Fin(n+1),K:=sum_le_sum fun j _=>B j
+  calc _≤∑_j:Fin (n+1),K:=sum_le_sum fun j _=>B j
        _=_:=by simp
 #print axioms row_moment_bound
 #print axioms prefix_charge

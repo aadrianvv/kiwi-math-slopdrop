@@ -27,7 +27,7 @@ theorem superpolynomial_ties (a:ℝ):Tendsto (fun n:ℕ=>(n:ℝ)^a/total n) atTo
   change _≤1/((n.sqrt:ℝ)+1)
   apply (div_le_div_iff₀ (total_pos n) (by positivity)).mpr
   rw [one_mul]
-  have V:(n:ℝ)^k*((n.sqrt:ℝ)+1)≤total n:=by exact_mod_cast U
+  have V:(n:ℝ)^k*((n.sqrt:ℝ)+1)≤total n:=by unfold total;exact_mod_cast U
   exact (mul_le_mul_of_nonneg_right R (by positivity)).trans V
 
 theorem true_compare_linear (n:ℕ):
@@ -35,7 +35,7 @@ theorem true_compare_linear (n:ℕ):
   have H:=congrArg ENNReal.toReal (comparison_tie_correction n)
   have f:(Fintype.card (Nat.Partition n):ℝ≥0∞)≠0:=by exact_mod_cast Fintype.card_ne_zero
   have c:comparableProbability n≠⊤:=measure_ne_top _ _
-  rw [ENNReal.toReal_add c (by simpa using f),ENNReal.toReal_inv,ENNReal.toReal_natCast,
+  rw [ENNReal.toReal_add c (by simp),ENNReal.toReal_inv,ENNReal.toReal_natCast,
       ENNReal.toReal_mul,ENNReal.toReal_ofNat] at H
   rw [total,Nat.card_eq_fintype_card,one_div]
   linarith only [H]

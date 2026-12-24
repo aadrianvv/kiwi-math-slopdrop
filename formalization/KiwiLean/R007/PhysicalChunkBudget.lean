@@ -25,7 +25,7 @@ theorem scaled_third_budget (h:ℕ→ℝ) (hp:∀j,0<h j) (s:ℝ) (sp:0<s) (d:�
     have B:=physical_letter_scales (h i) (hp i) (H i hi)
     have PP:0<(p i:ℝ):=geoP_pos _ (expSuccess_ne _ _)
     have hi₀:0≤h i/s:=div_nonneg (hp i).le sp.le
-    have K:(h i/(p i:ℝ)/s)^3 ≤ (exp 1/s)^3:=pow_le_pow_left₀ (by positivity)
+    have K:(h i/(p i:ℝ)/s)^3 ≤ (exp 1/s)^3:=pow_le_pow_left₀ (div_nonneg (div_nonneg (hp i).le PP.le) sp.le)
       (div_le_div_of_nonneg_right B.2.1 sp.le) 3
     have V:(letterVariance (p i) (h i/s):ℝ)=(letterVariance (p i) (h i):ℝ)/s^2:=by
       change (h i/s)^2*geoVar _=_;change (h i/s)^2*geoVar _=(h i)^2*geoVar _/s^2;ring
@@ -54,16 +54,20 @@ theorem normalized_fourth (h:ℕ→ℝ) (hp:∀j,0<h j) {d:ℕ} (dp:0<d) (H:∀i
   have J:=physical_geometric_fourth h hp (sqrt V) (Real.sqrt_pos.mpr vp) d
   have std:=chunk_variance_normalized h hp vp
   have S:(∑i:Fin d,(letterVariance (p i.val) (h i.val/sqrt V):ℝ)) =1:=by
-    rw [Fin.sum_univ_eq_sum_range]
+    rw [Fin.sum_univ_eq_sum_range (fun j:ℕ=>(letterVariance (p j) (h j/sqrt V):ℝ))]
     exact_mod_cast std
+  change (∫z,z^4 ∂geometricChunk p (fun i=>h i/sqrt V) d)≤(d:ℝ)*(25/(sqrt V)^4)+
+    3*(∑i:Fin d,(letterVariance (p i.val) (h i.val/sqrt V):ℝ))^2 at J
   rw [S,one_pow,mul_one] at J
   have W:(sqrt V)^4=V^2:=by rw [show (4:ℕ)=2*2 by decide,pow_mul,Real.sq_sqrt vp.le]
   have Z: (d:ℝ)*(exp (-1))^2≤V^2:=calc
     _ ≤ ((d:ℝ)*exp (-1))^2:=by nlinarith only [mul_le_mul_of_nonneg_right A1 (show 0≤(d:ℝ)*(exp (-1))^2 by positivity)]
     _ ≤ V^2:=pow_le_pow_left₀ (by positivity) B 2
   rw [W] at J
-  exact J.trans (add_le_add_right ((le_div_iff₀ (by positivity : 0<(exp (-1))^2)).mpr
-    (by rw [mul_assoc,div_mul_eq_mul_div,←mul_div_assoc];apply (div_le_iff₀ (sq_pos_of_pos vp)).mpr;nlinarith only [Z])) _)
+  have Z' : ((d:ℝ)*25)/V^2 ≤ 25/(exp (-1))^2:=by
+    apply (div_le_div_iff₀ (sq_pos_of_pos vp) (sq_pos_of_pos (Real.exp_pos _))).mpr
+    nlinarith only [Z]
+  exact J.trans (add_le_add (show (d:ℝ)*(25/V^2)≤25/(exp (-1))^2 by simpa only [mul_div_assoc] using Z') (le_refl 3))
 
 #print axioms scaled_third_budget
 #print axioms normalized_fourth
