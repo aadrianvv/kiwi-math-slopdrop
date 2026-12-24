@@ -1,3 +1,4 @@
+import KiwiLean.R404.Dec24JointSpatialFourierCore
 import KiwiLean.R404.TriangularCardinalityProfiles
 import KiwiLean.R404.TriangularVolumeDensity
 import KiwiLean.R404.TriangularWindowDyadic
@@ -15,13 +16,6 @@ open Set Filter MeasureTheory
 open scoped ENNReal Topology ContDiff CompactlySupported
 
 namespace KiwiLean.R404.Triangular
-
-def JointSpatialFourierInputs : Prop :=
-  ∀ (lam : ℝ) (P : Bool → NearCriticalSpatialPath lam), ∃ (A B c : ℝ),
-    0 ≤ A ∧ 0 ≤ B ∧ 0 < c ∧
-    (∀ s, ∀ᶠ R : ℝ in atTop, FiniteRadiusPowerInputs ((P s).p R) A B c) ∧
-    (∀ L : ℝ, ∃ K ≥ L, GoodSpatialCutoff P K) ∧
-    ∀ s, HasWindowShellEstimates (P s)
 
 theorem jointWindowInputs_of_spatial_fourier (h : JointSpatialFourierInputs) : JointWindowInputs := by
   intro lam P

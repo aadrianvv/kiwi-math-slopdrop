@@ -1,5 +1,5 @@
-import KiwiLean.R404.Dec23ShellVolumePower
 import KiwiLean.R404.TriangularReferenceTails
+import KiwiLean.R404.Dec24ShellInputCore
 import KiwiLean.R404.TriangularClippedTail
 import KiwiLean.R404.TriangularDyadicBounds
 
@@ -12,22 +12,6 @@ open Set Filter MeasureTheory
 open scoped ENNReal Topology
 
 namespace KiwiLean.R404.Triangular
-
-
-/-- The two Fourier estimates used at the canonical parameters ±1.
-The finite shells have the full power envelope for every D; the
-terminal shell only has the unweighted estimate. -/
-def ReferenceFourierInputs : Prop :=
-  ∀ s : ℝ, s = 1 ∨ s = -1 → ∀ (j : ℕ) (D : ℝ), 0 ≤ D →
-    ∃ C U : ℝ, 0 ≤ C ∧ 0 ≤ U ∧
-    ∀ᶠ T : ℝ in atTop, ∀ N : ℕ, (2:ℝ)^N ≤ T → T < (2:ℝ)^(N+1) →
-    ∀ n : ℕ, 2 ≤ n →
-      (∀ k < N,
-        |diff j (shellMass (nearCriticalProbability s T) ((2:ℝ)^k)) n| ≤
-          C * ((2:ℝ)^k)^(-shellVolumePower j) *
-            min 1 ((((2:ℝ)^k)^volumeExponent/(n:ℝ))^D)) ∧
-      |diff j (lastShellMass (nearCriticalProbability s T) ((2:ℝ)^N)) n| ≤
-        U * ((2:ℝ)^N)^(-shellVolumePower j)
 
 theorem referenceFourierInputs_uniform_levels (h : ReferenceFourierInputs)
     (j : ℕ) {D : ℝ} (hD : 0 ≤ D) :
