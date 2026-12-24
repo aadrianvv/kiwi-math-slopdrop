@@ -50,6 +50,11 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 * **34.** [Regularity](../../KiwiLean/P26a/Regularity.lean) proves regularity by eliminating an apex and applying the star complex argument to links. The rigidity conclusion now requires lower socle vanishing and the Karu–Xiao input. [FacetMonomial](../../KiwiLean/P26a/FacetMonomial.lean) proves spanning and nonvanishing for the top class.
 * **41.** [StationaryNodal](../../KiwiLean/R411/StationaryNodal.lean) uses the explicit Chebyshev grid and [nodal interpolation](../../KiwiLean/R411/NodalInterpolation.lean) to obtain the stationary comparison in the stated range. The nodal bound for arbitrary admissible competitors is still required.
 
+### Lower socle and interval competitors
+
+* **34.** [LowerSocle](../../KiwiLean/P26a/LowerSocle.lean) proves lower socle vanishing and the standard face ring theorem. The remaining input to `rigidity_of_karu_xiao` is Karu–Xiao.
+* **41.** [StationaryInterval](../../KiwiLean/R411/StationaryInterval.lean) normalizes translated interval competitors, including the Lipschitz bound and stationarity, for the comparison under the standard nodal estimate.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

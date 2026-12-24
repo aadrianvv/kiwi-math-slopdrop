@@ -41,6 +41,7 @@ for result in "$@"; do
       modules+=(KiwiLean.P26a.{StarCochains,StarIdeal,StarExact})
       modules+=(KiwiLean.P26a.{StarParameters,ReducedExact,GlobalRegular,ApexVariable,LinkSubstitution})
       modules+=(KiwiLean.P26a.{LinkIdeal,LinkReduction,ParameterPivots,Regularity,TopClass,FacetMonomial})
+      modules+=(KiwiLean.P26a.{SocleLink,LowerSocle})
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -65,6 +66,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{CentralTheorem,CentralParameters,NearProduct,NearRemainder,NearInterpolation,NearGrid,StationaryComparison})
       modules+=(KiwiLean.R411.{NodalRolle,NodeFactorization,ChebyshevZeros,ChebyshevNodes,NodalValues})
       modules+=(KiwiLean.R411.{NodalPolynomial,NodalAgreements,NodalVariation,TailCoefficient,NodalInterpolation,StationaryNodal})
+      modules+=(KiwiLean.R411.{IntervalNormalization,StationaryInterval})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
