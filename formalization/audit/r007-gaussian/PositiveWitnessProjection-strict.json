@@ -1,0 +1,32 @@
+{
+  "module": "KiwiLean.R007.PositiveWitnessProjection",
+  "scope": "Gaussian comparison witness and projection of the strictly positive joint leading equivalent.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PositiveWitnessProjection.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.Isonormal": "127e231dacde6cb468a30e908207b5a6074a6eeed343f3d69823088c8ef5efee"
+  },
+  "source_sha256": "8484db15b0405e9cc9cec629b3c67253896a26df399e4e0714e14d8840bc2f21",
+  "object_sha256": "29f1ce1ebbe4305c7bf444f7336503c51a18fa1bae34b8de74200c4f01799a12",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PositiveWitnessProjection\t8484db15b0405e9cc9cec629b3c67253896a26df399e4e0714e14d8840bc2f21\t29f1ce1ebbe4305c7bf444f7336503c51a18fa1bae34b8de74200c4f01799a12\t2.728",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.with_isonormal_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.first_positive_amplitude",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

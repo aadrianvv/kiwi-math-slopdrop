@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.PositiveGridReference",
+  "scope": "Actual Gaussian hidden-grid hard-survival equivalent with strictly positive rate and prefactor, for every isonormal realization.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PositiveGridReference.lean",
+  "source_sha256": "fb0db1fdbc39c857ac25bd44e283a17c1868a063115e571dc784a80282c848f5",
+  "object_sha256": "716173a23d9c507455f10f65f6bf5d3893b719519cc7c356a548aa1c50e3652f",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.ReferenceRatePositive": "413b0a3729b89641fa6f58dc9278f397da8c72c8858ed61fe0818b30fbc2e3a5",
+    "KiwiLean.R007.PositiveWitnessProjection": "29f1ce1ebbe4305c7bf444f7336503c51a18fa1bae34b8de74200c4f01799a12"
+  },
+  "receipt_line": "KiwiLean.R007.PositiveGridReference\tfb0db1fdbc39c857ac25bd44e283a17c1868a063115e571dc784a80282c848f5\t716173a23d9c507455f10f65f6bf5d3893b719519cc7c356a548aa1c50e3652f\t3.020",
+  "axiom_audit_module": "KiwiLean.R007.PositiveGridReferenceAudit",
+  "axiom_audit_object_sha256": "446603ae9a302c35937b3c110365d1f1916e46cf39edebe15014a1f50cf8d71e",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.positive_grid_reference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

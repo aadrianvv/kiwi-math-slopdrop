@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.FiniteReferenceSignsAudit",
+  "scope": "Independent transitive three-axiom audit of the finite nonnegative sign event and its independent two-copy counterpart.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferenceSignsAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteReferenceSigns": "f630b310bcd34687a32760b69a334d9d0ca9cb1403d3072cd3913ea6c701ad6b"
+  },
+  "source_sha256": "15eca3f2bc45c5d272f39c5d2b000cc487e667d189cfaca3b7a4263ce76ffa27",
+  "object_sha256": "c551d9a52c561f1b8e26ca335a1eaef6e34c9720afc9020cdb91bb9d807d05f4",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteReferenceSignsAudit\t15eca3f2bc45c5d272f39c5d2b000cc487e667d189cfaca3b7a4263ce76ffa27\tc551d9a52c561f1b8e26ca335a1eaef6e34c9720afc9020cdb91bb9d807d05f4\t3.033",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.nonnegative_reference_prefactors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
