@@ -35,7 +35,7 @@ theorem dyadic_original_path (j:ℕ)(h:ℕ→ℝ)(hp:∀i,0<h i)(cap:∀i<fullLe
   let _:IsProbabilityMeasure Q:=hQ
   refine ⟨Q,hQ,X,G,?_⟩
   intro p large ev F
-  have K1:1≤(k:ℝ):=by exact_mod_cast shape.2.1
+  have K1:1≤(k:ℝ):=by dsimp only [k];exact_mod_cast shape.2.1
   have params:=slab_price_inputs j p
   have vb (g:Fin m):
       (∫z,(rowResidual h hp g.val (z g))^2 ∂Q)≤slabV*(k:ℝ)^46:=by

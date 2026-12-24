@@ -35,7 +35,7 @@ theorem stable_all_temperatures {d:ℕ} (h:Fin d→ℝ) (hp:∀i,0<h i):
     ∀ᵐx ∂expNoise d,∀(a:Fin d→ℝ)(ap:∀i,0<a i)(s:Finset (Fin d))(w:Fin d→ℝ),
     |(∑i∈s,w i*(a i*centeredGeo (expSuccess (a i) (ap i)) (rounded (a i) (x i))))-
       (∑i∈s,w i*(h i*centeredGeo (expSuccess (h i) (hp i)) (rounded (h i) (x i))))|≤
-      ∑i∈s,|w i|*(a i+h i):=by
+      ∑i∈s,|w i| *(a i+h i):=by
   filter_upwards [expNoise_nonnegative d] with x nx a ap s w
   rw [←sum_sub_distrib]
   calc _≤∑i∈s,|w i*(a i*centeredGeo (expSuccess (a i) (ap i)) (rounded (a i) (x i)))-
@@ -51,7 +51,7 @@ theorem stable_all_temperatures {d:ℕ} (h:Fin d→ℝ) (hp:∀i,0<h i):
 prefix/subset has at most three units of total centered rounding error
 when L²≤M. This holds simultaneously for all the eligible M. -/
 theorem stable_early_price (L:ℕ) (lp:0<L):
-    ∀ᵐx ∂expNoise L,∀(M:ℝ)(mp:0<M)(early:(L:ℝ)^2≤M)(s:Finset (Fin L)),
+    ∀ᵐx ∂expNoise L,∀(M:ℝ)(mp:0<M)(_early:(L:ℝ)^2≤M)(s:Finset (Fin L)),
     |(∑i∈s,(((L:ℝ)+i.val)/M)*centeredGeo (expSuccess (((L:ℝ)+i.val)/M) (by positivity)) (rounded (((L:ℝ)+i.val)/M) (x i)))-
       (∑i∈s,(1/(L:ℝ))*centeredGeo (expSuccess (1/(L:ℝ)) (by positivity)) (rounded (1/(L:ℝ)) (x i)))|≤3:=by
   have lp':0<(L:ℝ):=by exact_mod_cast lp
@@ -63,12 +63,11 @@ theorem stable_early_price (L:ℕ) (lp:0<L):
     apply (div_le_div_iff₀ mp lp').mpr
     have le:(i.val:ℝ)≤L:=by exact_mod_cast i.isLt.le
     nlinarith only [early,mul_le_mul_of_nonneg_right le lp'.le]
-  have C:=sum_le_sum (s:=s) (fun i _=>add_le_add_left (h i) (1/(L:ℝ)))
+  have C:=sum_le_sum (s:=s) (fun i _=>add_le_add_right (h i) (1/(L:ℝ)))
   simp only [sum_const,nsmul_eq_mul] at C
   have cs:(s.card:ℝ)≤L:=by exact_mod_cast (show s.card≤L by simpa using s.card_le_univ)
-  calc _≤_:=by simpa only [add_comm] using C
+  calc _≤(s.card:ℝ)*(2/(L:ℝ)+1/(L:ℝ)):=by simpa only [add_comm (1/(L:ℝ))] using C
        _≤(L:ℝ)*(2/(L:ℝ)+1/(L:ℝ)):=by
-          rw [add_comm (1/(L:ℝ)) (2/(L:ℝ))]
           exact mul_le_mul_of_nonneg_right cs (by positivity)
        _=3:=by field_simp [lp'.ne'];ring
 

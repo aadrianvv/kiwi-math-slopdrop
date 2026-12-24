@@ -27,15 +27,18 @@ theorem slab_price_inputs (j p:ℕ):
        residualConst p*(sqrt l)^p≤slabB p*K^(24*p):=by
   intro l m K
   have S:=true_dyadic_shapes j
-  have kp:0<K:=by exact_mod_cast S.2.1
-  have lb:l≤2^47*K^48:=by exact_mod_cast S.2.2.2.1
-  have mb:m≤2^48*K^48:=by exact_mod_cast S.2.2.2.2.1
+  have kp:0<K:=by dsimp only [K];exact_mod_cast S.2.1
+  have lb:l≤2^47*K^48:=by dsimp only [l,K];exact_mod_cast S.2.2.2.1
+  have mb:m≤2^48*K^48:=by dsimp only [m,K];exact_mod_cast S.2.2.2.2.1
   have R:0≤residualConst p:=by
     have G:0≤normalMoment p:=integral_nonneg (fun _=>by positivity)
     unfold residualConst prefixMomentConstant;positivity
   have root:sqrt l≤2^24*K^24:=by
     refine Real.sqrt_le_iff.mpr ⟨by positivity,?_⟩
-    exact lb.trans (by rw [mul_pow,←pow_mul,←pow_mul];norm_num;positivity)
+    apply lb.trans
+    have e:(2:ℝ)^47≤2^48:=by norm_num
+    calc _≤(2:ℝ)^48*K^48:=mul_le_mul_of_nonneg_right e (pow_nonneg kp.le _)
+         _=((2:ℝ)^24*K^24)^2:=by rw [mul_pow,←pow_mul,←pow_mul]
   refine ⟨mb,?_,?_⟩
   · apply (div_le_iff₀ (sq_pos_of_pos kp)).mpr
     have c:0≤(exp 1)^2*transportConstant:=mul_nonneg (sq_nonneg _) transport_nonneg
@@ -43,7 +46,7 @@ theorem slab_price_inputs (j p:ℕ):
          _≤(2^47*K^48)*((exp 1)^2*transportConstant):=mul_le_mul_of_nonneg_right lb c
          _=(slabV*K^46)*K^2:=by unfold slabV;ring
   · exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Real.sqrt_nonneg _) root p) R).trans_eq
-      (by rw [mul_pow,←pow_mul];unfold slabB;ring)
+      (by rw [mul_pow,←pow_mul K];unfold slabB;exact (mul_assoc _ _ _).symm)
 
 theorem slab_max_price (j p:ℕ)(large:96≤p):
     let l:ℝ:=chunkLength j;let m:ℝ:=chunkCount j;let K:ℝ:=costMesh j
@@ -55,12 +58,12 @@ theorem slab_max_price (j p:ℕ)(large:96≤p):
   let E:=exp (2^p*2^48*(slabV+B))
   let r:=K^47*√K
   have shape:=true_dyadic_shapes j
-  have K1:1≤K:=by exact_mod_cast shape.2.1
+  have K1:1≤K:=by dsimp only [K];exact_mod_cast shape.2.1
   have K0:0≤K:=zero_le_one.trans K1
   have Kp:1≤K^48:=one_le_pow₀ K1
   have sb:=slab_price_inputs j p
   have mb:m≤a*K^48:=sb.1
-  have lb:l≤b*K^48:=by exact_mod_cast shape.2.2.2.1
+  have lb:l≤b*K^48:=by dsimp only [l,b,K];exact_mod_cast shape.2.2.2.1
   have L1:l+1≤(b+1)*K^48:=by rw [add_mul,one_mul];exact add_le_add lb Kp
   have M0:0≤m:=Nat.cast_nonneg _
   have L0:0≤l:=Nat.cast_nonneg _
