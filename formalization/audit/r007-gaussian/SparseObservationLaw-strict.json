@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.SparseObservationLaw",
+  "scope": "Actual sparse readouts are standard Gaussian and are forced to be nonpositive by every sufficiently long literal survival event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SparseObservationLaw.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.SparseStationaryGram": "629d8969169d97e8a68a6de768e04a38e1a14ad0179f8c2646c6d58772fbd80a",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "0bd644066ef284e0e49eae67bd0c8f6e0a8321e498005cbd307448dc05933c09",
+  "object_sha256": "f3b25d51a9e594114812aaa219f7138ddf5db97ec4bc5f54ee982b842f52b23e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SparseObservationLaw\t0bd644066ef284e0e49eae67bd0c8f6e0a8321e498005cbd307448dc05933c09\tf3b25d51a9e594114812aaa219f7138ddf5db97ec4bc5f54ee982b842f52b23e\t3.621",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sparse_sample_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.force_sparse_sample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

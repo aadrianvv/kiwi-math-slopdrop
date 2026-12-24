@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.MarkMiddlePrice",
+  "scope": "Exact factorization of arbitrary Borel past/future observations through a monitored middle event.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/MarkMiddlePrice.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.MarkedTrace": "1f2cc3d2d1445c27335d2dc10196c4e45d81c23ab198a01515315f2b9e3363f2",
+    "KiwiLean.R007.MarkedFuture": "669a0f0caccfec9321042b1b5ffb89d1c6caff72f7b650be31fb15d05373d435",
+    "KiwiLean.R007.MarkCoordinates": "cb98180f39cddbc69c6469bc15bde6866edc5d9077a5c63edf38ab1700de8eea"
+  },
+  "source_sha256": "3602b6263fd56236d2ca4c400d9dd2eb2914b4d3e03545fad48ed2cd71b1d862",
+  "object_sha256": "cdad8ad9ddaf9c6e016460ac1c59c70bdab384830c4245f7acd61705eb41e184",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.MarkMiddlePrice\t3602b6263fd56236d2ca4c400d9dd2eb2914b4d3e03545fad48ed2cd71b1d862\tcdad8ad9ddaf9c6e016460ac1c59c70bdab384830c4245f7acd61705eb41e184\t3.650",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.two_mark_middle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
