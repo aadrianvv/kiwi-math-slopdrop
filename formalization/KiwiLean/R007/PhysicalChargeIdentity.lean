@@ -12,6 +12,7 @@ open Finset Set
 theorem sum_selected_outside {r d:ℕ} (e:Fin r ↪ Fin d) (x:Fin d→ℤ):
     (∑j:Fin d,x j)=(∑i:Fin r,x (e i))+(∑k:OffSites e,x k.val) := by
   classical
+  let : Fintype (Set.range e):=Subtype.fintype (fun j:Fin d=>j∈Set.range e)
   let en:=Equiv.ofInjective e e.injective
   have E: (∑i:Fin r,x (e i))=∑j:Set.range e,x j.val:=
     en.sum_comp (fun j:Set.range e=>x j.val)
@@ -27,7 +28,7 @@ def residualLinear {r d f:ℕ} (e:Fin r ↪ Fin d) (b:Fin r ↪ Fin f)
     (w:Fin d→ℤ) (t:Fin f→ℤ) (z:ResPair e b):ℤ:=by
   classical
   exact ((∑j:OffSites e,w j.val*(z.1.1 j:ℤ))+(∑j:OffSites b,t j.val*(z.1.2 j:ℤ)))+
-    (∑i:Fin r,w (e i)*((z.2 i).toNat:ℤ)+t (b i)*((-z.2 i).toNat:ℤ))
+    (∑i:Fin r,(w (e i)*((z.2 i).toNat:ℤ)+t (b i)*((-z.2 i).toNat:ℤ)))
 theorem linear_peel {r d f:ℕ} (e:Fin r ↪ Fin d) (b:Fin r ↪ Fin f)
     (w:Fin d→ℤ) (t:Fin f→ℤ) (x:(Fin d→ℕ)×(Fin f→ℕ)):
     linearPair w t x=residualLinear e b w t (peelWingPair e b x).1+
@@ -37,7 +38,7 @@ theorem linear_peel {r d f:ℕ} (e:Fin r ↪ Fin d) (b:Fin r ↪ Fin f)
   rw [sum_selected_outside e (fun j=>w j*(x.1 j:ℤ)),sum_selected_outside b (fun j=>t j*(x.2 j:ℤ))]
   dsimp only [peelWingPair]
   have J:(∑i:Fin r,w (e i)*(x.1 (e i):ℤ))+(∑i:Fin r,t (b i)*(x.2 (b i):ℤ))=
-    (∑i:Fin r,w (e i)*((↑(x.1 (e i)):ℤ)-↑(x.2 (b i))).toNat+t (b i)*(-((↑(x.1 (e i)):ℤ)-↑(x.2 (b i)))).toNat)+
+    (∑i:Fin r,(w (e i)*((↑(x.1 (e i)):ℤ)-↑(x.2 (b i))).toNat+t (b i)*(-((↑(x.1 (e i)):ℤ)-↑(x.2 (b i)))).toNat))+
     (∑i:Fin r,(w (e i)+t (b i))*(min (x.1 (e i)) (x.2 (b i)):ℤ)):=by
     simp only [←sum_add_distrib]
     apply sum_congr rfl
@@ -46,6 +47,7 @@ theorem linear_peel {r d f:ℕ} (e:Fin r ↪ Fin d) (b:Fin r ↪ Fin f)
     have A:(a:ℤ)=((a-u:ℤ).toNat:ℤ)+(min a u:ℤ):=by omega
     have B:(u:ℤ)=((-(a-u:ℤ)).toNat:ℤ)+(min a u:ℤ):=by omega
     linear_combination w (e i)*A+t (b i)*B
+  push_cast
   linarith only [J]
 
 def physicalWeight {d:ℕ} (i:Fin d):ℤ:=i.val+1
@@ -79,12 +81,10 @@ theorem actual_two_sizes {r s d f:ℕ} (e:Fin r ↪ Fin d) (b:Fin r ↪ Fin f) (
   constructor
   · rw [area_first,linear_peel e b physicalWeight 0,linear_peel g h physicalWeight 0]
     simp only [Pi.zero_apply,add_zero,e',g',mul_assoc,←mul_sum]
-    change _=baseFirst e b g h (y.1,z.1)+_+_
     unfold baseFirst integerCharge
     ring
   · rw [area_second,linear_peel e b 0 physicalWeight,linear_peel g h 0 physicalWeight]
     simp only [Pi.zero_apply,zero_add,b',h',mul_assoc,←mul_sum]
-    change _=baseSecond e b g h (y.1,z.1)+_+_
     unfold baseSecond integerCharge
     ring
 

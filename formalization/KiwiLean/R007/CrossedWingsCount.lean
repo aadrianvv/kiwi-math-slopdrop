@@ -57,7 +57,7 @@ theorem conjugate_square_le_comparison (n:ℕ):
     (Nat.card (ConjParts n))^2 ≤
       ((Nat.sqrt n+1)*(n+1))*Nat.card (OrderedParts n) := by
   classical
-  letI : ∀i:BinKey n,Finite (Bin n i):=fun i=>Finite.of_injective (fun v:Bin n i=>v.val) Subtype.val_injective
+  let : ∀i:BinKey n,Finite (Bin n i):=fun i=>Finite.of_injective (fun v:Bin n i=>v.val) Subtype.val_injective
   let c:BinKey n→ℕ:=fun i=>Nat.card (Bin n i)
   have f:(∑i:BinKey n,c i)^2 ≤ Fintype.card (BinKey n)*(∑i:BinKey n,(c i)^2) := by
     simpa only [Finset.card_univ,Nat.cast_id] using sq_sum_le_card_mul_sum_sq (s:=univ) (f:=c)

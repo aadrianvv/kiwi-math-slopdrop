@@ -32,10 +32,10 @@ def token {n K:ℕ} (p:Poor n K) (j:Fin K):Letter n:=by
 theorem token_count {n K:ℕ} (p:Poor n K) (j:Fin K):
     (token p j).2.val=p.val.parts.count (token p j).1.val:=by
   classical
-  unfold token
-  split_ifs with h
-  · rfl
-  · change 0=p.val.parts.count 0
+  by_cases h:j.val < Fintype.card (↑(support p.val))
+  · simp only [token,dite_eq_left h]
+  · simp only [token,dite_eq_right h]
+    change 0=p.val.parts.count 0
     exact (Multiset.count_eq_zero.mpr fun H=>(lt_irrefl (0:ℕ)) (p.val.parts_pos H)).symm
 
 theorem token_reads {n K:ℕ} (p:Poor n K) {a:ℕ} (h:a∈p.val.parts):
@@ -47,7 +47,7 @@ theorem token_reads {n K:ℕ} (p:Poor n K) {a:ℕ} (h:a∈p.val.parts):
   have ht:t.val<K:=t.isLt.trans_le (by simpa only [Fintype.card_coe] using p.property)
   let j:Fin K:=⟨t.val,ht⟩
   refine ⟨j,?_⟩
-  simp only [token,dif_pos (show j.val<Fintype.card (↑(support p.val)) from t.isLt)]
+  simp only [token,dite_eq_left (show j.val<Fintype.card (↑(support p.val)) from t.isLt)]
   exact congrArg Subtype.val (e.symm_apply_apply b)
 
 theorem token_injective (n K:ℕ):Function.Injective (@token n K):=by

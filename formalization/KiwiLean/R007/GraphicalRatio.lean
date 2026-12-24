@@ -12,7 +12,7 @@ open scoped ENNReal Topology
 
 def graphMass (n:ℕ):ℝ:=(boltzLaw (liveTilt n)).real (allCuts n id)
 theorem graphMass_le (n:ℕ):graphMass n≤baseMass n:=by
-  apply measureReal_mono
+  refine measureReal_mono ?_ (measure_ne_top _ _)
   rintro u ⟨H,K⟩
   refine ⟨H,fun k h=>?_⟩
   have E:=K k h
@@ -45,7 +45,7 @@ theorem weighted_window_error {e:ℝ} (he:0<e):
   rw [←X,Y]
   push_cast
   field_simp [tailRoot_pos.ne',(sub_pos.mpr tailRoot_lt_one).ne']
-  <;> ring
+  ring
 
 theorem all_shifted_price_ratio :
     Tendsto (fun n=>graphMass n/baseMass n) atTop (𝓝 1) := by
@@ -59,7 +59,8 @@ theorem all_shifted_price_ratio :
   have large:∀ᶠ n:ℕ in atTop,1≤e*(liveHalf n:ℝ):=by
     have H:=((tendsto_natCast_atTop_atTop (R:=ℝ)).comp liveHalf_tendsto).eventually_ge_atTop (1/e)
     filter_upwards [H] with n hn
-    linarith only [(div_le_iff₀ e0).mp hn]
+    change 1/e≤(liveHalf n:ℝ) at hn
+    simpa only [mul_comm e] using (div_le_iff₀ e0).mp hn
   have small:∀ᶠ n:ℕ in atTop,(liveHalf n:ℝ)^7*winError e (liveHalf n)<ε*c/3:=
     (weighted_window_error e0).eventually (gt_mem_nhds (by positivity))
   filter_upwards [lower,large,small] with n hn hl hs
@@ -68,7 +69,10 @@ theorem all_shifted_price_ratio :
   have mp:0<(m:ℝ):=by exact_mod_cast liveHalf_pos n
   have m7:0<(m:ℝ)^7:=pow_pos mp _
   have c0:0<C:=pos_of_mul_pos_right (cp.trans_le hn) m7.le
-  have E:C-G≤64*e*C+winError e m:=mode_window_deficit n m (liveHalf_pos n) e0 es hl
+  change c≤(m:ℝ)^7*C at hn
+  change (m:ℝ)^7*winError e m<ε*c/3 at hs
+  have E:C-G≤64*e*C+winError e m:=by
+    simpa only [winError,←add_assoc] using mode_window_deficit n m (liveHalf_pos n) e0 es hl
   have W:winError e m<ε/3*C:=by
     apply (lt_of_mul_lt_mul_left (a:=(m:ℝ)^7) _ m7.le)
     have k:=mul_le_mul_of_nonneg_left hn (show 0≤ε/3 by positivity)

@@ -29,14 +29,14 @@ theorem slope_modulus {e:ℝ} (he:0<e):∃r:ℝ,0<r∧∀x:ℝ,|x-b|<r → |marg
 theorem target_true (M:ℝ) (p:0<M) (d:ℕ):
     targetArea M d = (d:ℝ)^2+2*chargeMean 1 (fun i:Fin d=>geomSuccess (boltzTilt M p) i.val) := by
   unfold targetArea chargeMean
-  rw [Fin.sum_univ_eq_sum_range (fun j=>(((1+j:ℕ):ℕ):ℝ)*geoMean (geomSuccess (boltzTilt M p) j))]
+  rw [Fin.sum_univ_eq_sum_range (fun j:ℕ=>(((1:ℕ):ℝ)+(j:ℝ))*geoMean (geomSuccess (boltzTilt M p) j))]
   congr 2;apply sum_congr rfl;intro i _
   rw [boltzmann_success_as_exp M p i]
   let t:=((i:ℝ)+1)/M
   have tp:0<t:=by dsimp [t];positivity
   have e:(exp t)≠0:=(exp_pos _).ne'
   have e1:exp t≠1:=ne_of_gt (one_lt_exp_iff.mpr tp)
-  change ((i:ℝ)+1)/(exp t-1)=((1+i:ℕ):ℝ)*((1-(1-exp (-t)))/(1-exp (-t)))
+  change ((i:ℝ)+1)/(exp t-1)=(1+(i:ℝ))*((1-(1-exp (-t)))/(1-exp (-t)))
   rw [sub_sub_cancel,Real.exp_neg]
   have z:1-(exp t)⁻¹≠0:=by intro H;apply e1;field_simp [e] at H;linarith
   push_cast;field_simp [e,e1,sub_ne_zero.mpr e1,z];ring
@@ -44,7 +44,7 @@ theorem target_true (M:ℝ) (p:0<M) (d:ℕ):
 theorem target_area_step (M:ℝ) (p:0<M) (d:ℕ):
     targetArea M (d+1)-targetArea M d=M*marginalSlope (((d:ℝ)+1)/M)-1 := by
   unfold targetArea marginalSlope;rw [sum_range_succ];push_cast
-  field_simp [p.ne'] <;> ring
+  field_simp [p.ne']; ring
 
 theorem target_center_window {M e:ℝ} (p:0<M) (a K:ℕ)
     (H:∀j<K,|marginalSlope (((a+j:ℕ)+1:ℝ)/M)-4*b|≤e):

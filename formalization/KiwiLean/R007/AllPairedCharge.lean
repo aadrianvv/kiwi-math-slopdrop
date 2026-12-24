@@ -56,8 +56,10 @@ theorem pair_price_fold (q:Tilt) (a b n:ℕ):
     classical
     simpa only [sidePairPrice,commonEvent,bridgeIntegral] using actual_unequal_paired_price q s t n
   rcases le_total b a with h|h
-  · rw [min_eq_right h,max_eq_left h];convert H b (a-b) using 1;omega
-  · rw [pair_price_comm,min_eq_left h,max_eq_right h];convert H a (b-a) using 1;omega
+  · rw [min_eq_right h,max_eq_left h]
+    simpa only [show b+(a-b)=a by omega] using H b (a-b)
+  · rw [min_eq_left h,max_eq_right h]
+    exact (pair_price_comm q a b n).trans (by simpa only [show a+(b-a)=b by omega] using H a (b-a))
 
 def pairAtSize (n:ℕ):Set (DurfeeCode × DurfeeCode):=
   {z|(z.1.area=n ∧ z.2.area=n) ∧ Dominates z.1.shape z.2.shape}
@@ -83,7 +85,7 @@ theorem global_unequal_bridge (q:Tilt) (n:ℕ):
       ((ENNReal.ofReal (normalizer q))⁻¹*((ENNReal.ofReal (normalizer q))⁻¹*
         ∑'j:ℕ×ℕ,ENNReal.ofReal (sideWeight q j.1)*(ENNReal.ofReal (sideWeight q j.2)*
           bridgeIntegral q (min j.1 j.2) (max j.1 j.2-min j.1 j.2) n)))) := by
-  rw [comparison_conditional_probability q n,cond,Measure.prod_smul_left,Measure.prod_smul_right,
+  rw [comparison_conditional_probability q n,ProbabilityTheory.cond,Measure.prod_smul_left,Measure.prod_smul_right,
     Measure.smul_apply,Measure.smul_apply,smul_eq_mul,smul_eq_mul,Measure.prod_restrict,
     Measure.restrict_apply MeasurableSet.of_discrete]
   have E:{z:DurfeeCode×DurfeeCode|testPair z} ∩ (atArea n ×ˢ atArea n)=pairAtSize n:=by
