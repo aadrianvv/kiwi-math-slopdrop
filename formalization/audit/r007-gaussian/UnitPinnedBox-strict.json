@@ -1,0 +1,33 @@
+{
+  "module": "KiwiLean.R007.UnitPinnedBox",
+  "scope": "Actual positive mass for the negative hard unit window jointly with a nonpositive exterior box; genuine independent real pins.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UnitPinnedBox.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CuspUnitSupport": "54a7438c84e0eaa61515f6e7680c01869b2a21be4aac28ea9edab870d0bc14c0",
+    "KiwiLean.R007.ExteriorBoxMass": "43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b"
+  },
+  "source_sha256": "8a88d426c71960ef6f510dc398aa2ea3347372946e66d72c957e4a0c57e39279",
+  "object_sha256": "9b31697dec1ebdec12bd1bd982d60031785f1de692859c7ce7343a4e168b6494",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UnitPinnedBox\t8a88d426c71960ef6f510dc398aa2ea3347372946e66d72c957e4a0c57e39279\t9b31697dec1ebdec12bd1bd982d60031785f1de692859c7ce7343a4e168b6494\t5.886",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.unitHard_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pinnedNegative_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

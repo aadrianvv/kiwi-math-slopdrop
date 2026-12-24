@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.UnitPatchObservation",
+  "scope": "Almost-sure representation of an arbitrary finite moving unit Gaussian patch as interior observation plus its two exterior coordinates.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/UnitPatchObservation.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.UnitPatchGram": "508730844b149e5e66f83097941bf25da83cc3a9f67431c021a9051f50d70097"
+  },
+  "source_sha256": "72e0b8ee416f1689f280d2799172f1ffab30ad83dbbf6a877ab7c9ef225d340e",
+  "object_sha256": "7f0b2d167eb6614a60a5c9d10ca8181cf07045c830fe7d1ff74c6bb9bd7256bd",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.UnitPatchObservation\t72e0b8ee416f1689f280d2799172f1ffab30ad83dbbf6a877ab7c9ef225d340e\t7f0b2d167eb6614a60a5c9d10ca8181cf07045c830fe7d1ff74c6bb9bd7256bd\t4.855",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.patch_observation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

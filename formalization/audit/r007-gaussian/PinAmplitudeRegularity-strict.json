@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.PinAmplitudeRegularity",
+  "scope": "A positive log-concave limiting pin response is continuous, and pin displacements can move with the window length.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/PinAmplitudeRegularity.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "ecec071d201d5c46de9b745471efcc2a12338fc14713b9275520156dd4ac02d0",
+  "object_sha256": "1c2eeaabdf141a54aaace001fa32942da257b6066b1d63aea35b322fcce393ef",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.PinAmplitudeRegularity\tecec071d201d5c46de9b745471efcc2a12338fc14713b9275520156dd4ac02d0\t1c2eeaabdf141a54aaace001fa32942da257b6066b1d63aea35b322fcce393ef\t4.773",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.pin_amplitude_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.moving_pin_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
