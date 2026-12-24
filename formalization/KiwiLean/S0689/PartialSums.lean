@@ -1,0 +1,125 @@
+module
+
+public import KiwiLean.S0689.Weighted
+
+@[expose] public section
+
+namespace KiwiLean.S0689.Weighted
+
+noncomputable section
+
+open Filter Finset Function Topology
+open scoped Topology
+
+def partialSum (p : ℕ → ℤ) (k : ℕ → ℤ) (n : ℕ) : ℝ :=
+  ∑ i ∈ range n, (k i : ℝ) * (p i : ℝ)
+
+theorem sum_Ico_weightTerm_le_tailNorm (A : PositiveWeights) {k : ℕ → ℤ}
+    (hk : SummableWeighted A k) (J n : ℕ) :
+    (∑ j ∈ Ico J n, weightTerm A k j) ≤ tailNorm A k J := by
+  rw [Finset.sum_Ico_eq_sum_range]
+  unfold tailNorm
+  have hs : Summable (fun i ↦ weightTerm A k (i + J)) :=
+    (summable_nat_add_iff J).mpr hk
+  have h := Summable.sum_le_tsum (f := fun i ↦ weightTerm A k (i + J))
+    (range (n - J)) (fun i _ ↦ weightTerm_nonneg A k (i + J)) hs
+  convert h using 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Nat.add_comm]
+
+theorem tailNorm_nonneg (A : PositiveWeights) (k : ℕ → ℤ) (J : ℕ) :
+    0 ≤ tailNorm A k J := by
+  unfold tailNorm
+  exact tsum_nonneg (fun i ↦ weightTerm_nonneg A k (i + J))
+
+theorem abs_sum_Ico_div_le_tailNorm
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ} {k : ℕ → ℤ}
+    (hp : ∀ j, 0 < p j) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (hk : SummableWeighted A k) (J n : ℕ) :
+    |(∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ))| / (p n : ℝ) ≤ M * tailNorm A k J := by
+  have hsum := General.abs_sum_le_mul_cost (p := p) (a := A.coeff) (M := M) (i := n)
+    hp (fun j hj ↦ hratio j n hj) (Ico J n) (fun j hj ↦ (Finset.mem_Ico.mp hj).2) k
+  have hcost : (∑ j ∈ Ico J n, A.coeff j * |(k j : ℝ)|) ≤ tailNorm A k J := by
+    simpa only [weightTerm] using sum_Ico_weightTerm_le_tailNorm A hk J n
+  have hpn : 0 < (p n : ℝ) := by exact_mod_cast hp n
+  apply (div_le_iff₀ hpn).mpr
+  calc
+    |(∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ))| ≤
+        (M * (p n : ℝ)) * (∑ j ∈ Ico J n, A.coeff j * |(k j : ℝ)|) := hsum
+    _ ≤ (M * (p n : ℝ)) * tailNorm A k J :=
+      mul_le_mul_of_nonneg_left hcost (by positivity)
+    _ = M * tailNorm A k J * (p n : ℝ) := by ring
+
+theorem one_add_le_of_strictMono_int {p : ℕ → ℤ} (hp0 : p 0 = 1)
+    (hp : StrictMono p) (n : ℕ) : ((n + 1 : ℕ) : ℤ) ≤ p n := by
+  induction n with
+  | zero => simp [hp0]
+  | succ n ih =>
+      have h : p n < p (n + 1) := hp (by omega)
+      push_cast
+      omega
+
+theorem tendsto_cast_of_strictMono_int {p : ℕ → ℤ} (hp0 : p 0 = 1)
+    (hp : StrictMono p) : Tendsto (fun n ↦ (p n : ℝ)) atTop atTop := by
+  have hnat : Tendsto (fun n : ℕ ↦ (n : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop
+  refine tendsto_atTop_mono (f := fun n : ℕ ↦ (n : ℝ)) (fun n ↦ ?_) hnat
+  have h := one_add_le_of_strictMono_int hp0 hp n
+  have h' : n ≤ p n := by omega
+  exact_mod_cast h'
+
+theorem tendsto_partialSum_div
+    {p : ℕ → ℤ} {A : PositiveWeights} {M : ℝ} {k : ℕ → ℤ}
+    (hp0 : p 0 = 1) (hp : StrictMono p) (hM : 0 < M)
+    (hratio : ∀ j i, j < i → (p j : ℝ) ≤ M * A.coeff j * (p i : ℝ))
+    (hk : SummableWeighted A k) :
+    Tendsto (fun n ↦ partialSum p k n / (p n : ℝ)) atTop (𝓝 0) := by
+  have hppos : ∀ j, 0 < p j := by
+    intro j
+    have h := hp.monotone (Nat.zero_le j)
+    rw [hp0] at h
+    omega
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  obtain ⟨J, hJ⟩ := Metric.tendsto_atTop.mp (tendsto_tailNorm A k)
+    (ε / (2 * M)) (by positivity)
+  have hJ0 := hJ J le_rfl
+  have hnonneg : 0 ≤ tailNorm A k J := tailNorm_nonneg A k J
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg hnonneg] at hJ0
+  have htailSmall : M * tailNorm A k J < ε / 2 := by
+    have h := (lt_div_iff₀ (show 0 < 2 * M by positivity)).mp hJ0
+    nlinarith
+  let C : ℝ := ∑ i ∈ range J, (k i : ℝ) * (p i : ℝ)
+  have hinitial : Tendsto (fun n ↦ C / (p n : ℝ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_cast_of_strictMono_int hp0 hp)
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hinitial (ε / 2) (half_pos hε)
+  refine ⟨max N J, fun n hn ↦ ?_⟩
+  have hNn : N ≤ n := (le_max_left _ _).trans hn
+  have hJn : J ≤ n := (le_max_right _ _).trans hn
+  have hpn : 0 < (p n : ℝ) := by exact_mod_cast hppos n
+  have hhead := hN n hNn
+  rw [Real.dist_eq, sub_zero] at hhead
+  have htail := abs_sum_Ico_div_le_tailNorm (p := p) (A := A) (M := M)
+    hppos hM hratio hk J n
+  have htail' : |(∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ)) / (p n : ℝ)| ≤
+      M * tailNorm A k J := by
+    rw [abs_div, abs_of_pos hpn]
+    exact htail
+  rw [Real.dist_eq, sub_zero]
+  have hsplit : partialSum p k n / (p n : ℝ) = C / (p n : ℝ) +
+      (∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ)) / (p n : ℝ) := by
+    dsimp [partialSum, C]
+    rw [← Finset.sum_range_add_sum_Ico _ hJn, add_div]
+  rw [hsplit]
+  calc
+    |C / (p n : ℝ) + (∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ)) / (p n : ℝ)| ≤
+        |C / (p n : ℝ)| + |(∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ)) / (p n : ℝ)| :=
+      abs_add_le _ _
+    _ < ε / 2 + ε / 2 := add_lt_add hhead (htail'.trans_lt htailSmall)
+    _ = ε := by ring
+
+end
+
+end KiwiLean.S0689.Weighted

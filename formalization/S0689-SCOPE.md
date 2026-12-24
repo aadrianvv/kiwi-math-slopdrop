@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, completeness of the closed relation quotient, exact quotient norm/distances, density of the canonical integer image, and dense cyclic generators arbitrarily close to zero, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, uniform metric separation of nonzero zero-sum relations, completeness of the closed relation quotient, exact quotient norm/distances, density of the canonical integer image, dense cyclic generators arbitrarily close to zero, and the partial-sum ratio limit used by the greedy section, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -77,19 +77,29 @@ For a nonzero integer `r`, let `H` be the topological closure of the cyclic subg
 1 = k * generator (i+1) - (k * (i+3) + 1) * generator i.
 ```
 
-Thus consecutive factorial generators are coprime, `pairCoeff n` represents `1` using only indices `n` and `n+1`, and every tail satisfies the required Bézout condition. The standard inverse-limit theorem proves `weight → 0`, and `factorial_dense_cyclic_integerClasses` gives the complete dense-cyclic-generator component for the supplied factorial family. The stable greedy section, total separation, small inductive dimension, and Gleason partition remain open.
+Thus consecutive factorial generators are coprime, `pairCoeff n` represents `1` using only indices `n` and `n+1`, and every tail satisfies the required Bézout condition. The standard inverse-limit theorem proves `weight → 0`, and `factorial_dense_cyclic_integerClasses` gives the complete dense-cyclic-generator component for the supplied factorial family.
+
+### Partial-sum asymptotics for the greedy section
+
+`KiwiLean/S0689/PartialSums.lean` defines the real ordinary partial sum `partialSum p k n = ∑ i < n, (k i : ℝ) * (p i : ℝ)`. It proves that a shifted finite `Ico` weight sum is at most `tailNorm A k J` by reindexing to `range (n-J)` and applying `Summable.sum_le_tsum` to the shifted summable family. The existing generator-ratio estimate then gives
+
+```text
+|∑ j ∈ Ico J n, (k j : ℝ) * (p j : ℝ)| / (p n : ℝ) ≤ M * tailNorm A k J.
+```
+
+Strict monotonicity and `p 0 = 1` imply `n+1 ≤ p n`, hence `(p n : ℝ) → ∞`. For the final limit, choose `J` with `M * tailNorm A k J < ε/2`; the fixed head divided by `p n` tends to zero, so it is eventually below `ε/2`. Splitting `partialSum` at `J` and applying the triangle inequality proves `tendsto_partialSum_div : Tendsto (fun n => partialSum p k n / (p n : ℝ)) atTop (𝓝 0)` for every `SummableWeighted A k`. This is the analytic prerequisite for the stable greedy expansion; the expansion itself, total separation, small inductive dimension, and Gleason partition remain open.
 
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient KiwiLean.S0689.Generators KiwiLean.S0689.FactorialCyclic
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp KiwiLean.S0689.Quotient KiwiLean.S0689.Generators KiwiLean.S0689.FactorialCyclic KiwiLean.S0689.PartialSums
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all eight modules, the audit, and the replay script, compiles all eight modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 84 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all nine modules, the audit, and the replay script, compiles all nine modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 90 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The quotient norm and distances are exactly identified with the integer representation infimum, and the canonical integer image is dense. Dense cyclic generators arbitrarily close to zero are now proved in general from finite tail Bézout representations and for the explicit factorial family. The stable greedy section, total separation, small inductive dimension exactly one, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation subgroup is proved closed and its quotient complete. The quotient norm and distances are exactly identified with the integer representation infimum, and the canonical integer image is dense. Dense cyclic generators arbitrarily close to zero are now proved in general from finite tail Bézout representations and for the explicit factorial family. The partial-sum ratio limit required by the greedy section is now proved. The stable greedy section itself, total separation, small inductive dimension exactly one, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is also proved complete. No general topological closure is claimed.

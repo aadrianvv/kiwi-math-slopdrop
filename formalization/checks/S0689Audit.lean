@@ -5,6 +5,7 @@ import KiwiLean.S0689.Lp
 import KiwiLean.S0689.Quotient
 import KiwiLean.S0689.Generators
 import KiwiLean.S0689.FactorialCyclic
+import KiwiLean.S0689.PartialSums
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -90,3 +91,9 @@ import KiwiLean.S0689.FactorialCyclic
 #print axioms KiwiLean.S0689.exists_tail_weightedSum_eq_one
 #print axioms KiwiLean.S0689.tendsto_weight
 #print axioms KiwiLean.S0689.factorial_dense_cyclic_integerClasses
+#print axioms KiwiLean.S0689.Weighted.sum_Ico_weightTerm_le_tailNorm
+#print axioms KiwiLean.S0689.Weighted.tailNorm_nonneg
+#print axioms KiwiLean.S0689.Weighted.abs_sum_Ico_div_le_tailNorm
+#print axioms KiwiLean.S0689.Weighted.one_add_le_of_strictMono_int
+#print axioms KiwiLean.S0689.Weighted.tendsto_cast_of_strictMono_int
+#print axioms KiwiLean.S0689.Weighted.tendsto_partialSum_div
