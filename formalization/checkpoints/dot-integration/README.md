@@ -22,6 +22,12 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 * **34.** [SumOfVariables](../../KiwiLean/P26a/SumOfVariables.lean) reduces generic anisotropy to the sum of the variables over the parameter field. The regular reduction, duality and this single anisotropy condition remain inputs. [ExtendRegular](../../KiwiLean/P26a/ExtendRegular.lean) proves preservation of regularity under field extension.
 * **41.** For n ≥ 256, [SmallOrders](../../KiwiLean/R411/SmallOrders.lean) proves the exponential endpoint bound in §6.2 through k = 49 and beats both bounds in (6) for 3 ≤ k ≤ 37. [LargeOrders](../../KiwiLean/R411/LargeOrders.lean) proves the §6.3 exponential bound for 4 ≤ n−k ≤ 49 and beats the central bound in (6) through n−k = 25. The interior estimates still need proofs for the original function class.
 
+### Comparison results
+
+* **7.** [LogarithmicRusso](../../KiwiLean/R404/LogarithmicRusso.lean) and [GateLogarithmic](../../KiwiLean/R404/GateLogarithmic.lean) recover the lower bound even when the normalized gate probability is allowed to decay as the reciprocal of one plus the scaled bias. [GateAreaExtension](../../KiwiLean/R404/GateAreaExtension.lean) reduces this to a local bound and control of the probability times area across scales. [The cutoff construction](../../KiwiLean/R404/Dec24GPSCofinalSpatialEq6.lean) accepts the mixed shortcut estimates directly.
+* **34.** [CanonicalInput](../../KiwiLean/P26a/CanonicalInput.lean) constructs the reduction data over the generic parameter field. The ranked conclusions now follow from two explicit hypotheses on the actual face ring, the face-ring theorem and Karu–Xiao anisotropy for the sum of the variables.
+* **41.** [MiddleOrders](../../KiwiLean/R411/MiddleOrders.lean) proves the endpoint bound in §6.1 for k and n−k at least 50, improving the leading factor to 0.22. [NearLarge](../../KiwiLean/R411/NearLarge.lean) constructs a single admissible test beating the sum of the first estimate in (9) and the second in (10) throughout §6.3, for every first node beyond the cutoff.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
