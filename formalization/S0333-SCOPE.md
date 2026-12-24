@@ -1,6 +1,6 @@
 # S0333 formalization scope
 
-Status: 🟡 verified explicit finite-chain semantics, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; absorption lower bounds and asymptotic families remain open.
+Status: 🟡 verified explicit finite-chain semantics, finite-horizon path probabilities, the abstract rank kernel, algebraic excursion estimate, and the complete raw-cut/`κ` bound including `κ ≤ 6`; the excursion probability bound, absorption lower bounds, and asymptotic families remain open.
 
 ## Checked statements
 
@@ -19,6 +19,12 @@ rankExcursionSuccess K ρ = ρ^(K-1) / (∑ i ∈ range K, ρ^i).
 The proof uses the finite geometric-sum identity in the denominator-positive form `(1-ρ^K)/(1-ρ)`. Since every term is positive and the zeroth term is one, `rankExcursionSuccess_le` proves `rankExcursionSuccess K ρ ≤ ρ^(K-1)`. `rankExcursionSuccess_one_half_le` specializes this to `ρ = 1/2`, the ratio used by the manuscript’s `p = 1/3` example.
 
 These are exact algebraic lemmas only. They do not define a hitting time or a strong Markov property.
+
+### Finite-horizon paths and the abstract rank kernel
+
+`KiwiLean/S0333/FinPath.lean` defines indexed finite paths `FinPath V x n`, with exactly `n` transitions and recursive `Fintype` and `DecidableEq` instances. Path mass is the product of one-step masses. For a nonnegative kernel with row sums one, `sum_mass` proves that all length-`n` path masses sum to one. The recursive predicates `Hits` and `HitBefore` define finite-horizon hitting events; `eventProb`, `hitProb`, and `hitBeforeProb` sum their path masses. The module proves nonnegativity, the upper bound one, exact zero- and one-step recursion formulas, and monotonicity of `hitProb` in the horizon. These are finite-path statements and do not yet invoke an infinite path space or a strong Markov theorem.
+
+`KiwiLean/S0333/RankChain.lean` defines the abstract rank state `Fin (K+1)` and its zero-absorbing, top-hold/down, and interior down/up kernel `rankStep`. It proves nonnegativity, total mass one, and the exact weighted-sum formulas at zero, at the top, and in the interior. This kernel is not yet coupled to the actual countdown chain, and no hitting-probability bound has yet been proved from it.
 
 `KiwiLean/S0333/Chain.lean` now defines the actual finite state `State T K = Option (Σ _ : Fin T, Word K)`, where `Word K = Σ k : Fin K, Fin k → Bool` is a binary word of length `k < K`. It defines the empty word, dependent append and erase operations, and the countdown predecessor. `card_Word` proves exactly `2^K-1` words by the finite geometric sum, and `card_State` proves exactly `1+T(2^K-1)` states.
 
@@ -62,8 +68,8 @@ From `formalization` run:
 ./replays/check-s0333.sh
 ```
 
-The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `Chain.lean`, `Flow.lean`, and `Routing.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 33 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
+The script builds the pinned dependencies, checks source hashes, compiles `Rank.lean`, `FinPath.lean`, `Chain.lean`, `Flow.lean`, `Routing.lean`, and `RankChain.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and prints 53 axiom reports. The final cold replay passed, and every report contains only `propext`, `Classical.choice`, and `Quot.sound` (with some computational lemmas using only a subset).
 
 ## Outstanding ranked scope
 
-The actual gambler’s-ruin hitting probability and strong Markov excursion argument, expected absorption lower bounds, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.
+The actual gambler’s-ruin hitting probability bound, its coupling to the countdown chain, the strong Markov excursion argument, expected absorption lower bounds, the `Ω(√n)` family with `κ ≤ 6`, and the general `Ω(n^η)` family for every `η < 1` remain unformalized. The checked state/kernel semantics, label decrease, explicit append flow, and complete cut bound are not claimed as an absorption closure.

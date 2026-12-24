@@ -2,6 +2,8 @@ import KiwiLean.S0333.Rank
 import KiwiLean.S0333.Chain
 import KiwiLean.S0333.Flow
 import KiwiLean.S0333.Routing
+import KiwiLean.S0333.FinPath
+import KiwiLean.S0333.RankChain
 
 #print axioms KiwiLean.S0333.rankExcursionSuccess_eq_geometric
 #print axioms KiwiLean.S0333.rankExcursionSuccess_le
@@ -36,3 +38,23 @@ import KiwiLean.S0333.Routing
 #print axioms KiwiLean.S0333.cutRatio_le_two_div
 #print axioms KiwiLean.S0333.cutKappa_le_two_div
 #print axioms KiwiLean.S0333.cutKappa_le_six
+#print axioms KiwiLean.S0333.FinPath.mass_nonneg
+#print axioms KiwiLean.S0333.FinPath.sum_mass
+#print axioms KiwiLean.S0333.FinPath.eventProb_nonneg
+#print axioms KiwiLean.S0333.FinPath.eventProb_le_one
+#print axioms KiwiLean.S0333.FinPath.eventProb_cons
+#print axioms KiwiLean.S0333.FinPath.hitProb_zero
+#print axioms KiwiLean.S0333.FinPath.hitProb_succ
+#print axioms KiwiLean.S0333.FinPath.hitBeforeProb_zero
+#print axioms KiwiLean.S0333.FinPath.hitBeforeProb_succ
+#print axioms KiwiLean.S0333.FinPath.hitProb_nonneg
+#print axioms KiwiLean.S0333.FinPath.hitProb_le_one
+#print axioms KiwiLean.S0333.FinPath.hitBeforeProb_nonneg
+#print axioms KiwiLean.S0333.FinPath.hitBeforeProb_le_one
+#print axioms KiwiLean.S0333.FinPath.hitProb_step
+#print axioms KiwiLean.S0333.FinPath.hitProb_monotone
+#print axioms KiwiLean.S0333.rankStep_nonneg
+#print axioms KiwiLean.S0333.rankStep_weighted_zero
+#print axioms KiwiLean.S0333.rankStep_weighted_top
+#print axioms KiwiLean.S0333.rankStep_weighted_interior
+#print axioms KiwiLean.S0333.rankStep_total
