@@ -55,6 +55,10 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 * **34.** [LowerSocle](../../KiwiLean/P26a/LowerSocle.lean) proves lower socle vanishing and the standard face ring theorem. The remaining input to `rigidity_of_karu_xiao` is Karu–Xiao.
 * **41.** [StationaryInterval](../../KiwiLean/R411/StationaryInterval.lean) normalizes translated interval competitors, including the Lipschitz bound and stationarity, for the comparison under the standard nodal estimate.
 
+### Rank 16 supplies the rank 7 one-arm normalization
+
+The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the joint scalar and shape theorem with the one-arm prefactor supplied by rank 16. The four remaining inputs are the sharp critical four-arm law, critical paper limits, signed gate comparison and the GPS trajectory law. This replay is separate from the three-group script.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

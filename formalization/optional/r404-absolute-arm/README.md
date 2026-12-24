@@ -1,10 +1,22 @@
 # The critical one-arm normalization of the R404 size and shape laws
 
-**Integration in progress, not an unconditional rank-7 verification.** The previous [ranked source](../../KiwiLean/R404/Dec24RankedScopeFromPrinted.lean) assumes positivity and a power asymptotic for the actual critical disk one-arm probability. The [existing rank-16 proof](../r398/README.md) already supplies precisely this result for the unconditioned origin in the same triangular-lattice product law. No new or externally estimated normalization constant is needed. The two optional modules in this folder connect those statements. Their combined native replay is in progress; the already-verified parent and rank-16 claims retain their original scope.
+The [joint theorem](KiwiLean/R404/RankedFromCriticalArms.lean) uses the [rank-16 proof](../r398/README.md) to supply a positive one-arm prefactor and power saving on the same triangular-lattice product space for both the cluster-size and shape conclusions. Both optional adapters and the two rank-16 bridge modules passed strict compilation and kernel replay.
 
-* `KiwiLean.R404.Triangular.proved_disk_one_arm` specializes `oneArm_diameter_of_Cardy markedCardy` to an existential positive microscopic prefactor and power saving. No single-arm, Cardy or conformal-map theorem remains a premise of this specialization.
-* `KiwiLean.R404.Triangular.Shape.ranked_scope_from_checked_oneArm` uses that positive prefactor for the scalar exact cluster-size local limit and all K1613 exact cluster-shape conclusions simultaneously. The other original Nolin, critical multi-arm, and GPS inputs remain hypotheses. No duplicate proof or new mathematical discovery is claimed.
+The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes four mathematical inputs, in addition to the parameter and positivity conditions.
+
+1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.
+2. `ArmMenger.CriticalPaperLimits` for the fixed four-arm and moving four- and six-arm disk estimates.
+3. `Nolin.Gates.SignedComparison` at one admissible threshold. The [critical lower bound](../../KiwiLean/R404/GateCriticalLower.lean) starts the comparison.
+4. `DiskThreshold.Published98` for the GPS trajectory law.
+
+The [older adapter](KiwiLean/R404/Dec24RankedWithProvedOneArm.lean) retains its original, longer hypothesis list. It is outside this replay.
 
 ## Optional reconstruction
 
-Start from this commit with the pinned Kiwi Lean/Mathlib toolchain. Restore the already documented [R404 Schoenflies provider](../r404-schoenflies/README.md), and the [R398 TauCeti conformal provider](../r398/README.md) exactly as prescribed by their respective hash manifests; the latter is TauCeti revision `1f9b4414105d86e487a4ac4c3d3397076a44d0d2`, Apache-2.0. In that private build copy make R398's `TileDiskProvider.lean` and `OneArmViaCardy.lean` available at their canonical Kiwi import paths, and overlay this directory’s `KiwiLean/` tree on the private build. Check `KiwiLean.R404.Dec24RankedWithProvedOneArm` with strict warnings and no `sorry`. These optional adapters and their external providers are not added to the default build.
+From `formalization/`, with the pinned Lean and Mathlib dependencies and the Mathlib cache for R398 and TauCeti installed, run
+
+```bash
+bash replays/check-r404-one-arm.sh
+```
+
+The [script](../../replays/check-r404-one-arm.sh) prepares [Schoenflies](../r404-schoenflies/README.md), checks the TauCeti source manifest and all 152 source hashes against the [pinned provider](../r400/source-manifest.json), then builds the required targets. The default TauCeti cache is `.lake/kiwi-tau`. Use a fresh empty `TAU_STAGE` for a cold rebuild. Each optional module is compiled with warnings and placeholders treated as errors and replayed with `leanchecker`. The external trees stay out of version control.
