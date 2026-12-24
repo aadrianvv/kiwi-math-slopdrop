@@ -6,7 +6,7 @@ noncomputable section
 namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
 open scoped ENNReal RealInnerProductSpace
-variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
 include law in

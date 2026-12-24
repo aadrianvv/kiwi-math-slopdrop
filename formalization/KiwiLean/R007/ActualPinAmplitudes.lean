@@ -1,4 +1,6 @@
-import KiwiLean.R007.FiniteReferencePrefactor
+import KiwiLean.R007.PinRectangles
+import KiwiLean.R007.PinStability
+import KiwiLean.R007.PricedPinBox
 import KiwiLean.R007.AllPinLevels
 import KiwiLean.R007.PinAmplitudeRegularity
 /-! A single exponent and a positive, log-concave, continuous response

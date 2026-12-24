@@ -1,4 +1,4 @@
-import KiwiLean.R007.FiniteReferencePrefactor
+import KiwiLean.R007.FiniteReferenceScalar
 /-! Identifies the finite-interval rate as *the same* rate as that of the
 stationary causal cusp process. In fact the two pointwise-in-length survival
 probabilities are asymptotic up to one positive multiplicative constant. -/

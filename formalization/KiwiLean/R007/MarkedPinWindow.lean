@@ -1,7 +1,5 @@
 import KiwiLean.R007.ActualPinAmplitudes
-import KiwiLean.R007.MarkSetGap
-import KiwiLean.R007.PinStability
-import KiwiLean.R007.PinBoxOrder
+import KiwiLean.R007.AbstractMarkPinGap
 /-! The finite pin approximation is uniform over all measurable internal
 marks. The mark need not be a convex event (in particular no log-concavity
 assumption is put on an endpoint cylinder). A single unmarked near-barrier
@@ -46,25 +44,7 @@ theorem marked_pin_cost
   let M := (interiorPath J T) ⁻¹' F
   let B := whiteBox J T 0 ε
   have mm : MeasurableSet M := (Measurable.of_eval (fun s => eval_meas J (interior T s))) hF
-  obtain ⟨lo,hi⟩ := pin_box_event_order (J:=J) hT 0 ε
-  rw [neg_zero] at hi
-  have lower : P.real (M ∩ finiteGrid J T (-ε)) * P.real B ≤ P.real ((M ∩ freeGrid J T) ∩ B) := by
-    rw [←marked_pin_factor law hF T (-ε) 0 ε]
-    apply ENNReal.toReal_mono (measure_ne_top P _) (measure_mono_ae ?_)
-    filter_upwards [lo] with w H
-    intro h
-    exact ⟨⟨h.1.1,(H ⟨h.1.2,h.2⟩).1⟩,h.2⟩
-  have upper : P.real ((M ∩ freeGrid J T) ∩ B) ≤ P.real (M ∩ finiteGrid J T 0) * P.real B := by
-    rw [←marked_pin_factor law hF T 0 0 ε]
-    apply ENNReal.toReal_mono (measure_ne_top P _) (measure_mono_ae ?_)
-    filter_upwards [hi] with w H
-    intro h
-    exact ⟨⟨h.1.1,(H ⟨h.1.2,h.2⟩).1⟩,h.2⟩
-  have incl : finiteGrid J T (-ε) ⊆ finiteGrid J T 0 :=
-    fun w h i => (h i).trans (mul_le_mul_of_nonneg_right (neg_nonpos.mpr he) (add_nonneg (exp_pos _).le (exp_pos _).le))
-  have gap := marked_set_gap (μ:=P) incl (measurable_finiteGrid T (-ε)) mm
-  exact ⟨sub_nonneg.mpr ((div_le_iff₀ hp).mpr upper),
-    (sub_le_sub_left ((le_div_iff₀ hp).mpr lower) _).trans gap⟩
+  exact pin_gap_of_joint_factor mm hT he hp (fun d => marked_pin_factor law hF T d 0 ε)
 
 /-- On the genuine survival scale a shrinking positive pin box has vanishing
 absolute effect, even when both the box width AND the bounded endpoint mark

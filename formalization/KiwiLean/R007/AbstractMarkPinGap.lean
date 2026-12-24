@@ -1,4 +1,6 @@
-import KiwiLean.R007.MarkedPinWindow
+import KiwiLean.R007.MarkSetGap
+import KiwiLean.R007.PinStability
+import KiwiLean.R007.PinBoxOrder
 /-! An arbitrary internal event, not necessarily even a path event, loses at most the unmarked pin-boundary gap. -/
 set_option autoImplicit false
 noncomputable section
