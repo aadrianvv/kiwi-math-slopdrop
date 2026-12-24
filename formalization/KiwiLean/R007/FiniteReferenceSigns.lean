@@ -33,7 +33,7 @@ theorem nonnegative_reference_prefactors {Ω : Type} [MeasurableSpace Ω] {P : M
     refine eq.symm.trans (measure_congr ?_)
     filter_upwards [ae_all_iff.mpr (fun q : ℚ => ht T (grid T q) (grid_mem hT q))] with w ew
     apply propext
-    simpa only [A,Set.mem_setOf_eq,ew,neg_nonpos] using
+    simpa only [A,Set.mem_ofPred_eq,ew,neg_nonpos] using
       grid_test hT (Y:=fun s => -U T s w) (hc T w).2.neg
   exact ⟨lim,independent_survival_pair A lim⟩
 #print axioms nonnegative_reference_prefactors

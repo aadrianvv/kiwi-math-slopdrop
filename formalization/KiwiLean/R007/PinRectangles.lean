@@ -14,8 +14,8 @@ open scoped NNReal ENNReal Topology
 private theorem pin_read_pos (b : State → ℝ) (cont : Continuous b) {l r : ℝ} (hlr : l<r)
     (exists_point : ∃ z, z 0 < 0 ∧ b z = (l+r)/2) :
     0 < ((noise (Fin 2)).restrict (negative readout)) (b ⁻¹' Icc l r) := by
-  letI : (gaussianReal 0 1).IsOpenPosMeasure := (gaussianReal_absolutelyContinuous' 0 one_ne_zero).isOpenPosMeasure
-  letI : (noise (Fin 2)).IsOpenPosMeasure := by unfold noise; rw [Measure.infinitePi_eq_pi]; infer_instance
+  let : (gaussianReal 0 1).IsOpenPosMeasure := (gaussianReal_absolutelyContinuous' 0 one_ne_zero).isOpenPosMeasure
+  let : (noise (Fin 2)).IsOpenPosMeasure := by unfold noise; rw [Measure.infinitePi_eq_pi]; infer_instance
   let U := (b ⁻¹' Ioo l r) ∩ negative readout
   have negopen : IsOpen (negative readout) := isOpen_lt (continuous_apply 0) continuous_const
   have op : IsOpen U := (isOpen_Ioo.preimage cont).inter negopen

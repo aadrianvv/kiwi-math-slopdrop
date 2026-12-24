@@ -17,8 +17,8 @@ theorem joint_gram_law {Ω Ω' E E' ι : Type} [MeasurableSpace Ω] [MeasurableS
     (u : ι → E) (v : ι → E') (h : ∀ i j, ⟪u i,u j⟫=⟪v i,v j⟫) :
     IdentDistrib (fun w i => J (u i) w) (fun w i => J' (v i) w) P Q := by
   classical
-  letI : IsProbabilityMeasure P := (law 0).hasGaussianLaw.isProbabilityMeasure
-  letI : IsProbabilityMeasure Q := (law' 0).hasGaussianLaw.isProbabilityMeasure
+  let : IsProbabilityMeasure P := (law 0).hasGaussianLaw.isProbabilityMeasure
+  let : IsProbabilityMeasure Q := (law' 0).hasGaussianLaw.isProbabilityMeasure
   let X := fun i w => J (u i) w
   let Y := fun i w => J' (v i) w
   have mx : Measurable (fun w i => X i w) := Measurable.of_eval fun i => eval_meas J _
@@ -30,8 +30,9 @@ theorem joint_gram_law {Ω Ω' E E' ι : Type} [MeasurableSpace Ω] [MeasurableS
     have H1 := eval_law law (fun i : I => u i) H (fun i j => h i j)
     have H2 := eval_law law' (fun i : I => v i) H (fun _ _ => rfl)
     exact H1.map_eq.trans H2.map_eq.symm
-  have H := isProjectiveLimit_map (X:=X) mx.aemeasurable
-  simp_rw [HG] at H
-  exact H.unique (isProjectiveLimit_map (X:=Y) my.aemeasurable)
+  have lim : IsProjectiveLimit (P.map (fun w => (X · w)))
+      (fun I : Finset ι => Q.map (fun w => I.restrict (Y · w))) :=
+    fun I => (isProjectiveLimit_map (X:=X) mx.aemeasurable I).trans (HG I)
+  exact lim.unique (isProjectiveLimit_map (X:=Y) my.aemeasurable)
 #print axioms joint_gram_law
 end KiwiLean.R007.Gaussian
