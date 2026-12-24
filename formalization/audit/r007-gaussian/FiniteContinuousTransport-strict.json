@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.FiniteContinuousTransport",
+  "scope": "Every rational monitor implies the literal event over every real x in [0,T] on a same-space continuous modification, without a mesh-error term.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteContinuousTransport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CoupledReference": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "b07f8f23bb39dcda2de4d240340c87e32568a90e8de88f6fe470b1a19c77a54f",
+  "object_sha256": "3e04a59d2cb51df033d5cfeebef472e73a94fd41e18d894461e5f981262ed236",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteContinuousTransport\tb07f8f23bb39dcda2de4d240340c87e32568a90e8de88f6fe470b1a19c77a54f\t3e04a59d2cb51df033d5cfeebef472e73a94fd41e18d894461e5f981262ed236\t3.124",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_continuous_of_grid_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

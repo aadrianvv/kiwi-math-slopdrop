@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.FiniteReferenceEndAudit",
+  "scope": "All-real-times positive finite white-noise survival prefactor: audit of the actual unconditional construction.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferenceEndAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteReferencePrefactor": "3b59a79f27ef058925b73d266d2dfd8b63f50e32f3405bfb3fe1810738cebc09"
+  },
+  "source_sha256": "6c6d522ee815e822c45d1bf81f13a44f65fe9b05692ac5b9e81e0f925b2e0794",
+  "object_sha256": "c7ebc4670ec362804e32d9d2d6b148d46b3432ab8b034e6b3a00186132b50c8e",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteReferenceEndAudit\t6c6d522ee815e822c45d1bf81f13a44f65fe9b05692ac5b9e81e0f925b2e0794\tc7ebc4670ec362804e32d9d2d6b148d46b3432ab8b034e6b3a00186132b50c8e\t2.625",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_reference_continuous_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

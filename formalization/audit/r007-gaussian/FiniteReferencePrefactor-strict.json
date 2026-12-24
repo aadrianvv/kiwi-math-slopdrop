@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.FiniteReferencePrefactor",
+  "scope": "Unconditional positive prefactor for the actual same-space continuous finite integral observed at every real time in [0,T]. The transitive axiom audit was performed in its separate one-import audit module.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferencePrefactor.lean",
+  "source_sha256": "59e53b785f414195158b57d4cfef65eef983ea6406d0bf4d74afc13b14b54e01",
+  "object_sha256": "3b59a79f27ef058925b73d266d2dfd8b63f50e32f3405bfb3fe1810738cebc09",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteReferenceScalar": "487d1b64b079c8b48a32825b27d562cb713c0b6085d96c29ce3a7c1b4710c5b2",
+    "KiwiLean.R007.FiniteContinuousTransport": "3e04a59d2cb51df033d5cfeebef472e73a94fd41e18d894461e5f981262ed236"
+  },
+  "receipt_line": "KiwiLean.R007.FiniteReferencePrefactor\t59e53b785f414195158b57d4cfef65eef983ea6406d0bf4d74afc13b14b54e01\t3b59a79f27ef058925b73d266d2dfd8b63f50e32f3405bfb3fe1810738cebc09\t2.714",
+  "axiom_audit_module": "KiwiLean.R007.FiniteReferenceEndAudit",
+  "axiom_audit_object_sha256": "c7ebc4670ec362804e32d9d2d6b148d46b3432ab8b034e6b3a00186132b50c8e",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_reference_continuous_prefactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
