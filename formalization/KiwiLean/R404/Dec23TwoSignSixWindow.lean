@@ -3,7 +3,7 @@ import KiwiLean.R404.Dec23AllBiasesFromCriticalPapers
 import KiwiLean.R404.TriangularShortcutAnnularTests
 /-! Unordered four-open / two-closed arms in literal annular boxes for both
 signs and an arbitrary compact physical parameter budget. No assumed
-nearcritical arm stability: the six-arm saving has explicit exponent 1/2. -/
+nearcritical arm stability: the six-arm saving has explicit exponent 1/16. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.ArmMenger
 open Set Filter MeasureTheory Real Pivotal PhysicalArm KiwiLean.R398.Arm
@@ -23,7 +23,7 @@ theorem six_power_at_all_biases {b K:ℝ}(bp:0<b)(_K1:1≤K)
     (control:∀Q:ShellQuery,∀p:Icc (0:ℝ) 1,|(p:ℝ)-(critical:ℝ)| *Q.scale≤b→(siteLaw p).real Q.event≤K*anchorWeight Q):
     ∀Λ:ℝ,0≤Λ→∃ d:ℝ,0<d ∧ d≤1 ∧ ∀ᶠ R:ℝ in atTop,
     ∀p:Icc (0:ℝ) 1,|(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ))→∀(z:Site)(s t:ℕ),0<s→s<t→(t:ℝ)≤d*R→
-      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(5/2:ℝ):=by
+      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(33/16:ℝ):=by
   intro Λ Λ0
   obtain ⟨d,dp,d1,small⟩:=finite_radius_budget (C:=1) zero_le_one Λ0 (b₀:=1) zero_lt_one bp
   have pay:Λ*d^(3/4:ℝ)≤b:=by simpa only [mul_one] using small
@@ -43,7 +43,7 @@ theorem true_two_sided_six_from_critical_papers {a A:ℝ} (paper:CriticalPaperLi
     (one:∀ᶠ u:ℝ in atTop,a≤u^armExponent*diskProb u ∧ u^armExponent*diskProb u≤A):
     ∃K≥1,∀Λ:ℝ,0≤Λ→∃d:ℝ,0<d ∧ d≤1 ∧ ∀ᶠ R:ℝ in atTop,∀p:Icc (0:ℝ) 1,
     |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ))→∀(z:Site)(s t:ℕ),0<s→s<t→(t:ℝ)≤d*R→
-      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(5/2:ℝ):=by
+      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(33/16:ℝ):=by
   obtain ⟨M,H,env⟩:=critical_envelope_from_two_sided_order ap one
   obtain ⟨b,K,bp,K1,control⟩:=full_phase_window_from_critical_orders centerDisk_masks (critical_orders_from_literature paper) env
   exact ⟨K,K1,six_power_at_all_biases bp K1 control⟩

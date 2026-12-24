@@ -15,7 +15,7 @@ def AnnularTest (k : ℕ) (e : ℝ) : Prop :=
 
 structure AnnularTests : Prop where
   four : AnnularTest 2 (9/8)
-  six : AnnularTest 4 (5/2)
+  six : AnnularTest 4 (33/16)
 
 theorem shift_price (k : ℕ) (z : Site) (s t : ℕ) :
     phaseCost critical k z s t ≤ phaseCost critical k 0 s t := by

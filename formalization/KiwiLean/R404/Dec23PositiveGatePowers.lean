@@ -6,7 +6,7 @@ namespace KiwiLean.R404.Triangular.ArmMenger
 open Set MeasureTheory Real Pivotal KiwiLean.R398.Arm
 open scoped ENNReal Classical BigOperators
 
-def freeExponent (k:ℕ):ℝ:=if k=2 then 1 else 5/2
+def freeExponent (k:ℕ):ℝ:=if k=2 then 1 else 33/16
 
 theorem query_exponents (Q:ShellQuery):
     0≤phaseExponent Q.whites Q.inner ∧ phaseExponent Q.whites Q.inner≤5/2 ∧

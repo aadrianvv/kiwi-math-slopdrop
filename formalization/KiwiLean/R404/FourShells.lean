@@ -15,7 +15,7 @@ theorem balanced_four :
       phaseCost critical 2 z s t ≤ K*((s:ℝ)/t)^(5/4:ℝ) :=
   shell_power (fun _ => shell_step dp sharp)
 
-theorem tests_of_six (six : AnnularTest 4 (5/2)) : AnnularTests :=
+theorem tests_of_six (six : AnnularTest 4 (33/16)) : AnnularTests :=
   ⟨four_test (fun _ => shell_step dp sharp),six⟩
 
 #print axioms balanced_four

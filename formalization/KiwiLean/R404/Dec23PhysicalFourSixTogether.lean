@@ -18,8 +18,8 @@ theorem physical_four_six_together {a A:ℝ} (paper:CriticalPaperLimits centerDi
   obtain ⟨K,K1,est⟩:=true_two_sided_six_from_critical_papers paper ap one
   intro Λ Λ0
   obtain ⟨d,dp,d1,tests⟩:=est Λ Λ0
-  refine ⟨d,K,1/2,dp,d1,zero_le_one.trans K1,by norm_num,?_⟩
-  simpa only [show (2:ℝ)+1/2=5/2 by norm_num] using tests
+  refine ⟨d,K,1/16,dp,d1,zero_le_one.trans K1,by norm_num,?_⟩
+  simpa only [show (2:ℝ)+1/16=33/16 by norm_num] using tests
 
 #print axioms physical_four_six_together
 end KiwiLean.R404.Triangular.ArmMenger

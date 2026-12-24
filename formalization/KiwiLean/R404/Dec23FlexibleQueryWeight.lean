@@ -46,7 +46,7 @@ theorem simultaneous_weighted_window (W:ShellQuery→ℝ)(nonneg:∀Q,0≤W Q){K
   exact ⟨b,bp,fun Q=>bounded Q.rank Q rfl⟩
 
 
-def phaseExponent (k r:ℕ):ℝ:=if k=2 then (if r≤3 then 5/4 else 1) else 5/2
+def phaseExponent (k r:ℕ):ℝ:=if k=2 then (if r≤3 then 5/4 else 1) else 33/16
 def anchorWeight (Q:ShellQuery):ℝ:=((Q.inner:ℝ)/Q.outer)^(phaseExponent Q.whites Q.inner)
 theorem anchorWeight_pos (Q:ShellQuery):0<anchorWeight Q:=Real.rpow_pos_of_pos
   (div_pos (Nat.cast_pos.mpr Q.pos) (Nat.cast_pos.mpr (Q.pos.trans_le Q.ordered))) _

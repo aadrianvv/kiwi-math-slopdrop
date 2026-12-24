@@ -85,7 +85,7 @@ structure CriticalPrices : Prop where
   four : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
     phaseCost critical 2 x s t ≤ K*((s:ℝ)/t)^(9/8:ℝ)
   six : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
-    phaseCost critical 4 x s t ≤ K*((s:ℝ)/t)^(5/2:ℝ)
+    phaseCost critical 4 x s t ≤ K*((s:ℝ)/t)^(33/16:ℝ)
 
 def AnchorInitialization : Prop :=
   ∀ floor : ℝ, ∃ K : ℝ, floor ≤ K ∧ 1 ≤ K ∧
@@ -97,7 +97,7 @@ private theorem from_estimates
     (four : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
       phaseCost critical 2 x s t ≤ K*((s:ℝ)/t)^(1:ℝ))
     (six : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Site, ∀ s t : ℕ, 1 ≤ s → s ≤ t →
-      phaseCost critical 4 x s t ≤ K*((s:ℝ)/t)^(5/2:ℝ)) : AnchorInitialization := by
+      phaseCost critical 4 x s t ≤ K*((s:ℝ)/t)^(33/16:ℝ)) : AnchorInitialization := by
   intro floor
   obtain ⟨H,_,h⟩ := micro
   obtain ⟨C,_,c⟩ := four
@@ -121,7 +121,7 @@ private theorem from_estimates
       calc _≤C*anchorWeight Q:=by rw [wh];exact c Q.center Q.inner Q.outer Q.pos Q.ordered
            _≤_:=factor C (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _))
   · rw [fo]
-    have wh:anchorWeight Q=((Q.inner:ℝ)/Q.outer)^(5/2:ℝ):=by simp [anchorWeight,phaseExponent,fo]
+    have wh:anchorWeight Q=((Q.inner:ℝ)/Q.outer)^(33/16:ℝ):=by simp [anchorWeight,phaseExponent,fo]
     calc _≤E*anchorWeight Q:=by rw [wh];exact e Q.center Q.inner Q.outer Q.pos Q.ordered
          _≤_:=factor E (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _))
 
@@ -138,8 +138,16 @@ theorem CriticalPrices.anchor (prices : CriticalPrices) : AnchorInitialization :
 
 theorem critical_anchor_initialization {D:ℝ→Set Site}{B:ℝ}(disks:DiskMasks D B) (orders:CriticalDiskOrders D)
     (floor:ℝ):∃K:ℝ,floor≤K ∧ 1≤K ∧ ∀Q:ShellQuery,(siteLaw critical).real Q.event≤(K/2)*anchorWeight Q:=by
-  exact from_estimates (fixed_disk_to_small_box disks orders)
-    (coarse_disk_all disks orders 2 (Or.inl rfl)) (coarse_disk_all disks orders 4 (Or.inr rfl)) floor
+  refine from_estimates (fixed_disk_to_small_box disks orders)
+    (coarse_disk_all disks orders 2 (Or.inl rfl)) ?_ floor
+  obtain ⟨K,K1,pay⟩ := coarse_disk_all disks orders 4 (Or.inr rfl)
+  refine ⟨K,K1,?_⟩
+  intro x s t sp st
+  apply (pay x s t sp st).trans
+  apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans K1)
+  have tp : 0 < (t:ℝ) := Nat.cast_pos.mpr (show 0 < t by omega)
+  exact Real.rpow_le_rpow_of_exponent_ge (by positivity)
+    ((div_le_one tp).mpr (by exact_mod_cast st)) (by norm_num)
 
 #print axioms CriticalPrices.anchor
 #print axioms fixed_disk_to_small_box

@@ -39,7 +39,7 @@ private theorem critical_shortcuts_of_six {ι σ : Type*} {z : ι → PhysicalPl
     (bound6 :
     ∃K≥1,∀Λ:ℝ,0≤Λ→∃d:ℝ,0<d ∧ d≤1 ∧ ∀ᶠ R:ℝ in atTop,∀p:Icc (0:ℝ) 1,
     |(p:ℝ)-(critical:ℝ)|≤Λ*R^(-(3/4:ℝ))→∀(z:Site)(s t:ℕ),0<s→s<t→(t:ℝ)≤d*R→
-      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(5/2:ℝ)) :
+      (siteLaw p).real {w|AnnularShortcutSixArms w z s t}≤K*((s:ℝ)/t)^(33/16:ℝ)) :
     ∀ j, ∃ b W β : ℝ, 0 < b ∧ b ≤ 1 ∧ 0 ≤ W ∧ 0 < β ∧
       ShortcutUnitPublishedInputs (f j).p b W β := by
   obtain ⟨K,K1,six⟩ := bound6
@@ -47,8 +47,8 @@ private theorem critical_shortcuts_of_six {ι σ : Type*} {z : ι → PhysicalPl
   have bound : MultipointShortcutSixPower f := by
     apply MultipointShortcutSixPower.of_local_window
     intro j
-    refine ⟨d,K,1/2,dp,d1,zero_le_one.trans K1,by norm_num,?_⟩
-    rw [show (2:ℝ)+1/2=5/2 by norm_num]
+    refine ⟨d,K,1/16,dp,d1,zero_le_one.trans K1,by norm_num,?_⟩
+    rw [show (2:ℝ)+1/16=33/16 by norm_num]
     filter_upwards [est,bounded_parameter (f j)] with R H near
     exact H ((f j).p R) near
   exact bound.shortcutUnitOrdinary (fun j => strips_block strips (by positivity) sharp

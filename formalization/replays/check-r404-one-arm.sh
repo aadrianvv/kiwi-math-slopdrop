@@ -25,7 +25,7 @@ for name, record in modules.items():
 PY
 lake env bash -ec 'export LEAN_PATH="$TAU_STAGE:$LEAN_PATH"; python3 optional/r400/serial.py'
 lake build KiwiLean.R398.KSMarkedCardy KiwiLean.R398.HalfRingCardy KiwiLean.R398.PeelTileChart \
-  KiwiLean.R404.ShapeFromCriticalArms KiwiLean.R404.GateFromCriticalArms KiwiLean.R404.FourShells KiwiLean.R404.StaticAnchor
+  KiwiLean.R404.ShapeFromCriticalArms KiwiLean.R404.GateFromCriticalArms KiwiLean.R404.GatePositive KiwiLean.R404.FiveArea KiwiLean.R404.StaticAnchor
 lake env bash -eu <<'REPLAY'
 export LEAN_PATH="$TAU_STAGE:$LEAN_PATH"
 modules=()

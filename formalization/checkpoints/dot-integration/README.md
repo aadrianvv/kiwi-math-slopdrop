@@ -166,6 +166,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **41.** [KarlinAllOrders](../../KiwiLean/R411/KarlinAllOrders.lean) combines the new n−3 barrier and interior estimate with the earlier results. Every order 1 ≤ k < n and every cap τ ≥ 0 are covered for n ≥ 256. Below 256 the theorem still requires k and n−k both at least 50.
 
+### Two remaining inputs for Stauffer’s laws
+
+* **7.** [FiveArea](../../KiwiLean/R404/FiveArea.lean) gives five-arm area decay from the sharp critical four-arm disk law. The [joint theorem](../../optional/r404-absolute-arm/README.md) now uses the six-arm exponent 33/16. Both the scalar and shape conclusions follow from the sharp four-arm disk law and a spatial scaling input. The separate six-arm test is discharged using the checked one-arm result. [VariableArmPrice](../../KiwiLean/R404/VariableArmPrice.lean) bounds pivotal probabilities for nonuniform site biases.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

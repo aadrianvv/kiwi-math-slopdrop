@@ -2,19 +2,20 @@
 
 The [joint theorem](KiwiLean/R404/RankedFromCriticalArms.lean) uses the [rank-16 proof](../r398/README.md) to supply a positive one-arm prefactor and power saving on the same triangular-lattice product space for both the cluster-size and shape conclusions. Both optional adapters and the two rank-16 bridge modules passed strict compilation and kernel replay.
 
-The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes three mathematical inputs, in addition to the parameter and positivity conditions.
+The result is **conditional**. `KiwiLean.R404.Triangular.Shape.ranked_from_critical_arms` still takes two mathematical inputs, in addition to the parameter and positivity conditions.
 
 1. `Clock.Sharp` for the one-site alternating four-arm probability in disks.
-2. [`Switch.AnnularTest 4 (5/2)`](../../KiwiLean/R404/SwitchAnnuli.lean) for six arms, four open and two closed. For some fixed integer ratio L ≥ 2 and all sufficiently large s, the probability of crossing the annulus from s to Ls is at most (2L)⁻⁵ᐟ².
-3. `DiskThreshold.Published98` for the GPS trajectory law.
+2. `DiskThreshold.Published98` for the GPS trajectory law.
 
-The alternative theorem `ranked_from_static_anchor` replaces item 3 by
+The alternative theorem `ranked_from_static_anchor` replaces item 2 by
 [`StaticAnchor`](../../KiwiLean/R404/StaticAnchor.lean). It requires a sequence of
 biases on the integer meshes with scaled bias tending to one strictly negative
 number, weak convergence of the one-time quad-state laws along that sequence,
 and a sequence of dilations of the limiting law with a color-invariant weak
 limit. These conditions are explicit assumptions. The two routes give the
 same `JointConclusion`.
+
+[FiveArea](../../KiwiLean/R404/FiveArea.lean) deduces the five-arm area bound from item 1. The proof uses the [two disjoint continuations](../../KiwiLean/R404/FiveTwin.lean) of a horizontal pivotal and the [counting bound](../../KiwiLean/R404/TwinCount.lean) for boxes carrying such pivotals. [SixPower](../../KiwiLean/R404/SixPower.lean) pays for an extra open path using the one-arm bound from rank 16. The resulting six-arm exponent 33/16 is strictly larger than 2, which suffices for the shortcut estimates.
 
 [Negative dilations](../../KiwiLean/R404/Dec23NegativeAnchorSqueeze.lean) and
 [color exchange](../../KiwiLean/R404/Dec23MovingOppositeStates.lean) supply
