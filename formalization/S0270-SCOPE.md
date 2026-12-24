@@ -1,6 +1,6 @@
 # S0270 formalization scope
 
-Status: 🟡 verified finite first-hit trace infrastructure only; no diffuse-trace partition closure is claimed.
+Status: 🟡 verified finite first-hit trace infrastructure and a summability-conditional first-step recurrence; no diffuse-trace partition closure is claimed.
 
 ## Checked statements
 
@@ -38,17 +38,19 @@ w x * traceKernel P W x y = w y * traceKernel P W y x.
 
 That hitting hypothesis is not discharged here. In particular, the detailed-balance identity is an algebraic `tsum` identity and is not, by itself, a proof of almost-sure hitting or of the probabilistic row-mass interpretation in a general chain.
 
+`KiwiLean/S0270/Recurrence.lean` proves `hitOutside_eq_traceKernel_of_summable`. For `x ∉ W` and `y ∈ W`, it assumes `Summable (fun n ↦ avoid P W n u z * P z y)` for every `u,z`. Splitting `n = 0` from `n+1` isolates the direct transition `P x y`; `avoid_succ_start` then exposes the first interpolation step. `Summable.tsum_finsetSum` and `tsum_mul_left` justify the finite-sum/`tsum` interchanges, and the killed transition restricts the result to `outside W`. The conclusion is exactly `hitOutside P W x y = traceKernel P W x y`. The summability hypothesis is essential: no unconditional recurrence or almost-sure hitting claim is made for the `tsum` definitions.
+
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0270.Trace
+lake build KiwiLean.S0270.Recurrence
 ./replays/check-s0270.sh
 ```
 
-The replay builds the pinned dependencies, checks source hashes, compiles `Trace.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and runs fourteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay builds the pinned dependencies, checks source hashes, compiles `Trace.lean` and `Recurrence.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and runs fifteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The finite irreducible-chain proof that every outside state hits `W` almost surely, summability and probabilistic path-measure bridges, trace-of-trace composition, the bounded-ratio coloring and diagonal-gain refinement, the degree-gap and symmetric excursion-flow estimates, and the final partition with all `δ`, `ε`, `ϑ`, mass, block-size, and good-target quantifiers remain unformalized. The weighted-path counterexample and the cover-tail consequence are also outside this checkpoint. No ✅ closure is claimed.
+The finite irreducible-chain proof that every outside state hits `W` almost surely, and the summability needed to instantiate the new recurrence for actual chains, remain unformalized. Probabilistic path-measure bridges, trace-of-trace composition, the bounded-ratio coloring and diagonal-gain refinement, the degree-gap and symmetric excursion-flow estimates, and the final partition with all `δ`, `ε`, `ϑ`, mass, block-size, and good-target quantifiers also remain unformalized. The weighted-path counterexample and the cover-tail consequence are outside this checkpoint. No ✅ closure is claimed.
