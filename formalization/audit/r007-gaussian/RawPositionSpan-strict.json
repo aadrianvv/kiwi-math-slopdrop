@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.RawPositionSpan",
+  "scope": "Every element of the closed span of the actual compact white-noise tents on a finite subwindow has a Borel decoder from just the positions in that subwindow.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/RawPositionSpan.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.RawObservableSpan": "d6e4b35145e9427faedc460b3a54f67c01f6cbece33540f2aecf5d277a7e1b19",
+    "KiwiLean.R007.FinitePositionTent": "820b0be79f6fca5a7434779bb133d0bba1b1d35a81cb9dd7d4931122f95b7b9c"
+  },
+  "source_sha256": "4de10c97818d0fa17b923d6b834f6887579308b3f210f3080d3390fd6c5b3116",
+  "object_sha256": "65005136c0fdc74573c1a7139edc5d70ce2846882b0e420cb7c9599e44c6fd8f",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.RawPositionSpan\t4de10c97818d0fa17b923d6b834f6887579308b3f210f3080d3390fd6c5b3116\t65005136c0fdc74573c1a7139edc5d70ce2846882b0e420cb7c9599e44c6fd8f\t3.649",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.read_finite_position_closure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

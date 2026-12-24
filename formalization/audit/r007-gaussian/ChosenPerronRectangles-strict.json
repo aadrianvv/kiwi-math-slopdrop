@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.ChosenPerronRectangles",
+  "scope": "All fixed clipped left/right pin rectangles for one chosen genuine causal Gaussian Perron decomposition, with its common survival rate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ChosenPerronRectangles.lean",
+  "source_sha256": "304effccb6c021cdd8c09d628f52f3a8493871235f8cfc94a28aab344d91b2fb",
+  "object_sha256": "3ea5d7e457404c1f58846c482198e7d625b58fbe0c8539d4b8047a10e805eaa4",
+  "exit": 0,
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteEndpointLaw": "cd05eb6c41bd9c7a86646811813825003502ec1d8468653ff807cd10f7150182",
+    "KiwiLean.P4a.PerronAsymptotic": "53c0a3c017efbf9237e32cf46a392464945efa662cace00df31eb8ea78a3b71e",
+    "KiwiLean.P4a.ShiftKilling": "e0a59680d92b581de656f7227196e2d1c91490961e8433ebf1e0c468e080aa66",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85",
+    "KiwiLean.R007.EndpointRectanglePair": "dbc92ce339dbc47986e4f24fae43507bf3c84b7bb238282a9fd72c6f0467b0e4"
+  },
+  "receipt_line": "KiwiLean.R007.ChosenPerronRectangles\t304effccb6c021cdd8c09d628f52f3a8493871235f8cfc94a28aab344d91b2fb\t3ea5d7e457404c1f58846c482198e7d625b58fbe0c8539d4b8047a10e805eaa4\t4.039",
+  "axiom_audit_module": "KiwiLean.R007.ChosenRectangleAudit",
+  "axiom_audit_object_sha256": "e6baf13775c093df125e18cf4770e67b9ffc0847a26f5d7dc3ec926473ac8fbf",
+  "axioms_printed_by_separate_audit": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.chosen_perron_rectangles",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
