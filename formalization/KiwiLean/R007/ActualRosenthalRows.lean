@@ -40,7 +40,7 @@ theorem row_abs_int (ν:ℕ→Measure ℝ) [∀i,IsProbabilityMeasure (ν i)]
     (p:ℕ) (H:∀i,Integrable (fun x:ℝ=>|x|^p) (ν i)) (n:ℕ):
     Integrable (fun x:ℝ=>|x|^p) (arraySumLaw ν n):=by
   induction n with
-  | zero=>change Integrable (fun x:ℝ=>|x|^p) (Measure.dirac (0:ℝ));exact integrable_dirac
+  | zero=>change Integrable (fun x:ℝ=>|x|^p) (Measure.dirac (0:ℝ));exact integrable_dirac (by finiteness)
   | succ n ih=>exact conv_abs_int _ _ p (H _) ih
 
 theorem row_moment_bound (ν:ℕ→Measure ℝ) [∀i,IsProbabilityMeasure (ν i)]
@@ -67,7 +67,7 @@ theorem prefix_charge {Ω:Type*} [MeasurableSpace Ω] {μ:Measure Ω} [IsProbabi
     (H:∀j,Integrable (fun w=>|S j w|^p) μ) {K:ℝ} (B:∀j,∫w,|S j w|^p ∂μ≤K):
     ∃F:Ω→ℝ, Measurable F ∧ Integrable F μ ∧ (∀w j,|S j w|^p≤F w) ∧ (∫w,F w ∂μ)≤(n+1)*K:=by
   let F:=fun w=>∑j:Fin (n+1),|S j w|^p
-  refine ⟨F,Finset.measurable_fun_sum _ (fun j _=>(ma j).abs.pow_const _),
+  refine ⟨F,Finset.measurable_fun_sum _ (fun j _=>by fun_prop),
     integrable_finsetSum _ (fun j _=>H j),fun w j=>single_le_sum (f:=fun i=>|S i w|^p) (fun _ _=>by positivity) (mem_univ j),?_⟩
   unfold F
   rw [integral_finsetSum _ (fun j _=>H j)]

@@ -25,7 +25,7 @@ theorem areaIntegrand_anti:AntitoneOn areaIntegrand (Ici 0):=by
   · by_cases y0:y=0
     · simp [y0]
     · have py:0<y:=lt_of_le_of_ne hxy (Ne.symm y0)
-      simp only [areaIntegrand,ite_eq_right y0,if_true]
+      simp only [areaIntegrand,ite_eq_right y0,ite_true]
       apply (div_le_one (sub_pos.mpr (one_lt_exp_iff.mpr py))).mpr
       linarith only [add_one_le_exp y]
   · have py:0<y:=px.trans_le hxy
@@ -73,7 +73,7 @@ theorem true_area_centering {M:ℝ} (hp:0<M) (d:ℕ):
     change (d:ℝ)^2+2*M*(∑i∈range d,f ((i:ℝ)+1))=_
     rw [mul_assoc,Finset.mul_sum];simp only [K,targetArea]
   have R:M^2*continuumArea ((d:ℝ)/M)=(d:ℝ)^2+2*M*(M*I):=by
-    dsimp only [continuumArea,I];field_simp [hp.ne'] <;> ring
+    dsimp only [continuumArea,I];field_simp [hp.ne']
   rw [R,←O]
   constructor <;> nlinarith only [mul_le_mul_of_nonneg_left A hp.le,mul_le_mul_of_nonneg_left B hp.le,
     congrArg (fun x:ℝ=>M*x) T,mul_nonneg hp.le N]

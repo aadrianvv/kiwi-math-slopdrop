@@ -40,9 +40,9 @@ theorem grouped_varying_law {E:Type*} [MeasurableSpace E] {m l:ℕ} (ν:Fin (m*l
 theorem actual_blocks_flatten {E X Ω:Type*} [MeasurableSpace E] [MeasurableSpace X] [MeasurableSpace Ω]
     {P:Measure Ω} [IsProbabilityMeasure P] {m l:ℕ} (L:Fin m→Measure E) [∀i,IsProbabilityMeasure (L i)]
     (Y:Fin m→Ω→E) (law:∀i,HasLaw (Y i) (L i) P) (ind:iIndepFun Y P)
-    (F:Fin m→E→Fin l→X) (ν:Fin(m*l)→Measure X) [∀j,IsProbabilityMeasure (ν j)]
+    (F:Fin m→E→Fin l→X) (ν:Fin (m*l)→Measure X) [∀j,IsProbabilityMeasure (ν j)]
     (mf:∀i,MeasurePreserving (F i) (L i) (Measure.pi fun j:Fin l=>ν (finProdFinEquiv (i,j)))):
-    HasLaw (fun w:Ω=>fun j:Fin(m*l)=>F j.divNat (Y j.divNat w) j.modNat) (Measure.pi ν) P:=by
+    HasLaw (fun w:Ω=>fun j:Fin (m*l)=>F j.divNat (Y j.divNat w) j.modNat) (Measure.pi ν) P:=by
   have B:=measurePreserving_pi L (fun i:Fin m=>Measure.pi (fun j:Fin l=>ν (finProdFinEquiv (i,j)))) mf
   exact ((grouped_varying_law ν).comp B).hasLaw.fun_comp (ind.hasLaw_pi law)
 #print axioms actual_blocks_flatten
