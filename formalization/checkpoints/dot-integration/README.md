@@ -219,6 +219,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **41.** [KarlinSecondLastAll](../../KiwiLean/R411/KarlinSecondLastAll.lean) covers k = n−2 for every n ≥ 3 and every cap. This adds 97 pairs and leaves 4,656.
 * **48.** [PathFiniteness](../../KiwiLean/P25b/PathFiniteness.lean) proves finite coding up to bottom units for transfers with fixed endpoints. [RepeatInterval](../../KiwiLean/P25b/RepeatInterval.lean) selects three consecutive contexts with a common idempotent transfer and locates earlier copies of their hidden hop values.
 
+### Wide-angle induction and decoding a gap embedding
+
+* **7.** [PivotalUniform](../../KiwiLean/R404/PivotalUniform.lean) reduces the marked quadrilateral estimate to the bounded-radius and narrow-angle cases under the chart and marked Cardy hypotheses. [PivotalSwap](../../KiwiLean/R404/PivotalSwap.lean) chooses the driving corner using cyclic symmetry.
+* **48.** [Gauges](../../KiwiLean/P25b/Gauges.lean) obtains finite right-unit representatives for path transfers on the actual strong colours. [DecodeRead](../../KiwiLean/P25b/DecodeRead.lean) uses the priority tree theorem to compare two properly marked diagrams, preserving the selected colour at every length and increasing the leaf labels in order. Constructing such diagrams for arbitrary configurations remains open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
