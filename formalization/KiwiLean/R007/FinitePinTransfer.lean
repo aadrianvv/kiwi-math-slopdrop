@@ -1,7 +1,6 @@
 import KiwiLean.R007.PinStability
 import KiwiLean.R007.PinRectangleLimit
-import KiwiLean.R007.ExteriorBoxMass
-import KiwiLean.R007.PinSandwich
+import KiwiLean.R007.PricedPinBox
 /-! Remove the independent padding from the stationary Gaussian moving
 average. The resulting limit is for the literal white-noise integral over
 [0,T], not the full-line field restricted to this interval or a logarithmic
@@ -27,14 +26,7 @@ theorem finite_reference_prefactor_at {Ω : Type} [MeasurableSpace Ω] {P : Meas
   have sa (l r : ℝ) (h : l<r) : ∀ᶠ t in atTop, a t * pinMass P J t (-r) ≤ B l r t ∧
         B l r t ≤ a t * pinMass P J t (-l) := by
     filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
-    have H := pin_box_sandwich law ht l r
-    rw [white_box_mass law ht] at H
-    rcases H with ⟨L,U⟩
-    have lb := mul_le_mul_of_nonneg_left L (exp_pos (θ*t)).le
-    have ub := mul_le_mul_of_nonneg_left U (exp_pos (θ*t)).le
-    refine ⟨(le_div_iff₀ (independentPinMass_pos h)).mpr ?_, (div_le_iff₀ (independentPinMass_pos h)).mpr ?_⟩
-    · simpa only [a,mul_assoc,pinMass,finiteGrid,boxWall,pinWall] using lb
-    · simpa only [a,mul_assoc,pinMass,finiteGrid,boxWall,pinWall] using ub
+    exact priced_pin_box law ht θ l r h
   obtain ⟨C,hC,H⟩ := rectangle_prefactor_transfer (a:=a) (F:=pinMass P J) (B:=B) (fun _ => exp_pos _)
     (pinMass_mono J) P₁ sa R
   refine ⟨C,hC,?_⟩

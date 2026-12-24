@@ -30,8 +30,7 @@ theorem white_rectangle_prefactor_at {Ω Ω' : Type} [MeasurableSpace Ω] [Measu
     (left_projection_pos h) (right_projection_pos h)
   refine ⟨d / independentPinMass l r, div_pos hd (independentPinMass_pos h), (E.div_const _).congr' ?_⟩
   filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
-  rw [equal_rectangle law law' ht]
-  rfl
+  exact congrArg (fun z : ℝ => exp (θ*t) * z / independentPinMass l r) (equal_rectangle law law' ht l r).symm
 
 theorem white_rectangle_prefactor {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω}
     {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
