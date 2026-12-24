@@ -1,0 +1,60 @@
+{
+  "base": "6d6a7093d380fbb2af709f36943815334316a0e2",
+  "scope": "For the actual stationary sech path law, persistence on every finite interval is strictly positive. Every finite cutoff on [a,b] with 0<2a≤b has a single uniform positive probability for its negative-one barrier at any finite grid in a unit window, also adjacent to either endpoint. Covariance shift, finite-dimensional laws and Slepian comparison are proved; no leading prefactor or all-row claim.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.OrthantColumn",
+      "sha256": "a8a77f94d900b35d600be9dbe225a7094216be1b4c02969a6cc00579ee9886f3",
+      "strict_native_exit": 0,
+      "olean_sha256": "2246b4cc88f718db7cbb5375532cb45a548db72e5e817ff85dccc935021cb4bf",
+      "local_import_object_sha256": {
+        "KiwiLean.P4b.OrthantEnergy": "21bfb555dafb1f9cb59be1979a1cc93f4c1f820e52446a3c2796b2bf54985b64",
+        "KiwiLean.P4b.GaussianModel": "bddb27c17575b93d3b7b011714ded0cae34ffd87b4f013dd9dbe2daf230db1a2"
+      },
+      "axioms_output": "'KiwiLean.R033.orthant_column_cost' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SechColumn",
+      "sha256": "d737c45f9e731a0e3777e196747fd88c61c2bfa83978a71482f7914bdf0d127a",
+      "strict_native_exit": 0,
+      "olean_sha256": "a693d8347e0ad7039ea2bda6f6db91572ad677aeac14ee29ea2b6d0b9ff168a8",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.P4b.BarrierLimit": "5c077e2a54ad7ab6e1904411fa34cc67e26b10db5150cb328cc051d6e4a03eca",
+        "KiwiLean.R033.OrthantColumn": "2246b4cc88f718db7cbb5375532cb45a548db72e5e817ff85dccc935021cb4bf"
+      },
+      "axioms_output": "'KiwiLean.R033.orthant_column_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.sech_high_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SechCompact",
+      "sha256": "629c06f9957c9849d80e2a2647838d2879d006f66c80eb9f578bef78b7ed03ee",
+      "strict_native_exit": 0,
+      "olean_sha256": "9bea7c4f65a2438f026b22c6dd21f849ddc32862e7bc7fa34dec64aee6833f2b",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechColumn": "a693d8347e0ad7039ea2bda6f6db91572ad677aeac14ee29ea2b6d0b9ff168a8",
+        "KiwiLean.P4b.GridPersistence": "82afd4ba2976e82a6222ece6d5cea7fcc9c7a29081e582cac5e05a2c8a399189"
+      },
+      "axioms_output": "'KiwiLean.R033.sech_survival_pos' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.SechGridPrice",
+      "sha256": "1ac0b1c3de0386ba456f732fded074b8d2723e5ef8609c863dd542af1854b410",
+      "strict_native_exit": 0,
+      "olean_sha256": "3ecd7983a6d41e0f406139582876fac7b2563d64bbc7d4a1867bf0b7a049766e",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.SechColumn": "a693d8347e0ad7039ea2bda6f6db91572ad677aeac14ee29ea2b6d0b9ff168a8",
+        "KiwiLean.R033.WindowDomination": "c922456ca035d2f9dd09eab516e8a4c8a47b76b733e563fe7015338d966ac1c6",
+        "KiwiLean.R033.WindowFloor": "d32147ff494a3dc5a7e436ba146f0e5a3c676e7cb1bab39b707f2f41976954cc"
+      },
+      "axioms_output": "'KiwiLean.R033.negative_grid_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.finite_white_negative_unit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
