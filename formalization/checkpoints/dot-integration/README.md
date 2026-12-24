@@ -100,6 +100,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **7.** [ZeroAnchor](../../KiwiLean/R404/ZeroAnchor.lean) and [StaticAnchor](../../KiwiLean/R404/StaticAnchor.lean) extend the single negative snapshot argument through zero tilt if some dilations of that limiting law converge to a color-invariant law. The [optional replay](../../optional/r404-absolute-arm/README.md) checks both routes to the same scalar and shape conclusions.
 
+### Local comparisons, patch unions and kernel partitions
+
+* **7.** [GuardContinuity](../../KiwiLean/R404/GuardContinuity.lean) and [GuardZero](../../KiwiLean/R404/GuardZero.lean) reduce the self-dual limit under dilation to a comparison of nested quadrilaterals at biases approaching criticality. [MonotoneSwapBK](../../KiwiLean/R404/MonotoneSwapBK.lean) bounds two disjoint increasing events under a decreasing restriction.
+* **28.** [FreshMarker](../../KiwiLean/P25a/FreshMarker.lean) gives independence across a marker. [PatchUnion](../../KiwiLean/P25a/PatchUnion.lean) controls exterior types on a union of translates.
+* **41.** [KernelPartition](../../KiwiLean/R411/KernelPartition.lean) bounds the number of sign intervals of the supporting kernel. [SmoothRamp](../../KiwiLean/R411/SmoothRamp.lean) constructs the test used to study saturation.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

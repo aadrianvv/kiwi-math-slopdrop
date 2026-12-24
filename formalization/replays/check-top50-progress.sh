@@ -39,6 +39,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{SwitchReveal,SwitchInterface,SwitchSectors,SwitchProtection,SwitchComparison})
       modules+=(KiwiLean.R404.{SwitchJoin,SwitchMicro,SwitchAnnuli,SwitchPrices})
       modules+=(KiwiLean.R404.{Dec23NegativeAnchorSqueeze,Dec23MovingOppositeStates,Dec23AllMovingStatesFromOneNegative,ZeroAnchor,StaticAnchor})
+      modules+=(KiwiLean.R404.{MonotoneSwap,MonotoneSwapBK,GuardContinuity,GuardZero})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -78,6 +79,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R411.{CollarVariation,CollarTaylor,CollarPolynomial,CollarSplit,CollarAlternant})
       modules+=(KiwiLean.R411.{WeakVariation,ContactSpacing,AlternantReduction})
       modules+=(KiwiLean.R411.{JetCompactness,FrozenMaximizer,FrozenSeparation,DualContacts,DualKernel,DifferenceKernel,DifferenceSigns})
+      modules+=(KiwiLean.R411.{DifferencePasses,ContactTransfer,KernelSignals,LimitedSignals,KernelPartition,SmoothRamp})
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
@@ -112,12 +114,13 @@ for result in "$@"; do
     R407)
       modules+=(KiwiLean.P25a.{JointOrbits,Residual,Classes,GuardActions,SupportedGluing})
       modules+=(KiwiLean.P25a.{TreeCode,SetGluing,GuardPalette,GuardTrees,Exponential,RowContacts})
+      modules+=(KiwiLean.P25a.{FreshTransport,MarkerClasses,FreshMarker,CutCriteria,PatchUnion})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
 done
 lake build "${modules[@]}"
-lake env bash -euc '
+exec lake env bash -euc '
   for mod in "$@"; do
     lean -j1 -DwarningAsError=true --error=hasSorry "${mod//./\/}.lean"
   done
