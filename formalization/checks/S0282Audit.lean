@@ -12,6 +12,7 @@ import KiwiLean.S0282.SignTransfer
 import KiwiLean.S0282.Shell
 import KiwiLean.S0282.Sums
 import KiwiLean.S0282.Mass
+import KiwiLean.S0282.Construction
 
 #print axioms KiwiLean.S0282.constant_of_sphere_threeAP
 #print axioms KiwiLean.S0282.two_norm_step_sq_le_four_width
@@ -120,3 +121,8 @@ import KiwiLean.S0282.Mass
 #print axioms KiwiLean.S0282.weightedGoodMass_eq_goodPairs
 #print axioms KiwiLean.S0282.sameCellBad_shellBadPairs
 #print axioms KiwiLean.S0282.weightedGoodMass_lower_of_bad_le
+#print axioms KiwiLean.S0282.inBox_of_mem_sphere
+#print axioms KiwiLean.S0282.inBox_add_of_mem_sphere
+#print axioms KiwiLean.S0282.inBox_two_smul_of_mem_sphere
+#print axioms KiwiLean.S0282.constant_of_embeddedCell_threeAP
+#print axioms KiwiLean.S0282.exists_finiteShellConstruction

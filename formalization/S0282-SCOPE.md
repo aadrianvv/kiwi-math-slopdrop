@@ -1,6 +1,6 @@
 # S0282 formalization scope
 
-Status: 🟡 verified progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, the combined finite random-cell theorem, the large lattice-sphere construction, local/global sign bounds, the literal finite random shell-cell theorem, progression-free shell sums, and the exact weighted-mass identity/lower bound; final finite packaging, asymptotic parameters, and the final limit remain open.
+Status: 🟡 complete finite construction verified: progression geometry, deterministic syndrome obstruction, no-carry transfer, exact random-syndrome fibers, random-cell selection, large sphere, local/global sign bounds, literal shell cell, progression-free vector/embedded sums and cell, and exact weighted-mass lower bound. Asymptotic parameters, sumset cardinality, unboundedness, and the final ranked limit remain open.
 
 ## Checked statements
 
@@ -37,6 +37,8 @@ The proofs use mathlib’s parallelogram law directly and make no finite-dimensi
 
 `KiwiLean/S0282/Mass.lean` proves the weighted accounting exactly. `card_cellBadPairs_add_goodPairs` partitions all ordered cell pairs into bad and good pairs. `weightedGoodMass_eq_goodPairs` uses `sum_card_fiberwise_eq_card_filter` to show that the sum of representation counts over `shellSums` is exactly `goodPairs.card`. `sameCellBad_shellBadPairs` identifies the random theorem's bad set with `cellBadPairs`, and `weightedGoodMass_lower_of_bad_le` derives `(1-c)|A|² ≤ weightedGoodMass A R w` from a bad-count bound `|bad| ≤ c|A|²`.
 
+`KiwiLean/S0282/Construction.lean` packages the finite result as `FiniteShellConstruction`. Besides the kernel, cell-size, bad-pair, and weighted-mass fields, it includes progression exclusion for vector shell sums, embedded shell sums, the cell itself, and `embeddedCell`. `constant_of_embeddedCell_threeAP` proves the optional integer-`A` clause by reflecting an embedded equation with `threeAP_of_embed_eq` and applying the exact integer-sphere theorem. `exists_finiteShellConstruction` assembles all fields from the preceding verified theorems.
+
 ## Reproducible verification
 
 From `formalization` run:
@@ -45,8 +47,8 @@ From `formalization` run:
 ./replays/check-s0282.sh
 ```
 
-The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, `Sums.lean`, and `Mass.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 107 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The script checks source hashes, compiles `Geometry.lean`, `Embedding.lean`, `Syndrome.lean`, `Progressions.lean`, `Selection.lean`, `Random.lean`, `ShortVectors.lean`, `Pairs.lean`, `Sphere.lean`, `Sign.lean`, `SignTransfer.lean`, `Shell.lean`, `Sums.lean`, `Mass.lean`, and `Construction.lean` from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 112 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-Final packaging of the finite construction, asymptotic choice of parameters, thin-sumset asymptotics, and the final weighted pair-mass limit are not formalized. The large sphere, literal shell bad-pair bound, finite random-cell theorem, progression-free shell sums, and exact weighted-mass identity/lower bound are verified; the checked lemmas do not themselves establish the required final cardinalities, asymptotics, or any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
+Asymptotic choice of parameters, the final thin-sumset cardinality bound, unboundedness of `n`, and the weighted pair-mass limit are not formalized. The complete finite construction is verified, including progression-free `A` and `S` and the exact weighted-mass lower bound, but the checked lemmas do not yet establish the required asymptotic cardinalities, limit, or any fixed-`ε`/`δ` counterexample. No full ranked closure is claimed.
