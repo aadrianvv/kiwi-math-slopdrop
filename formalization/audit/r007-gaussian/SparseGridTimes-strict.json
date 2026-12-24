@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.SparseGridTimes",
+  "scope": "Deterministic rational sample times remain sufficiently separated; no independence assumption.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SparseGridTimes.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "cb7c78476b9dbbe4142b74a7f9760c6b7bfbfefde5dfa4d1a7fe801811c3c3f3",
+  "object_sha256": "ec2f88ae3ded1a88447922026734fc3cb73137530753bba32f115e71654c0f77",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SparseGridTimes\tcb7c78476b9dbbe4142b74a7f9760c6b7bfbfefde5dfa4d1a7fe801811c3c3f3\tec2f88ae3ded1a88447922026734fc3cb73137530753bba32f115e71654c0f77\t3.372",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sparse_times_far",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

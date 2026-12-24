@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.SparseCuspDecay",
+  "scope": "True explicit cusp correlation at sparse positive observation separations is bounded by the reciprocal sample count.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SparseCuspDecay.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "32dd65ae5642e45a35a5cbdd54a9454841fbd8ef1e2c5175e1f94b01e59ae28a",
+  "object_sha256": "84a4d393d949ac8bbb3b7d8ef0a15a4e05524230f39a1e024665a667de530983",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SparseCuspDecay\t32dd65ae5642e45a35a5cbdd54a9454841fbd8ef1e2c5175e1f94b01e59ae28a\t84a4d393d949ac8bbb3b7d8ef0a15a4e05524230f39a1e024665a667de530983\t3.448",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sparse_cusp_far",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

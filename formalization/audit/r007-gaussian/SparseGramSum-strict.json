@@ -1,0 +1,22 @@
+{
+  "module": "KiwiLean.R007.SparseGramSum",
+  "scope": "For arbitrary Hilbert families with diagonal one and off-diagonal ≤1/n, the sample sum has squared norm ≤2n.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SparseGramSum.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "7ea9e00dfe4ab7aac0ed84a0213e063e7dad07d8e1f6ba2823c073d23f049180",
+  "object_sha256": "19459642f59215116acc361c6249b885b5f7c69ae6bf2a71b2091a79d39ca15c",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SparseGramSum\t7ea9e00dfe4ab7aac0ed84a0213e063e7dad07d8e1f6ba2823c073d23f049180\t19459642f59215116acc361c6249b885b5f7c69ae6bf2a71b2091a79d39ca15c\t3.033",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sparse_gram_sum_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

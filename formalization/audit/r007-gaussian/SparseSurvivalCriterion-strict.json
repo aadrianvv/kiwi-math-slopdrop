@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.SparseSurvivalCriterion",
+  "scope": "Uniformly Gaussian singletons, sparse Gram control, and finite observations in the actual event imply that its probability vanishes.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SparseSurvivalCriterion.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.SurvivalGram": "6bc30dbc4ff1792ca2735850a81e2ab10073b6b82c9486ef47d1d2a9f58f015a"
+  },
+  "source_sha256": "3bde38811c15cc8557e1075e93d9671329a60bd7b16bfead81ac4bd5b86c7111",
+  "object_sha256": "9325f99a6d2b07c63a138978d857ffc58ed57919f6f6f8c3851e9948aa9688ad",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SparseSurvivalCriterion\t3bde38811c15cc8557e1075e93d9671329a60bd7b16bfead81ac4bd5b86c7111\t9325f99a6d2b07c63a138978d857ffc58ed57919f6f6f8c3851e9948aa9688ad\t3.944",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sparse_survival_criterion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

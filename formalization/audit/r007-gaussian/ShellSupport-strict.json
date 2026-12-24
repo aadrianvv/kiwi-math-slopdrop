@@ -1,0 +1,25 @@
+{
+  "module": "KiwiLean.R007.ShellSupport",
+  "scope": "Genuine finite Gaussian survival below -1 on either side of every endpoint-depth shell, uniformly in windows and grids.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ShellSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FiniteBlockPrice": "f4e1bf291324a5ee912fc2161b4a513d7144bd3851a6742b22c1cb5fc30c09b1",
+    "KiwiLean.R007.ShellFromUnit": "e2f50771d08bb35406f7b7e7b687258f332dc8f981ff5a359dac2a842c7dfa61"
+  },
+  "source_sha256": "d32b7ce53609e2e5282c60a70d56ea5bd963fcbe6bcc5034e9c97941e7650716",
+  "object_sha256": "5c3f1cac96f41d1ba27363fe4e7f7d51ae9c7a9dd6d847259bcc22ac3aec9deb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ShellSupport\td32b7ce53609e2e5282c60a70d56ea5bd963fcbe6bcc5034e9c97941e7650716\t5c3f1cac96f41d1ba27363fe4e7f7d51ae9c7a9dd6d847259bcc22ac3aec9deb\t3.631",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.shell_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

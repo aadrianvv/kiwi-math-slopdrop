@@ -1,0 +1,27 @@
+{
+  "module": "KiwiLean.R007.SparseStationaryGram",
+  "scope": "Sparse grid of the genuine stationary repeated-root OU has squared L2 sum bounded by twice its size.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SparseStationaryGram.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CausalRealization": "b8ee74bcdedd4c0ef6865aefd37938344e48b42065478e5e3351f71f5be41b89",
+    "KiwiLean.R007.SparseCuspDecay": "84a4d393d949ac8bbb3b7d8ef0a15a4e05524230f39a1e024665a667de530983",
+    "KiwiLean.R007.SparseGridTimes": "ec2f88ae3ded1a88447922026734fc3cb73137530753bba32f115e71654c0f77",
+    "KiwiLean.R007.SparseGramSum": "19459642f59215116acc361c6249b885b5f7c69ae6bf2a71b2091a79d39ca15c"
+  },
+  "source_sha256": "579713ec574ccc982f70b75a714825f8b74d27d29fea2e85918d74f61010d79b",
+  "object_sha256": "629d8969169d97e8a68a6de768e04a38e1a14ad0179f8c2646c6d58772fbd80a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SparseStationaryGram\t579713ec574ccc982f70b75a714825f8b74d27d29fea2e85918d74f61010d79b\t629d8969169d97e8a68a6de768e04a38e1a14ad0179f8c2646c6d58772fbd80a\t3.634",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.sparse_normsum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
