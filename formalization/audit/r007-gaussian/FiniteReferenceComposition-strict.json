@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.FiniteReferenceComposition",
+  "scope": "Eliminate both exterior pins from actual stationary boxes with a common rate.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/FiniteReferenceComposition.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.FinitePinTransfer": "934301a2f477e15fb3f4967f0942718f0142f00b5341311393332003faccb535"
+  },
+  "source_sha256": "ab2acc5084b71ee42fbe719b4f6d4f17b7fe7370b5174f56646a7c42e763e8f4",
+  "object_sha256": "bc9972d30bd060ecc4a3ea23050716a53385d914597bb4a850d17afde4e562eb",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.FiniteReferenceComposition\tab2acc5084b71ee42fbe719b4f6d4f17b7fe7370b5174f56646a7c42e763e8f4\tbc9972d30bd060ecc4a3ea23050716a53385d914597bb4a850d17afde4e562eb\t3.129",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_reference_of_stationary_boxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
