@@ -45,7 +45,7 @@ theorem profile_deriv (a b c x : ℝ) {m : ℕ} (hm : 0 < m) :
   unfold profile
   ring
 
-private theorem hinge_order {x y a b : ℝ} (h : x ≤ y) (hab : a ≤ b) :
+theorem hinge_order {x y a b : ℝ} (h : x ≤ y) (hab : a ≤ b) :
     hinge a x - hinge a y ≤ hinge b x - hinge b y := by
   unfold hinge
   rcases le_total a x with ha|ha

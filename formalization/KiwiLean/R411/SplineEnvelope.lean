@@ -13,9 +13,9 @@ namespace KiwiLean.R411.Spline
 open Finset
 open scoped BigOperators
 
-private def weight (n j : ℕ) (t : ℝ) : ℝ := t^j * (1-t)^(n-j) * n.choose j
+def weight (n j : ℕ) (t : ℝ) : ℝ := t^j * (1-t)^(n-j) * n.choose j
 
-private theorem sum_weight (n : ℕ) (t : ℝ) :
+theorem sum_weight (n : ℕ) (t : ℝ) :
     ∑ j ∈ range (n+1), weight n j t = 1 := by
   simp only [weight, ← add_pow, add_sub_cancel, one_pow]
 
@@ -27,7 +27,7 @@ private theorem weighted_power (a b t : ℝ) (n : ℕ) :
   simp only [mul_pow, weight]
   ring
 
-private noncomputable def inside (u w : ℤ) (t : ℝ) : ℝ := (1-t)*(u:ℝ) + t*(w:ℝ)
+noncomputable def inside (u w : ℤ) (t : ℝ) : ℝ := (1-t)*(u:ℝ) + t*(w:ℝ)
 
 private theorem inside_bounds {u w : ℤ} (huw : u ≤ w) {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     (u:ℝ) ≤ inside u w t ∧ inside u w t ≤ (w:ℝ) := by
@@ -37,7 +37,7 @@ private theorem inside_bounds {u w : ℤ} (huw : u ≤ w) {t : ℝ} (ht₀ : 0 �
   · nlinarith only [mul_nonneg ht₀ (sub_nonneg.mpr hw)]
   · nlinarith only [mul_nonneg (sub_nonneg.mpr ht₁) (sub_nonneg.mpr hw)]
 
-private theorem single_interp (n : ℕ) (hn : 0 < n) (y u w : ℤ) (huw : u ≤ w)
+theorem single_interp (n : ℕ) (hn : 0 < n) (y u w : ℤ) (huw : u ≤ w)
     (hy : 32*y ≤ u ∨ w ≤ 32*y) (t : ℝ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     (max (((32*y : ℤ) : ℝ) - inside u w t) 0)^n =
       ∑ j ∈ range (n+1), weight n j t * (singleControl n j u w y : ℝ) := by
@@ -135,7 +135,7 @@ private theorem cell_bounds (s : Fin 9) (c : Fin 3) (i : Fin 32) (t : ℝ)
       _ = _ := by rw [sum_weight, one_mul]
 
 -- A real point between the endpoints of a finite chain belongs to an edge.
-private theorem edge_of_between (g : ℕ → ℝ) (N : ℕ) (x : ℝ)
+theorem edge_of_between (g : ℕ → ℝ) (N : ℕ) (x : ℝ)
     (hx : g 0 ≤ x) (hN : x ≤ g (N+1)) :
     ∃ i ≤ N, g i ≤ x ∧ x ≤ g (i+1) := by
   induction N with
