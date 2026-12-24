@@ -1,0 +1,47 @@
+{
+  "base": "fe43d7d4c642038f8821b55837ef4d262881c5d9",
+  "scope": "For the original log-moment coefficient law, the standardized clipped group total is coupled to an exact normal with polynomially decaying squared cost, keeping both complete vector marginals. A genuine finite weighted Kac sum differs from the physical Brownian integral by at most the initial pulse times its maximal cumulative discrepancy; the opposite-order profile is also bounded. This does not certify the full asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.ActualDyadicGroup",
+      "sha256": "f4e33afc973f3f62de5f46a9672b60f8b6257b3e02171685167e50e8b1b1f9d7",
+      "strict_native_exit": 0,
+      "olean_sha256": "3e93cde296469266eff718b3020cc09f245e565492f97e4f37314d3929164f04",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltVectorPrice": "271903e9c47299ed27f038c34fbb0729035a70619039c63fa6cba325b39b527f",
+        "KiwiLean.R033.ClipMoment": "dec0d3a1e4fc1f6f561a3320a4c57f5e9197470e6b532f0394fdd46769cb7f0b",
+        "KiwiLean.R033.DyadicGroupScales": "91c0f5c0b8799cbb2d95c43f12f166f517af90909f0bd9c0d676ed065a4f7402"
+      },
+      "axioms_output": "'KiwiLean.R033.dyadic_original_group' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.DiscretePulse",
+      "sha256": "2cf412fb466b7f59677fcb770b5bd47fb5ede1f5a07c7b40598e55cb4aa209ed",
+      "strict_native_exit": 0,
+      "olean_sha256": "324e17e6f1579712744000c2ca4d5e30789c03e09af3c6931c287d4272a5817d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianPath": "6177ed800f442e9abb1417a8751f46ab6366432d753c1488644ef5bb059dfb15"
+      },
+      "axioms_output": "'KiwiLean.R033.discrete_block_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.discrete_brownian_pulse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedOpposite",
+      "sha256": "2fb2661a2176b4d8879ff7ccb7a7041fc25d473038446be5c8939ef745632cf6",
+      "strict_native_exit": 0,
+      "olean_sha256": "409ca454c938380b43ce92cf159a4972aed5c0fd13e5e776e9ce092003dd3d87",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianHeight": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd",
+        "KiwiLean.R033.MaximalPath": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e"
+      },
+      "axioms_output": "'KiwiLean.R033.brownian_clipped_profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.opposite_block_profile' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
