@@ -1,5 +1,5 @@
-import KiwiLean.R404.Dec23PositiveRecordCore
 import KiwiLean.R404.TriangularPositiveRecordGlue
+import KiwiLean.R404.Dec24PositiveRecordInputsCore
 
 /-! R404: all asserted conclusions from the checked reductions,
 with the remaining spatial, shell, rectangle, cumulative and

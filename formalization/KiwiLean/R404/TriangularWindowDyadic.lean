@@ -1,4 +1,5 @@
 import KiwiLean.R404.TriangularWindowProfile
+import KiwiLean.R404.Dec24ShellInputCore
 import KiwiLean.R404.TriangularDyadicBounds
 
 /-! R404 §5: use the last dyadic scale below the actual real scale R
@@ -10,21 +11,6 @@ open Set Filter
 open scoped Topology BoundedContinuousFunction
 
 namespace KiwiLean.R404.Triangular
-
-/-- The two Fourier inputs of §5, stated for actual shell probabilities.
-The terminal estimate intentionally does not assume the small-shell power
-cutoff. Constants may depend on the path and derivative order. -/
-def HasWindowShellEstimates {lam : ℝ} (P : NearCriticalSpatialPath lam) : Prop :=
-  ∀ j : ℕ, ∃ D C Ctop : ℝ, 0 ≤ D ∧ 0 ≤ C ∧ 0 ≤ Ctop ∧
-    0 < volumeExponent*D-(armExponent+volumeExponent*(1+(j:ℝ))) ∧
-    ∀ᶠ R : ℝ in atTop, ∀ N : ℕ, (2:ℝ)^N ≤ R → R < (2:ℝ)^(N+1) →
-    ∀ n : ℕ, 2 ≤ n →
-      (∀ k < N,
-        |diff j (shellMass (P.p R) ((2:ℝ)^k)) n| ≤
-          C * ((2:ℝ)^k)^(-(armExponent+volumeExponent*(1+(j:ℝ)))) *
-            min 1 ((((2:ℝ)^k)^volumeExponent/(n:ℝ))^D)) ∧
-      |diff j (lastShellMass (P.p R) ((2:ℝ)^N)) n| ≤
-        Ctop * ((2:ℝ)^N)^(-(armExponent+volumeExponent*(1+(j:ℝ))))
 
 theorem hasWindowEq10_of_shellEstimates {lam a b : ℝ} (ha : 0 < a)
     (P : NearCriticalSpatialPath lam) (h : HasWindowShellEstimates P) :

@@ -1,5 +1,5 @@
-import KiwiLean.R404.Dec23BiasMeshProbability
 import KiwiLean.R404.TriangularPositiveProfile
+import KiwiLean.R404.Dec23BiasMeshProbability
 
 /-! Literal near-critical paths with arbitrary limiting parameter, and
 an extension of any strictly increasing scale sequence to such a path. -/

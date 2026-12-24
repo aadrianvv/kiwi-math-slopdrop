@@ -1,4 +1,3 @@
-import KiwiLean.R404.Dec23StrictInteriorField
 import KiwiLean.R404.TriangularReservoirStripContraction
 import KiwiLean.R404.TriangularAttachmentReplacement
 
@@ -14,6 +13,34 @@ open scoped ENNReal Classical
 namespace KiwiLean.R404.Triangular
 namespace AnnularCandidate
 variable {l t : ℕ} (C : AnnularCandidate 0 l)
+
+def forceCircuit (ω : Config) : Config := fun x =>
+  if x ∈ C.boundary then true else if x ∈ C.inside then ω x else false
+
+theorem forceCircuit_agrees_inside (ω : Config) :
+    Set.EqOn (C.forceCircuit ω) ω C.inside := by
+  intro x hx
+  have hn : x ∉ C.boundary := fun hw =>
+    Set.disjoint_left.mp (C.val.inside_disjoint_vertices 0) hx hw
+  simp [forceCircuit,hn,hx]
+
+theorem forceCircuit_open_support (ω : Config) :
+    openSites (C.forceCircuit ω) = C.boundary ∪ (openSites ω ∩ C.inside) := by
+  ext x
+  by_cases hb : x ∈ C.boundary
+  · simp [openSites,forceCircuit,hb]
+  · by_cases hi : x ∈ C.inside <;> simp [openSites,forceCircuit,hb,hi]
+
+theorem finite_forceCircuit_openSites (ω : Config) :
+    (openSites (C.forceCircuit ω)).Finite := by
+  rw [C.forceCircuit_open_support ω]
+  exact ((finite_boxAround 0 l).subset C.boundary_subset_box).union
+    (C.finite_inside.subset inter_subset_right)
+
+theorem boundary_subset_forceCircuit (ω : Config) :
+    C.boundary ⊆ openSites (C.forceCircuit ω) := by
+  rw [C.forceCircuit_open_support ω]
+  exact subset_union_left
 
 theorem chosenStrip_attached_forceCircuit (ht : 0 < t) (h : 1200*t ≤ l)
     (j : Fin (reservoirStripCount l t)) {ω : Config}

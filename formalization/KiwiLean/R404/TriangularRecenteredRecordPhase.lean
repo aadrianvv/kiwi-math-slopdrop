@@ -1,4 +1,3 @@
-import KiwiLean.R404.Dec23PhaseCentering
 import KiwiLean.R404.TriangularRecenteredReservoirMass
 import KiwiLean.R404.TriangularFixedCircuitEq15
 import KiwiLean.R404.ReservoirProductInversion
@@ -12,6 +11,11 @@ open Set MeasureTheory ProbabilityTheory Filter Complex
 open scoped ENNReal Classical Real ProbabilityTheory
 
 namespace KiwiLean.R404
+
+theorem norm_centeredPhaseMean_eq_latticePhase (μ : Measure ℕ) (θ v : ℝ) :
+    ‖centeredPhaseMean μ θ v‖ = ‖∫ k, latticePhase θ k ∂μ‖ := by
+  rw [centeredPhaseMean_eq,norm_mul,Complex.norm_exp]
+  simp [Complex.mul_re,Complex.mul_im]
 
 namespace Triangular
 
