@@ -1,5 +1,6 @@
 import KiwiLean.S0270.Trace
 import KiwiLean.S0270.Recurrence
+import KiwiLean.S0270.Refinement
 
 #print axioms KiwiLean.S0270.avoid_zero
 #print axioms KiwiLean.S0270.avoid_succ_end
@@ -16,3 +17,11 @@ import KiwiLean.S0270.Recurrence
 #print axioms KiwiLean.S0270.traceKernel_row_sum
 #print axioms KiwiLean.S0270.restrictedWeight_traceKernel
 #print axioms KiwiLean.S0270.hitOutside_eq_traceKernel_of_summable
+#print axioms KiwiLean.S0270.killed_nonneg
+#print axioms KiwiLean.S0270.killed_mono
+#print axioms KiwiLean.S0270.avoid_nonneg
+#print axioms KiwiLean.S0270.avoid_mono
+#print axioms KiwiLean.S0270.outside_subset_outside
+#print axioms KiwiLean.S0270.diagonalTerm_nonneg
+#print axioms KiwiLean.S0270.diagonalTerm_mono
+#print axioms KiwiLean.S0270.traceKernel_diagonal_mono

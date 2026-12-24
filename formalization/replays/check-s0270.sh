@@ -14,7 +14,7 @@ for path in "${paths[@]}"; do
 done
 sha256sum -c replays/s0270-source.sha256
 mkdir -p "$cold/KiwiLean/S0270"
-for module in Trace Recurrence; do
+for module in Trace Recurrence Refinement; do
   lean -j1 -DwarningAsError=true --error=hasSorry \
     -o "$cold/KiwiLean/S0270/$module.olean" "KiwiLean/S0270/$module.lean"
 done

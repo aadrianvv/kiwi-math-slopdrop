@@ -1,6 +1,6 @@
 # S0270 formalization scope
 
-Status: 🟡 verified finite first-hit trace infrastructure and a summability-conditional first-step recurrence; no diffuse-trace partition closure is claimed.
+Status: 🟡 verified finite first-hit trace infrastructure, a summability-conditional first-step recurrence, and diagonal monotonicity under refinement; no diffuse-trace partition closure is claimed.
 
 ## Checked statements
 
@@ -40,17 +40,27 @@ That hitting hypothesis is not discharged here. In particular, the detailed-bala
 
 `KiwiLean/S0270/Recurrence.lean` proves `hitOutside_eq_traceKernel_of_summable`. For `x ∉ W` and `y ∈ W`, it assumes `Summable (fun n ↦ avoid P W n u z * P z y)` for every `u,z`. Splitting `n = 0` from `n+1` isolates the direct transition `P x y`; `avoid_succ_start` then exposes the first interpolation step. `Summable.tsum_finsetSum` and `tsum_mul_left` justify the finite-sum/`tsum` interchanges, and the killed transition restricts the result to `outside W`. The conclusion is exactly `hitOutside P W x y = traceKernel P W x y`. The summability hypothesis is essential: no unconditional recurrence or almost-sure hitting claim is made for the `tsum` definitions.
 
+### Diagonal monotonicity under refinement
+
+`KiwiLean/S0270/Refinement.lean` proves `traceKernel_diagonal_mono`. For nonnegative `P`, `W' ⊆ W`, and `x ∈ W'`, it shows
+
+```text
+traceKernel P W x x ≤ traceKernel P W' x x.
+```
+
+The proof first compares `killed P W` with `killed P W'` and then every avoided matrix power. It defines `diagonalTerm P W x z u n = P x z * (avoid P W n z u * P u x)` and compares the old excursion sum with the new one in three steps: pointwise path-weight monotonicity, enlargement of the inner `outside` index set, and enlargement of the outer index set. The hypothesis requires summability of each larger-trace `diagonalTerm` series on the old indices; the smaller series is then summable by nonnegative domination. Additional terms are nonnegative, so `tsum_nonneg` handles them without further summability assumptions. This proves diagonal monotonicity only; the quantitative `δ²/K` gain and trace-of-trace composition remain open.
+
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0270.Recurrence
+lake build KiwiLean.S0270.Refinement
 ./replays/check-s0270.sh
 ```
 
-The replay builds the pinned dependencies, checks source hashes, compiles `Trace.lean` and `Recurrence.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and runs fifteen axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay builds the pinned dependencies, checks source hashes, compiles `Trace.lean`, `Recurrence.lean`, and `Refinement.lean` from an empty local olean directory with `-DwarningAsError=true --error=hasSorry`, and runs 23 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-The finite irreducible-chain proof that every outside state hits `W` almost surely, and the summability needed to instantiate the new recurrence for actual chains, remain unformalized. Probabilistic path-measure bridges, trace-of-trace composition, the bounded-ratio coloring and diagonal-gain refinement, the degree-gap and symmetric excursion-flow estimates, and the final partition with all `δ`, `ε`, `ϑ`, mass, block-size, and good-target quantifiers also remain unformalized. The weighted-path counterexample and the cover-tail consequence are outside this checkpoint. No ✅ closure is claimed.
+The finite irreducible-chain proof that every outside state hits `W` almost surely, and the summability needed to instantiate the new recurrence for actual chains, remain unformalized. Probabilistic path-measure bridges, trace-of-trace composition, the bounded-ratio coloring and quantitative diagonal-gain estimate, the degree-gap and symmetric excursion-flow estimates, and the final partition with all `δ`, `ε`, `ϑ`, mass, block-size, and good-target quantifiers also remain unformalized. The weighted-path counterexample and the cover-tail consequence are outside this checkpoint. No ✅ closure is claimed.
