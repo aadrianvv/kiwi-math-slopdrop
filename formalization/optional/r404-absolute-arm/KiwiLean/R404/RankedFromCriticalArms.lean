@@ -10,6 +10,7 @@ import KiwiLean.R404.CutoffSnapshot
 import KiwiLean.R404.CutoffCellSum
 import KiwiLean.R404.CutoffLaplaceLimit
 import KiwiLean.R404.MomentSnapshot
+import KiwiLean.R404.MomentFixed
 
 /-! # Joint scalar and shape conclusion using the checked one-arm result
 
@@ -161,6 +162,15 @@ theorem ranked_from_separated_tests
   obtain ⟨v,hv⟩ := Cutoff.Moment.snapshot_of_separated hc (powerOrder_of_bounds bounds) input
   exact ranked_from_one_limit hv
 
+/-- It suffices to compare the rescaled critical probabilities at
+almost every fixed tuple of distinct macroscopic positions. -/
+theorem ranked_from_fixed_tests
+    (input : ∃ᶠ e in 𝓝[>] (0:ℝ), Cutoff.Moment.FixedTests e) :
+    JointConclusion := by
+  obtain ⟨c,U,hc,_,bounds⟩ := proved_disk_four_arms
+  obtain ⟨v,hv⟩ := Cutoff.Moment.snapshot_of_fixed hc (powerOrder_of_bounds bounds) input
+  exact ranked_from_one_limit hv
+
 /-- One convergent sequence at a strictly negative tilt suffices. -/
 theorem ranked_from_negative_snapshot {c a : ℝ} {q : ℕ → GPSMarks.Bias} {v : Law}
     (hc : 0 < c) (sharp : Sharp (fun R => Clock.weight (Clock.diskExit R)) c)
@@ -191,6 +201,7 @@ theorem ranked_from_critical_arms {c : ℝ} {h : Z ≃ₜ Bound} (hc : 0 < c)
 #print axioms ranked_from_cell_tests
 #print axioms ranked_from_laplace_tests
 #print axioms ranked_from_separated_tests
+#print axioms ranked_from_fixed_tests
 #print axioms ranked_from_bounded_snapshot
 #print axioms ranked_from_negative_snapshot
 #print axioms ranked_from_static_anchor

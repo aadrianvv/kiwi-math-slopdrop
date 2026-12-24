@@ -23,13 +23,13 @@ def countX (i : ℕ) (u : DurfeeCode) :=
 
 def weightX (i : ℕ) (u : DurfeeCode) : ℝ := ((i:ℝ)+1) * countX i u
 
-private def chop (i t : ℕ) (u : DurfeeCode) : DurfeeCode :=
+def chop (i t : ℕ) (u : DurfeeCode) : DurfeeCode :=
   if hi : i < u.d then ⟨u.d,dec ⟨i,hi⟩ t u.counts.1,u.counts.2⟩ else u
 
-private def restore (i t : ℕ) (u : DurfeeCode) : DurfeeCode :=
+def restore (i t : ℕ) (u : DurfeeCode) : DurfeeCode :=
   if hi : i < u.d then ⟨u.d,inc ⟨i,hi⟩ t u.counts.1,u.counts.2⟩ else u
 
-private theorem chop_eq {i t : ℕ} (u : DurfeeCode) (h : t ≤ countX i u) :
+theorem chop_eq {i t : ℕ} (u : DurfeeCode) (h : t ≤ countX i u) :
     (chop i t u).area + (i+1)*t = u.area ∧ restore i t (chop i t u) = u := by
   by_cases hi : i < u.d
   · simp only [countX,dite_eq_left hi] at h

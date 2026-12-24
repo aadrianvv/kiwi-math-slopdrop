@@ -315,6 +315,16 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **12.** [ComparisonUpper](../../KiwiLean/R007/ComparisonUpper.lean) proves that, for two independent uniform partitions of n, both the probability of dominance in a specified direction and the probability of comparability tend to zero. The upper bounds are constant multiples of exp(−c √log n). The [iteration](../../KiwiLean/R007/ProbeIteration.lean) is shared with the graphical bound.
 * **25.** [CutBarrier](../../KiwiLean/S0005/CutBarrier.lean) proves a lower bound proportional to a for staying to the right of −a and ending with real coordinate in [3,4], for 0 ≤ a ≤ 1. [CutPotential](../../KiwiLean/S0005/CutPotential.lean) proves the conditional evolution of a truncated heat potential, with [logarithmic bounds](../../KiwiLean/S0005/CutEstimate.lean). These estimates are steps toward the two open Brownian cut properties.
 
+### Planar Brownian motion avoids its starting point
+
+* **25.** [CutPolar](../../KiwiLean/S0005/CutPolar.lean) proves almost sure nonreturn to the origin at all positive times through time one. The proof uses a [disk avoidance estimate](../../KiwiLean/S0005/CutEscape.lean) on [countable observation sets](../../KiwiLean/S0005/CutStopping.lean) and path continuity. [CutTube](../../KiwiLean/S0005/CutTube.lean) proves positive probability for tubes around straight lines and [CutPass](../../KiwiLean/S0005/CutPass.lean) adds transverse control to the half-plane estimate.
+* **7.** [MomentDensity](../../KiwiLean/R404/MomentDensity.lean) expresses the separated sums as integrals in fixed cell coordinates. [MomentDomination](../../KiwiLean/R404/MomentDomination.lean) bounds the densities away from collisions and [MomentDistance](../../KiwiLean/R404/MomentDistance.lean) controls the spacing test in the mesh limit.
+* **12.** [TiltedPrices](../../KiwiLean/R007/TiltedPrices.lean) and [TiltedSpread](../../KiwiLean/R007/TiltedSpread.lean) extend the exact-size counting estimates to nonnegative weights on the other coordinates.
+
+### Fixed-position reduction for the near-critical profile
+
+* **7.** [MomentFixed](../../KiwiLean/R404/MomentFixed.lean) applies a [dominated convergence argument](../../KiwiLean/R404/MomentDominated.lean) to the positive part of the difference between two meshes. The [ranked reduction](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now needs critical probability comparisons at almost every fixed tuple of distinct positions. Those comparisons remain open.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

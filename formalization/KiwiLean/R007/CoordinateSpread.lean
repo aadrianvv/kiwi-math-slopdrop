@@ -28,19 +28,19 @@ theorem spread_count {n L J : ℕ} {C : ℝ} (hc : 0 < C) (h : PriceAt n C)
   rw [div_le_iff₀ (temperature_pos n),Nat.cast_add,add_comm,add_sub_cancel_right]
   exact hl
 
-private def spread (i s t : ℕ) (u : DurfeeCode) : DurfeeCode :=
+def spread (i s t : ℕ) (u : DurfeeCode) : DurfeeCode :=
   if hi : i < u.d then
     ⟨u.d,inc ⟨i,hi⟩ s u.counts.1,inc ⟨i,hi⟩ t u.counts.2⟩
   else u
 
-private def undoSpread (i s t : ℕ) (u : DurfeeCode) : DurfeeCode :=
+def undoSpread (i s t : ℕ) (u : DurfeeCode) : DurfeeCode :=
   if hi : i < u.d then
     ⟨u.d,dec ⟨i,hi⟩ s u.counts.1,dec ⟨i,hi⟩ t u.counts.2⟩
   else u
 
 def contrastAt (i : ℕ) (u : DurfeeCode) : ℤ := (countX i (flip u):ℤ)-countX i u
 
-private theorem spread_facts {u : DurfeeCode} {i : ℕ} (hi : i < u.d) (s t : ℕ) :
+theorem spread_facts {u : DurfeeCode} {i : ℕ} (hi : i < u.d) (s t : ℕ) :
     (spread i s t u).area = u.area + (i+1)*(s+t) ∧
     contrastAt i (spread i s t u) = contrastAt i u + t - s ∧
     undoSpread i s t (spread i s t u) = u := by
