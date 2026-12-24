@@ -1,0 +1,34 @@
+{
+  "base": "01b6aa67599659c628bac8883429f6659be60463",
+  "scope": "Strict intermediate results. Independent atomless constant term makes touching zero while globally nonpositive a null event even without leading-degree assumptions; in the exact hyperbolic chart the two signed and two reciprocal bulk windows plus the two microscopic edge caps cover the whole real axis, at exact cutoff log((2+r)/r). No leading equivalent or complete placement.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.NoTouch",
+      "sha256": "2c2834f5228dd52b7248c4d7cec1f9e7ee232bdd61eb314531c3150e874e3ee9",
+      "strict_native_exit": 0,
+      "olean_sha256": "27c9723de646199a945c9ea8849d5be245aefb6b1dd2e1a96fb4653431a8934e",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BorelRoots": "953b2348efe2af22d441519772e52ae7a44fd6cca36f424929eb4d030a874205"
+      },
+      "axioms_output": "'KiwiLean.R033.global_touch_null' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.weak_nonpositive_le_root_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.KacChartGeometry",
+      "sha256": "6bd6252d76b174726196af1002d4c125f04c10cf59d7d3406857676ef33a2db8",
+      "strict_native_exit": 0,
+      "olean_sha256": "748ead3f11fadda8d8293b203f92ec659bb159ca85f6bb615b67c6652685b53f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.HyperbolicGram": "643192a8aaed77446b330b910ab7167cca43cd6efa8c98623db596941fbc0df6"
+      },
+      "axioms_output": "'KiwiLean.R033.chart_cover' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
