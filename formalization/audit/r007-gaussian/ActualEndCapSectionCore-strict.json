@@ -1,0 +1,26 @@
+{
+  "module": "KiwiLean.R007.ActualEndCapSectionCore",
+  "scope": "The entire joint raw cap record admits a pointwise section bound charging only its two Gaussian exports.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ActualEndCapSectionCore.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.EndCapSection": "7c6ff128d9ce7229ef689d745e021a5ee98f14f5e5bd754159d1989a16659a58",
+    "KiwiLean.R007.EndCapRawBudget": "ec2e0cad0816fa1f7d0bc42153a1ef6bc31ea03da6ed7a672f6c9fa4a8888f05",
+    "KiwiLean.R007.ShellGeometry": "8741aae53c507f0ab6db3e32ba6802372a99978fc79b03a4e1a621af1c2ad984"
+  },
+  "source_sha256": "70f4f9348df0324c5af01df6300f97a95f5f8e936372a5a862fc857f3a52a376",
+  "object_sha256": "991b2d9a59b68ac308c5e68f1ff11b5b2a73bf4dca9e90a9f91b57c282b56b9a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ActualEndCapSectionCore\t70f4f9348df0324c5af01df6300f97a95f5f8e936372a5a862fc857f3a52a376\t991b2d9a59b68ac308c5e68f1ff11b5b2a73bf4dca9e90a9f91b57c282b56b9a\t4.347",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.endcap_section_of_price",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
