@@ -1,7 +1,7 @@
 > **ID:** `Wave 52.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Discrete geometry and tilings · **Source Year:** 2021
 > **Target / Source:** [Kagey MSE 4039962](https://math.stackexchange.com/q/4039962)
-> **Verification Status:** ✅ Lean 4 checked. The integer-lattice dimension threshold and the 3D/4D height-ratio classification are checked. [Lean scope and replay](../../../formalization/SCOPES.md).
+> **Verification Status:** ✅ `KiwiLean.Wave52_8.wave52_8_ranked_closure` proves `LatticePrism n 1 ↔ 5 ≤ n` and the shared 3D/4D rational height-ratio norm criterion for every positive ratio. The strict two-module cold replay passed with 3 allowed-axiom reports. [Lean scope and replay](../../../formalization/WAVE52-8-SCOPE.md).
 > **Scope & Prior-Work Credit:** Credits Feb 2021 MSE answer (no Z^3, constructs Z^5) and Mar 2021 comment announcing no Z^4 without posted proof; retained scope is the written Z^4 exclusion and norm criterion.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-52-8.md)

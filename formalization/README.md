@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 52.8 | ✅ Full ranked closure: uniform triangular prisms have minimum integer-lattice dimension exactly five, with the same rational height-ratio norm criterion in dimensions three and four. | [`wave52_8_ranked_closure`](KiwiLean/Wave52_8Closure.lean); [scope and strict two-module replay](WAVE52-8-SCOPE.md), 3 allowed-axiom reports |
 | Wave 33.1 | ✅ Full ranked closure: the printed per-`n` period equivalence fails in both directions, with a coprime-to-six witness, all checked by Lean kernel reduction. | [`wave33_1_ranked_closure`](KiwiLean/Wave33_1Closure.lean); [scope and strict two-module replay](WAVE33-1-SCOPE.md), 3 allowed-axiom reports |
 | Wave 22.7 | ✅ Full ranked closure: every nonempty convex induced subgraph inherits a unique closest-point gate and medico vertex, with all rooted medians preserved. | [`wave22_7_ranked_closure`](KiwiLean/Wave22_7Closure.lean); [scope and strict two-module replay](WAVE22-7-SCOPE.md), 3 allowed-axiom reports |
 | Wave 4.3 | ✅ Full ranked closure: `J(Q₄)=1/2` by direct tail bounds over actual topological hosts with no outdegree-one vertex, including sharp topological witnesses. | [`wave4_3_ranked_closure`](KiwiLean/Wave4_3Closure.lean); [scope and strict three-module replay](WAVE4-3-SCOPE.md), 25 allowed-axiom reports |

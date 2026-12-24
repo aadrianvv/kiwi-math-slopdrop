@@ -77,7 +77,9 @@ is a written proof of the Z^4 case and the Q^3 ⇔ Q^4 ⇔ norm criterion. No Ze
 
 ## 6. Reproducibility
 
-No bundled computation; the proof is analytic and Lean-checked. Lean not built (per brief).
+Lean closure: `formalization/KiwiLean/Wave52_8Closure.lean` packages the exact dimension threshold and both height-ratio equivalences. `formalization/replays/check-wave52-8.sh` rebuilds both modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 3 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE52-8-SCOPE.md`.
+
+No bundled computation; the proof is analytic and Lean-checked.
 
 ## 7. Changes made
 
