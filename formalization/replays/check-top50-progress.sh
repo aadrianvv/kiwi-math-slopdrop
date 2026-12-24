@@ -78,6 +78,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{MomentTuples,MomentCells,MomentDensity,MomentDomination,MomentDistance})
       modules+=(KiwiLean.R404.{MomentDominated,MomentFixed})
       modules+=(KiwiLean.R404.{MomentExits,MomentCondition,MomentConditionalLimit})
+      modules+=(KiwiLean.R404.{MomentPassage,MomentSpokes,MomentSplice,MomentUnsafe,MomentBadBands,MomentRare,MomentAnnular,MomentAnnularPrice,MomentAnnularLimit})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -222,6 +223,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R007.{ProbeTest,ProbeIteration,TwinSteps,TwinCuts,ComparisonUpper})
       modules+=(KiwiLean.R007.{TiltedPrices,TiltedSpread})
       modules+=(KiwiLean.R007.{TiltedMoment,TiltedMGF,TentScales,TentFunction,TentLoss,TentAccumulation,PeakPenalty,DominanceBudget,DominanceUpper})
+      modules+=(KiwiLean.R007.{PrefixReserve,PrefixTransfer,PrefixSlope,LowSurvivalTransfer,LowDyadicScales,LowDyadicBlock,LowDyadicTransfer,LowDyadicSampler,LowDyadicUpper})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})
@@ -245,6 +247,8 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{CutWindows,CutCoordinates,CutReflection,CutBarrier,CutHeat,CutTransition,CutPotential,CutEstimate})
       modules+=(KiwiLean.S0005.{CutTests,CutSigns,CutTube,CutPass,CutStopping,CutEscape,CutPolar})
       modules+=(KiwiLean.S0005.{CutDrift,CutVisit,CutAnnulus,CutBlocks,CutDip,CutBounds,CutSeparation,CutPlan,CutLayer})
+      modules+=(KiwiLean.S0005.{CutFuture,CutGerm,CutPile,CutPairs,CutLattice,CutCounting,CutUnion,CutHarmonic,CutWatch,CutFrequent,CutLimsup,CutTrial})
+      modules+=(KiwiLean.S0005.{CutClock,CutAttempts,CutCompact,CutRadial,CutRecurrence,CutLocal,CutLaunch,CutInitial,CutTracks,CutAvoid,CutPrefix,CutCanonical,CutLocalProof,CutTerminal})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

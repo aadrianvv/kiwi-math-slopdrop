@@ -331,6 +331,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **25.** [CutAnnulus](../../KiwiLean/S0005/CutAnnulus.lean) gives logarithmic upper and lower bounds on the chance of avoiding a small disk after a past event. [CutLayer](../../KiwiLean/S0005/CutLayer.lean) computes the probability of the two-sided constraints at one scale of a prospective cut.
 * **7.** [MomentConditionalLimit](../../KiwiLean/R404/MomentConditionalLimit.lean) gives a separate route to the fixed-position criterion by conditioning on independent four-arm events in small disks. This route assumes a sharp single-disk asymptotic and comparisons of conditional probabilities. Both assumptions remain open.
 
+### Cut times approach one for planar Brownian motion
+
+* **25.** [CutTerminal](../../KiwiLean/S0005/CutTerminal.lean) proves the cut-time conclusion on continuous path space, using [local cuts](../../KiwiLean/S0005/CutLocalProof.lean), [recurrence](../../KiwiLean/S0005/CutRecurrence.lean) and time reversal. The [scope note](../../S0005-SCOPE.md) describes the one remaining assumption for endpoint recovery by this route.
+* **7.** [MomentSplice](../../KiwiLean/R404/MomentSplice.lean) shows when four arms can be joined across two annuli. [MomentAnnularPrice](../../KiwiLean/R404/MomentAnnularPrice.lean) bounds the error from replacing the interior by an arbitrary filling. The [annular criterion](../../KiwiLean/R404/MomentAnnularLimit.lean) still requires comparisons under conditioning and a sharp single-disk law.
+* **12.** [PrefixTransfer](../../KiwiLean/R007/PrefixTransfer.lean) bounds probabilities of events depending on the initial partition coordinates using independent geometric counts. [LowDyadicUpper](../../KiwiLean/R007/LowDyadicUpper.lean) then bounds conjugate dominance by a discrete Gaussian survival probability with explicit error terms.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

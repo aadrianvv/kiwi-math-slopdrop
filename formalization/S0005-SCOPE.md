@@ -28,18 +28,38 @@ probability space in a given universe.
   in the plane with the first axis fixed.
 
 The row remains **partial** because the endpoint conclusion still depends
-on two Brownian cut-point facts from
+on one of the two Brownian cut-point facts used in
 [§5 of the original paper](https://arxiv.org/pdf/math/0404097#page=16).
+[CutTerminal](KiwiLean/S0005/CutTerminal.lean) proves that cut times
+approach one almost surely. The remaining hypothesis is that each cut
+point has a unique visit almost surely.
+
 [TraceEnds](KiwiLean/S0005/TraceEnds.lean) proves that paths with simple
 cuts and arbitrarily small terminal pieces separated by cuts agree on the
 endpoint when their traces and starting points agree.
 [EndCompact](KiwiLean/S0005/EndCompact.lean) constructs a Borel map on
 traces by restricting the path law to compact sets.
 [EndReduction](KiwiLean/S0005/EndReduction.lean) composes this map with
-the recovered trace under two hypotheses on the path law. Almost surely
-each cut point has a unique visit and
-[cut times approach one](KiwiLean/S0005/EndTimes.lean). Both probabilistic
-assertions remain open in Lean. No claim concerns chronological order.
+the recovered trace. No claim concerns chronological order.
+
+## Cut times
+
+* [CutLocalProof](KiwiLean/S0005/CutLocalProof.lean) constructs a
+  positive-probability event with a cut whose initial piece stays inside
+  a disk and whose terminal point is at least twice as far from zero as
+  the disk radius. The construction uses a second moment estimate across
+  [nested time intervals](KiwiLean/S0005/CutCounting.lean).
+* [CutAnnulus](KiwiLean/S0005/CutAnnulus.lean) estimates the chance of
+  avoiding the disk until time one. The estimates use the
+  [heat potential](KiwiLean/S0005/CutPotential.lean) and finite observations.
+  [CutPolar](KiwiLean/S0005/CutPolar.lean) also proves nonreturn to zero.
+* [CutAttempts](KiwiLean/S0005/CutAttempts.lean) uses the single and pair
+  estimates at exponentially small times to show that infinitely many
+  such events occur with positive probability.
+  [CutRecurrence](KiwiLean/S0005/CutRecurrence.lean) upgrades this to
+  probability one using [a zero-one law](KiwiLean/S0005/CutGerm.lean).
+  [CutInitial](KiwiLean/S0005/CutInitial.lean) gives cuts near zero.
+  Time reversal transfers them to the terminal end of the path.
 
 ## Hypotheses
 
