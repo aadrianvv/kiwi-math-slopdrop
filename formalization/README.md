@@ -4,6 +4,12 @@ This project tracks formal statements and proofs for selected results in the
 parent repository. It uses Lean 4.35.0 and pins mathlib and its dependencies in
 `lake-manifest.json`.
 
+## Higher generic rigidity (P26a)
+
+[The full theorem and replay](P26a-SCOPE.md) cover every dimension in the
+ranked statement, including the flag-sphere case and the numerical edge
+bound. The proof derives the required degree-two anisotropy in Lean.
+
 ## Build
 
 Install Lean via [elan](https://lean-lang.org/install/) or put the matching

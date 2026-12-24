@@ -42,7 +42,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ✅ | [✓](../../review/reports/s0007.md#5-prior-work) |
 | **32.** | [Sharp rates for linear extension counts at every comparability density](../../projects/linear-extensions-and-order-polytopes/p6a-extremal-rates.md) | P6a | ✅ | [✓](../../review/reports/r012.md#5-prior-work) |
 | **33.** | [Bessenrodt–Bowman split Kronecker squares](../../results/algebra-and-coding/s0047-bessenrodt-bowman-split-kronecker-squares/PROOF.md) | S0047 | 🖥️ | [✓](../../review/reports/s0047.md#5-prior-work) |
-| **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ⬜ | [✓](../../review/reports/r419.md#5-prior-work) |
+| **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ✅ | [✓](../../review/reports/r419.md#5-prior-work) |
 | **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ⬜ | [✓](../../review/reports/r420.md#5-prior-work) |
 | **36.** | [Three rays for the zeros and one-points of an entire function](../../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) | R406 | ⬜ | [✓](../../review/reports/r406.md#5-prior-work) |
 | **37.** | [Growth exponents in Erdős 983(ii) on prime supports](../../projects/prime-supports-and-deletion-thresholds/p16a-prime-supports.md) | P16a | ✅ | [✓](../../review/reports/r015.md#5-prior-work) |

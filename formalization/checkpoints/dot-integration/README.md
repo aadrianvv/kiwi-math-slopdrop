@@ -1,6 +1,10 @@
 # Top 50 Lean work on work-research
 
-The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The ranking and verification badges are unchanged. The results below are intermediate theorems.
+The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. P26a now has full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
+
+## Completed ranked theorems
+
+**34 · P26a** — [Higher generic rigidity without large missing faces](../../P26a-SCOPE.md). The [final theorem](../../KiwiLean/P26a/Rigidity.lean) closes the characteristic-zero transfer and proves generic rigidity and the edge and g-number bounds. The earlier conditional results below record the order of development. P26b, tied at the same rank, remains separate.
 
 ## Advances since integration
 

@@ -32,23 +32,10 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{BlockSquare,BlockDetour,BlockCircuit,BlockUniform})
       ;;
     R419|P26a)
-      modules+=(KiwiLean.P26a.{PencilBridge,SpectralProjection,RealizeSpectrum,GradedDescent,Prolongation,BasedPencil})
-      modules+=(KiwiLean.P26a.{ExtendPencil,ExtendDirections,GenericDirections,AlgebraicLemma,Koszul,RigidityMatrix})
-      modules+=(KiwiLean.P26a.{RankTransfer,GenericRigidity,FaceIdeal,FaceReduction,FaceRigidity})
-      modules+=(KiwiLean.P26a.{ConeRigidity,GlueRigidity,VertexLinks,ModTwoHomology,SphereRigidity})
-      modules+=(KiwiLean.P26a.{EdgeCount,RigidityBound,FaceNumbers})
-      modules+=(KiwiLean.P26a.{AnisotropySpecialization,OneDirection,SumOfVariables})
-      modules+=(KiwiLean.P26a.{ExtendSpaces,ExtendIdeal,ExtendRegular})
-      modules+=(KiwiLean.P26a.{ExtendGrading,ExtendDuality,ExtendReduction,BaseFieldInput})
-      modules+=(KiwiLean.P26a.{CanonicalQuotient,CanonicalTrace,CanonicalDuality,CanonicalInput})
-      modules+=(KiwiLean.P26a.{ParameterRank,Squarefree,Ridges,FacetPropagation,TopDegree,RigidityInputs})
-      modules+=(KiwiLean.P26a.{OrientedFaces,ModTwoChains,RationalChains,ConeContraction})
-      modules+=(KiwiLean.P26a.{StarCochains,StarIdeal,StarExact})
-      modules+=(KiwiLean.P26a.{StarParameters,ReducedExact,GlobalRegular,ApexVariable,LinkSubstitution})
-      modules+=(KiwiLean.P26a.{LinkIdeal,LinkReduction,ParameterPivots,Regularity,TopClass,FacetMonomial})
-      modules+=(KiwiLean.P26a.{SocleLink,LowerSocle})
-      modules+=(KiwiLean.P26a.{Cartier,CartierIdeal,CartierDirections,CartierRows,ModTwoAnisotropy})
-      modules+=(KiwiLean.P26a.{CoefficientRank,LiftRelations,LiftSpanning,ClearDenominators,PrimitiveCoefficients})
+      for source in KiwiLean/P26a/*.lean; do
+        mod=${source%.lean}
+        modules+=("${mod//\//.}")
+      done
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
