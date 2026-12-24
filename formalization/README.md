@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 33.1 | ✅ Full ranked closure: the printed per-`n` period equivalence fails in both directions, with a coprime-to-six witness, all checked by Lean kernel reduction. | [`wave33_1_ranked_closure`](KiwiLean/Wave33_1Closure.lean); [scope and strict two-module replay](WAVE33-1-SCOPE.md), 3 allowed-axiom reports |
 | Wave 22.7 | ✅ Full ranked closure: every nonempty convex induced subgraph inherits a unique closest-point gate and medico vertex, with all rooted medians preserved. | [`wave22_7_ranked_closure`](KiwiLean/Wave22_7Closure.lean); [scope and strict two-module replay](WAVE22-7-SCOPE.md), 3 allowed-axiom reports |
 | Wave 4.3 | ✅ Full ranked closure: `J(Q₄)=1/2` by direct tail bounds over actual topological hosts with no outdegree-one vertex, including sharp topological witnesses. | [`wave4_3_ranked_closure`](KiwiLean/Wave4_3Closure.lean); [scope and strict three-module replay](WAVE4-3-SCOPE.md), 25 allowed-axiom reports |
 | Wave 19.1 | ✅ Full ranked closure: exact ordinary/regular invariant triangulation denominator `|H|` for every finite group, plus unbounded denominator/exponent ratio. | [`wave19_1_ranked_closure`](KiwiLean/Wave19_1Closure.lean); [scope and strict eight-module replay](WAVE19-1-SCOPE.md), 21 allowed-axiom reports |

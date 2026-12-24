@@ -80,6 +80,8 @@ release (9 Dec 2026). Classification KNOWN-RESULT. Specific to the entry: an exp
 
 ## 6. Reproducibility
 
+Lean closure: `formalization/KiwiLean/Wave33_1Closure.lean` packages both printed-direction counterexamples and the coprime-to-six witness. `formalization/replays/check-wave33-1.sh` rebuilds both modules from empty local oleans with warnings as errors and `--error=hasSorry`, using `decide +kernel` for every finite count; all 3 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE33-1-SCOPE.md`.
+
 `python3 checks/check_fundamental_period_counterexample.py` → exit 0, 2.5 s (baseline 6.7 s, same
 output). Code read: exhaustive over S_3 and S_7, cycle-walking θ, inverse checked on every input,
 counts by least-period divisibility — tests the stated claim. Witness (b) rests on exhaustive
