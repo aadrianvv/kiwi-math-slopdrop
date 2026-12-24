@@ -1,7 +1,7 @@
 > **ID:** `Wave 42.1` · **Category:** Self-Posed Follow-Up
 > **Field:** Algebra and coding · **Source Year:** —
 > **Target / Source:** Self-posed
-> **Verification Status:** ✅ Ranked theorem fully verified in Lean 4 · [exact scope and replay](../../formalization/SCOPES.md)
+> **Verification Status:** ✅ `KiwiLean.Wave42_1.wave42_1_ranked_closure` fully verifies the prescribed-size actual-set packing guarantee and sharpness of one third. The strict two-module cold replay passed with 11 allowed-axiom reports. [Exact scope and replay](../../formalization/WAVE42-1-SCOPE.md)
 > **Scope & Prior-Work Credit:** Prescribed-size sharp one-third theorem (parent near-logarithmic MO 481931 already solved and credited).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; see checked scope above.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/wave-42-1.md)

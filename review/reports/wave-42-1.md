@@ -69,8 +69,9 @@ found. `NO-EARLIER-MATCH` (negative search; ingredients standard).
 
 ## 6. Reproducibility
 
-No computation. Lean replay `formalization/replays/check-wave42-1.sh` not run (brief: do not build
-Lean). Added a Reproducibility note pointing to it.
+Lean closure: `formalization/KiwiLean/Wave42_1Closure.lean` packages the actual-set prescribed-size packing and sharpness statements. `formalization/replays/check-wave42-1.sh` now rebuilds both modules from empty local oleans with warnings as errors and `--error=hasSorry`; all 11 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE42-1-SCOPE.md`.
+
+No computation is used.
 
 ## 7. Changes made
 
