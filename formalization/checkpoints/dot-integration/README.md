@@ -16,6 +16,12 @@ Run `bash formalization/replays/check-top50-progress.sh` from the repository roo
 * **34 · Higher rigidity.** [SphereRigidity](../../KiwiLean/P26a/SphereRigidity.lean) proves the induction on links of mod-two homology spheres with minimal nonfaces of size at most three. [RigidityBound](../../KiwiLean/P26a/RigidityBound.lean) gives generic rigidity and the edge count, including 6v − 21 in dimension four. [FaceNumbers](../../KiwiLean/P26a/FaceNumbers.lean) deduces g₂ ≥ g₁. These conclusions still require the face-ring reduction data for four-dimensional homology spheres.
 * **41 · Karlin.** [SecondCertificate](../../KiwiLean/R411/SecondCertificate.lean) reduces individual comparisons for the second test to rational inequalities. [SmallReference](../../KiwiLean/R411/SmallReference.lean) gives a uniform lower bound for n ≥ 256 and k ≤ 49. The numerical coverage of all required comparisons remains open.
 
+### Centered arms, specialization and large orders
+
+* **7.** [NormalizedGate](../../KiwiLean/R404/NormalizedGate.lean) reduces the landed comparison to one lower bound for a centered cross before square failure. [LandedFromGates](../../KiwiLean/R404/LandedFromGates.lean) uses local Harris inequalities and finite RSW to extend the arms to every assigned side.
+* **34.** [SumOfVariables](../../KiwiLean/P26a/SumOfVariables.lean) reduces generic anisotropy to the sum of the variables over the parameter field. The regular reduction, duality and this single anisotropy condition remain inputs. [ExtendRegular](../../KiwiLean/P26a/ExtendRegular.lean) proves preservation of regularity under field extension.
+* **41.** For n ≥ 256, [SmallOrders](../../KiwiLean/R411/SmallOrders.lean) proves the exponential endpoint bound in §6.2 through k = 49 and beats both bounds in (6) for 3 ≤ k ≤ 37. [LargeOrders](../../KiwiLean/R411/LargeOrders.lean) proves the §6.3 exponential bound for 4 ≤ n−k ≤ 49 and beats the central bound in (6) through n−k = 25. The interior estimates still need proofs for the original function class.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

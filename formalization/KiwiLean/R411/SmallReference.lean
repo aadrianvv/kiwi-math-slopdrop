@@ -44,7 +44,7 @@ private theorem ratio_correction {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy 
   exact (mul_le_mul_of_nonneg_right (sine_upper hy' (by linarith)) (by linarith :
     0 ≤ 1-0.4*x^2)).trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left h hy')
 
-private theorem scaled_step (hn : 256 ≤ n) (hj : j < 49) :
+theorem small_scaled_step (hn : 256 ≤ n) (hj : j < 49) :
     0.468 * Real.sin (ang n (j+1)) * ((n:ℝ)^2 - (j:ℝ)^2) ≤
       Real.cos (ang n j) * ((j:ℝ)+1) * (2*n/2.719) := by
   have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
@@ -97,7 +97,7 @@ theorem smallJet_le (hn : 256 ≤ n) (hk : k ≤ 49) :
       Real.sin_pos_of_pos_of_lt_pi (by unfold ang; positivity)
         (by linarith [small_angle_bound hn hk, pi_gt_d2])
     have hd : 0 < D n j := by unfold D; positivity
-    have hstep := scaled_step hn (by omega : j < 49)
+    have hstep := small_scaled_step hn (by omega : j < 49)
     rw [smallJet, Rat.cast_mul, pow_succ]
     push_cast
     apply (mul_le_mul_iff_left₀ (mul_pos hs (show (0:ℝ) < j+1 by positivity))).mp
