@@ -17,7 +17,7 @@ structure PublishedNolin (ε K q g η:ℝ) : Prop extends PublishedStrips ε q g
   positive_K : 0≤K
   /-- Exact (6.1) comparison for the *same* ordinary cyclic event at both parameters,
   with either convention for sharing the uncolored endpoints. -/
-  comp : ∃ free:Bool,∀ p:Bias,∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow p (nolinLength ε) t →
+  comp : ∃ ν:ℝ,0<ν ∧ ∃ free:Bool,∀ p:Bias,|(p:ℝ)-1/2|<ν→∀ c:Site,∀ r t:ℕ,1≤r→r+1<t→embeddedWindow p (nolinLength ε) t →
     ∀ s:WordSet,(siteLaw p).real (cyclicArmEvent free c r t s.val) ≤
       K * (siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free c r t s.val)
 
@@ -33,9 +33,10 @@ theorem shortcut_inputs_of_published {p:ℝ→Bias}{c K q g η ε C β Λ:ℝ}(q
     filter_upwards [scale,limit.eventually_lt_const qprior.near] with R bd small diff
     exact qprior.product _ diff (bd.trans_lt small)
   obtain ⟨d,dp,len⟩ := characteristic_window sharp lp qprior.positive_g scale prod
-  obtain ⟨free,comparison⟩:=qprior.comp
-  have compare:WindowComparison p (nolinLength ε) K:=Eventually.of_forall
-    (fun R c r t lo room win s=>strong_weak_of_cyclic qprior.positive_K (comparison (p R) c r t lo room win s))
+  obtain ⟨ν,νp,free,comparison⟩:=qprior.comp
+  have compare:WindowComparison p (nolinLength ε) K:=by
+    filter_upwards [scale,limit.eventually_lt_const νp] with R bias small c r t lo room win s
+    exact strong_weak_of_cyclic qprior.positive_K (comparison (p R) (bias.trans_lt small) c r t lo room win s)
   obtain ⟨B,bpos,arm⟩:=round_of_nolin_words dp qprior.positive_K cp bp len compare crit
   have rsw:∀ᶠ R:ℝ in atTop, ∀ n:ℕ,3≤n→(n:ℝ)≤d*R →
      q≤(siteLaw (unitInterval.symm (p R))).real (relaxedHorizontal (-1) (-1) (803*n) n):=by

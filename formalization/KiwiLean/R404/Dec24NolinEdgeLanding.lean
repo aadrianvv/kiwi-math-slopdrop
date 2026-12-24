@@ -9,13 +9,13 @@ namespace KiwiLean.R404.Triangular.OrdinaryArms
 open Set Function
 private theorem int_axial (c v:Site) :
   (latticeDist c v:ℤ)=max |v.1-c.1| |v.2-c.2| := by
-  simp [latticeDist,siteRadius,Int.natCast_natAbs]
+  simp [latticeDist,siteRadius]
 private theorem step_abs {a b:Site}(h:adjacent a b) : |b.1-a.1|≤1 ∧ |b.2-a.2|≤1 := by
   rcases h with ⟨eq,y⟩|⟨x,eq⟩|⟨sum,eq⟩
   · simp [eq,y]
   · simp [eq,x]
   · have E:b.2-a.2= -(b.1-a.1):=by omega
-    simp [E,eq]
+    exact ⟨eq.le, by rw [E,abs_neg,eq]⟩
 private theorem saturated_sum {A B T:ℤ} (a:|A|<T)(b:|B|=T)(edge:|B-A|≤1) : |A+B|=2*T-1 := by
   rw [abs_lt] at a;rw [abs_le] at edge
   by_cases s:0≤B
@@ -46,7 +46,12 @@ theorem midpoint_on_rim {c:Site}{r t:ℕ}{V:Set Site}(p:AxialPath c r t V):
   have mid:=midpoint_aux h1 h2 (by simpa only [sub_sub_sub_cancel_right] using step.1)
     (by simpa only [sub_sub_sub_cancel_right] using step.2)
   have eq:(latticeDist (c+c) (p.last+p.leave):ℤ)=2*(t:ℤ)-1:=by
-    rw [int_axial];convert mid using 2 <;> dsimp <;> ring
+    rw [int_axial]
+    have X:(p.last+p.leave).1-(c+c).1=(p.last.1-c.1)+(p.leave.1-c.1):=by
+      change p.last.1+p.leave.1-(c.1+c.1)=_;ring
+    have Y:(p.last+p.leave).2-(c+c).2=(p.last.2-c.2)+(p.leave.2-c.2):=by
+      change p.last.2+p.leave.2-(c.2+c.2)=_;ring
+    rw [X,Y];exact mid
   omega
 
 theorem distinct_midpoints {c:Site}{r t:ℕ}{V W:Set Site}(p:AxialPath c r t V)(q:AxialPath c r t W)

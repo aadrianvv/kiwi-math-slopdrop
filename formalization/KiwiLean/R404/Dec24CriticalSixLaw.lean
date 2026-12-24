@@ -1,4 +1,5 @@
 import KiwiLean.R404.Dec24OrdinaryRoundArms
+import KiwiLean.R398.ArmDomain
 /-! The fixed-annulus critical six-arm estimate has no near-critical dependencies. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.OrdinaryArms

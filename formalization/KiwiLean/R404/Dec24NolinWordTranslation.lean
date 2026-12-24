@@ -69,20 +69,20 @@ theorem cyclic_probability_at_origin (p:Bias)(free:Bool)(c:Site)(r t:ℕ)(s:Fin 
     exact ENNReal.toReal_mono (measure_ne_top _ _) ((measure_mono (cyclic_shift a z free r t s)).trans raw)
   exact le_antisymm (by simpa only [neg_add_cancel] using le c c) (by simpa only [neg_neg,add_zero] using le (-c) 0)
 
-theorem uniform_cyclic_comparison_from_origin (L:Bias→ℕ)(free:Bool)
+theorem uniform_cyclic_comparison_from_origin (L:Bias→ℕ)(free:Bool)(admissible:Bias→Prop)
     (comparison:∀ s:{s:Fin 6→Bool//polyWord s},∃ K:ℝ,0≤K ∧
-       ∀ (p:Bias)(r t:ℕ),1≤r→r+1<t→embeddedWindow p L t →
+       ∀ (p:Bias)(r t:ℕ),admissible p→1≤r→r+1<t→embeddedWindow p L t →
        (siteLaw p).real (cyclicArmEvent free 0 r t s.val) ≤ K*(siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free 0 r t s.val)) :
-    ∃ K:ℝ,0≤K ∧ ∀ (p:Bias)(c:Site)(r t:ℕ),1≤r→r+1<t→embeddedWindow p L t→
+    ∃ K:ℝ,0≤K ∧ ∀ (p:Bias)(c:Site)(r t:ℕ),admissible p→1≤r→r+1<t→embeddedWindow p L t→
        ∀ s:{s:Fin 6→Bool//polyWord s},(siteLaw p).real (cyclicArmEvent free c r t s.val) ≤
          K*(siteLaw KiwiLean.R398.Arm.critical).real (cyclicArmEvent free c r t s.val) := by
   classical
   letI : Fintype {s:Fin 6→Bool//polyWord s}:=Fintype.ofFinite _
   choose K pos bound using comparison
   refine ⟨∑ s,K s,Finset.sum_nonneg (fun s _=>pos s),?_⟩
-  intro p c r t inner outer win s
+  intro p c r t good inner outer win s
   rw [cyclic_probability_at_origin p free c,cyclic_probability_at_origin KiwiLean.R398.Arm.critical free c]
-  exact (bound s p r t inner outer win).trans (mul_le_mul_of_nonneg_right
+  exact (bound s p r t good inner outer win).trans (mul_le_mul_of_nonneg_right
     (Finset.single_le_sum (fun i _=>pos i) (Finset.mem_univ s)) measureReal_nonneg)
 #print axioms cyclic_probability_at_origin
 #print axioms uniform_cyclic_comparison_from_origin

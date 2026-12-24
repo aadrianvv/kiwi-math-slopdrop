@@ -3,6 +3,12 @@ import KiwiLean.R404.Dec24CriticalSixUnitAnnulus
 /-! DGLZ §2.4 (2.3), Lemma 2.6(3) and Remark 2.7: p₆(r,s) is
 the probability of six DISJOINT paths not all of the same colour.  The
 inner radius may diverge; the upper power as r/s→0 is 2+β for some β>0.
+The v1 of Lemma 2.6(3) prints the inverse sign and the prose before the
+last display of Remark 2.7 inverts the ratio. Its display gives the needed
+p₆ ≤ (r/s)^(2+c), in the small inner/outer-ratio direction verified by
+(2.7) and the four-red/two-blue use on pp. 37–38. Camia–Newman (2007)
+Lemma 6.1, proof (11), is an independent direct source for the ordinary
+mixed-six bound, with correct radii and sign.
 Only one pair of physical circles is tested before translating the witnesses. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.OrdinaryArms

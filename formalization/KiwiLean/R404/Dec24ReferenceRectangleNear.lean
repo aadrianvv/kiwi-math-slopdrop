@@ -1,7 +1,7 @@
 import KiwiLean.R404.Dec24ReferenceRectGeometry
 import KiwiLean.R404.Dec24ReferenceLengthUpper
 import KiwiLean.R404.Dec24ReferenceArmUniform
-import KiwiLean.R404.TriangularReferenceTails
+import KiwiLean.R404.Dec24ReferenceRectangleCore
 /-! Fixed-aspect subcritical rectangle tails (Nolin 2008, Remark 38, eq. 7.23)
 and the two-sided characteristic-length product, not a hypothesis on a cluster
 shell. The same minority crossing handles the supercritical closed color;

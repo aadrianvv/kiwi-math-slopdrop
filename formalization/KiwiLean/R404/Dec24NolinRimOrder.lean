@@ -34,7 +34,7 @@ theorem rimIndex_injective (c:Site)(t:ℕ){v u:Site}
     (one:latticeDist c v=t)(two:latticeDist c u=t)(same:rimIndex c t v=rimIndex c t u) : v=u := by
   have lev (a:Site)(h:latticeDist c a=t):max |a.1-c.1| |a.2-c.2|=(t:ℤ):=by
     have H:=congrArg (fun n:ℕ=>(n:ℤ)) h
-    simpa [latticeDist,siteRadius,Int.natCast_natAbs] using H
+    simpa [latticeDist,siteRadius] using H
   obtain ⟨x,y⟩:=index_injective (lev v one) (lev u two) same
   exact Prod.ext (by omega) (by omega)
 
