@@ -230,4 +230,123 @@ theorem b_reverse_z_y {W : Type} [PartialOrder W] {K : ℕ} {l : W → ℕ}
   norm_num [bFun, target_lt_iff, bGroup, bKey, bTag]
   omega
 
+noncomputable def upperOrder (d N : ℕ) (hd : 0 < d) :
+    Fin (d + 2) → RankedOrder (Elem (Grid d N)) :=
+  let l := gridRank d N ⟨0, hd⟩
+  let K := Fintype.card (Grid d N)
+  Fin.addCases
+    (fun i => blockOrder (gridRank d N i) (gridRank_injective d N i))
+    (fun j : Fin 2 => if j = 0 then
+      aOrder K l (gridRank_injective d N ⟨0, hd⟩) (gridRank_lt d N ⟨0, hd⟩)
+    else
+      bOrder K l (gridRank_injective d N ⟨0, hd⟩) (gridRank_lt d N ⟨0, hd⟩))
+
+@[simp] theorem upperOrder_left (d N : ℕ) (hd : 0 < d) (i : Fin d) :
+    upperOrder d N hd (Fin.castAdd 2 i) =
+      blockOrder (gridRank d N i) (gridRank_injective d N i) := by
+  simp [upperOrder]
+
+@[simp] theorem upperOrder_a (d N : ℕ) (hd : 0 < d) :
+    upperOrder d N hd (Fin.natAdd d 0) =
+      aOrder (Fintype.card (Grid d N)) (gridRank d N ⟨0, hd⟩)
+        (gridRank_injective d N ⟨0, hd⟩) (gridRank_lt d N ⟨0, hd⟩) := by
+  simp [upperOrder]
+
+@[simp] theorem upperOrder_b (d N : ℕ) (hd : 0 < d) :
+    upperOrder d N hd (Fin.natAdd d 1) =
+      bOrder (Fintype.card (Grid d N)) (gridRank d N ⟨0, hd⟩)
+        (gridRank_injective d N ⟨0, hd⟩) (gridRank_lt d N ⟨0, hd⟩) := by
+  norm_num [upperOrder]
+
+theorem upperRealizer (d N : ℕ) (hd : 0 < d) :
+    IsRealizer (· ≤ ·) (upperOrder d N hd) := by
+  let l := gridRank d N ⟨0, hd⟩
+  let K := Fintype.card (Grid d N)
+  have hl : StrictMono l := fun _ _ h => gridRank_strictMono h
+  have hK : ∀ w, l w < K := gridRank_lt d N ⟨0, hd⟩
+  refine ⟨?_, ?_⟩
+  · intro i a b hab
+    refine Fin.addCases ?_ ?_ i
+    · intro j
+      rw [upperOrder_left]
+      exact blockFun_mono (l := gridRank d N j) (fun _ _ h => gridRank_mono h) hab
+    · intro j
+      fin_cases j
+      · change (upperOrder d N hd (Fin.natAdd d 0)).le a b
+        rw [upperOrder_a]
+        exact aFun_mono (K := K) (l := l) (fun _ _ h => gridRank_mono h) hab
+      · change (upperOrder d N hd (Fin.natAdd d 1)).le a b
+        rw [upperOrder_b]
+        exact bFun_mono (K := K) (l := l) (fun _ _ h => gridRank_mono h) hab
+  · intro a b hall
+    have hblock (j : Fin d) :
+        blockFun (gridRank d N j) a ≤ blockFun (gridRank d N j) b := by
+      have h := hall (Fin.castAdd 2 j)
+      rw [upperOrder_left] at h
+      exact h
+    have hA : aFun K l a ≤ aFun K l b := by
+      have h := hall (Fin.natAdd d 0)
+      rw [upperOrder_a] at h
+      exact h
+    have hB : bFun K l a ≤ bFun K l b := by
+      have h := hall (Fin.natAdd d 1)
+      rw [upperOrder_b] at h
+      exact h
+    have hindex : index a ≤ index b := by
+      apply (gridRealizer d N).2
+      intro j
+      change gridRank d N j (index a) ≤ gridRank d N j (index b)
+      by_contra! h
+      have hlt : blockFun (gridRank d N j) b < blockFun (gridRank d N j) a := by
+        rw [blockFun, blockFun, target_lt_iff]
+        exact Or.inr ⟨rfl, Or.inl h⟩
+      exact (not_le_of_gt hlt) (hblock j)
+    change Elem.le a b
+    cases a <;> cases b <;> simp only [index, Elem.le] at hindex ⊢
+    case base.base v w => exact hindex
+    case base.x v w => exact (not_le_of_gt (a_x_base K l v w)) hA
+    case base.y v w => exact (not_le_of_gt (a_y_base K l v w)) hA
+    case base.z v w => exact hindex
+    case x.base v w => exact hindex
+    case x.x v w =>
+      by_cases hi : v = w
+      · exact hi
+      · exfalso
+        have hlt : v < w := lt_of_le_of_ne hindex hi
+        exact (not_le_of_gt (a_reverse_x_x hl hK hlt)) hA
+    case x.y v w =>
+      by_cases hi : v = w
+      · exact hi
+      · exfalso
+        have hlt : v < w := lt_of_le_of_ne hindex hi
+        exact (not_le_of_gt (a_reverse_y_x hl hK hlt)) hA
+    case x.z v w => exact hindex
+    case y.base v w => exact (not_le_of_gt (b_base_y K l w v)) hB
+    case y.x v w => exact (not_le_of_gt (b_x_y K l w v)) hB
+    case y.y v w =>
+      by_cases hi : v = w
+      · exact hi
+      · exfalso
+        have hlt : v < w := lt_of_le_of_ne hindex hi
+        exact (not_le_of_gt (a_reverse_y_y hl hK hlt)) hA
+    case y.z v w =>
+      by_cases hi : v = w
+      · exact hi
+      · exfalso
+        have hlt : v < w := lt_of_le_of_ne hindex hi
+        exact (not_le_of_gt (b_reverse_z_y hl hK hlt)) hB
+    case z.base v w => exact (not_le_of_gt (a_base_z K l w v)) hA
+    case z.x v w => exact (not_le_of_gt (a_x_z K l w v)) hA
+    case z.y v w => exact (not_le_of_gt (a_y_z K l w v)) hA
+    case z.z v w =>
+      by_cases hi : v = w
+      · exact hi
+      · exfalso
+        have hlt : v < w := lt_of_le_of_ne hindex hi
+        exact (not_le_of_gt (b_reverse_z_z hl hK hlt)) hB
+
+theorem hasRealizer_upper (d N : ℕ) (hd : 0 < d) :
+    HasRealizer (fun a b : Elem (Grid d N) => a ≤ b) (d + 2) :=
+  ⟨upperOrder d N hd, upperRealizer d N hd⟩
+
 end KiwiLean.S0714
