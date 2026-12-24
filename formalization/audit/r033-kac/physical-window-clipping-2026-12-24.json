@@ -1,0 +1,48 @@
+{
+  "base": "fa469443099353f243e637fe7c6c4423ac0e7471",
+  "scope": "The strict Gaussian object uses one physical path for all continuum readouts: covariance is computed by two integrations by parts and is the exact truncated white-noise kernel. Separately, original mean-zero iid letters are clipped, re-centered and standardized with a quantitative squared restoration price; the full finite-polynomial equivalent is not claimed.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.ClipStandard",
+      "sha256": "ae2a34ab5d6f2ee571ea8dcbe65670465162180ab16d4440b54c59b66b7b28a3",
+      "strict_native_exit": 0,
+      "olean_sha256": "c58b1df4b8dd99bfcedf7c4ea652ea75ced52ce06ca9217bb41426c14e52988f",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ClipVariance": "4f4d1ce968ceeecd8b7c43802c56c8e471b09e766409e1d7925d4b25aa567f34"
+      },
+      "axioms_output": "'KiwiLean.R033.standardized_clip' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BrownianCovariance",
+      "sha256": "2b06eac5ec03f4ac98cc67031332aea39520461e1ff6a2a64701ea2721fd54d7",
+      "strict_native_exit": 0,
+      "olean_sha256": "eaa60a88f099872adbab20f0a774e5c7ea54e16fcb8ad3f4a12639031f28c14a",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianPath": "6177ed800f442e9abb1417a8751f46ab6366432d753c1488644ef5bb059dfb15",
+        "KiwiLean.R033.BrownianTransfer": "00e764b31397622c72402e75e481ce775e7fed40e61c0085d309a191281d868d",
+        "KiwiLean.P4b.FBMQuarterLaw": "248b9a81aad0e240dcb7c9e27595dbc402748357024c5003f600a5a4d9a6c571"
+      },
+      "axioms_output": "'KiwiLean.R033.brownianPulse_second' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.BrownianWindow",
+      "sha256": "af421d9f0aa79b8b0e979b84e8776824d0c25b8ea85950ecb33fe7d44041f2c5",
+      "strict_native_exit": 0,
+      "olean_sha256": "2dfd59e773caf9146784dab27860216ed71f4666646de3e4634496a28c106bd9",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.BrownianCovariance": "eaa60a88f099872adbab20f0a774e5c7ea54e16fcb8ad3f4a12639031f28c14a",
+        "KiwiLean.R033.PathLaw": "e03fa4d66f903f3e9af179fbb9e91032fd2f2e792fbbcbe590ca22a569657f22",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "axioms_output": "'KiwiLean.R033.brownianWindow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
