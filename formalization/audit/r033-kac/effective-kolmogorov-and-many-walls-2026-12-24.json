@@ -1,0 +1,45 @@
+{
+  "base": "9d0433f8f91e2917824f7aa659b7dd782cc5728f",
+  "scope": "Actual standardized sums of iid centered unit-variance laws with finite third moment have explicit quantitative Kolmogorov distance from the standard normal, without Berry–Esseen as an oracle. Also the common quantile on arbitrary atomic laws has a crossing-grid bound, and any finite number of overlapping Kac wall perturbations has product cost uniformly over the continuum rare event. No full sharp asymptotic.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.CltGroup",
+      "sha256": "32c80adee4547066714dd20ea911ec1c4f1210ff8904fe6a0130497717548360",
+      "strict_native_exit": 0,
+      "olean_sha256": "e7fbf73cc9e64138e12cd17224359a448e35bbf832a7d1bc04530830950c0e4d",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltCascade": "4ab5806c1761f2476f47fc9547718e9aa9253fa6744765e13a16bc697dc8f484",
+        "KiwiLean.R033.CltSmoothing": "45bbfd0ad053da0de2970096336758a451a435589945f2f370089d54401793c7"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_normal_kolmogorov' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.QuantileGrid",
+      "sha256": "c9200c12996d824cf179cde9ba7d7ee62a057097cf5c9e6047fd437b0ff75e5f",
+      "strict_native_exit": 0,
+      "olean_sha256": "b2483c551053d29a9a9df1aec1235c5cd2c7286d2516af5f6faa26728cd6ef37",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.QuantileLaw": "fc84f36f0a46c4924307cb058a2d04587935e43393b4b5209d6bd3b51a42d680"
+      },
+      "axioms_output": "'KiwiLean.R033.quantile_grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.MultipleWallPrice",
+      "sha256": "04a0f65f3b68c66dc5e7216c962ca2c93107ada994352a00b86b8d5ef54bc57f",
+      "strict_native_exit": 0,
+      "olean_sha256": "7a61f1b54e8202c6ca7646c8419721a05f47c31d4a471eaf36db70f3090dc212",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.ConditionalBlockSection": "fa3759b175298582478c43b8abdc280435ba6c6fec43ef8276bcc05d359ea406"
+      },
+      "axioms_output": "'KiwiLean.R033.multiple_kac_wall_price' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
