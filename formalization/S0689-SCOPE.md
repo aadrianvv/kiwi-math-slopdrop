@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the weighted-sequence metric, and uniform metric separation of nonzero zero-sum relations, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the complete weighted-sequence metric, finite-support density, and uniform metric separation of nonzero zero-sum relations, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -49,21 +49,23 @@ The last proof eliminates the two representation infima successively, combining 
 
 ### Weighted-sequence metric and relation discreteness
 
-`KiwiLean/S0689/Weighted.lean` defines `PositiveWeights`, the additive subgroup `Seq A` of integer sequences satisfying `Summable fun i => A.coeff i * |(k i : ℝ)|`, and `weightedNorm A k = ∑' i, A.coeff i * |(k i : ℝ)|`. It proves nonnegativity, negation invariance, addition and subtraction triangle inequalities, and `weightedNorm_eq_zero_iff` for summable sequences. The resulting `MetricSpace (Seq A)` instance uses distance `weightedNorm A (x-y)`; this is the actual weighted-sequence metric, not only the integer infimum norm.
+`KiwiLean/S0689/Weighted.lean` defines `PositiveWeights`, the additive subgroup `Seq A` of integer sequences satisfying `Summable fun i => A.coeff i * |(k i : ℝ)|`, and `weightedNorm A k = ∑' i, A.coeff i * |(k i : ℝ)|`. It proves nonnegativity, negation invariance, addition and subtraction triangle inequalities, and `weightedNorm_eq_zero_iff` for summable sequences. The resulting `MetricSpace (Seq A)` instance uses distance `weightedNorm A (x-y)` on a dedicated sequence structure, so its topology is unambiguously the weighted metric topology rather than the ambient product topology. This is the actual weighted-sequence metric, not only the integer infimum norm.
 
-The finite-support embedding `ofFinsupp A c` is injective and additive, and `weightedNorm_ofFinsupp` identifies its norm with `General.representationCost A.coeff c`. Consequently `dist_ofFinsupp` gives the exact formula `dist (ofFinsupp A c) (ofFinsupp A d) = representationCost A.coeff (c-d)`. Under the general generator/weight hypotheses, `one_div_M_le_dist_ofFinsupp_of_relations` therefore proves that distinct zero-sum finite relations are at least `1/M` apart in this metric. `exists_positive_uniform_distance_ofFinsupp_relations` packages the uniform positive separation. Completeness of `Seq A`, the relation quotient, and the greedy section remain open.
+The finite-support embedding `ofFinsupp A c` is injective and additive, and `weightedNorm_ofFinsupp` identifies its norm with `General.representationCost A.coeff c`. Consequently `dist_ofFinsupp` gives the exact formula `dist (ofFinsupp A c) (ofFinsupp A d) = representationCost A.coeff (c-d)`. Under the general generator/weight hypotheses, `one_div_M_le_dist_ofFinsupp_of_relations` therefore proves that distinct zero-sum finite relations are at least `1/M` apart in this metric. `exists_positive_uniform_distance_ofFinsupp_relations` packages the uniform positive separation. The module also defines shifted tail norms and finite heads, proves `dist (headSeq A k n) ⟨k,hk⟩ = tailNorm A k n` and `tendsto_tailNorm`, and obtains `tendsto_headSeq`. The finite-support maps `headFinsupp` therefore converge to every sequence, and `exists_ofFinsupp_dist_lt` gives a finite-support representative within every positive distance.
+
+`KiwiLean/S0689/Lp.lean` maps `x` to the real `lp` sequence `fun i => A.coeff i * (x.val i : ℝ)`. It proves membership, `‖toLp A x‖ = weightedNorm A x.val`, additivity, and `dist_toLp`, hence `isometry_toLp`. The image is exactly the set of `lp` elements whose every coordinate is a scaled integer. Each such coordinate constraint is closed: division by the positive weight identifies the scaled-integer set with the preimage of `Set.range Int.cast`, which is closed in `ℝ`. Thus `isClosed_range_toLp` proves the image closed. The induced `toLpRangeEquiv` is an isometry onto this closed range, and the resulting `CompleteSpace (Seq A)` instance proves completeness of the actual weighted-sequence metric. The relation quotient and greedy section remain open.
 
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted KiwiLean.S0689.Lp
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all four modules, the audit, and the replay script, compiles all four modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 40 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all five modules, the audit, and the replay script, compiles all five modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 57 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. Completeness of the weighted-sequence metric, the relation quotient and its completion, the stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The relation quotient and its completion, the stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. The ambient weighted-sequence group itself is now proved complete. No general topological closure is claimed.

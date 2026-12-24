@@ -63,13 +63,72 @@ theorem summableWeighted_sub {A : PositiveWeights} {k l : ℕ → ℤ}
     SummableWeighted A (k - l) := by
   simpa only [sub_eq_add_neg] using summableWeighted_add hk (summableWeighted_neg hl)
 
-def weightedSeqSubgroup (A : PositiveWeights) : AddSubgroup (ℕ → ℤ) where
-  carrier := {k | SummableWeighted A k}
-  zero_mem' := summableWeighted_zero A
-  add_mem' := summableWeighted_add
-  neg_mem' := summableWeighted_neg
+theorem weightTerm_nsmul (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) (i : ℕ) :
+    weightTerm A (n • k) i = (n : ℝ) * weightTerm A k i := by
+  simp [weightTerm, abs_mul]
+  ring
 
-abbrev Seq (A : PositiveWeights) := weightedSeqSubgroup A
+theorem weightTerm_zsmul (A : PositiveWeights) (k : ℕ → ℤ) (n : ℤ) (i : ℕ) :
+    weightTerm A (n • k) i = |(n : ℝ)| * weightTerm A k i := by
+  simp [weightTerm, abs_mul]
+  ring
+
+theorem summableWeighted_nsmul {A : PositiveWeights} {k : ℕ → ℤ}
+    (hk : SummableWeighted A k) (n : ℕ) : SummableWeighted A (n • k) := by
+  unfold SummableWeighted
+  rw [show weightTerm A (n • k) = fun i ↦ (n : ℝ) * weightTerm A k i by
+    funext i
+    exact weightTerm_nsmul A k n i]
+  exact Summable.mul_left (n : ℝ) hk
+
+theorem summableWeighted_zsmul {A : PositiveWeights} {k : ℕ → ℤ}
+    (hk : SummableWeighted A k) (n : ℤ) : SummableWeighted A (n • k) := by
+  unfold SummableWeighted
+  rw [show weightTerm A (n • k) = fun i ↦ |(n : ℝ)| * weightTerm A k i by
+    funext i
+    exact weightTerm_zsmul A k n i]
+  exact Summable.mul_left |(n : ℝ)| hk
+
+structure Seq (A : PositiveWeights) where
+  val : ℕ → ℤ
+  property : SummableWeighted A val
+
+namespace Seq
+
+@[ext] theorem ext {A : PositiveWeights} {x y : Seq A} (h : x.val = y.val) : x = y := by
+  cases x
+  cases y
+  simp_all
+
+instance (A : PositiveWeights) : AddCommGroup (Seq A) where
+  zero := ⟨0, summableWeighted_zero A⟩
+  add x y := ⟨x.val + y.val, summableWeighted_add x.property y.property⟩
+  neg x := ⟨-x.val, summableWeighted_neg x.property⟩
+  nsmul n x := ⟨n • x.val, summableWeighted_nsmul x.property n⟩
+  zsmul n x := ⟨n • x.val, summableWeighted_zsmul x.property n⟩
+  sub x y := ⟨x.val - y.val, summableWeighted_sub x.property y.property⟩
+  add_assoc x y z := Seq.ext (add_assoc x.val y.val z.val)
+  zero_add x := Seq.ext (zero_add x.val)
+  add_zero x := Seq.ext (add_zero x.val)
+  nsmul_zero x := Seq.ext (zero_nsmul x.val)
+  nsmul_succ n x := Seq.ext (succ_nsmul x.val n)
+  sub_eq_add_neg x y := Seq.ext (sub_eq_add_neg x.val y.val)
+  zsmul_zero' x := Seq.ext (zero_zsmul x.val)
+  zsmul_succ' n x := Seq.ext (by
+    change ((n.succ : ℕ) : ℤ) • x.val = (n : ℤ) • x.val + x.val
+    rw [Nat.cast_succ, add_zsmul, one_zsmul])
+  zsmul_neg' n x := Seq.ext (negSucc_zsmul x.val n)
+  neg_add_cancel x := Seq.ext (neg_add_cancel x.val)
+  add_comm x y := Seq.ext (add_comm x.val y.val)
+
+@[simp] theorem val_zero (A : PositiveWeights) : (0 : Seq A).val = 0 := rfl
+@[simp] theorem val_add (A : PositiveWeights) (x y : Seq A) : (x + y).val = x.val + y.val := rfl
+@[simp] theorem val_neg (A : PositiveWeights) (x : Seq A) : (-x).val = -x.val := rfl
+@[simp] theorem val_sub (A : PositiveWeights) (x y : Seq A) : (x - y).val = x.val - y.val := rfl
+@[simp] theorem val_nsmul (A : PositiveWeights) (n : ℕ) (x : Seq A) : (n • x).val = n • x.val := rfl
+@[simp] theorem val_zsmul (A : PositiveWeights) (n : ℤ) (x : Seq A) : (n • x).val = n • x.val := rfl
+
+end Seq
 
 theorem weightedNorm_nonneg (A : PositiveWeights) (k : ℕ → ℤ) :
     0 ≤ weightedNorm A k := by
@@ -146,7 +205,7 @@ instance (A : PositiveWeights) : MetricSpace (Seq A) where
     rw [heq]
     exact h
   eq_of_dist_eq_zero {x y} h := by
-    apply Subtype.ext
+    apply Seq.ext
     have hs : SummableWeighted A (fun i ↦ x.1 i - y.1 i) :=
       summableWeighted_sub x.2 y.2
     have hz := (weightedNorm_eq_zero_iff hs).mp h
@@ -162,34 +221,34 @@ def ofFinsupp (A : PositiveWeights) (c : ℕ →₀ ℤ) : Seq A :=
     simp [weightTerm, Finsupp.notMem_support_iff.mp hi]⟩
 
 @[simp] theorem ofFinsupp_zero (A : PositiveWeights) : ofFinsupp A 0 = 0 := by
-  apply Subtype.ext
+  apply Seq.ext
   funext i
-  simp [ofFinsupp]
+  rfl
 
 @[simp] theorem ofFinsupp_add (A : PositiveWeights) (c d : ℕ →₀ ℤ) :
     ofFinsupp A (c + d) = ofFinsupp A c + ofFinsupp A d := by
-  apply Subtype.ext
+  apply Seq.ext
   funext i
-  simp [ofFinsupp]
+  rfl
 
 @[simp] theorem ofFinsupp_neg (A : PositiveWeights) (c : ℕ →₀ ℤ) :
     ofFinsupp A (-c) = -ofFinsupp A c := by
-  apply Subtype.ext
+  apply Seq.ext
   funext i
-  simp [ofFinsupp]
+  rfl
 
 @[simp] theorem ofFinsupp_sub (A : PositiveWeights) (c d : ℕ →₀ ℤ) :
     ofFinsupp A (c - d) = ofFinsupp A c - ofFinsupp A d := by
-  apply Subtype.ext
+  apply Seq.ext
   funext i
-  simp [ofFinsupp]
+  rfl
 
 theorem ofFinsupp_injective (A : PositiveWeights) :
     Function.Injective (ofFinsupp A) := by
   intro c d h
   apply Finsupp.ext
   intro i
-  have hval := congrArg Subtype.val h
+  have hval := congrArg Seq.val h
   exact congrFun hval i
 
 theorem weightedNorm_ofFinsupp (A : PositiveWeights) (c : ℕ →₀ ℤ) :
@@ -229,6 +288,94 @@ theorem exists_positive_uniform_distance_ofFinsupp_relations
   refine ⟨1 / M, one_div_pos.mpr hM, ?_⟩
   intro c d hc hd hcd
   exact one_div_M_le_dist_ofFinsupp_of_relations hp0 hp hM hratio hc hd hcd
+
+open Filter Finset
+open scoped Topology
+
+def tailNorm (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) : ℝ :=
+  ∑' i, weightTerm A k (i + n)
+
+theorem tailNorm_eq_tsum_compl_range (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) :
+    tailNorm A k n = ∑' x : {x // x ∉ range n}, weightTerm A k x := by
+  unfold tailNorm
+  simpa only [coe_notMemRangeEquiv_symm] using
+    (Equiv.tsum_eq (notMemRangeEquiv n).symm
+      (fun x : {x // x ∉ range n} ↦ weightTerm A k x.1))
+
+theorem tendsto_tailNorm (A : PositiveWeights) (k : ℕ → ℤ) :
+    Tendsto (tailNorm A k) atTop (𝓝 0) := by
+  have h := (tendsto_tsum_compl_atTop_zero (weightTerm A k)).comp
+    Filter.tendsto_finset_range
+  apply h.congr'
+  filter_upwards [] with n
+  simp only [Function.comp_apply]
+  exact (tailNorm_eq_tsum_compl_range A k n).symm
+
+def head (_A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) : ℕ → ℤ :=
+  fun i ↦ if i < n then k i else 0
+
+theorem summableWeighted_head (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) :
+    SummableWeighted A (head A k n) := by
+  apply summable_of_ne_finset_zero (s := range n)
+  intro i hi
+  have hin : ¬i < n := by simpa using hi
+  simp [weightTerm, head, hin]
+
+def headSeq (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) : Seq A :=
+  ⟨head A k n, summableWeighted_head A k n⟩
+
+theorem dist_headSeq (A : PositiveWeights) {k : ℕ → ℤ}
+    (hk : SummableWeighted A k) (n : ℕ) :
+    dist (headSeq A k n) ⟨k, hk⟩ = tailNorm A k n := by
+  rw [dist_comm]
+  change weightedNorm A (fun i ↦ k i - head A k n i) = _
+  let d : ℕ → ℤ := fun i ↦ k i - head A k n i
+  have hd : SummableWeighted A d :=
+    summableWeighted_sub hk (summableWeighted_head A k n)
+  have hsplit := Summable.sum_add_tsum_nat_add n hd
+  have hzero : ∑ i ∈ range n, weightTerm A d i = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    have hin : i < n := Finset.mem_range.mp hi
+    simp [d, head, hin, weightTerm]
+  have hshift : (fun i ↦ weightTerm A d (i + n)) =
+      (fun i ↦ weightTerm A k (i + n)) := by
+    funext i
+    have hin : ¬i + n < n := by omega
+    simp [d, head, hin, weightTerm]
+  change (∑' i, weightTerm A d i) = tailNorm A k n
+  unfold tailNorm
+  rw [← hsplit, hzero, hshift, zero_add]
+
+theorem tendsto_headSeq (A : PositiveWeights) (x : Seq A) :
+    Tendsto (fun n ↦ headSeq A x.1 n) atTop (𝓝 x) := by
+  rw [tendsto_iff_dist_tendsto_zero]
+  apply (tendsto_tailNorm A x.1).congr'
+  filter_upwards [] with n
+  rw [dist_headSeq A x.2 n]
+
+def headFinsupp (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) : ℕ →₀ ℤ :=
+  Finsupp.onFinset (range n) (head A k n) (by
+    intro a ha
+    by_contra h
+    have han : ¬a < n := by simpa using h
+    simp [head, han] at ha)
+
+@[simp] theorem ofFinsupp_headFinsupp (A : PositiveWeights) (k : ℕ → ℤ) (n : ℕ) :
+    ofFinsupp A (headFinsupp A k n) = headSeq A k n := by
+  apply Seq.ext
+  funext i
+  simp [ofFinsupp, headFinsupp, headSeq]
+
+theorem tendsto_ofFinsupp_headFinsupp (A : PositiveWeights) (x : Seq A) :
+    Tendsto (fun n ↦ ofFinsupp A (headFinsupp A x.1 n)) atTop (𝓝 x) := by
+  simpa only [ofFinsupp_headFinsupp] using tendsto_headSeq A x
+
+theorem exists_ofFinsupp_dist_lt (A : PositiveWeights) (x : Seq A)
+    {ε : ℝ} (hε : 0 < ε) : ∃ c : ℕ →₀ ℤ, dist (ofFinsupp A c) x < ε := by
+  obtain ⟨n, hn⟩ := (Metric.tendsto_atTop.mp
+    (tendsto_ofFinsupp_headFinsupp A x)) ε hε
+  exact ⟨headFinsupp A x.1 n, hn n le_rfl⟩
 
 end
 

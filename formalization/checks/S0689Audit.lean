@@ -1,6 +1,7 @@
 import KiwiLean.S0689.Lower
 import KiwiLean.S0689.General
 import KiwiLean.S0689.Weighted
+import KiwiLean.S0689.Lp
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -42,3 +43,20 @@ import KiwiLean.S0689.Weighted
 #print axioms KiwiLean.S0689.Weighted.dist_ofFinsupp
 #print axioms KiwiLean.S0689.Weighted.one_div_M_le_dist_ofFinsupp_of_relations
 #print axioms KiwiLean.S0689.Weighted.exists_positive_uniform_distance_ofFinsupp_relations
+#print axioms KiwiLean.S0689.Weighted.summableWeighted_nsmul
+#print axioms KiwiLean.S0689.Weighted.summableWeighted_zsmul
+#print axioms KiwiLean.S0689.Weighted.tailNorm_eq_tsum_compl_range
+#print axioms KiwiLean.S0689.Weighted.tendsto_tailNorm
+#print axioms KiwiLean.S0689.Weighted.dist_headSeq
+#print axioms KiwiLean.S0689.Weighted.tendsto_headSeq
+#print axioms KiwiLean.S0689.Weighted.tendsto_ofFinsupp_headFinsupp
+#print axioms KiwiLean.S0689.Weighted.exists_ofFinsupp_dist_lt
+#print axioms KiwiLean.S0689.Weighted.memLp_toLpFun
+#print axioms KiwiLean.S0689.Weighted.norm_toLp
+#print axioms KiwiLean.S0689.Weighted.dist_toLp
+#print axioms KiwiLean.S0689.Weighted.isometry_toLp
+#print axioms KiwiLean.S0689.Weighted.isClosed_scaled_intRange
+#print axioms KiwiLean.S0689.Weighted.range_toLp_eq
+#print axioms KiwiLean.S0689.Weighted.isClosed_range_toLp
+#print axioms KiwiLean.S0689.Weighted.toLpRangeEquiv
+#print axioms KiwiLean.S0689.Weighted.instCompleteSpaceSeq
