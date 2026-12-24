@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.StationaryPinAndWhole",
+  "scope": "The authentic stationary path survival law and all actual pinned boxes share one causal normalization, each with a positive amplitude.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/StationaryPinAndWhole.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.PinRectangles": "ce0972f617f1f60f41e554f69b612571ae6dde927022cd581eda17f1a8d43cf9"
+  },
+  "source_sha256": "d95e6ef2193bbbced97954fe409f138182fee7c19a4a196457cfea9b08a666e8",
+  "object_sha256": "b70137fbd5cf5e7e19bd823dd141f2e1b9e45e027f587a81d5330add1d00cd82",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.StationaryPinAndWhole\td95e6ef2193bbbced97954fe409f138182fee7c19a4a196457cfea9b08a666e8\tb70137fbd5cf5e7e19bd823dd141f2e1b9e45e027f587a81d5330add1d00cd82\t4.060",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.stationary_pin_and_whole",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

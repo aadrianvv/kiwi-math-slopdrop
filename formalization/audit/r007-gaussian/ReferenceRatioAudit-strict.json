@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.ReferenceRatioAudit",
+  "scope": "Standard axioms of the genuine finite-to-stationary ratio on the inspected imported native object.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ReferenceRatioAudit.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.ReferenceRatio": "6032671ba125bb8d0c7ea6eb6a2faee9bf4db26b084723948faf6166f316ad66"
+  },
+  "source_sha256": "926b5e97a2b443080a540f01a24c14a1182a6beceb53767028e807a15d47b0ae",
+  "object_sha256": "83067409843296bcc62b264796fe7f8e12daceb77a84acfbd3a8d051dd0a0ef3",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ReferenceRatioAudit\t926b5e97a2b443080a540f01a24c14a1182a6beceb53767028e807a15d47b0ae\t83067409843296bcc62b264796fe7f8e12daceb77a84acfbd3a8d051dd0a0ef3\t4.076",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.finite_to_stationary_ratio",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
