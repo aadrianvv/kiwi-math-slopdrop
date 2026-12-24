@@ -27,15 +27,19 @@ probability space in a given universe.
   of the [scalar companion](../results/analysis-probability-and-optimization/s0005-brownian-angular-recovery/pemantle-peres-pitman-yor-scalar-angular-occupation.md)
   in the plane with the first axis fixed.
 
-The row remains **partial**. The implication from full occupation to
-the terminal point, cited in the manuscript from the source’s cut-point
-argument, remains open. [TraceEnds](KiwiLean/S0005/TraceEnds.lean)
-proves that paths with simple cuts and arbitrarily small terminal pieces
-separated by cuts agree on the endpoint if their traces and starting
-points agree. The Brownian cut-point inputs of
-[§5 of the original paper](https://arxiv.org/pdf/math/0404097#page=16)
-are still needed. No claim concerns
-chronological order.
+The row remains **partial** because the endpoint conclusion still depends
+on two Brownian cut-point facts from
+[§5 of the original paper](https://arxiv.org/pdf/math/0404097#page=16).
+[TraceEnds](KiwiLean/S0005/TraceEnds.lean) proves that paths with simple
+cuts and arbitrarily small terminal pieces separated by cuts agree on the
+endpoint when their traces and starting points agree.
+[EndCompact](KiwiLean/S0005/EndCompact.lean) constructs a Borel map on
+traces by restricting the path law to compact sets.
+[EndReduction](KiwiLean/S0005/EndReduction.lean) composes this map with
+the recovered trace under two hypotheses on the path law. Almost surely
+each cut point has a unique visit and
+[cut times approach one](KiwiLean/S0005/EndTimes.lean). Both probabilistic
+assertions remain open in Lean. No claim concerns chronological order.
 
 ## Hypotheses
 

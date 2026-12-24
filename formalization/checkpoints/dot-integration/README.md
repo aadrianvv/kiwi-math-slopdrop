@@ -303,6 +303,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [MomentNet](../../KiwiLean/R404/MomentNet.lean) constructs separated sets in a prescribed order. [MomentSupport](../../KiwiLean/R404/MomentSupport.lean) proves disjointness of the annuli used in the moment bound.
 * **12.** [SignWitness](../../KiwiLean/R007/SignWitness.lean) bounds the probability of an unfavorable sign sum from below. [CoordinateSpread](../../KiwiLean/R007/CoordinateSpread.lean) bounds the fraction of partitions with small contrast or short Durfee side.
 
+### Graphical probabilities tend to zero
+
+* **12.** [GraphicalUpper](../../KiwiLean/R007/GraphicalUpper.lean) proves that both the graphical and conjugate dominance probabilities are at most A exp(−c √log n) for sufficiently large n, hence tend to zero. [WindowIteration](../../KiwiLean/R007/WindowIteration.lean) combines disjoint sign tests and [SparseCuts](../../KiwiLean/R007/SparseCuts.lean) bounds the accumulated error. The asymptotic equivalents and sharp exponents remain open.
+* **7.** [MomentNetPrice](../../KiwiLean/R404/MomentNetPrice.lean) bounds the probability that a finite set of distinct sites is important using a product of distance-dependent costs. [MomentRows](../../KiwiLean/R404/MomentRows.lean) sums the cost of inserting one site.
+* **25.** [EndReduction](../../KiwiLean/S0005/EndReduction.lean) proves Borel recovery of the terminal point assuming simple cut points and cut times accumulating at one. [EndCompact](../../KiwiLean/S0005/EndCompact.lean) constructs the decoder via compact subsets of the path law. Both cut properties remain to be established for Brownian motion. [CutSegments](../../KiwiLean/S0005/CutSegments.lean) gives rescaled segments and time reversal.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
