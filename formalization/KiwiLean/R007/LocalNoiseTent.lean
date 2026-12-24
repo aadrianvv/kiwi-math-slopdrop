@@ -20,13 +20,13 @@ theorem cell_weight_exact {h : ℝ} (hh : 0≤h) (z : ℝ) :
     rcases le_total h z with A|A
     · rw [abs_of_nonneg (sub_nonneg.mpr A),max_eq_right (sub_nonpos.mpr A)]
       simp only [neg_zero,zero_div,exp_zero,sub_self]
-      field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<2)]
-      nlinarith only [E,F]
+      rw [←mul_div_assoc,←sub_div,←sub_div,add_mul,E,F]
+      ring
     · rw [abs_of_nonpos (sub_nonpos.mpr A),max_eq_left (sub_nonneg.mpr A),neg_neg]
       rw [show -(z-h)/2=(h-z)/2 by ring] at E
       rw [show -(h-z)/2=(z-h)/2 by ring]
-      field_simp [Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<2)]
-      nlinarith only [E,F]
+      rw [←mul_div_assoc,←sub_div,←sub_div,add_mul,E,F]
+      ring
   rcases le_or_gt 0 z with p|p
   · exact K p
   · have H := K (neg_nonneg.mpr p.le)

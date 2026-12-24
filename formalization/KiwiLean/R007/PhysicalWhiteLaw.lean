@@ -11,7 +11,7 @@ namespace KiwiLean.R007.Gaussian
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a.Isonormal
 open scoped ENNReal RealInnerProductSpace
 variable {Ω Ω' ι : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Countable ι]
-  {P : Measure Ω} {Q : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
+  {P : Measure Ω} {Q : Measure Ω'}
   {J : Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)} {J' : Driving →ₗᵢ[ℝ] (Lp ℝ 2 Q)}
 
 theorem physical_white_law

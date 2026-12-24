@@ -61,7 +61,7 @@ theorem physical_mem (T t : ℝ) : MemLp (physicalFun T t) 2 (volume:Measure ℝ
   have z : IntegrableOn (fun y => physicalWeight t y ^ 2) (Ioc 1 (exp T)) :=
     (co.pow 2).integrableOn_Icc.mono_set Ioc_subset_Icc_self
   refine (z.integrable_indicator measurableSet_Ioc).congr (Eventually.of_forall fun y => ?_)
-  by_cases h : y∈Ioc 1 (exp T) <;> simp [physicalFun,h]
+  by_cases h : y∈Ioc 1 (exp T) <;> simp [h]
 
 def physicalLoad (T t : ℝ) : Driving := (physical_mem T t).toLp _
 theorem physicalLoad_ae (T t : ℝ) : ⇑(physicalLoad T t)=ᵐ[volume] physicalFun T t := MemLp.coeFn_toLp _
@@ -74,7 +74,7 @@ theorem physical_log_gram (T s t : ℝ) :
     filter_upwards [physicalLoad_ae T s,physicalLoad_ae T t] with y A B
     rw [A,B,Real.inner_apply]
     by_cases h : y∈Ioc 1 (exp T)
-    · simp [physicalFun,h,mul_comm]
+    · simp [physicalFun,h]
     · simp [physicalFun,h]
   rw [L,log_inner_change,interior,interior,restricted_inner]
   exact setIntegral_congr_fun measurableSet_Ioc (fun u _ => congrArg₂ (·*·)

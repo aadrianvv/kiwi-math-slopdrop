@@ -24,7 +24,6 @@ theorem endpointRectangle_pair {S Ω : Type} [MeasurableSpace S] [MeasurableSpac
     have r := ae_of_ae_map (hx.prodMk hy).aemeasurable (p := fun p => endpointIndicator ν mb p.2 = B.indicator (fun _ => (1:ℝ)) p.2)
       (H.ae_le (Measure.quasiMeasurePreserving_snd.ae eb))
     filter_upwards [l,r] with w hw hw'
-    change endpointIndicator ν ma (X w) * endpointIndicator ν mb (Y w) = _
     rw [hw,hw']
     by_cases h : X w ∈ A <;> by_cases h' : Y w ∈ B <;> simp [V,Set.indicator,h,h']
   rw [hk.pair hx hy law (((integrable_const (1:ℝ)).indicator mv).congr e.symm),

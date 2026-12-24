@@ -69,7 +69,7 @@ theorem physical_difference_joint [IsProbabilityMeasure P]
     (fun i j => (diff_gram _ _ _).trans (physical_log_gram _ _ _))
   exact ⟨mx.aemeasurable,H.aemeasurable_snd,E.trans H.map_eq⟩
 
-theorem physical_difference_law [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
+theorem physical_difference_law [IsProbabilityMeasure P]
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (law' : ∀ u, HasLaw ⇑(J' u) (gaussianReal 0 (‖u‖₊^2)) Q)
     {ι : Type} [Countable ι] (T : ℝ) (t b : ι → ℝ) :
