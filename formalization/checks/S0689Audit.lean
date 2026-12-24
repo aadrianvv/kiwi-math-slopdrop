@@ -103,3 +103,15 @@ import KiwiLean.S0689.Greedy
 #print axioms KiwiLean.S0689.Weighted.exists_isGreedyCutoff
 #print axioms KiwiLean.S0689.Weighted.abs_sub_greedyRound_le
 #print axioms KiwiLean.S0689.Weighted.abs_sub_greedyRound_mul_le
+#print axioms KiwiLean.S0689.Weighted.greedyRound_eq_zero_of_abs_lt
+#print axioms KiwiLean.S0689.Weighted.greedyRound_eq_zero_of_two_mul_abs_lt
+#print axioms KiwiLean.S0689.Weighted.weightedSum_greedyUpTo
+#print axioms KiwiLean.S0689.Weighted.support_greedyUpTo_subset
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_succ_eq_of_threshold
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_eq_of_threshold
+#print axioms KiwiLean.S0689.Weighted.weightedSum_greedyExpansion
+#print axioms KiwiLean.S0689.Weighted.greedyUpTo_eq_greedyExpansion
+#print axioms KiwiLean.S0689.Weighted.greedyExpansion_eq_greedyUpTo_of_threshold
+#print axioms KiwiLean.S0689.Weighted.exists_two_mul_abs_lt_generator
+#print axioms KiwiLean.S0689.Weighted.weightedSum_strictGreedyExpansion
+#print axioms KiwiLean.S0689.Weighted.strictGreedyExpansion_eq_greedyUpTo_of_threshold
