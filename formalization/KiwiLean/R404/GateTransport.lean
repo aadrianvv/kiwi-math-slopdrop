@@ -57,24 +57,23 @@ theorem linked_inc (L : Finset Site) (m : ℕ) : IncreasingColors (linked L m) :
   simp only [linked,mem_iInter] at h ⊢
   exact fun c hc => hop_inc c m (h c hc) up
 
-theorem linked_critical :
-    ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧ ∀ m : ℕ, 3 ≤ m → ∀ L : Finset Site,
-      b^L.card ≤ (siteLaw critical).real (linked L m) := by
-  obtain ⟨q,qp,rings⟩ := RecordCross.critical_record_rings
-  obtain ⟨a,ap,strips⟩ := record_critical_strip_windows
-  let b := q * a^(2*9+1)
-  have bp : 0 < b := by unfold b; positivity
-  have one (m : ℕ) (hm : 3 ≤ m) (c : Site) : b ≤ (siteLaw critical).real (hop c m) := by
-    have ring : q ≤ (siteLaw critical).real (openSurroundingCircuit c (8*m)) :=
-      rings c _ (by omega)
-    have strip := (strips m).horizontal (by omega) c.1 c.2
+theorem linked_strip {a : ℝ} (ap : 0 < a) :
+    ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧ ∀ (p : Icc (0:ℝ) 1) (m : ℕ), 3 ≤ m → StripWindow p a m →
+      ∀ L : Finset Site, b^L.card ≤ (siteLaw p).real (linked L m) := by
+  let b := min 1 ((a^41)^4 * a^(2*9+1))
+  have bp : 0 < b := lt_min one_pos (by positivity)
+  refine ⟨b,bp,min_le_left _ _,?_⟩
+  intro p m hm window L
+  have one (c : Site) : b ≤ (siteLaw p).real (hop c m) := by
+    have ring : (a^41)^4 ≤ (siteLaw p).real (openSurroundingCircuit c (8*m)) :=
+      window.open_circuit (by omega) c (by omega) (j:=20) (by omega) (by omega)
+    have strip := window.horizontal (by omega) c.1 c.2
       (by omega : 0<9*m) (by omega : 0<m) (le_refl (9*m)) le_rfl
+    apply (min_le_right _ _).trans
     exact (mul_le_mul ring strip (by positivity) measureReal_nonneg).trans
-      (siteLaw_finite_harris critical (finite_circuitTestBand ..) (axisRectangle_finite ..)
+      (siteLaw_finite_harris p (finite_circuitTestBand ..) (axisRectangle_finite ..)
         (readsColors_openSurroundingCircuit ..) (local_reads (local_horizontalRect ..))
         (openSurroundingCircuit_increasing ..) (upper_increasing (upper_horizontalRect ..)))
-  refine ⟨b,bp,(one 3 le_rfl 0).trans measureReal_le_one,?_⟩
-  intro m hm L
   induction L using Finset.induction_on with
   | empty => simp [linked]
   | @insert c L notin ih =>
@@ -82,9 +81,16 @@ theorem linked_critical :
       ext ω
       simp [linked]
     rw [eq,Finset.card_insert_of_notMem notin,pow_succ']
-    exact (mul_le_mul (one m hm c) ih (pow_nonneg bp.le _) measureReal_nonneg).trans
-      (siteLaw_finite_harris critical (finite_boxAround ..) (finite_tube L m)
+    exact (mul_le_mul (one c) ih (pow_nonneg bp.le _) measureReal_nonneg).trans
+      (siteLaw_finite_harris p (finite_boxAround ..) (finite_tube L m)
         (hop_reads c m) (linked_reads L m) (hop_inc c m) (linked_inc L m))
+
+theorem linked_critical :
+    ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧ ∀ m : ℕ, 3 ≤ m → ∀ L : Finset Site,
+      b^L.card ≤ (siteLaw critical).real (linked L m) := by
+  obtain ⟨a,ap,strips⟩ := record_critical_strip_windows
+  obtain ⟨b,bp,b1,law⟩ := linked_strip ap
+  exact ⟨b,bp,b1,fun m hm => law critical m hm (strips m)⟩
 
 private theorem hop_step {ω : Config} {m : ℕ} (hm : 3 ≤ m) {U : Set Site} {a x c : Site}
     (free : boxAround c (9*m) ⊆ U) (far : a ∉ boxAround c (9*m))

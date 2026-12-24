@@ -65,6 +65,12 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **41.** [NodalComparison](../../KiwiLean/R411/NodalComparison.lean) proves the nodal estimate for every k below n using alternation, perturbation and a double zero.
 * **7.** [GateCentralLower](../../KiwiLean/R404/GateCentralLower.lean) proves a lower bound for alternating arms in a small physical window using the two-site pivotal estimate. [BlockBoard](../../KiwiLean/R404/BlockBoard.lean) bounds the total probability of pivotal blocks from below using two events that force opposite outcomes and have disjoint supports outside the cover.
 
+### Local four-arm lower bound and interval reduction
+
+* **7.** [GateLocalLower](../../KiwiLean/R404/GateLocalLower.lean) proves the prescribed four-arm lower bound at small scaled bias from the critical inputs. [BlockSquare](../../KiwiLean/R404/BlockSquare.lean) gives a positive sum for any cover of the central half-square, and [BlockUniform](../../KiwiLean/R404/BlockUniform.lean) controls a pivotal block by a cover of a larger one. The local bound on scaled bias for this comparison uses the block size, independent of the ambient square.
+* **34.** [LiftSpanning](../../KiwiLean/P26a/LiftSpanning.lean) and [PrimitiveCoefficients](../../KiwiLean/P26a/PrimitiveCoefficients.lean) give the rank and coefficient arguments for lifting from characteristic two.
+* **41.** [KarlinReduction](../../KiwiLean/R411/KarlinReduction.lean) derives the actual endpoint supremum and attainment for k ≥ 38, n−k ≥ 26 and either n ≥ 256 or both indices ≥ 50, assuming the small-neighborhood estimate for all lengths at least two.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run

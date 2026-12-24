@@ -6,7 +6,8 @@ after the inner arms are fixed to mesh patches. -/
 noncomputable section
 namespace KiwiLean.R404.Triangular.Nolin.Gates
 open Set MeasureTheory Filter Clock KiwiLean.R398.Arm ArmMenger
-open KiwiLean.R398 (flipColors measurable_flipColors criticalLaw_map_flip)
+open KiwiLean.R398 (flipColors)
+open RectPivotal
 open scoped Classical
 
 variable {W R m h N : ℕ} {b : Bool} {u : Fin 4 → Site}
@@ -63,11 +64,11 @@ theorem band_down : IncreasingOnSites (P.band true)
   intro z hz
   exact congrArg Bool.not (same (disjoint_left.mp P.bands_disjoint hz))
 
-theorem trials_pay (wp : 1 ≤ W) (rw : R ≤ W) (hp : 3 ≤ h) :
-    (siteLaw critical).real (seed R m h b u) *
-      (siteLaw critical).real (P.trials false) * (siteLaw critical).real (P.trials true) ≤
-    (siteLaw critical).real (cross W (4*W) (4*W)) := by
-  have up := siteLaw_partial_harris critical (finite_boxAround 0 R) (P.finite_band false)
+theorem trials_pay (p : Icc (0:ℝ) 1) (wp : 1 ≤ W) (rw : R ≤ W) (hp : 3 ≤ h) :
+    (siteLaw p).real (seed R m h b u) *
+      (siteLaw p).real (P.trials false) * (siteLaw (unitInterval.symm p)).real (P.trials true) ≤
+    (siteLaw p).real (cross W (4*W) (4*W)) := by
+  have up := siteLaw_partial_harris p (finite_boxAround 0 R) (P.finite_band false)
     seed_reads (P.trials_reads false) P.band_up (P.trials_inc false)
   let A := seed R m h b u ∩ P.trials false
   have read : ReadsColors (boxAround 0 R ∪ P.band false) A :=
@@ -76,14 +77,14 @@ theorem trials_pay (wp : 1 ≤ W) (rw : R ≤ W) (hp : 3 ≤ h) :
   have dualRead : ReadsColors (boxAround 0 R ∪ P.band false) (flipColors ⁻¹' A) :=
     fun {_ _} eq => read (fun {_} hz => congrArg Bool.not (eq hz))
   have fin := (finite_boxAround 0 R).union (P.finite_band false)
-  have down := siteLaw_partial_harris critical fin (P.finite_band true) dualRead
+  have down := siteLaw_partial_harris (unitInterval.symm p) fin (P.finite_band true) dualRead
     (P.trials_reads true) P.band_down (P.trials_inc true)
-  have mp : MeasurePreserving flipColors (siteLaw critical) (siteLaw critical) :=
-    ⟨measurable_flipColors,criticalLaw_map_flip⟩
+  have mp : MeasurePreserving flipColors (siteLaw (unitInterval.symm p)) (siteLaw p) := by
+    simpa only [Pivotal.dual_dual] using Pivotal.measurePreserving_flipColors (unitInterval.symm p)
   rw [mp.measureReal_preimage (read.measurableSet fin).nullMeasurableSet] at down
   apply ((mul_le_mul_of_nonneg_right up measureReal_nonneg).trans down).trans
   let Z := cross W (4*W) (4*W)
-  have inv : (siteLaw critical).real (flipColors ⁻¹' Z) = (siteLaw critical).real Z :=
+  have inv : (siteLaw (unitInterval.symm p)).real (flipColors ⁻¹' Z) = (siteLaw p).real Z :=
     mp.measureReal_preimage ((cross_reads ..).measurableSet (finite_boxAround ..)).nullMeasurableSet
   apply le_trans _ inv.le
   refine measureReal_mono ?_
@@ -102,24 +103,39 @@ theorem trials_pay (wp : 1 ≤ W) (rw : R ≤ W) (hp : 3 ≤ h) :
 
 end Routing
 
+theorem strip_route_price {a : ℝ} (ap : 0 < a) (N : ℕ) :
+    ∃ k : ℝ, 0 < k ∧ ∀ (p : Icc (0:ℝ) 1) {W R m h : ℕ} {b : Bool} {u : Fin 4 → Site},
+      1 ≤ W → R ≤ W → 3 ≤ h → StripWindow p a h → StripWindow (unitInterval.symm p) a h →
+      Routing W R m h N b u → (siteLaw p).real (seed R m h b u) * k ≤
+        (siteLaw p).real (cross W (4*W) (4*W)) := by
+  obtain ⟨q,qp,q1,law⟩ := linked_strip ap
+  let f := q^N * q^N
+  have fp : 0 < f := by unfold f; positivity
+  refine ⟨f*f,mul_pos fp fp,?_⟩
+  intro p W R m h b u wp rw hp white dark P
+  have one {v : Icc (0:ℝ) 1} (s t : Bool) (win : StripWindow v a h) :
+      q^N ≤ (siteLaw v).real (linked (P.nodes s t) h) :=
+    (pow_le_pow_of_le_one qp.le q1 (P.length s t)).trans (law v h hp win _)
+  have both {v : Icc (0:ℝ) 1} (s : Bool) (win : StripWindow v a h) :
+      f ≤ (siteLaw v).real (P.trials s) :=
+    (mul_le_mul (one s false win) (one s true win) (by positivity) measureReal_nonneg).trans
+      (siteLaw_finite_harris v (finite_tube ..) (finite_tube ..)
+        (linked_reads ..) (linked_reads ..) (linked_inc ..) (linked_inc ..))
+  rw [← mul_assoc]
+  exact (mul_le_mul (mul_le_mul_of_nonneg_left (both false white) measureReal_nonneg)
+    (both true dark) fp.le (mul_nonneg measureReal_nonneg measureReal_nonneg)).trans (P.trials_pay p wp rw hp)
+
 theorem uniform_route_price (N : ℕ) :
     ∃ k : ℝ, 0 < k ∧ ∀ {W R m h : ℕ} {b : Bool} {u : Fin 4 → Site},
       1 ≤ W → R ≤ W → 3 ≤ h → Routing W R m h N b u →
         (siteLaw critical).real (seed R m h b u) * k ≤ (siteLaw critical).real (cross W (4*W) (4*W)) := by
-  obtain ⟨q,qp,q1,law⟩ := linked_critical
-  let f := q^N * q^N
-  have fp : 0 < f := by unfold f; positivity
-  refine ⟨f*f,mul_pos fp fp,?_⟩
+  obtain ⟨a,ap,law⟩ := record_critical_strip_windows
+  obtain ⟨k,kp,pay⟩ := strip_route_price ap N
+  refine ⟨k,kp,?_⟩
   intro W R m h b u wp rw hp P
-  have one (s t : Bool) : q^N ≤ (siteLaw critical).real (linked (P.nodes s t) h) :=
-    (pow_le_pow_of_le_one qp.le q1 (P.length s t)).trans (law h hp _)
-  have both (s : Bool) : f ≤ (siteLaw critical).real (P.trials s) :=
-    (mul_le_mul (one s false) (one s true) (by positivity) measureReal_nonneg).trans
-      (siteLaw_finite_harris critical (finite_tube ..) (finite_tube ..)
-        (linked_reads ..) (linked_reads ..) (linked_inc ..) (linked_inc ..))
-  rw [← mul_assoc]
-  exact (mul_le_mul (mul_le_mul_of_nonneg_left (both false) measureReal_nonneg)
-    (both true) fp.le (mul_nonneg measureReal_nonneg measureReal_nonneg)).trans (P.trials_pay wp rw hp)
+  have eq : unitInterval.symm critical = critical :=
+    Subtype.ext (by change 1-(1:ℝ)/2 = 1/2; norm_num)
+  exact pay critical wp rw hp (law h) (by rw [eq]; exact law h) P
 
 #print axioms uniform_route_price
 end KiwiLean.R404.Triangular.Nolin.Gates

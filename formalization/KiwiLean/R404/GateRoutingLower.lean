@@ -45,17 +45,17 @@ private theorem seed_cover {R m D : ℕ} (dp : 1 ≤ D) (big : D ≤ R) (rp : 2 
   refine mem_iUnion.mpr ⟨⟨A.first,fun i => ⟨q i,mesh i⟩⟩,?_⟩
   exact ⟨⟨A,rfl,inside,apart,fun i => ⟨z i,close i,edge i,path i⟩⟩⟩
 
-private theorem selection {R W m D N : ℕ} (dp : 1 ≤ D) (big : 3*D ≤ R)
+theorem selection (p : Icc (0:ℝ) 1) {R W m D N : ℕ} (dp : 1 ≤ D) (big : 3*D ≤ R)
     (low : 4*R ≤ W) (high : W ≤ 4*R+3) {k : ℝ} (kp : 0 < k)
     (cost : ∀ {b : Bool} {u : Fin 4 → Site}, Routing W R m (R/D) N b u →
-        (siteLaw critical).real (seed R m (R/D) b u) * k ≤ mass critical W)
+        (siteLaw p).real (seed R m (R/D) b u) * k ≤ mass p W)
     (path : ∀ (b : Bool) (u : Fin 4 → Site), (∀ i, u i ∈ cutGrid R (R/D) D) →
       (seed R m (R/D) b u).Nonempty →
       ∀ V : ℕ, 4*R ≤ V → V ≤ 4*R+3 → Nonempty (Routing V R m (R/D) N b u)) :
-    (siteLaw critical).real (spaced R m) * k ≤ (2 * (644*(D:ℝ))^4) * mass critical W := by
+    (siteLaw p).real (spaced R m) * k ≤ (2 * (644*(D:ℝ))^4) * mass p W := by
   let I := Bool × (Fin 4 → ↥(cutGrid R (R/D) D))
   let E := fun j : I => seed R m (R/D) j.1 (fun i => (j.2 i).val)
-  have pay (j : I) : (siteLaw critical).real (E j) * k ≤ mass critical W := by
+  have pay (j : I) : (siteLaw p).real (E j) * k ≤ mass p W := by
     rcases (E j).eq_empty_or_nonempty with nil|yes
     · rw [nil,measureReal_empty,zero_mul]; exact measureReal_nonneg
     obtain ⟨P⟩ := path j.1 (fun i => (j.2 i).val) (fun i => (j.2 i).property) yes W low high
@@ -64,7 +64,7 @@ private theorem selection {R W m D N : ℕ} (dp : 1 ≤ D) (big : 3*D ≤ R)
     simp only [I,Fintype.card_prod,Fintype.card_bool,Fintype.card_fun,
       Fintype.card_fin,Fintype.card_coe]
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (cutGrid_card ..) _)
-  have row : (siteLaw critical).real (spaced R m) ≤ ∑ j : I, (siteLaw critical).real (E j) :=
+  have row : (siteLaw p).real (spaced R m) ≤ ∑ j : I, (siteLaw p).real (E j) :=
     (measureReal_mono (seed_cover dp (by omega : D ≤ R) (by omega))).trans (measureReal_iUnion_fintype_le E)
   apply (mul_le_mul_of_nonneg_right row kp.le).trans
   rw [Finset.sum_mul]
@@ -91,7 +91,7 @@ theorem critical_lower_of_routing {D : ℝ → Set Site} {B d : ℝ}
   have hw : R ≤ W := by dsimp [R]; omega
   have hp : 3 ≤ R/M := (Nat.le_div_iff_mul_le mp).mpr big
   obtain ⟨low,plan⟩ := fromT R (by dsimp [R]; omega)
-  have pay := selection mp big (by dsimp [R]; omega : 4*R ≤ W) (by dsimp [R]; omega)
+  have pay := selection critical mp big (by dsimp [R]; omega : 4*R ≤ W) (by dsimp [R]; omega)
     kp (fun P => cost wp hw hp P) plan
   rw [div_le_iff₀ fp]
   calc
