@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.SurvivalGram",
+  "scope": "Dimension-free upper bound for genuine survival in a possibly dependent standardized Gaussian family using the L² norm of its vector sum and marginal small-band control; excludes a zero decay rate on sparse grids.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/SurvivalGram.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.ScalarConcentration": "f5b9df472e1454f425d07c4199afe353d36a6ce2bab2b46ba807b1de538d7d88"
+  },
+  "source_sha256": "801394aa74ed98b460b87ca08ad0bf17119a0dea4a2012a0d888314e33c98f97",
+  "object_sha256": "6bc30dbc4ff1792ca2735850a81e2ab10073b6b82c9486ef47d1d2a9f58f015a",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.SurvivalGram\t801394aa74ed98b460b87ca08ad0bf17119a0dea4a2012a0d888314e33c98f97\t6bc30dbc4ff1792ca2735850a81e2ab10073b6b82c9486ef47d1d2a9f58f015a\t3.969",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.survival_gram_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
