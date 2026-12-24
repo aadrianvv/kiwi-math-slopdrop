@@ -34,7 +34,7 @@ theorem mappedCrossed_iff [T2Space Y] [CompactSpace Y] {g:X→Y} (hg:IsEmbedding
     exact ⟨⟨g '' K,hk.image hg.continuous⟩,hc.image _ hg.continuous.continuousOn,
       (fun _ ⟨x,hx,e⟩ => e ▸ (sub hx).2),Set.image_mono (fun x hx => (sub hx).1),
       ⟨g a,mem_image_of_mem _ ak,mem_image_of_mem _ as⟩,
-      g b,mem_image_of_mem _ bk,mem_image_of_mem _ bs⟩⟩
+      g b,mem_image_of_mem _ bk,mem_image_of_mem _ bs⟩
 
 theorem closed_boundary_coloring [LocallyCompactSpace X] (χ:X≃ᵢℂ) {V:Set X}(v:IsClosed V) :
     IsClosed {F:BoundaryTest X| GPSQuad.embeddedCrossed V F.raw} := by
@@ -52,7 +52,7 @@ theorem closed_boundary_coloring [LocallyCompactSpace X] (χ:X≃ᵢℂ) {V:Set 
 end KiwiLean.R404.GPSBoundary
 
 namespace KiwiLean.R404.Triangular.DiskThreshold
-open Set Filter Topology MeasureTheory GPSPlane
+open TopologicalSpace Set Filter Topology MeasureTheory GPSPlane
 open scoped ENNReal
 def literalSource : SourceSnapshots where
   encode n w := {
