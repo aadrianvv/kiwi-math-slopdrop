@@ -1,0 +1,30 @@
+{
+  "module": "KiwiLean.R007.ClippedGeometricBudget",
+  "scope": "The sum of clipped exponential relaxations on shells is at most log(1+D)/eta + 1 + 1/(1-exp(-eta)); the distant shells admit an exponentially small explicit tail.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/ClippedGeometricBudget.lean",
+  "local_dependency_objects": {},
+  "source_sha256": "a5165a4b6d33919d40070d518322bee30156e71da1f224bfaf241993e6e9d0fa",
+  "object_sha256": "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.ClippedGeometricBudget\ta5165a4b6d33919d40070d518322bee30156e71da1f224bfaf241993e6e9d0fa\t2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02\t3.126",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.clipped_geometric_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.clipped_exponential_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
