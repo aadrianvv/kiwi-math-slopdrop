@@ -80,3 +80,11 @@ Extend \(\pi_B\) to \(\pi:E\to A\) by sending all of the \(A\) block to \(o\); t
 \tag{5}
 \]
 But (1) gives \(\mathcal L(P_0)=1/3+2/3-0-0-2/3=1/3\), and the identical rows of \(J\) give \(\mathcal L(J)=-u(\pi^{-1}(t))=-1/10\). Hence \(\mathcal L(P)=7/60>0\), contradicting (5) if a realization existed. This completes the positive ergodic example and answers the original existence question. Nothing here asserts minimality of ten states, reversibility, or a separation for particular state-space families such as Boolean lattices.
+
+## Formalization
+
+The Lean 4 development in `formalization/KiwiLean/S0704/` is a **full ranked closure**. [`KiwiLean.S0704.s0704_ranked_closure`](../../../formalization/KiwiLean/S0704/Closure.lean) proves that the explicit rational ten-state kernel is strictly positive and row-stochastic on a bounded ordinal-sum lattice, satisfies both Möbius nonnegativity conditions and stochastic monotonicity for every upset, and has no joint isotone realization.
+
+[`Basic.lean`](../../../formalization/KiwiLean/S0704/Basic.lean) kernel-checks the order/lattice instances, zeta inverse, integer-scaled matrix `180P`, row sums, both transformed Möbius matrices, and the all-upsets inequality before transferring them to the actual rational kernel. [`Closure.lean`](../../../formalization/KiwiLean/S0704/Closure.lean) defines realization using an arbitrary finite list of monotone maps with nonnegative weights summing to one and exact row marginals. The projected-diamond obstruction is `7/60` for the kernel but nonpositive for every deterministic isotone map, giving the weighted-sum contradiction.
+
+Exact scope and the strict two-module, 18-report replay are recorded in [`formalization/S0704-SCOPE.md`](../../../formalization/S0704-SCOPE.md) and [`formalization/replays/check-s0704.sh`](../../../formalization/replays/check-s0704.sh). No minimum-state, reversibility, or Boolean-lattice-family claim is added.
