@@ -24,7 +24,7 @@ theorem geometric_zone_tail {Ω ι τ:Type} [MeasurableSpace Ω] [Countable ι]
   let h := fun i => D*exp (-η*d i)
   let q := exp (-η)
   let v (i : ι) := k i + if j i<L then h i else 0
-  let e (i : ℕ) := if L≤i then D*q^i else 0
+  let e (i : ℕ) := if L ≤ i then D*q^i else 0
   have qpos : 0<q := exp_pos _
   have small : q<1 := exp_lt_one_iff.mpr (neg_lt_zero.mpr hη)
   have he (m : ℕ) : 0≤e m := by dsimp [e];split <;> positivity
