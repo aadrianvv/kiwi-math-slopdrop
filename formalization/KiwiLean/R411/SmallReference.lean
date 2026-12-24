@@ -25,16 +25,25 @@ theorem small_angle_bound (hn : 256 ≤ n) (hj : j ≤ 49) :
   gcongr
   exact pi_lt_d4.le
 
+theorem quarter_angle_bound (hn : 100 ≤ n) (hj : 4*j ≤ n) :
+    ang n j ≤ 0.393 := by
+  have ha : 100 ≤ (n:ℝ) := by exact_mod_cast hn
+  have hb : 4*(j:ℝ) ≤ n := by exact_mod_cast hj
+  have hn' : 0 < n := by omega
+  unfold ang
+  field_simp
+  nlinarith [pi_lt_d4]
+
 private theorem sine_upper {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1) :
     Real.sin x ≤ x * (1-0.15*x^2) := by
   have h := le_of_abs_le (Real.sin_bound (show |x| ≤ 1 by rwa [abs_of_nonneg hx]))
   rw [abs_of_nonneg hx] at h
   linarith only [h, pow_le_pow_of_le_one hx hu (show 3 ≤ 5 by decide), pow_nonneg hx 3]
 
-private theorem ratio_correction {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 0.301) :
+private theorem ratio_correction {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 0.393) :
     Real.sin y * (1-0.4*x^2) ≤ y * Real.cos x := by
   have hy' := hx.trans hxy
-  have hu : x^2 ≤ 0.1 := by nlinarith
+  have hu : x^2 ≤ 0.16 := by nlinarith
   have h : (1-0.15*y^2) * (1-0.4*x^2) ≤ Real.cos x := by
     refine le_trans (b := (1-0.15*x^2) * (1-0.4*x^2)) ?_ ?_
     · apply mul_le_mul_of_nonneg_right _ (by linarith)
@@ -44,13 +53,13 @@ private theorem ratio_correction {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy 
   exact (mul_le_mul_of_nonneg_right (sine_upper hy' (by linarith)) (by linarith :
     0 ≤ 1-0.4*x^2)).trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left h hy')
 
-theorem small_scaled_step (hn : 256 ≤ n) (hj : j < 49) :
+theorem quarter_scaled_step (hn : 100 ≤ n) (hj : 4*(j+1) ≤ n) :
     0.468 * Real.sin (ang n (j+1)) * ((n:ℝ)^2 - (j:ℝ)^2) ≤
       Real.cos (ang n j) * ((j:ℝ)+1) * (2*n/2.719) := by
   have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hx : 0 ≤ ang n j := by unfold ang; positivity
   have hxy : ang n j ≤ ang n (j+1) := by unfold ang; gcongr; omega
-  have hy := small_angle_bound hn (show j+1 ≤ 49 by omega)
+  have hy := quarter_angle_bound hn hj
   have hc : 0 ≤ Real.cos (ang n j) := by
     refine le_trans ?_ Real.one_sub_sq_div_two_le_cos
     nlinarith
@@ -76,6 +85,11 @@ theorem small_scaled_step (hn : 256 ≤ n) (hj : j < 49) :
     (show 0 ≤ Real.cos (ang n j) * ((j:ℝ)+1) * n by positivity),
     (show 0 ≤ Real.cos (ang n j) * ((j:ℝ)+1) * n by positivity)]
 
+theorem small_scaled_step (hn : 256 ≤ n) (hj : j < 49) :
+    0.468 * Real.sin (ang n (j+1)) * ((n:ℝ)^2 - (j:ℝ)^2) ≤
+      Real.cos (ang n j) * ((j:ℝ)+1) * (2*n/2.719) :=
+  quarter_scaled_step (by omega) (by omega)
+
 /-- A rational recurrence for a lower bound on the scaled coefficient. -/
 def smallJet : ℕ → ℚ
   | 0 => 1
@@ -86,7 +100,7 @@ theorem smallJet_pos (j : ℕ) : 0 < (smallJet j : ℝ) := by
   | zero => norm_num [smallJet]
   | succ j ih => rw [smallJet, Rat.cast_mul]; push_cast; positivity
 
-theorem smallJet_le (hn : 256 ≤ n) (hk : k ≤ 49) :
+theorem quarterJet_le (hn : 100 ≤ n) (hk : 4*k ≤ n) :
     (smallJet k : ℝ) * D n k ≤ coeff n k * (2*n/2.719)^k := by
   have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
   induction k with
@@ -95,9 +109,9 @@ theorem smallJet_le (hn : 256 ≤ n) (hk : k ≤ 49) :
     have hj : j < n := by omega
     have hs : 0 < Real.sin (ang n (j+1)) :=
       Real.sin_pos_of_pos_of_lt_pi (by unfold ang; positivity)
-        (by linarith [small_angle_bound hn hk, pi_gt_d2])
+        (by linarith [quarter_angle_bound hn hk, pi_gt_d2])
     have hd : 0 < D n j := by unfold D; positivity
-    have hstep := small_scaled_step hn (by omega : j < 49)
+    have hstep := quarter_scaled_step hn hk
     rw [smallJet, Rat.cast_mul, pow_succ]
     push_cast
     apply (mul_le_mul_iff_left₀ (mul_pos hs (show (0:ℝ) < j+1 by positivity))).mp
@@ -116,6 +130,10 @@ theorem smallJet_le (hn : 256 ≤ n) (hk : k ≤ 49) :
       _ = _ := by
         linear_combination - ((2*(n:ℝ)/2.719)^j * (2*n/2.719) * (j+1)) * coeff_step hj
 
+theorem smallJet_le (hn : 256 ≤ n) (hk : k ≤ 49) :
+    (smallJet k : ℝ) * D n k ≤ coeff n k * (2*n/2.719)^k :=
+  quarterJet_le (by omega) (by omega)
+
 theorem sigma_stirling_lower (hn : 0 < n) :
     √(n:ℝ) * (2*n/2.719)^n ≤ sigma n := by
   have he : Real.exp 1 ≤ 2.719 := by linarith [Real.exp_one_lt_d9]
@@ -133,8 +151,8 @@ theorem sigma_stirling_lower (hn : 0 < n) :
         (by positivity)
       gcongr
 
-/-- Uniform replacement for (20) when `k ≤ 49` and `n ≥ 256`. -/
-theorem small_reference_lower (hn : 256 ≤ n) (hk : k ≤ 49) :
+/-- Uniform replacement for (20) in the first quarter of orders. -/
+theorem quarter_reference_lower (hn : 100 ≤ n) (hk : 4*k ≤ n) :
     (smallJet k : ℝ) * (√(n:ℝ))^((k:ℝ)/n) ≤ reference n k := by
   have hn' : 0 < n := by omega
   have hd : 0 < D n k := by unfold D; positivity
@@ -147,8 +165,13 @@ theorem small_reference_lower (hn : 256 ≤ n) (hk : k ≤ 49) :
     (Real.rpow_le_rpow (by positivity) (sigma_stirling_lower hn') (by positivity)) hb.le)
   rw [Real.mul_rpow (by positivity) (by positivity), he, mul_comm ((√(n:ℝ))^_),
     ← mul_assoc, mul_right_comm (smallJet k : ℝ)]
-  exact mul_le_mul_of_nonneg_right (smallJet_le hn hk) (by positivity)
+  exact mul_le_mul_of_nonneg_right (quarterJet_le hn hk) (by positivity)
 
+theorem small_reference_lower (hn : 256 ≤ n) (hk : k ≤ 49) :
+    (smallJet k : ℝ) * (√(n:ℝ))^((k:ℝ)/n) ≤ reference n k :=
+  quarter_reference_lower (by omega) (by omega)
+
+#print axioms quarter_reference_lower
 #print axioms small_reference_lower
 
 end KiwiLean.R411

@@ -2,7 +2,7 @@
 
 [KarlinAllOrders](KiwiLean/R411/KarlinAllOrders.lean) proves the endpoint identity
 in the [ranked statement](../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md)
-for real functions and every finite cap τ ≥ 0 whenever either condition holds.
+for real functions and every finite cap τ ≥ 0 in the following two ranges.
 
 * n ≥ 256 and 1 ≤ k < n.
 * k ≥ 50 and n−k ≥ 50.
@@ -56,8 +56,16 @@ controls the [interior](KiwiLean/R411/ThirdInterior.lean), while a
 the endpoint. [KarlinAllOrders](KiwiLean/R411/KarlinAllOrders.lean)
 combines both regimes and all orders.
 
-This is partial coverage. For n < 256 only the second range above is
-covered by this theorem. The written proof uses a separate
+[KarlinFirstQuarter](KiwiLean/R411/KarlinFirstQuarter.lean) adds every
+order with n ≥ 100 and 1 ≤ k ≤ n/4 for every nonnegative cap. The
+[first three orders](KiwiLean/R411/KarlinNarrow.lean) use separate
+stationary comparisons. Orders [4 through 30](KiwiLean/R411/KarlinQuarter.lean)
+and [31 through 49](KiwiLean/R411/QuarterDecay.lean) use the fractional
+test with different bounds on the decay.
+
+Coverage remains partial for 2 ≤ n < 256. The union of these theorems
+covers 18,690 of the 32,385 pairs (n,k) in that range, counting overlapping
+cases once. The written proof uses a separate
 [finite calculation](../results/analysis-probability-and-optimization/r411-karlin-endpoint/checks/karlin-finite.py)
 for certain other orders. The Lean theorem uses no external certificate.
 
@@ -67,9 +75,10 @@ From the repository root with the pinned Lean and Mathlib dependencies, run
 
 ```bash
 cd formalization
-lake build KiwiLean.R411.KarlinAllOrders
+lake build KiwiLean.R411.KarlinFirstQuarter
 lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinAllOrders.lean
-lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders
+lake env lean -j1 -DwarningAsError=true --error=hasSorry KiwiLean/R411/KarlinFirstQuarter.lean
+lake env leanchecker --verbose KiwiLean.R411.KarlinAllOrders KiwiLean.R411.KarlinFirstQuarter
 ```
 
 The theorem reports only `propext`, `Classical.choice` and `Quot.sound`.

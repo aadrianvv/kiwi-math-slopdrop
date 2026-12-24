@@ -174,6 +174,10 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 
 * **28.** [MonadicNIP](../../KiwiLean/P25a/MonadicNIP.lean) proves that monadic NIP implies exponential upper growth for countably infinite structures with oligomorphic automorphism group, including languages with function symbols. [PairGap](../../KiwiLean/P25a/PairGap.lean) and [GridScale](../../KiwiLean/P25a/GridScale.lean) prove the eventual lower bound (c n / (log n)²)ⁿ from pair coding. The implication from failure of monadic NIP to the large-growth case is still open.
 
+### First quarter of the orders for n ≥ 100
+
+* **41.** [KarlinFirstQuarter](../../KiwiLean/R411/KarlinFirstQuarter.lean) adds 6,444 pairs below n = 256 to the earlier large-order result. All conclusions apply to every nonnegative cap.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
