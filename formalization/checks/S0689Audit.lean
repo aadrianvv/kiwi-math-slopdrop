@@ -1,5 +1,6 @@
 import KiwiLean.S0689.Lower
 import KiwiLean.S0689.General
+import KiwiLean.S0689.Weighted
 
 #print axioms KiwiLean.S0689.generator_sub_mul_generator_pred
 #print axioms KiwiLean.S0689.exists_triple_parameters
@@ -29,3 +30,15 @@ import KiwiLean.S0689.General
 #print axioms KiwiLean.S0689.General.norm_zero
 #print axioms KiwiLean.S0689.General.norm_neg
 #print axioms KiwiLean.S0689.General.norm_add_le
+#print axioms KiwiLean.S0689.Weighted.weightTerm_add_le
+#print axioms KiwiLean.S0689.Weighted.summableWeighted_add
+#print axioms KiwiLean.S0689.Weighted.summableWeighted_sub
+#print axioms KiwiLean.S0689.Weighted.weightedNorm_nonneg
+#print axioms KiwiLean.S0689.Weighted.weightedNorm_add_le
+#print axioms KiwiLean.S0689.Weighted.weightedNorm_sub_le
+#print axioms KiwiLean.S0689.Weighted.weightedNorm_eq_zero_iff
+#print axioms KiwiLean.S0689.Weighted.ofFinsupp_injective
+#print axioms KiwiLean.S0689.Weighted.weightedNorm_ofFinsupp
+#print axioms KiwiLean.S0689.Weighted.dist_ofFinsupp
+#print axioms KiwiLean.S0689.Weighted.one_div_M_le_dist_ofFinsupp_of_relations
+#print axioms KiwiLean.S0689.Weighted.exists_positive_uniform_distance_ofFinsupp_relations

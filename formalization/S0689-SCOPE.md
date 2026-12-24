@@ -1,6 +1,6 @@
 # S0689 formalization scope
 
-Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, and uniform cost bounds/separation for nonzero zero-sum relations, not a closure of the complete ranked row.
+Status: 🟡 verified factorial diameter one, general admissible-sequence positivity, integer-norm laws, the weighted-sequence metric, and uniform metric separation of nonzero zero-sum relations, not a closure of the complete ranked row.
 
 ## Checked statements
 
@@ -45,19 +45,25 @@ norm p a (-x) = norm p a x
 norm p a (x+y) ≤ norm p a x + norm p a y.
 ```
 
-The last proof eliminates the two representation infima successively, combining representations by addition. Together with `norm_nonneg`, these are the basic integer-metric laws; they do not yet define the infinite-sequence metric or its completion.
+The last proof eliminates the two representation infima successively, combining representations by addition. Together with `norm_nonneg`, these are the basic integer-metric laws.
+
+### Weighted-sequence metric and relation discreteness
+
+`KiwiLean/S0689/Weighted.lean` defines `PositiveWeights`, the additive subgroup `Seq A` of integer sequences satisfying `Summable fun i => A.coeff i * |(k i : ℝ)|`, and `weightedNorm A k = ∑' i, A.coeff i * |(k i : ℝ)|`. It proves nonnegativity, negation invariance, addition and subtraction triangle inequalities, and `weightedNorm_eq_zero_iff` for summable sequences. The resulting `MetricSpace (Seq A)` instance uses distance `weightedNorm A (x-y)`; this is the actual weighted-sequence metric, not only the integer infimum norm.
+
+The finite-support embedding `ofFinsupp A c` is injective and additive, and `weightedNorm_ofFinsupp` identifies its norm with `General.representationCost A.coeff c`. Consequently `dist_ofFinsupp` gives the exact formula `dist (ofFinsupp A c) (ofFinsupp A d) = representationCost A.coeff (c-d)`. Under the general generator/weight hypotheses, `one_div_M_le_dist_ofFinsupp_of_relations` therefore proves that distinct zero-sum finite relations are at least `1/M` apart in this metric. `exists_positive_uniform_distance_ofFinsupp_relations` packages the uniform positive separation. Completeness of `Seq A`, the relation quotient, and the greedy section remain open.
 
 ## Reproducible verification
 
 From `formalization` run:
 
 ```bash
-lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General
+lake build KiwiLean.S0689.Factorial KiwiLean.S0689.Lower KiwiLean.S0689.General KiwiLean.S0689.Weighted
 ./replays/check-s0689.sh
 ```
 
-The replay checks source hashes for all three modules, the audit, and the replay script, compiles all three modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 28 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
+The replay checks source hashes for all four modules, the audit, and the replay script, compiles all four modules from an empty local olean directory with warnings as errors and `--error=hasSorry`, and prints 40 axiom reports. Every report contains only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Outstanding ranked scope
 
-For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. The weighted-sequence metric completion, stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and Gleason partition remain outside the checked scope. No general topological closure is claimed.
+For general admissible sequences, positivity at `1` and the uniform `1/M` relation-cost bound are now checked. Completeness of the weighted-sequence metric, the relation quotient and its completion, the stable greedy section, total separation, small inductive dimension exactly one, dense small cyclic generators, and the Gleason partition remain outside the checked scope. No general topological closure is claimed.
