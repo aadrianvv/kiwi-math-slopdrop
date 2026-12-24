@@ -1,0 +1,7 @@
+# Critical conjugate hook: signed part reduced to ordinary branching
+
+In the actual complex staircase Specht module, the sign-twisted square indicator vanishes for non-self-conjugate left shapes and has norm at most one for every shape. On the genuine subgroup S_(N-r) × S_r, the two signed multiplicities are ranks of ordinary intertwining spaces from sign ⊠ 1 into the actual tensor-flip eigenspaces. From the plain skew branching character formula, their difference is at most the sum of the actual skew Specht Hom dimensions for self-conjugate left shapes. No sign-specific branching bound is assumed. The conjugate-hook Pieri telescope and numerical separation then give both signs for the physical critical hook, conditional on the unspecialized classical inputs below.
+
+**Not a full critical-hook proof.** The stair-specific plain skew branching decomposition, the conjugate-hook Pieri restriction giving the two adjacent hook ranks, and the ordinary critical-hook multiplicity floor still have to be established for their literal modules. There is no new whole ranked badge. The high-level endpoint is `KiwiLean.S0047.CriticalHook.genuine_critical_from_branching`.
+
+Strict Lean 4.35.0, mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; direct axiom reports contain only propext, Classical.choice and Quot.sound. All 41 transitive locals match exact native source, object and dependency receipts (see adjoining TSV, SHA256 `8703f2ab1e5ccef787f8342d916e2b6a12f63836622f9917795852b2c0fd202a`).
