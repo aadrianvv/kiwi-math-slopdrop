@@ -1,0 +1,58 @@
+{
+  "base": "1d38233c8bffee901b29d879937e7975c0bc54d8",
+  "scope": "Ordinary nonconstant iid real coefficients of nonnegative mean, including atoms. The native sum coupling preserves the common-quantile edge; full path and leading equivalent remain open.",
+  "whole_ranked_entry_complete": false,
+  "pinned_lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "receipts": [
+    {
+      "module": "KiwiLean.R033.OriginalWordCylinder",
+      "sha256": "3c2e0d42c74c03cf8a9079bf58fe1a3970d6fccebfdb3976904c29a75c406970",
+      "strict_native_exit": 0,
+      "olean_sha256": "d8779d7971ec1a237108d8c386dfa0fa7b2084c980f60a6dbf6500f86dd551ee",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.WordCylinder": "777abe29b330253bd8a94c180a132136a94fb2947346d828bd47a79191d521c5",
+        "KiwiLean.R033.OriginalLacunary": "8ce53a5e22d28d9d4ed4e4cb36e560c875e9da7847f932d9084a51312d4d7cb4"
+      },
+      "axioms_output": "'KiwiLean.R033.support_straddles_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.original_prefix_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.FourthGroup",
+      "sha256": "94dfed3ad1707711b182ec8146bd89788d6ff9369171606059b11610271df5a5",
+      "strict_native_exit": 0,
+      "olean_sha256": "3f42297f6e101c4dd4098e2d990bd972228c64a09f6d400ab630eb39f1a740db",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.FourthSum": "0cc1925ce75abfa9ae5b2e731a3bed73eb1356b6e9f9505be00aa555f8d86864",
+        "KiwiLean.R033.MaximalFourth": "f46931e0f5d6a27a39e833a4b26e431d6aac081e353cef81ee0b8f95af5e0cdc"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_group_max_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltNormalizedFourth",
+      "sha256": "03b05ab2b1036ee26fa0a39b9f9e9d8e8352c2e190673e08fe9e8146b0032d23",
+      "strict_native_exit": 0,
+      "olean_sha256": "ea894f4e123030a14c26310274d55bd6947079b6d9773d53e079bb28e84619d0",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltInput": "187702f921e113573dda587e92cd6901ce30b5a9355ad2bebdba4c4faa4c4d8f",
+        "KiwiLean.R033.FourthGroup": "3f42297f6e101c4dd4098e2d990bd972228c64a09f6d400ab630eb39f1a740db"
+      },
+      "axioms_output": "'KiwiLean.R033.normalized_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "KiwiLean.R033.CltGridPrice",
+      "sha256": "14b852e0d38be3b14d82259becab22cfded381536b01a056a8c9fb93e7bb38d7",
+      "strict_native_exit": 0,
+      "olean_sha256": "be683d6897457cb25e16331c61d79509e0bbfa505cc7a2c76516936eeffecba5",
+      "local_import_object_sha256": {
+        "KiwiLean.R033.CltGroup": "e7fbf73cc9e64138e12cd17224359a448e35bbf832a7d1bc04530830950c0e4d",
+        "KiwiLean.R033.QuantileTransport": "a33bad7135f353d1b30d2490295052d3928575c456d1ef5ca528c00428f071c2"
+      },
+      "axioms_output": "'KiwiLean.R033.iid_dyadic_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
