@@ -1,6 +1,6 @@
 import KiwiLean.R007.GaussianManyBlocks
 import KiwiLean.R007.ClippedGeometricBudget
-/-! An geometric-tail shell theorem. Finite white-noise covariance, and
+/-! A geometric-tail shell theorem. Finite white-noise covariance, and
 whether distance is measured from an endpoint or a packet, play no role
 after the uniform unit-cost transfer has been justified. -/
 set_option autoImplicit false
@@ -63,6 +63,6 @@ theorem geometric_zone_tail {Ω ι τ:Type} [MeasurableSpace Ω] [Countable ι]
     · simpa only [v,e,ite_eq_left z,ite_eq_right (Nat.not_le.mpr z),add_zero,h] using hw i
     · have heq : v i + e (j i)=k i+D*q^(j i) := by simp [v,e,z,Nat.le_of_not_gt z]
       rw [heq]
-      exact (hw i).trans (add_le_add_left (price i) _)
+      exact (hw i).trans (add_le_add (le_refl (k i)) (price i))
 #print axioms geometric_zone_tail
 end KiwiLean.R007.Gaussian

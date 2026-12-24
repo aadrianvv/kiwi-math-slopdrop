@@ -16,31 +16,31 @@ private theorem low_integral {u v : ℝ} (huv : u≤v) (hv : v≤0) :
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f:=fun z : ℝ => 2*cusp z) huv
     (continuous_const.mul cusp_continuous).continuousOn _ (cusp_continuous.intervalIntegrable _ _)
   intro x hx
-  convert (cusp_negative_derivative (hx.2.trans_le hv)).const_mul 2 using 1 <;> ring
+  convert (cusp_negative_derivative (hx.2.trans_le hv)).const_mul 2 using 1;ring
 
 private theorem high_integral {u v : ℝ} (huv : u≤v) (hu : 0≤u) :
     (∫ x in u..v,cusp x) = (-2)*cusp v-(-2)*cusp u := by
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f:=fun z : ℝ => (-2)*cusp z) huv
     (continuous_const.mul cusp_continuous).continuousOn _ (cusp_continuous.intervalIntegrable _ _)
   intro x hx
-  convert (cusp_positive_derivative (hu.trans_lt hx.1)).const_mul (-2) using 1 <;> ring
+  convert (cusp_positive_derivative (hu.trans_lt hx.1)).const_mul (-2) using 1;ring
 
 private theorem cusp_integral {u v : ℝ} (huv : u≤v) :
     (∫ x in u..v,cusp x)=cuspPrimitive v-cuspPrimitive u := by
   by_cases hv : 0<v
   · by_cases hu : 0<u
-    · rw [high_integral huv hu.le];simp only [cuspPrimitive,if_pos hu,if_pos hv];ring
+    · rw [high_integral huv hu.le];simp only [cuspPrimitive,ite_eq_left hu,ite_eq_left hv];ring
     · have h := le_of_not_gt hu
       rw [←intervalIntegral.integral_add_adjacent_intervals
         (cusp_continuous.intervalIntegrable u 0) (cusp_continuous.intervalIntegrable 0 v),
         low_integral h le_rfl,high_integral hv.le le_rfl]
-      simp only [cuspPrimitive,if_pos hv,if_neg hu];ring
+      simp only [cuspPrimitive,ite_eq_left hv,ite_eq_right hu];ring
   · have h := le_of_not_gt hv
-    simp only [low_integral huv h,cuspPrimitive,if_neg hv,if_neg (not_lt.mpr (huv.trans h))]
+    simp only [low_integral huv h,cuspPrimitive,ite_eq_right hv,ite_eq_right (not_lt.mpr (huv.trans h))]
 
 private theorem cusp_primitive_step (z : ℝ) :
     cuspPrimitive z/2+cuspVelocity z=if 0<z then 2*cusp 0 else 0 := by
-  by_cases h : 0<z <;> simp [cuspPrimitive,cuspVelocity,h] <;> ring
+  by_cases h : 0<z <;> (simp [cuspPrimitive,cuspVelocity,h];ring)
 
 /-- The white-noise load of `(a,b]` equals an integral of the true two-sided
 position loads and the increment of their twice-velocity loads, pointwise. -/
@@ -73,7 +73,9 @@ theorem exterior_intervals_vanish (u v a b : ℝ) :
   have deriv (t : ℝ) : HasDerivAt (fun z => 2*Z z) (X t) t := by
     have H := ((((((hasDerivAt_id t).neg.div_const 2).exp).const_mul (-u)).add
       ((((hasDerivAt_id t).div_const 2).exp).const_mul v)).const_mul 2)
-    convert H using 1 <;> dsimp only [Z,X,id_eq] <;> ring
+    change HasDerivAt (fun z => 2 * ((-u) * exp (-z / 2) + v * exp (z / 2)))
+      (2 * ((-u) * (exp (-t / 2) * (-1 / 2)) + v * (exp (t / 2) * (1 / 2)))) t at H
+    convert H using 1; dsimp only [X]; ring
   have cont : Continuous X := by unfold X;fun_prop
   have E := intervalIntegral.integral_eq_sub_of_hasDerivAt (a:=a) (b:=b) (fun t _ => deriv t) (cont.intervalIntegrable a b)
   change (∫ t in a..b,X t)/2-(Z b-Z a)=0

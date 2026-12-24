@@ -17,8 +17,8 @@ theorem finite_super_endpoint {A : Matrix (Fin 2) (Fin 2) ℝ} (h : (1-A*Aᵀ).P
   have h0 : 0 < p := by linarith
   let S := joint A
   have hm := (Finite.ratio_continuous S).measurable
-  refine ⟨p,hp,Finite.ratio S,hm,⟨hm.aestronglyMeasurable,?_⟩,Eventually.of_forall (fun _=> exp_pos _),Finite.law_withDensity hJ⟩
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr h0).ne' ENNReal.ofReal_ne_top
+  refine ⟨p,hp,Finite.ratio S,hm,?_,Eventually.of_forall (fun _=> exp_pos _),Finite.law_withDensity hJ⟩
+  rw [memLp_iff,eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr h0).ne' ENNReal.ofReal_ne_top
     hm.aestronglyMeasurable,ENNReal.toReal_ofReal h0.le]
   simp_rw [Real.enorm_eq_ofReal (exp_pos _).le]
   change ((∫⁻ x, (Finite.likelihood (joint A) x)^(c+1) ∂_)^ _) < ⊤
