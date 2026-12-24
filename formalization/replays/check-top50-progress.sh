@@ -71,6 +71,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R404.{CutoffFan,CutoffBypass,CutoffDisks,CutoffProtected,CutoffFifth,CutoffFifthCost})
       modules+=(KiwiLean.R404.{CutoffCoarse,CutoffCoarseGuard,CutoffCoarseApprox,CutoffCellFrame,CutoffCover})
       modules+=(KiwiLean.R404.{CutoffCellLaw,CutoffOccupied,CutoffCellSum})
+      modules+=(KiwiLean.R404.{CutoffVoid,CutoffInversion,CutoffLaplace,CutoffLaplaceTests,CutoffLaplaceLimit})
       ;;
     R419|P26a)
       for source in KiwiLean/P26a/*.lean; do
@@ -225,6 +226,7 @@ for result in "$@"; do
       modules+=(KiwiLean.S0005.{AxisApprox,AxisObserve,AxisUnweight,AxisBox,AxisLaw,AxisReadout})
       modules+=(KiwiLean.S0005.{AxisRaw,AxisJet,AxisCompensation,AxisDerivation,AxisVariation,AxisCorrelation,AxisGenerator})
       modules+=(KiwiLean.S0005.{AxisPolar,AxisSecond,AxisSums})
+      modules+=(KiwiLean.S0005.{AxisProcess,AxisTrace,AxisSlice,AxisStein,AxisGrowth})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

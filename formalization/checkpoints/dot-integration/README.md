@@ -292,6 +292,11 @@ The [optional replay](../../optional/r404-absolute-arm/README.md) verifies the j
 * **7.** [CutoffCellSum](../../KiwiLean/R404/CutoffCellSum.lean) reduces the negative-tilt limit to finite sums of masked crossing probabilities. The [joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) still requires the resulting comparison tests.
 * **25.** [AxisGenerator](../../KiwiLean/S0005/AxisGenerator.lean) derives the scalar moment recurrences from scaling and a compensated expectation identity. [AxisSecond](../../KiwiLean/S0005/AxisSecond.lean) proves the two directional derivative formulas away from zero, and [AxisSums](../../KiwiLean/S0005/AxisSums.lean) sums the angular variance over an orthonormal basis.
 
+### Critical counts and Euclidean Gaussian derivatives
+
+* **7.** [CutoffInversion](../../KiwiLean/R404/CutoffInversion.lean) rewrites each pattern in terms of empty-cell probabilities. [CutoffLaplaceLimit](../../KiwiLean/R404/CutoffLaplaceLimit.lean) and [the joint theorem](../../optional/r404-absolute-arm/KiwiLean/R404/RankedFromCriticalArms.lean) now require only comparisons of critical masked crossings weighted by a Laplace transform of one normalized count of important sites. Proving those comparisons remains open.
+* **25.** [AxisTrace](../../KiwiLean/S0005/AxisTrace.lean) evaluates the Laplacian in all dimensions. [AxisStein](../../KiwiLean/S0005/AxisStein.lean) proves the coordinate integration-by-parts identity using a transverse normal coordinate to avoid the singular point.
+
 ## Initial snapshot replay
 
 Use the pinned Lean 4.35.0 toolchain. From the repository root, with the project dependencies and Mathlib cache available, run
