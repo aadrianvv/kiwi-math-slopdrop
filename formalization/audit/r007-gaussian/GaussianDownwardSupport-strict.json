@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.GaussianDownwardSupport",
+  "scope": "Positive Gaussian support below every fixed level for a countable almost surely bounded family admitting one uniformly positive covariance direction.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/GaussianDownwardSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.P4a.IsonormalShift": "ffade7688a6793c8c8009f3fd8f3a34c4d110fa8c36a481b30ac1156f8bdd3d3"
+  },
+  "source_sha256": "7ada0dcebce1240b60f4b65ab87bfe121b8364aa154eff2dfddc844f0240fa4a",
+  "object_sha256": "ca6b5624d070148a36bbbd2511a061f8b18b19681c06535787253797a393e0e5",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.GaussianDownwardSupport\t7ada0dcebce1240b60f4b65ab87bfe121b8364aa154eff2dfddc844f0240fa4a\tca6b5624d070148a36bbbd2511a061f8b18b19681c06535787253797a393e0e5\t4.002",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.gaussian_downward_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

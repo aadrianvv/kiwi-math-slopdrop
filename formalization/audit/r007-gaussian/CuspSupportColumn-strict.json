@@ -1,0 +1,24 @@
+{
+  "module": "KiwiLean.R007.CuspSupportColumn",
+  "scope": "Explicit positive covariance floor throughout an arbitrary finite window, at the beginning load.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CuspSupportColumn.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.NoiseVariance": "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6"
+  },
+  "source_sha256": "cf668f9ab71f56a9ff832787f0cd42ae2d0307fae63581f9e810cf423b0806ed",
+  "object_sha256": "8a42a6425744e838228bb6519b4bffea02c1b626893c3110daca0015545dcc69",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CuspSupportColumn\tcf668f9ab71f56a9ff832787f0cd42ae2d0307fae63581f9e810cf423b0806ed\t8a42a6425744e838228bb6519b4bffea02c1b626893c3110daca0015545dcc69\t4.609",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.window_interior_column",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

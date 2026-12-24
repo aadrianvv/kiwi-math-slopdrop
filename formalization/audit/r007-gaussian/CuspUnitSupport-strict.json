@@ -1,0 +1,35 @@
+{
+  "module": "KiwiLean.R007.CuspUnitSupport",
+  "scope": "Strict positive true finite-window survival at every finite positive horizon and every real threshold; includes the negative-unit baseline.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": "lean -j1 -DwarningAsError=true --error=hasSorry -o <object> KiwiLean/R007/CuspUnitSupport.lean",
+  "local_dependency_objects": {
+    "KiwiLean.R007.CuspSupportColumn": "8a42a6425744e838228bb6519b4bffea02c1b626893c3110daca0015545dcc69",
+    "KiwiLean.R007.GaussianDownwardSupport": "ca6b5624d070148a36bbbd2511a061f8b18b19681c06535787253797a393e0e5",
+    "KiwiLean.R007.CoupledReference": "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08",
+    "KiwiLean.P4a.WindowGrid": "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+  },
+  "source_sha256": "63b46982dcca6636d44307c589c4d55cd7b491fcece5a8a22515085ae0bb1bf1",
+  "object_sha256": "54a7438c84e0eaa61515f6e7680c01869b2a21be4aac28ea9edab870d0bc14c0",
+  "exit": 0,
+  "receipt_line": "KiwiLean.R007.CuspUnitSupport\t63b46982dcca6636d44307c589c4d55cd7b491fcece5a8a22515085ae0bb1bf1\t54a7438c84e0eaa61515f6e7680c01869b2a21be4aac28ea9edab870d0bc14c0\t4.369",
+  "printed_axioms": [
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_window_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "KiwiLean.R007.Gaussian.cusp_unit_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
