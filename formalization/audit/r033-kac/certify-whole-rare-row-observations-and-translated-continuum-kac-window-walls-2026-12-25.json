@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native Lean 4.35.0 with propext, Classical.choice and Quot.sound. Under its genuine finite two-sign Kac Gaussian survival wall, arbitrary Borel observations of a physical row obey a squared bound by their unconditioned mass, uniform even for horizon-dependent row selection; the joint conditional-observation mass is exact. General signed-barrier comparison includes the true finite-window variance, and translated countable or compact stationary sech tests have a uniform strictly positive floor below every fixed negative level. Dyadic word cutoff algebra is included. This is not a real-root-avoidance asymptotic or a full placement.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.DyadCutInterval",
+      "source": "4e25ecf3c2154427ba3f8139b3fe0744873417fbef524886c32149d4cfb5ee35",
+      "object": "661e3af8dd11b56381a222470fc8ba2b00d74a731b24ef9b546f4c4d300145d2",
+      "deps": {
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.dyad_interval_partition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DyadCutInterval.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SingleObservedRow",
+      "source": "15a477eee1083202d9d3dc0aaecacb302daafe9a83e9d154871e49013852c82d",
+      "object": "c08a9d4015bb085bd255f5cbf781d0f4b329b9a64c24aba4b26de51b31f10cd5",
+      "deps": {
+        "KiwiLean.R033.ObservedJointSquares": "710acb06a2a3b7886bddfb00eaceb71fe2e1c4c954bb59cdf51607f3a3ad1e59"
+      },
+      "log": "'KiwiLean.R033.single_observed_row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SingleObservedRow.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ConditionalObservations",
+      "source": "2458ef40699bd48def079d26cedbd719d8c7c011bc43c2b5acc14523b72c48f0",
+      "object": "0d0407ee279cce4e10a8e0e787f30b05178f472cfdca2a4ed6575dcb844f7690",
+      "deps": {
+        "KiwiLean.R033.ConditionalStreamLaw": "0442c9c9832de0b72ac4652bb6138807ac23539e55de4277640ef95b74fdd2fa"
+      },
+      "log": "'KiwiLean.R033.conditional_observation_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ConditionalObservations.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ScaledWindowBarrier",
+      "source": "3f358514c8a3bae46e4f3b0fd428226ef3ea0f392ecb4bc4182088980bab2c72",
+      "object": "196ed3e28b9cd63efb88058c500e31b39c5e6fd97ec3a02a312a25679bd5a240",
+      "deps": {
+        "KiwiLean.R033.SechUnitPrice": "36b272ca3bff1793fb3c07cce555549c04e12948ab416a605906aa3618ef28bb"
+      },
+      "log": "'KiwiLean.R033.scaled_window_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.scale_near_initial_clock' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ScaledWindowBarrier.lean"
+    },
+    {
+      "module": "KiwiLean.R033.NegativeCompactSech",
+      "source": "096370ff41fe18d9c23c1f3611648a4318a1b69bdb8efab950f25889cc409e81",
+      "object": "751acb5166a264c23b79c1a8bdc916ea26320b2f7d24a376120a4d5545400111",
+      "deps": {
+        "KiwiLean.R033.SechGridPrice": "3ecd7983a6d41e0f406139582876fac7b2563d64bbc7d4a1867bf0b7a049766e"
+      },
+      "log": "'KiwiLean.R033.negative_compact_countable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/NegativeCompactSech.lean"
+    }
+  ]
+}
