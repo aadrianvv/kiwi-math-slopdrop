@@ -1,11 +1,20 @@
 """List the exact resident imports and check the reconstructed Saxl sources."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import re
-import sys
 
-sources = Path(sys.argv[1])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("saxl", type=Path)
+parser.add_argument("--tauceti", type=Path)
+parser.add_argument("targets", nargs="+")
+args = parser.parse_args()
+tau = {}
+for pin in ("TAUCETI-PORT", "TAUCETI-LR-PORT"):
+    data = json.loads(Path(f"optional/s0047-finite-work/{pin}.json").read_text())
+    tau.update({path: entry["ported"] for path, entry in data["files"].items()})
+
 manifest = Path("optional/s0047-split-square/S0047-PARTIAL-CLOSURE.json")
 hashes = {row["module"]: row["source_sha256"]
           for row in json.loads(manifest.read_text())["modules"]}
@@ -17,9 +26,15 @@ def visit(name):
     seen.add(name)
     rel = Path(name.replace(".", "/") + ".lean")
     if name.startswith("OAI."):
-        src = sources / rel
+        src = args.saxl / rel
         if hashlib.sha256(src.read_bytes()).hexdigest() != hashes[name]:
             raise SystemExit(f"Unrecognized Saxl source {name}")
+    elif name.startswith("TauCeti."):
+        if args.tauceti is None:
+            raise SystemExit("Pass --tauceti with the reconstructed TauCeti sources")
+        src = args.tauceti / rel
+        if hashlib.sha256(src.read_bytes()).hexdigest() != tau[str(rel)]:
+            raise SystemExit(f"Unrecognized TauCeti source {name}")
     elif name.startswith("KiwiLean."):
         src = rel
     else:
@@ -28,5 +43,5 @@ def visit(name):
         visit(dep)
     print(name)
 
-for target in sys.argv[2:]:
+for target in args.targets:
     visit(target)

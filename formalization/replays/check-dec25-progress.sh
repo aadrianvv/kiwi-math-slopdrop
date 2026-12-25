@@ -8,16 +8,16 @@ split=()
 for result in "$@"; do
   case "$result" in
     R404)
-      modules+=(KiwiLean.R404.{RingRoughChildPrice,RingRoughRowStep,RingRoughRowBudget,RingRoughTripleGrid,RingRoughTriplePatch,RingRoughTripleUniform,RingRoughMissTriple,RingRoughAttachment,RingRoughForkChain,RingRoughForkGrid,RingRoughForkPrice,RingRoughForkTransit,RingRoughForkCrop,RingRoughTubeAnchor,RingRoughDeleteFork,RingRoughInteriorRead,RingRoughInteriorPrice,RingRoughCompactSwitch,RingRoughCompactPrice,RingRoughConditionalPrice,RingRoughConditioningDisk,RingRoughExperiment,RingRoughSupportFloor,RingRoughCompactTransfer,RingRoughCompactSharp,RingRoughPositivePrice,Dec25CorridorArmInnerOrder,Dec25CorridorFaceSlide,Dec25CorridorFaceDistribution,Dec25CorridorRankedFromFaces,Dec25CorridorFixedShapeAnnulus,Dec25CorridorOriginAnnularSource,Dec25CorridorRankedRingFloor,Dec25CorridorRankedConditioning,Dec25CorridorReferenceRings,Dec25CorridorOpenArmPrices})
+      modules+=(KiwiLean.R404.{RingRoughChildPrice,RingRoughRowStep,RingRoughRowBudget,RingRoughTripleGrid,RingRoughTriplePatch,RingRoughTripleUniform,RingRoughMissTriple,RingRoughAttachment,RingRoughForkChain,RingRoughForkGrid,RingRoughForkPrice,RingRoughForkTransit,RingRoughForkCrop,RingRoughTubeAnchor,RingRoughDeleteFork,RingRoughInteriorRead,RingRoughInteriorPrice,RingRoughCompactSwitch,RingRoughCompactPrice,RingRoughConditionalPrice,RingRoughConditioningDisk,RingRoughExperiment,RingRoughSupportFloor,RingRoughCompactTransfer,RingRoughCompactSharp,RingRoughPositivePrice,Dec25CorridorArmInnerOrder,Dec25CorridorFaceSlide,Dec25CorridorFaceDistribution,Dec25CorridorRankedFromFaces,Dec25CorridorFixedShapeAnnulus,Dec25CorridorOriginAnnularSource,Dec25CorridorRankedRingFloor,Dec25CorridorRankedConditioning,Dec25CorridorReferenceRings,Dec25CorridorOpenArmPrices,RingRoughBuffered,RingRoughPositiveSharp,RingRoughPhysicalPanel,RingRoughChartPanel,RingRoughFixedSharp,RingRoughSlope})
       ;;
     R007)
-      modules+=(KiwiLean.R007.{ExitStencilCensus,ActualExitStencilEnergy,ExitStencilWhiteLimit,OrdinaryExitObservation,OrdinaryExitWhiteLimit,OrdinaryExitMeshTransfer,OrdinaryExitPairTransfer,OrdinaryLocalWhiteMoment,OrdinaryWhitePrefix,OrdinaryExitDeletion,OrdinaryFullExitApproximation,OrdinaryExitCurve,OrdinaryExitModulus,OrdinaryExitPairModulus,OrdinaryMacroUniformReserve,OrdinaryPinnedMeshPrice,OrdinaryJointSignTransfer,OrdinaryExitGrid,OrdinaryExitMinimum,OrdinaryMacroUniformCoupling,OrdinaryPermanentAllBudgets,OrdinaryTrueNonfreeWing,OrdinaryMacroMinStrip,OrdinaryMacroCouplingRate,OrdinaryMacroFiniteReadout,OrdinaryMacroRelativeRate,OrdinaryMacroReplacement,OrdinaryPermanentExitStrip,OrdinaryPermanentExitMinimum,OrdinaryRightLawTransfer,OrdinaryTrueExitApproximation,OrdinaryIntegerExitApproximation,OrdinaryFixedExitMark,OrdinaryIntegerExitCap})
+      modules+=(KiwiLean.R007.{ExitStencilCensus,ActualExitStencilEnergy,ExitStencilWhiteLimit,OrdinaryExitObservation,OrdinaryExitWhiteLimit,OrdinaryExitMeshTransfer,OrdinaryExitPairTransfer,OrdinaryLocalWhiteMoment,OrdinaryWhitePrefix,OrdinaryExitDeletion,OrdinaryFullExitApproximation,OrdinaryExitCurve,OrdinaryExitModulus,OrdinaryExitPairModulus,OrdinaryMacroUniformReserve,OrdinaryPinnedMeshPrice,OrdinaryJointSignTransfer,OrdinaryExitGrid,OrdinaryExitMinimum,OrdinaryMacroUniformCoupling,OrdinaryPermanentAllBudgets,OrdinaryTrueNonfreeWing,OrdinaryMacroMinStrip,OrdinaryMacroCouplingRate,OrdinaryMacroFiniteReadout,OrdinaryMacroRelativeRate,OrdinaryMacroReplacement,OrdinaryPermanentExitStrip,OrdinaryPermanentExitMinimum,OrdinaryRightLawTransfer,OrdinaryTrueExitApproximation,OrdinaryIntegerExitApproximation,OrdinaryFixedExitMark,OrdinaryIntegerExitCap,OrdinaryEntrancePacketTail,OrdinaryTrueEntranceTailPrice,OrdinaryEntranceProjection,OrdinaryEntranceRounding,GenuineFiniteEntrance,IndependentMacroReadout,OrdinaryEntranceCapWeight,OrdinaryFreshSingleton,OrdinaryMacroCommonDirection,OrdinaryMacroPermanentCoupling,OrdinaryTrueFreshWing,OrdinaryTruePacketRead,OrdinaryMaskedCharge,OrdinaryEntranceBlockRead,OrdinaryEntranceCapRead,OrdinaryEntranceFresh,OrdinaryEntranceMinimum})
       ;;
     R033)
-      modules+=(KiwiLean.R033.{SequenceRefresh,GoodSuffixMinorant,SuffixUniqueness,SuffixPriceUnique,CommonPrefixBox,ReversePrefixPrice,ReverseEnvelope,ReverseContinuumBox,ReverseCuts,ReverseShave,ReverseTests,ReverseFiniteTest,ReverseLikely})
+      modules+=(KiwiLean.R033.{SequenceRefresh,GoodSuffixMinorant,SuffixUniqueness,SuffixPriceUnique,CommonPrefixBox,ReversePrefixPrice,ReverseEnvelope,ReverseContinuumBox,ReverseCuts,ReverseShave,ReverseTests,ReverseFiniteTest,ReverseLikely,ReverseConditional,PhysicalReverseTest,SignedRadialPrice,SignedReverseTests})
       ;;
     S0047)
-      split+=(KiwiLean.S0047.{EnlargedTwelveResidualGeometry,EnlargedTwelveResidualProfiles,EnlargedTwelveResidualTiles,EnlargedTwelveResidualRows,EnlargedTwelveResidualCuts,EnlargedTwelveResidualTwisted,EnlargedTwelveResidualDirect,EnlargedTwelveResidualTransfer,EnlargedTwelveResidualPacking,EnlargedTwelveResidualInterfaces,EnlargedTwelveResidualOptimal,EnlargedTwelveClosedCorner,EnlargedTwelveRowData,EnlargedTwelveRowEnvelope,EnlargedTwelveThinPrefix,EnlargedTwelveHighClassifier,EnlargedTwelveFreeColumns})
+      split+=(KiwiLean.S0047.{EnlargedTwelveResidualGeometry,EnlargedTwelveResidualProfiles,EnlargedTwelveResidualTiles,EnlargedTwelveResidualRows,EnlargedTwelveResidualCuts,EnlargedTwelveResidualTwisted,EnlargedTwelveResidualDirect,EnlargedTwelveResidualTransfer,EnlargedTwelveResidualPacking,EnlargedTwelveResidualInterfaces,EnlargedTwelveResidualOptimal,EnlargedTwelveClosedCorner,EnlargedTwelveRowData,EnlargedTwelveRowEnvelope,EnlargedTwelveThinPrefix,EnlargedTwelveHighClassifier,EnlargedTwelveFreeColumns,EnlargedTwelveHighPacking,EnlargedTwelveBandOrder,EnlargedTwelveHighBands,EnlargedTwelveHighTiles,EnlargedTwelveHighOptimal,EnlargedTwelveHighPlacements})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
@@ -28,7 +28,11 @@ if ((${#split[@]})); then
     SAXL_SRC=$stage/src
     python3 optional/s0047-split-square/reconstruct-saxl.py --output "$SAXL_SRC"
   fi
-  python3 replays/dec25-split-deps.py "$SAXL_SRC" "${split[@]}" > "$stage/order"
+  if [[ -z "${TAUCETI_SRC:-}" ]]; then
+    TAUCETI_SRC=$stage/tau
+    python3 optional/s0047-finite-work/reconstruct-tauceti.py "$TAUCETI_SRC" --include-lr
+  fi
+  python3 replays/dec25-split-deps.py --tauceti "$TAUCETI_SRC" "$SAXL_SRC" "${split[@]}" > "$stage/order"
   lake env bash -euc '
     stage=$1
     export LEAN_PATH="$stage/out:$LEAN_PATH"
@@ -38,14 +42,15 @@ if ((${#split[@]})); then
       mkdir -p "$(dirname "$out")"
       root=.
       if [[ $mod == OAI.* ]]; then root=$2; fi
+      if [[ $mod == TauCeti.* ]]; then root=$3; fi
       lean -j1 --error=hasSorry -R "$root" -o "$out" "$root/$path"
     done < "$stage/order"
-    shift 2
+    shift 3
     for mod in "$@"; do
       lean -j1 -DwarningAsError=true --error=hasSorry "${mod//./\/}.lean"
     done
     leanchecker --verbose "$@"
-  ' replay "$stage" "$SAXL_SRC" "${split[@]}"
+  ' replay "$stage" "$SAXL_SRC" "$TAUCETI_SRC" "${split[@]}"
 fi
 if ((!${#modules[@]})); then exit 0; fi
 lake build "${modules[@]}"

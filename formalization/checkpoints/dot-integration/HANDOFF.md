@@ -14,7 +14,7 @@ The first two flags record equality with the old tip and ancestry of `e720ab048`
 
 ## New intermediate theorems
 
-Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` from the repository root. Each argument can also be run separately. S0047 uses pinned external Saxl modules checked against the partial closure manifest. Set `SAXL_SRC` to an existing reconstructed source directory to replay offline.
+Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` from the repository root. Each argument can also be run separately. S0047 checks the reconstructed Saxl and TauCeti sources against their pinned hashes. For offline replay set `SAXL_SRC` and `TAUCETI_SRC` to their source directories. The TauCeti reconstruction needs `--include-lr`.
 
 * **#7**. [Local attachment](../../KiwiLean/R404/RingRoughAttachment.lean) controls both colours simultaneously over incoming paths and boundary marks.
 * **#12**. [Paired exit transfer](../../KiwiLean/R007/OrdinaryExitPairTransfer.lean) handles two observations on moving meshes.
@@ -34,6 +34,13 @@ Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` fr
 * **#12**. [One fixed exit mark](../../KiwiLean/R007/OrdinaryIntegerExitCap.lean) approximates all late integer comparisons, with an arbitrary dependent entrance test.
 * **#23**. [Finite tests](../../KiwiLean/R033/ReverseTests.lean) exhaust the half-line. The [weak-limit estimate](../../KiwiLean/R033/ReverseLikely.lean) controls bad tails given finite-window costs.
 * **#33**. The [index-12 classifier](../../KiwiLean/S0047/EnlargedTwelveHighClassifier.lean) bypasses the exceptional-pair table. [Thin columns](../../KiwiLean/S0047/EnlargedTwelveFreeColumns.lean) supplies the direct Hall cuts.
+
+## Fourth proof checkpoint
+
+* **#7**. The [fixed-panel reduction](../../KiwiLean/R404/RingRoughFixedSharp.lean) separates physical replication from the remaining comparison of positive probes.
+* **#12**. [Reading the entrance](../../KiwiLean/R007/OrdinaryEntranceCapRead.lean) and [rounding](../../KiwiLean/R007/OrdinaryEntranceRounding.lean) control a fixed initial interval of the original sampler.
+* **#23**. [SignedReverseTests](../../KiwiLean/R033/SignedReverseTests.lean) bounds the conditional probability of a failed finite test by the sum of the cut-height cost and the radial tightening cost. Both signs share the same conditioning event.
+* **#33**. [High placements](../../KiwiLean/S0047/EnlargedTwelveHighPlacements.lean) and [optimality under support hypotheses](../../KiwiLean/S0047/EnlargedTwelveHighOptimal.lean) remove the index-12 classification assumption. Physical support and the high-nonhook reduction still need to be discharged.
 
 These are intermediate results. All four ranked statements remain open in Lean.
 

@@ -29,7 +29,7 @@ theorem true_entrance_suffix_price {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
       (K j:ℕ)(_kp:0<K)(_kj:K≤2^j){δ:ℝ},0<δ→
       let A:={z:Ω|∀i,J (interior T (t i)) z≤h i}
       let Q:=(((P.restrict A).prod P).prod P).prod (permanentUniforms m)
-      Q.real {z|∃k:ℕ,0<k∧k≤K∧δ<|permanentSuffixRaw J hm mp lim j k z|/M}≤
+      Q.real {z|∃k:ℕ,0<k∧k≤K∧δ < |permanentSuffixRaw J hm mp lim j k z|/M}≤
         P.real A*(C*K/δ)*entranceTailQ^j:=by
   obtain ⟨Cg,fin,S⟩:=physical_family_ends law
   let q:=entranceTailQ
@@ -44,7 +44,7 @@ theorem true_entrance_suffix_price {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   let E:Set (PermanentSample Ω m):={z|∃k:ℕ,0<k ∧ (∀i,k≤packetStart (F i)) ∧ y*k≤|U k z|}
   have H:= (S hm mp lim t h time len times levels (Nat.log 2 m+1-j) F y).1
   change ENNReal.ofReal y*Q E≤(P A*Cg)*ENNReal.ofReal _ at H
-  have H':=H.trans (mul_le_mul_left' (ENNReal.ofReal_le_ofReal (entrance_suffix_price m j mp.le)) _)
+  have H':=H.trans (mul_le_mul_right (ENNReal.ofReal_le_ofReal (entrance_suffix_price m j mp.le)) _)
   have f':(P A*Cg)*ENNReal.ofReal (sqrt 6*M*entranceTailQ^j/(1-entranceTailQ))≠⊤:=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top (measure_ne_top P A) fin) ENNReal.ofReal_ne_top
   have R:=ENNReal.toReal_mono f' H'
@@ -53,18 +53,16 @@ theorem true_entrance_suffix_price {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   rw [ENNReal.toReal_mul,ENNReal.toReal_mul,ENNReal.toReal_mul,ENNReal.toReal_ofReal yp.le,
       ENNReal.toReal_ofReal sn] at R
   change y*Q.real E≤P.real A*Cg.toReal*(sqrt 6*M*entranceTailQ^j/(1-entranceTailQ)) at R
-  have Ssub:{z|∃k:ℕ,0<k∧k≤K∧δ<|U k z|/M}⊆E:=by
+  have Ssub:{z|∃k:ℕ,0<k∧k≤K∧δ < |U k z|/M}⊆E:=by
     rintro z ⟨k,pk,hk,sz⟩
     have hkr:(k:ℝ)≤K:=by exact_mod_cast hk
-    have ky:y*k≤M*δ:=by calc _≤y*K:=mul_le_mul_of_nonneg_left hkr yp.le
-                              _=M*δ:=div_mul_cancel₀ _ kr.ne'
+    have ky:y*k≤M*δ:=(mul_le_mul_of_nonneg_left hkr yp.le).trans_eq (div_mul_cancel₀ _ kr.ne')
     have price:M*δ≤|U k z|:=by simpa only [mul_comm M δ] using ((lt_div_iff₀ mp).mp sz).le
     exact ⟨k,pk,fun i=>hk.trans (kj.trans (suffix_start_dominates m j i)),ky.trans price⟩
   apply (measureReal_mono Ssub (measure_ne_top Q E)).trans
   apply ((le_div_iff₀' yp).mpr R).trans_eq
   dsimp only [y,q]
   field_simp [mp.ne',dp.ne',kr.ne',(sub_pos.mpr gp.2).ne']
-  <;> ring
 
 #print axioms true_entrance_suffix_price
 end KiwiLean.R007.BlockApprox

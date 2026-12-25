@@ -38,7 +38,7 @@ theorem entrance_suffix_price (m J:ℕ){M:ℝ}(mp:0≤M):
   have E(i:Fin s):sqrt (6*M^2/(packetStart (tailAddress m J i):ℝ))=
       (sqrt 6*M*entranceTailQ^J)*entranceTailQ^i.val:=by
     change sqrt (6*M^2/((2^(J+i.val):ℕ):ℝ))=_
-    rw [Nat.cast_pow,Nat.cast_ofNat,true_count_cell_sd mp,pow_add,mul_assoc]
+    rw [Nat.cast_pow,Nat.cast_ofNat,true_count_cell_sd mp,pow_add,←mul_assoc]
   simp_rw [E]
   rw [←Finset.mul_sum,Fin.sum_univ_eq_sum_range (fun i:ℕ=>entranceTailQ^i)]
   have gp:=entranceTailQ_mem
