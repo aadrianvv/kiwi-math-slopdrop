@@ -1,5 +1,4 @@
 import KiwiLean.R007.PhysicalIntegerPrice
-import KiwiLean.R007.WholeSeamBill
 /-! Bind both continuous and integer prices directly to the single *log
 white sheet* driven by the original partition sampler. The swap from x to
 log x preserves all joint observations under the same retained wall.

@@ -23,8 +23,10 @@ theorem retained_joint_physical_log {Ω Ω' ι:Type}[MeasurableSpace Ω][Measura
   intro X Y A A'
   let H:=physical_log_joint_cells_and_survival law ilaw T
   let E:Set ((ℕ⊕ℝ)→ℝ):={x|∀i,x (.inr (t i))≤k i}
-  have me:MeasurableSet E:=by simp only [E,ofPred_forall];exact MeasurableSet.iInter fun i=>
-    measurableSet_le (measurable_pi_apply _) measurable_const
+  have me:MeasurableSet E:=by
+    simp only [E,ofPred_forall]
+    exact MeasurableSet.iInter (fun i=>measurableSet_le
+      (measurable_pi_apply (X:=fun _:ℕ⊕ℝ=>ℝ) (Sum.inr (t i))) measurable_const)
   have Xm:Measurable X:=Measurable.of_eval (fun _=>eval_meas J _)
   have Ym:Measurable Y:=Measurable.of_eval (fun _=>eval_meas I _)
   constructor

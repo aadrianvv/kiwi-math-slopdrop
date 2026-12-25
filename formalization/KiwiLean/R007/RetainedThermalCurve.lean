@@ -17,8 +17,9 @@ theorem unit_physical_cells {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbab
     simp only [u,unitCell_inner_eq,Nat.add_right_inj,Fin.val_inj]
   have I:iIndepFun (fun (i:Fin n) w=>J (u i) w) P:=
     (eval_gaussian law u).iIndepFun_of_covariance_eq_zero (fun i j ne=>by
-       rw [covariance_eq_sub (Lp.memLp _) (Lp.memLp _),eval_mean law,zero_mul,sub_zero,
-         eval_inner,gram,ite_eq_right ne])
+       rw [covariance_eq_sub (Lp.memLp _) (Lp.memLp _),eval_mean law,zero_mul,sub_zero]
+       change (∫w,(J (u i) w)*(J (u j) w) ∂P)=0
+       rw [eval_inner,gram,if_neg ne])
   have laws(i:Fin n):HasLaw (fun w=>J (u i) w) (gaussianReal 0 1) P:=by
     have V:‖u i‖₊^2=1:=by
       apply NNReal.coe_injective
@@ -39,7 +40,7 @@ theorem retained_thermal_packet {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsPr
            (_times:∀i,t i∈Icc 0 T)(_levels:∀i,0≤k i),
       let A:={z|∀i,J (physicalLoad T (t i)) z≤k i}
       ∀{y:ℝ},0<y→(P.restrict A).real {w|y≤E (x w)}≤P.real A*C*
-        Real.sqrt ((2:ℝ)^p*(1+2^p)*((2*(L:ℝ)/M*Real.sqrt (n:ℝ))^p*KiwiLean.R007.Moments.normalMoment p)/y^p):=by
+        Real.sqrt ((2:ℝ)^p*(1+2^p)*((2*(L:ℝ)/M*Real.sqrt (n:ℝ))^p*KiwiLean.R007.BlockFourier.normalMoment p)/y^p):=by
   obtain ⟨C,c0,S⟩:=physical_local_mark_price law
   refine ⟨C,c0,?_⟩
   intro L n lp nl M mp endcut p η x

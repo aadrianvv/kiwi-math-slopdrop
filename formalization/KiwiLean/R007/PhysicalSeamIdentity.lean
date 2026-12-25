@@ -1,6 +1,7 @@
 import KiwiLean.R007.PhysicalCellExcursion
 import KiwiLean.R007.PhysicalLogIsometry
 import KiwiLean.R007.ReferenceDyadicExhaustion
+import KiwiLean.R007.OrdinarySeamScale
 /-! Bind the normalized continuum interpolation error to its single
 genuine white cell exactly in L², including the last cell of [1,m+1].
 This identity may then be evaluated at any countable collection of
@@ -31,7 +32,7 @@ theorem raw_single_cell_identity {k m:ℕ}(kp:0<k)(km:k≤m){u:ℝ}(ui:u∈Icc (
   have sub:physicalCell k⊆Ioc (1:ℝ) ((m:ℝ)+1):=by
     rintro y ⟨l,r⟩
     exact ⟨(show (1:ℝ)≤k by exact_mod_cast kp).trans_lt l,
-      r.trans (add_le_add_right (by exact_mod_cast km : (k:ℝ)≤m) 1)⟩
+      r.trans (by linarith only [show (k:ℝ)≤m by exact_mod_cast km])⟩
   apply Lp.ext
   filter_upwards [Lp.coeFn_sub (rawPhysical m u) (a • rawPhysical m k+b • rawPhysical m ((k:ℝ)+1)),
     Lp.coeFn_add (a • rawPhysical m k) (b • rawPhysical m ((k:ℝ)+1)),
@@ -57,17 +58,7 @@ theorem raw_single_cell_identity {k m:ℕ}(kp:0<k)(km:k≤m){u:ℝ}(ui:u∈Icc (
     simp only [indicator_of_notMem win,indicator_of_notMem no,mul_zero,add_zero,sub_zero]
 
 theorem seam_price_weight {T y η:ℝ}(hy:1≤y)(ne:0≤η)(he:η≤1/2):
-    1≤sqrt y*exp (-η*endDepth T (log y)):=by
-  have yp:=zero_lt_one.trans_le hy
-  have ly:=log_nonneg hy
-  have d:endDepth T (log y)≤log y:=min_le_left ..
-  have H:η*endDepth T (log y)≤log y/2:=
-    (mul_le_mul_of_nonneg_left d ne).trans ((mul_le_mul_of_nonneg_right he ly).trans_eq (by ring))
-  have s:sqrt y=exp (log y/2):=by
-    rw [sqrt_eq_rpow,Real.rpow_def_of_pos yp];congr 1;ring
-  rw [s,←exp_add,←exp_zero]
-  exact exp_le_exp.mpr (by linarith)
+    1≤sqrt y*exp (-η*endDepth T (log y)):=physical_weight_floor T η y ne he hy
 #print axioms raw_single_cell_identity
 #print axioms seam_price_weight
 end KiwiLean.R007.Gaussian
-

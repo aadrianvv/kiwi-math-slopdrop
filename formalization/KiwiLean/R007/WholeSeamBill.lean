@@ -71,7 +71,7 @@ theorem physical_queried_seam_bill {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   have cost(k:ℕ)(hk:k∈Finset.Icc 1 m):(P.restrict A).real (E k)≤G*(1/(k:ℝ)^p):=by
     obtain ⟨K,km⟩:=Finset.mem_Icc.mp hk
     have kr:0<(k:ℝ):=by exact_mod_cast K
-    have tend:log ((k:ℝ)+1)≤T:=log_le_log (by positivity) (add_le_add_right (by exact_mod_cast km : (k:ℝ)≤m) _)
+    have tend:log ((k:ℝ)+1)≤T:=log_le_log (by positivity) (by linarith only [show (k:ℝ)≤m by exact_mod_cast km])
     have H:=BT k K t h time tend times levels b (2*p) bp b1 bs bpw (c*(w*k)) (by positivity)
     have R:c*(w*k)/(1-b)=w*k/sqrt 2:=by dsimp only [c];field_simp [(sub_pos.mpr b1).ne']
     change (P.restrict A).real {z|∃y∈Icc (0:ℝ) 1,c*(w*k)/(1-b)<abs (B k K y z)}≤

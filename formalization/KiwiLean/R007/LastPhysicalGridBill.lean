@@ -8,7 +8,7 @@ noncomputable section
 namespace KiwiLean.R007.BlockApprox
 open Finset MeasureTheory Real Set Filter
 
-theorem packet_cut_with_last {m k:ℕ}(hm:0<m)(kp:0<k)(km:k≤m+1)(r wall:ℝ)
+theorem packet_cut_with_last {m k:ℕ}(hm:0<m)(kp:0<k)(_km:k≤m+1)(r wall:ℝ)
     (ar:1/Real.sqrt 2<r)(r1:r≤1)(wp:0≤wall)(f:PacketIndex m→ℝ)
     (good:∀b,abs (f b)≤min 1 ((k:ℝ)/packetStart b)*physicalCap (Nat.log 2 m) b.val wall r):
     abs (∑b:PacketIndex m,f b)/Real.sqrt k ≤Real.sqrt 2*wall*
@@ -55,4 +55,3 @@ theorem gaussian_whole_packet_bill {Ω:Type*}[MeasurableSpace Ω](ν:Measure Ω)
     (physical_packet_scale_escape ν B g0 gr wp pp z0 c0 s0 cost)
 #print axioms gaussian_whole_packet_bill
 end KiwiLean.R007.BlockApprox
-

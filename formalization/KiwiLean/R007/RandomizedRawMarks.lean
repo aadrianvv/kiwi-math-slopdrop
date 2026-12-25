@@ -47,7 +47,7 @@ theorem actual_randomized_endpoint_limits {Ω X:Type}[MeasurableSpace Ω][Measur
     have w0:0≤Z n:=ENNReal.toReal_nonneg
     have w1:P.real (Prod.mk x ⁻¹' E n)≤Z n:=measureReal_mono (fun _ h=>h.2.2) (measure_ne_top P _)
     change ‖P.real (Prod.mk x ⁻¹' E n)/Z n‖≤_
-    rw [Real.norm_eq_abs,abs_of_nonneg (div_nonneg ENNReal.toReal_nonneg w0)]
+    rw [Real.norm_eq_abs,abs_of_nonneg (div_nonneg (show 0≤P.real (Prod.mk x ⁻¹' E n) from measureReal_nonneg) w0)]
     by_cases zero:Z n=0
     · simp [zero]
     · exact (div_le_one (lt_of_le_of_ne w0 (Ne.symm zero))).mpr w1

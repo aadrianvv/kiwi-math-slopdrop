@@ -15,7 +15,7 @@ open scoped ENNReal Topology
 def unitClip (x:ℝ):ℝ:=max 0 (min 1 x)
 def heatClip (h:ℝ):ℝ:=max 0 (min 2 (cellSD h))
 def exitAmplitude (reserve:Bool)(z:ℝ):ℝ:=if reserve then unitClip z else keepGain (unitClip z)
-def exitKernel (reserve:Bool)(λ₀ x z:ℝ):ℝ:=unitClip (x/z)*heatClip (λ₀*z)*exitAmplitude reserve z
+def exitKernel (reserve:Bool)(theta x z:ℝ):ℝ:=unitClip (x/z)*heatClip (theta*z)*exitAmplitude reserve z
 def exitMesh (N:ℕ)(v:ℝ):ℝ:=(⌊v*(N:ℝ)⌋₊:ℝ)/N
 
 theorem compact_exit_exact_letter {h z x:ℝ}(hp:0<h)(h1:h≤1)(zp:0<z)(z1:z≤1)(x0:0≤x)
@@ -36,8 +36,13 @@ theorem exitKernel_bound (reserve:Bool)(a x z:ℝ):0≤exitKernel reserve a x z 
     cases reserve with
     | false=>exact ⟨(keep_gain_facts (clip z).1 (clip z).2).2.1,(keep_gain_facts (clip z).1 (clip z).2).2.2.1⟩
     | true=>exact clip z
+  change 0≤unitClip (x/z)*heatClip (a*z)*exitAmplitude reserve z ∧
+    unitClip (x/z)*heatClip (a*z)*exitAmplitude reserve z≤2
+  have B:unitClip (x/z)*heatClip (a*z)≤1*2:=
+    mul_le_mul (clip _).2 (heat _).2 (heat _).1 zero_le_one
+  have C:=mul_le_mul_of_nonneg_left amp.2 (mul_nonneg (clip (x/z)).1 (heat (a*z)).1)
   exact ⟨mul_nonneg (mul_nonneg (clip _).1 (heat _).1) amp.1,
-    (mul_le_mul (mul_le_mul (clip _).2 (heat _).2 (heat _).1 (by norm_num)) amp.2 amp.1 (by norm_num)).trans_eq (by norm_num)⟩
+       (by simpa only [mul_one,one_mul] using C.trans (by simpa only [mul_one,one_mul] using B))⟩
 
 theorem moving_exitKernel {a x z:ℝ}(ap:0<a)(zp:0<z)(reserve:Bool){α β γ:ℕ→ℝ}
     (la:Tendsto α atTop (𝓝 a))(lx:Tendsto β atTop (𝓝 x))(lz:Tendsto γ atTop (𝓝 z)):
@@ -45,11 +50,16 @@ theorem moving_exitKernel {a x z:ℝ}(ap:0<a)(zp:0<z)(reserve:Bool){α β γ:ℕ
   have heat:ContinuousAt cellSD (a*z):=by
     unfold cellSD
     apply ContinuousAt.mul
-    · exact continuousAt_id.div (continuousAt_const.sub (continuous_exp.continuousAt.comp _ continuous_neg.continuousAt))
+    · exact continuousAt_id.div (continuousAt_const.sub (show ContinuousAt (fun h : ℝ => Real.exp (-h)) (a*z) by fun_prop))
         (sub_ne_zero.mpr (ne_of_gt (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (mul_pos ap zp)))))
     · fun_prop
   have hc:Continuous unitClip:=by unfold unitClip;fun_prop
-  have amp:Continuous (exitAmplitude reserve):=by cases reserve <;> unfold exitAmplitude keepGain <;> simp only [Bool.false_eq_true,↓reduceIte] <;> fun_prop [hc]
+  have amp:Continuous (exitAmplitude reserve):=by
+    cases reserve with
+    | false =>
+      change Continuous (fun z : ℝ => Real.sqrt (1 - (unitClip z)^2))
+      exact Real.continuous_sqrt.comp (continuous_const.sub (hc.pow 2))
+    | true => exact hc
   exact ((hc.continuousAt.tendsto.comp (lx.div lz zp.ne')).mul
     (tendsto_const_nhds.max (tendsto_const_nhds.min (heat.tendsto.comp (la.mul lz))))).mul
     (amp.continuousAt.tendsto.comp lz)
@@ -76,8 +86,9 @@ theorem true_exit_energy_limit {a x ε:ℝ}(ap:0<a)(ep:0<ε)(reserve:Bool)
        change ‖(_-_)^2‖≤(4:ℝ)
        rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
        rw [←sq_abs]
-       exact (sq_le_sq₀ (abs_nonneg _) (by norm_num : (0:ℝ)≤2)).mpr
-         (abs_le.mpr ⟨by linarith only [h.1,k.2],by linarith only [h.2,k.1]⟩))) hlim
+       have E:= (sq_le_sq₀ (abs_nonneg _) (by norm_num : (0:ℝ)≤2)).mpr
+         (abs_le.mpr ⟨by linarith only [h.1,k.2],by linarith only [h.2,k.1]⟩ : |exitKernel reserve (α n) (β n) (exitMesh (N n) v)-exitKernel reserve a x v|≤2)
+       norm_num at E;exact E)) hlim
   simpa only [integral_zero] using H
 #print axioms true_exit_energy_limit
 end KiwiLean.R007.Gaussian

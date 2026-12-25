@@ -52,7 +52,7 @@ theorem original_integer_joint_bill {Ω:Type*}[MeasurableSpace Ω](Q:Measure Ω)
     Q.real (integerCouplingBad m (-log r) (physicalBillAmplitude r w) (fun k z=>v k z/2) U)≤
     Q.real {z|∃k:ℕ,0<k ∧ k≤m+1 ∧ 2*gridCutAllowance m r w k<abs (v k z-sqrt 2*g k z)/sqrt k}+
     Q.real {z|∃k:ℕ,0<k ∧ k≤m+1 ∧ 2*gridCutAllowance m r w k<abs (g k z-sqrt (2*(k:ℝ))*U (k:ℝ) z)/sqrt k}:=by
-  apply (measureReal_mono (t:=_∪_) ?_ (measure_ne_top Q _)).trans (measureReal_union_le ..)
+  apply (measureReal_mono (s₂:=_∪_) ?_ (measure_ne_top Q _)).trans (measureReal_union_le ..)
   rintro z ⟨k,kp,km,fail⟩
   by_cases a:2*gridCutAllowance m r w k<abs (v k z-sqrt 2*g k z)/sqrt k
   · exact Or.inl ⟨k,kp,km,a⟩

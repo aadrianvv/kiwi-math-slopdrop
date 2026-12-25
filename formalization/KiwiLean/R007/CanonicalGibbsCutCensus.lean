@@ -49,10 +49,10 @@ theorem canonical_gibbs_cut_census {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   have P₂(b:PacketIndex m)(e:Bool)(y:ℝ)(yp:0<y):Q.real {z|y≤B e b z}≤P.real A*C*
       Real.sqrt (slabC (2*p)*((2*(packetCount b:ℝ))^((1/2:ℝ)-1/192))^(2*p)/y^(2*p)):=
     (prices t k T₁ Tbig times levels b e).2 (2*p) (by omega) (by exact even_two_mul p) y yp
-  have s0:0≤slabC (2*p):=by unfold slabC;positivity [slabB_nonneg]
+  have s0:0≤slabC (2*p):=by unfold slabC;positivity [slabB_nonneg (2*p)]
   have L:=two_wing_cut_census Q hm B f r wall (P.real A) C (slabC (2*p)) p (by omega)
     br ar r1 wp measureReal_nonneg c0 s0 (fun e b=>P₁ b e) (fun e b=>P₂ b e)
-  apply (measureReal_mono (t:= {z|∃d:ℕ,0<d ∧ d≤m ∧ F d<abs ((∑b:PacketIndex m,f false b d z)-
+  apply (measureReal_mono (s₂:= {z|∃d:ℕ,0<d ∧ d≤m ∧ F d<abs ((∑b:PacketIndex m,f false b d z)-
          (∑b:PacketIndex m,f true b d z))/Real.sqrt d}) ?_ (measure_ne_top Q _)).trans L
   rintro z ⟨d,dp,dm,bad⟩
   refine ⟨d,dp,dm,?_⟩

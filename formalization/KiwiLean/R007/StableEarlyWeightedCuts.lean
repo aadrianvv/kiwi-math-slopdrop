@@ -1,5 +1,5 @@
 import KiwiLean.R007.StableEarlyDyadic
-import KiwiLean.R007.ActualWeightedPacket
+import KiwiLean.R007.WeightedPrefix
 /-! All entrance thresholds simultaneously survive a temperature change
 on the same fixed exponential marks; the deterministic price has the
 correct small-cut factor k/L. -/

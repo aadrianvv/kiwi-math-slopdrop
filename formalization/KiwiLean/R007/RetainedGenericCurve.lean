@@ -20,7 +20,7 @@ theorem retained_arbitrary_packet {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[Is
            (_times:∀i,t i∈Icc 0 T)(_levels:∀i,0≤k i),
       let A:={z|∀i,J (physicalLoad T (t i)) z≤k i}
       ∀{y:ℝ},0<y→(P.restrict A).real {w|y≤E (x w)}≤P.real A*C*
-        Real.sqrt ((2:ℝ)^p*(1+2^p)*((ε*Real.sqrt (n:ℝ))^p*KiwiLean.R007.Moments.normalMoment p)/y^p):=by
+        Real.sqrt ((2:ℝ)^p*(1+2^p)*((ε*Real.sqrt (n:ℝ))^p*KiwiLean.R007.BlockFourier.normalMoment p)/y^p):=by
   obtain ⟨C,c0,S⟩:=physical_local_mark_price law
   refine ⟨C,c0,?_⟩
   intro L n lp nl p η ε ep D x

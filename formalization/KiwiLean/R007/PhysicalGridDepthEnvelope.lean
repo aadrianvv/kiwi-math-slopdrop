@@ -11,7 +11,7 @@ open Real KiwiLean.R007.Gaussian
 theorem physical_floor_exponential {r d:ℝ}{j:ℕ}(rp:0<r)(r1:r≤1)(F:⌊d⌋₊≤j):
     r^j≤(1/r)*exp (log r*d):=by
   have log0:log r≤0:=log_nonpos rp.le r1
-  have less:d<(j:ℝ)+1:=(Nat.lt_floor_add_one d).trans_le (add_le_add_right (by exact_mod_cast F) 1)
+  have less:d<(j:ℝ)+1:=(Nat.lt_floor_add_one d).trans_le (by linarith only [show (⌊d⌋₊:ℝ)≤j by exact_mod_cast F])
   have ex:log r*(j:ℝ)≤log r*d-log r:=by
     linarith only [mul_le_mul_of_nonpos_left less.le log0]
   have P:r^j=exp (log r*(j:ℝ)):=by rw [mul_comm,Real.exp_nat_mul,Real.exp_log rp]

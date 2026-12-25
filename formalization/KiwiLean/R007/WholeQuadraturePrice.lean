@@ -38,7 +38,7 @@ theorem whole_thermal_quadrature_price {Ω:Type}[MeasurableSpace Ω]{P:Measure �
      |I (quLoad (packetStart b+i.val) (by have k:=(packet_limits hm b).1;omega)) z|
   have H (b:PacketIndex m):=
     let P₀:=packet_limits hm b
-    S t h P₀.1 P₀.2.1 P₀.2.2.1 T₁ (log_le_log (by positivity)
+    S t h P₀.1 P₀.2.1 P₀.2.2.1 T₁ (log_le_log (add_pos_of_pos_of_nonneg (by exact_mod_cast P₀.1) (Nat.cast_nonneg _))
       (by exact_mod_cast P₀.2.2.2 : (packetStart b:ℝ)+packetCount b≤(m:ℝ)+1)) times levels
   have path(b:PacketIndex m):∀ᵐz ∂P.restrict A,∀k,abs (cellQuadError I hm b k z)≤
     min 1 ((k:ℝ)/packetStart b)*E b z:=(H b).1
@@ -52,4 +52,3 @@ theorem whole_thermal_quadrature_price {Ω:Type}[MeasurableSpace Ω]{P:Measure �
      measureReal_nonneg c0 vn path bill).trans_eq (by ring)
 #print axioms whole_thermal_quadrature_price
 end KiwiLean.R007.Gaussian
-

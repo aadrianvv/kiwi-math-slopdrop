@@ -16,7 +16,7 @@ theorem raw_nonnegative_tail {Ω:Type*}[MeasurableSpace Ω](P:Measure Ω)[IsFini
   let G:={z:Ω|y^p≤(F z)^p}
   have M:=mul_meas_ge_le_integral_of_nonneg (μ:=P) (f:=fun z=>F z^p)
     (ae_of_all _ (fun z=>pow_nonneg (f0 z) p)) fi (y^p)
-  apply (measureReal_mono (t:=G) (fun z h=>pow_le_pow_left₀ yp.le h p) (measure_ne_top P G)).trans
+  apply (measureReal_mono (s₂:=G) (fun z h=>pow_le_pow_left₀ yp.le h p) (measure_ne_top P G)).trans
   apply (le_div_iff₀ (pow_pos yp _)).mpr
   rw [mul_comm];exact M.trans bound
 
