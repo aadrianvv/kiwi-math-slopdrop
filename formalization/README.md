@@ -914,3 +914,7 @@ The [nineteen-module R229 development](R229-SCOPE.md) proves the complete ranked
 ## Wave 1.1: large-width local Ehrhart polynomials (✅ full ranked closure)
 
 [`wave1_1_ranked_closure`](WAVE1-1-SCOPE.md) packages the complete Nill large-width statement for arbitrary full-dimensional lattice polytopes. It proves the explicit coefficientwise inverse-width error relative to the Eulerian vector, positive displayed coefficients, one simple zero at zero and all remaining roots distinct and negative, and the scaled-simplex lower bound showing that the inverse-width exponent is sharp. The formal ambient basis of `d+1` vectors covers every manuscript positive dimension, and the two volume normalizations are related by the stated factorial scaling. Run `./replays/check-wave1-1-cold.sh` for the strict 141-module cold replay and 213 allowed-axiom reports.
+
+## P2a: Speyer’s quadratic coefficient (✅ full ranked closure)
+
+[`speyer_p2a_quadratic`](P2A-SCOPE.md) proves both ranked obligations for the actual normalized Fink–Speyer basis-cone `actualG`: the degree-two coefficient is nonnegative for every finite matroid, and it is monotone for every connected minor of a connected matroid when the minor has at least two elements. Chart independence, the actual diagonal formula, mixed positivity, series/parallel and component reductions, and the connected-minor chain are all local proofs; no external positivity or structural interface remains as a premise. Run `./replays/check-speyer-p2a-cold.sh` for the strict 191-module cold replay and 285 allowed-axiom reports.

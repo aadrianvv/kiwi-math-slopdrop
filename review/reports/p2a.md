@@ -96,3 +96,9 @@ No open gaps. Requests:
 3. **catalog.tsv P2 credit column** — "Fink–Shaw–Speyer (2024)" is an arXiv preprint (v2, March 2026), not a publication; suggest "Fink–Shaw–Speyer (arXiv:2411.19521v2, 2026)".
 4. **`checks/REPLAY.md`** is new and currently documents only this script; other reviewers of P2 should append their sections (possible merge conflict).
 5. **Dependencies for other entries** (an error here would propagate): identity (1) of `quadratic.md` (all degrees) is used by `proofs/low-rank.md` (cubic correction, $`i=3`$), `proofs/terminal-corank.md` and `structured-short-circuit/mixed-terminals.md`; the one-minor-disconnected equality (§2, part 4) by `structured-short-circuit/forest.md`, `laminar-closures.md`, `nullity-two-core.md`; the theorem itself by `proofs/low-rank.md` ($`d\le4`$). `inputs/marked-localization.md` is used only through `quadratic.md`. My numerical check confirmed identity (1) in all degrees, which is what `low-rank.md` needs at $`i=3`$.
+
+## Addendum (25 December 2026): strict unconditional Lean replay
+
+A fresh scope audit confirmed that `KiwiLean.Speyer.Structure.speyer_p2a_quadratic` itself contains both ranked obligations for every finite ground type: arbitrary-matroid quadratic nonnegativity and monotonicity for every connected minor of a connected matroid when the minor has at least two elements. The actual normalized basis-cone `actualG`, its chart independence and diagonal law, the rebuilt positivity pair, component reduction, and connected-minor chain are all supplied locally; no published-interface or positivity premise remains in the final theorem.
+
+The strict source-hashed 191-module cold replay passed with warnings as errors and `--error=hasSorry`. All 285 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`, and the whole-closure scan found no `sorry`, `admit`, `native_decide`, or custom axioms. See `formalization/P2A-SCOPE.md` and `formalization/replays/check-speyer-p2a-cold.sh`.

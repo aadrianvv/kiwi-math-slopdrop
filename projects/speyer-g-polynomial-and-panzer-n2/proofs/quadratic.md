@@ -1,6 +1,8 @@
 # Quadratic nonnegativity in arbitrary rank
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2a.md) · [Lean theorem and replay](../LEAN-P2A-REPLAY.md)
+>
+> **Lean ranked closure (2026-12-25):** `KiwiLean.Speyer.Structure.speyer_p2a_quadratic` proves both ranked obligations for every finite matroid: quadratic nonnegativity and connected-minor monotonicity. The [strict 191-module cold replay](../../../formalization/P2A-SCOPE.md) passed with 285 reports using only `propext`, `Classical.choice`, and `Quot.sound`; no external positivity or structural interface remains as a premise.
 
 **Theorem.** For every matroid $`M`$, $`[t^2]g_M(t)\ge 0`$. For any connected minor $`N`$ of a connected matroid $`M`$, each with at least two elements, $`[t^2]g_M(t)\ge [t^2]g_N(t)`$.
 

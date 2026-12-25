@@ -28,9 +28,7 @@ positivity of every coefficient.
 From the repository root, with the pinned Lean and mathlib environment:
 
 ```sh
-bash formalization/replays/check-speyer-p2a.sh
+bash formalization/replays/check-speyer-p2a-cold.sh
 ```
 
-The theorem is `KiwiLean.Speyer.Structure.speyer_p2a_quadratic`. Its printed
-axioms are `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`,
-custom axiom or external finite computation is used.
+The theorem is `KiwiLean.Speyer.Structure.speyer_p2a_quadratic`. The strict replay checks all 191 source hashes and rebuilds the complete local import closure from an empty local olean directory with warnings as errors and `--error=hasSorry`. All 285 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. The scan rejects `sorry`, `admit`, `native_decide`, and custom axioms throughout the closure. See the [full ranked scope](../../formalization/P2A-SCOPE.md).
