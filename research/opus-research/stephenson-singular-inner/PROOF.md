@@ -361,3 +361,33 @@ below have not been carried out in the text above.
    only through the book and Mortini–Nicolau); "Two counterexamples involving inner functions" (1979) returned a
    403; "Singularities of inner functions" (1986) and "Composition of inner functions" (1994) were not opened;
    MathSciNet was not consulted. Someone with library access should read the 1978 paper before any claim.
+
+## Remarks added after the second review
+
+A second independent AI referee, working without the first report, found **the theorem correct and no gap**
+([report](../stephenson-review2/REPORT.md)): the Step Lemma, Lemma 4.1, the covering step (Lemmas 2.2, 5.1), the
+limit (§6, which needs μ₀ ≠ 0: a trivial repair) and the isolated-atom remark (δ = 1 works). It opened the first
+report only after writing its verdict; the two agree on every part. Two AI referees agreeing is weaker evidence
+than one human specialist. Not human peer review; no formal verification.
+
+1. **A priori analysis.** supp μ = supp ν is forced, so atoms must accumulate at every atom. A five-line argument
+   (Frostman shift of an atomless S, lifted by the covering map off its zeros) shows that no δ works uniformly in
+   μ; it does not settle a fixed μ, which is the real difficulty.
+2. **Step Lemma, rederived completely by another route.** Both sides are inner, so the maximum principle reduces
+   everything to the boundary phase of their quotient; no estimate near the zeros or the new atoms is needed.
+   Rounding defects are carried from cell to cell and telescope. Matching mass and first moment leaves a total
+   phase error O((B₁+L)η), linear in η, uniform in R and in the boundary point, plus C·(9/16)^k from the gate. The
+   order θ → k → η → R is consistent. The free phase ψ fixes the constant on (R, ∞); symmetry fixes the other two
+   intervals.
+3. **Covering and limit.** The covering facts are proved in the text, not imported; the non-isolated-puncture case
+   agrees with Stephenson's result as quoted in Mortini–Nicolau §6.1. Weak* convergence alone would not keep μ
+   atomic; the proof tracks individual atoms with summable loss, which suffices.
+4. **Numerics** (the referee's own code, zeros built explicitly, R = 216, θ = 1, outside the text's range
+   θ ≤ 1/16; floating point, sampled, truncated). For k = 2 the residual against the η → 0 prediction is 0.820,
+   0.416, 0.209 at η = 0.02, 0.01, 0.005; for k = 3 it is 2.456, 1.225 at η = 0.005, 0.0025; the η-independent
+   part falls from 0.477 (k = 2) to 0.058 (k = 3). No parameter choice where the proof's own bound is nontrivial
+   is computationally reachable (roughly η ~ 1e-11).
+5. **Cosmetic.** The multiplicity bound "≤ 2L" should be 3L; the letter B is used twice.
+6. **Literature.** No answer to 8.19 found (web, arXiv, OpenAlex, Semantic Scholar, zbMATH Open, Crossref,
+   Zenodo; citing works by title only). Not reached: Stephenson's 1978 paper and MathSciNet; his other papers
+   were not opened. Novelty is provisional.

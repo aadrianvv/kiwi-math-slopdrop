@@ -1,0 +1,36 @@
+R=216.0 Y=36.0 theta=1.0 k=2 eta=0.02 cells=482049 B1=276 L=556 c0/R^2=0.633
+ 2*max|kappa| on gate edge (size of the k-part): 0.518
+ sup|arg T| gate+middle arm 1.0917 (at s/Y=1.92); upper arm 0.0080; psi=-0.015
+ -log B_-(1) <= 2812  (before cancellation); 2c0/(1+R^2)=1.2656
+ |sigma_J| (both halves) = 1.4714
+ predicted eps_1-part sup 0.4771;  residual after subtracting it: 0.8199 at s/Y=2.18
+R=216.0 Y=36.0 theta=1.0 k=2 eta=0.01 cells=964097 B1=276 L=556 c0/R^2=0.633
+ 2*max|kappa| on gate edge (size of the k-part): 0.518
+ sup|arg T| gate+middle arm 0.7506 (at s/Y=1.92); upper arm 0.0103; psi=-0.015
+ -log B_-(1) <= 5620  (before cancellation); 2c0/(1+R^2)=1.2656
+ |sigma_J| (both halves) = 1.4932
+ predicted eps_1-part sup 0.4772;  residual after subtracting it: 0.4156 at s/Y=2.18
+R=216.0 Y=36.0 theta=1.0 k=2 eta=0.005 cells=1928197 B1=276 L=556 c0/R^2=0.633
+ 2*max|kappa| on gate edge (size of the k-part): 0.518
+ sup|arg T| gate+middle arm 0.5758 (at s/Y=1.92); upper arm 0.0116; psi=-0.015
+ -log B_-(1) <= 1.124e+04  (before cancellation); 2c0/(1+R^2)=1.2656
+ |sigma_J| (both halves) = 1.5058
+ predicted eps_1-part sup 0.4772;  residual after subtracting it: 0.2094 at s/Y=2.18
+R=216.0 Y=36.0 theta=1.0 k=3 eta=0.01 cells=964097 B1=2.2e+03 L=4394 c0/R^2=0.712
+ 2*max|kappa| on gate edge (size of the k-part): 0.225
+ sup|arg T| gate+middle arm 1.7537 (at s/Y=2.18); upper arm 0.0050; psi=-0.242
+ -log B_-(1) <= 4.442e+04  (before cancellation); 2c0/(1+R^2)=1.4238
+ |sigma_J| (both halves) = 0.5679
+ predicted eps_1-part sup 0.0580;  residual after subtracting it: 1.7029 at s/Y=2.18
+R=216.0 Y=36.0 theta=1.0 k=3 eta=0.005 cells=1928197 B1=2.2e+03 L=4394 c0/R^2=0.712
+ 2*max|kappa| on gate edge (size of the k-part): 0.225
+ sup|arg T| gate+middle arm 2.5050 (at s/Y=1.92); upper arm 0.0034; psi=-0.242
+ -log B_-(1) <= 8.88e+04  (before cancellation); 2c0/(1+R^2)=1.4238
+ |sigma_J| (both halves) = 0.5692
+ predicted eps_1-part sup 0.0580;  residual after subtracting it: 2.4563 at s/Y=1.92
+R=216.0 Y=36.0 theta=1.0 k=3 eta=0.0025 cells=3856395 B1=2.19e+03 L=4392 c0/R^2=0.712
+ 2*max|kappa| on gate edge (size of the k-part): 0.225
+ sup|arg T| gate+middle arm 1.2737 (at s/Y=1.92); upper arm 0.0026; psi=-0.243
+ -log B_-(1) <= 1.775e+05  (before cancellation); 2c0/(1+R^2)=1.4238
+ |sigma_J| (both halves) = 0.5699
+ predicted eps_1-part sup 0.0580;  residual after subtracting it: 1.2250 at s/Y=1.92
