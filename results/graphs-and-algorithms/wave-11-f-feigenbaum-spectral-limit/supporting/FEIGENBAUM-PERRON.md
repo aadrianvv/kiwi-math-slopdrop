@@ -138,3 +138,12 @@ are at least $`K^2`$; the errors therefore have uniformly
 bounded sum by comparison to $`\sum_{i\ge0}(K^2+2i)^{-3/2}`$.
 Telescoping and $`n-T=O(1)`$ give $`x^2-4x=4n+O(1)`$.
 Taking the positive square root gives the stated remainder.
+
+## Lean verification note
+
+The ranked Lean closure proves this asymptotic and the explicit conjectured bound
+without using the Python pivot replay as a premise. The finite rational certificate
+is kernel-checked with `decide +kernel`, and the remaining estimates are local Lean
+theorems. See [the scope](../../../../formalization/WAVE11-F-SCOPE.md) and
+[the strict replay](../../../../formalization/replays/check-wave11-f-cold.sh): 24
+modules and 40 allowed-axiom reports.

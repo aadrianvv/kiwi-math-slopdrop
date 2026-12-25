@@ -86,10 +86,25 @@ application is not yet certified.
 
 ## Reproducibility
 
-The theorem on this page uses no computation. The supporting Perron-bound proof relies on [`checks/verify_feigenbaum_bound_2_13.py`](checks/verify_feigenbaum_bound_2_13.py) for the finite range $`2\le n\le13`$ of bound (3.1) (**THEOREM-CRITICAL** for that bound; $`n\ge14`$ and $`n=1`$ are analytic). It runs the Schur pivot recursion in exact rational arithmetic (`fractions.Fraction`) at $`x=n+1`$ and asserts that the interior pivots $`y_0,\dots,y_{n-1}`$ are positive and $`a_n>d_n`$, i.e. that $`(n+1)I-A(F_n)`$ is positive definite. Replay (Python 3, standard library only), from this folder:
+The theorem on this page uses no computation. The original written supporting Perron-bound proof relies on [`checks/verify_feigenbaum_bound_2_13.py`](checks/verify_feigenbaum_bound_2_13.py) for the finite range $`2\le n\le13`$ of bound (3.1) (**THEOREM-CRITICAL for that written proof only**; $`n\ge14`$ and $`n=1`$ are analytic). It runs the Schur pivot recursion in exact rational arithmetic (`fractions.Fraction`) at $`x=n+1`$ and asserts that the interior pivots $`y_0,\dots,y_{n-1}`$ are positive and $`a_n>d_n`$, i.e. that $`(n+1)I-A(F_n)`$ is positive definite. Replay (Python 3, standard library only), from this folder:
 
 ```
 python3 checks/verify_feigenbaum_bound_2_13.py
 ```
 
 Expected output: `All 12 exact rational Feigenbaum Perron bound checks (n = 2..13) passed.` (exit 0, under 0.1 s).
+
+## Lean ranked closure
+
+[`wave11_f_ranked_closure`](../../../formalization/KiwiLean/Wave11FClosure.lean)
+proves the complete ranked statement for the actual adjacency matrices: a continuous
+monotone limiting empirical CDF with uniform error `5*(1/2)^n`, multiplicity at most
+two, the cube-root spectral-radius bound for every `n≥1`, the explicit
+`26004/√n` deviation from `2√n+2` for `n≥34`, and spectral-radius ratio limit two.
+The small rational pivot certificate is proved locally with `decide +kernel`; the
+Python replay above is historical sanity, not a premise of the Lean closure.
+
+From `formalization/`, run `./replays/check-wave11-f-cold.sh`. The strict 24-module
+cold replay passed with source hashes, warnings as errors, `--error=hasSorry`, and
+40 axiom reports using only `propext`, `Classical.choice`, and `Quot.sound`. See
+[the scope and verification record](../../../formalization/WAVE11-F-SCOPE.md).

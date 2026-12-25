@@ -1,14 +1,14 @@
 ---
 id: Wave 11.F
-rank: 65
+rank: 1930
 path: results/graphs-and-algorithms/wave-11-f-feigenbaum-spectral-limit/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
-correctness_basis: targeted read
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Flanagan–Lacasa–Nicosia (J. Phys. A 2020, arXiv:1903.00754) §3.1 shape remark and §3.2 conjectured bound (3.1); F_n = Farey graph F(n) (Zhang–Comellas 2011), no spectral results found under either name
-replay: PASS
-computation_role: THEOREM-CRITICAL
+replay: formalization/replays/check-wave11-f-cold.sh — strict 24-module cold replay, 40 allowed-axiom reports
+computation_role: THEOREM-CRITICAL for the original written proof; SANITY-ONLY for the Lean closure
 status_change: none
 math_repairs: 0
 open_gaps: 0
@@ -109,4 +109,12 @@ No gaps. Requests:
   this report.
 - Affects Audit 2.5: its prior-work search did not use the Farey-graph name; I found no simple-
   spectrum result for Farey graphs either, so its verdict stands.
-- Rank 65 reasonable.
+- The original review's rank 65 was stale; current `integration/ranking.tsv` assigns rank 1930.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave11_f_ranked_closure`, packaging the actual empirical-CDF limit with continuous monotone limit and tails, multiplicity at most two, the all-`n≥1` cube-root bound, the explicit `26004/√n` deviation for `n≥34`, and the ratio limit two. This covers every obligation in the ranked row; the stronger simple-spectrum theorem remains separately credited to Audit 2.5.
+
+The first cold attempt stopped on a missing mathlib olean. Subsequent attempts exposed only wrapper issues: a legacy-module import mismatch and a missing `open KiwiLean.Feigenbaum`. After warm-checking the corrected legacy wrapper, the final strict 24-module cold replay exited zero with 40 reports using only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The original Python finite pivot check was theorem-critical for the written supporting proof. It is not a premise of the Lean closure: `upper_small_rat` is checked locally with `decide +kernel`, and the remaining pivot estimates are Lean theorems. See `formalization/WAVE11-F-SCOPE.md`.
