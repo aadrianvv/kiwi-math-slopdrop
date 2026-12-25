@@ -1,0 +1,15 @@
+# Split-Specht physical three-block replay
+
+Intermediate large-four-row-sum route only. Native checkpoints include a literal Young-diagram prefix split, bounds for subset sums of the actual palette, and the same parity-respecting tail loads for every short and ordinary Hall cut. The exact numerical index checks here cover m=13 and m=15. This checkpoint does not yet compose those cuts with the signed physical Specht map or settle all degrees. Lean 4.35.0, single native verifier; no sorry, new axioms or unchecked evaluation. Each row gives the source SHA-256, native object SHA-256 and cold or incremental target time in seconds.
+
+```tsv
+module	source_sha256	olean_sha256	replay_seconds
+KiwiLean.S0047.EnlargedAdaptivePrefixGeometry	a2c1b18a8be4f478dc61073112438501254c38f910ebfadc3fa9a1285c7c8fe8	44aa50a1ec78cf00658b730f369349a49ed16175be43ff46470aa786280a0e0e	4.043
+KiwiLean.S0047.EnlargedAdaptivePrefixBreak	f0824325678ef79c380c6bbfcc959c20d67fa8376862e58766b56b52a9521a5e	5d3210ce02a79cbd46d516576ac79f1c8b4076f637055ef933c93966330d1d26	6.266
+KiwiLean.S0047.EnlargedAdaptiveNumbers	b69fb0cf3b53aa1d85303bcf7b521e97b4e0520cc79122378c7c7fbe2ce77d90	38074781d83407f289baae62c3d698d977467447c2f4cf64f7a0a5e453bcd0b1	3.771
+KiwiLean.S0047.EnlargedAdaptiveNumbers13	ddd63dfef95b877d75e4e768d2aaba9317ed62dcd57676c3f7f7b2d6dc68e738	7de9a3ac0e6011cd87a562bb5304fdbeb9db1072a725b0384a0484ef9f0a569c	4.642
+KiwiLean.S0047.EnlargedAdaptiveNumbers15	dc44c77affdfde097d98d5bc75298e4b8662cf9539481120990aa85d76bf75e3	267501ad88ab2c897b713931a2b1b324078578b443de5fd098c51f494518895c	7.470
+KiwiLean.S0047.EnlargedAdaptiveNumericRead	8fcfefc1e8e4934cb55b71086bce5f6cb2d52c65c0bd3c1ca08f8255ab5f338e	07eeb6f08f30e8e9b04b855852ac675d00f660bc4383b22e7c75faabea53da9f	4.059
+KiwiLean.S0047.EnlargedAdaptiveShortTail	e8a5b4f41045d6984e3da8076d4f3f72c8ab7e0c1548a49be867be265da90ca7	2bcef467a74f5b38566f056a7f794667d198b77c9ad5afd94905cedad920ca32	4.075
+KiwiLean.S0047.EnlargedAdaptiveOrdinaryCuts	f9593f2c3f980fab6ba68f7aebbb585343b3652f990e5fa23bbfa84f39f46902	a47786e6ced7b4209ad2f0557fee57382e84aab1a6b4d5b61c188ef499a8515b	4.140
+```
