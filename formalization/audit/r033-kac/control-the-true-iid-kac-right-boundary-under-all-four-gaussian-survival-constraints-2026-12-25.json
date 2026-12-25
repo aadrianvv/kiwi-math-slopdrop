@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For the original non-Gaussian finite iid coefficient vector in both physical orderings, the compact-right signed discrepancy is bounded simultaneously at every frequency w including zero. Its conditional mean under four genuine Gaussian tests is at most 2(1+K) C/(log_2 h)^(gamma/2) plus 3 E|a|/sqrt(h+2), with no division by a hypothetical rare-event scale. This preserves atoms and the unpaired middle. Not yet the leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.LowExteriorGram",
+      "source": "cdb1eed92a40dae8d31494cf0091a2ea369977aec19053017eb1351eefbb8098",
+      "object": "34dc65ea1f0d9c1192ba6d979bfb721fd57a3f450de4be148876b44bb60460be",
+      "deps": {
+        "KiwiLean.R033.RightSmoothLoad": "9e5cd8851e8189abc8b94d56b25b8b66c4dd1c0d2e3acfe12c3a8e248e5164a2",
+        "KiwiLean.R033.TruncatedCorrelation": "51a820f311380a80957b544049719e7fad07d360df8ebc15f13c4371fe054392"
+      },
+      "log": "'KiwiLean.R033.low_unit_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.low_kernel_clock' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/LowExteriorGram.lean"
+    },
+    {
+      "module": "KiwiLean.R033.CoupledWholeRight",
+      "source": "fb0258b51e1485331c8f2b92458ca76af04625618b8f3811b5a626c651cf787b",
+      "object": "9606f1065cf4cf66baffb8fa05ad14168566c4df20a56382d424adac6834b713",
+      "deps": {
+        "KiwiLean.R033.PhysicalBudgetPath": "68c1eac03503062c5a00a683c9c2b173f2bd1cf2724521cfa6f959579fd99c83",
+        "KiwiLean.R033.PosteriorBudgetSum": "89c27a93cc11c90802f90dab5b6daff9b50e95908441037faab4d5fc304e9b2b",
+        "KiwiLean.R033.PhysicalEventRegular": "b9e6942ca77962352102d414c5150fb2ad3aba7c3b4f0abe5cf84627035add89",
+        "KiwiLean.R033.ThreeObservationSum": "8da146fc24fd7e0490375d96ee3a00c79306ae00450939d35296cfbe6ec08cbd",
+        "KiwiLean.R033.PhysicalMiddleMean": "4b632d3238aae344ce096ceb24ca5473411fd1332855765a40673579202dc12d"
+      },
+      "log": "'KiwiLean.R033.coupled_whole_right' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/CoupledWholeRight.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WholeRightPosterior",
+      "source": "b8a89f18893ff3db58603e5190dc032071388ff85e8cc0d1b53133b2d9f3bc68",
+      "object": "2b633bdcc4ad6d36612f89a5934195397e37725b8accc88fd6613e2428a4b6b1",
+      "deps": {
+        "KiwiLean.R033.CoupledWholeRight": "9606f1065cf4cf66baffb8fa05ad14168566c4df20a56382d424adac6834b713",
+        "KiwiLean.R033.OrdinaryPhysicalKac": "e7535212f7457f9e093cf54817e9dede8ff4ddf347b9397db9d1cbf98fec8002",
+        "KiwiLean.R033.PhysicalEventRegular": "b9e6942ca77962352102d414c5150fb2ad3aba7c3b4f0abe5cf84627035add89",
+        "KiwiLean.R033.ThreeReplicaPosterior": "67c5d0fe015ae11b0a3a4c640b8a0c94ed604509e93ca1b196a139b9169f06e0",
+        "KiwiLean.R033.PhysicalMiddleMean": "4b632d3238aae344ce096ceb24ca5473411fd1332855765a40673579202dc12d"
+      },
+      "log": "'KiwiLean.R033.whole_right_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WholeRightPosterior.lean"
+    }
+  ]
+}
