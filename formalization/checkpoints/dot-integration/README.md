@@ -1,6 +1,6 @@
-# Top 50 Lean work on work-research
+# Top 50 Lean work on work-lean
 
-The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. S0005, P25a, P25b, P26a, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
+The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. S0005, P25a, P25b, P26a, P26b, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
 
 ## Completed ranked theorems
 
@@ -8,7 +8,9 @@ The branch retains the earlier research drafts, the reviewed catalog at `62732cc
 
 **28 · P25a** — [Monadic NIP and exponential orbit growth](../../P25a-SCOPE.md). [OrbitGap](../../KiwiLean/P25a/OrbitGap.lean) proves both implications and the quantitative lower bound. The milestones below are chronological and record which hypotheses remained at each stage.
 
-**34 · P26a** — [Higher generic rigidity without large missing faces](../../P26a-SCOPE.md). The [final theorem](../../KiwiLean/P26a/Rigidity.lean) closes the characteristic-zero transfer and proves generic rigidity and the edge and g-number bounds. The earlier conditional results below record the order of development. P26b, tied at the same rank, remains separate.
+**34 · P26a** — [Higher generic rigidity without large missing faces](../../P26a-SCOPE.md). The [final theorem](../../KiwiLean/P26a/Rigidity.lean) closes the characteristic-zero transfer and proves generic rigidity and the edge and g-number bounds. The earlier conditional results below record the order of development. P26b is tied at the same rank.
+
+**34 · P26b** — [Natural affine reconstruction](../../R420-SCOPE.md). Dot proved the missing odd sign and both natural-coordinate endpoints. The release on main is `738c7e7c3`.
 
 **41 · R411** — [Karlin’s endpoint conjecture](../../R411-SCOPE.md). The [interval theorem](../../KiwiLean/R411/KarlinInterval.lean) gives the maximum at both endpoints for all derivative orders and every finite nonnegative cap. The kernel checks the integer comparisons and interval covers for the last 4,482 pairs.
 

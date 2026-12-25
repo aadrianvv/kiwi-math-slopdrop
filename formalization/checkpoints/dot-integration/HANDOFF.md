@@ -1,4 +1,12 @@
-# Lean handoff for Dot
+# Top-50 continuation on work-lean
+
+The 25 December integration includes Dot’s `3314bc867` and the natural-coordinate proof published on main at `738c7e7c3`. Both entries tied at #34 are complete. Prioritize #7, #12, #23 and #33. The record below describes their earlier state.
+
+* **#7**. The compatible sources from `06ad100fa` and four further modules from `984f4647b` use the existing disk declarations. The last module is [Dec25CorridorOpenArmPrices](../../KiwiLean/R404/Dec25CorridorOpenArmPrices.lean). Earlier independent receipts concern different imports. The alternative disk and R398 strip file splits on the side branches are compilation aids. Keep a single declaration owner.
+* **#12**. The [Gaussian draft](../../R007-DRAFT-STATUS.md) adds 35 source files from `08a7b1023`. Files already fixed in dot-lean take precedence over earlier draft versions. The extra sources are unverified unless separately replayed. The two actual lower-floor and narrow-classifier files on the earlier root draft were superseded in dot-lean.
+* **#23 and #33**. The Kac and split-square branches through `d2c12c3ee`, `6ee5cc08f` and `3c3b63644` are already represented in dot-lean.
+
+## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
 `work-research` is the latest checked checkpoint. The nine new Lean
