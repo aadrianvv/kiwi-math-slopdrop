@@ -30,7 +30,7 @@ theorem literal_masked_area_bill {n L:ℕ}{M:ℝ}(mp:0<M)(lp:0<L)(keep:Fin n→B
     funext x
     apply sum_congr rfl
     intro i _
-    cases h:keep i <;> simp only [B,amount,a,h,Bool.false_eq_true,ite_false,ite_true,zero_mul,temp]
+    cases h:keep i <;> simp only [a,h,Bool.false_eq_true,ite_false,ite_true,zero_mul,temp]
     field_simp [mp.ne']
   have sq(i:Fin n):a i^2≤M^2:=by
     cases h:keep i <;> simp [a,h,sq_nonneg]
@@ -63,6 +63,7 @@ theorem individual_wing_energy {d:ℕ}(h a:Fin d→ℝ)(hp:∀i,0<h i):
     rw [integral_finsetSum univ (fun i _=>(H i).integrable (by norm_num))]
     apply sum_eq_zero
     intro i _
+    change (∫x,(f i ∘ (fun z:Fin d→ℕ=>z i)) x ∂wing h hp)=0
     rw [(P i).hasLaw.integral_comp (f:=f i) (measurable_of_countable _).aestronglyMeasurable]
     simp only [f,G,integral_const_mul,centeredGeo_zero _ (expSuccess_ne _ _),mul_zero]
   have equal(x:ArrayPair d):amount h a x= -(V x.1-V x.2):=by

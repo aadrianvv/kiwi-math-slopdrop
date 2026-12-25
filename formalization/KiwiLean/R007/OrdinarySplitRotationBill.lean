@@ -52,9 +52,8 @@ theorem retained_two_channel_prices {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[
   let proj:=fun z:X=>z.1.1.1
   have pr:MeasurePreserving proj Q (P.restrict A):=measurePreserving_fst.comp (measurePreserving_fst.comp measurePreserving_fst)
   have mW:Measurable W:=Measurable.of_eval (fun _=>eval_meas J _)
-  have q:=global_packet_event pr (W ⁻¹' thermalCutBad m r w σ) ((measurable_thermalCutBad m r w σ).preimage mW)
+  have q:=pr.measureReal_preimage ((measurable_thermalCutBad m r w σ).preimage mW).nullMeasurableSet
   have q':Q.real {z:X|z.1.1.2∈E}=P.real A*P.real E:=retained_reserve_event P V A E
   exact (add_le_add (q.le.trans O) (q'.le.trans (mul_le_mul_of_nonneg_left B' measureReal_nonneg))).trans_eq (by ring)
 #print axioms retained_two_channel_prices
 end KiwiLean.R007.Gaussian
-

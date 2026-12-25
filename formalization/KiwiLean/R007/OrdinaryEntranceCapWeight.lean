@@ -9,17 +9,17 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.FreshSeed
 open Set ProbabilityTheory MeasureTheory Filter Real Finset KiwiLean.R007.BlockApprox
-open KiwiLean.R007.Switch.Low KiwiLean.R007.BlockFourier
+open KiwiLean.R007.Switch.Low KiwiLean.R007.Switch KiwiLean.R007.BlockFourier
 
 theorem finite_threshold_robust {ι:Type*}(s:Finset ι)(non:s.Nonempty)(f g:ι→ℝ)(δ:ℝ)
     (close:∀i∈s,|f i-g i|≤δ):|s.sup' non f-s.sup' non g|≤δ:=by
   have one:s.sup' non f≤s.sup' non g+δ:=by
-    apply Finset.sup'_le_iff.mpr
+    apply (Finset.sup'_le_iff non f).2
     intro i hi
     have H: g i≤s.sup' non g:=Finset.le_sup' g hi
     linarith only [H,(abs_le.mp (close i hi)).2]
   have two:s.sup' non g≤s.sup' non f+δ:=by
-    apply Finset.sup'_le_iff.mpr
+    apply (Finset.sup'_le_iff non g).2
     intro i hi
     have H: f i≤s.sup' non f:=Finset.le_sup' f hi
     linarith only [H,(abs_le.mp (close i hi)).1]

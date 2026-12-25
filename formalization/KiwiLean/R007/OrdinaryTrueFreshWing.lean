@@ -40,10 +40,11 @@ theorem permanent_singleton_true_wing {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω
   constructor
   · filter_upwards [R.1] with z hz d
     have single:=hz (a 0) (ap 0) cap
+    have d0:(0:ℝ)≤min 1 (d:ℝ):=le_min zero_le_one (Nat.cast_nonneg d)
     dsimp only [err]
-    simp only [Finset.sum_range_one,observedError,Nat.zero_lt_succ,dif_pos,rowWeight,
-      Nat.add_zero,Nat.cast_one,div_one,abs_mul,abs_of_nonneg (le_min zero_le_one (Nat.cast_nonneg d))]
-    exact mul_le_mul_of_nonneg_left single (le_min zero_le_one (Nat.cast_nonneg _))
+    simp only [Finset.sum_range_one,observedError,Nat.zero_lt_succ,dite_eq_left,rowWeight,
+      Nat.add_zero,Nat.cast_one,div_one,abs_mul,abs_of_nonneg d0]
+    exact mul_le_mul_of_nonneg_left single d0
   · exact uniform_singleton_wing_tail Q H p measureReal_nonneg c0 K0 R.2
 
 #print axioms permanent_singleton_true_wing

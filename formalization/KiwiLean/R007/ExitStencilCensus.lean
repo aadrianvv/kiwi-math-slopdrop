@@ -34,7 +34,7 @@ theorem exit_address_cell {N:ℕ}(np:0<N){x:ℝ}(xp:0<x)(i:ℕ):
     · have h:(i:ℝ)+1≤exitAddress N x:=by exact_mod_cast L
       exact False.elim (not_lt_of_ge (d.trans h) a)
     · exact E
-    · have h:(exitAddress N x:ℝ)+1≤i:=by exact_mod_cast H
+    · have h:(exitAddress N x:ℝ)+1 ≤ (i:ℝ) := by exact_mod_cast H
       exact False.elim (not_lt_of_ge (b.trans h) c)
   · rintro rfl;exact ⟨a,b⟩
 
@@ -44,10 +44,10 @@ theorem integer_exit_read_at {N:ℕ}(np:0<N)(ε:ℝ){x:ℝ}(xp:0<x)(w:ℕ→ℝ)
   classical
   unfold integerExitSeed
   by_cases h:exitAddress N x∈exitRetainedIndices N ε
-  · rw [if_pos h,sum_eq_single_of_mem (exitAddress N x) h]
+  · rw [ite_eq_left h,sum_eq_single_of_mem (exitAddress N x) h]
     · rw [exitCellRaw,indicator_of_mem ((exit_address_cell np xp _).mpr rfl),mul_one]
     · intro j _hj ne;rw [exitCellRaw,indicator_of_notMem (fun g=>ne ((exit_address_cell np xp j).mp g)),mul_zero]
-  · rw [if_neg h];apply sum_eq_zero
+  · rw [ite_eq_right h];apply sum_eq_zero
     intro j hj
     rw [exitCellRaw,indicator_of_notMem (fun p=>h (((exit_address_cell np xp _).mp p) ▸ hj)),mul_zero]
 

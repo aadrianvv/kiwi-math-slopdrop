@@ -1,5 +1,5 @@
 import KiwiLean.R007.OrdinaryCutTerminalTight
-import KiwiLean.R007.OrdinaryActualPositiveFloor
+import KiwiLean.R007.OrdinaryTerminalReferenceFloor
 /-! Remove absolutely every white-noise and reference assumption.
 The terminal two-wing contrast of an actual Gibbs partition is tight
 conditionally on passing every original integer cut, uniformly over M. -/
@@ -15,40 +15,14 @@ theorem original_cut_terminal_relative {ε:ℝ}(eps:0<ε):
     ∃X:ℝ,0<X ∧ ∃ N:ℕ,∀ {m:ℕ},N≤m→∀{M:ℝ}(mp:0<M),(m:ℝ)≤M→
     (pairLaw (expTilt M mp) m).real ((event m)∩{v|X<lastWingContrast m M v})≤ε*signPrice mp m:=by
   obtain ⟨Ω,ms,P,pr,J,law⟩:=exists_family Gaussian.Driving
-  let s:=max (1/sqrt 2) packetGain
-  let a:=max s (exp (-(1/4:ℝ)))
-  let r:=(a+1)/2
-  have inv1:(1:ℝ)/sqrt 2<1:=(div_lt_one (sqrt_pos.mpr (by norm_num))).mpr Real.one_lt_sqrt_two
-  have a1:a<1:=max_lt (max_lt inv1 packetGain_mem.2) (exp_lt_one_iff.mpr (by norm_num))
-  have rr:a<r:=by dsimp only [r];linarith
-  have r1:r<1:=by dsimp only [r];linarith
-  have ar:1/sqrt 2<r:=(le_max_left _ _).trans_lt ((le_max_left _ _).trans_lt rr)
-  have br:packetGain<r:=(le_max_right _ _).trans_lt ((le_max_left _ _).trans_lt rr)
-  have e:log (exp (-(1/4:ℝ)))≤log r:=log_le_log (exp_pos _) ((le_max_right _ _).trans rr.le)
-  rw [log_exp] at e
-  have eh:-log r≤1/4:=by linarith only [e]
-  obtain ⟨L,lo,lp,floor⟩:=actual_gibbs_retained_continuous_floor J law ar r1 br
-  obtain ⟨X,xp,tail⟩:=original_cut_contrast_tight J law ar r1 br eh (mul_pos eps lp)
-  choose B U meas cnt he rep hs using coupled_continuous_reference law
-  let T:=fun m:ℕ=>log ((m:ℝ)+1)
-  have loglim:Tendsto T atTop atTop:=
-    tendsto_log_atTop.comp (tendsto_atTop_add_const_right atTop (1:ℝ) (tendsto_natCast_atTop_atTop (R:=ℝ)))
-  obtain ⟨N,hn⟩:=eventually_atTop.1 (loglim.eventually_ge_atTop (1:ℝ))
-  refine ⟨X,xp,max (max N (L*(2*L))) 1,?_⟩
+  obtain ⟨r,ar,r1,br,eh⟩:=terminal_grid_parameters
+  obtain ⟨c,cp,N,fl⟩:=terminal_grid_floor J law ar r1 br
+  obtain ⟨X,xp,tail⟩:=original_cut_contrast_tight J law ar r1 br eh (mul_pos eps cp)
+  refine ⟨X,xp,N,?_⟩
   intro m hm M mp lim
-  have p:0<m:=by omega
-  have time:=hn m (by omega:N≤m)
-  have rawEq:{z|∀q:ℚ,J (interior (T m) (grid (T m) q)) z≤0}=ᵐ[P]
-    {z|∀t∈Icc 0 (T m),U (T m) t z≤0}:=by
-    filter_upwards [ae_all_iff.mpr (fun z:ℚ=>rep (T m) _ (grid_mem (zero_le_one.trans time) z))] with z eq
-    apply propext
-    exact (forall_congr' (fun q=>by rw [eq q])).trans
-      (grid_test (zero_le_one.trans time) (Y:=fun t=>U (T m) t z) (cnt (T m) z).2)
-  have fl:=floor p (by omega:L*(2*L)≤m) mp lim (U (T m)) (fun t=>(meas _ t).2)
-        (fun z=>(cnt _ z).2) (rep _)
-  have out:=tail p mp lim time
-  rw [mul_assoc,measureReal_congr rawEq] at out
-  exact out.trans (mul_le_mul_of_nonneg_left fl eps.le)
-
+  obtain ⟨p,time,base⟩:=fl hm mp lim
+  have H:=tail p mp lim time
+  rw [mul_assoc] at H
+  exact H.trans (mul_le_mul_of_nonneg_left base eps.le)
 #print axioms original_cut_terminal_relative
 end KiwiLean.R007.Gaussian

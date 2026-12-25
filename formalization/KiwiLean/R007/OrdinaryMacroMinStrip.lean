@@ -13,7 +13,7 @@ theorem finite_min_translate {ι:Type*}(s:Finset ι)(non:s.Nonempty)(f:ι→ℝ)
   obtain ⟨i,im,e⟩:=s.exists_mem_eq_inf' non f
   apply le_antisymm
   · rw [e];exact Finset.inf'_le _ im
-  · apply Finset.le_inf'_iff.mpr
+  · apply (Finset.le_inf'_iff non _).2
     intro i hi;exact add_le_add (Finset.inf'_le f hi) le_rfl
 
 theorem finite_min_meas {ι E:Type*}[Countable ι][MeasurableSpace E]
@@ -22,7 +22,7 @@ theorem finite_min_meas {ι E:Type*}[Countable ι][MeasurableSpace E]
   apply measurable_of_Ioi
   intro t
   have eq:(fun z=>s.inf' non (fun i=>f i z)) ⁻¹' Ioi t=
-      ⋂i,⋂(_hi:i∈s),{z:E|t<f i z}:=by ext z;simp only [mem_preimage,mem_Ioi,Finset.lt_inf'_iff,mem_iInter,mem_ofPred_eq]
+      ⋂i,⋂(_hi:i∈s),{z:E|t<f i z}:=by ext z;simp only [Set.mem_preimage,Set.mem_Ioi,Finset.lt_inf'_iff,mem_iInter,mem_ofPred_eq]
   rw [eq];exact MeasurableSet.iInter (fun i=>MeasurableSet.iInter (fun _=>measurableSet_lt measurable_const (mf i)))
 
 theorem true_marked_minimum_strip {Ω I E:Type}[MeasurableSpace Ω][MeasurableSpace E][Countable I]
@@ -36,7 +36,7 @@ theorem true_marked_minimum_strip {Ω I E:Type}[MeasurableSpace Ω][MeasurableSp
   let F:=fun z:E×(I→ℝ)=>s.inf' non (fun i=>f i z.1+z.2 i)
   have fM:Measurable F:=finite_min_meas s non _ (fun i=>
     ((meas i).comp measurable_fst).add ((measurable_pi_apply i).comp measurable_snd))
-  have ortho:∀i,⟪u i,v⟫=(0:ℝ):=by intro i;rw [u,inner_sub_left,same,real_inner_self_eq_norm_sq,sub_self]
+  have ortho:∀i,⟪u i,v⟫=(0:ℝ):=by intro i;change ⟪g i-v,v⟫=(0:ℝ);rw [inner_sub_left,same,real_inner_self_eq_norm_sq,sub_self]
   have eq:∀ᵐz ∂P,∀i,J (g i) z=J (u i) z+J v z:=by
     apply ae_all_iff.mpr;intro i
     have H:=Lp.coeFn_add (J (u i)) (J v)

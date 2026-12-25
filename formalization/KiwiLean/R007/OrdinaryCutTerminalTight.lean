@@ -1,5 +1,5 @@
 import KiwiLean.R007.OrdinaryActualTerminalMark
-import KiwiLean.R007.OrdinaryTerminalPriceSelection
+import KiwiLean.R007.OrdinaryTerminalBudget
 /-! Genuine ordinary area contrast is tight ON the rare-cut scale.
 One fixed contrast box works for every horizon and physical
 temperature, not just for a single already-conditioned sequence. -/
@@ -30,14 +30,9 @@ theorem original_cut_contrast_tight {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[
   obtain ⟨N,p,K,q,Cg,hp,k0,q0,q1,g0,S⟩:=actual_negative_tolerance_upper J law ar r1 br
   obtain ⟨Bg,α,bg,_,G⟩:=genuine_retained_terminal_contrast law ep eh
   obtain ⟨Bs,β,bs,_,soft⟩:=finite_soft_polynomial law ep
-  obtain ⟨j,hj⟩:=choose_terminal_height (K:=K) q0 q1 eps
+  obtain ⟨j,w,x,wp,small⟩:=choose_terminal_budget (K:=K) (β:=β) (α:=α) q0 q1 bs.le g0 bg.le eps (by omega:1≤p)
   let D:ℝ:=(2:ℝ)^j
-  have dp:0<D:=by dsimp only [D];positivity
-  let a:=Bs*(1+D)^β*Cg
-  let b:=Bg*(1+(D+2))^α
-  have a0:0≤a:=by dsimp only [a];positivity
-  have b0:0≤b:=by dsimp only [b];positivity
-  obtain ⟨w,x,wp,aw,bx⟩:=choose_terminal_thresholds a0 b0 eps (by omega:1≤p)
+  have dp:0<D:=pow_pos (by norm_num) _
   let X:=max 1 (x+physicalBillAmplitude r w)
   have xh:x+physicalBillAmplitude r w≤X:=le_max_right _ _
   refine ⟨X,zero_lt_one.trans_le (le_max_left _ _),?_⟩
@@ -52,32 +47,25 @@ theorem original_cut_contrast_tight {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[
   let B:=F ⁻¹' {v:ArrayPair m | X<lastWingContrast m M v}
   have meB:MeasurableSet B:=mpF.measurable MeasurableSet.of_discrete
   have e:μ.real (H\A')≤Z*K*q^j:=by
+    have aeq:A'={z:(Ω×Ω)×(PacketIndex m→unitInterval×unitInterval)|∀i:ℚ,J (interior T (grid T i)) z.1.1≤D*exp (log r*endDepth T (grid T i))}:=rfl
+    rw [aeq]; dsimp only [μ,H,V,U,Z,T,D]
     simpa only [relaxed_zero_eq mp,add_zero,one_pow,mul_one] using esc j
   have wall:=soft (D:=D) time dp.le (grid T) (fun _=>0)
     (grid_mem (zero_le_one.trans time)) (fun _=>le_rfl)
   simp only [zero_add,neg_neg] at wall
   have mass:P.real A≤Bs*(1+D)^β*Z:=wall
-  have low:((μ.restrict A').real B)≤(a/w^p+exp (1/2-x)*b)*Z:=by
-    have gh:=G V F held time dp.le wp x
-    have smaller:B⊆{z|x+physicalBillAmplitude r w<lastWingContrast m M (F z)}:=
-      fun z hz=>xh.trans_lt hz
-    rw [two_aux_wall_restriction] at gh
-    have out:((μ.restrict A').real B)≤P.real A*Cg/w^p+
-      exp (1/2-x)*(b*Z):=(measureReal_mono smaller (measure_ne_top (μ.restrict A') _)).trans gh
-    have s:=div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right mass g0) (pow_nonneg wp.le p)
-    exact out.trans ((add_le_add s le_rfl).trans_eq (by dsimp only [a];ring))
-  have cov:H∩B⊆(H\A')∪(B∩A'):=by
-    rintro z ⟨h₁,h₂⟩;by_cases h₃:z∈A'
-    · exact Or.inr ⟨h₂,h₃⟩
-    · exact Or.inl ⟨h₁,h₃⟩
-  have sum:μ.real (H∩B)≤μ.real (H\A')+(μ.restrict A').real B:=by
-    rw [measureReal_restrict_apply meB]
-    exact (measureReal_mono cov (measure_ne_top _ _)).trans (measureReal_union_le ..)
-  have eq:μ.real (H∩B)=(pairLaw (expTilt M mp) m).real ((event m)∩{v|X<lastWingContrast m M v}):=
-    global_packet_event mpF _ MeasurableSet.of_discrete
-  rw [←eq];apply sum.trans;apply (add_le_add e low).trans
-  have s:K*q^j+(a/w^p+exp (1/2-x)*b)≤ε:=by linarith only [hj.le,aw,bx]
-  exact (le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right s (show 0≤Z from measureReal_nonneg))
+  have gh:=G V F held time dp.le wp x
+  have smaller:B⊆{z|x+physicalBillAmplitude r w<lastWingContrast m M (F z)}:=
+    fun _ hz=>xh.trans_lt hz
+  change (((P.restrict A).prod P).prod V).real {z|x+physicalBillAmplitude r w<lastWingContrast m M (F z)}≤P.real A*Cg/w^p+exp (1/2-x)*(Bg*(1+(D+2))^α*Z) at gh
+  rw [two_aux_wall_restriction P V A] at gh
+  have inside:= (measureReal_mono smaller (measure_ne_top (μ.restrict A') _)).trans gh
+  have pin:=terminal_restricted_mass_bill μ H A' B meB (Z:=Z) (K:=K*q^j)
+    (L:=Bs*(1+D)^β) (m:=P.real A) (G:=Cg) (w:=w) (e:=exp (1/2-x))
+    (b:=Bg*(1+(D+2))^α) (p:=p) measureReal_nonneg g0 wp (by simpa only [mul_assoc] using e)
+    mass inside small
+  exact (mpF.measureReal_preimage (s:=(event m)∩{v|X<lastWingContrast m M v})
+    MeasurableSet.of_discrete.nullMeasurableSet).symm.le.trans pin
 
 #print axioms original_cut_contrast_tight
 end KiwiLean.R007.Gaussian

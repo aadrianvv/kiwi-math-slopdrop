@@ -59,5 +59,41 @@ theorem genuine_all_cut_finite_readout_strip {Ω I E:Type}[MeasurableSpace Ω][M
     simp_rw [hz]
   rw [measureReal_congr E]
   exact genuine_uniform_all_macro_strip J law μ hm mp lim a0 a1 big late s non K inRange f meas dp
+/-- The actual ordered Gibbs input uses the reflected orientation: its
+nonnegative cuts are nonpositive tests of the reference difference sheet.
+This proof changes both the finite load and its own reserve direction. -/
+theorem genuine_negative_finite_readout_strip {Ω I E:Type}[MeasurableSpace Ω][MeasurableSpace E][Countable I]
+    {P:Measure Ω}[IsProbabilityMeasure P](J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P)
+    (law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
+    (μ:Measure E)[IsFiniteMeasure μ]{m:ℕ}(hm:0<m){a M:ℝ}(mp:0<M)(lim:(m:ℝ)≤M)(a0:0<a)(a1:a≤1)
+    (big:8≤a*((m:ℝ)+1))(late:4<(m:ℝ)*(a/8)^2)
+    (s:Finset I)(non:s.Nonempty)(K:I→ℕ)(inRange:∀i,a*((m:ℝ)+1)≤K i)
+    (f:I→E→ℝ)(meas:∀i,Measurable (f i)){δ:ℝ}(dp:0≤δ):
+    (μ.prod P).real {z:E×Ω|abs (s.inf' non (fun i=>f i z.1-
+      @packetStep m (hybridReserveCoeff m M) (fun j=>J (logCell j) z.2) (K i)/sqrt ((m:ℝ)+1)))≤δ}≤
+       (2*δ/macroReserveFloor a)*μ.real univ:=by
+  let G:=fun i=>macroCutLoad m M (K i)
+  have f0:0<macroReserveFloor a:=by unfold macroReserveFloor;positivity
+  obtain ⟨v,bound,common⟩:=genuine_uniform_macro_direction hm mp lim a0 a1 big late
+  have P₁(i:I):⟪-G i,-v⟫=‖-v‖^2:=by
+    simp only [inner_neg_left,inner_neg_right,neg_neg,norm_neg]
+    exact common _ (inRange i)
+  have R:=true_marked_minimum_strip J law μ s non (fun i=>-G i) (-v)
+    (by simpa only [norm_neg] using f0.trans_le bound) P₁ f meas dp
+  rw [norm_neg] at R
+  have ev:∀ᵐz ∂P,∀i:I,J (-G i) z= -(J (G i) z):=ae_all_iff.mpr (fun i=>by rw [map_neg];exact Lp.coeFn_neg _)
+  have body:=ev.and (physical_cut_load_read J hm M)
+  have eq:{z:E×Ω|abs (s.inf' non (fun i=>f i z.1-
+      @packetStep m (hybridReserveCoeff m M) (fun j=>J (logCell j) z.2) (K i)/sqrt ((m:ℝ)+1)))≤δ}=ᵐ[μ.prod P]
+    {z:E×Ω|abs (s.inf' non (fun i=>f i z.1+J (-G i) z.2))≤δ}:=by
+    filter_upwards [(Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae body] with z h
+    apply propext;change abs (s.inf' non _)≤δ ↔ abs (s.inf' non _)≤δ
+    have H(i:I):f i z.1+J (-G i) z.2=f i z.1-
+      @packetStep m (hybridReserveCoeff m M) (fun j=>J (logCell j) z.2) (K i)/sqrt ((m:ℝ)+1):=by
+      rw [h.1 i,show J (G i) z.2=_ from h.2 (K i),sub_eq_add_neg]
+    simp_rw [H]
+  rw [measureReal_congr eq]
+  exact R.trans (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left (by positivity) f0 bound) measureReal_nonneg)
+#print axioms genuine_negative_finite_readout_strip
 #print axioms genuine_all_cut_finite_readout_strip
 end KiwiLean.R007.Gaussian
