@@ -1,0 +1,5 @@
+# R007 conditional sharp pair order and ratio transfer
+
+pair_order_and_ratio_at_rate uses the literal double-area ordered Gibbs numerator and exact original size normalization, the uniform diagonal tie, and the same hard Gaussian reference exponent as the genuine graphical fixed-size sharp-order theorem. From PositiveOrder(twoSideScale * orderedRaw), it proves PositiveOrder(n^theta * comparableProbability(n)) and positive finite upper/lower bounds for comparable(2n)/graphical(2n)^2. No leading coefficient or two-area numerator order is assumed to be established here; that latter order is the one remaining premise of this wrapper. Strict native Lean 4.35.0/mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Terminal exit 0, pair_order_and_ratio_at_rate prints only propext, Classical.choice, Quot.sound.
+3eb8fe423628898261f0b8bf270518abf59b90a3350b43e35d1cb71c2c5ec767  formalization/KiwiLean/R007/ExactComparableOrderTransfer.lean
+d36c17bca257d3a2b47ca9f478d1557ac74cd7e3c621ded71bb0e62637f5e5c0  formalization/.lake/build/lib/lean/KiwiLean/R007/ExactComparableOrderTransfer.olean
