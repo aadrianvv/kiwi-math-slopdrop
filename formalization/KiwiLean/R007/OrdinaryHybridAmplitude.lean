@@ -66,10 +66,10 @@ theorem hybrid_packet_amplitude {m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(lim:(m:ℝ)≤M)(
       have bound:=div_le_div_of_nonneg_right ij nm.le
       have eq:(↑(packetStart b):ℝ)+↑v.val=j:=by simp [j,v]
       rw [eq]
-      dsimp only [packetHeat]
+      simp only [packetHeat,div_eq_mul_inv] at *
       change _ ≤4*(L:ℝ)/m+4/sqrt (L:ℝ)
       have X:0≤4/sqrt (L:ℝ):=by positivity
-      simp only [div_eq_mul_inv] at div₀ div₁ bound X ⊢
+      simp only [div_eq_mul_inv] at X
       first | change (j:ℝ)*M⁻¹+j*((m:ℝ)+1)⁻¹≤_ | change 2*((j:ℝ)*((m:ℝ)+1)⁻¹)≤_
       linarith only [div₀,div₁,bound,X]
 

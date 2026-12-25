@@ -1,3 +1,4 @@
+import KiwiLean.P4a.WindowGrid
 import KiwiLean.R007.OrdinaryLinearAllowance
 import KiwiLean.R007.OrdinaryGibbsSlice
 /-! Genuine finite array upper conditional escape with arbitrary signed
@@ -6,6 +7,7 @@ soft-wall allowance by R, not by a constant paid on every block. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
+open KiwiLean.P4a (grid grid_mem)
 open Set ProbabilityTheory MeasureTheory Filter Real Finset KiwiLean.P4a.Isonormal
 open KiwiLean.R007.BlockApprox KiwiLean.R007.BlockFourier KiwiLean.R007.Switch.Low
 open KiwiLean.R007.Switch KiwiLean.R007.BlockFourier.Temperature

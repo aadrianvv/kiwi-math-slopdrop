@@ -53,7 +53,8 @@ theorem physical_family_ends {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProba
       round.comp (seed_values_exp_law (singletonFree b) (packet_limits hm b).2.1 (hybridHeat M b) (hp b) (cap b))
     have fin:log ((L b:ℝ)+n b)≤T:=by
       apply le_trans _ Tbig
-      apply Real.log_le_log (by have p:0<(L b:ℝ):=by exact_mod_cast (packet_limits hm b).1;positivity)
+      have p:0<(L b:ℝ):=by exact_mod_cast (packet_limits hm b).1
+      apply Real.log_le_log (add_pos_of_pos_of_nonneg p (Nat.cast_nonneg _))
       exact_mod_cast (packet_limits hm b).2.2.2
     exact B t h (packet_limits hm b).1 (packet_limits hm b).2.2.1 (hybridHeat M b) (hp b) (hybridGain b)
         (fun i=>(hybrid_gain_bounds hm b i).1) (fun i=>(hybrid_gain_bounds hm b i).2) T1 fin times levels b

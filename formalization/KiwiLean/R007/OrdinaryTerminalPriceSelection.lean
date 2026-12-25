@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 /-! Explicit selection of one height, one integer allowance, and one
 endpoint displacement: all independent of the horizon and temperature. -/
 set_option autoImplicit false
@@ -27,7 +30,7 @@ theorem choose_terminal_thresholds {a b ε:ℝ}{p:ℕ}(a0:0≤a)(b0:0≤b)(eps:0
     have rr:=mul_le_mul_of_nonneg_right ww eps.le
     linarith only [rr,r]
   · rw [show (1/2:ℝ)-(1/2-log s)=log s by ring,exp_log sp]
-    have h:s*(3*(b+1))=ε:=by dsimp only [s];field_simp;positivity
+    have h:s*(3*(b+1))=ε:=div_mul_cancel₀ _ (by positivity)
     nlinarith only [h,sp.le]
 
 #print axioms choose_terminal_thresholds

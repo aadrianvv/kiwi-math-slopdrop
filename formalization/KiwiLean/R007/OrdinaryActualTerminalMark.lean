@@ -7,6 +7,7 @@ of the very same Gaussian reference. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
+open KiwiLean.P4a (grid grid_mem)
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a.Isonormal
 open KiwiLean.R007.BlockApprox KiwiLean.R007.BlockFourier KiwiLean.R007.Switch.Low
 open KiwiLean.R007.Switch KiwiLean.R007.BlockFourier.Temperature

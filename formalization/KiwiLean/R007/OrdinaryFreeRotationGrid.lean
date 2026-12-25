@@ -21,7 +21,7 @@ theorem packetStep_free_difference (m:ℕ)(v:ℕ→ℝ)(z:ℕ→ℝ)(k:ℕ):
 theorem unretained_free_rotation_price {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbabilityMeasure P]
     {J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P}(law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     {g r:ℝ}(ag:1/sqrt 2≤g)(gr:g<r)(r1:r≤1)(p:ℕ)(pp:0<p):
-    ∃C:ℝ,0≤C ∧ ∀{m:ℕ}(hm:0<m)(_T1:1≤log ((m:ℝ)+1))(v:ℕ→ℝ)
+    ∃C:ℝ,0≤C ∧ ∀{m:ℕ}(_hm:0<m)(_T1:1≤log ((m:ℝ)+1))(v:ℕ→ℝ)
       (_amp:∀(b:PacketIndex m) i,i∈range (packetCount b)→
         |v (packetStart b+i)|≤4*(packetStart b:ℝ)/m+4/sqrt (packetStart b:ℝ)){w:ℝ},0<w→
       P.real {z|∃k:ℕ,0<k ∧ k≤m+1 ∧ 4*gridCutAllowance m r w k <

@@ -15,7 +15,7 @@ theorem realised_fresh_singleton {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
     [IsProbabilityMeasure P]{J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P}
     (law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P):
     ∃C:ℝ,0≤C ∧ ∀ {ι B:Type}[Countable ι][Fintype B]
-    {T:ℝ}(t k:ι→ℝ)(T1:1≤T)(finish:log 2≤T)(times:∀i,t i∈Icc 0 T)(levels:∀i,0≤k i)
+    {T:ℝ}(t k:ι→ℝ)(_T1:1≤T)(_finish:log 2≤T)(_times:∀i,t i∈Icc 0 T)(_levels:∀i,0≤k i)
     (b:B)(e:Bool)(p:ℕ)(_pp:0<p),
     let U:Measure unitInterval:=volume
     let A:={z:Ω|∀i,J (interior T (t i)) z≤k i}
@@ -39,10 +39,10 @@ theorem realised_fresh_singleton {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
       measurePreserving_eval _ 0
     have EE:MeasurePreserving (fun z:unitInterval=>freshExpVector 1 z 0) U unitExp:=
       (measurePreserving_eval (fun _:Fin 1=>unitExp) 0).comp (fresh_exp_vector_law 1)
-    exact measurePreserving_swap.comp (GG.prod EE)
+    exact Measure.measurePreserving_swap.comp (GG.prod EE)
   let _ : IsProbabilityMeasure H:=by dsimp only [H];infer_instance
   have two:=applyBill t k (L:=1) (n:=1) (by decide) le_rfl (fun _=>1) (fun _=>zero_lt_one)
-    (fun _=>0) (fun _=>le_rfl) (fun _=>zero_le_one) T1 (by simpa using finish) times levels b H D Dlaw
+    (fun _=>0) (fun _=>le_rfl) (fun _=>zero_le_one) T1 (by norm_num only [Nat.cast_one,one_add_one_eq_two];exact finish) times levels b H D Dlaw
   let g:=fun z:X=>realWingChannels (fun _:Fin 1=>0) ((cells z.1.1.1,cells z.1.1.2),cells z.1.2)
   let both:=fun z:X=>(D ((g z).1,(z.2 b).1),D ((g z).2,(z.2 b).2))
   change Measurable both ∧ PacketL2Bill (Q.map both) (H.prod H) (P A*C) at two

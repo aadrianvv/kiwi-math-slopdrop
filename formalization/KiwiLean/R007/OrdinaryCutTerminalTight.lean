@@ -6,6 +6,7 @@ temperature, not just for a single already-conditioned sequence. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
+open KiwiLean.P4a (grid grid_mem)
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a.Isonormal
 open KiwiLean.R007.BlockApprox KiwiLean.R007.BlockFourier KiwiLean.R007.Switch.Low
 open KiwiLean.R007.Switch KiwiLean.R007.BlockFourier.Temperature
@@ -64,7 +65,7 @@ theorem original_cut_contrast_tight {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[
     have out:((μ.restrict A').real B)≤P.real A*Cg/w^p+
       exp (1/2-x)*(b*Z):=(measureReal_mono smaller (measure_ne_top (μ.restrict A') _)).trans gh
     have s:=div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right mass g0) (pow_nonneg wp.le p)
-    exact out.trans ((add_le_add_right _ _ s).trans_eq (by dsimp only [a];ring))
+    exact out.trans ((add_le_add s le_rfl).trans_eq (by dsimp only [a];ring))
   have cov:H∩B⊆(H\A')∪(B∩A'):=by
     rintro z ⟨h₁,h₂⟩;by_cases h₃:z∈A'
     · exact Or.inr ⟨h₂,h₃⟩

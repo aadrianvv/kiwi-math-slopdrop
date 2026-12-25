@@ -34,7 +34,7 @@ theorem frozen_to_original_cut_path_short (L n:ℕ)(lp:0<L)(nl:n≤L):
   rw [finite_observed_cut_read,finite_observed_cut_read]
   change |F a ap-V|≤|F h hp-V|+_
   have cost:|F a ap-F h hp|≤min 1 ((k:ℝ)/L)*3:=hx M mp sz k
-  exact (abs_sub_le (F a ap) (F h hp) V).trans ((add_le_add_right cost _).trans_eq (add_comm _ _))
+  exact (abs_sub_le (F a ap) (F h hp) V).trans ((add_le_add cost (le_refl |F h hp-V|)).trans_eq (add_comm _ _))
 
 theorem frozen_to_original_cut_path (L:ℕ)(lp:0<L):
     ∀ᵐx ∂expNoise L,∀ M:ℝ,∀mp:0<M,∀_sz:(L:ℝ)^2≤M,∀k:ℕ,∀v:Fin L→ℝ,
