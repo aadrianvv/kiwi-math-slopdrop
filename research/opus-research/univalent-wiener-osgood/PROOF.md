@@ -318,3 +318,35 @@ neighbourhoods decrease to the compact set f(T), which therefore has area at lea
  papers of 1952 *Conformal mapping of a Jordan region whose boundary has positive two-dimensional measure* (Michigan Math. J., doi 10.1307/mmj/1028989724),
  *Conformal mappings and Peano curves* (same journal, doi 10.1307/mmj/1028989728) and *On the Peano curves associated with some conformal maps* (Proc. AMS 1955,
  doi 10.1090/s0002-9939-1955-0072227-5). Only titles were inspected. No answer to 6.19 was found. MathSciNet and the full texts of these papers were not consulted.
+
+## Remarks added after the review
+
+An independent AI referee assumed an error, rederived every displayed inequality, and found **the proof correct,
+with no repair needed** ([report](../univalent-review/REPORT.md)). Not human peer review and no formal
+verification; the proof's real parameters (l₁ < e^{−2^100}) cannot be simulated.
+
+1. **Problem.** 6.19 reads as quoted in arXiv:1809.07200v2. The theorem gives (a) after normalisation, which keeps
+   Σ|a_n| finite and the area positive, and (b) follows. The book names no proposer.
+2. **Lemma 1.** The product is exact, since Σ_σ u_σ ζ_σ^{−k} = Π 2 sin(k l_j). Independence is built in, not
+   assumed: l_j = π/Q_j with Q_j | Q_{j+1} makes the mean of Π|sin| over a period at most (2/3)ⁿ; decreasing
+   weights handle the rest, including small k. The product, not the weights, gives the decay (weights alone cost
+   about 1 per level); the computed cost falls from 1.21 to 0.45 over levels 1–8. The scale s_n ≈ 2^{−n/2} is
+   exactly what the area needs.
+3. **Lemma 3, (3.4):** the mother term is at least 1/10 in the stated units and the losses are far below 1/20.
+   **Lemmas 2 and 4:** the detour factor is 1.74 < 2; only the tail E_m uses the detour, the main term is
+   integrated over a convex set.
+4. **Section 5:** the cases are exhaustive; the delicate one, C2(i), works because Re(1+T) ≥ 1. The argument
+   treats arbitrary points of the closed disc and the limit function itself, so no prime-end or limit argument is
+   needed.
+5. **Area:** the rectangles need not lie in f(T) or be nested: shrinking closed neighbourhoods of the compact set
+   f(T) each have area ≥ 4√2, so f(T) does too. The positive area comes from a Cantor set of length and capacity
+   zero on the circle; no known theorem contradicts this.
+6. **Checks by the referee.** Ball arithmetic on the constants and parameter inequalities of Lemmas 2–5 and
+   Section 5, levels 0–12: no failure. An independent univalence test on levels 0–2 with mild parameters: winding
+   number 1 at all 900 sample points; with the mouth condition broken on purpose, 111 of 900 are 2.
+7. **Priority is not established.** No answer to 6.19 was found (web, zbMATH, OpenAlex, the arXiv API; several
+   queries failed). **To read before any novelty claim:** Lohwater–Piranian, "Conformal mapping of a Jordan region
+   whose boundary has positive two-dimensional measure" (Michigan Math. J. 1 (1952), 1–4), and
+   Piranian–Titus–Young (ibid., 69–72); neither could be opened. The "1985–86 papers" are one paper by A. S. Belov
+   and its translation, on lacunary series, not univalence. Also not reached: MathSciNet, Pommerenke's book, the
+   full texts of Belov, Salem–Zygmund and Schaeffer.
