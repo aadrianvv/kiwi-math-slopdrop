@@ -17,7 +17,7 @@ local notation "H" => (Submodule.span ℝ (Set.range θ))
 local notation "N" => DualPivot.Nodes H t
 local notation "M" => MvPolynomial V ℝ
 
-theorem ghost_trace_normalization {f : W→V} {g : U→V}
+theorem ghost_trace_on_tangent {f : W→V} {g : U→V}
     (i₀ : Function.Injective f) (i₁ : Function.Injective g)
     (Δ : Complex W) (Γ : Complex U) (tr : Canonical.Ring Δ (rowOn θ f)→ₗ[ℝ] ℝ)
     (τ : Canonical.Ring Γ (rowOn θ g)→ₗ[ℝ] ℝ)
@@ -30,8 +30,8 @@ theorem ghost_trace_normalization {f : W→V} {g : U→V}
     (fr : ∀S,sideFace g Γ S ↔ DualPivot.basisFace R v₁ S)
     (pos : 0<ambientTrace i₀ Δ tr (Anchored.product (DualPivot.active t x₀.val)))
     (pos' : 0<ambientTrace i₁ Γ τ (Anchored.product (DualPivot.active t x₀.val))) :
-    ∃ c : ℝ, 0<c ∧ ∀ {k : ℕ}, k+1=d → ∀ p : M,p.IsHomogeneous k →
-       ambientTrace i₀ Δ tr (Anchored.linear t*p)=c*ambientTrace i₁ Γ τ (Anchored.linear t*p) := by
+    ∃ c : ℝ, 0<c ∧ ∀ b : V→ℝ,(∃h∈H,∀j∈C,h j=b j) → ∀ {k : ℕ}, k+1=d → ∀ p : M,p.IsHomogeneous k →
+       ambientTrace i₀ Δ tr (Anchored.linear b*p)=c*ambientTrace i₁ Γ τ (Anchored.linear b*p) := by
   classical
   let A := ambientTrace i₀ Δ tr
   let B := ambientTrace i₁ Γ τ
@@ -88,10 +88,31 @@ theorem ghost_trace_normalization {f : W→V} {g : U→V}
     · obtain ⟨x,nx,rfl⟩ := geo.2.1 S sz out ls
       exact Eq.mp (DualPivot.exterior_connected sing center ready Z transport x₀ x ne nx) base
     simpa only [mul_one] using zero S ls 1
+  refine ⟨c,div_pos pos pos',fun b exposing {k} sz p hp => ?_⟩
+  exact sub_eq_zero.mp (Anchored.exposed_cancel sz L H live zero fit row b C exposing ext p hp)
+
+theorem ghost_trace_normalization {f : W→V} {g : U→V}
+    (i₀ : Function.Injective f) (i₁ : Function.Injective g)
+    (Δ : Complex W) (Γ : Complex U) (tr : Canonical.Ring Δ (rowOn θ f)→ₗ[ℝ] ℝ)
+    (τ : Canonical.Ring Γ (rowOn θ g)→ₗ[ℝ] ℝ)
+    (R : DualPivot.RowFrame H d) (sing x₀ : N) (ne : x₀≠sing)
+    (tightC : DualPivot.active t sing.val=C)
+    (simple : ∀x : N,x≠sing → (DualPivot.active t x.val).card=d)
+    (center : ∀x : H,(∀j,x.val j≤0) → x=0)
+    (left : DualPivot.ExteriorData R t sing u) (right : DualPivot.ExteriorData R t sing v₁)
+    (fl : ∀S,sideFace f Δ S ↔ DualPivot.basisFace R u S)
+    (fr : ∀S,sideFace g Γ S ↔ DualPivot.basisFace R v₁ S)
+    (pos : 0<ambientTrace i₀ Δ tr (Anchored.product (DualPivot.active t x₀.val)))
+    (pos' : 0<ambientTrace i₁ Γ τ (Anchored.product (DualPivot.active t x₀.val))) :
+    ∃ c : ℝ, 0<c ∧ ∀ {k : ℕ}, k+1=d → ∀ p : M,p.IsHomogeneous k →
+       ambientTrace i₀ Δ tr (Anchored.linear t*p)=c*ambientTrace i₁ Γ τ (Anchored.linear t*p) := by
+  obtain ⟨c,cp,trace⟩ := ghost_trace_on_tangent i₀ i₁ Δ Γ tr τ R sing x₀ ne tightC simple
+    center left right fl fr pos pos'
   have exposing : ∃h∈H,∀j∈C,h j=t j :=
     ⟨sing.val.val,sing.val.property,fun j hj => DualPivot.mem_active.mp (tightC ▸ hj)⟩
-  refine ⟨c,div_pos pos pos',fun {k} sz p hp => ?_⟩
-  exact sub_eq_zero.mp (Anchored.exposed_cancel sz L H live zero fit row t C exposing ext p hp)
+  exact ⟨c,cp,trace t exposing⟩
 
+#print axioms ghost_trace_on_tangent
 #print axioms ghost_trace_normalization
 end KiwiLean.R420.Wall
+
