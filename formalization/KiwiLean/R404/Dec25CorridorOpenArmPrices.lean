@@ -28,7 +28,7 @@ theorem ranked_conditioning_from_open_arm_prices {Ω:Type*}[MeasurableSpace Ω](
     ∃ρ:ℝ,0<ρ ∧ 4*ρ<e ∧ Pairwise (fun i j=>7*ρ<γ*dist (y i) (y j)) ∧
        ∃ᶠ η in 𝓝[>] (0:ℝ),0<η ∧ η<ρ/4 ∧
         let A:=fun n=>Finset.univ.image (fun i=>latticeFloorSite (⌊γ*R n⌋₊+1:ℝ) (y i))
-        let C:=fun n=>rings (ρ*R n) ⌊η*R n⌋₊ (A n)
+        let C:=fun n=>Rim.rings (ρ*R n) ⌊η*R n⌋₊ (A n)
         eventCauchy μ (fun n=>G n ⁻¹' C n) ∧ ∃c:ℝ,0<c ∧ ∀ᶠ n in atTop,c≤(siteLaw critical).real (C n):=by
   apply ranked_conditioning_from_one_realization μ charts G law R rp inf S ms conv _ ep gp y inj
   intro ρ η ip gap

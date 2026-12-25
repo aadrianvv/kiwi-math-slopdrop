@@ -22,7 +22,7 @@ theorem moving_ranked_from_face {Ω:Type*}[MeasurableSpace Ω](μ:Measure Ω)[Is
     {ρ η:ℝ}(ip:0 < η)(wide:2*η < ρ)(F:ℝ→ℝ→ℝ)(reg:ContinuousAt (fun z:ℝ×ℝ=>F z.1 z.2) (ρ,η))
     (fixed:∀u i:ℝ,0 < i → 2*i < u → eventCauchy μ (placedFace g R a u i))
     (limit:∀u i:ℝ,0 < i → 2*i < u → Tendsto (fun n=>(siteLaw critical).real (faceDisk (u*R n) ⌊i*R n⌋₊)) atTop (𝓝 (F u i))):
-    eventCauchy μ (fun n=>g n ⁻¹' ((shiftConfig (b n))⁻¹'radial (ρ*R n) ⌊η*R n⌋₊)):=by
+    eventCauchy μ (fun n=>g n ⁻¹' ((shiftConfig (b n))⁻¹'Rim.radial (ρ*R n) ⌊η*R n⌋₊)):=by
   apply eventCauchy_from_arm_brackets μ
   intro ε pos
   have one: Tendsto (fun z:ℝ=>F (ρ-z) (η+z)) (𝓝 0) (𝓝 (F ρ η)):=by
@@ -42,7 +42,7 @@ theorem moving_ranked_from_face {Ω:Type*}[MeasurableSpace Ω](μ:Measure Ω)[Is
   obtain ⟨d1,d2⟩:=lt_min_iff.mp sm
   let L:=placedFace g R a (ρ+d) (η-d)
   let U:=placedFace g R a (ρ-d) (η+d)
-  let A:=fun n=>g n ⁻¹' ((shiftConfig (b n))⁻¹'radial (ρ*R n) ⌊η*R n⌋₊)
+  let A:=fun n=>g n ⁻¹' ((shiftConfig (b n))⁻¹'Rim.radial (ρ*R n) ⌊η*R n⌋₊)
   have fL:=fixed (ρ+d) (η-d) (by linarith) (by linarith)
   have LL: Tendsto (fun n=>μ.real (L n)) atTop (𝓝 (F (ρ+d) (η-d))):=
     (limit _ _ (by linarith) (by linarith)).congr (fun n=>(face_mass_translation g law R a _ _ n).symm)
@@ -92,7 +92,7 @@ theorem physical_rings_from_face_tests {Ω:Type*}[MeasurableSpace Ω](μ:Measure
     rw [latticeDist_comm]
     have h:=(rounded_center_slip γ (R n) gp (rp n).le (y j)).trans (Nat.le_ceil (‖y j‖+1))
     exact (Nat.cast_le (α:=ℝ)).mp h
-  have each (j:Fin k):eventCauchy μ (fun n=>g n ⁻¹' ((shiftConfig (b j n))⁻¹'radial (ρ*R n) ⌊η*R n⌋₊)):=
+  have each (j:Fin k):eventCauchy μ (fun n=>g n ⁻¹' ((shiftConfig (b j n))⁻¹'Rim.radial (ρ*R n) ⌊η*R n⌋₊)):=
     moving_ranked_from_face μ charts g law R rp inf (a j) (b j) _ (near j) ip wide F (ins η ei ip wide) (fixed _) cf
   have all:=eventCauchy_formula μ _ each (fun f=>∀i:Fin k,f i=true)
   convert all using 1

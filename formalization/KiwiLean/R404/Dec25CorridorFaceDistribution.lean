@@ -57,7 +57,7 @@ theorem face_distribution {Ω:Type*}[MeasurableSpace Ω](μ:Measure Ω)[IsFinite
       have zero (w:Config):shiftConfig 0 w=w:=by funext x;simp [shiftConfig]
       have sub:faceDisk (u*R n) ⌊i*R n⌋₊ ⊆ faceDisk (v*R n) ⌊j*R n⌋₊∪E:=by
         intro w hit
-        have hx: shiftConfig 0 w ∈ faceDisk (u*R n) ⌊i*R n⌋₊ ∪ radial (u*R n) ⌊i*R n⌋₊ := by rw [zero]; exact Or.inl hit
+        have hx: shiftConfig 0 w ∈ faceDisk (u*R n) ⌊i*R n⌋₊ ∪ Rim.radial (u*R n) ⌊i*R n⌋₊ := by rw [zero]; exact Or.inl hit
         have h:=fit (a:=w) hx
         rcases h with yes|bad
         · left

@@ -19,7 +19,7 @@ theorem true_macro_threshold_transport {Ω:Type}[MeasurableSpace Ω]{P:Measure �
     ∀ᶠ m:ℕ in atTop,∀(hm:0<m){M:ℝ}(mp:0<M)(lim:(m:ℝ)≤M)
     {ι:Type}[Countable ι]{T:ℝ}(t h:ι→ℝ)(_T1:1≤T)(_length:log ((m:ℝ)+1)≤T)
     (_times:∀i,t i∈Set.Icc 0 T)(_levels:∀i,0≤h i)
-    {I:Type}[Countable I](s:Finset I)(non:s.Nonempty)(K:I→ℕ)(inRange:∀i,a*((m:ℝ)+1)≤K i)
+    {I:Type}[Countable I](s:Finset I)(_non:s.Nonempty)(K:I→ℕ)(_inRange:∀i,a*((m:ℝ)+1)≤K i)
     (b:I→ℝ)(B:Set (PermanentSample Ω m)),
     let A:={z:Ω|∀i,J (interior T (t i)) z≤h i}
     let Q:=(((P.restrict A).prod P).prod P).prod (permanentUniforms m)
@@ -50,7 +50,7 @@ theorem true_macro_threshold_transport {Ω:Type}[MeasurableSpace Ω]{P:Measure �
   have diff(i:I)(z:PermanentSample Ω m):abs (X i z-Y i z)=
       abs (lowGap M (F z) (K i)-permanentThermalRead J M (K i) z)/(sqrt 2*N):=by
     exact normalized_reflected_gap _ _ _ _ _ _ two np
-  have bad:{z|∃i∈s,δ<|X i z-Y i z|}⊆{z|∃k:ℕ,δ*N<abs (lowGap M (F z) k-permanentThermalRead J M k z)}:=by
+  have bad:{z|∃i∈s,δ < |X i z-Y i z|}⊆{z|∃k:ℕ,δ*N<abs (lowGap M (F z) k-permanentThermalRead J M k z)}:=by
     rintro z ⟨i,_,hi⟩
     rw [diff] at hi
     refine ⟨K i,lt_of_le_of_lt ?_ ((lt_div_iff₀ D).mp hi)⟩
@@ -59,6 +59,8 @@ theorem true_macro_threshold_transport {Ω:Type}[MeasurableSpace Ω]{P:Measure �
     ((measureReal_mono bad (measure_ne_top Q _)).trans bound) strip
   apply err.trans
   have w:2*δ/macroReserveFloor a=ε/2:=by unfold δ;field_simp [ap.ne'];ring
-  rw [w];ring_nf
+  rw [w]
+  dsimp only [A]
+  exact le_of_eq (by ring)
 #print axioms true_macro_threshold_transport
 end KiwiLean.R007.Gaussian

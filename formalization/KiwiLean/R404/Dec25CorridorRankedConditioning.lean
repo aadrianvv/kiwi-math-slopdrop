@@ -30,12 +30,12 @@ theorem ranked_conditioning_from_fixed_arms {Ω:Type*}[MeasurableSpace Ω](μ:Me
     ∃ρ:ℝ,0<ρ ∧ 4*ρ<e ∧ Pairwise (fun i j=>7*ρ<γ*dist (y i) (y j)) ∧
        ∃ᶠ η in 𝓝[>] (0:ℝ),0<η ∧ η<ρ/4 ∧
         let A:=fun n=>Finset.univ.image (fun i=>latticeFloorSite (⌊γ*R n⌋₊+1:ℝ) (y i))
-        let C:=fun n=>rings (ρ*R n) ⌊η*R n⌋₊ (A n)
+        let C:=fun n=>Rim.rings (ρ*R n) ⌊η*R n⌋₊ (A n)
         eventCauchy μ (fun n=>G n ⁻¹' C n) ∧ ∃c:ℝ,0<c ∧ ∀ᶠ n in atTop,c≤(siteLaw critical).real (C n):=by
   obtain ⟨B,bc,outer⟩:=ranked_rings_from_one_origin μ charts G law R rp inf S ms conv origin
   choose E ec fixed using fun ρ:ℝ=>if h:ρ∈B then
     (show ∃E:Set ℝ,E.Countable ∧ ∀η∉E,ρ∉B→0<η→2*η<ρ→∀γ':ℝ,0≤γ'→∀(k':ℕ)(y':Fin k'→ℝ×ℝ),
-        eventCauchy μ (fun n=>G n ⁻¹' rings (ρ*R n) ⌊η*R n⌋₊
+        eventCauchy μ (fun n=>G n ⁻¹' Rim.rings (ρ*R n) ⌊η*R n⌋₊
           (Finset.univ.image (fun i=>latticeFloorSite (⌊γ'*R n⌋₊+1:ℝ) (y' i)))) from
       ⟨∅,countable_empty,fun _ _ hn=>(hn h).elim⟩) else
     (by obtain ⟨A,count,all⟩:=outer ρ h; exact ⟨A,count,fun η hi _=>all η hi⟩)

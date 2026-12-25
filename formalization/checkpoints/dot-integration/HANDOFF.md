@@ -2,7 +2,7 @@
 
 The 25 December integration includes Dot’s `3314bc867` and the natural-coordinate proof published on main at `738c7e7c3`. Both entries tied at #34 are complete. Prioritize #7, #12, #23 and #33. The record below describes their earlier state.
 
-* **#7**. The compatible sources from `06ad100fa` and four further modules from `984f4647b` use the existing disk declarations. The last module is [Dec25CorridorOpenArmPrices](../../KiwiLean/R404/Dec25CorridorOpenArmPrices.lean). Earlier independent receipts concern different imports. The alternative disk and R398 strip file splits on the side branches are compilation aids. Keep a single declaration owner.
+* **#7**. The compatible sources from `06ad100fa` and four further modules from `984f4647b` use the existing disk declarations. The last module is [Dec25CorridorOpenArmPrices](../../KiwiLean/R404/Dec25CorridorOpenArmPrices.lean). All ten recovered modules now pass strict compilation and kernel replay against the shared imports. The event names `Rim.radial` and `Rim.rings` must stay qualified. The alternative disk and R398 strip file splits on the side branches are compilation aids. Keep a single declaration owner.
 * **#12**. The [Gaussian draft](../../R007-DRAFT-STATUS.md) adds 35 source files from `08a7b1023`. Files already fixed in dot-lean take precedence over earlier draft versions. The extra sources are unverified unless separately replayed. The two actual lower-floor and narrow-classifier files on the earlier root draft were superseded in dot-lean.
 * **#23 and #33**. The Kac and split-square branches through `d2c12c3ee`, `6ee5cc08f` and `3c3b63644` are already represented in dot-lean.
 
@@ -27,6 +27,13 @@ Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` fr
 * **#12**. [Integer minimum](../../KiwiLean/R007/OrdinaryExitMinimum.lean) and [permanent sign replacement](../../KiwiLean/R007/OrdinaryPermanentExitMinimum.lean) compare late decisions under the permanent sampler. Several retained draft dependencies needed corrections. The endpoint distribution and the final partition constants are still open.
 * **#23**. [ReverseContinuumBox](../../KiwiLean/R033/ReverseContinuumBox.lean) proves a uniform overlap bound on the entire reversed half-line by Gaussian positive association. [ReverseCuts](../../KiwiLean/R033/ReverseCuts.lean) deduces uniqueness from invariance and cofinal physical cuts with likely good suffixes. Establishing these hypotheses for the candidate limits remains necessary.
 * **#33**. [Integral packing](../../KiwiLean/S0047/EnlargedTwelveResidualPacking.lean) supplies the matrix or layout in the residual range. [Optimality](../../KiwiLean/S0047/EnlargedTwelveResidualOptimal.lean) still requires the reduction and transfer interfaces.
+
+## Third proof checkpoint
+
+* **#7**. The [compact comparison](../../KiwiLean/R404/RingRoughCompactSharp.lean) reduces stability to comparisons in chart disks. Domain charts and the comparison hypothesis remain inputs.
+* **#12**. [One fixed exit mark](../../KiwiLean/R007/OrdinaryIntegerExitCap.lean) approximates all late integer comparisons, with an arbitrary dependent entrance test.
+* **#23**. [Finite tests](../../KiwiLean/R033/ReverseTests.lean) exhaust the half-line. The [weak-limit estimate](../../KiwiLean/R033/ReverseLikely.lean) controls bad tails given finite-window costs.
+* **#33**. The [index-12 classifier](../../KiwiLean/S0047/EnlargedTwelveHighClassifier.lean) bypasses the exceptional-pair table. [Thin columns](../../KiwiLean/S0047/EnlargedTwelveFreeColumns.lean) supplies the direct Hall cuts.
 
 These are intermediate results. All four ranked statements remain open in Lean.
 

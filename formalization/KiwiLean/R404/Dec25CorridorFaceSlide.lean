@@ -28,8 +28,8 @@ theorem face_slide (charts:DomainCharts)
     (a b:ℕ→Site)(C:ℕ)(close:∀n,latticeDist (a n) (b n)≤C)
     {ε:ℝ}(ep:0 < ε):
     ∀ᶠ n in atTop,∃ E:Set Config,MeasurableSet E ∧ (siteLaw critical).real E≤ε ∧
-       ((shiftConfig (a n))⁻¹'(faceDisk (u*R n) ⌊i*R n⌋₊ ∪ radial (u*R n) ⌊i*R n⌋₊)
-        ⊆ ((shiftConfig (b n))⁻¹'(faceDisk (v*R n) ⌊j*R n⌋₊ ∩ radial (v*R n) ⌊j*R n⌋₊))∪E):=by
+       ((shiftConfig (a n))⁻¹'(faceDisk (u*R n) ⌊i*R n⌋₊ ∪ Rim.radial (u*R n) ⌊i*R n⌋₊)
+        ⊆ ((shiftConfig (b n))⁻¹'(faceDisk (v*R n) ⌊j*R n⌋₊ ∩ Rim.radial (v*R n) ⌊j*R n⌋₊))∪E):=by
   obtain ⟨B,hB,price⟩:=microscopic_corner_tails (show 0 < ε/2 by linarith)
   let m:ℝ:=(u+v)/2
   have vm:v < m:=by dsimp [m];linarith
@@ -80,7 +80,7 @@ theorem face_slide (charts:DomainCharts)
     rw [dist];dsimp only [t,U];linarith only [room,cut]
   have farther:V+euclideanRadius c≤U-1:=by dsimp only [c,U,V];linarith only [outer,cut]
   have result (d:ℝ)(w₁:2*((t:ℝ)+1+latticeDist 0 c)+1 < d)(w₂:V+euclideanRadius c≤d)
-      (A:shiftConfig (a n) w∈radial d s): Nonempty (InnerOrdered t {q|V≤euclideanRadius q} (shiftConfig (b n) w)):=by
+      (A:shiftConfig (a n) w∈Rim.radial d s): Nonempty (InnerOrdered t {q|V≤euclideanRadius q} (shiftConfig (b n) w)):=by
     have H:=radial_shifted_ordered c tp inner' w₁ w₂ A
     simpa only [c,joinShift,Clock.diskExit] using H
   have target:Nonempty (InnerOrdered t {q|V≤euclideanRadius q} (shiftConfig (b n) w)):=by

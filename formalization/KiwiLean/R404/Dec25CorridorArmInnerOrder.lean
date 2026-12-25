@@ -21,7 +21,7 @@ private theorem radius_shift_cost (c z:Site):euclideanRadius z≤euclideanRadius
 theorem radial_shifted_ordered {s t:ℕ}{R S:ℝ}{u:Config}(c:Site)
     (tp:1≤t)(inside_hole:s+latticeDist 0 c≤t)
     (room:2*((t:ℝ)+1+latticeDist 0 c)+1<R)(outer:S+euclideanRadius c≤R)
-    (present:u∈radial R s):
+    (present:u∈Rim.radial R s):
     Nonempty (InnerOrdered t (diskExit S) (shiftConfig c u)):=by
   obtain ⟨A⟩:=present
   have bound {z:Site}(h:latticeDist c z≤t+1):euclideanRadius z≤2*((t:ℝ)+1+latticeDist 0 c):=by
@@ -44,7 +44,7 @@ theorem radial_shifted_ordered {s t:ℕ}{R S:ℝ}{u:Config}(c:Site)
     linarith only [radius_shift_cost c (A.exit i),outer,A.far i]
 
 theorem radial_gives_ordered {s:ℕ}{R:ℝ}{u:Config}(sp:1≤s)(room:2*((s:ℝ)+3)<R)
-    (present:u∈radial R s):Nonempty (InnerOrdered s (diskExit R) u):=by
+    (present:u∈Rim.radial R s):Nonempty (InnerOrdered s (diskExit R) u):=by
   have z:latticeDist (0:Site) 0=0:=latticeDist_self _
   have f:shiftConfig (0:Site) u=u:=by funext x;simp [shiftConfig]
   simpa only [f] using radial_shifted_ordered 0 sp (by rw [z];omega) (by rw [z];push_cast;linarith)
