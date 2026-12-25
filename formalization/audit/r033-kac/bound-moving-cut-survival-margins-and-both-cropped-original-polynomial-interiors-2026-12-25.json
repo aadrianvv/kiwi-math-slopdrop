@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Conditional simultaneous bounds for two observed rows under the physical rare event, original own and opposing cropped polynomial interiors, and exact two-ended finite-word splicing. Unit Wiener cut Gram and independence on disjoint pieces; the full rescaled splice path law and leading persistence equivalent are not asserted.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.RadialShave",
+      "source": "163de6a42880ed9c80eb9971e509cd279e53f0c81a605dc52a9f92522367561c",
+      "object": "6d180186b49939a070155d43f5af5c7bef33b92cbe938c831a26265c32d307b4",
+      "deps": {
+        "KiwiLean.R033.PhysicalNearTighten": "128dcba58ada54ef52f5da30fdd5ea6603308e8a2b8533c112cbcf688cdda7fb",
+        "KiwiLean.R033.ContinuumMargin": "8ce79a9050aa6caf11d6c1f9125e3cb075771ea7a90e97c314f0d92ed86069f3"
+      },
+      "log": "'KiwiLean.R033.finite_window_radial_shave' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.far_shave_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RadialShave.lean"
+    },
+    {
+      "module": "KiwiLean.R033.TwoObservedRows",
+      "source": "1aeaeb16d684a08268b8b8a4a048842d047027030bc3612971ee976134f24516",
+      "object": "c20a920ec1311ef2489d1c17105b0ac6e73cea0d59e5790c2d6df62202202201",
+      "deps": {
+        "KiwiLean.R033.ObservedJointSquares": "710acb06a2a3b7886bddfb00eaceb71fe2e1c4c954bb59cdf51607f3a3ad1e59"
+      },
+      "log": "'KiwiLean.R033.two_observed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TwoObservedRows.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WienerCutGram",
+      "source": "739a63060b69203e773df13c4b8715cd4d11d519d9b88c4e62a33e29a3c02ef5",
+      "object": "80d9728ef8750b4d4bc7b59f3477ab705c84b6f53dad4f90232dae458c2c48b7",
+      "deps": {
+        "KiwiLean.P4a.MolchanScaling": "022ead5f9505be041f4123047402a9a04ab0e8e4381faeee0ee8af30f843d79a",
+        "KiwiLean.P4b.FBMQuarterLaw": "248b9a81aad0e240dcb7c9e27595dbc402748357024c5003f600a5a4d9a6c571"
+      },
+      "log": "'KiwiLean.R033.wEval_cov' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.prod_sum_cov' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WienerCutGram.lean"
+    },
+    {
+      "module": "KiwiLean.R033.DyadInteriorWords",
+      "source": "d0f3ef64e1f5f96c894dc28ab210f0701dbc900de78c4cf8cc60faf9023d8bd2",
+      "object": "913a3b1ec26e1b7e1b6c45150704deeec26af9a3be6aefd2b22dae2b44427057",
+      "deps": {
+        "KiwiLean.R033.ReverseAbelWord": "396bc8c173aac4a0a6fc7867cb7474db3ad0c3a16a010384e53c01b5b936c003",
+        "KiwiLean.R033.DyadWordCut": "bea2f4df08f726bdb289ef922a36c682d036624c1f69ed471cf01e642603032b",
+        "KiwiLean.R033.DyadCutInterval": "661e3af8dd11b56381a222470fc8ba2b00d74a731b24ef9b546f4c4d300145d2",
+        "KiwiLean.R033.ThreePieceRead": "cf115f2a05aa521da949d9f36874001f3748b6e3b73b8015593dba310d2c1788"
+      },
+      "log": "'KiwiLean.R033.cropped_own_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.cropped_opposite_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DyadInteriorWords.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SpliceTwoWords",
+      "source": "286f46ad4debc36b8bca069cd06292cba4728a43e1c8db914f6c43f0867c2c23",
+      "object": "4db969a417a9a302a4c59b79c4b7f9c0a41886f37888e535e77f28a866ce3bc6",
+      "deps": {
+        "KiwiLean.R033.ReversePiece": "d7eda0bff060a69ef6a58118acd0ebdbfa5195c28a4ddcd4a9de299ca27eebb6",
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49"
+      },
+      "log": "'KiwiLean.R033.large_prefix_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.small_prefix_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.reflected_end_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SpliceTwoWords.lean"
+    }
+  ]
+}
