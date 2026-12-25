@@ -5,6 +5,8 @@
 > **Scope & Prior-Work Credit:** Real-rootedness at n−4, relative to Zhang–Kitaev's Theorem 2 formula (their v3 §6 leaves real-rootedness open); the n−2 (Brändén; Zhang) and n−3 (Ma, arXiv:2611.37621) diagonals are prior and distinct.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-56-7.md)
+>
+> **Lean ranked closure (2026-12-25):** `KiwiLean.Wave56_7.west_diagonal_verified` proves the base value and full `n−4` diagonal for the actual West descent polynomials. The [strict 177-module cold replay](../../../formalization/WAVE56-7-SCOPE.md) passed with 175 reports using only `propext`, `Classical.choice`, and `Quot.sound`; `zhangKitaevFormula_verified` also discharges the formerly external formula hypothesis.
 
 ---
 
@@ -18,7 +20,7 @@
 6W_{n,n-4}=6A_n-26xA_{n-2}-(15n-30)x(x+1)A_{n-3}-\bigl((3n^2-12n+10)(x^3+x)+(12n^2-48n+28)x^2\bigr)A_{n-4}.
 ```
 
-In Lean this identity is an explicit hypothesis (`ZhangKitaevFormula`), which is why the badge is 🟡; everything downstream of it is Lean-checked.
+In Lean, `zhangKitaevFormula_verified` now proves this identity for the actual recursively defined West sorting map and descent polynomials. The final `west_diagonal_verified` therefore has no external formula or enumeration premise; the older `ZhangKitaevFormula` interface remains only as a general conditional lemma.
 
 ## Cayley transform and interlacing facts
 

@@ -922,3 +922,7 @@ The [nineteen-module R229 development](R229-SCOPE.md) proves the complete ranked
 ## Audit C3: sharp closed-neighborhood maxima (✅ full ranked closure)
 
 [`sharp_ratio_kernel`](AUDIT-C3-SCOPE.md) proves the exact universal bound `81215/144144` for the actual expected number of distinct strict closed-neighborhood maximizers in every finite connected simple graph of order at least two, together with equality exactly for a cycle of length at least five with three pendant leaves per core vertex. The former `Certificate` premise is discharged by `checkedCertificate`: all 93 medium batches and the complete low-certificate tree are kernel-checked, with no Python or native-computation input. Run `./replays/check-audit-c3-cold.sh` for the strict 127-module cold replay and 79 allowed-axiom reports.
+
+## Wave 56.7: real-rooted `(n−4)`-stack-sortable descents (✅ full ranked closure)
+
+[`west_diagonal_verified`](WAVE56-7-SCOPE.md) proves `W_{4,0}=1` and, for every `n≥5`, that the actual West stack-sorting descent polynomial `W_{n,n−4}` is nonzero of degree `n−1` with exactly `n−1` distinct strictly negative real roots. The development derives the formerly external Zhang–Kitaev coefficient identity from the recursive sorting map by exact profile tallies and generating-function extraction, then combines finite root certificates with analytic interlacing. Run `./replays/check-wave56-7-cold.sh` for the strict 177-module cold replay and 175 allowed-axiom reports.

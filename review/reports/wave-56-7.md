@@ -33,7 +33,8 @@ sums $X^{\mathrm{des}}$ over permutations sorted by $t$ iterations of `westStack
 ($LnR\mapsto s(L)s(R)n$), and `ZhangKitaevFormula` is, for $n\ge6$,
 $6W_{n,n-4}=6A_n-26XA_{n-2}-(15n-30)X(X+1)A_{n-3}-((3n^2-12n+10)(X^3+X)+(12n^2-48n+28)X^2)A_{n-4}$
 — term-by-term identical to ZK Theorem 2 (checked against the PDF). Also unconditional
-`west6_formula_diagonal` for the explicit polynomial. Badge 🟡 and SCOPES text accurate.
+`west6_formula_diagonal` for the explicit polynomial. At this review the badge was 🟡 because
+the formula remained a premise; the strict closure addendum below supersedes that status.
 
 ## 2. Correctness
 
@@ -87,3 +88,9 @@ None mathematical. `catalog.tsv` credit column for Wave 56.7, replace
 "Real-rootedness at n-4 (Kitaev–Zhang v3 §5 leaves n-4 open; known n-2 is distinct)." with
 "Real-rootedness at n−4, relative to Zhang–Kitaev's Theorem 2 formula (their v3 §6 leaves real-rootedness open); the n−2 (Brändén; Zhang) and n−3 (Ma, arXiv:2611.37621) diagonals are prior and distinct."
 Rank 57 looks reasonable.
+
+## Addendum (25 December 2026): unconditional strict cold closure
+
+A fresh semantics audit confirmed that `westDescentPoly` sums descent monomials over actual permutation words sorted by iterated `westStackSort`, and that `DistinctNegativeRoots` proves nonzero full degree `n−1`, root cardinality `n−1`, nonduplication, and strict negativity. The final `west_diagonal_verified` covers the base value and every `n≥5`. Crucially, `zhangKitaevFormula_verified` now proves the formerly external coefficient identity from the actual map by exact profile classification/tallies and generating-function extraction.
+
+The strict source-hashed 177-module cold replay passed from an empty local olean directory with warnings as errors and `--error=hasSorry`. All 175 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound` (some computational reports use fewer), and the whole-closure scan found no `sorry`, `admit`, `native_decide`, or custom axioms. See `formalization/WAVE56-7-SCOPE.md` and `formalization/replays/check-wave56-7-cold.sh`.
