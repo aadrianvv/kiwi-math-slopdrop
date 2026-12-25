@@ -44,10 +44,18 @@ theorem realised_original_heat_budget {Ω ι:Type}[MeasurableSpace Ω]{P:Measure
       t k T1 F times levels
     filter_upwards [R] with z hz d
     have H:=hz M mp sz d (g z)
-    simpa only [read,x,g,w,h,L,n,hybridHeat,hybridGain,if_pos stable,packetHeat,Nat.cast_add] using H
+    have sh:hybridHeat M b=(fun _:ℕ=>1/(packetStart b:ℝ)):=by
+      funext i; exact if_pos stable
+    have sg:hybridGain b=(fun _:Fin (packetCount b)=>0):=by
+      funext i; exact if_pos stable
+    have pa:packetHeat M b=(fun i:ℕ=>((packetStart b:ℝ)+i)/M):=by
+      funext i;unfold packetHeat;rw [Nat.cast_add]
+    simpa [read,x,g,w,h,L,n,sh,sg,pa] using H
   · filter_upwards [] with z d
     have H:0≤min 1 ((d:ℝ)/L)*3:=mul_nonneg (le_min zero_le_one (by positivity)) (by norm_num)
-    simpa only [h,hybridHeat,if_neg stable] using
+    have sh:hybridHeat M b=packetHeat M b:=by
+      funext i; exact if_neg stable
+    simpa only [h,sh] using
       (le_add_of_nonneg_right H:abs (read (packetHeat M b) (packetHeat_pos mp b) d z)≤_)
 #print axioms realised_original_heat_budget
 end KiwiLean.R007.BlockApprox

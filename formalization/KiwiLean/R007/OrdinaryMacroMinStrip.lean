@@ -43,7 +43,7 @@ theorem true_marked_minimum_strip {Ω I E:Type}[MeasurableSpace Ω][MeasurableSp
     rwa [←J.map_add,show u i+v=g i from sub_add_cancel _ _] at H
   have word:{z:E×Ω|abs (s.inf' non (fun i=>f i z.1+J (g i) z.2))≤δ}=ᵐ[μ.prod P]
     {z:E×Ω|abs (F (z.1,sheetRead J u z.2)+J v z.2)≤δ}:=by
-    filter_upwards [(quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae eq] with z hz
+    filter_upwards [(Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae eq] with z hz
     apply propext
     change |s.inf' non (fun i=>f i z.1+J (g i) z.2)|≤δ ↔ _
     have H:=finite_min_translate s non (fun i=>f i z.1+J (u i) z.2) (J v z.2)
@@ -54,4 +54,3 @@ theorem true_marked_minimum_strip {Ω I E:Type}[MeasurableSpace Ω][MeasurableSp
   exact genuine_independent_macro_strip J law μ u v vp ortho F fM dp
 #print axioms true_marked_minimum_strip
 end KiwiLean.R007.Gaussian
-

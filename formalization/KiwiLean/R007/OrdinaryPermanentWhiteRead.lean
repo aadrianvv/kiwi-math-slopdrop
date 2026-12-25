@@ -39,7 +39,7 @@ theorem permanent_white_gap {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
   have E:∀ᵐp ∂((P.restrict A).prod P),
       (∀(b:PacketIndex m)(i:Fin (packetCount b)),W p.1 b i=cellSD (hybridHeat M b i.val)*J (logCell (packetStart b+i.val)) p.1) ∧
       (∀(b:PacketIndex m)(i:Fin (packetCount b)),W p.2 b i=cellSD (hybridHeat M b i.val)*J (logCell (packetStart b+i.val)) p.2):=by
-    exact (quasiMeasurePreserving_fst.ae (ae_restrict_of_ae B)).and (quasiMeasurePreserving_snd.ae B)
+    exact (Measure.quasiMeasurePreserving_fst.ae (ae_restrict_of_ae B)).and (Measure.quasiMeasurePreserving_snd.ae B)
   filter_upwards [lawL.quasiMeasurePreserving.ae E] with z eq k
   let v:=fun (b:PacketIndex m)(i:Fin (packetCount b))=>
        keepGain (hybridGain b i)*W z.1.1.1 b i+hybridGain b i*W z.1.1.2 b i

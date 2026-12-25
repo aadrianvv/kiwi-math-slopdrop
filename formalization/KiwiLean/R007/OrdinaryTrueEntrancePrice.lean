@@ -18,7 +18,7 @@ theorem unit_rank_readout {d k:ℕ}(kp:0<k)(x:Fin (d+1)→ℕ)(v:Fin d→ℕ)(j:
       base,one_mul]
     omega
   unfold rdgap
-  simp only [Prod.snd,Prod.fst,plus,Nat.cast_add];ring
+  simp only [plus,Nat.cast_add];ring
 
 theorem literal_cut_entrance_price {Ω:Type*}[MeasurableSpace Ω](μ:Measure Ω)
     {d:ℕ}(s:Finset ℕ)(ne:s.Nonempty)(pos:∀k∈s,0<k)

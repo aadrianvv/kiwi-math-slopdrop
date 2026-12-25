@@ -22,7 +22,7 @@ theorem exported_reserve_standard {Ω I:Type}[MeasurableSpace Ω]{P:Measure Ω}
     ∀ᵐz ∂P,J v z=‖v‖*J w z:=by
   intro w
   have sm:Measurable (sheetRead J u):=Measurable.of_eval (fun i=>eval_meas J _)
-  have ws:⟪u ·,w⟫=fun _:I=>(0:ℝ):=by
+  have ws:(fun i:I=>⟪u i,w⟫)=fun _:I=>(0:ℝ):=by
     funext i;change ⟪u i,‖v‖⁻¹ • v⟫=0
     rw [real_inner_smul_right,orth,mul_zero]
   have ind:IndepFun (sheetRead J u) (fun z=>J w z) P:=
@@ -41,7 +41,7 @@ theorem exported_reserve_standard {Ω I:Type}[MeasurableSpace Ω]{P:Measure Ω}
 theorem reserve_packet_export_orthogonal {L n:ℕ}(a:Fin n→ℝ) {j:ℕ}(out:∀i:Fin n,j≠L+i.val):
     ⟪logCell j,∑i,a i • logCell (L+i.val)⟫=(0:ℝ):=by
   rw [inner_sum];apply sum_eq_zero
-  intro i _;rw [real_inner_smul_right,logCell_inner,if_neg (out i),mul_zero]
+  intro i _;rw [real_inner_smul_right,logCell_inner,ite_eq_right (out i),mul_zero]
 
 theorem genuine_independent_macro_strip {Ω I E:Type}[MeasurableSpace Ω][MeasurableSpace E]
     {P:Measure Ω}[IsProbabilityMeasure P](J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P)
@@ -63,12 +63,12 @@ theorem genuine_independent_macro_strip {Ω I E:Type}[MeasurableSpace Ω][Measur
   have sm:MeasurableSet S:=measurableSet_le (continuous_abs.measurable.comp
     ((fm.comp measurable_fst).add (measurable_const.mul measurable_snd))) measurable_const
   have eq:{z:E×Ω|abs (f (z.1,sheetRead J u z.2)+J v z.2)≤δ}=ᵐ[μ.prod P] Φ ⁻¹' S:=by
-    filter_upwards [(quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae aeV] with z h
+    filter_upwards [(Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae aeV] with z h
     apply propext;change abs (_+J v z.2)≤δ ↔ abs (_+‖v‖*J w z.2)≤δ
     rw [h]
   rw [measureReal_congr eq,KiwiLean.R007.BlockApprox.global_packet_event C S sm]
   have mass:(μ.prod M).real univ=μ.real univ:=by
-    rw [←Set.univ_prod_univ,measureReal_prod_prod,probReal_univ,mul_one]
+    rw [←Set.univ_prod_univ,measureReal_prod_prod,show M.real univ=1 from probReal_univ,mul_one]
   exact (fresh_reserve_strip (μ.prod M) fm vp dp).trans_eq (by rw [mass])
 
 #print axioms genuine_independent_macro_strip

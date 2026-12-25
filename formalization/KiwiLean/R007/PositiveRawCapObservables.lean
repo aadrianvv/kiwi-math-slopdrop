@@ -50,13 +50,14 @@ theorem actual_positive_observable_limit {Ω X:Type}[MeasurableSpace Ω][Measura
   have me:MeasurableSet (F n):=by
     have ll:Measurable (rawCapRead J 0 u):=Measurable.of_eval (fun _=>eval_meas J _)
     have rr:Measurable (rawCapRead J (T n-R) v):=Measurable.of_eval (fun _=>eval_meas J _)
-    exact (measurableSet_le (by fun_prop) (ml.comp (by fun_prop [ll]))).inter
-      ((measurableSet_le (by fun_prop) (mr.comp (by fun_prop [rr]))).inter (am.preimage measurable_snd))
+    exact (measurableSet_le (by fun_prop) (ml.comp ((measurable_fst.comp measurable_fst).prodMk (ll.comp measurable_snd)))).inter
+      ((measurableSet_le (by fun_prop) (mr.comp ((measurable_fst.comp measurable_fst).prodMk (rr.comp measurable_snd)))).inter (am.preimage measurable_snd))
   change ((ν.prod V).prod P).real (F n)=_
   rw [finite_real_prod_sections _ _ me]
   have C:Integrable (fun z:X×(ℝ×ℝ)=>P.real (Prod.mk z ⁻¹' F n)) (ν.prod V):=by
     apply (integrable_const (1:ℝ)).mono (measurable_measure_prodMk_left me).ennreal_toReal.aestronglyMeasurable
     apply ae_of_all;intro z
+    change ‖P.real (Prod.mk z ⁻¹' F n)‖≤‖(1:ℝ)‖
     rw [Real.norm_of_nonneg measureReal_nonneg,Real.norm_of_nonneg zero_le_one]
     exact measureReal_le_one
   rw [integral_prod _ C]
@@ -67,7 +68,7 @@ theorem actual_positive_observable_limit {Ω X:Type}[MeasurableSpace Ω][Measura
   change (∫y,P.real (Prod.mk y ⁻¹' S) ∂V)=_
   rw [←finite_real_prod_sections V P sm]
   have sw:MeasurePreserving Prod.swap (P.prod V) (V.prod P):=Measure.measurePreserving_swap
-  rw [←global_packet_event sw S sm,finite_real_prod_sections P V (sm.preimage measurable_swap),
+  rw [←sw.measureReal_preimage sm.nullMeasurableSet,finite_real_prod_sections P V (sm.preimage measurable_swap),
      ←integral_indicator am]
   apply integral_congr_ae;apply ae_of_all;intro w
   by_cases hw:w∈A n

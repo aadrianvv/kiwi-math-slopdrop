@@ -1,5 +1,4 @@
-import KiwiLean.R007.OrdinaryTrueFreshWing
-import KiwiLean.R007.OrdinaryTrueNonfreeWing
+import KiwiLean.R007.OrdinaryPermanentAllBudgets
 import KiwiLean.R007.CanonicalGibbsCutCensus
 import KiwiLean.R007.OrdinaryPhysicalJointBill
 /-! Honest all-cut census for the single permanent, internally rotated
@@ -34,46 +33,17 @@ theorem permanent_physical_cut_census {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω
     Q.real {z|∃l:ℕ,0<l ∧ l≤m ∧ 2*gridCutAllowance m r u l<
       abs (lowGap M (F z) l-whiteGap (unpackPhysical hm (g false z)) (unpackPhysical hm (g true z)) l)/sqrt l}≤
       2*(P.real A*C*(sqrt (1*packetFactor^(2*p))/u^p)*2/(1-(packetGain/r)^p)):=by
-  obtain ⟨C,c0,S⟩:=permanent_nonfree_true_wing law p p48
-  obtain ⟨K,k0,H⟩:=permanent_singleton_true_wing law p (by omega)
-  refine ⟨C+K,add_nonneg c0 k0,?_⟩
+  obtain ⟨C,c0,shared⟩:=permanent_all_packet_budgets J law p p48
+  refine ⟨C,c0,?_⟩
   intro m hm M mp lim ι _ T t k T1 finish times levels U V A Q X w g v F
   refine ⟨ordinary_physical_experiment J law hm mp lim,?_⟩
   intro r u br ar r1 up
   let f:=fun (e:Bool)(b:PacketIndex m)(d:ℕ)(z:X)=>∑i∈range (packetCount b),rowWeight d (packetStart b) i*
       observedError (packetHeat M b) (packetHeat_pos mp b) (v e z b) (g e z b) i
-  have E(e:Bool)(b:PacketIndex m):∃B:X→ℝ,
-      (∀ᵐz ∂Q,∀d:ℕ,abs (f e b d z)≤min 1 ((d:ℝ)/packetStart b)*B z) ∧
-      ∀y:ℝ,0<y→Q.real {z|y≤B z}≤P.real A*(C+K)*sqrt (1*(physicalPacketScale (packetCount b))^(2*p)/y^(2*p)):=by
-    by_cases one:packetStart b=1
-    · have stable:stablePacket b:=by unfold stablePacket;rw [one];simpa only [one_pow] using hm
-      have n₁:packetCount b=1:=(stable_packet_is_full b stable).trans one
-      have h₁:hybridHeat M b=fun _=>1:=by funext i;simp only [hybridHeat,if_pos stable,one,Nat.cast_one,div_one]
-      have g₁:hybridGain b=fun _=>0:=by funext i;simp only [hybridGain,if_pos stable]
-      have F₁:log 2≤T:=le_trans (log_le_log (by norm_num) (by exact_mod_cast (show 2≤m+1 by omega))) finish
-      have cap:=packetHeat_le hm mp lim b (packet_limits hm b).2.1
-      have price:=H one n₁ (packet_limits hm b).2.1 (hybridHeat M b) h₁ (hybridGain b) g₁
-        (packetHeat M b) (packetHeat_pos mp b) cap t k T1 F₁ times levels b e
-      let x:=fun z:X=>freshExpVector (packetCount b) (wingSide e (z.2 b))
-      let B:=fun z:X=>freshCellBudget (x z ⟨0,(packet_limits hm b).2.1⟩,g e z b ⟨0,(packet_limits hm b).2.1⟩)
-      refine ⟨B,?_,?_⟩
-      · simpa only [f,v,roundedSeedValues,seedValues,singletonFree,one,decide_true,ite_true] using price.1
-      · intro y yp
-        exact (price.2 y yp).trans (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left c0) measureReal_nonneg) (sqrt_nonneg _))
-    · have nf:singletonFree b=false:=by simp only [singletonFree,decide_eq_false_iff_not,one,not_false_eq_true]
-      have λB:=S hm mp lim b nf e t k T1 finish times levels
-      let n:=packetCount b
-      let h:=hybridHeat M b
-      let B:=fun z:X=>(markedSeedCertificate (packet_limits hm b).2.1 h (hybrid_heat_pos mp b)
-        (fun _ hi=>hybrid_heat_cap hm mp lim b hi) (g e z b) (wingSide e (z.2 b))).2+3
-      refine ⟨B,λB.1,?_⟩
-      intro y yp
-      exact (λB.2 y yp).trans (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right k0) measureReal_nonneg) (sqrt_nonneg _))
+  have E:=shared hm mp lim t k T1 finish times levels
   choose B path cost using E
-  have S₂:=two_wing_cut_census Q hm B f r u (P.real A) (C+K) 1 p (by omega)
-    br ar r1 up measureReal_nonneg (add_nonneg c0 k0) zero_le_one path cost
+  have S₂:=two_wing_cut_census Q hm B f r u (P.real A) C 1 p (by omega)
+    br ar r1 up measureReal_nonneg c0 zero_le_one path cost
   apply (measureReal_mono (s₂:={z|∃l:ℕ,0<l∧l≤m ∧
     2*(sqrt 2*u*r^(packetDepth (Nat.log 2 m) (Nat.log 2 l))*(2/(1-(1/sqrt 2)/r)))<
       abs ((∑b:PacketIndex m,f false b l z)-(∑b:PacketIndex m,f true b l z))/sqrt l}) ?_ (measure_ne_top Q _)).trans S₂
@@ -86,3 +56,4 @@ theorem permanent_physical_cut_census {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω
 
 #print axioms permanent_physical_cut_census
 end KiwiLean.R007.BlockApprox
+

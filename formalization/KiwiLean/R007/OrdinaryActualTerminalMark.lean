@@ -27,7 +27,7 @@ theorem last_wing_excursion {Ω:Type*}{m:ℕ}{M w x η:ℝ}(F:Ω→ArrayPair m)(
   left
   refine ⟨m+1,by omega,le_rfl,?_⟩
   have sp:0<sqrt ((m:ℝ)+1):=sqrt_pos.mpr (by positivity)
-  have ht:0≤log ((m:ℝ)+1):=log_nonneg (by positivity)
+  have ht:0≤log ((m:ℝ)+1):=log_nonneg (le_add_of_nonneg_left (Nat.cast_nonneg _))
   have wh:=lt_of_not_ge h
   have hr: (x+w)*sqrt ((m:ℝ)+1)<rdgap m (F z)/(2*M):=(lt_div_iff₀ sp).mp hz
   have fl:=mul_lt_mul_of_pos_left wh sp

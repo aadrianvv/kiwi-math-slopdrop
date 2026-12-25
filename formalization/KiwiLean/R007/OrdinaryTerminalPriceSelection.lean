@@ -16,7 +16,7 @@ theorem choose_terminal_height {K q ε:ℝ}(q0:0≤q)(q1:q<1)(eps:0<ε):
   have h:Tendsto (fun j:ℕ=>K*q^j) atTop (𝓝 0):=by
     simpa only [mul_zero] using (tendsto_pow_atTop_nhds_zero_of_lt_one q0 q1).const_mul K
   exact (h.eventually (gt_mem_nhds (by linarith only [eps]:0<ε/3))).exists
-theorem choose_terminal_thresholds {a b ε:ℝ}{p:ℕ}(a0:0≤a)(b0:0≤b)(eps:0<ε)(hp:1≤p):
+theorem choose_terminal_thresholds {a b ε:ℝ}{p:ℕ}(_a0:0≤a)(b0:0≤b)(eps:0<ε)(hp:1≤p):
     ∃w x:ℝ,0<w ∧ a/w^p≤ε/3 ∧ exp (1/2-x)*b≤ε/3:=by
   let w:=max 1 (3*a/ε)
   have w1:1≤w:=le_max_left _ _

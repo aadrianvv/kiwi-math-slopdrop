@@ -15,7 +15,7 @@ def exitCellRaw (N:ℝ)(i:ℕ):ℝ→ℝ:=(exitCellI N i).indicator (fun _=>1)
 theorem exitCell_meas (N:ℝ)(i:ℕ):Measurable (exitCellRaw N i):=measurable_const.indicator measurableSet_Ioc
 theorem exitCell_mem (N:ℝ)(i:ℕ):MemLp (exitCellRaw N i) 2 volume:=by
   apply memLp_indicator_const _ measurableSet_Ioc.nullMeasurableSet (1:ℝ)
-  exact Or.inr ((measure_mono Ioc_subset_Icc_self).trans_lt isCompact_Icc.measure_lt_top).ne
+  exact Or.inr ((measure_mono Set.Ioc_subset_Icc_self).trans_lt isCompact_Icc.measure_lt_top).ne
 def unitExitCell (N:ℝ)(i:ℕ):Driving:=(positive_pull_mem (exitCell_meas N i) (exitCell_mem N i)).toLp _
 
 theorem normalized_original_cell {N:ℝ}(Np:0<N)(i:ℕ)(R:ℝ):
