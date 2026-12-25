@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 39.8 | ✅ Full ranked closure: mathlib's ordinary `extremalNumber 70 (cycleGraph 4)` is exactly 301, with a local degree-eight-cut upper proof and a kernel-checked literal 301-edge witness; no external enumeration premise remains. | [`wave39_8_ranked_closure`](KiwiLean/Wave39_8Closure.lean); [scope and strict nine-module replay](WAVE39-8-SCOPE.md), 28 allowed-axiom reports |
 | Wave 32.6 | ✅ Full ranked closure: every finite Steiner triple system incidence graph on at least three points has minimum PSD forcing number and exact finite treewidth both equal to `v−2`, proved by local haven and decomposition constructions. | [`wave32_6_ranked_closure`](KiwiLean/Wave32_6Closure.lean); [scope and strict ten-module replay](WAVE32-6-STEINER-PSD-SCOPE.md), 10 allowed-axiom reports |
 | Wave 45.3 | ✅ Full ranked closure: exact realizable-position characterization and position-set count for the unique Erdős–Szekeres subsequence, with an executable rolling evaluator and explicit `47*n^4` arithmetic bound. | [`wave45_3_ranked_closure`](KiwiLean/Wave45_3Closure.lean); [scope and strict seven-module replay](WAVE45-3-UNIQUE-POSITIONS-SCOPE.md), 15 allowed-axiom reports |
 | Wave 59.2 | ✅ Full ranked closure: the unique integral binomial-basis coefficients of nested binomials are log-concave with interval support for every positive `t,d`, including the exact evaluation identity. | [`wave59_2_ranked_closure`](KiwiLean/Wave59_2Closure.lean); [scope and strict three-module replay](WAVE59-2-NESTED-BINOMIAL-SCOPE.md), 24 allowed-axiom reports |
@@ -591,25 +592,15 @@ arbitrary colourings of the real interval. Run `bash replays/wave51-7-lean.sh`
 from this directory. The [independent C++ replay](replays/wave51-7.sh)
 uses a layered exhaustive search.
 
-**Hybrid: exact C₄-free extremal number at 70 vertices (Wave 39.8).**
-[`c4_free_edge_upper_of_certificate`](KiwiLean/Wave39_8.lean) reduces the
-upper bound to `¬ ∃ d : Profile, Survives d`. Lean verifies passing every
-filter: the degree and parity budget, both preliminary neighbor filters,
-each disjoint threshold cut and its balanced-pair lower bounds, and the
-complementary cut bounds, parity and paired inequalities. It also checks
-the edge-deletion reduction from more than 302 edges to exactly 302.
-
-The [external replay](../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/checks/replay_c4free70.sh)
-checks the finite premise by grouping vertices of equal degree into
-multiplicities; see the [exhaustiveness argument](../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md).
-The Lean definition uses equivalent per-vertex sums and explicitly matches
-the C++ threshold ranges and the quotient-and-remainder pair budget. The
-complementary upper-degree sum is `604 - DL` by partitioning the profile.
-The script also checks the independent 301-edge polarity witness. Neither
-external computation is claimed kernel-verified. From this directory run
-`bash ../results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/checks/replay_c4free70.sh`.
-Cache the additional import with
-`lake exe cache get Mathlib.Combinatorics.SimpleGraph.DegreeSum`.
+**Full Lean answer: exact C₄-free extremal number at 70 vertices (Wave 39.8).**
+[`wave39_8_ranked_closure`](KiwiLean/Wave39_8Closure.lean) proves mathlib's ordinary
+`extremalNumber 70 (cycleGraph 4) = 301`. `graph_survives` derives every certificate
+field from an actual 302-edge C₄-free graph, while `no_surviving_profile` rules out
+every such profile by the local degree-eight complementary cut and aggregate
+deficit estimates. The literal 70-vertex witness is kernel-checked to have exactly
+301 edges and at most one common neighbor for every distinct pair. No external
+enumeration is a premise. Run `./replays/check-wave39-8.sh` for the strict
+nine-module cold replay with 28 allowed-axiom reports; see [the full scope](WAVE39-8-SCOPE.md).
 
 **Full Lean answer to the original target of Wave 60.4.** [`wave60_4_ranked_closure`](KiwiLean/Wave60_4Closure.lean) proves divisor-six divergence, the exact even/odd zero-orbit dichotomy and odd formula, and the complete periodic-seed and unbounded-orbit classifications for every even divisor. The all-start dyadic block classification and fixed-point companion are also formalized in [Wave60_4Orbits](KiwiLean/Wave60_4Orbits.lean). Run `./replays/check-wave60-4.sh` for the strict three-module cold replay with 12 allowed-axiom reports; see [the full scope](WAVE60-4-SCOPE.md).
 

@@ -1,14 +1,14 @@
 ---
 id: Wave 39.8
-rank: 31
+rank: 1737
 path: results/graphs-and-algorithms/wave-39-8-c4-free-extremal-70-vertices/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
 prior_work: NO-EARLIER-MATCH — known tables stop at n=40 (McKay/OEIS A006855); ER_8 deletion construction classical
-replay: PASS
-computation_role: THEOREM-CRITICAL
+replay: formalization/replays/check-wave39-8.sh — strict nine-module cold replay, 28 allowed-axiom reports
+computation_role: SANITY-ONLY for the current closure — the historical external enumeration is superseded by the local degree-eight-cut proof
 status_change: none
 math_repairs: 0
 open_gaps: 0
@@ -75,4 +75,16 @@ Queries: TheoremDB page; OEIS A006855 (values to n = 40, Alekseyev upper bounds 
 
 ## 8. Open gaps and coordinator requests
 
-None. Optional catalog precision for credit_and_scope_notes: "Credits the classical ER_8 polarity-deletion construction and Füredi/FKNW-style counting; retained contribution is the exact n=70 upper certificate (no earlier value: tables stop at n=40)."
+None. Optional catalog precision for credit_and_scope_notes: "Credits the classical ER_8 polarity-deletion construction and Füredi/FKNW-style counting; retained contribution is the exact n=70 upper certificate (no earlier value: tables stop at n=40)." The current `integration/ranking.tsv` assigns rank 1737.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+The older report treated the external degree-profile enumeration as theorem-critical. The current Lean
+development has since proved `no_surviving_profile` locally: `graph_survives` derives every `Survives`
+field from an actual graph, and the degree-eight complementary cut contradicts the aggregate estimates.
+Thus `ex_70_C4`, and the new alias `wave39_8_ranked_closure`, need no external enumeration premise.
+The literal 301-edge witness is also kernel-checked.
+
+Added `WAVE39-8-SCOPE.md` and replaced the warm replay with a strict nine-module cold replay. All 28
+reports contain only `propext`, `Classical.choice`, and `Quot.sound`; the manuscript and README now
+identify the older external computation as historical sanity rather than a current premise.

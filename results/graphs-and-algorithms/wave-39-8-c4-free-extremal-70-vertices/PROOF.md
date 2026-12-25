@@ -1,7 +1,7 @@
 > **ID:** `Wave 39.8` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2026
 > **Target / Source:** [TheoremDB P4426](https://theoremdb.org/statements/P4426/)
-> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ `wave39_8_ranked_closure` proves mathlib's ordinary `extremalNumber 70 (cycleGraph 4) = 301` unconditionally in Lean 4, using a local degree-eight-cut upper proof and a kernel-checked 301-edge witness. [Full scope and strict nine-module replay](../../../formalization/WAVE39-8-SCOPE.md), with 28 allowed-axiom reports.
 > **Scope & Prior-Work Credit:** Credits classical lower construction; retained contribution is the exact n=70 upper certificate (distinct from bipartite Zarankiewicz).
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-39-8.md)
@@ -136,7 +136,7 @@ What this writeup adds: the matching upper bound $`\mathrm{ex}(70,C_4)\le301`$, 
 
 ## Reproducible replay & verification record
 
-**Role of the computation.** The degree-profile enumeration (`c4free70_degree_certificate.cpp`) is **THEOREM-CRITICAL**: the upper bound is exactly the statement that it leaves 0 profiles. The witness scripts are THEOREM-CRITICAL for the lower bound (which is also checkable by hand from the description above). Verification campaign additions (see [`checks/REPLAY.md`](checks/REPLAY.md)): an independent re-implementation of the certificate written from the mathematics above (`independent_degree_certificate.cpp`, which reproduces the bundled stage counts exactly and also gives 0 survivors when *every* threshold is tested), a SANITY-ONLY run of the same necessary conditions for $`10\le n\le40`$ showing they never exclude the known value $`\mathrm{ex}(n,C_4)`$ from OEIS A006855, and an independent rebuild of the witness over a different model of $`\mathrm{GF}(8)`$ (`bash checks/replay_independent.sh`, about 3 minutes).
+**Role of the computation.** The current ranked closure is `wave39_8_ranked_closure`, and it is unconditional in Lean: `graph_survives` proves every certificate field necessary for an actual graph, while `no_surviving_profile` excludes every profile by the local degree-eight cut. The literal witness is also kernel-checked. The older degree-profile enumeration (`c4free70_degree_certificate.cpp`) and external witness scripts are therefore independent historical sanity checks, **not theorem-critical premises** of the current closure. Verification campaign additions (see [`checks/REPLAY.md`](checks/REPLAY.md)) included an independent re-implementation of the older certificate, small-order soundness checks, and an independent rebuild of the witness over a different model of $`\mathrm{GF}(8)`$.
 
 From the repository root:
 
