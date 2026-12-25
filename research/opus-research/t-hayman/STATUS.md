@@ -22,3 +22,11 @@ Read: all 257 entries of arXiv:1809.07200 marked "No progress on this problem ha
 - 6.19 idea in detail: for univalent f, the block sums satisfy sum over 2^j<=n<2^(j+1) of |a_n| <= (area of f(1-2^-j<|z|<1-2^-j-1))^(1/2) up to a constant. For a tree of
   channels filling positive area each generation contributes O(1), so the sum just diverges. Slits at the N-th roots of unity (z^N symmetry)
   gain a factor; the plan is f_{n+1} = f_n o phi_n with phi_n a map onto the disc minus N_n thin radial slits of variable depth. Not carried out.
+
+## Update 2026-12-25: Problem 6.19 has a written proof
+
+- Answer yes for (a), hence for (b): see `research/opus-research/univalent-wiener-osgood/PROOF.md`. It does not use the slit-map
+  scheme sketched above, which I could not close: with decoupled scales every level again costs O(1) or more in the l1 norm.
+- What replaced it: an explicit sum of logarithms drawing an H-tree. Level n has the coefficient factor prod_{j<=n} 2 sin(k l_j),
+  whose l1 mean is smaller than its l2 mean by a fixed factor per level, so the borderline series becomes geometric.
+- 5.75 against Bourgain 1993: still not looked up.

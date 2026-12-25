@@ -139,3 +139,33 @@ Steps to check first: the disintegration in step 2 of the equality case; the use
 density on all of `R^n`; the multiplier argument in Theorem D.
 
 `check_shadows.py` is a floating-point sanity check only (minimum ratio 1.2055 in (1) over 400 random unions of balls).
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no mathematical error**
+([report](../shadow-petty-review/REPORT.md)). The PARTIAL label is right (2 ≤ k ≤ n−2 stays open). The repairs are
+attributions, and they shrink the novelty claims. Not human peer review. The edits below have not been carried
+out in the text above.
+
+1. **A, inequality:** known in full generality: Abas, Proposition 11.1, covers all finite even measures not
+   carried by a great subsphere (the text cites only his Theorem 5). **A, equality for densities positive a.e.:**
+   Abas has it for positive continuous densities, so this is a modest extension. **B:** known (Abas, Theorem 6).
+2. **C (equality for lines):** not found stated for n ≥ 3, but a three-line corollary of earlier preprints:
+   Milman–Yehudayoff's Remark 8.2 with Karasev–Petrunin–Plakhov, arXiv:2606.10608, Corollary 1.2 and the equality
+   case of Theorem 1.1. State this and credit their equality case.
+3. **D (domination):** not found for n ≥ 3; for n = 2 it is Milman–Yehudayoff's body K̃; it is equivalent by
+   duality to inequality (1). This is the most original part; it could be in older convexity literature under
+   another name (the weakest part of the search).
+4. **E (weaker exponent):** essentially known: Milman–Yehudayoff, Remark 7.7, formula (7.7), has the same exponent
+   and proof for convex bodies; the compact case swaps in Abas's Theorem 6. Drop the novelty suggestion.
+5. **Gardner's Problem 9.4.** The book's text was not available; his update 3.0 (p. 48 and its summary list)
+   counts i = 1 as solved by the inequality alone. On that evidence, equality for k = 1 is only
+   Milman–Yehudayoff's Remark 8.2 question, not an open part of Problem 9.4.
+6. **The three steps the author doubted hold:** the disintegration and Fubini argument in the equality case (it
+   uses only lines that meet K, as it must); McCann's equation needs no support condition on the target density
+   (recalled, not reopened); in D a strict Slater point exists and the cylinder test and limit are correct.
+7. **Numerics by the referee** (floating point): C on a ball plus a point, a ball plus a segment, a ball with a
+   cavity, two balls; D for two unit balls in ℝ³ (the ellipsoid with semi-axes 1, 1, 2 fits under all shadows,
+   with contact); inequality (1) with ratio exactly 1 for eight cubes with atoms on the axes; E for two balls in
+   ℝ⁴ with k = 2 (exponent −3, and also the open exponent −4).
+8. **Not checked:** the full proofs in Abas and in Karasev–Petrunin–Plakhov (both unrefereed preprints).

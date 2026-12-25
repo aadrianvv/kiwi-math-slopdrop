@@ -203,3 +203,31 @@ and Conjecture 5.7 is proved as posed (read in arXiv:0707.4299v1: unit ball, d �
    Pascu–Gageonea, Semantic Scholar, zbMATH, Crossref, arXiv, the web). Not reached: MathSciNet, Google Scholar,
    a 2013 paper on reflected Bessel processes, Burdzy's 2014 chapter "Neumann heat kernel monotonicity";
    hexagonmath.org was not browsed. Novelty is likely, not certain.
+
+## Remarks added after the second review
+
+A second independent AI referee, working without the first report, found **no gap**
+([report](../balldiagonal-review2/REPORT.md)): the two-point inequality, monotonicity and strictness for every
+fixed t are correct. It agrees that one sentence is missing (why the limit at |x| = 1 is finite). Not human peer
+review.
+
+1. **Inputs derived before reading the text.** (1 − q)G(q) is nonincreasing for all ν ≥ −1/2, and the mirror
+   computation gives exactly this as the condition needed; an exact symbolic identity shows dσ/ds is the Lemma 1
+   term plus three nonnegative terms.
+2. **Stochastic part.** The sphere is never reached; the coupling is well defined up to its lifetime, which can
+   only end by meeting; the mirror normal and offset have no martingale part (full Itô computation, d = 1
+   separately). The strong Markov property and a reflection principle are not needed: before meeting, X_t cannot
+   be in the small ball around z; after meeting, the copies coincide.
+3. **Strictness, a shorter independent argument.** For d ≥ 2 evaluate the continued identity at
+   r = j_{ν,2}/j_{ν,1}: every term must vanish, contradicting the McMahon asymptotics of Bessel zeros. For d = 1
+   compare one Fourier coefficient (zero-counting alone fails there).
+4. **Numerics without Bessel functions** (floating point, evidence only): method of images for d = 1 (t from 10⁻⁴
+   to 3) and finite differences over all angular degrees for d = 3, 5, 11 (t from 10⁻³ to 0.3). The diagonal ratio
+   increased at every step; the two-point inequality held for d = 1 and 3 up to rounding. Near the sphere
+   curvature lowers the ratio below the half-space approximation (factor 0.45 at d = 11, t = 0.01, δ = 0.02), but
+   it still increases.
+5. **Source.** Conjecture 5.7 is quoted accurately; the paper gives no partial result towards it, and Bañuelos's
+   AIM slides (Problem 4) call it open even for the disc.
+6. **Literature.** No earlier proof or counterexample found (web incl. hexagonmath.org and zenodo.org, OpenAlex,
+   Crossref, Zenodo, zbMATH, arXiv). Not reached: Semantic Scholar, MathSciNet, Google Scholar, the 2014 chapter
+   "Neumann heat kernel monotonicity". Novelty is likely, not certain.

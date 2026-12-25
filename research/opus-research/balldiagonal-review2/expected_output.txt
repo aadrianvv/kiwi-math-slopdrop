@@ -1,0 +1,31 @@
+identities ok: ds/dt = a(G0p0-G1p1)/(p0-p1) + (G1-G0)/l*[(1-a^2-|z_perp|^2)/2 + |z_perp-mu|^2/2 + l^2/8]
+Ito ok: n has no martingale part and no second-order correction
+d=1 images t=0.0001 min rel. increment 4.95e-11, R(0)=28.209479 R(1-)=114328.71
+d=1 images t=0.001 min rel. increment 4.94e-12, R(0)=8.9206206 R(1-)=3615.3913
+d=1 images t=0.01 min rel. increment 4.87e-13, R(0)=2.8209479 R(1-)=114.32871
+d=1 images t=0.05 min rel. increment 9.09e-14, R(0)=1.2615663 R(1-)=10.225871
+d=1 images t=0.2 min rel. increment 1.66e-14, R(0)=0.62228277 R(1-)=1.2782337
+d=1 images t=1.0 min rel. increment 5.95e-17, R(0)=0.084804973 R(1-)=0.085011867
+d=1 images t=3.0 min rel. increment 2.22e-23, R(0)=0.00060990747 R(1-)=0.00060990747
+d=1 two-point ok, min relative gap 1.79e-5
+d=3 FD t=0.001 l<212 min rel inc (Richardson) 1.57e-03, raw fine mesh min 3.06e-04, mesh err 2.1e-03, ratio near sphere/centre 926.1
+   ext/halfspace-asymptotic at r=.1,.5,.8,.9,.95,.98: [1.     1.     1.     1.     0.9959 0.9744]
+d=3 FD t=0.01 l<63 min rel inc (Richardson) 1.57e-03, raw fine mesh min 3.88e-04, mesh err 2.3e-04, ratio near sphere/centre 82.28
+   ext/halfspace-asymptotic at r=.1,.5,.8,.9,.95,.98: [1.     1.     0.9958 0.9515 0.9008 0.8606]
+d=3 FD t=0.05 l<26 min rel inc (Richardson) 8.21e-04, raw fine mesh min 2.06e-04, mesh err 5.6e-05, ratio near sphere/centre 12.65
+d=3 FD t=0.3 l<9 min rel inc (Richardson) 5.01e-05, raw fine mesh min 1.25e-05, mesh err 7.3e-06, ratio near sphere/centre 1.291
+d=5 FD t=0.001 l<211 min rel inc (Richardson) 1.92e-03, raw fine mesh min 5.19e-04, mesh err 2.2e-03, ratio near sphere/centre 2054
+   ext/halfspace-asymptotic at r=.1,.5,.8,.9,.95,.98: [1.     1.0001 1.0001 1.0001 0.9919 0.9491]
+d=5 FD t=0.01 l<62 min rel inc (Richardson) 1.92e-03, raw fine mesh min 4.96e-04, mesh err 2.6e-04, ratio near sphere/centre 159.5
+   ext/halfspace-asymptotic at r=.1,.5,.8,.9,.95,.98: [1.     1.0001 0.9909 0.9019 0.8074 0.7368]
+d=5 FD t=0.05 l<25 min rel inc (Richardson) 9.23e-04, raw fine mesh min 2.32e-04, mesh err 6.7e-05, ratio near sphere/centre 18.32
+d=5 FD t=0.3 l<8 min rel inc (Richardson) 3.42e-05, raw fine mesh min 8.58e-06, mesh err 5.1e-06, ratio near sphere/centre 1.171
+d=11 FD t=0.001 l<209 min rel inc (Richardson) 2.92e-03, raw fine mesh min 1.83e-03, mesh err 5.0e-03, ratio near sphere/centre 1.942e+04
+   ext/halfspace-asymptotic at r=.1,.5,.8,.9,.95,.98: [1.     0.998  0.9982 0.9983 0.9766 0.873 ]
+d=11 FD t=0.01 l<60 min rel inc (Richardson) 2.90e-03, raw fine mesh min 8.86e-04, mesh err 1.5e-03, ratio near sphere/centre 976.2
+   ext/halfspace-asymptotic at r=.1,.5,.8,.9,.95,.98: [1.     0.998  0.9683 0.7476 0.5622 0.4461]
+d=11 FD t=0.05 l<23 min rel inc (Richardson) 1.10e-03, raw fine mesh min 2.77e-04, mesh err 1.1e-04, ratio near sphere/centre 38.84
+d=11 FD t=0.3 l<7 min rel inc (Richardson) 7.73e-06, raw fine mesh min 1.94e-06, mesh err 2.0e-06, ratio near sphere/centre 1.03
+d=3 two-point FD t=0.005, 2267 triples, min (B-A)/max|B| = -6.92e-15, min (B-A)/B where B>1e-8max: 4.19e-03
+d=3 two-point FD t=0.05, 2283 triples, min (B-A)/max|B| = 1.21e-05, min (B-A)/B where B>1e-8max: 3.83e-03
+d=3 two-point FD t=0.3, 2218 triples, min (B-A)/max|B| = 1.03e-05, min (B-A)/B where B>1e-8max: 1.31e-05

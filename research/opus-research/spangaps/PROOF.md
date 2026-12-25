@@ -224,3 +224,33 @@ this is part (ii). ∎
 
 Web searches (general, and restricted to hexagonmath.org and zenodo.org), OpenAlex (one citing work, on self-intersection local times of fractional Brownian motion), Crossref, Zenodo, zbMATH Open (the paper itself only). No solution was found.
 Not reached: MathSciNet, Google Scholar, and a full title search of hexagonmath.org (its sitemaps list paper numbers without titles, so only the site-restricted web search covers it). One Crossref query failed.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step, assuming an error, and found **no gap; no repair is needed**
+([report](../spangaps-review/REPORT.md)): gaps accumulate at H, so the answer to Open Problem 3.8(2) is no and to
+3.10(1) is infinitely many, almost surely. This is not human peer review. The edits below have not been carried
+out in the text above.
+
+1. **Attribution (main edit).** "H is not isolated in Span" is already known: Proposition 3.3 of the source says
+   the span set on [0,1] is almost surely perfect. Cite it; the new content is the gaps. The report lists five
+   further remarks on exposition.
+2. **Lemma 2:** only one interval per dyadic block is used, so there is just a √log factor; its Markov step needs
+   τ ≤ T/28, and in fact τ ≤ T/200 is used. **Lemma 3:** c₂ is independent of L because the design lives on
+   [τ, 5τ]; every piece of the design was checked by hand, including the ± symmetry. **Constants:** the order
+   θ → (A, a) → c₂ → L → R is consistent. Displays (3.1), (3.4), (3.5) are correct.
+3. **Reduction:** the cell cover is exact and the four processes are exactly independent. The second condition in
+   𝒜 controls zeros away from the touching point, so a "good" lag is a true gap. Components are counted correctly,
+   degenerate intervals included.
+4. **First moment:** conditioning on survival is handled by a filtration and martingale argument, not by assuming
+   independence across scales.
+5. **Exponent:** h = r^{3/2} sin(3θ/2) is right; the domain is the quadrant with an oblique condition on one side
+   (2π/3 is only the matching Dirichlet wedge); survival is T^{−3/4} per side.
+6. **Source.** Read from the arXiv LaTeX: lag 0 and the endpoints are included; the theorem answers both questions
+   as posed. The published version was not compared (numbering computed from the LaTeX).
+7. **Simulation by the referee** (its own code): survival exponents rise from 0.68 to 0.75; mean numbers of gaps
+   below H are 3.2, 5.4, 10.7, 19.1 for N = 1000, 3000, 9000, 27000 (the author's counts also include the gap
+   above H); dyadic shells below H contain a gap with frequency 0.33, 0.45, 0.47, 0.57, with no decay.
+8. **Literature.** No earlier answer found (web incl. hexagonmath.org and zenodo.org, arXiv, OpenAlex, Semantic
+   Scholar, Crossref, zbMATH Open, the Zenodo API). A December 2026 Zenodo record (25025465) concerns problems 4.3
+   and 4.4 of the same paper; only a search summary of it was seen. Not reached: MathSciNet, Google Scholar.

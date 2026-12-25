@@ -131,3 +131,33 @@ Carleson's estimate, the Harnack and boundary Harnack principles in Lipschitz do
 - Priority (25 December 2026): arXiv, a web search, a web search restricted to hexagonmath.org, zenodo.org, preprints.org, arxiv.org and ssrn.com, and the survey of Apushkinskaya and Nazarov on the normal derivative lemma (arXiv:2206.08043, searched by keyword) gave no paper that states this criterion. The survey says that
   such a condition "apparently" can be deduced from related Kozlov–Maz'ya asymptotics for variable coefficients. Two of three OpenAlex queries and both zbMATH queries failed or returned nothing. Safonov (arXiv:0810.0522) has different geometric criteria for general operators; only its introduction was read.
 - No numerical experiment was run beyond the hand check of the constant for a planar angle.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step ([report](../mazya36-review/REPORT.md)): **claims 1–4 are correct
+and no gap was found, but this should not be counted as an open problem solved.** This is not human peer review.
+The changes below have not been carried out in the text above.
+
+1. **Status (required change to the verdict line).** Claim 1 is an immediate corollary of the Kozlov–Maz'ya
+   formula, which the list itself points to ("Prove that…" with the route named); the formula with the right
+   constant is displayed in arXiv:1010.0480, §4.1, and §1 above then suffices. Suggested label: "an exercise set
+   by Maz'ya, carried out by his route, with a self-contained proof of the known formula for the Laplacian". That
+   proof is the part with some independent value; it is not certified as new.
+2. **Meaning of (5.15).** The list writes "< ∞, where the integral is improper", not "converges". If (5.15) means
+   "the limit exists in [−∞, ∞)" and the property means "the derivative exists in (0, +∞]", the printed statement
+   is literally true (sufficiency for general u under this reading is only sketched in the report). If it means
+   "bounded above", it is claim 1. So claim 2 does not show that the list is wrong and must not be described so.
+3. **Prior art to cite.** Kozlov–Maz'ya 2003 (Ann. Sc. Norm. Super. Pisa, pp. 552–553, on Numdam): under the
+   square-Dini condition, solutions near a smooth boundary with variable coefficients are Lipschitz at O iff a
+   one-sided liminf condition holds; flattening the boundary turns this problem into theirs. The
+   Burdzy–Carroll–Gardiner theorem (1986–91; read in Carroll 2002 and Hirata 2005) settles, without (5.14), every
+   case where ∫ϕ⁺|ξ|^{−n} or ∫ϕ⁻|ξ|^{−n} is finite, including the counterexample of claim 2; only the case where
+   both are infinite (cancellation) goes beyond it. Verzhbinskii–Maz'ya 1967 has a necessary and sufficient Dini
+   condition for paraboloid-type domains (according to the Apushkinskaya–Nazarov survey).
+4. **Checks.** Lemma 1(a),(c), Lemma 3 and the §5 bookkeeping were rederived (the errors converge to a constant
+   plus o(1), not just O(1)). The constant 2/|S^{n−1}| passes four checks: Hadamard's first variation for all n,
+   the planar angle, the cone in n = 3, and consistency for |ξ|^{1+α}. The example of claim 2 satisfies (5.14).
+   A small non-rigorous finite-difference test in the plane agrees in sign and constant.
+5. **Not reached.** The 2005 Kozlov–Maz'ya paper (it has a section of further corollaries and may contain this
+   exact criterion: a human should open it before any priority claim); the originals of Burdzy, Burdzy–Williams,
+   Carroll 1988, Gardiner, Verzhbinskii–Maz'ya; MathSciNet.

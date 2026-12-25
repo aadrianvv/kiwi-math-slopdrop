@@ -329,3 +329,35 @@ if S_μ omits a then (S_μ−a)/(1−\bar aS_μ) is again singular inner. That m
 
 Search (25 December 2026): general web search, also restricted to arxiv.org, zenodo.org and hexagonmath.org; arXiv listing of "singular inner functions"; Zenodo; OpenAlex, including all recorded citing works of Stephenson's 1978 paper and of "Inner functions under uniform topology" (1974).
 Titles and abstracts only. No answer to Problem 8.19 was found. zbMATH and MathSciNet reviews were not consulted, so priority is provisional.
+
+## Remarks added after the first review
+
+An independent AI referee rederived every step by hand and found **no gap**
+([report](../stephenson-review/REPORT.md)): the Step Lemma, Lemma 4.1, the covering step (Lemmas 2.2 and 5.1), the
+limit (§6) and the Remark are correct. This is not human peer review, there is no formal verification, and the
+covering step and the limit have no numerical test. A second referee was started on 25 December 2026. The edits
+below have not been carried out in the text above.
+
+1. **Tacit assumption.** §6 assumes μ₀ ≠ 0; for μ₀ = 0 start from a small atom. State it.
+2. **§3.3.** B₀, B₁ and L depend only on (θ, k), because Y³ = R² makes every cell estimate scale-free, so the order
+   θ, k, η, R is legitimate. In the choice of ψ the divergent masses Q cancel exactly mod 2π.
+3. **Lemma 5.1(4).** The inductive order uses only earlier data; the double sums for bad and good atoms are each
+   ≤ δ/4, also when the atoms are dense.
+4. **Lemma 2.2(b),(c),(e).** Correct. Mortini–Nicolau (2004, §6.1) quote the basic case of (e) from Stephenson's
+   1978 paper, which supports it independently; cite them.
+5. **Direction.** Checked against the TeX source of arXiv:1809.07200: the 1978 result says some continuous S_μ is
+   a uniform limit of discrete ones; the open direction is a discrete S_μ approximated by continuous ones, which
+   is what the theorem gives; one such μ answers the question "no".
+6. **Consistency with the Remark.** The constructed μ has no atom isolated in its support: each supp μ_k (k ≥ 1)
+   is a perfect limit set, and this passes to the limit (proved in the report).
+7. **Supporting evidence.** A weaker statement (δ cannot be chosen uniformly in μ) has a short proof, written out
+   in the report: compose e^{−w} and its Frostman shift with the covering map omitting the shift's zeros and
+   sequences tending to them; the distance is ≤ 2a/(1−a). It could be added as a warm-up.
+8. **Numerics by the referee** (floating point): identity (3.2) holds to about 5 decimals at 34 points on the
+   boundary itself. The total phase error of the integer replacement, over up to 561,263 cells, halves each time
+   η does (10.38, 5.12, 2.54 at the worst point for η = 0.1, 0.05, 0.025); it becomes small only when η ≪ 1/B₁, as
+   the proof allows, and no run reached a small error at that point.
+9. **Priority is provisional.** No earlier answer found, but Stephenson's 1978 paper could not be opened (known
+   only through the book and Mortini–Nicolau); "Two counterexamples involving inner functions" (1979) returned a
+   403; "Singularities of inner functions" (1986) and "Composition of inner functions" (1994) were not opened;
+   MathSciNet was not consulted. Someone with library access should read the 1978 paper before any claim.

@@ -9,6 +9,11 @@ u ↦ L⁰₁(W_u). See `../sheet-line-local-time-modulus/PROOF.md`. The earlier
 
 **Second result.** Same paper, §5, open problem (4): solved, normalisation n^{1/4}(log n)^{-1/2} and explicit limit law. See `../sheet-line-ratio-limit/PROOF.md`.
 
+**Third result.** Khoshnevisan, *Slices of a Brownian sheet* (arXiv:math/0510518), §8, the conjecture attached to Open Problems 1 and 3: for d = 2 some
+slices have an uncountable zero set of positive H_φ-measure, and for d = 4 the same holds for double times. Proof in `../sheet-slice-cantor-zeros/PROOF.md`.
+The finite/infinite questions themselves were already answered in K. Chen's EPFL thesis (2026), the d = 2, 4 sheet cases only in sketch; Open Problem 2 by
+Y. Shmalo (zenodo 24233317, 2026); Open Problem 4 by Chen–Woessner (arXiv:2405.20019).
+
 **Next candidates, with an idea (nothing below is proved).**
 - Same paper, problem (2), beyond the exponent. Notes `khoshnevisan-revesz-shi-sheet-line-local-time-exact-exponent.md` and
   `...-logarithmic-enhancement.md` give c·h·log^{2k}(1/h) ≤ P(inf_{s∈[1,2]^k} L⁰₁(s) < h) ≤ C·h·log^{160k+5}(1/h). Expected: the lower bound is the
