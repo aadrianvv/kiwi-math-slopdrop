@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For any original coefficient mark jointly observing both Brownian signs, including the last partial cell, the squared mean given the simultaneous sign-survival tests is at most a uniform constant times its original second moment, independent of how rare survival is. The fixed-degree reciprocal-clock correction is a single explicit global factor. No full equivalent claimed.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ClippedPairedDensity",
+      "source": "d28b5b5204b954b3a6af406acbbce60cd9ce035ed7c52b8f221d9290906c2b5f",
+      "object": "0121dfa8b9fc51fff77ed299e020d9827a8832e9e76ebd46d35175338e9757dc",
+      "deps": {
+        "KiwiLean.R033.ClippedOneDensity": "b9b51d2d46951711774818107d24b63d4f51f3a03cf6c41fceee044c98869fc9",
+        "KiwiLean.R033.PairedSparseDom": "8026d232b6ad52a9ca3ef4695eeee9edafac145a2a9124f7c4cb9299b20a03e6"
+      },
+      "log": "'KiwiLean.R033.physical_paired_density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedPairedDensity.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedSingleMarkPrice",
+      "source": "25bd06a6edda252b6050ec32466e3ff37cb884359df3acb69dd136f17c67564f",
+      "object": "a5ac3dd260246e02f644276532d2a92c970dfbb439e61cb5742a997f43a9f1a2",
+      "deps": {
+        "KiwiLean.R033.ClippedPairedDensity": "0121dfa8b9fc51fff77ed299e020d9827a8832e9e76ebd46d35175338e9757dc"
+      },
+      "log": "'KiwiLean.R033.clipped_single_mark_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedSingleMarkPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalPosteriorL2",
+      "source": "fbb5473833041d021a4616f8c635ec69dce649f98c30ed4cd3968e30b5b22116",
+      "object": "ced32134e99521c70c829886e2142a3c2e6b2ce2e0008f13d1875ff8cf251ef0",
+      "deps": {
+        "KiwiLean.R033.ClippedSingleMarkPrice": "a5ac3dd260246e02f644276532d2a92c970dfbb439e61cb5742a997f43a9f1a2",
+        "KiwiLean.R033.SectionFacade": "06dc7fee0d805806ebc8db911101049f0c572bf703c2d5bc09b30da5f136f624",
+        "KiwiLean.R033.SparseWeightReady": "6a15cbb68580ef10d8f027be7926eb5e7f4e9108e2db03583a6c44ee044b93c4",
+        "KiwiLean.R033.WindowChainBridge": "48122d5fffdba2507d0ab331ca96e5c189905b2be7720ded4af19f5f8260214b"
+      },
+      "log": "'KiwiLean.R033.physical_posterior_l2_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalPosteriorL2.lean"
+    },
+    {
+      "module": "KiwiLean.R033.OriginalFourReference",
+      "source": "45d13df749420c666072f0e822fadc290a8f15f7a30a12bc4f7a86ad7b2be29d",
+      "object": "71a43b346d10846499863b777ec1807090de9431fe188b988d4d29343fd68151",
+      "deps": {
+        "KiwiLean.R033.OrdinaryPhysicalKac": "e7535212f7457f9e093cf54817e9dede8ff4ddf347b9397db9d1cbf98fec8002",
+        "KiwiLean.R033.ObservableFourReference": "d401fa53d0f3bc3f75d0f207636a7e651195fa7ab49ef638eae503ba98e222c0"
+      },
+      "log": "'KiwiLean.R033.physical_original_and_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OriginalFourReference.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightParityFactor",
+      "source": "4c06c7a65977154dbea55ff6ee96151832a2182e24b63c4cd5f6612b323b3b7f",
+      "object": "15a7c803830fea00a83c2c2d19938bcd6e32fe6acb8e8c7ff9485ade44a58742",
+      "deps": {
+        "KiwiLean.R033.PhysicalRightFrequency": "494d8b24aca245c87536dac469208fd981b00f773fa348a4fdbfe53fa72f179f"
+      },
+      "log": "'KiwiLean.R033.reciprocalGap_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.right_even_end_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightParityFactor.lean"
+    }
+  ]
+}
