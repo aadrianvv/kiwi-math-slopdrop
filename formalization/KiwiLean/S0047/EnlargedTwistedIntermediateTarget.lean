@@ -30,7 +30,7 @@ namespace KiwiLean.S0047.ShortTail
 noncomputable section
 open OAI.Saxl Finset
 open scoped BigOperators
-theorem intermediate_low_target {m r h₁ h₂ h₃ q q₅:ℕ} (μ:YoungDiagram) (hm:ColumnLR.IntermediateIndex m) (hr:0<r) (odd:m%2=1→2*r<m+1) (even:m%2=0→2*r<3*m+6)
+theorem intermediate_low_target {m r h₁ h₂ h₃ q q₅:ℕ} (μ:YoungDiagram) (hm:MidIndex m) (hr:0<r) (odd:m%2=1→2*r<m+1) (even:m%2=0→2*r<3*m+6)
     (area:μ.card=(staircase m).card+2*r) (low:(μ.rowLens.take 4).sum≤2*m+3)
     (l:List ℕ) (rows:μ.rowLens=h₁::h₂::h₃::q::q₅::l) (six:6≤h₁) (fit:h₁≤2*m-2)
     (pos:0<q₅) :
@@ -49,7 +49,7 @@ theorem intermediate_low_target {m r h₁ h₂ h₃ q q₅:ℕ} (μ:YoungDiagram
   have C:q≤h₃:=(List.pairwise_cons.mp sorted.of_cons.of_cons).1 _ (by simp)
   have D:q₅≤q:=(List.pairwise_cons.mp sorted.of_cons.of_cons.of_cons).1 _ (by simp)
   have tailOrd:∀v∈l,v≤q:=fun v hv=> (List.pairwise_cons.mp sorted.of_cons.of_cons.of_cons).1 v (List.mem_cons_of_mem _ hv)
-  obtain ⟨ys,F,E,H,Z⟩:=literal_intermediate_short μ hm odd even area low (some 0) none
+  obtain ⟨ys,F,E,H,Z⟩:=literal_midrange_short μ hm odd even area low (some 0) none
   change Fits ys (List.map (min 4) (skipColumn (skipColumn (μ.rowLens.drop 4) (some 0)) none)) at F
   rw [rows] at F
   change Fits ys (l.map (min 4)) at F
@@ -58,7 +58,7 @@ theorem intermediate_low_target {m r h₁ h₂ h₃ q q₅:ℕ} (μ:YoungDiagram
   have full:=μ.sum_rowLens_eq_card
   rw [rows] at full
   change h₁+(h₂+(h₃+(q+(q₅+l.sum))))=μ.card at full
-  have hm13:13≤m:=by unfold ColumnLR.IntermediateIndex at hm;omega
+  have hm10:10≤m:=hm.1
   obtain ⟨la,len,sz,al,bl⟩:=Demand.intermediate_low_palette (by omega:10≤m)
   change a.length=4 at la
   change a.length+b.length+(m-6)%2=2*m-7 at len

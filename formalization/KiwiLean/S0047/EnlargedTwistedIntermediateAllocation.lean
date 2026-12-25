@@ -21,7 +21,7 @@ private lemma demand_lower {N:ℕ} (a:Fin N→ℕ) (lo:∀i,2≤a i) (P:Finset (
   exact (Nat.add_le_add_left L _).trans_eq (P.sum_add_sum_compl a)
 
 theorem intermediate_low_allocation {m r q x y z u c:ℕ} (ys:List ℕ)
-    (hm:ColumnLR.IntermediateIndex m) (odd:m%2=1→2*r<m+1)
+    (hm:MidIndex m) (odd:m%2=1→2*r<m+1)
     (even:m%2=0→2*r<3*m+6) (hr:0<r) (hq:q≤(2*m+3)/4)
     (first:q-7≤x) (qy:q≤y) (qz:q≤z) (uEq:u=q) (cq:c≤q) (ysq:∀j∈ys,j≤q)
     (top:x+y+z+q≤2*m-3)

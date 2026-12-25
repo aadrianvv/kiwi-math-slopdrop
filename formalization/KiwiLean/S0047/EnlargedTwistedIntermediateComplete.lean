@@ -16,12 +16,12 @@ private lemma slot_counts {w:ℕ} (V:ℕ→Fin w→ℕ) (o:ℕ) (ds:List ℕ)
       simpa only [Fin.val_succ,List.get_eq_getElem,List.getElem_cons_succ,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using X
 
 theorem both_of_intermediate_four_rows {m r h₁ h₂ h₃ q q₅:ℕ} (μ:YoungDiagram)
-    (hm:IntermediateIndex m) (hr:0<r) (odd:m%2=1→2*r<m+1) (even:m%2=0→2*r<3*m+6)
+    (hm:MidIndex m) (hr:0<r) (odd:m%2=1→2*r<m+1) (even:m%2=0→2*r<3*m+6)
     (area:μ.card=(staircase m).card+2*r) (low:(μ.rowLens.take 4).sum≤2*m+3)
     (l:List ℕ) (rows:μ.rowLens=h₁::h₂::h₃::q::q₅::l) (six:6≤h₁)
     (fit:h₁≤2*m-2) (pos:0<q₅):
-    Both (enlarged m (r/2) (1+r%2) (by unfold IntermediateIndex at hm; omega) (by omega)) μ:=by
-  have hm13:13≤m:=by unfold IntermediateIndex at hm;omega
+    Both (enlarged m (r/2) (1+r%2) (by have hm10:=hm.1;omega) (by omega)) μ:=by
+  have hm10:10≤m:=hm.1
   obtain ⟨ys,F,load,ysBound,Z,U,V,vU,vV,empty,fill⟩:=
     intermediate_low_target μ hm hr odd even area low l rows six fit pos
   obtain ⟨_,someArm⟩:=arm_of_load checkedShortArmSeeds ys load ysBound Z
