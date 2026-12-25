@@ -177,3 +177,34 @@ z be a smooth solution of Lz = f in R^n (convolution with the fundamental matrix
 * Nothing new on the printed range 1/2 < ν < 1, where (5.19) is false in general.
 * Nothing for n ≥ 4 and ν ≥ (n+1)/4, nor for cones with non-smooth ω, nor for arbitrary domains.
 * The constant C(Ω,ν) is not estimated; no uniformity as ν ↓ 1 is claimed.
+
+## Remarks added after the review
+
+An independent AI referee found **the n = 3 theorem correct, and the n ≥ 4 theorem correct with a stated repair**
+([report](../mazya44-strong-review/REPORT.md)). Not human peer review. The edits below have not been carried out
+in the text above.
+
+1. **Repair to Theorem B: name the solution class.** The proof shows that for n ≥ 4 and 1 < ν < (n+1)/4 some
+   smooth data give an unbounded finite-energy solution. For solutions already in C(Ω̄), (5.19) is not refuted by
+   these domains; the referee's sketch argument indicates it holds there. State this in the theorem and in the
+   verdict.
+2. **Theorem A (n = 3, every ν > 1, every smooth cross-section): correct**, every step rederived. An optional
+   uniqueness sentence could be added.
+3. **Source.** Quoted accurately. The list says nothing about ν > 1, so the n = 3 result is not the list's own
+   background; the ν > 1 reading is this text's guess and is labelled as such.
+4. **Checked.** (E1)/(E2), (4.1), (4.2) and §§3–5: correct by hand and in sympy. §6: the bookkeeping closes for any
+   positive first exponent, however small; no Green-matrix estimate is quoted (they are derived from standard
+   local estimates and Kondrat'ev's theorem). Exponent numerics for n = 3: exact Legendre solutions for circular
+   cones, azimuthal modes 0, 1, 2, from thin cones to thin complements: no eigenvalue lies in the strip; first
+   exponents are small but positive (e.g. 0.0019 at removed half-angle 10⁻⁸, ν = 1.001). §7: the 1983 theorem is
+   cited correctly (read in a partly garbled Russian text); its formula was rederived at leading order from a 2×2
+   determinant, which avoids the multiplicity issue; exact roots match it for n = 4, 5, 6 on both sides of
+   (n+1)/4; at n = 3 the failure range is empty, as it should be.
+5. **Novelty risk: moderate for n = 3, high for the mechanism of Theorem B.** The same 1983 paper, Theorem 4.1(a),
+   already gives the n = 3 estimate outside sufficiently thin cones for all strongly elliptic systems; its Lamé
+   example takes σ ∉ [1/2, 1], which includes ν > 1. **This must be credited** (with formula (4.4)). What seems new
+   is arbitrary non-graph cones in R³ for ν > 1, and the explicit threshold. Not reached: Maz'ya–Plamenevskii
+   [81], Maz'ya–Roßmann 1992, and the Kozlov–Maz'ya–Roßmann book beyond its contents page; its sections 11.3,
+   11.5 and 11.9 are the first places to check for priority (flag them in §9).
+6. **Not checked:** the 1983 proofs, remainder bounds in the referee's determinant derivation, full details of
+   the C(Ω̄) sketch, non-circular cones numerically. `check.py` was rerun and passes; `cone_fem.py` was not.
