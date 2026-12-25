@@ -27,9 +27,9 @@ theorem cap_ramp_lipschitz (l r:ℝ) {h:ℝ} (hh:0<h) (x y:ℝ):
   have c:=abs_min_sub_min_le_max (L x) (R x) (L y) (R y)
   rw [a,b,max_self] at c
   have d:=abs_min_sub_min_le_max (1:ℝ) (min (L x) (R x)) 1 (min (L y) (R y))
-  simp only [sub_self,abs_zero,max_eq_right (abs_nonneg _)] at d
+  simp only [sub_self,abs_zero,max_eq_right (abs_nonneg (min (L x) (R x)-min (L y) (R y)))] at d
   have e:=abs_max_sub_max_le_max (0:ℝ) (min 1 (min (L x) (R x))) 0 (min 1 (min (L y) (R y)))
-  simp only [sub_self,abs_zero,max_eq_right (abs_nonneg _)] at e
+  simp only [sub_self,abs_zero,max_eq_right (abs_nonneg (min 1 (min (L x) (R x))-min 1 (min (L y) (R y))))] at e
   exact e.trans (d.trans c)
 
 theorem cap_ramp_off (l r:ℝ) {h:ℝ} (hh:0<h) {x:ℝ} (nx:x∉Icc l r):capRamp l r h x=0:=by

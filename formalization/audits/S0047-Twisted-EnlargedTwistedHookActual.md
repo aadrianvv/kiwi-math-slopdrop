@@ -1,0 +1,14 @@
+# Split-Specht physical three-block replay
+
+The prescribed enlarged-staircase square has both signs at every target of height at least five, second row at most two and width at least 2m-1 for each source index m≥22. Both the projective allocation and its lifted signed representations are checked, including the adaptive even-index cases. This closes the missing high hooks at every degree n≥275, but is not a badge for all degrees. Lean 4.35.0, single native verifier; no sorry, new axioms or unchecked evaluation. Each row gives the source SHA-256, native object SHA-256 and cold or incremental target time in seconds.
+
+```tsv
+module	source_sha256	olean_sha256	replay_seconds
+KiwiLean.S0047.EnlargedTwistedHookBudget	4ee7409cf154f2134e20b7066ea60d80cd37d0b432cfe2b5b73157c17c2c2fc7	583bd303a66efcef8334c638a6b32031ad371749505e483aa541db793111e94c	5.622
+KiwiLean.S0047.EnlargedTwistedHookPalette	f1446b608b49655b4f1e42ca2629a923d6f56efa134b70d8795f0a0ba62961ef	31bcee4ee2712b3926bf26d51ce981e45215d0eebd2c157cdaf13a3b5904597d	5.591
+KiwiLean.S0047.EnlargedTwistedHookAllocation	056536a0b318ce77db36d6579783fa06b58e26cfb21527f1c7a6efd5ebafcf1e	d223bcb21b4000af3ca4beb0f8d4a9ef6064207842f4879c9c4b502f8ec077f7	6.233
+KiwiLean.S0047.EnlargedTwistedHookBottom	6de2960c10447d24b34612c54e5483912a17e921ea65fdac147bad8991fe9f79	5d27b57a75d78f761c38469542757a5f78edc57a7eca4decf46fd160b4d1a593	3.652
+KiwiLean.S0047.EnlargedTwistedHookTop	e665ac943b6a9f756714343fca33e1f7ce18fcd6f7e8d05b994a5bf385d2665d	65cfc6db399b01d26c3dcc524d858c2161f9dd6fca71a5e1050fa888b3e83257	4.169
+KiwiLean.S0047.EnlargedTwistedHookComplete	8f6878cd9de1e05e6ec2fe87ec6872e46ae5cf4d4fc694c8c3550877fc5728fc	c191379074ef03569ec3b4a28e11336046f8e26e888d659b3ff3161e7bb56053	6.282
+KiwiLean.S0047.EnlargedTwistedHookActual	b768dae54b2d03b0e1e5f6de6558f00378881e948c824411538ad6c9c99901b6	8f2d9f1b9dacf497a4444babdcc270532a7e085b9a74742207fffbfe7c539266	4.944
+```

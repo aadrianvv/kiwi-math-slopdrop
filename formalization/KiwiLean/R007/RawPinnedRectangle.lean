@@ -18,7 +18,7 @@ theorem pinned_raw_rectangles {Ω α β:Type} [MeasurableSpace Ω] [Countable α
       atTop (𝓝 (g j*f i)):=by
   obtain ⟨V,G,vct,mg,lv⟩:=stationary_raw_end_mark J u hu ma
   obtain ⟨W,H,wct,mh,rw'⟩:=stationary_raw_end_mark J v hv mb
-  letI:Countable W:=wct.to_subtype
+  let _:Countable W:=wct.to_subtype
   obtain ⟨f,g,fg⟩:=lim L hL D η e (leftRawTimes h V) (rightRawTimes L W)
     (left_raw_time_bound h V) (right_raw_time_bound h W)
   refine ⟨fun i=>f (optionalRaw i G),fun j=>g (optionalRaw j H),?_⟩
