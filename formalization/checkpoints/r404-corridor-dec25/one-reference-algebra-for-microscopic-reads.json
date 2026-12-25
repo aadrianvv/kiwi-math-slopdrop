@@ -1,0 +1,76 @@
+{
+  "parent": "81d96c549dc55f4e7b2383ae294f023cf941e325",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorRegularStateEvents": {
+      "dependencies": {
+        "KiwiLean.R404.Dec23AreaContinuityLevels": "2f7ffe18d4bc66e159f774f6115271a6bea85dd1215bf9448e9a9d3d7792e39d",
+        "KiwiLean.R404.Dec25CorridorCommonRoomLimit": "7fb420497bcc1e90f589852c03f78258aee67ef32364f2c52c614045195f04fd"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "6cc200f0758af312ba4d64fd41cd7c081aab41a4c0fca74e599b6d127df31288",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "b7d060336cc50ac3cb5ceff95971c175ccd553c38556ab56204f798065d987f6",
+      "peak_rss_kb": 2970328,
+      "source": "0a60882c7c09ae08a1d301f198b5d36065c79bdf7de283c300e09920920878ab",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.regular_state_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorThresholdCoupling": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCommonRoomLimit": "7fb420497bcc1e90f589852c03f78258aee67ef32364f2c52c614045195f04fd"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "daca50ce70774f8182b99f33f29e73311b8e347c08bb7aa62ca3652eb94f6a1f",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "e3f26305ea38209c0108974f92aedbe48ca734e8f419844a25799c4a1bcf3565",
+      "peak_rss_kb": 2964388,
+      "source": "559430225ffb6c888e9972170fd7246bdfe3373f7d559d88bc8858eeba971c06",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.scalar_threshold_on_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorSingleRealization": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorMovingRoom": "b945654f4cfff09634ed6354765cbb3313f87698a7de6c3e75d0f375c95ec105",
+        "KiwiLean.R404.Dec25CorridorRegularStateEvents": "b7d060336cc50ac3cb5ceff95971c175ccd553c38556ab56204f798065d987f6",
+        "KiwiLean.R404.Dec25CorridorThresholdCoupling": "e3f26305ea38209c0108974f92aedbe48ca734e8f419844a25799c4a1bcf3565"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "fe2de782c0e834f34474ec54e3612e1917e8997eb89fe940fd0a071b3384a6e6",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "469dc1298274a805ba4a7e4c08cf09964b9d7b44da89dc4fddecc447647b267b",
+      "peak_rss_kb": 2996720,
+      "source": "f1f4010cacf9b71f219432d0a04ccce89906cc1f59d1d03e45f9626ffefa0ff0",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.single_coupling_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorOpenWitnessPrice": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCommonRoomLimit": "7fb420497bcc1e90f589852c03f78258aee67ef32364f2c52c614045195f04fd"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "b7d4ae09aa4c210fe86da8898774e40540f0081584e9e1d8075f3c211822c899",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "a8821c9dbaf36d614e7dedb3e4b0d99278ec6de5bb35e883958a556bc0f90782",
+      "peak_rss_kb": 2981640,
+      "source": "f88630bf2529874af8d6da63b53d08a7e87589ac5c345c70e38deb51a4c08039",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.read_from_lower_and_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorConditionalFromCauchy": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCauchyPanel": "91805484064d5675c2839b1af9ca9be09a764519b89ab8ba6d7e26be4e3fd7b7",
+        "KiwiLean.R404.Dec25CorridorCoupledPrice": "c373c632a136c19644fdb4ab64e0738a6ffbc62fdec341c17ca457c25e1b789a"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "ca3aca3f3d167655ac1541318054c06008b622be4dbdb1fa5b3eb08f2be1c3a0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "3622250990514d762b39140aa0f8938657282cce65bef444a51f1dcf3e2e889c",
+      "peak_rss_kb": 3524180,
+      "source": "e5ad2a318e6651e6374ed134a0166e3a1bcf3dfba3f066a7410f74297fdc486a",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.conditional_from_cauchy_reads' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  }
+}
