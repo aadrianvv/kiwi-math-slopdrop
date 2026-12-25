@@ -1,0 +1,13 @@
+# Circuit-wall Lean replay
+
+Partial progress on R420, not a proof of the whole ranked statement. Lean 4.35.0, single native verifier; no sorry, new axioms or unchecked evaluation. Each row gives the source SHA-256, native object SHA-256 and cold or incremental target time in seconds.
+
+```tsv
+module	source_sha256	olean_sha256	replay_seconds
+KiwiLean.R420.GenericWallPath	7273045195114057fe89bb4043ca6419b0393076dcd600618649babde73ec55c	c463ab5ec1869400cabfcf3395c7b2a366b97403263621e092ce56953fe30b7e	3.122
+KiwiLean.R420.FiniteWallTransfer	384d338d72bfe4bcef56b1066dc7d6aeaed05172e54e2369d159ee30280b84ea	ed1abe5385bd8a4d7208e2dc035e00980e066f3db249ab0162b5dfb0e4b9658f	2.259
+KiwiLean.R420.FiniteWallInterval	bef035314bc1be449844bdd8f8fcdcd474d396c4d9f88a757b8ca3ff41267145	356636ac3e7b8bcb20c5846e2f02a8744ebbf2c6380c1028535f389273b1a403	2.167
+KiwiLean.R420.AffineWallRoots	31141d205771abdf62accd0598c1382d241da494b214c7fb33c65602de1f5915	f46f385a1564d796365379fa377a6db30b21a443254672176cba60f3dc2d22be	1.813
+KiwiLean.R420.ChamberPropagation	8c0cd2971e71977e7260f1e903cdf2aaefb895a9e096cc5becee85edbc8fb015	70244137c11cfe4d8570d5b98c8a8a62b718b242ed183628d249a04debbb56db	3.056
+KiwiLean.R420.CircuitOneWall	51ba4663a3ab97a42c12e85105467a1c2d23e338fd40386b59d3639441754ef1	f36574edccad143337fd49c084c31413c2b5fb7d35a7581cfaf5692afc7da2c9	5.827
+```
