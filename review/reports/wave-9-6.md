@@ -1,13 +1,14 @@
 ---
 id: Wave 9.6
-rank: 7
+rank: 1550
 path: results/graphs-and-algorithms/wave-9-6-odd-few-color-cycle-full-proof/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Allen–Böttcher–Clemens–Hamann–Skokan–Taraz arXiv:2607.03243 (even case, Thm 9; lower bound §3; Problem 22 open)
-replay: ADDED-PASS
+replay: formalization/replays/check-wave9-6-cold.sh — strict 30-module cold replay, 55 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
 math_repairs: 0
@@ -163,3 +164,9 @@ analysis). Status ⬜→⚙️. Requested shared-file updates:
   `credit_and_scope_notes` replace "Earlier small-case checks mentioned in prose were previously run and are not bundled as executables." by
   "Small-case checks mentioned in the original prose were never bundled and are unverified; an independent SANITY-ONLY check was added in the 2026-12 campaign."
 - README / RANKING rows showing the status icon for Wave 9.6: ⬜ → ⚙️.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave9_6_ranked_closure`, packaging the explicit eventual lower/upper bounds for every `ξ>0` and the ratio limit `3/2` for the actual natural-infimum forcing order. `ForcesCycle` quantifies over every symmetric three-colouring of the complete graph and requires a simple cycle with at most two cyclic colour changes. The lower colouring, eligible matchings, simultaneous regularity, reduced walks, and embedding are local Lean proofs using mathlib's regularity infrastructure, not unstated external premises.
+
+All modules compiled with allowed axioms on the first cold run, but the placeholder scanner falsely flagged “admit” in an ordinary doc-comment sentence. After fixing the scanner to strip nested Lean comments, the complete strict 30-module replay was rerun and exited zero with 55 reports using only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE9-6-SCOPE.md`.

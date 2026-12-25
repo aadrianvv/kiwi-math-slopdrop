@@ -516,3 +516,18 @@ blown up with parts of size $`q`$ has largest eligible matching exactly $`q=r/3`
 (so the constant $`1/3`$ of the matching theorem is sharp), and samples 20000
 random template blow-ups without finding one below $`\lfloor r/3\rfloor-1`$.
 Exact command and expected output: [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+[`wave9_6_ranked_closure`](../../../formalization/KiwiLean/Wave9_6Closure.lean)
+proves the complete ranked asymptotic for the actual least forcing order. For every
+`ξ>0`, eventually on odd `n`, `(3n−4)/2 < fewChangeRamsey n` and
+`fewChangeRamsey n ≤ (3/2+ξ)n`; along `n=2s+3`, the ratio tends to `3/2`.
+The explicit lower colouring, eligible matchings, simultaneous regularity, reduced
+walks, and host embedding are local Lean proofs using mathlib's regularity
+infrastructure. No external matching theorem or computation is a premise.
+
+From `formalization/`, run `./replays/check-wave9-6-cold.sh`. The strict 30-module
+cold replay passed with source hashes, warnings as errors, `--error=hasSorry`, and
+55 axiom reports using only `propext`, `Classical.choice`, and `Quot.sound`. See
+[the scope and verification record](../../../formalization/WAVE9-6-SCOPE.md).
