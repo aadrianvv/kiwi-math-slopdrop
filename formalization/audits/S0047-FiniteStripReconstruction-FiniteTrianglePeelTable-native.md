@@ -1,0 +1,5 @@
+# Finite two-strip reconstruction at every prescribed degree 16–64
+
+The true semigroup theorem `FiniteCore.finite_strip_of_donor` is proved with the actual complex signed Specht multiplicities. At all 49 degrees, the separately checked table identifies an earlier prescribed source obtained using a pair of nonempty row/column packets. Conditional only on the matching earlier donor's full theorem, this transfers both flip sectors to every output of height at least three, first-row gap at least the packet mass, and width at least that mass plus two. This does not claim either all finite targets or that all 49 donors already have full native proofs. The geometric table `tri_ok` additionally checks 23 explicit ordinary-staircase donors of indices eight through ten. This checkpoint does not yet include their final signed physical join.
+
+All 358 reachable local sources, objects and direct local import hashes were rechecked at Lean 4.35.0 / Mathlib 56a0058; exact hashes in the adjacent TSV. Endpoints print only propext, Classical.choice and Quot.sound.
