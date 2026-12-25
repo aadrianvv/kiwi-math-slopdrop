@@ -1,13 +1,13 @@
 ---
 id: Audit A4
-rank: 44
+rank: 1831
 path: results/discrete-geometry-and-tilings/audit-a4-connected-clumsy-palette-density/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
-correctness_basis: targeted read
+correctness_basis: Lean
 scope_change: none
 prior_work: NEW-EXTENSION — extends Walzer–Axenovich–Ueckerdt (Comput. Geom. 2014) Thm. 4 / Lemma 1 from one connected polyomino to mixed connected palettes of size ≤ k
-replay: NONE-NEEDED
+replay: formalization/replays/check-audit-a4-cold.sh — strict 42-module cold replay, 65 allowed-axiom reports
 computation_role: NONE
 status_change: none
 math_repairs: 0
@@ -100,3 +100,9 @@ over palettes of connected polyominoes with at most k cells (not the exact clums
 individual palette; palettes containing disconnected polyominoes unclaimed)." RANKING blurb:
 replace "(including even sizes and the aperiodic regime)" by "(all k; extends the authors'
 single-polyomino Theorem 4)". Archive request: what was "Wave 52"? Rank 44 looks reasonable.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `audit_a4_ranked_closure`, packaging the universal lower-density bound for every finite nonempty connected mixed palette and every infinite maximal translational packing together with an explicit Unit palette whose actual occupied-square density tends to `k/Qₖ`. The statement uses actual connected finite cell sets and contains no periodicity hypothesis.
+
+The strict 42-module cold replay exited zero with 65 reports using only `propext`, `Classical.choice`, and `Quot.sound`. Disconnected palettes and prescribed rotational orbits remain outside scope. See `formalization/AUDIT-A4-SCOPE.md`.

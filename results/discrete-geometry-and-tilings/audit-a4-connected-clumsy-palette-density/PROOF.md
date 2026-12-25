@@ -132,3 +132,18 @@ The original paper's [public text, §4 and Theorem 4](https://iag.math.kit.edu/d
 ## Reproducibility
 
 The proof uses no computation (`computation_role: NONE`) and none is bundled.
+
+## Lean ranked closure
+
+[`audit_a4_ranked_closure`](../../../formalization/KiwiLean/AuditA4Closure.lean)
+proves the complete connected mixed-palette statement for every positive `k`:
+every infinite maximal translational packing has the eventual lower-square-density
+bound `k/Qₖ−ε` for every `ε>0`, and an explicit Unit palette and maximal packing
+attain the actual density limit `k/Qₖ`. The shapes use actual finite connected cell
+sets; no periodicity hypothesis or external certificate is assumed.
+
+From `formalization/`, run `./replays/check-audit-a4-cold.sh`. The strict
+42-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and 65 axiom reports using only `propext`, `Classical.choice`,
+and `Quot.sound`. Disconnected palettes and prescribed rotational orbits remain
+outside scope. See [the verification record](../../../formalization/AUDIT-A4-SCOPE.md).
