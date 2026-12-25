@@ -190,3 +190,36 @@ Uniqueness of extremal sets; anything on the other open triples (A,p,D), (A,r,w)
 
 **Literature.** Searched (December 2026): arXiv, OpenAlex, general web search including Zenodo and hexagonmath.org. No solution of (p,D,r) was found. The 2002 paper of Hernández Cifre and Salinas (*Some optimization problems for planar convex figures*) contains inequalities for this triple according to Delyon–Henrot–Privat, who list the triple as open; it could not be read, nor could Santaló's 1961 paper beyond citations of it.
 The analogous maximal-area problem (strip section versus a smoothed nonagon) is Delyon–Henrot–Privat's; here a third family, isosceles triangles, appears.
+
+## Remarks added after the review
+
+An independent AI referee found **the theorem correct, conditional only on IEEE arithmetic and libm accuracy;
+novelty is not established** ([report](../perim-review/REPORT.md)). Not human peer review. The edits below have
+not been carried out in the text above.
+
+1. **Statement.** The four families, the junction values and r* = 0.2635553227 check out. The referee's own linear
+   programme over true polygons with D ≤ 1 (16 values of r, up to 400 random contact triangles each, plus
+   refinement) never beats the bound; the closest approach is 4.5e-6 below it at r = 0.29. Off-centre strips,
+   circular sectors and cut Reuleaux polygons also lose.
+2. **Reduction: correct.** §§2–6 were rederived by hand, including §5.3, §5.4 and every constant in §6.2. The
+   contact cases are complete, the regions meet without gaps, and all tight cases are handled analytically. The
+   filling argument is valid: (1−t)K + tK₁ lies between K₁ and K, so D and r stay exactly constant. Wording
+   repairs: L8 needs one more line; the monotonicity remark in §5.4 needs a better reason; the run status in §7 is
+   out of date (see 3).
+3. **Computation: fully rerun from the final files.** Lemmas L1–L9 all VERIFIED with output identical to the log;
+   engine A from √3/6 to 0.31: 234,851 boxes, 0 failures; engine A from 0.31 to 0.3801: 71,046 boxes, 0 failures;
+   engine B from 0.08 to √3/6: 818,621 boxes, 0 failures. Every per-interval line matches the author's logs, so the
+   caveat about engine A coming from an earlier build can be removed. The commands were run one by one, not through
+   run.sh. At 500 random points the engine's bound was never below the referee's LP. Sampled libm error is at most
+   0.52 ulp, which supports the 4-ulp assumption but does not prove it. One blemish: a floating-point multiplier
+   could come out near −1e-17 against a smallest margin of 1.3e-8; harmless; clamp it at 0.
+4. **Priority: the main risk.** Hernández Cifre–Salinas 2002 (Zbl 1113.52005) could not be obtained. Its zbMATH
+   summary says: "We determine the planar convex sets which have maximum or minimum area and perimeter when another
+   two geometric measures are fixed", including "the pairs (d,r)…". Taken literally that covers this theorem.
+   Against that, Delyon–Henrot–Privat cite the paper only for minimum area and "several interesting inequalities
+   for (P,D,r)" and still list (P,D,r) as unknown; arXiv:2309.07772 also calls it unsolved but does not cite the
+   2002 paper. **Quote the summary, describe the problem as "listed as open in 2020 and 2023", and make no
+   priority claim until someone has read the 2002 paper.**
+5. **Not checked:** uniqueness of extremal sets (not claimed), other compilers or platforms, the author's
+   lp_check.py (read, not run); no second interval engine was written. Not reached: Crossref, Santaló 1961, the
+   JIPAM papers.

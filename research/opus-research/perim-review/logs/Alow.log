@@ -1,0 +1,8 @@
+r [0.2887,0.2958] boxes 77641 fails 0 worst 2.79e-08
+r [0.2958,0.3029] boxes 110565 fails 0 worst 1.29e-08
+r [0.3029,0.3100] boxes 46645 fails 0 worst 1.29e-08
+VERIFIED total boxes 234851 fails 0
+
+real	5m22.442s
+user	4m43.398s
+sys	0m0.233s

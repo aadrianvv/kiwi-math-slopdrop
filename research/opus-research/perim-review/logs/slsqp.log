@@ -1,0 +1,10 @@
+r=0.1000 best 2.362092 U 2.362308 diff -2.16e-04  strip 2.362308  (8/8 feasible) t=0
+r=0.2000 best 2.654654 U 2.656064 diff -1.41e-03  strip 2.656064  (8/8 feasible) t=0
+r=0.2550 best 2.788507 U 2.790718 diff -2.21e-03  strip 2.790718  (8/8 feasible) t=1
+r=0.2637 best 2.810850 U 2.810850 diff +1.97e-13  strip 2.810309  (8/8 feasible) t=1
+r=0.2720 best 2.863502 U 2.863502 diff -6.00e-14  strip 2.828564  (8/8 feasible) t=1
+r=0.2840 best 2.955378 U 2.955378 diff +5.64e-13  strip 2.854205  (8/8 feasible) t=1
+r=0.2950 best 3.009547 U 3.010039 diff -4.92e-04  strip 2.876924  (8/8 feasible) t=2
+r=0.3200 best 3.025750 U 3.047098 diff -2.13e-02  strip 2.925746  (8/8 feasible) t=2
+r=0.3800 best 3.063367 U 3.116519 diff -5.32e-02  strip 3.026472  (8/8 feasible) t=2
+r=0.4400 best 3.111488 U 3.141593 diff -3.01e-02  strip 3.101672  (7/8 feasible) t=2

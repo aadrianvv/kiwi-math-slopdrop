@@ -1,0 +1,26 @@
+r [0.0800,0.0899] boxes 7577 fails 0 worst 2.27e-08
+r [0.0899,0.0999] boxes 8253 fails 0 worst 2.27e-08
+r [0.0999,0.1098] boxes 9191 fails 0 worst 2.27e-08
+r [0.1098,0.1197] boxes 10421 fails 0 worst 2.27e-08
+r [0.1197,0.1297] boxes 11453 fails 0 worst 2.27e-08
+r [0.1297,0.1396] boxes 12561 fails 0 worst 2.27e-08
+r [0.1396,0.1496] boxes 14151 fails 0 worst 2.27e-08
+r [0.1496,0.1595] boxes 16435 fails 0 worst 2.27e-08
+r [0.1595,0.1694] boxes 17827 fails 0 worst 2.27e-08
+r [0.1694,0.1794] boxes 20917 fails 0 worst 2.27e-08
+r [0.1794,0.1893] boxes 23421 fails 0 worst 2.27e-08
+r [0.1893,0.1992] boxes 27573 fails 0 worst 2.27e-08
+r [0.1992,0.2092] boxes 32469 fails 0 worst 2.27e-08
+r [0.2092,0.2191] boxes 38473 fails 0 worst 2.27e-08
+r [0.2191,0.2291] boxes 45903 fails 0 worst 2.27e-08
+r [0.2291,0.2390] boxes 55483 fails 0 worst 2.27e-08
+r [0.2390,0.2489] boxes 69049 fails 0 worst 2.27e-08
+r [0.2489,0.2589] boxes 91877 fails 0 worst 2.27e-08
+r [0.2589,0.2688] boxes 142289 fails 0 worst 2.27e-08
+r [0.2688,0.2787] boxes 97679 fails 0 worst 2.27e-08
+r [0.2787,0.2887] boxes 65619 fails 0 worst 2.27e-08
+VERIFIED total boxes 818621 fails 0
+
+real	0m54.585s
+user	0m52.960s
+sys	0m0.012s
