@@ -52,7 +52,7 @@ theorem marked_seed_relative_bill {S:Type}[MeasurableSpace S](μ ν:Measure S)
 theorem fixed_seed_rotated_packet_price {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbabilityMeasure P]
     {J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P}(law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P):
     ∃C:ℝ,0≤C ∧ ∀{L n:ℕ}(lp:0<L)(np:0<n)(nl:n≤L)(h:ℕ→ℝ)
-      (hp:∀i,0<h i)(cap:∀i<n,h i≤1)(a:Fin n→ℝ)(a0:∀i,0≤a i)(a1:∀i,a i≤1)
+      (hp:∀i,0<h i)(cap:∀i<n,h i≤1)(a:Fin n→ℝ)(_a0:∀i,0≤a i)(_a1:∀i,a i≤1)
       {ι:Type}[Countable ι]{T:ℝ}(t k:ι→ℝ)(T1:1≤T)(fin:log ((L:ℝ)+n)≤T)
       (times:∀i,t i∈Set.Icc 0 T)(levels:∀i,0≤k i),
     let w:=dyadicPriceWindow t k lp nl h T1 fin times levels

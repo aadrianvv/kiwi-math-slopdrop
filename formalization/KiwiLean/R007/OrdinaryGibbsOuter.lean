@@ -10,7 +10,7 @@ and temperature. No normalization by a presumed positive rare mass. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.Gaussian
-open Set ProbabilityTheory MeasureTheory Filter Real Finset KiwiLean.P4a.Isonormal
+open Set ProbabilityTheory MeasureTheory Filter Real Finset KiwiLean.P4a KiwiLean.P4a.Isonormal
 open KiwiLean.R007.BlockApprox KiwiLean.R007.BlockFourier KiwiLean.R007.Switch.Low
 open KiwiLean.R007.Switch KiwiLean.R007.BlockFourier.Temperature
 open scoped ENNReal NNReal MeasureTheory ProbabilityTheory
@@ -26,7 +26,7 @@ theorem two_aux_wall_restriction {Ω Y:Type*}[MeasurableSpace Ω][MeasurableSpac
 theorem actual_ordinary_hard_upper {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbabilityMeasure P]
     (J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P)(law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     {r:ℝ}(ar:1/sqrt 2<r)(r1:r<1)(br:packetGain<r):
-    ∃ K q:ℝ,0≤K ∧ 0≤q ∧ q<1 ∧ ∀{m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(_hM:(m:ℝ)≤M),
+    ∃ K q:ℝ,0≤K ∧ 0≤q ∧ q<1 ∧ ∀{m:ℕ}(_hm:0<m){M:ℝ}(mp:0<M)(_hM:(m:ℝ)≤M),
     let U:Measure unitInterval:=volume
     let V:=Measure.pi fun _:PacketIndex m=>U.prod U
     let Ω':=(Ω×Ω)×(PacketIndex m→unitInterval×unitInterval)
@@ -74,10 +74,10 @@ theorem actual_ordinary_hard_upper {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   let μ:Measure Ω':=(P.prod P).prod V
   let proj:Ω'→Ω:=fun z=>z.1.1
   let a:=fun j:ℕ=>{z:Ω|∀i:ℚ,J (interior T (g i)) z≤(2:ℝ)^j*exp (log r*endDepth T (g i))}
-  have π:MeasurePreserving proj μ P:=measurePreserving_fst.comp measurePreserving_fst
+  have projLaw:MeasurePreserving proj μ P:=measurePreserving_fst.comp measurePreserving_fst
   have mA(j:ℕ):MeasurableSet (a j):=by
     simp only [a,ofPred_forall];exact MeasurableSet.iInter (fun _=>measurableSet_le (eval_meas J _) measurable_const)
-  have πmass(j:ℕ):μ.real (A j)=P.real (a j):=global_packet_event π (a j) (mA j)
+  have πmass(j:ℕ):μ.real (A j)=P.real (a j):=global_packet_event projLaw (a j) (mA j)
   have tm:=grid_mem (zero_le_one.trans time)
   have mono:Monotone A:=by
     intro i j ij z zmem k
@@ -85,8 +85,10 @@ theorem actual_ordinary_hard_upper {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   have rawex:=raw_grid_dyadic_exhausts ep.le (U₀ T) (fun t=>fun z=>J (interior T t) z) g tm
       (fun z=>(cont T z).continuousOn) (fun i=>rep T _ (tm i))
   have ex:∀ᵐz ∂μ,z∈F ⁻¹' event m→∃j,z∈A j:=by
-    filter_upwards [π.quasiMeasurePreserving.ae rawex] with z hz
+    filter_upwards [projLaw.quasiMeasurePreserving.ae rawex] with z hz
     intro _
+    change ∃ j:ℕ,∀ i:ℚ,J (interior T (g i)) z.1.1≤(2:ℝ)^j*exp (-η*endDepth T (g i)) at hz
+    change ∃ j:ℕ,∀ i:ℚ,J (interior T (g i)) z.1.1≤(2:ℝ)^j*exp (log r*endDepth T (g i))
     simpa only [η,neg_neg] using hz
   have zm:0≤Z:=measureReal_nonneg
   have cap(j:ℕ):μ.real (A j)≤Z*V₀*v^j:=by
@@ -107,7 +109,7 @@ theorem actual_ordinary_hard_upper {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
     rw [πmass]
     exact R.trans_eq (by rw [div_eq_mul_one_div,dyadic_inverse_height epos];dsimp only [G,d];ring)
   have esc(j:ℕ):μ.real ((F ⁻¹' event m)\A j)≤Z*L*q^j:=
-    (physical_height_escape_ae μ mono ex (fun j=>π.measurable (mA j)) zm Vp vp.le Gp dp vd cap err j).trans_eq (by dsimp only [L,q];ring)
+    (physical_height_escape_ae μ mono ex (fun j=>projLaw.measurable (mA j)) zm Vp vp.le Gp dp vd cap err j).trans_eq (by dsimp only [L,q];ring)
   have c₀:μ.real (A 0)≤V₀*Z:=by simpa only [pow_zero,mul_one,mul_comm V₀ Z] using cap 0
   have e₀:μ.real ((F ⁻¹' event m)\A 0)≤L*Z:=by simpa only [pow_zero,mul_one,mul_comm L Z] using esc 0
   have H:=physical_height_upper μ c₀ e₀
