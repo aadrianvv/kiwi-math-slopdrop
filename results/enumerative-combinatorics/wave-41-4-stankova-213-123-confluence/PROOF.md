@@ -1,9 +1,10 @@
 > **ID:** `Wave 41.4` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2006
 > **Target / Source:** [Stankova, Electron. J. Combin. 14 (2007) #R56 (arXiv:math/0609644, 2006), §6.3 Conjecture 1](https://arxiv.org/abs/math/0609644)
-> **Verification Status:** ✅ Lean 4 checked. The stated Stankova 213→123 confluence conjecture is checked in Lean, including the finite certificate. [Lean scope and replay](../../../formalization/SCOPES.md).
-> **Scope & Prior-Work Credit:** Proves Stankova's Conjecture 1 (unique terminal form under (213)→(123) moves on every Young-diagram transversal) by termination + Newman's lemma + a theorem-critical finite check on ≤6 dots; the inequality |S_Y(213)| ≤ |S_Y(123)| and the injection ψ are Stankova's.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
+> **Verification Status:** ✅ Lean 4 checked. The stated Stankova 213→123 confluence conjecture is checked in Lean, including the finite certificate. [Exact Lean scope and strict replay](../../../formalization/WAVE41-4-SCOPE.md).
+> **Scope & Prior-Work Credit:** Proves Stankova's Conjecture 1 (unique terminal form under (213)→(123) moves on every Young-diagram transversal) by termination + Newman's lemma + local-fork reduction; the inequality |S_Y(213)| ≤ |S_Y(123)| and the injection ψ are Stankova's. In Lean, disjoint witness pairs commute algebraically and all 126 remaining non-disjoint size-five floor rows are independently kernel-checked, covering the at-most-six-dots reduction.
+> **Lean 4:** [`wave41_4_ranked_closure`](../../../formalization/KiwiLean/Wave41_4Closure.lean) proves the arbitrary-order unique-terminal statement. The [strict three-module cold replay](../../../formalization/replays/check-wave41-4-cold.sh) passed with nine allowed-axiom reports; every large finite row uses `decide +kernel`.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; the complete ranked statement is Lean-verified.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-41-4.md)
 
 ---

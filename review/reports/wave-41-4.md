@@ -1,13 +1,14 @@
 ---
 id: Wave 41.4
-rank: 3
+rank: 1166
 path: results/enumerative-combinatorics/wave-41-4-stankova-213-123-confluence/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Stankova EJC 14 (2007) #R56 poses it; no later proof found (Vatter 2026 survey silent)
-replay: PASS
+replay: formalization/replays/check-wave41-4-cold.sh — strict three-module cold replay, nine allowed-axiom reports
 computation_role: THEOREM-CRITICAL
 status_change: none
 math_repairs: 0
@@ -112,3 +113,9 @@ No open gaps. Shared-file requests:
 - `catalog.tsv` row Wave 41.4: `source` → `Stankova, EJC 14 (2007) #R56 (arXiv:math/0609644), §6.3 Conjecture 1`;
   `credit_and_scope_notes` → `Proves Stankova's Conjecture 1 via termination, Newman's lemma and a theorem-critical exhaustive check on proper Young diagrams with ≤6 columns; the inequality |S_Y(213)| ≤ |S_Y(123)| and the injection ψ are Stankova's. Companion classification of the 30 length-3 rules is not separately credited.`
 - `RANKING.md` row 3 (Wave 41.4): replace the link text `Stankova 2006 journal version, §6.3 Conjecture 1` by `Stankova, EJC 14 (2007) #R56, §6.3 Conjecture 1`.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Replaced the OOM-prone monolithic size-five reduction with 126 independent row certificates. Kernel-checked equalities identify the explicit 120-permutation and 126-monotone-floor lists with the actual filtered enumerations, and the final board proof reapplies every row theorem. Disjoint witness triples are handled by the existing algebraic commutation proof, so the non-disjoint size-five certificate covers the complete at-most-six-dots fork reduction.
+
+Added `wave41_4_ranked_closure` for the arbitrary-order unique-terminal statement. The strict three-module cold replay exited zero with nine reports using only `propext`, `Classical.choice`, and `Quot.sound`. Every large row uses `decide +kernel`; external enumeration is not a premise. See `formalization/WAVE41-4-SCOPE.md`.
