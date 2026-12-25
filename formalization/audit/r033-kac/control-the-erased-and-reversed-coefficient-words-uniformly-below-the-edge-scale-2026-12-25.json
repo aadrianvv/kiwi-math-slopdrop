@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Deterministic signed-word estimates cover every radius down to zero and the printed reversed subword, with starting-index gain and all-prefix rather than absolute-sum prices. Includes the shell-tail and three-event ratio tools. These are native ingredients for same-horizon bounds, not a proof of the Kac leading constant.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.CutoffAbelPrice",
+      "source": "5ad899f34b8f76452b96b5b2a686be9c551434d0a7245ffead0e3eedca86923a",
+      "object": "7a059a11b7b2df70b0fc8b500329d739ed3b2f9f8e476f66f62ca2c0d6caa520",
+      "deps": {
+        "KiwiLean.R033.PositiveDrift": "606a8e1f23a64c3c4202b1b629c6e4cab8d409878f3a8c4b5ec7f4e09a01f3ae",
+        "KiwiLean.R033.PositiveWord": "d793475ffcedfeadaaa7b99a98a9686f0b27a10ff6dcf5a7396f3a9ae15464b3"
+      },
+      "log": "'KiwiLean.R033.finite_abel_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.shifted_block_word_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/CutoffAbelPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ReverseAbelWord",
+      "source": "0314096a6ed770771c18e72f8b4d6d7daad5127310c1cb84474ec4ec0c6053dd",
+      "object": "396bc8c173aac4a0a6fc7867cb7474db3ad0c3a16a010384e53c01b5b936c003",
+      "deps": {
+        "KiwiLean.R033.CutoffAbelPrice": "7a059a11b7b2df70b0fc8b500329d739ed3b2f9f8e476f66f62ca2c0d6caa520",
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49",
+        "KiwiLean.R033.MaximalPath": "78af87945754984529e405a130ae04da31f97efe0c29a92febf800e7df60969e"
+      },
+      "log": "'KiwiLean.R033.prefix_backwards' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.shifted_reverse_word' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.bounded_increasing_word' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReverseAbelWord.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PowerShellTails",
+      "source": "8aaafdd7c4711d26591812af361ecffb7497194930e4ed4f5f8e47d3353a6ec1",
+      "object": "137e5d8c308c702916a6dce1ff31a8cd8772fe0c1562b60119654b4efa16e56a",
+      "deps": {
+        "KiwiLean.R033.DistanceShells": "8c5504c90a27cbacf4b8f29f0c62746ec233ddb64c77121b3587e0317ee47257"
+      },
+      "log": "'KiwiLean.R033.cutShellPrice_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.power_excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PowerShellTails.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ThreeEventRatio",
+      "source": "df500e69b20bb00b31ac7c5cae2f1a9e9a7ec9b8269a9bdb227f81a848d3b371",
+      "object": "fdfbc3153c66bdb0cc185ed32c86de4d274084cc083cd55bdf6e6ccfdf3f8691",
+      "deps": {},
+      "log": "'KiwiLean.R033.three_event_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeEventRatio.lean"
+    }
+  ]
+}
