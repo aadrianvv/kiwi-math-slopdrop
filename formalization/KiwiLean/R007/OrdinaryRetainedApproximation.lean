@@ -42,19 +42,25 @@ theorem ordinary_middle_parameters {r C B D ε : ℝ} (ar : 1 / sqrt 2 < r) (r1 
   exact ⟨w,j,K,wp,jp,Nat.cast_pos.mp ((exp_pos _).trans hK),hK.le,e0,hu.le,
     (add_le_add fee hv.le).trans_eq (add_halves ε)⟩
 
-theorem ordinary_retained_approximation {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+theorem slope_marked_middle {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {J : Driving →ₗᵢ[ℝ] Lp ℝ 2 P}
     (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     {r D ε : ℝ} (ar : 1 / sqrt 2 < r) (r1 : r < 1) (br : packetGain < r)
-    (dp : 0 ≤ D) (ep : 0 < ε) :
+    (dp : 0 ≤ D) {R : ℝ} (rn : 0 ≤ R) (ep : 0 < ε) :
     ∃ (K : ℕ) (a : ℝ), 0 < K ∧ 0 < a ∧ a < 1 ∧
-    ∀ᶠ m : ℕ in atTop, ∀ M : ℝ, (m:ℝ) ≤ M →
-      ∀ b : ℕ → ℝ, (∀ k ≤ m, |b k| ≤ k) →
-      |ordinaryRetainedPrice J D (-log r) m M b -
-        ordinaryCompactPrice J K a D (-log r) m M b| ≤ ε := by
+    ∀ᶠ m : ℕ in atTop, ∀ (hm : 0 < m) {M : ℝ} (mp : 0 < M) (lim : (m:ℝ) ≤ M),
+      ∀ b : ℕ → ℝ, (∀ k ≤ m, b k ≤ k + R*k*sqrt M) →
+      ∀ B : Set (ArrayPair m),
+      let T := log ((m:ℝ)+1)
+      let A := ordinarySoftWall J T D (-log r)
+      let Q := (((P.restrict A).prod P).prod P).prod (permanentUniforms m)
+      let F := fun z => (permanentGibbsPair J hm mp lim z).swap
+      |Q.real (F ⁻¹' (ordinaryEarlyComparison m m b ∩ B)) -
+        Q.real (F ⁻¹' (ordinaryCompactComparison K a m b ∩ B))| ≤ ε * softMass P J T D (-log r) := by
   obtain ⟨C,c0,S⟩ := permanent_physical_grid J law (g:=1/sqrt 2) le_rfl ar r1.le br 48 le_rfl
   obtain ⟨B,_,H⟩ := ordinary_integer_tube_price law
-  obtain ⟨w,j,K,wp,jp,kp,width,e0,small,fee⟩ := ordinary_middle_parameters (B:=B) (D:=D) ar r1 c0 ep
+  obtain ⟨w,j,K,wp,jp,kp,width,e0,small,fee⟩ := ordinary_middle_parameters (B:=B) (D:=D+R) ar r1 c0 ep
+  rw [show D + R + physicalBillAmplitude r (3*w) = D + (physicalBillAmplitude r (3*w) + R) by ring] at small fee
   let a := exp (-(j:ℝ))
   have ap : 0 < a := exp_pos _
   have au : a < 1 := exp_lt_one_iff.mpr (neg_lt_zero.mpr (by exact_mod_cast jp))
@@ -66,12 +72,10 @@ theorem ordinary_retained_approximation {Ω : Type} [MeasurableSpace Ω] {P : Me
   refine ⟨K,a,kp,ap,au,?_⟩
   filter_upwards [eventually_ge_atTop K,(ordinary_side_log_tendsto tendsto_id).eventually_ge_atTop 1]
     with m km time
-  intro M lim b bound
+  intro hm M mp lim b bound marks
   let T := log ((m:ℝ)+1)
   let A := ordinarySoftWall J T D η
   let Q := (((P.restrict A).prod P).prod P).prod (permanentUniforms m)
-  have hm := kp.trans_le km
-  have mp : 0 < M := lt_of_lt_of_le (by exact_mod_cast hm) lim
   let F := fun z => (permanentGibbsPair J hm mp lim z).swap
   let X := fun y (z : PermanentSample Ω m) => J (interior T (log y)) z.1.1.1
   let proj := fun z : PermanentSample Ω m => z.1.1.1
@@ -81,9 +85,9 @@ theorem ordinary_retained_approximation {Ω : Type} [MeasurableSpace Ω] {P : Me
       (grid_mem (zero_le_one.trans time)) (fun _ => mul_nonneg dp (exp_pos _).le) wp
   have project : MeasurePreserving proj Q (P.restrict A) :=
     measurePreserving_fst.comp (measurePreserving_fst.comp measurePreserving_fst)
-  have tube : Q.real (proj ⁻¹' ordinaryIntegerTube J T D η (D+E+1) j) ≤ B*(D+E+1)*r^j/(1-r)*Z := by
-    rw [project.measureReal_preimage (ordinary_integer_tube_meas J T D η (D+E+1) j).nullMeasurableSet]
-    have big : 0 < D+E+1 := by unfold E; positivity
+  have tube : Q.real (proj ⁻¹' ordinaryIntegerTube J T D η (D+(E+R)+1) j) ≤ B*(D+(E+R)+1)*r^j/(1-r)*Z := by
+    rw [project.measureReal_preimage (ordinary_integer_tube_meas J T D η (D+(E+R)+1) j).nullMeasurableSet]
+    have big : 0 < D+(E+R)+1 := by unfold E; positivity
     have H' := H (T:=T) time dp hp big (j:=j) (by rwa [rate])
     rw [rate] at H'
     exact H'
@@ -92,32 +96,79 @@ theorem ordinary_retained_approximation {Ω : Type} [MeasurableSpace Ω] {P : Me
   have sub : U ⊆ V := Set.preimage_mono (ordinary_all_subset_compact km ap b)
   have z0 : 0 ≤ Z := measureReal_nonneg
   have loss : Q.real (V \ U) ≤ ε * Z := by
-    have incl := ordinary_middle_loss_subset J width mp lim dp e0 hp.le
-      (physical_rate_small ar.le r1.le).2 F b bound
+    have incl := slope_middle_loss_subset J width mp lim dp e0 hp.le
+      (physical_rate_small ar.le r1.le).2 F b rn bound
     apply (measureReal_mono incl (measure_ne_top Q _)).trans
     apply (measureReal_union_le ..).trans
     apply (add_le_add grid tube).trans
     apply le_trans _ (mul_le_mul_of_nonneg_right fee z0)
     dsimp only [E]
     exact le_of_eq (by ring)
-  have gap : |Q.real U - Q.real V| ≤ ε * Z := by
-    rw [abs_sub_comm,abs_of_nonneg (sub_nonneg.mpr (measureReal_mono sub))]
-    apply sub_le_iff_le_add.mpr
-    have cover : V ⊆ (V \ U) ∪ U := by
-      intro z hz
-      by_cases h : z ∈ U
-      · exact Or.inr h
-      · exact Or.inl ⟨hz,h⟩
-    exact (measureReal_mono cover).trans ((measureReal_union_le ..).trans (add_le_add loss le_rfl))
+  let U' := U ∩ (F ⁻¹' marks)
+  let V' := V ∩ (F ⁻¹' marks)
+  have incl : U' ⊆ V' := fun _ hz => ⟨sub hz.1,hz.2⟩
+  have loss' : Q.real (V' \ U') ≤ ε * Z := by
+    refine (measureReal_mono ?_).trans loss
+    exact fun z hz => ⟨hz.1.1,fun hu => hz.2 ⟨hu,hz.1.2⟩⟩
+  change |Q.real U' - Q.real V'| ≤ ε * Z
+  rw [abs_sub_comm,abs_of_nonneg (sub_nonneg.mpr (measureReal_mono incl))]
+  apply sub_le_iff_le_add.mpr
+  have cover : V' ⊆ (V' \ U') ∪ U' := by
+    intro z hz
+    by_cases h : z ∈ U'
+    · exact Or.inr h
+    · exact Or.inl ⟨hz,h⟩
+  exact (measureReal_mono cover).trans ((measureReal_union_le ..).trans (add_le_add loss' le_rfl))
+
+#print axioms slope_marked_middle
+
+theorem slope_retained_approximation {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {J : Driving →ₗᵢ[ℝ] Lp ℝ 2 P}
+    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
+    {r D ε : ℝ} (ar : 1 / sqrt 2 < r) (r1 : r < 1) (br : packetGain < r)
+    (dp : 0 ≤ D) {R : ℝ} (rn : 0 ≤ R) (ep : 0 < ε) :
+    ∃ (K : ℕ) (a : ℝ), 0 < K ∧ 0 < a ∧ a < 1 ∧
+    ∀ᶠ m : ℕ in atTop, ∀ M : ℝ, (m:ℝ) ≤ M →
+      ∀ b : ℕ → ℝ, (∀ k ≤ m, b k ≤ k + R*k*sqrt M) →
+      |ordinaryRetainedPrice J D (-log r) m M b -
+        ordinaryCompactPrice J K a D (-log r) m M b| ≤ ε := by
+  obtain ⟨K,a,kp,ap,au,S⟩ := slope_marked_middle law ar r1 br dp rn ep
+  refine ⟨K,a,kp,ap,au,?_⟩
+  filter_upwards [S,eventually_gt_atTop 0] with m estimate hm
+  intro M lim b bound
+  have mp : 0 < M := lt_of_lt_of_le (by exact_mod_cast hm) lim
+  let Z := softMass P J (log ((m:ℝ)+1)) D (-log r)
+  have z0 : 0 ≤ Z := measureReal_nonneg
+  have gap := estimate hm mp lim b bound Set.univ
+  simp only [inter_univ] at gap
   rw [ordinaryRetainedPrice,ordinaryCompactPrice,ordinaryRetainedMass,ordinaryCompactMass,
     dite_eq_left ⟨hm,mp,lim⟩,dite_eq_left ⟨hm,mp,lim⟩,← sub_div,abs_div]
-  change |Q.real U - Q.real V| / |Z| ≤ ε
+  change |_ - _| / |Z| ≤ ε
   rw [abs_of_nonneg z0]
   rcases z0.eq_or_lt with z|z
   · rw [← z,div_zero]
     exact ep.le
   · exact (div_le_iff₀ z).mpr gap
 
+theorem ordinary_retained_approximation {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {J : Driving →ₗᵢ[ℝ] Lp ℝ 2 P}
+    (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
+    {r D ε : ℝ} (ar : 1 / sqrt 2 < r) (r1 : r < 1) (br : packetGain < r)
+    (dp : 0 ≤ D) (ep : 0 < ε) :
+    ∃ (K : ℕ) (a : ℝ), 0 < K ∧ 0 < a ∧ a < 1 ∧
+    ∀ᶠ m : ℕ in atTop, ∀ M : ℝ, (m:ℝ) ≤ M →
+      ∀ b : ℕ → ℝ, (∀ k ≤ m, |b k| ≤ k) →
+      |ordinaryRetainedPrice J D (-log r) m M b -
+        ordinaryCompactPrice J K a D (-log r) m M b| ≤ ε := by
+  obtain ⟨K,a,kp,ap,au,S⟩ := slope_retained_approximation law ar r1 br dp (le_refl 0) ep
+  refine ⟨K,a,kp,ap,au,?_⟩
+  filter_upwards [S] with m approx
+  intro M lim b bound
+  apply approx M lim b
+  intro k hk
+  simpa using (le_abs_self (b k)).trans (bound k hk)
+
+#print axioms slope_retained_approximation
 #print axioms ordinary_middle_parameters
 #print axioms ordinary_retained_approximation
 end KiwiLean.R007.Gaussian

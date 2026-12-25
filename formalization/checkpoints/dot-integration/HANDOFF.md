@@ -75,6 +75,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#7**. The [gate criterion](../../KiwiLean/R404/RingRoughGateSnapshot.lean) now uses individual deterministic painted path events in place of component counts.
 * **#33**. [Signed band](../../KiwiLean/S0047/EnlargedTenSignedBand.lean) and [marked transfer](../../KiwiLean/S0047/EnlargedTwelveMarkedSigned.lean) connect the physical representations to the row cases. The new contraction pins extend RepeatedColumns and include WordContents. All 52 source modules reconstructed against the upstream pin.
 
+## Tenth proof checkpoint
+
+* **#12**. [One weak limit](../../KiwiLean/R007/ExactRankedQuarterLimit.lean) for the weighted quarter-cut law suffices for all five limits. The three coordinates in [the orthant test](../../KiwiLean/R007/ExactQuarterOrthant.lean) are the tolerance, sum of the two centered areas and their difference. Take the first area minus the second, since the slope event is evaluated on the swapped pair. [Outer](../../KiwiLean/R007/OrdinarySlopeMarkedOuter.lean) and [middle](../../KiwiLean/R007/OrdinaryRetainedApproximation.lean) estimates work with arbitrary additional observations and bounded slopes on the √M scale. The [entrance approximation](../../KiwiLean/R007/OrdinaryIntegerEntranceCap.lean) tolerates thresholds growing as √M. Convergence of the whole three-coordinate law is still open.
+* **#7**. The [angular estimate](../../KiwiLean/R404/RingRoughNetStable.lean) uses unpainted path tests. [Shell observations](../../KiwiLean/R404/RingRoughBareSnapshot.lean) retain only the padded guard.
+* **#33**. [High cases](../../KiwiLean/S0047/EnlargedShortSignedHigh.lean) reduce to levels 8 and 9 and the short arm seeds. The [index-ten reduction](../../KiwiLean/S0047/EnlargedTenResidualSigned.lean) isolates the narrower cases.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a

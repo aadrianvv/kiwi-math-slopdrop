@@ -1,3 +1,4 @@
+import KiwiLean.R007.OrdinaryPhysicalSlope
 import KiwiLean.R007.OrdinaryIntegerTube
 import KiwiLean.R007.OrdinarySeamScale
 import KiwiLean.R007.OrdinarySplitSpaceFloor
@@ -43,16 +44,17 @@ theorem ordinary_all_subset_compact {m K : ℕ} (km : K ≤ m) {a : ℝ} (ap : 0
   intro k hk le
   exact hv k (Nat.cast_pos.mp ((mul_pos ap (by positivity)).trans_le hk)) le
 
-theorem ordinary_middle_loss_subset {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+theorem slope_middle_loss_subset {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     (J : Driving →ₗᵢ[ℝ] Lp ℝ 2 P) {m K j : ℕ} (width : exp (j:ℝ) ≤ K) {M D η E : ℝ}
     (mp : 0 < M) (lim : (m:ℝ) ≤ M) (dp : 0 ≤ D) (ep : 0 ≤ E) (hn : 0 ≤ η) (hu : η ≤ 1/2)
-    (F : PermanentSample Ω m → ArrayPair m) (b : ℕ → ℝ) (bound : ∀ k ≤ m, |b k| ≤ k) :
+    (F : PermanentSample Ω m → ArrayPair m) (b : ℕ → ℝ) {R : ℝ} (rn : 0 ≤ R)
+    (bound : ∀ k ≤ m, b k ≤ k + R*k*sqrt M) :
     let T := log ((m:ℝ)+1)
     let X := fun y (z : PermanentSample Ω m) => J (interior T (log y)) z.1.1.1
     let proj := fun z : PermanentSample Ω m => z.1.1.1
     (F ⁻¹' ordinaryCompactComparison K (exp (-(j:ℝ))) m b) \ (F ⁻¹' ordinaryEarlyComparison m m b) ⊆
       integerCouplingBad m η E (actualUnscaledSign M F) X ∪
-        (proj ⁻¹' ordinaryIntegerTube J T D η (D+E+1) j) := by
+        (proj ⁻¹' ordinaryIntegerTube J T D η (D+(E+R)+1) j) := by
   intro T X proj
   rintro z ⟨⟨early,late⟩,fail⟩
   change ¬∀ k : ℕ, 0 < k → k ≤ m → b k ≤ rdgap k (F z) at fail
@@ -67,12 +69,39 @@ theorem ordinary_middle_loss_subset {Ω : Type} [MeasurableSpace Ω] {P : Measur
   by_cases large : z ∈ integerCouplingBad m η E (actualUnscaledSign M F) X
   · exact Or.inl large
   refine Or.inr ⟨k,tk,missed_cut_depth width kp left right,?_⟩
-  have low : -1 ≤ actualUnscaledSign M F k z := by
-    have bk := (le_abs_self (b k)).trans ((bound k km).trans ((Nat.cast_le.mpr km).trans lim))
+  let d := endDepth T (log (k:ℝ))
+  let shift := sqrt (k:ℝ)*R*exp (-η*d)
+  have low : -1 ≤ actualUnscaledSign M F k z + shift := by
+    rw [← sub_le_iff_le_add]
     apply (le_div_iff₀ (by positivity : 0 < 2*M)).mpr
-    linarith only [bad,bk,mp]
-  exact missed_cut_contact kp tk dp ep hn hu low (le_of_not_gt fun h =>
-    large ⟨k,kp,km.trans (Nat.le_succ m),h⟩)
+    have comp : R*k*sqrt M ≤ 2*M*shift := physical_slope_bound kp km rn lim hn hu
+    have size := (Nat.cast_le.mpr km).trans lim
+    linarith only [bad,bound k km,comp,size,mp]
+  have near : |sqrt (k:ℝ) * J (interior T (log k)) (proj z) - actualUnscaledSign M F k z| ≤
+      sqrt (k:ℝ) * E * exp (-η*d) :=
+    le_of_not_gt fun h => large ⟨k,kp,km.trans (Nat.le_succ m),h⟩
+  apply missed_cut_contact kp tk dp (add_nonneg ep rn) hn hu low
+  have nn : 0 ≤ shift := by unfold shift; positivity
+  change |sqrt (k:ℝ) * J (interior T (log k)) (proj z) - (_ + shift)| ≤
+    sqrt (k:ℝ) * (E+R) * exp (-η*d)
+  rw [← sub_sub]
+  exact (abs_sub _ _).trans (by rw [abs_of_nonneg nn]; unfold shift; linarith only [near])
+
+#print axioms slope_middle_loss_subset
+
+theorem ordinary_middle_loss_subset {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    (J : Driving →ₗᵢ[ℝ] Lp ℝ 2 P) {m K j : ℕ} (width : exp (j:ℝ) ≤ K) {M D η E : ℝ}
+    (mp : 0 < M) (lim : (m:ℝ) ≤ M) (dp : 0 ≤ D) (ep : 0 ≤ E) (hn : 0 ≤ η) (hu : η ≤ 1/2)
+    (F : PermanentSample Ω m → ArrayPair m) (b : ℕ → ℝ) (bound : ∀ k ≤ m, |b k| ≤ k) :
+    let T := log ((m:ℝ)+1)
+    let X := fun y (z : PermanentSample Ω m) => J (interior T (log y)) z.1.1.1
+    let proj := fun z : PermanentSample Ω m => z.1.1.1
+    (F ⁻¹' ordinaryCompactComparison K (exp (-(j:ℝ))) m b) \ (F ⁻¹' ordinaryEarlyComparison m m b) ⊆
+      integerCouplingBad m η E (actualUnscaledSign M F) X ∪
+        (proj ⁻¹' ordinaryIntegerTube J T D η (D+E+1) j) := by
+  have cap : ∀ k ≤ m, b k ≤ k + (0:ℝ)*k*sqrt M := fun k hk => by
+    simpa using (le_abs_self (b k)).trans (bound k hk)
+  simpa only [add_zero] using slope_middle_loss_subset J width mp lim dp ep hn hu F b (le_refl 0) cap
 
 #print axioms ordinary_middle_loss_subset
 end KiwiLean.R007.Gaussian
