@@ -116,13 +116,13 @@ def important (z:Site) (R:ℝ):Set Config := shiftConfig z ⁻¹' alternating (c
 def prob (z:Site) (R:ℝ):ℝ := (siteLaw critical).real (important z R)
 
 theorem real_pivotal_sandwich {R:ℝ} {z:Site} (deep:euclideanRadius z+1 ≤ R) :
-    weight (diskExit (R+euclideanRadius z)) ≤ prob z R ∧
-    prob z R ≤ weight (diskExit (R-euclideanRadius z-1)) := by
+    Clock.weight (diskExit (R+euclideanRadius z)) ≤ prob z R ∧
+    prob z R ≤ Clock.weight (diskExit (R-euclideanRadius z-1)) := by
   have nonneg:0 ≤ euclideanRadius z:=norm_nonneg _
   have B:0 ≤ R+euclideanRadius z:=by linarith
   have m:=measurable_alternating B (disk_bounds z R).1
-  have eq:prob z R = weight (circleFar z R) := by
-    unfold prob important weight
+  have eq:prob z R = Clock.weight (circleFar z R) := by
+    unfold prob important Clock.weight
     rw [circle_first_contact deep,← map_measureReal_apply (measurePreserving_shiftConfig critical z).measurable m,(measurePreserving_shiftConfig critical z).map_eq]
   rw [eq]
   exact ⟨weight_mono (disk_bounds z R).1,weight_mono (disk_bounds z R).2⟩
