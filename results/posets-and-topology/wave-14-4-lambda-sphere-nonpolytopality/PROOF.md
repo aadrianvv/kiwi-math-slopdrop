@@ -83,4 +83,19 @@ Finally at $`n=d+1`$ the ambient $`\Delta^{d+2}_{d+3}`$ is the initial cross-pol
 
 ## Reproducibility
 
-The base cases $`\Lambda^3_5`$ and $`\Lambda^4_6`$ rest on the finite certificates in `checks/LAMBDA-CERTIFICATES.json`; checking them is **THEOREM-CRITICAL** and is done by `checks/replay_lambda_certificates.py` and, independently, by `checks/independent_certificate_check.py` (added in the verification campaign). Everything else in the proof (retention under the recursion, link descent) is proved in the text; the finite link-identity and retention checks in the scripts are **SANITY-ONLY**. Commands, expected output and runtimes: [`checks/REPLAY.md`](checks/REPLAY.md).
+The original written proof's base cases $`\Lambda^3_5`$ and $`\Lambda^4_6`$ rest on the finite certificates in `checks/LAMBDA-CERTIFICATES.json`; checking them is **THEOREM-CRITICAL for that written proof only** and is done by `checks/replay_lambda_certificates.py` and, independently, by `checks/independent_certificate_check.py` (added in the verification campaign). Everything else in the proof (retention under the recursion, link descent) is proved in the text; the finite link-identity and retention checks in the scripts are **SANITY-ONLY**. Commands, expected output and runtimes: [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+[`wave14_4_ranked_closure`](../../../formalization/KiwiLean/Wave14_4Closure.lean)
+proves the complete classification for the actual `lambdaFacets d n`: a genuine
+convex-boundary realization exists exactly when `n=d+1` (for `d≥3`), and no later
+member has even an affine facet realization with strictly exposing hyperplanes.
+The initial cross-polytope construction, retention, link descent, and finite sign
+certificates are local Lean proofs, with large checks using `decide +kernel`.
+The JSON/Python replay above is historical sanity, not a premise.
+
+From `formalization/`, run `./replays/check-wave14-4-cold.sh`. The strict 22-module
+cold replay passed with source hashes, warnings as errors, `--error=hasSorry`, and
+40 axiom reports using only `propext`, `Classical.choice`, and `Quot.sound`. See
+[the scope and verification record](../../../formalization/WAVE14-4-SCOPE.md).

@@ -1,14 +1,15 @@
 ---
 id: Wave 14.4
-rank: 15
+rank: 1607
 path: results/posets-and-topology/wave-14-4-lambda-sphere-nonpolytopality/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NEW-EXTENSION — Pfeifle (arXiv:2012.11500, Thms 5.11–5.14) proved the Δ family the same way; Λ³₅, Λ³₆ ≅ Δ³₅, Δ³₆ already covered
-replay: PASS
-computation_role: MIXED
+replay: formalization/replays/check-wave14-4-cold.sh — strict 22-module cold replay, 40 allowed-axiom reports
+computation_role: MIXED for the original written proof; SANITY-ONLY for the Lean closure
 status_change: none
 math_repairs: 0
 open_gaps: 0
@@ -116,3 +117,9 @@ Added `checks/independent_certificate_check.py`, `checks/REPLAY.md`, Reproducibi
 No open gaps. Requested `catalog.tsv` credit-column replacement for Wave 14.4:
 
 > Specific to Novik–Zheng’s Λ spheres (cross-polytope exception at n=d+1), not arbitrary centrally symmetric spheres. Method is Pfeifle’s (arXiv:2012.11500, Thms 5.11–5.14: Plücker sign certificates avoiding the deleted balls, descent via Novik–Zheng 2020 Prop. 4.1); Λ³₅, Λ³₆ ≅ Δ³₅, Δ³₆ were already covered. New: Λ certificates for Λ³₅, Λ⁴₆ and the classification of all Λᵈₙ (d≥3, n≥d+2).
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave14_4_ranked_closure`, packaging both the exact `ConvexBoundaryRealization` iff at `n=d+1` and the stronger nonexistence of every later `AffineFacetRealization`. The definitions require actual labelled convex-hull geometry and strictly exposing hyperplanes, so the closure does not merely exclude one certificate format.
+
+After warm-checking the wrapper and both large certificate modules, the strict 22-module cold replay exited zero with 40 reports using only `propext`, `Classical.choice`, and `Quot.sound`. Retention, link descent, and the initial cross-polytope construction are local theorems; large finite sign checks use `decide +kernel`. The original JSON/Python certificate replay was theorem-critical for the written proof but is not a Lean premise. See `formalization/WAVE14-4-SCOPE.md`.
