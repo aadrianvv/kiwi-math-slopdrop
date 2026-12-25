@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native deterministic comparison on the original forward polynomial, including non-dyadic last cells, independent-or-not real input, all real log times, and a compact-frequency prefix estimate uniform down to w=0 plus the genuine one/three middle masses. These are formal partials, not the persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ProjectedBlockSum",
+      "source": "b2f766be56c45c5f35d5896ed2813495abb58788f4c4e7c89d66b19542e4aa35",
+      "object": "336f1999d9e2eb5ab31a150053806cf707d3ab2ea6fffe8f0606a9e3ddfe8a42",
+      "deps": {
+        "KiwiLean.R033.CutPhysicalError": "1cd25611429f3c311cc6c221b5a0eb3b2562b712d491b1ee3f44b5260f92c901",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d"
+      },
+      "log": "'KiwiLean.R033.projected_block_sums' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ProjectedBlockSum.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalPolynomialEnvelope",
+      "source": "090d2a01a3200f6ee320822f7007b790a8f8c9a7209e684d1dd5f1cc9c53fe45",
+      "object": "59e49db6ffefda5feb1230773f1f436620c3d23a01e284fc769cb2761ed516fe",
+      "deps": {
+        "KiwiLean.R033.ProjectedBlockSum": "336f1999d9e2eb5ab31a150053806cf707d3ab2ea6fffe8f0606a9e3ddfe8a42",
+        "KiwiLean.R033.OrdinaryPrefixRead": "d8f0322ae2b8e053ee5e089847769aef066c9ec44925d88acbbbb5fb118cd58c",
+        "KiwiLean.R033.ThreePieceRead": "cf115f2a05aa521da949d9f36874001f3748b6e3b73b8015593dba310d2c1788",
+        "KiwiLean.R033.MiddleBlock": "77b8b8743b8831ec9654bb6bc29976cf01a335b77b66500d8d7f7fab32e468e1"
+      },
+      "log": "'KiwiLean.R033.physical_polynomial_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalPolynomialEnvelope.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightBudgetClock",
+      "source": "cd5d103960bb1edb4d67939de1f0690f2c71243fd4d37269d9674433a1108005",
+      "object": "66bb27c008d916cf851bcf4b3df165b199411d6b8da7f5a3975998ac47d4d966",
+      "deps": {
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.right_budget_clock' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightBudgetClock.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalSetTransport",
+      "source": "dc0e93a461d0a1bcbba5674c258a0a0bb5d31ffeea0bd84239a61a8969e2c5f7",
+      "object": "a8460a674360816c5659fede044488b09c36344300c14c9fc6d4e420277b9142",
+      "deps": {},
+      "log": "'KiwiLean.R033.physical_set_transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalSetTransport.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightMiddleAbs",
+      "source": "d44e9bb19092f9bd30bf89e669ff3dca538f51589ab72f13a6826658d7ba6aff",
+      "object": "adfc03c4a43b15f36213dceffeb96cdca04cba296fb62f76dd7361551dae7c04",
+      "deps": {
+        "KiwiLean.R033.RightExactPolynomial": "acd2c1468ce3058fa9be213907b43babfbdc4cae7337bebdfcde13aa4d8d2930",
+        "KiwiLean.R033.MiddleBlock": "77b8b8743b8831ec9654bb6bc29976cf01a335b77b66500d8d7f7fab32e468e1"
+      },
+      "log": "'KiwiLean.R033.right_middle_abs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightMiddleAbs.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightPrefixUniform",
+      "source": "2fff820efaba0722f8dff18146c18ac22483848a05f26ed996a4edd57e51bf4d",
+      "object": "9efd12d569b668fa3a0b9d700397bca96516fa170a0507e71e12628265bca1d9",
+      "deps": {
+        "KiwiLean.R033.RightOriginalRead": "c8d998fcb478db198bcd70878f7ee1a5773cbb28403c9ef45b51ba0ea2cb24b8",
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.right_prefix_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightPrefixUniform.lean"
+    }
+  ]
+}
