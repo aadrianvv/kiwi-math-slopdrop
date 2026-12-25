@@ -1,0 +1,99 @@
+{
+  "parent": "74a4780c915062db8a5a2b0e12d913f7f5c80657",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorSeamBits": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorSeamOracle": "27d4fbd26feca31f8e07905e56ef3a0ae01122d4c74e8452be5a665821c3454c"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "20058fcde238e70a4c43d9b793e2dba2e608f4ad51777b0b842f38bbf6803c0e",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "eda043fccfa4de09280cac8f24950fd575e516894917b780867372c2d9f58396",
+      "peak_rss_kb": 3894080,
+      "source": "2cace02853dea7d9cb05f28fca3a21e774e03a112a814594f1ec5dd6e4c8aaba",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.read_bits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.accepts_mono' does not depend on any axioms\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.slot_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorSeamCorners": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorSeamOracle": "27d4fbd26feca31f8e07905e56ef3a0ae01122d4c74e8452be5a665821c3454c"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "9976178ddea934e5e80b96989db1090b62f306ec4451e81ba8e16960297bce1b",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "cd981fa27c551909c39ff344803d666310c6da2845945a1334db6d77d744d120",
+      "peak_rss_kb": 3884452,
+      "source": "a7e811e76dd9549382a4129a1a19843d8b7a2ee2aa24fd3a8dc462aa0beb971f",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.avoids_corner' depends on axioms: [propext]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.corner_edits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.covered_away_from_corners' depends on axioms: [propext]\n"
+    },
+    "Dec25CorridorSlitRectangles": {
+      "dependencies": {
+        "KiwiLean.R404.TriangularReservoirScale": "19f60640135b178b2834b439cd1cc6cd591073d1330ca04d85547763196be292"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "359ae0e9ee396ccd2f98f4c194ff95b938fefbc32ea3cfae31e59ba65845b9f5",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "e3a3e9533382832fa7a1a2062edab716110bc2cb3157abca521cca0df7feb79b",
+      "peak_rss_kb": 3913620,
+      "source": "3ecbe3adbb75dedb912cfc4199a78019a6f93a6ce7eca28e110e774b4cf700af",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.cut_rectangle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.clipped_room' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Rect.box_sites' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorSeamTranspose": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorSeamBits": "eda043fccfa4de09280cac8f24950fd575e516894917b780867372c2d9f58396",
+        "KiwiLean.R404.TriangularGridOrient": "9f5775dbfff73a4622ac527ccc8d3b259419ee1b8e10ed8c8bba868822c6c2ee"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "c7cf2c391f0c871491c079388c21adc4facdd8bdaacc7cef2cea3b27193bb0ae",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "76013a4933cdda346bc4c580cc40f011d424cc96808d4214ffd4597519f75264",
+      "peak_rss_kb": 3887672,
+      "source": "4751cf60b99891fabd08ec887428a57ed82946632bca371dd90644bf27b7833a",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.swap_across' depends on axioms: [propext, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.swapped_room_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorWallContact": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorClippedPaint": "11288baeff2aadb35857a63fdd4b2f8c5032572e57626f137ac7f8bbd8635bbf",
+        "KiwiLean.R404.TriangularShortcutClosedArms": "eb106981e962f8eafa278335467031ca688e9bf2591b2d15b14e654d7734abcd"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "877929158c79cb7c35df5ca5c11f1304ef4495f51bc088b55c1e5a0c2f59c64f",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "ec10be5758bc1fe9f29fb7b5c1f1033609cf73acfba420e2a2ffa39ac18b89f9",
+      "peak_rss_kb": 3956220,
+      "source": "1be6a4375bee90bcbb50434224eecc7c6efe68c2979f901315cc862b4ce0d55b",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.missed_wall_arms' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.backed_dark' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorWallBank": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorWallContact": "ec10be5758bc1fe9f29fb7b5c1f1033609cf73acfba420e2a2ffa39ac18b89f9",
+        "KiwiLean.R404.RingWiredExterior": "e3ecbe3aff256dfc5b530105be9c53f174c475512370fb19c630091fd2df2d0b"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "1ad96a704c3dfa941c9db2abafb34f8b92369fd235607272292280b575b502fc",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "d6a505bdd57850ad63e14341add21b4788f62e3edc809e2ec3054c76cb66bcde",
+      "peak_rss_kb": 3936128,
+      "source": "f74d02867c9b2aa2135cb17503e3d8f577c52a6d67579385eb8a1ebeeeb9f00a",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.near_bank_miss' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.wall_bank_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorCommonRoomLimit": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "6302da6cd772a864b9bda330a3a53a1e5044531369a87b91a812bd1c6105b72e",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "7fb420497bcc1e90f589852c03f78258aee67ef32364f2c52c614045195f04fd",
+      "peak_rss_kb": 3002272,
+      "source": "1d8bceb9cedee0c25e40c588910fc57acc4a201bff57fc5daff52823d5800c1f",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.one_room' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSRoom.finite_room_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  }
+}
