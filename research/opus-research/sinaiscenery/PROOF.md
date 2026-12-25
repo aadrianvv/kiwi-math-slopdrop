@@ -207,3 +207,31 @@ and g(h)/(h(log h)^{2c/σ²}) varies slowly, as predicted. The walk in the rando
 
 Web searches (general; restricted to hexagonmath.org, zenodo.org, arxiv.org), OpenAlex (all 11 listed works citing Zindy's paper, titles only), Zenodo, Crossref (one of two queries failed), zbMATH Open. No work on the dichotomy or the case ε = 0 was found, apart from the two notes of this repository named above.
 Not reached: MathSciNet, Google Scholar. hexagonmath.org was covered only by the site-restricted web search.
+
+## Remarks added after the review
+
+An independent AI referee rederived §§1–6 by hand, looking for an error, and found **all three claims correct,
+with no gap and no repair needed** ([report](../sinaiscenery-review/REPORT.md)). Not human peer review.
+
+1. **Pressed points, all hold.** (1.4): the constants are uniform in the killing function, which §3 needs. §3: the
+   strict/non-strict convention makes the C_v disjoint even when minima tie; the 5h/2 versus 3h margin covers the
+   edge case at ρ⁺; in (3.1) the e^{Cs} loss is beaten by e^{−ce^s}, and Cauchy–Schwarz is used exactly where
+   independence fails. (4.1): w_j ≤ C r^{n(j)} with no assumption on F. (4.2): the valley events are disjoint; the
+   constants are not circular (C₀, then κ and Λ, then δ₂, s₀, Q, then c₃); the telescoping bound needs only
+   F(u) → 0. (5.2)–(5.3) and Jensen: both directions work, because the occupation bound also applies to the
+   non-monotone killing function.
+2. **Source.** The open statements are quoted faithfully and claims 1–3 agree with both regimes of Zindy's
+   Theorem 1.1. Zindy does not define "the case ε = 0" formally; the text covers its natural readings.
+3. **Boundary.** The referee's own derivation gives the threshold c ≤ σ²/4 with equality included; for
+   F ~ c/u² the integral converges for every c > 0, so the answer is −∞.
+4. **Structure.** The −∞ half covers all n (at every large scale every candidate minimum is ruined, and the windows
+   [e^h, e^{2h}] cover all large n). Scenery near a is needed only at a bounded number of core sites. No 0–1 law
+   is used. For one valley the off-core loss is O(δ₂), which is enough since ρ and η are arbitrary.
+5. **Numerics by the referee** (floating point): the ODE exponents match; a lazy killed walk with σ² = ½ gives
+   exponents 1.1708 and 2.0000 as predicted; in the log-corrected case at ½, 1 and 2 times σ²/4 it gives 0.534,
+   1.043 and 2.000 against 0.5, 1 and 2 (the first two still drifting towards the prediction). Nobody simulated
+   the walk in the environment itself.
+6. **Literature.** No earlier resolution found in the 11 citing works on OpenAlex (titles only), arXiv, zbMATH
+   Open, Zenodo or the web. MathSciNet and Google Scholar were not tried. Zindy's own proof, the two earlier
+   repository notes and the texts of the citing papers were not checked. The report lists four optional
+   presentation remarks.

@@ -169,3 +169,33 @@ By Cauchy–Schwarz I_N² ≤ σ(∂Γ)∫U_N²dσ ≤ 16C·σ(∂Γ)I_N. I_N is
 ## 6. Literature search (25 December 2026)
 
 Searched: OpenAlex (title and text queries, and the titles of 25 works listed as citing the source), two general web searches including Zenodo and hexagonmath.org, and the text of Lyons–Peres, *Probability on Trees and Networks* (online version). Crossref returned nothing relevant to one query and no usable answer to the others; zbMATH returned no results. No resolution of either conjecture was found. Known special case, stated in the source: Bernoulli B (Lyons 1992, constant 2). The repository draft named next also cites a comparison of Pemantle and Peres for ordered targets, which I did not check. An earlier draft in this repository, `probability/pemantle-tree-target-capacity-local-regeneration.md`, treats targets with a local regeneration property and states that arbitrary targets are not covered. The argument of §4 follows its second section and is reproved here. The first-witness computation in §1 follows the pattern of Lyons, Benjamini–Pemantle–Peres and Fitzsimmons–Salisbury. An empty search is weak evidence of novelty.
+
+## Remarks added after the first review
+
+An independent AI referee rederived every line and **found no error** ([report](../pemantle-review/REPORT.md)):
+Lemmas 1–3, Theorem B (𝓔 ≤ 41000·J), claim (1) (P ≤ 82000·cap_f) and claim (2) are marked correct. A second
+referee, looking for a counterexample to the statement itself, was still running when this was written. Given the
+age of the problem, a human expert must read this, starting with Lemma 2 and displays (5)–(6). The corrections
+below have not been carried out in the text above.
+
+1. **The literature section (§6) is incomplete and must be corrected.** The statement is also Conjecture 1 of
+   Pemantle–Peres, "Critical random walk in random environment on trees" (arXiv:math/0404042, §4). That paper
+   already proves it for spherically symmetric trees with every B (constant 2), and for a totally positive class
+   of B on every tree. Khoshnevisan (arXiv:0705.0140) confirms it for a large family of targets. Claim (1) with
+   Lyons's theorem also answers, negatively, a Question posed in Pemantle–Peres; add this corollary.
+2. **The three suspected steps hold.** Lemma 2: the values just after the branch choice are part of the "good"
+   event, so two good descendants would force density ≥ 1.5h where at most 1.25h is allowed. Lemma 3: the exit
+   step is counted on both kinds of move, the truncation inequalities at U = 2 hold, and the constants sum to
+   under 400. The exchange after (6): all terms are nonnegative and the exponent ½ is both integrable and
+   summable; the total is 40730 < 41000.
+3. **Source.** The quotations are accurate, with the right gauge, direction and indexing. The source assumes B
+   closed; the proof covers Borel B. Claim (1) needs no measurable selection.
+4. **Numerics by the referee** (floating point; the verdict does not rest on them). P/cap_f over nine targets up
+   to depth 14 and hill climbing on asymmetric trees: maximum 1.77, nothing above 2; for several targets the ratio
+   still rises slowly with depth, as it does for percolation where 2 is proven. 𝓔/J: adversarial search reached
+   2.09, traced to a Hardy-type family whose ratio tends to 4 (3.86 at 1500 scales), so the constant in Theorem B
+   must be at least 4; replace the remark in §5 by this family. Every displayed inequality of §2 held on 1376
+   random instances; the strong-type step held on 400 small trees (ratio at most 1.16 against the claimed 16).
+5. **Not reached:** Salisbury's paper (so his original problem and its relation to Conjecture 2 are not stated),
+   Evans 1992, Crossref; hexagonmath.org was not searched directly. No resolution or counterexample was found in
+   OpenAlex, zbMATH, arXiv, Zenodo or the web, which is weak evidence of novelty.

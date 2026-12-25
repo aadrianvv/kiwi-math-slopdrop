@@ -226,3 +226,31 @@ For d = 3 no slice has three distinct zeros. For d = 5 no slice has a triple tim
 * K. Chen, G. Woessner, arXiv:2405.20019: Open Problem 4 of the source.
 * arXiv:2611.17002 (2026; abstract only read): gauges for level sets of planar Brownian motion, h_0(r) = 1/log(1/r) for some levels. It concerns a single path, not slices of the sheet, but suggests what an explicit φ might be here.
 * Searched for the uncountable or gauge statement: OpenAlex (papers citing the source, and title/topic queries), Crossref, zbMATH (some queries failed), general web, and web searches restricted to arxiv.org, zenodo.org and hexagonmath.org. Nothing found. Not searched: MathSciNet, Google Scholar. Not opened: Penrose, *Quasi-everywhere properties of Brownian level sets and multiple points* (Stochastic Process. Appl. 36 (1990)), the older paper closest in subject.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no error in any theorem or in Lemma 3**; Theorem 2
+needs a one-line repair ([report](../sheet-slice-review/REPORT.md)). Not human peer review. The edits below have
+not been carried out in the text above.
+
+1. **Repair to Theorem 2.** The source's definition of "measure function" also requires φ(2x) = O(φ(x)), which the
+   constructed φ need not satisfy; requiring η_{n+1} ≤ η_n/2 fixes it. Optional: also requiring η_n ≤ exp(−4ⁿ)
+   gives φ(r)/r^α → ∞ for every α > 0, which covers the other sensible reading of the misprint.
+2. **The three steps the author doubted hold.** Inequality (5) holds with constants independent of r. The Palm
+   step is sound: "good" is defined only through the fixed approximations and L_{p+1} is identified afterwards,
+   P-almost surely. The zero–one law is used under P, and equivalence is applied at one fixed small ε at a time.
+3. **Logarithms** appear only in h = |s′−s″|/r and are integrable over the free s-direction, so E N ≍ r and
+   E N² ≍ r² with no logarithm in r.
+4. **Source.** The quotations are exact, and reading (i) as φ(0+) = 0 is forced. The gauge conjecture is proved for
+   d = 2 and, off the diagonal, for d = 4; it is false for d = 3 and d = 5. Theorem 3's finiteness is Chen's.
+5. **Prior art.** No source stating uncountable slices or a gauge for d = 2 or 4 was found. Chen's thesis (relevant
+   parts read) is the closest: it adds one zero per step and concludes "a countably infinite set of zeros"; its
+   proof for the sheet is a sketch and its d = 4 step (4.42) is wrong, as Shmalo says. The splitting method is in
+   the style of Le Gall and Chen, so only the results should be called new. Penrose 1990 was not reached in full
+   (its review describes d = 1 level sets and finite-multiplicity planar points for quasi-every path); it very
+   probably does not pre-empt these theorems, but this is unconfirmed.
+6. **Small edits.** Insert a rational box around Q_r in Step 4 of Lemma 3. Cite Lyons 1986, Mountford 1990,
+   Penrose 1989 and Le Gall on points of infinite multiplicity.
+7. **Numerics by the referee** (its own code, not rigorous): the smallest eigenvalue ratio for (5) is stable
+   between r = 10⁻² and 10⁻⁵ (0.227 and 0.238 for d = 2, p = 2); E N²/(E N)² levels off down to r = 10⁻⁸; a
+   deliberately wrong version of (5) fails.

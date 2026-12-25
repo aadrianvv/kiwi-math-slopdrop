@@ -1,0 +1,17 @@
+log-corrected s2=0.5 c=0.5*s2/4: tau*psi = [0.2519, 0.25019, 0.25002] predicted 0.25  => exponent 4c/s2 = 0.5
+log-corrected s2=0.5 c=1*s2/4: tau*psi = [0.50253, 0.50025, 0.50003] predicted 0.5  => exponent 4c/s2 = 1.0
+log-corrected s2=0.5 c=2*s2/4: tau*psi = [1.0, 1.0, 1.0] predicted 1.0  => exponent 4c/s2 = 2.0
+log-corrected s2=1 c=0.5*s2/4: tau*psi = [0.2519, 0.25019, 0.25002] predicted 0.25  => exponent 4c/s2 = 0.5
+log-corrected s2=1 c=1*s2/4: tau*psi = [0.50253, 0.50025, 0.50003] predicted 0.5  => exponent 4c/s2 = 1.0
+log-corrected s2=1 c=2*s2/4: tau*psi = [1.0, 1.0, 1.0] predicted 1.0  => exponent 4c/s2 = 2.0
+log-corrected s2=3 c=0.5*s2/4: tau*psi = [0.2519, 0.25019, 0.25002] predicted 0.25  => exponent 4c/s2 = 0.5
+log-corrected s2=3 c=1*s2/4: tau*psi = [0.50253, 0.50025, 0.50003] predicted 0.5  => exponent 4c/s2 = 1.0
+log-corrected s2=3 c=2*s2/4: tau*psi = [1.0, 1.0, 1.0] predicted 1.0  => exponent 4c/s2 = 2.0
+pure c=0.05 s2=1: psi= 0.091608 rho-1= 0.091608
+pure c=0.5 s2=1: psi= 0.618034 rho-1= 0.618034
+pure c=2 s2=1: psi= 1.561553 rho-1= 1.561553
+lazy walk F~0.05/u^2: exponents of 1/p [1.1689, 1.1706, 1.1708, 1.1708] rho= 1.1708
+lazy walk F~0.5/u^2: exponents of 1/p [1.9967, 1.9996, 1.9999, 2.0] rho= 2.0
+lazy walk log-corrected c=0.5*s2/4: exponent of h^2 p^2 in 1/log h [0.5435, 0.549, 0.5409, 0.5336] predicted 0.5
+lazy walk log-corrected c=1*s2/4: exponent of h^2 p^2 in 1/log h [1.0524, 1.0603, 1.0512, 1.0426] predicted 1.0
+lazy walk log-corrected c=2*s2/4: exponent of h^2 p^2 in 1/log h [1.9571, 1.9929, 1.9989, 1.9998] predicted 2.0
