@@ -1,7 +1,7 @@
 > **ID:** `Wave 42.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Analysis, probability and optimization · **Source Year:** 2023
 > **Target / Source:** [MathOverflow 450851](https://mathoverflow.net/q/450851)
-> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ `wave42_6_ranked_closure` proves the complete ranked claim in Lean 4: absolute-constant `min(1,p/√d)` order for the actual matrix supremum, failure of every uniform `√(p/d)` bound, the large-ratio limit one, and the matrix/subspace identification. [Full scope and strict 29-module replay](../../../formalization/WAVE42-6-SCOPE.md), with 41 allowed-axiom reports.
 > **Scope & Prior-Work Credit:** Credits MO 450851 Frobenius upper baseline; retained contribution is sharp operator-norm order and worst-subspace lower bound.
 > **Epistemic Status:** AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and kernel-checked in Lean 4. Peer review remains open.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-42-6.md)

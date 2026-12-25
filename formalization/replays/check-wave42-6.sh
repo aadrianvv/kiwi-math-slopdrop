@@ -1,26 +1,51 @@
 #!/usr/bin/env bash
-# Replay the sharp random-permutation compression bound in Lean.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-build_dir="$(mktemp -d)"
-trap 'rm -rf "$build_dir"' EXIT
-lake env bash -c '
-  set -euo pipefail
-  export LEAN_PATH="$1:${LEAN_PATH:-}"
-  while IFS= read -r module; do
-    mkdir -p "$1/$(dirname "$module")"
-    lean -j1 -DwarningAsError=true --root=. -o "$1/$module.olean" "$module.lean"
-  done < replays/wave42-6-modules.txt
-' bash "$build_dir" | tee "$build_dir/axioms"
-python3 - "$build_dir/axioms" <<'PYTHON'
-import re,sys
+root="$(git rev-parse --show-toplevel)"
+export PATH="$root/.toolchain/lean-4.35.0-linux/bin:$HOME/.elan/bin:$PATH"
+log="$(mktemp)"
+cold="$(mktemp -d)"
+trap 'rm -f "$log"; rm -rf "$cold"' EXIT
+old=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$cold"
+IFS=: read -ra paths <<< "$old"
+for path in "${paths[@]}"; do
+  [[ "$path" == "$PWD/.lake/build/lib/lean" || "$path" == ".lake/build/lib/lean" ]] && continue
+  export LEAN_PATH="$LEAN_PATH:$path"
+done
+sha256sum -c replays/wave42-6-source.sha256
+while IFS= read -r module; do
+  mkdir -p "$cold/$(dirname "$module")"
+  lean -j1 -DwarningAsError=true --error=hasSorry -Dpp.fullNames=true \
+    -o "$cold/$module.olean" "$module.lean" | tee -a "$log"
+done < replays/wave42-6-modules.txt
+python3 - "$log" <<'PY'
+import re
+import sys
 from pathlib import Path
-s=Path(sys.argv[1]).read_text()
-expected=("worstMean_order","no_uniform_sqrt_ratio_bound","worstMean_tendsto_one",
-          "compression_norm_of_high_rank","compressionMatrix_eq_matrix_product","compressionMatrix_norm","matrixWorst_order")
-for m in expected:
-    assert f"'KiwiLean.Wave42_6.{m}' depends on axioms:" in s, m
-for row in re.findall(r"depends on axioms:\s*\[([^]]*)\]",s):
-    assert set(map(str.strip,row.split(","))) <= {"propext","Classical.choice","Quot.sound"}, row
-print("W42.6: all seven headline axiom reports use only standard Lean axioms")
-PYTHON
+pairs = re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]", Path(sys.argv[1]).read_text())
+reports = dict(pairs)
+required = {
+    "KiwiLean.Wave42_6.worstMean_order",
+    "KiwiLean.Wave42_6.no_uniform_sqrt_ratio_bound",
+    "KiwiLean.Wave42_6.worstMean_tendsto_one",
+    "KiwiLean.Wave42_6.compressionMatrix_eq_matrix_product",
+    "KiwiLean.Wave42_6.compressionMatrix_norm",
+    "KiwiLean.Wave42_6.matrixWorst_order",
+    "KiwiLean.Wave42_6.matrixWorst_no_uniform_sqrt_ratio_bound",
+    "KiwiLean.Wave42_6.matrixWorst_tendsto_one",
+    "KiwiLean.Wave42_6.wave42_6_ranked_closure",
+}
+if missing := required - reports.keys():
+    sys.exit(f"Missing axiom reports: {sorted(missing)}")
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+for name, raw in pairs:
+    if bad := {a.strip() for a in raw.split(",") if a.strip()} - allowed:
+        sys.exit(f"{name}: unexpected axioms {sorted(bad)}")
+for line in Path("replays/wave42-6-modules.txt").read_text().splitlines():
+    path = Path(line + ".lean")
+    text = path.read_text()
+    if re.search(r"\b(?:sorry|admit|native_decide)\b|^\s*axiom\b", text, re.M):
+        sys.exit(f"Forbidden placeholder or axiom in {path}")
+print(f"Checked the complete Wave 42.6 ranked closure ({len(pairs)} axiom reports).")
+PY

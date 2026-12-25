@@ -26,3 +26,4 @@ KiwiLean/PermutationCompression/Wave42_6Matrix
 KiwiLean/PermutationCompression/Wave42_6MatrixFrames
 KiwiLean/PermutationCompression/Wave42_6MatrixWorst
 KiwiLean/Wave42_6
+KiwiLean/Wave42_6Closure

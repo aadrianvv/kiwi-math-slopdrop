@@ -1,13 +1,13 @@
 ---
 id: Wave 42.6
-rank: 61
+rank: 1914
 path: results/analysis-probability-and-optimization/wave-42-6-random-permutation-compression/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
 correctness_basis: targeted read
 scope_change: none
 prior_work: NO-EARLIER-MATCH — MO 450851 (Wen 2023) gives the Frobenius upper bound and conjectures O(√(p/d)); unanswered there, no paper found
-replay: PASS
+replay: formalization/replays/check-wave42-6.sh — strict 29-module cold replay, 41 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -76,5 +76,16 @@ Reproducibility section.
 
 ## 8. Open gaps and coordinator requests
 
-None. No shared-file change needed. Rank 61 may be on the high side for an elementary two-line
-construction answering an unanswered MO question, but no prior match was found.
+None. No shared-file change needed. The current `integration/ranking.tsv` assigns rank 1914.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Confirmed that the ranked claim is sharp order up to absolute constants, not exact optimizer
+classification. Added matrix-form counterexample and limit wrappers and packaged the actual matrix
+supremum bounds, ratio-bound refutation, large-ratio limit, and `matrixWorst = worstMean` identification
+as `wave42_6_ranked_closure`.
+
+The strict replay rebuilt all 29 local modules from empty local oleans with warnings as errors and
+`--error=hasSorry`. It exited zero with 41 reports containing only `propext`, `Classical.choice`, and
+`Quot.sound`. The deterministic high-rank companion and exact matrix-product identities were rebuilt
+and audited as well.
