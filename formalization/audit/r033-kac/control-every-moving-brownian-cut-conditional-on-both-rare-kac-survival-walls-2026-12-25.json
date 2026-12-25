@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The actual finite-noise clock is split without discarding its last cropped block. Opposite-side pointwise losses decay exponentially; each cut height has a uniform conditional first moment even when the original survival probability vanishes with degree. The four-stream shell wall comparison is on the physical finite Gaussian law. These results do not alone give the marked leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ClockCutProfiles",
+      "source": "94998b65c946fa17173d4a36ac58b5aa2a36dd29397d8163bea37b1c6d3465b1",
+      "object": "408d202a3f11e23f7469137f7a023c2c89594e5b37acd2fd62a8f4e8ce1ed4ea",
+      "deps": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824"
+      },
+      "log": "'KiwiLean.R033.cut_low_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.cut_high_decay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClockCutProfiles.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalSplitClock",
+      "source": "f4645d044d4e7d646e5792054ac7a93c9cc78eea41ff3310b50ff43cb16a44eb",
+      "object": "483ee4651045091bb3422ac249bd29c535a09e9033a19cf44a37285e9c9da3fa",
+      "deps": {
+        "KiwiLean.R033.ClockCutProfiles": "408d202a3f11e23f7469137f7a023c2c89594e5b37acd2fd62a8f4e8ce1ed4ea",
+        "KiwiLean.R033.PhysicalSmoothWindow": "06cc1ed593dd55611f8a6a1622fbc350f71ca4663d58cd70952433888e7ed876",
+        "KiwiLean.R033.PulseSmoothLoad": "15d651b98184b7fc17eeaaa8c7e20432376556acf698f8cf86c88cfa1c9c67f6",
+        "KiwiLean.R033.BrownianHeight": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd"
+      },
+      "log": "'KiwiLean.R033.actual_cut_profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_split_clock' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalSplitClock.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalShellLaw",
+      "source": "5ab7f5b68e925ee1ba413db3da33e04b17b333256cee7695ce6dc02622ad983d",
+      "object": "9dcafa5491b42adf7e106d247ebd884c04b3213dfa501d3df0a2e69c4f97f119",
+      "deps": {
+        "KiwiLean.R033.PhysicalFourBox": "41a3f1002c933033b64c0eceb2c2fe1555105eb5ebefee910ff88e20b1c32a71",
+        "KiwiLean.R033.OriginalFourReference": "71a43b346d10846499863b777ec1807090de9431fe188b988d4d29343fd68151",
+        "KiwiLean.R033.ContinuousTwoZones": "c50e3399e3e813d015567899b2782f3997b44955de4f736a2de6ba27d55ce297"
+      },
+      "log": "'KiwiLean.R033.physical_common_wall_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_shell_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalShellLaw.lean"
+    },
+    {
+      "module": "KiwiLean.R033.CutHeightPrice",
+      "source": "a2cd17fb548f417bd80e2049680f03f8a0615a61b735c27e7713ec42f39ff9aa",
+      "object": "7fe12e22176a040f33697d0e0c1600e74a3d9912cb5b4f3f2ce3356e4db665ed",
+      "deps": {
+        "KiwiLean.R033.ClockCutProfiles": "408d202a3f11e23f7469137f7a023c2c89594e5b37acd2fd62a8f4e8ce1ed4ea",
+        "KiwiLean.R033.ContinuousMeshProfile": "3ea2918643efcc98eed5f3dce94b93c8e2333575b462b6c2f7ca6c3d16d05982"
+      },
+      "log": "'KiwiLean.R033.dyad_cut_height_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/CutHeightPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalCutPosterior",
+      "source": "fff7b75abbc377f1e38ffa301767d30dd937db29bd6756d7e6f85b96817519a2",
+      "object": "29a1225f6f3e97f86548c5ea37b6b1a3b3a48d2beb5c01bc5d3f352bc725e519",
+      "deps": {
+        "KiwiLean.R033.PhysicalSplitClock": "483ee4651045091bb3422ac249bd29c535a09e9033a19cf44a37285e9c9da3fa",
+        "KiwiLean.R033.CutHeightPrice": "7fe12e22176a040f33697d0e0c1600e74a3d9912cb5b4f3f2ce3356e4db665ed",
+        "KiwiLean.R033.PricedPhysicalRows": "9414c13f4d7407dee884581b2ce41ffb68171cdeb52c144e96b751401db848eb"
+      },
+      "log": "'KiwiLean.R033.physical_cut_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalCutPosterior.lean"
+    }
+  ]
+}
