@@ -126,19 +126,18 @@ The source proves only the diameter bound (Theorem 5) and states distinctness as
 
 **Reproducibility.** `python3 checks/structure-feigenbaum-replay.py` (run from this folder; SymPy; under 2 s) checks for $`n\le5`$ that the recurrence reproduces the characteristic polynomial computed directly from the graph, and for $`n\le7`$ that $`\gcd(f,f')`$ is $`1`$ except $`x+1`$ at $`n=1`$; last line `n=7: degree 129, repeated-factor gcd 1`. Role: `SANITY-ONLY` (the proof is computer-free).
 
-## Lean replay
+## Lean ranked closure
 
-From `formalization/`, run:
+[`audit_2_5_ranked_closure`](../../../formalization/KiwiLean/Audit2_5Closure.lean)
+proves that the actual real adjacency characteristic polynomial has distinct roots
+at every level `n≥2` and at level zero. At level one it proves both that the roots
+are not nodup and that the polynomial is exactly `$(X-2)(X+1)^2$`. The closure also
+includes `adj_dyadic`, identifying the formal adjacency predicate with exactly the
+dyadic edges above.
 
-```sh
-lake build KiwiLean.Audit2_5Feigenbaum
-lake env lean -DwarningAsError=true KiwiLean/Audit2_5Feigenbaum.lean
-```
-
-`feigenbaum_simple_spectrum` proves that the real adjacency characteristic
-polynomial has no repeated roots at level zero and at every level at least two.
-The real symmetric matrix splits over the reals. `adj_dyadic` identifies the
-formal adjacency predicate with exactly the dyadic edges above, and
-`triangle_charpoly` checks the characteristic polynomial
-$`(X-2)(X+1)^2`$ at the exceptional level. No Python replay or finite-level
-search is a premise of the Lean proof.
+From `formalization/`, run `./replays/check-audit-2-5-cold.sh`. The strict
+two-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and seven axiom reports using only `propext`,
+`Classical.choice`, and `Quot.sound`. No Python replay, floating-point computation,
+or finite-level search is a premise. See
+[the verification record](../../../formalization/AUDIT-2-5-SCOPE.md).

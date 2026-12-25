@@ -1,13 +1,13 @@
 ---
 id: Audit 2.5
-rank: 52
+rank: 1874
 path: results/graphs-and-algorithms/audit-2-5-feigenbaum-simple-spectrum/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
-correctness_basis: targeted read
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Flanagan–Lacasa–Nicosia (J. Phys. A 2019) §3.1 conjecture from numerics; no later proof found
-replay: PASS
+replay: formalization/replays/check-audit-2-5-cold.sh — strict two-module cold replay, seven allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -79,3 +79,9 @@ $\gcd(f,f')$ for $n\le7$. SANITY-ONLY. Command/role/expected output added to the
 ## 8. Open gaps and coordinator requests
 
 None. Rank 52 reasonable.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `audit_2_5_ranked_closure`, packaging simplicity at every `n≥2` and at `n=0`, the exact level-one polynomial and a direct proof that its roots are not nodup, and the dyadic edge characterization. The spectral statement concerns the actual zero-one adjacency matrix defined from `Adj`.
+
+The strict two-module cold replay exited zero with seven reports using only `propext`, `Classical.choice`, and `Quot.sound`. External polynomial and numerical checks remain sanity-only. See `formalization/AUDIT-2-5-SCOPE.md`.
