@@ -130,3 +130,17 @@ search; MO 252088 has no answers).
 Pure proof; no computation is used. (In the campaign review, the unbordered counts were
 brute-forced for $`q=2`$, $`n\le12`$; $`q=3`$, $`n\le8`$; $`q=4`$, $`n\le6`$ and matched the
 functional equation; this is recorded in the review report and not bundled.)
+
+## Lean ranked closure
+
+[`wave44_5_ranked_closure`](../../../formalization/KiwiLean/Wave44_5Closure.lean)
+proves transcendence of the actual limiting unbordered probability for every `q≥2`,
+transcendence at every regular nonzero algebraic point in the disk, meromorphic
+continuation, the exact simple-pole iff, the unit-circle natural boundary, and
+non-D-finiteness of the actual word series. The direct affine auxiliary-polynomial
+argument does not assume Nishioka specialization as an external premise.
+
+From `formalization/`, run `./replays/check-wave44-5-cold.sh`. The strict
+18-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and 49 axiom reports using only `propext`, `Classical.choice`,
+and `Quot.sound`. See [the verification record](../../../formalization/WAVE44-5-SCOPE.md).

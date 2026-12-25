@@ -1,13 +1,14 @@
 ---
 id: Wave 44.5
-rank: 17
+rank: 1349
 path: results/enumerative-combinatorics/wave-44-5-unbordered-word-limit-transcendence/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — direct application of Nishioka's theorem (1990; Adamczewski–Faverjon 2023, Thm 1) once f_q is shown non-rational
-replay: NONE-NEEDED
+replay: formalization/replays/check-wave44-5-cold.sh — strict 18-module cold replay, 49 allowed-axiom reports
 computation_role: NONE
 status_change: none
 math_repairs: 0
@@ -103,3 +104,9 @@ None. Catalog `credit_and_scope_notes` could read: "Nielsen recurrence (OEIS A00
 Holub–Shallit (2016) establish the recurrence/limit; transcendence is Nishioka's theorem
 (1990; Adamczewski–Faverjon 2023, Thm 1) applied after the explicit non-cancelling pole
 argument; retained contribution is the transcendence statement."
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave44_5_ranked_closure`, packaging the actual limiting-probability transcendence theorem with every regular algebraic special value, meromorphic continuation, the exact simple-pole iff, the natural boundary, and non-D-finiteness. The direct affine auxiliary-polynomial proof is used, so no external specialization theorem is a premise.
+
+The strict 18-module cold replay exited zero with 49 reports using only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE44-5-SCOPE.md`.
