@@ -90,3 +90,28 @@ For large n, c ≥ 20n/ln n, so e n s²/c ≤ (e/20) n^{−1/4} ln n ≤ n^{−1
 * Open here: the exact values for n ≥ 3 (for n = 3: 4 or 5 in the first class) and the equireciprocal class. The constants 80 and n₀ were not optimised.
 * `check.py` (sanity checks only, not part of the proof): evaluates the union bound for given n, tests Lemma 2 on random instances, compares Lemma 5 with Monte Carlo.
 * Literature: only the searches listed in the companion file; nothing on w was found. Priority is provisional.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step looking for an error and found **the theorem correct, with no
+repair needed** ([report](../kleek11w-high-review/REPORT.md)). Not human peer review. The edits below have not
+been carried out in the text above.
+
+1. **Lemma 4 (choice of normal):** correct; the tilted normal has y as its only maximiser and the miss margins
+   hold. **Lemma 6 (conditioning):** correct; the set T depends on the random points, but the proof sums over all
+   fixed T and conditions only on points outside T, so the events for l ∈ T are independent. **Lemma 5:** the
+   quoted Dasgupta–Gupta bound matches the published form as reported by a search engine (the typeset page was not
+   seen); the report contains a short self-contained proof, which should be included.
+2. **Smoothing** does not damage the lower bound: each k-tuple needs only one uncovered point, the misses are
+   strict, and compactness makes this uniform. The body is convex, O-symmetric and C^∞ with O inside.
+3. **Range of n (say this plainly).** The constant 80 is honest, but as printed the bound beats n+1 only for
+   n > e^80 ≈ 5.5·10³⁴. The theorem holds for every n ≥ 2, so n₀ can be dropped; for ln n ≤ 80 it follows from
+   wC ≥ n+1.
+4. **Optional improvement (the referee's, unrefereed).** Lemma 2 already holds with R ≥ 4/s² instead of 4/s⁴,
+   which gives wC ≥ 2n − (8 ln 2 + ε)n/ln n for large n. Floating-point evaluation of the union bound gives
+   wC ≥ 1.06n at n = 10⁸ with the printed lemma and 1.19n at n = 10⁶ with the sharper one; redo in exact
+   arithmetic before citing.
+5. **Consistency:** no conflict with 2n−1, 2n−2, the planar value 3 or the companion examples.
+6. **Literature.** No other work on w found (web incl. arXiv, Zenodo, hexagonmath.org; OpenAlex).
+   arXiv:2612.08811 cites Klee's Problem 11 only for antipodal points. zbMATH Open was not reached. Priority is
+   provisional. Not checked: Klee's original mimeograph; exact arithmetic for explicit dimensions.
