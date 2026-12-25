@@ -7,8 +7,15 @@ import argparse,hashlib,json,shutil,subprocess,urllib.request
 from pathlib import Path
 here=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("target",type=Path);ap.add_argument("--upstream",type=Path)
+ap.add_argument("--include-lr",action="store_true",help="also materialize the twelve pinned Young-tableau and Schur dependencies used by split-square LR induction")
 opts=ap.parse_args(); dst=opts.target.resolve();dst.mkdir(parents=True,exist_ok=True)
 manifest=json.loads((here/"TAUCETI-PORT.json").read_text());pin=manifest["pin"]
+if opts.include_lr:
+ extra=json.loads((here/"TAUCETI-LR-PORT.json").read_text())
+ assert extra['pin']==pin and extra['license']==manifest['license']
+ for rel,data in extra['files'].items():
+  if rel in manifest['files'] and manifest['files'][rel]!=data:raise RuntimeError('conflicting source hashes: '+rel)
+  manifest['files'][rel]=data
 def sha(x):return hashlib.sha256(x).hexdigest()
 for rel,meta in manifest["files"].items():
  out=dst/rel
