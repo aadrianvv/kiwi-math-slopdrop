@@ -12,11 +12,11 @@ private lemma first_two (l:List ℕ) (H:2≤l.length):∃a b v,l=a::b::v:=by
     | nil=>simp at H
     | cons b v=>exact ⟨a,b,v,rfl⟩
 
-theorem actual_prefix_break (μ:YoungDiagram) {j S:ℕ} (jp:3≤j)
+theorem actual_prefix_break_at (μ:YoungDiagram) {j S:ℕ} (jp:2≤j)
     (bound:rowPrefix μ.transpose j≤S) (big:S<μ.card)
     (H:(2,0)∈μ) (N:(1,1)∈μ):
     let l:=μ.transpose.rowLens
-    ∃q u,0<q ∧ j*q≤S ∧ q≤u ∧ u+(j-1)*q≤S ∧
+    ∃q u,q=μ.colLen (j-1) ∧ 0<q ∧ j*q≤S ∧ q≤u ∧ u+(j-1)*q≤S ∧
       (∀x∈l.drop j,x≤q) ∧ (∀x∈l.take j,q≤x) ∧
       ∀a:ℕ,(a=0 ∨ 4≤j)→∃h₁ h₂ mid,
         l.take j=(h₁::h₂::mid)++(if a=0 then [] else [u,q]) ∧
@@ -44,7 +44,7 @@ theorem actual_prefix_break (μ:YoungDiagram) {j S:ℕ} (jp:3≤j)
   have U:u∈p:=List.mem_take_iff_getElem.mpr ⟨j-2,by omega,rfl⟩
   have b:=one_full p floor U
   rw [pl] at f b
-  refine ⟨q,u,μ.transpose.pos_of_mem_rowLens q (List.getElem_mem i),f.trans F,
+  refine ⟨q,u,by simp [q,l,YoungDiagram.get_rowLens],μ.transpose.pos_of_mem_rowLens q (List.getElem_mem i),f.trans F,
     floor _ U,by change p.sum≤S at F;omega,tail,floor,?_⟩
   intro a allowed
   let k:=if a=0 then j else j-2
@@ -72,6 +72,18 @@ theorem actual_prefix_break (μ:YoungDiagram) {j S:ℕ} (jp:3≤j)
   rw [equal] at leap
   refine ⟨c,e,t,leap.symm,?_,by omega,by omega⟩
   dsimp only [k] at L;split_ifs at * <;>omega
+theorem actual_prefix_break (μ:YoungDiagram) {j S:ℕ} (jp:2≤j)
+    (bound:rowPrefix μ.transpose j≤S) (big:S<μ.card)
+    (H:(2,0)∈μ) (N:(1,1)∈μ):
+    let l:=μ.transpose.rowLens
+    ∃q u,0<q ∧ j*q≤S ∧ q≤u ∧ u+(j-1)*q≤S ∧
+      (∀x∈l.drop j,x≤q) ∧ (∀x∈l.take j,q≤x) ∧
+      ∀a:ℕ,(a=0 ∨ 4≤j)→∃h₁ h₂ mid,
+        l.take j=(h₁::h₂::mid)++(if a=0 then [] else [u,q]) ∧
+        mid.length=j-2-(if a=0 then 0 else 2) ∧ 3≤h₁ ∧ 2≤h₂:=by
+  obtain ⟨q,u,_,rest⟩:=actual_prefix_break_at μ jp bound big H N
+  exact ⟨q,u,rest⟩
+#print axioms actual_prefix_break_at
 #print axioms actual_prefix_break
 end
 end KiwiLean.S0047.Adaptive
