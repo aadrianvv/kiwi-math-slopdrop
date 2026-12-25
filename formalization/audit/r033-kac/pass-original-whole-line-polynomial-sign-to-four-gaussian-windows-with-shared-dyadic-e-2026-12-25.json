@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "One and the same original Kac sample and its printed reversal at every real scale and both signs. A single physical tag per end row, and one shared middle tag, control all four windows. No independence of marks from their Gaussian signs is assumed. The final persistence equivalent remains open.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.RawTagSum",
+      "source": "df1e4d20cb1bd692d53d32711f228a7695fdea76d81b060540cec5134cd58923",
+      "object": "582e66355b9cf2b96a9357287e3ff1d4df28dabe48d91645e7c1420cbf2f6deb",
+      "deps": {},
+      "log": "'KiwiLean.R033.raw_tag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RawTagSum.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalRawTagWall",
+      "source": "067695d7d466b5e31ab8cea496024190d01df3764cb443334f44384c983df885",
+      "object": "ae2fa5ef5ba93fecab2eccda271514224a82509912b971172355c11bf1d25351",
+      "deps": {
+        "KiwiLean.R033.PhysicalTagData": "effd81db398040211e16e9bd30a9fd28d665e61050c0793f008e69467aa580ab",
+        "KiwiLean.R033.RawTagSum": "582e66355b9cf2b96a9357287e3ff1d4df28dabe48d91645e7c1420cbf2f6deb",
+        "KiwiLean.R033.TruePolynomialBarrier": "735ab730c51d73bb69509e97f9f61ee0c224344225211dd3734b8cbf34bececf"
+      },
+      "log": "'KiwiLean.R033.true_four_raw_wall' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalRawTagWall.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalConfigTags",
+      "source": "fb4a096648c9f7cf3bb511255a0d3ddb60008c2e767325f745b778c2c71bcd15",
+      "object": "697a071c27aae210d6dabbe095259aa23bb89ada11576f37077b85342e40555e",
+      "deps": {
+        "KiwiLean.R033.PhysicalRawTagWall": "ae2fa5ef5ba93fecab2eccda271514224a82509912b971172355c11bf1d25351",
+        "KiwiLean.R033.DyadConfiguredWeights": "79fa80b4284ff6bc90d342341cbdcc556f95271fd2c9f82d3f16dc40ab8e24e2"
+      },
+      "log": "'KiwiLean.R033.true_four_config_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalConfigTags.lean"
+    }
+  ]
+}
