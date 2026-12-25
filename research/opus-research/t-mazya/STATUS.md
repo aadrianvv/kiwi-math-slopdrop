@@ -41,3 +41,14 @@ does impose alpha > -1. No erratum was looked for beyond the web searches listed
 
 - §5.15 (Problem 36): solved with (5.15) read as "bounded above"; a corollary of the Kozlov-Maz'ya formula, which is also reproved. See ../mazya36/PROOF.md.
 - Remaining candidates: §7.1, §5.24.
+
+## Final state (25 Dec 2026)
+- §5.23 (44), strongly elliptic range nu > 1 (NOT the printed range; the referee of mazya44 thinks it was intended): n = 3 true for all smooth cones; n >= 4 false for 1 < nu < (n+1)/4. See ../mazya44-strong/PROOF.md. Unrefereed.
+  Open there: n >= 4 with nu >= (n+1)/4. Next step: repeat the identities (E1), (E2), (C) in dimension n.
+- §5.15 (36): correct, but judged by its referee an exercise the list sets by the route it names; not counted as an open problem solved.
+- §7.1 (55): not settled, priority not checked. Remark only (sketch, not written out): for bounded A and a solution bounded at some time and continuous up to the boundary, comparison with +-Lambda^{-1} log(caloric function) gives exponential
+  decay, for any sign of A. So the "grows like t" alternative needs a wider solution class, which the list does not specify. Next step: fix that class (data unbounded near the boundary).
+- §5.24 (45): not started. Idea: thin flat conical plates of thickness ~ eps r; the reduced operator is div div(r^3 M(D^2 w)) on a plane sector with free edges. Look for exponents with -1/2 < Re lambda < 0; a hit would
+  need a rigorous 3D-to-2D reduction. Untested.
+- §8.1 (63): energy decay by induction on strata; technical, not started. §9.2, §9.3: check Evans-Porter 1998 and McIver 2000 first; not started.
+- §3.7 (7): no idea; no closed form expected.

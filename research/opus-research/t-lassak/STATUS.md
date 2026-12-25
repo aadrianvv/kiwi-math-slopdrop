@@ -2,11 +2,13 @@
 
 AI-generated research draft. It has not been peer reviewed. Started 25 December 2026.
 
+State when the campaign was wound down: one question answered (../smoothreduced), nothing else proved. All other leads below are open and nothing was running at the end.
+
 ## Shortlist (one line each)
 - Bezdek–Deza–Ye 2013, Question 7 (W. Kuperberg: fewest cubes of edge < 1 whose union contains the unit cube of R^n; conjecture n+1). n = 3 settled
   16 Dec 2026 (arXiv:2612.26604). Idea: small perturbations of the unit cube at separated scales give a finite "tropical" covering problem; look for a cover by n cubes in dimension 4, 5, ….
-- Bezdek–Deza–Ye 2 (planks), 3 (S^4), 6, 9: to be judged.
-- Bianchi–Gruber Conjecture 2; Bianchi cross covariogram; N(k,3)=8: to be judged.
+- Reduced polytopes in E^d, d ≥ 4: last lead, unfinished (section below).
+- The remaining candidates were not worked on (last section).
 
 ## Settled elsewhere (found while surveying)
 - Bezdek–Deza–Ye Question 2 (most volume of a ball covered by planks of total width < 2: the central plank): proved in arXiv:2607.27483 (Bakaev–Polyanskii, July 2026), all dimensions,
@@ -31,6 +33,19 @@ AI-generated research draft. It has not been peer reviewed. Started 25 December 
   boundary of C. At height −1 the triangle λΔ_e has half-width e(2λ+1)/3, so (3,−1) ∈ λΔ_e only if λ ≥ (9/e − 1)/2, which exceeds 4 for e < 1. Possibly at most one vertex per side, or a suitable
   instead of an arbitrary triangle, was meant. The journal version was not read.
 
+## Reduced polytopes in E^d, d ≥ 4 (last lead; unfinished, nothing proved)
+- Question: do they exist? Called open in arXiv:1701.08629 (Section 6, which gives an example with 12 vertices in E^3) and again in arXiv:2401.07831, p. 2. One web search and one arXiv search on 25 December 2026 showed no
+  later answer; citing papers were not gone through. Related: Heil's conjecture (strictly convex reduced bodies in E^d have constant width) is claimed proved in arXiv:2612.11865 (December 2026; only its first pages were read).
+- Working criterion: a polytope is reduced if every vertex is the only point of its support face in some direction of minimal width.
+- One orbit of a cyclic group acting on R^4 (up to 23 points) and one orbit of A_4, S_4, A_5, dihedral groups or the Frobenius group of order 20: no example. The ratio of the smallest other width to the smallest vertex–facet
+  width only approaches 1 from below. (One value above 1, for A_4 in R^3, is a rounding artefact at a centrally symmetric orbit.)
+- Several orbits: scripts/reduced_search.py minimises, over orbits of a chosen symmetry group, the sum over orbits of (least vertex–facet width)/(minimal width) − 1, asking each vertex to beat the others by 3 %.
+  In E^3 with the symmetry of the known example it reaches 0 to about 1e-8 within 40 seconds, also with [8,4,4] points. In E^4 it was given 60 seconds for each of 11 groups before it was stopped, and found no zero. Smallest values: 0.016 (D_3 wr 2, orbits 9+12)
+  and 0.023 (order-24 group on R^2 + R^2, orbits 24+12). This is floating-point exploration with a tiny budget and is no evidence against existence. Log: scripts/reduced_search_4d.log.
+- Sketch, not written out: in the flat limit (many vertices near a sphere) the problem has a periodic solution in every dimension, a product of one-dimensional ones; the difficulty is global. Bodies built from scaled copies of
+  one lower-dimensional polytope along a profile fail to first order, because the vertices on the widest level have their feet too close to the axis.
+- Best next step: run the search for longer on D_3 wr 2 and the order-24 group, then on the untested groups listed in the script. A zero could then be certified by interval Newton plus strict
+  inequalities for all other facets of P − P, as arXiv:1701.08629 does in E^3 with Kantorovich's theorem.
+
 ## Not reached
-Bianchi–Gruber Conjecture 2, Bianchi's cross covariogram problem, N(k,3) = 8, Bezdek–Deza–Ye 3 (S^4), 6 and 9: not worked on; no idea so far. Lassak's reduced-body question on polytopes in E^d, d > 3, was noted
-(arXiv:2401.07831, p. 2 calls it open) but its literature was not checked.
+Bianchi–Gruber Conjecture 2, Bianchi's cross covariogram problem, N(k,3) = 8, Bezdek–Deza–Ye 3 (S^4), 6 and 9: not worked on; no idea so far.

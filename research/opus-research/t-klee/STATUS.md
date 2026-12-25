@@ -9,7 +9,7 @@ probable in general) is false for every n >= 3. The PROBLEM about the largest va
 for n >= 3 the value lies in [n+1, 2n-1].
 
 ## Shortlist (one line per candidate)
-- K11, max of wC for n >= 3: alive, conjecture n+1. See below.
+- K11, max of wC for n >= 3: asymptotically 2n, see below.
 - K11, f(R_n), rotund bodies: >= 2^(n-1)+1 by strictly antipodal sets; upper bound: no idea.
 - K10, second problem (two equireciprocal points): trivially yes, foci of an ellipse. The cone problem after it is answered
   "no" by an oblique circular cone, which has two families of circular sections: with K the cone over the disc |x-c| <= r in the
@@ -18,16 +18,17 @@ for n >= 3 the value lies in [n+1, 2n-1].
 - K9 (n >= 3), K4, K5 (n >= 4), K6 finite levels, K13 for 3 <= n <= 26: no idea; not worked on.
 - K22: remaining value questions belong to the kleek22 rows; not worked on.
 
-## Open: is wC = n+1 always?
-- Upper bound 2n-1 from one farthest point. Trying to replace the 2(n-1) vectors s e_i + d e_1 by n vectors h_i + d e_1 fails when one insists on
-  the farthest point as axis: near that point the sections of C can run through many different (n-1)-dimensional shapes at different
-  scales, and one set {h_i} cannot serve all of them. The axis has to be chosen differently.
-- Reformulation: wC <= n+1 if some simplex P with O inside has, on every ray from O, an outward normal making an acute angle with that of C.
-- FALSE LEAD: a thin body conv{(a,-e),(b,+e)} over two interlaced nets A, B of a sphere looked as if it forced 2n-2 vectors. It does not: vectors
-  almost parallel to the base hit all pairs at the vertices, and n+1 vectors suffice when the base is round. More generally w(K x [-1,1]) <= w(K)+1.
-- Volume heuristics (pairs are c-cyclically monotone for the cost -log<u,v>; at most about (1/sin a)^n independent pairs at angle a) do
-  not produce a body with wC > n+1 either.
-- Numerics (floating point, sampled pairs): no body needing more than n+1 vectors was found.
+## Lead "is wC = n+1 always?": answered NO for large n (../kleek11w-high/PROOF.md, not refereed)
+- Proved there: for large n some O-symmetric smooth C has wC >= 2n - 80n/ln n. With wC <= 2n-1 (kleek11w) the largest value is 2n - O(n/log n) in the
+  first two classes. Method: symmetric hull of n^3 random points of the sphere; net over all k-tuples; greedy projection lemma.
+- This corrects the conjecture n+1 suggested by the experiments quoted in kleek11w section 8 (they were in dimensions <= 8).
+- Short arguments found, not written out or checked: any simplex, with O anywhere inside, is hit by its n+1 facet normals; w(K1 x K2) <= w(K1) + w(K2) - 1.
+- Still open: exact value for n >= 3 (n = 3: 4 or 5), an explicit body with wC > n+1, the equireciprocal class.
+- Failed: replacing the 2(n-1) vectors s e_i + d e_1 of the 2n-1 bound by n vectors h_i + d e_1 (sections near the farthest point can have many shapes); a thin body
+  over two interlaced nets does not force 2n-2 vectors (vectors nearly parallel to the base hit everything); random pairs (y,m) with m independent of the
+  covering vectors give no contradiction, one must let m depend on them.
+- Most promising next step: referee kleek11w-high; then try 2n-1 exactly for large n, or n = 3.
+- Other K-items: no lead was started. K22: values are being treated elsewhere (Zenodo 25583937, as reported by the coordinator; not read here).
 
 ## Verbatim wording of K11, last part (for the referee of kleek11w)
 Copied from printed p. 30 (PDF p. 34) of the edition linked at the top; compared by eye with the page image. **That edition is a LaTeX

@@ -1,0 +1,18 @@
+case 1, omega<=0.16, 0<=t1<=omega: VERIFIED, boxes 11, smallest certified lower bound 0.0372
+case 1, 0.16<=omega<=0.54, t1<=0.04: VERIFIED, boxes 157, smallest certified lower bound 1.687e-05
+case 2 (derivative), t2<=0.05: VERIFIED, boxes 39, smallest certified lower bound 0.004885
+case 2 (value), omega<=0.16, 0.05<=t2<=omega/0.86: VERIFIED, boxes 309, smallest certified lower bound 1.179e-05
+case 2 (value), omega>=0.16, 0.05<=t2<=omega/0.86: VERIFIED, boxes 2825, smallest certified lower bound 5.013e-06
+near-isosceles condition 0: VERIFIED, boxes 6211, smallest certified lower bound 1.28e-05
+near-isosceles condition 1: VERIFIED, boxes 241, smallest certified lower bound 0.0001372
+near-isosceles condition 2: VERIFIED, boxes 19, smallest certified lower bound 0.01107
+near-equilateral gradient +: VERIFIED, boxes 159, smallest certified lower bound 0.000384
+near-equilateral gradient -: VERIFIED, boxes 241, smallest certified lower bound 0.0003557
+k(0.38) <= 0.1476127504
+r>=0.38, all shapes with x3>=0.154, |e|>=0.05: VERIFIED, boxes 32047, smallest certified lower bound 5.585e-08
+Kubota comparison r>=0.27, t1<=0.04: VERIFIED
+Kub(2r/0.950)<C(r) on [0.2887,0.422650]: VERIFIED (gap >= 0.035)
+Kub(2r/0.846)<C(r) on [0.3800,0.422650]: VERIFIED (gap >= 2.2e-05)
+f(0.76)>3f(pi/6): VERIFIED
+f(1.45 a)>3 f(a) at a=a*(0.38): VERIFIED
+ALL LEMMA CHECKS: VERIFIED

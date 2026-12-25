@@ -210,3 +210,31 @@ The two counts in line 4 vary slightly from run to run. Item 4 tests the two equ
 ## 6. Literature
 
 Searched on 25 December 2026: the arXiv listing of both sources, papers citing them in OpenAlex (one other paper, arXiv:2610.25022, by its title on B-groups, not opened), general web search, web search restricted to hexagonmath.org and zenodo.org. No answer to any of the four questions was found. Related: Droste–Holland–Macpherson on normal subgroups of automorphism groups of semilinear orders (groups like that of Theorem 2 without the tournament); Calderoni–Kwiatkowska–Tent [arXiv:1908.05249](https://arxiv.org/abs/1908.05249) (simplicity for tournament expansions of free amalgamation structures; those structures are not rigid); arXiv:2603.27890 (SWIR expansions). None of them treats rigid classes without an order, as far as I could see.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found **all four claims correct, with no gap**
+([report](../cameron-rigid-review/REPORT.md)); its suggested repairs are wording only. Not human peer review. The
+edits below have not been carried out in the text above.
+
+1. **Q10.2 need not be conditional on Li.** The referee read arXiv:1911.08540: Theorem 1.2 needs a countable
+   homogeneous structure with a non-local stationary weak independence relation, and g, g⁻¹ each moving almost
+   R- and L-maximally; free amalgamation and symmetry are not assumed; all hypotheses hold for (M, a, a′). It
+   checked Li's proof line by line and wrote out the final step that Li defers to Tent–Ziegler. Drop the
+   reservation by including that four-step argument.
+2. **Q10.3:** correct; the example covers every choice of tournament and AM-relation reduct at once.
+   **[CL] §5(b):** correct; the subgroup is closed, normal, proper and nontrivial. **Q2.3:** correct for every
+   k ≥ 2; k = 1 is impossible, so say so in the verdict line.
+3. **The three steps the author doubted hold.** Lemma 4.5: the order of choices is not circular; acyclicity follows
+   from g having no finite orbits; condition (1) never prescribes a set twice. Lemmas 4.1 and 4.2: the old error
+   is gone everywhere; (N1), (N2) and (G) are maintained in all cases.
+4. **Weight of the claims.** The simplicity result is the substantial new one; Q10.3 and Q2.3 are short
+   observations; §5(b) is a routine transfer of a known idea about trees.
+5. **To add.** Cite arXiv:2310.07614 (Rado meet-tree), the closest earlier result combining trees with a second
+   structure; rename the overloaded N; say that the 715 structures are a random sample.
+6. **Computation by the referee** (own script): no permutation of order 5 or 7 preserves a cubic tree with 5–7
+   leaves; all 36 rotation-invariant (T, R) on ℤ₅ have automorphism group C₅, trivial once any D-structure is
+   added; the tree part of the independence axioms holds on small cases; Q2.3 for k ≤ 7.
+7. **Not reached:** Droste–Holland–Macpherson, Li's thesis, Lashkarighouchani's 2025 St Andrews thesis (the
+   likeliest place for an overlooked remark on §5(b)); Cameron's problem page did not respond. The back-and-forth
+   lemmas were verified by hand only.

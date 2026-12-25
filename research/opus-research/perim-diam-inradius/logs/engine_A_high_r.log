@@ -1,0 +1,9 @@
+r [0.3100,0.3188] boxes 35013 fails 0 worst 1.29e-07
+r [0.3188,0.3275] boxes 16951 fails 0 worst 1.29e-07
+r [0.3275,0.3363] boxes 8843 fails 0 worst 1.29e-07
+r [0.3363,0.3450] boxes 4049 fails 0 worst 6.59e-08
+r [0.3450,0.3538] boxes 2033 fails 0 worst 6.59e-08
+r [0.3538,0.3626] boxes 1769 fails 0 worst 6.34e-08
+r [0.3626,0.3713] boxes 1467 fails 0 worst 6.34e-08
+r [0.3713,0.3801] boxes 921 fails 0 worst 6.34e-08
+VERIFIED total boxes 71046 fails 0

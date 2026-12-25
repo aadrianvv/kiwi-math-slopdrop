@@ -185,3 +185,30 @@ every ray from O the outward normals of P and of C make an acute angle.
 Searched (25 December 2026): general web search for the formulation, for K11 with "2026", and restricted to hexagonmath.org; one OpenAlex query. Nothing on the function w or on the
 inequality was found. Not read: Grünbaum's survey "Borsuk's problem and related questions" (1963). Grünbaum's comments on K11 in the
 2010 edition do not mention w. Priority is provisional.
+
+## Remarks added after the review
+
+An independent AI referee tried to break each step and found **all three claims correct**
+([report](../kleek11w-review/REPORT.md)). Not human peer review. The edits below have not been carried out in the
+text above.
+
+1. **Is Klee's statement refuted? Yes, as printed.** The quotations above match the accessible edition word for
+   word, but that edition is a 2010 retyping of Grünbaum's faded mimeograph, not a scan; the original was not
+   found. Say so. "Smooth" is defined there as a unique supporting hyperplane at each boundary point; rotundity is
+   separate and not assumed. Six other readings were tested: each leaves the counterexample standing, makes the
+   inequality trivially true in all dimensions (contradicting Klee's wording), or does not fit the text. Klee's
+   argument for n = 3 is not recorded, so where it fails cannot be said.
+2. **Scope to add.** The inequality is true for rotund smooth C, for O-symmetric smooth C, and in E³ when O is
+   equireciprocal. By Kahn–Kalai with Theorem 1 it is false in large dimensions even for equireciprocal O.
+3. **What the problem still leaves open.** Only n = 2 is answered. For O-symmetric smooth bodies in E³ the maximum
+   is still 4 or 5; any summary must keep "C²", an extra hypothesis not in Klee.
+4. **Checks by the referee.** All proofs by hand, including the flagged case 1 and the order η, N, δ in
+   Theorem 3. A face-by-face linear-programming test of the prism (not sampling) for n = 3, 4; the smooth body at
+   rounding radius 0.1 has wC = 4 and h ≥ 5. Nine integer points in E⁴ verified exactly to be acute, so
+   h ≥ 9 > 7 does not depend on the citation. Theorems 1 and 3 in floating point on 20 and 6 smooth bodies.
+5. **To cite.** B. Grünbaum, "Strictly antipodal sets" (1963), has five such points in E³; by polarity h ≥ 5 was
+   within reach then; the comparison with w is what is new.
+6. **Optional edits.** Use w(C_ρ) ≤ w(Q_ρ) for every ρ instead of a limit; weaken C² to second-order
+   differentiability at one farthest point.
+7. **Not reached:** Grünbaum's 1963 survey on Borsuk's problem (the likeliest place for an old remark) and
+   Boltyanski–Martini–Soltan; novelty is provisional. Chambers's Zenodo deposit has only K22 from Klee's notes.

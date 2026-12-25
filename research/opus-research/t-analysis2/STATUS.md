@@ -2,7 +2,7 @@
 
 *AI-generated research draft, not peer reviewed. 25 December 2026.*
 
-**Closed result:** [truncated-hilbert-bv](../truncated-hilbert-bv/PROOF.md). The Alaifari–Pierce–Steinerberger conjecture on the
+**Closed result (first round):** [truncated-hilbert-bv](../truncated-hilbert-bv/PROOF.md). The Alaifari–Pierce–Steinerberger conjecture on the
 truncated Hilbert transform is false. It is not from the notes folder; it was found through the arXiv survey described below.
 
 ## How the survey was done
@@ -31,12 +31,38 @@ truncated Hilbert transform is false. It is not from the notes folder; it was fo
 - **Acosta Babb, Conjecture 1, range of α.** At M = 2 the kernel is negative near x = 1 exactly when α > α₂, where
   (j₂/j₁)^{α₂+1} = 2J₁(j₁)/|J₁(j₂)|, so α₂ ≈ 0.34263. Floating-point tests (M ≤ 200 in the interior; slope at x = 1 for even
   M up to 4000) suggest that α ≤ α₂ is the exact range for all M. Unproved.
-- **Lead not started.** "On the concavity of a sum of elementary symmetric polynomials"
-  ([1712.10327](https://arxiv.org/abs/1712.10327)): its real-rootedness conjectures look like consequences of
-  Grace–Walsh–Szegő and Borcea–Brändén stability theory. Check first whether somebody has already said so.
+- **Out of scope.** arXiv:1712.10327 (sums of elementary symmetric polynomials) belongs to algebraic combinatorics and was not pursued.
+
+## Second round
+
+More abstracts were read (math.SP, CV, FA, AP; "we conjecture", "remains open", "we do not know").
+
+| Candidate | Outcome |
+|---|---|
+| Kupavskii–Pach–Tardos, Lipschitz-controlling sequences, m ≤ d ([1704.03062](https://arxiv.org/abs/1704.03062)) | **Proved for all m < d**; the case m = d ≥ 2 is open. See [lipschitz-controlling](../lipschitz-controlling/STATUS.md). |
+| Métras–Tschanz, finitely many infinite Steklov critical lengths ([2401.10743](https://arxiv.org/abs/2401.10743)) | Already proved for every n ≥ 3 in two Zenodo preprints of November 2026 (24464931, 24490530; abstracts read). |
+| Zeng, λ_{k+1} − λ_k ≤ (λ₂ − λ₁)k^{1/n} ([1606.06429](https://arxiv.org/abs/1606.06429)) | False: for a long thin box the ratios (λ_{k+1} − λ_k)/(λ₂ − λ₁) start 1, 5/3, …, and 5/3 > 2^{1/n} for n ≥ 2. Not claimed as a result: version 2 of [1606.02589](https://arxiv.org/abs/1606.02589) already acknowledges a counterexample by Kao and Osting to its first version. The corrected Conjecture 7.3 there fails at k = 1 whenever its shape coefficient is below 1. |
 
 ## Advice
 
 Conjectures stated in abstracts are being settled quickly. Two of the three that yielded here within minutes had already been posted in
 June to November 2026. Query OpenAlex (title search and citing works) before proving anything. An arXiv search alone misses
 the Zenodo items.
+
+## State at close
+
+- **truncated-hilbert-bv.** Disproof written out in its own folder and sent to a referee; no referee verdict is recorded here.
+- **lipschitz-controlling, m < d.** Proved. Checked only by its author and by `check.py`; not refereed.
+- **lipschitz-controlling, m = d ≥ 2.** Open. Proved: a sufficient condition with an extra factor (log(n+1))^{d+1}, and the fixed-point
+  criterion (Lemma 2 there).
+  - *What failed.* In the proof for m < d the Lipschitz error and the rounding error are both geometric series. For m = d they
+    cannot both be: each dyadic scale costs a constant, which gives the logarithms. Sending low-density cubes to denser neighbours
+    works for one scale, but the cost and the multiplicity add up along a curve that has holes at every scale.
+  - *Most promising next step.* Decide the combinatorial question behind Lemma 2: does every set of A·nᵈ points in [−n, n]ᵈ, with
+    A = A(j, d) large, admit an injective map h from {1,…,S}ᵈ whose images of monotone lattice paths have length at most Λ, where
+    S ≥ 2(jn + j) + 1 + jΛ? One idea is to enlarge the family of low-density cubes until every remaining point is close to boundedly
+    many of them, and to use the growth of density in the remaining cubes to pay for later scales. This is a heuristic only. The
+    unresolved point is a cube almost filled by many small low-density cubes. A negative answer would not by itself disprove the
+    conjecture, because Lemma 2 is only a sufficient criterion.
+- **Acosta Babb, range of α.** Numerical observation only (see Leftovers). Next step: prove kernel positivity for α ≤ α₂ and all M.
+- **All other candidates** in the two tables: already settled by others, or dropped without an idea. Nothing is in progress.

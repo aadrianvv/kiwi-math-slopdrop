@@ -267,3 +267,35 @@ Run: `python check_radial.py` (numpy, scipy; about one second). Expected bands: 
 No earlier solution was found. Searched: all works that OpenAlex lists as citing Brezis 2023 (about 45) and Brezis 2019; OpenAlex title/abstract queries on ROF regularity since June 2025; arXiv listing
 for "Rudin–Osher–Fatemi"; general web; web restricted to hexagonmath.org, zenodo.org, researchgate.net. Nearest: Caselles–Chambolle–Novaga 2011,
 Mercier, Porretta 2021 (Lipschitz and W^{1,p} bounds), Brezis 2019 (N = 1). Not reached: zbMATH (request failed), MathSciNet, Google Scholar.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step looking for an error and concluded that **the main theorem
+(2 ≤ N ≤ 7) appears correct**, with small omissions whose repairs are written out in its
+[report](../tv-gradient-review/REPORT.md). One referee only; not human peer review. The repairs below have not been
+carried out in the text above.
+
+1. **Problem match.** Problem 8.1 (2023) asks exactly "Does ∇U belong to BV(Ω)?" for smooth Ω and f, N ≥ 2, with no
+   boundary term. Open Problems 1 and 2 of the 2019 paper are also posed for N ≥ 2 (that paper solves N = 1). The
+   theorem answers all three for 2 ≤ N ≤ 7; N ≥ 8 stays open.
+2. **Lemmas 1–3:** correct; both types of level set are covered; one graph over all of M follows from touching,
+   compactness and ε-regularity. **Lemmas 4–5:** correct; the bordered operator stays invertible when the Jacobi
+   operator has a kernel, because the kernel function has one sign and volume detects it.
+3. **Critical levels:** no gap. For N ≤ 7 no level boundary is singular, so components merge only across a facet
+   with interior; finitely many neighbourhoods cover Ω̄, which also makes the band constant uniform.
+4. **A shorter proof of Sections 4–5** (in the report): the implicit function theorem puts all leaves near M on
+   one smooth curve (ψ*(σ), T*(σ)); stability alone makes this curve a foliation, so U = φ(w) near M with w of
+   class C^{1,1} and ∇w ≠ 0; on a band T* has equal end values, so Rolle's theorem gives |T*′| ≤ C·width at the
+   edges.
+5. **Repairs.** (i) The quoted Lipschitz bound is not needed as an input; continuity of U follows from Harnack in a
+   few lines. (ii) Boundary regularity should cite Grüter 1987 (singular dimension ≤ n − 7, so none for N ≤ 7);
+   De Philippis–Maggi's Corollary 1.4 alone gives only N = 3. (iii) Lemma 3 at ∂M needs convergence of traces, so
+   that nearby leaves actually reach ∂Ω. (iv) The C^{1,1} bound for Ψ_σ outside the hull needs one more line of
+   Schauder theory.
+6. **Numerics by the referee** (floating point, illustration only): check_radial.py reproduces its stated output;
+   in a planar non-radial strip the predicted U matches a direct solution to about 0.1 maximum and 0.004–0.007 mean
+   error over a range of 23; with double-peak data the computed |∇U| is 0 to four decimals near the merging point.
+7. **Not checked:** the full texts of Grüter, Lieberman, Caselles–Chambolle–Novaga and Mercier; the proofs inside
+   De Philippis–Maggi and Porretta; the N ≥ 8 heuristics of Section 7; Schauder theory up to ∂M.
+8. **Literature.** No earlier answer found (works citing Brezis 2023 and Porretta by title; arXiv, zbMATH Open,
+   Crossref, the web). Not reached: works citing Brezis 2019, MathSciNet, Google Scholar. Claim only "none found".
