@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "On every monitored row, the maximum of all original signed partial sums, permitting arbitrary nonsymmetric iid laws and atoms, has conditional mean O(sqrt(row length)) after the two physical Gaussian signs are imposed. The same pinned standard-axiom compiler recorded both source and imported object hashes; no whole-result badge.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.SignedRowDoob",
+      "source": "16a3a87ad21a9db381be90dec08167f7de5a0d79f53997ef96c1bb8d2400d102",
+      "object": "04840e4cf518b12ccae499006c550961408a1f27cb81b01439bbd5d6266e2b84",
+      "deps": {
+        "KiwiLean.R033.MaximalL2": "ec62f143772f39414cf70b1a54c1ca2d3baf50fa2be0f3ccadd71e0dae5c402c",
+        "KiwiLean.R033.DyadSequenceLaw": "5ce0a9d0c24354a0e3e663e65888173a37e2ab214fe3bda4fda26afdef274f79"
+      },
+      "log": "'KiwiLean.R033.iid_signed_row_L2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignedRowDoob.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SignedRowPosterior",
+      "source": "de3bae8771ada51f8022a0df45fd2183e382c202f0d31d682f24647017317857",
+      "object": "17379c0219ed68d55ebd094aff0f7f55dcc674eb847e6fd66fa8934f4e633a9c",
+      "deps": {
+        "KiwiLean.R033.SignedRowDoob": "04840e4cf518b12ccae499006c550961408a1f27cb81b01439bbd5d6266e2b84",
+        "KiwiLean.R033.RawPrefixObservables": "f8a69539afacc7c0e14b7d5a39778e4e6fe67e600d275b593b58380914e00bdb",
+        "KiwiLean.R033.ObservedMarkedMoment": "a6bd0e877f6f8aaecd5e6b156c170287b09c25c4838d1d72b0e860ce6baa262a"
+      },
+      "log": "'KiwiLean.R033.physical_row_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignedRowPosterior.lean"
+    }
+  ]
+}
