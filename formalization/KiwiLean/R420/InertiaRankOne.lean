@@ -53,5 +53,25 @@ theorem rank_one_of_radical (sym : ∀ x y, B x y = B y x)
       finrank_span_singleton fne] at h
   exact h
 
+theorem rank_one_of_diagonal (sym : ∀ x y, B x y = B y x)
+    (symC : ∀ x y, C x y = C y x)
+    (update : ∀ x, C x x = B x x + c * (f x)^2)
+    (hc : c ≠ 0) {z : E} (hz : z ∈ B.ker) (hf : f z ≠ 0) :
+    finrank ℝ C.range = finrank ℝ B.range + 1 := by
+  apply rank_one_of_radical sym _ hc hz hf
+  intro x y
+  have h := update (x+y)
+  simp only [map_add, LinearMap.add_apply] at h
+  rw [sym y x, symC y x, update x, update y] at h
+  have e : 2 * (C x y - (B x y + c*f x*f y)) = 0 := by
+    calc
+      _ = (C x x + C x y + (C x y + C y y)) -
+          (B x x + B x y + (B x y + B y y) + c*(f x+f y)^2) := by
+        rw [update x, update y]
+        ring
+      _ = 0 := by rw [sub_eq_zero]; simpa [update x, update y] using h
+  exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_left two_ne_zero)
+
 #print axioms rank_one_of_radical
+#print axioms rank_one_of_diagonal
 end KiwiLean.R420.Signature
