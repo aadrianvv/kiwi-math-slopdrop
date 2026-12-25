@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For the actual finite white-noise window law, moving both endpoint barriers outward by a summable family of shell heights has a uniform probability ratio at most exp(L times their sum), relative to the original rare survival event. Also certifies nonnegativity of actual raw tags. This transfer is a strict sublemma, not the R033 iid leading equivalent or a full badge.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.TwoZonePrice",
+      "source": "e0bb60428cfd647db608cfdf77048b5c674454db296180fcd3baafcab5562aba",
+      "object": "64ba70b6c31a9e28bec5ba50048d92396289de90ad02d0c2a58cb3df9515fa6b",
+      "deps": {
+        "KiwiLean.R033.WindowShellFloor": "1b0c72311388356c87e73efb631a54c3fd3aae2a6f5f55499e64352bcf74a71a"
+      },
+      "log": "'KiwiLean.R033.two_zone_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TwoZonePrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalTagData",
+      "source": "6cbcc97cf3288330e3af584559011313cff6f2c08e9cfaa449f5b38cb188f065",
+      "object": "effd81db398040211e16e9bd30a9fd28d665e61050c0793f008e69467aa580ab",
+      "deps": {
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+        "KiwiLean.R033.PhysicalErrorMoment": "2fb2598bcb4551e8fc51597e3d55f104377f2bb89a388cf15a735318f5dac45a",
+        "KiwiLean.R033.PhysicalFourBox": "41a3f1002c933033b64c0eceb2c2fe1555105eb5ebefee910ff88e20b1c32a71",
+        "KiwiLean.R033.OrientationWeight": "5b983e8e917cbc543db2d0f2fb3dcad227589875c3e44f46e487d97be7ceb211",
+        "KiwiLean.R033.MiddleBlock": "77b8b8743b8831ec9654bb6bc29976cf01a335b77b66500d8d7f7fab32e468e1"
+      },
+      "log": "'KiwiLean.R033.originalTagMark_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalTagData.lean"
+    }
+  ]
+}
