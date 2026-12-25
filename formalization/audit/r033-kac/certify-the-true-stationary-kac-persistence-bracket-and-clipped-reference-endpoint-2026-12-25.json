@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The native integrated-Brownian witness gives 1/8 ≤ b ≤ 1/4 for the actual stationary sech path law, sufficient for a strict subquadratic margin in the physical rare-wall argument. The partial terminal Brownian cell now reproduces the reference read with zero residual, and the Stieltjes comparison includes frequency zero and atoms at the cutoff. Neither the exact 3/16 exponent nor the iid full leading equivalent is asserted.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.EndpointStieltjes",
+      "source": "20a23c77d95dc67e21caea332689dab1cfba871a88eae7aac35a450c252d2129",
+      "object": "a6a17061ac74c9d006a6cb3652a3853e1185c1c9a91772a753097322954d0998",
+      "deps": {},
+      "log": "'KiwiLean.R033.single_endpoint_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/EndpointStieltjes.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalOrderDefs",
+      "source": "d87476a863bde35976e9201eea5f389228753795b2a93230bc2c10ec5fd41909",
+      "object": "56009acd9c81d06c968decefbd6420b0dac79df23f116bdb827cd42e70559d16",
+      "deps": {
+        "KiwiLean.R033.PhysicalMarkDefs": "bd88233e55774ddad63041a32d83dd36b8a4ec0589435cffe9cb7d54881862d9",
+        "KiwiLean.R033.SignedBlockTransform": "0f05afa0f7102ddd96970fb1052b0516ad7bee585fecdf58527b54733580deee",
+        "KiwiLean.R033.BrownianHeight": "d76cd6118735ae48ff7e5f476111c35d2ce3076966de8d38fd4ec4d455f7a5fd"
+      },
+      "log": "'KiwiLean.R033.physicalMark_times_root' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalOrderDefs.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SechBrownianQuarter",
+      "source": "5fa69b6cbe5d2d77e2d63fb9d3efe57d2d055088611cd3c74f724b344eaae454",
+      "object": "e71c60da91ecd25b88b95a692d337e94355c7e0bf0bcb667ef732394c6d57b82",
+      "deps": {
+        "KiwiLean.R033.SechBrownianRate": "60548e7bb15d6c3068fed482639b28894608f2f4d5f91fa1ee8d520a90ca1f39",
+        "KiwiLean.R033.IntegratedQuarterWitness": "f132b600a424ab1c414c6a602e4760bd97d0575cc8b2e650fd19bffb12181895"
+      },
+      "log": "'KiwiLean.R033.sech_rate_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SechBrownianQuarter.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedReferenceValue",
+      "source": "a6ec7ae9489b7d869afeb131a13ad9388802290cc613afc9cf774e15b6ed5154",
+      "object": "8435b024382f325ce5a5dcdcdfae4e127080561350056a5d77f860bb332096e4",
+      "deps": {
+        "KiwiLean.R033.ClippedChainRead": "2fbfd7c7c01b486e84268bc1ddbd7da39f0d76d4901b939a4231c4caaafef40c",
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.clip_endpoint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_clipped_reference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedReferenceValue.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SelectedSumDifference",
+      "source": "c4a178c0da003c0ea471185a1fd984358bc3a1ac165ce2ef181af95ee9416530",
+      "object": "fc13b76fcea14cbe8ed6eaca018951a55c814a6805c63181fe03dc11827c153e",
+      "deps": {},
+      "log": "'KiwiLean.R033.selected_sum_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.two_bounds_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SelectedSumDifference.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalInterleaveLaw",
+      "source": "93bc06a5cd57dc00f0b130613cf311266b861b20ca48f7de5a783d314e74b5ef",
+      "object": "6df786120e3c11b7e433810e21778a8ea8d4d19816c4eb935a8fdde80541b375",
+      "deps": {
+        "KiwiLean.R033.InterleavedIID": "2688ed90e41042b2ed2acf7166877719dda2428693bfe7da6043fdd82893ad42"
+      },
+      "log": "'KiwiLean.R033.physical_interleave_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalInterleaveLaw.lean"
+    }
+  ]
+}
