@@ -1,0 +1,30 @@
+### pairopt / pairopt2 / growth outputs (float64 exploration)
+A G=c2 T=c2 n=3: start 0.1826 -> best 1.03486 (minE=1.1615 E=1.2184 J=1.1223)
+B G=c2 T=c2 n=3: start 0.2027 -> best 1.33333 (minE=1.0000 E=1.5000 J=1.1250)
+A G=cat T=cat n=4: start 0.9253 -> best 1.00000 (minE=1.0000 E=1.0000 J=1.0000)
+B G=cat T=cat n=4: start 0.9837 -> best 1.73702 (minE=1.0000 E=2.5137 J=1.4472)
+A G=cat T=cat n=7: start 0.0408 -> best 1.00000 (minE=1.0000 E=1.0008 J=1.0000)
+B G=cat T=cat n=7: start 0.0814 -> best 2.09292 (minE=1.0000 E=4.1660 J=1.9905)
+A G=cat T=cat n=10: start 0.0000 -> best 1.00000 (minE=1.0000 E=1.0010 J=1.0000)
+B G=cat T=cat n=10: start 0.0000 -> best 2.32154 (minE=1.0000 E=5.9912 J=2.5807)
+A G=path T=path n=3 BEST 1.00000 minE=1.2135 E(marg)=1.2135 J=1.2135
+A G=c2 T=c2 n=3 BEST 1.00000 minE=1.0000 E(marg)=1.0000 J=1.0000
+B G=c2 T=c2 n=3 BEST 1.33419 minE=1.0791 E(marg)=61.3602 J=45.9907
+A G=cat T=cat n=5 BEST 1.25791 minE=1.6453 E(marg)=1.6510 J=1.3080
+B G=cat T=cat n=5 BEST 1.39227 minE=11.1778 E(marg)=90.0486 J=64.6776
+
+[exited with code 0]
+n=5 path/path: A-ratio top [1.0, 1.0, 1.0, 1.0, 1.0]
+   P/cap at A-optimum -> after climbing: [(1.3911, 1.66951), (1.3418, 1.66951), (1.2867, 1.66948), (1.2309, 1.62611)]
+n=8 path/path: A-ratio top [1.0, 1.0, 1.0, 1.0, 1.0]
+   P/cap at A-optimum -> after climbing: [(1.4939, 1.76151), (1.4032, 1.76151), (1.4053, 1.74305), (1.142, 1.71451)]
+n=4 cat/cat: A-ratio top [1.0, 1.0, 1.0, 1.0, 1.0]
+   P/cap at A-optimum -> after climbing: [(1.0153, 1.61996), (1.0002, 1.35378), (1.0004, 1.62015), (1.0004, 1.55481)]
+n=6 cat/cat: A-ratio top [1.0, 1.0, 1.0, 1.0, 1.0]
+   P/cap at A-optimum -> after climbing: [(1.0026, 1.30311), (1.0039, 1.45907), (1.0001, 1.66951), (1.0001, 1.45864)]
+n=8 cat/cat: A-ratio top [1.0, 1.0, 1.0, 1.0, 1.0]
+   P/cap at A-optimum -> after climbing: [(1.0009, 1.29844), (1.0011, 1.73722), (1.0, 1.00001), (1.0, 1.56679)]
+n=4 c2/c2: A-ratio top [1.0, 1.0, 1.0, 1.0, 1.0]
+   P/cap at A-optimum -> after climbing: [(1.0, 1.0), (1.0, 1.0), (1.0, 1.29843), (1.0, 1.0)]
+
+[exited with code 0]

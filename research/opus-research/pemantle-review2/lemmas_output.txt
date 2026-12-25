@@ -1,0 +1,29 @@
+columns: E/J (thm 41000) | Lemma2 lhs/rhs (<=1) | Lemma3 needed C1 (<=400) | (6) needed const (<=800) | (5) lhs/rhs (<=1) | J/mass (<=2 for witness)
+spine theta L=5 M=60 w=.05                           EJ=1.2708 L2=0.7894 L3=4.2000 L6=2.3643 five=0.2214 PJ=1.2042
+spine first witness L=5 P=1.000                      EJ=1.1092 L2=0.8000 L3=3.1043 L6=1.3400 five=0.1903 PJ=1.3707
+thin spine first witness L=5 P=0.994                 EJ=1.0561 L2=0.8000 L3=7.9907 L6=1.0000 five=0.3141 PJ=1.2539
+spine theta L=10 M=60 w=.05                          EJ=1.3189 L2=0.6677 L3=3.9416 L6=2.3122 five=0.1378 PJ=1.6267
+spine first witness L=10 P=1.000                     EJ=1.1629 L2=0.8000 L3=5.8935 L6=1.1184 five=0.1593 PJ=1.4591
+thin spine first witness L=10 P=0.991                EJ=1.0775 L2=0.8000 L3=6.7003 L6=1.0000 five=0.2712 PJ=1.3140
+spine theta L=20 M=60 w=.05                          EJ=1.1061 L2=0.6855 L3=4.6760 L6=2.7356 five=0.1121 PJ=2.1213
+spine first witness L=20 P=1.000                     EJ=1.2085 L2=0.8426 L3=8.5056 L6=1.2269 five=0.1416 PJ=1.4847
+thin spine first witness L=20 P=0.991                EJ=1.0873 L2=0.8000 L3=8.6874 L6=1.0000 five=0.2594 PJ=1.3322
+spine theta L=30 M=60 w=.05                          EJ=0.8365 L2=0.7045 L3=5.1120 L6=2.1396 five=0.1017 PJ=3.0600
+spine first witness L=30 P=1.000                     EJ=1.2227 L2=0.8317 L3=8.9058 L6=1.3312 five=0.1324 PJ=1.4872
+thin spine first witness L=30 P=0.992                EJ=1.0906 L2=0.8000 L3=7.2355 L6=1.0000 five=0.2574 PJ=1.3348
+(i) b=2 n=4 ch 1,4 P=0.920                           EJ=1.0000 L2=0.8000 L3=1.0000 L6=1.0000 five=0.2443 PJ=1.5006
+(i) b=2 n=4 ch 2,2 P=0.977                           EJ=1.0000 L2=0.6941 L3=2.4753 L6=1.0000 five=0.2700 PJ=1.4752
+(i) b=2 n=4 ch 2,3 P=0.999                           EJ=1.0000 L2=0.7754 L3=1.0000 L6=1.0000 five=0.2673 PJ=1.5195
+(i) b=2 n=6 ch 1,4 P=0.915                           EJ=1.0000 L2=0.8000 L3=1.0000 L6=1.0000 five=0.2194 PJ=1.6481
+(i) b=2 n=6 ch 2,2 P=0.997                           EJ=1.0000 L2=0.7586 L3=2.2759 L6=1.0000 five=0.2534 PJ=1.5781
+(i) b=2 n=6 ch 2,3 P=1.000                           EJ=1.0000 L2=0.7986 L3=1.0000 L6=1.0000 five=0.2419 PJ=1.6442
+(i) b=3 n=4 ch 1,4 P=0.712                           EJ=1.0000 L2=0.8000 L3=0.7817 L6=1.0000 five=0.1956 PJ=1.4659
+(i) b=3 n=4 ch 2,2 P=0.806                           EJ=1.0000 L2=0.0000 L3=2.3547 L6=1.0000 five=0.2226 PJ=1.4297
+(i) b=3 n=4 ch 2,3 P=0.960                           EJ=1.0000 L2=0.6660 L3=2.3392 L6=1.0000 five=0.2487 PJ=1.5416
+(i) b=3 n=6 ch 1,4 P=0.662                           EJ=1.0000 L2=0.8000 L3=0.7860 L6=1.0000 five=0.1761 PJ=1.5945
+(i) b=3 n=6 ch 2,2 P=0.851                           EJ=1.0000 L2=0.0000 L3=2.4868 L6=1.0000 five=0.2216 PJ=1.5162
+(i) b=3 n=6 ch 2,3 P=0.992                           EJ=1.0000 L2=0.7357 L3=2.2327 L6=1.0000 five=0.2394 PJ=1.6460
+(iv) n=6 three1 vs binary P=0.860                    EJ=1.0000 L2=0.0000 L3=2.0000 L6=1.0000 five=0.2106 PJ=1.6177
+(iv) n=6 binary vs three1 P=0.887                    EJ=0.9761 L2=0.8183 L3=1.6312 L6=1.0000 five=0.2628 PJ=1.2819
+(iv) n=6 three1 vs three1 P=0.970                    EJ=0.9864 L2=0.7915 L3=6.1250 L6=1.0000 five=0.2810 PJ=1.3174
+WORST over all (400 random witness laws, 400 random perturbed densities included): EJ=1.3189 L2=0.9694 L3=15.0435 L6=18.7740 five=0.3282 PJ=3.0600

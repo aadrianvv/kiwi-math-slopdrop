@@ -1,0 +1,179 @@
+(i) b=2 n=2 children 1 then 1                              P=0.50000 1/cap=2.00000 ratio=1.00000
+(i) b=2 n=2 children 1 then 2                              P=0.75000 1/cap=1.50000 ratio=1.12500
+(i) b=2 n=2 children 1 then 4                              P=0.93750 1/cap=1.25000 ratio=1.17188
+(i) b=2 n=2 children 1 then 8                              P=0.99609 1/cap=1.12500 ratio=1.12061
+(i) b=2 n=2 children 2 then 1                              P=0.75000 1/cap=1.50000 ratio=1.12500
+(i) b=2 n=2 children 2 then 2                              P=0.93750 1/cap=1.25000 ratio=1.17188
+(i) b=2 n=2 children 2 then 4                              P=0.99609 1/cap=1.12500 ratio=1.12061
+(i) b=2 n=2 children 2 then 8                              P=0.99998 1/cap=1.06250 ratio=1.06248
+(i) b=2 n=2 children 3 then 1                              P=0.87500 1/cap=1.33333 ratio=1.16667
+(i) b=2 n=2 children 3 then 2                              P=0.98438 1/cap=1.16667 ratio=1.14844
+(i) b=2 n=2 children 3 then 4                              P=0.99976 1/cap=1.08333 ratio=1.08307
+(i) b=2 n=2 children 3 then 8                              P=1.00000 1/cap=1.04167 ratio=1.04167
+(i) b=2 n=2 children 4 then 1                              P=0.93750 1/cap=1.25000 ratio=1.17188
+(i) b=2 n=2 children 4 then 2                              P=0.99609 1/cap=1.12500 ratio=1.12061
+(i) b=2 n=2 children 4 then 4                              P=0.99998 1/cap=1.06250 ratio=1.06248
+(i) b=2 n=2 children 4 then 8                              P=1.00000 1/cap=1.03125 ratio=1.03125
+(i) b=2 n=4 children 1 then 1                              P=0.25000 1/cap=4.00000 ratio=1.00000
+(i) b=2 n=4 children 1 then 2                              P=0.60938 1/cap=2.00000 ratio=1.21875
+(i) b=2 n=4 children 1 then 4                              P=0.92035 1/cap=1.37500 ratio=1.26548
+(i) b=2 n=4 children 1 then 8                              P=0.99597 1/cap=1.15625 ratio=1.15159
+(i) b=2 n=4 children 2 then 1                              P=0.68359 1/cap=1.75000 ratio=1.19629
+(i) b=2 n=4 children 2 then 2                              P=0.97672 1/cap=1.25000 ratio=1.22090
+(i) b=2 n=4 children 2 then 4                              P=0.99996 1/cap=1.09375 ratio=1.09371
+(i) b=2 n=4 children 2 then 8                              P=1.00000 1/cap=1.03906 ratio=1.03906
+(i) b=2 n=4 children 3 then 1                              P=0.92492 1/cap=1.33333 ratio=1.23322
+(i) b=2 n=4 children 3 then 2                              P=0.99979 1/cap=1.11111 ratio=1.11088
+(i) b=2 n=4 children 3 then 4                              P=1.00000 1/cap=1.04167 ratio=1.04167
+(i) b=2 n=4 children 3 then 8                              P=1.00000 1/cap=1.01736 ratio=1.01736
+(i) b=2 n=4 children 4 then 1                              P=0.98998 1/cap=1.18750 ratio=1.17560
+(i) b=2 n=4 children 4 then 2                              P=1.00000 1/cap=1.06250 ratio=1.06250
+(i) b=2 n=4 children 4 then 4                              P=1.00000 1/cap=1.02344 ratio=1.02344
+(i) b=2 n=4 children 4 then 8                              P=1.00000 1/cap=1.00977 ratio=1.00977
+(i) b=2 n=6 children 1 then 1                              P=0.12500 1/cap=8.00000 ratio=1.00000
+(i) b=2 n=6 children 1 then 2                              P=0.51654 1/cap=2.50000 ratio=1.29135
+(i) b=2 n=6 children 1 then 4                              P=0.91508 1/cap=1.43750 ratio=1.31543
+(i) b=2 n=6 children 1 then 8                              P=0.99597 1/cap=1.16406 ratio=1.15937
+(i) b=2 n=6 children 2 then 1                              P=0.65639 1/cap=1.87500 ratio=1.23073
+(i) b=2 n=6 children 2 then 2                              P=0.99702 1/cap=1.18750 ratio=1.18396
+(i) b=2 n=6 children 2 then 4                              P=1.00000 1/cap=1.05469 ratio=1.05469
+(i) b=2 n=6 children 2 then 8                              P=1.00000 1/cap=1.02051 ratio=1.02051
+(i) b=2 n=6 children 3 then 1                              P=0.97282 1/cap=1.25926 ratio=1.22504
+(i) b=2 n=6 children 3 then 2                              P=1.00000 1/cap=1.05556 ratio=1.05556
+(i) b=2 n=6 children 3 then 4                              P=1.00000 1/cap=1.01620 ratio=1.01620
+(i) b=2 n=6 children 4 then 1                              P=0.99981 1/cap=1.10938 ratio=1.10916
+(i) b=2 n=6 children 4 then 2                              P=1.00000 1/cap=1.02344 ratio=1.02344
+(i) b=2 n=6 children 4 then 4                              P=1.00000 1/cap=1.00684 ratio=1.00684
+(i) b=3 n=2 children 1 then 1                              P=0.33333 1/cap=3.00000 ratio=1.00000
+(i) b=3 n=2 children 1 then 2                              P=0.55556 1/cap=2.00000 ratio=1.11111
+(i) b=3 n=2 children 1 then 4                              P=0.80247 1/cap=1.50000 ratio=1.20370
+(i) b=3 n=2 children 1 then 8                              P=0.96098 1/cap=1.25000 ratio=1.20123
+(i) b=3 n=2 children 2 then 1                              P=0.55556 1/cap=2.00000 ratio=1.11111
+(i) b=3 n=2 children 2 then 2                              P=0.80247 1/cap=1.50000 ratio=1.20370
+(i) b=3 n=2 children 2 then 4                              P=0.96098 1/cap=1.25000 ratio=1.20123
+(i) b=3 n=2 children 2 then 8                              P=0.99848 1/cap=1.12500 ratio=1.12329
+(i) b=3 n=2 children 3 then 1                              P=0.70370 1/cap=1.66667 ratio=1.17284
+(i) b=3 n=2 children 3 then 2                              P=0.91221 1/cap=1.33333 ratio=1.21628
+(i) b=3 n=2 children 3 then 4                              P=0.99229 1/cap=1.16667 ratio=1.15767
+(i) b=3 n=2 children 3 then 8                              P=0.99994 1/cap=1.08333 ratio=1.08327
+(i) b=3 n=2 children 4 then 1                              P=0.80247 1/cap=1.50000 ratio=1.20370
+(i) b=3 n=2 children 4 then 2                              P=0.96098 1/cap=1.25000 ratio=1.20123
+(i) b=3 n=2 children 4 then 4                              P=0.99848 1/cap=1.12500 ratio=1.12329
+(i) b=3 n=2 children 4 then 8                              P=1.00000 1/cap=1.06250 ratio=1.06250
+(i) b=3 n=4 children 1 then 1                              P=0.11111 1/cap=9.00000 ratio=1.00000
+(i) b=3 n=4 children 1 then 2                              P=0.33608 1/cap=3.50000 ratio=1.17627
+(i) b=3 n=4 children 1 then 4                              P=0.71209 1/cap=1.87500 ratio=1.33517
+(i) b=3 n=4 children 1 then 8                              P=0.95446 1/cap=1.34375 ratio=1.28255
+(i) b=3 n=4 children 2 then 1                              P=0.37570 1/cap=3.00000 ratio=1.12711
+(i) b=3 n=4 children 2 then 2                              P=0.80570 1/cap=1.62500 ratio=1.30926
+(i) b=3 n=4 children 2 then 4                              P=0.99313 1/cap=1.21875 ratio=1.21038
+(i) b=3 n=4 children 2 then 8                              P=1.00000 1/cap=1.08594 ratio=1.08593
+(i) b=3 n=4 children 3 then 1                              P=0.65356 1/cap=1.88889 ratio=1.23450
+(i) b=3 n=4 children 3 then 2                              P=0.97494 1/cap=1.27778 ratio=1.24575
+(i) b=3 n=4 children 3 then 4                              P=0.99999 1/cap=1.09722 ratio=1.09721
+(i) b=3 n=4 children 3 then 8                              P=1.00000 1/cap=1.03819 ratio=1.03819
+(i) b=3 n=4 children 4 then 1                              P=0.84810 1/cap=1.50000 ratio=1.27215
+(i) b=3 n=4 children 4 then 2                              P=0.99857 1/cap=1.15625 ratio=1.15460
+(i) b=3 n=4 children 4 then 4                              P=1.00000 1/cap=1.05469 ratio=1.05469
+(i) b=3 n=4 children 4 then 8                              P=1.00000 1/cap=1.02148 ratio=1.02148
+(i) b=3 n=6 children 1 then 1                              P=0.03704 1/cap=27.00000 ratio=1.00000
+(i) b=3 n=6 children 1 then 2                              P=0.21150 1/cap=5.75000 ratio=1.21613
+(i) b=3 n=6 children 1 then 4                              P=0.66173 1/cap=2.15625 ratio=1.42684
+(i) b=3 n=6 children 1 then 8                              P=0.95328 1/cap=1.37891 ratio=1.31448
+(i) b=3 n=6 children 2 then 1                              P=0.26060 1/cap=4.25000 ratio=1.10757
+(i) b=3 n=6 children 2 then 2                              P=0.85058 1/cap=1.59375 ratio=1.35561
+(i) b=3 n=6 children 2 then 4                              P=0.99983 1/cap=1.14453 ratio=1.14434
+(i) b=3 n=6 children 2 then 8                              P=1.00000 1/cap=1.04736 ratio=1.04736
+(i) b=3 n=6 children 3 then 1                              P=0.63904 1/cap=1.96296 ratio=1.25441
+(i) b=3 n=6 children 3 then 2                              P=0.99836 1/cap=1.17593 ratio=1.17400
+(i) b=3 n=6 children 3 then 4                              P=1.00000 1/cap=1.04282 ratio=1.04282
+(i) b=3 n=6 children 4 then 1                              P=0.91067 1/cap=1.40625 ratio=1.28063
+(i) b=3 n=6 children 4 then 2                              P=1.00000 1/cap=1.07422 ratio=1.07422
+(i) b=3 n=6 children 4 then 4                              P=1.00000 1/cap=1.01807 ratio=1.01807
+(i) 4-fold repetition children (2, 2, 2, 2)                P=0.76627 1/cap=1.75000 ratio=1.34097
+(i) 4-fold repetition children (1, 2, 2, 4)                P=0.58897 1/cap=2.25000 ratio=1.32519
+(i) 4-fold repetition children (1, 1, 4, 4)                P=0.46017 1/cap=2.75000 ratio=1.26548
+(i) 4-fold repetition children (3, 2, 2, 2)                P=0.88700 1/cap=1.50000 ratio=1.33050
+(iii) lock-key b=2 swap=0                                  P=0.77353 1/cap=1.58824 ratio=1.22855
+(iii) lock-key b=2 swap=1                                  P=0.77353 1/cap=1.58824 ratio=1.22855
+(iii) lock-key b=3 swap=0                                  P=0.66110 1/cap=1.87273 ratio=1.23806
+(iii) lock-key b=3 swap=1                                  P=0.66110 1/cap=1.87273 ratio=1.23806
+(iii) lock-key b=4 swap=0                                  P=0.64991 1/cap=1.89362 ratio=1.23069
+(iii) lock-key b=4 swap=1                                  P=0.64991 1/cap=1.89362 ratio=1.23069
+(iv) n=3 Gamma=thinL Gamma'=thinL                          P=0.99338 1/cap=1.04875 ratio=1.04181
+(iv) n=3 Gamma=thinL Gamma'=thinR                          P=0.94703 1/cap=1.15197 ratio=1.09095
+(iv) n=3 Gamma=thinL Gamma'=three1                         P=0.99169 1/cap=1.05807 ratio=1.04927
+(iv) n=3 Gamma=thinL Gamma'=altern                         P=0.94147 1/cap=1.28571 ratio=1.21046
+(iv) n=3 Gamma=thinL Gamma'=binary                         P=0.90680 1/cap=1.36944 ratio=1.24181
+(iv) n=3 Gamma=thinR Gamma'=thinL                          P=0.98688 1/cap=1.07237 ratio=1.05830
+(iv) n=3 Gamma=thinR Gamma'=thinR                          P=0.89501 1/cap=1.23140 ratio=1.10212
+(iv) n=3 Gamma=thinR Gamma'=three1                         P=0.97945 1/cap=1.08960 ratio=1.06721
+(iv) n=3 Gamma=thinR Gamma'=altern                         P=0.86831 1/cap=1.40000 ratio=1.21564
+(iv) n=3 Gamma=thinR Gamma'=binary                         P=0.81978 1/cap=1.50379 ratio=1.23278
+(iv) n=3 Gamma=three1 Gamma'=thinL                         P=0.99231 1/cap=1.05034 ratio=1.04227
+(iv) n=3 Gamma=three1 Gamma'=thinR                         P=0.93849 1/cap=1.15909 ratio=1.08779
+(iv) n=3 Gamma=three1 Gamma'=three1                        P=0.99033 1/cap=1.06122 ratio=1.05096
+(iv) n=3 Gamma=three1 Gamma'=altern                        P=0.94147 1/cap=1.28571 ratio=1.21046
+(iv) n=3 Gamma=three1 Gamma'=binary                        P=0.90248 1/cap=1.37935 ratio=1.24483
+(iv) n=3 Gamma=altern Gamma'=thinL                         P=0.98339 1/cap=1.11028 ratio=1.09183
+(iv) n=3 Gamma=altern Gamma'=thinR                         P=0.86712 1/cap=1.33939 ratio=1.16142
+(iv) n=3 Gamma=altern Gamma'=three1                        P=0.97610 1/cap=1.12885 ratio=1.10187
+(iv) n=3 Gamma=altern Gamma'=altern                        P=0.70370 1/cap=1.66667 ratio=1.17284
+(iv) n=3 Gamma=altern Gamma'=binary                        P=0.81283 1/cap=1.54167 ratio=1.25312
+(iv) n=3 Gamma=binary Gamma'=thinL                         P=0.95102 1/cap=1.08835 ratio=1.03504
+(iv) n=3 Gamma=binary Gamma'=thinR                         P=0.80409 1/cap=1.28182 ratio=1.03070
+(iv) n=3 Gamma=binary Gamma'=three1                        P=0.94773 1/cap=1.10924 ratio=1.05126
+(iv) n=3 Gamma=binary Gamma'=altern                        P=0.80247 1/cap=1.50000 ratio=1.20370
+(iv) n=3 Gamma=binary Gamma'=binary                        P=0.80288 1/cap=1.57812 ratio=1.26704
+(iv) n=4 Gamma=thinL Gamma'=thinL                          P=0.98946 1/cap=1.05014 ratio=1.03908
+(iv) n=4 Gamma=thinL Gamma'=thinR                          P=0.91567 1/cap=1.16024 ratio=1.06240
+(iv) n=4 Gamma=thinL Gamma'=three1                         P=0.98522 1/cap=1.06297 ratio=1.04726
+(iv) n=4 Gamma=thinL Gamma'=altern                         P=0.91567 1/cap=1.42105 ratio=1.30122
+(iv) n=4 Gamma=thinL Gamma'=binary                         P=0.89282 1/cap=1.42026 ratio=1.26803
+(iv) n=4 Gamma=thinR Gamma'=thinL                          P=0.98133 1/cap=1.07608 ratio=1.05599
+(iv) n=4 Gamma=thinR Gamma'=thinR                          P=0.85063 1/cap=1.25273 ratio=1.06561
+(iv) n=4 Gamma=thinR Gamma'=three1                         P=0.96398 1/cap=1.10188 ratio=1.06219
+(iv) n=4 Gamma=thinR Gamma'=altern                         P=0.75664 1/cap=1.72727 ratio=1.30692
+(iv) n=4 Gamma=thinR Gamma'=binary                         P=0.76466 1/cap=1.64145 ratio=1.25514
+(iv) n=4 Gamma=three1 Gamma'=thinL                         P=0.98720 1/cap=1.05247 ratio=1.03900
+(iv) n=4 Gamma=three1 Gamma'=thinR                         P=0.89757 1/cap=1.17145 ratio=1.05145
+(iv) n=4 Gamma=three1 Gamma'=three1                        P=0.98190 1/cap=1.06840 ratio=1.04906
+(iv) n=4 Gamma=three1 Gamma'=altern                        P=0.88722 1/cap=1.47619 ratio=1.30971
+(iv) n=4 Gamma=three1 Gamma'=binary                        P=0.88317 1/cap=1.44479 ratio=1.27600
+(iv) n=4 Gamma=altern Gamma'=thinL                         P=0.97293 1/cap=1.11602 ratio=1.08581
+(iv) n=4 Gamma=altern Gamma'=thinR                         P=0.78344 1/cap=1.37701 ratio=1.07881
+(iv) n=4 Gamma=altern Gamma'=three1                        P=0.94534 1/cap=1.15238 ratio=1.08939
+(iv) n=4 Gamma=altern Gamma'=altern                        P=0.55154 1/cap=2.33333 ratio=1.28694
+(iv) n=4 Gamma=altern Gamma'=binary                        P=0.74785 1/cap=1.72917 ratio=1.29315
+(iv) n=4 Gamma=binary Gamma'=thinL                         P=0.93092 1/cap=1.09158 ratio=1.01617
+(iv) n=4 Gamma=binary Gamma'=thinR                         P=0.72368 1/cap=1.30298 ratio=0.94293
+(iv) n=4 Gamma=binary Gamma'=three1                        P=0.92146 1/cap=1.12248 ratio=1.03432
+(iv) n=4 Gamma=binary Gamma'=altern                        P=0.71209 1/cap=1.87500 ratio=1.33517
+(iv) n=4 Gamma=binary Gamma'=binary                        P=0.78401 1/cap=1.68359 ratio=1.31995
+(iv) n=5 Gamma=thinL Gamma'=thinL                          P=0.98641 1/cap=1.05043 ratio=1.03615
+(iv) n=5 Gamma=thinL Gamma'=thinR                          P=0.89127 1/cap=1.16194 ratio=1.03561
+(iv) n=5 Gamma=thinL Gamma'=three1                         P=0.97990 1/cap=1.06419 ratio=1.04280
+(iv) n=5 Gamma=thinL Gamma'=altern                         P=0.91567 1/cap=1.42105 ratio=1.30122
+(iv) n=5 Gamma=thinL Gamma'=binary                         P=0.88376 1/cap=1.45123 ratio=1.28254
+(iv) n=5 Gamma=thinR Gamma'=thinL                          P=0.97798 1/cap=1.07710 ratio=1.05338
+(iv) n=5 Gamma=thinR Gamma'=thinR                          P=0.82383 1/cap=1.25869 ratio=1.03694
+(iv) n=5 Gamma=thinR Gamma'=three1                         P=0.95324 1/cap=1.10603 ratio=1.05431
+(iv) n=5 Gamma=thinR Gamma'=altern                         P=0.75664 1/cap=1.72727 ratio=1.30692
+(iv) n=5 Gamma=thinR Gamma'=binary                         P=0.72414 1/cap=1.74874 ratio=1.26634
+(iv) n=5 Gamma=three1 Gamma'=thinL                         P=0.98344 1/cap=1.05302 ratio=1.03559
+(iv) n=5 Gamma=three1 Gamma'=thinR                         P=0.86754 1/cap=1.17469 ratio=1.01909
+(iv) n=5 Gamma=three1 Gamma'=three1                        P=0.97516 1/cap=1.07068 ratio=1.04409
+(iv) n=5 Gamma=three1 Gamma'=altern                        P=0.88722 1/cap=1.47619 ratio=1.30971
+(iv) n=5 Gamma=three1 Gamma'=binary                        P=0.86936 1/cap=1.49003 ratio=1.29537
+(iv) n=5 Gamma=altern Gamma'=thinL                         P=0.97042 1/cap=1.11669 ratio=1.08366
+(iv) n=5 Gamma=altern Gamma'=thinR                         P=0.76339 1/cap=1.38200 ratio=1.05500
+(iv) n=5 Gamma=altern Gamma'=three1                        P=0.93651 1/cap=1.15658 ratio=1.08314
+(iv) n=5 Gamma=altern Gamma'=altern                        P=0.55154 1/cap=2.33333 ratio=1.28694
+(iv) n=5 Gamma=altern Gamma'=binary                        P=0.73940 1/cap=1.82292 ratio=1.34787
+(iv) n=5 Gamma=binary Gamma'=thinL                         P=0.91706 1/cap=1.09214 ratio=1.00156
+(iv) n=5 Gamma=binary Gamma'=thinR                         P=0.66825 1/cap=1.30718 ratio=0.87352
+(iv) n=5 Gamma=binary Gamma'=three1                        P=0.90130 1/cap=1.12602 ratio=1.01488
+(iv) n=5 Gamma=binary Gamma'=altern                        P=0.71209 1/cap=1.87500 ratio=1.33517
+(iv) n=5 Gamma=binary Gamma'=binary                        P=0.77216 1/cap=1.76270 ratio=1.36108
+random pairs: 1500, max ratio 1.408298121151818 min 0.9294088024752069
+LARGEST 1.426844697527099

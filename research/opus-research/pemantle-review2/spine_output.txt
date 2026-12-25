@@ -1,0 +1,9 @@
+5 E/J = 1.2479 eps=0.17 alpha/eps=1.5
+20 E/J = 2.0332 eps=0.13 alpha/eps=1.8
+100 E/J = 3.0168 eps=0.085 alpha/eps=1.8
+1000 E/J = 3.6320 eps=0.024 alpha/eps=2
+10000 E/J = 3.8841 eps=0.011 alpha/eps=2
+100000 E/J = 3.9547 eps=0.0016 alpha/eps=2
+exact L=5: E/J = 1.251019
+exact L=20: E/J = 2.039869
+exact L=100: E/J = 2.996857

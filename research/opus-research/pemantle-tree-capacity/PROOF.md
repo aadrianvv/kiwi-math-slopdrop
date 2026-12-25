@@ -199,3 +199,35 @@ below have not been carried out in the text above.
 5. **Not reached:** Salisbury's paper (so his original problem and its relation to Conjecture 2 are not stated),
    Evans 1992, Crossref; hexagonmath.org was not searched directly. No resolution or counterexample was found in
    OpenAlex, zbMATH, arXiv, Zenodo or the web, which is weak evidence of novelty.
+
+## Remarks added after the second review
+
+A second independent AI referee was asked to refute the statement itself and then the proof. It found **no
+counterexample and no error** ([report](../pemantle-review2/REPORT.md)): Theorem B, Conjecture 1 (as
+P ≤ 82000·cap_f) and Conjecture 2 (as 𝓔_f(ν) ≤ 16·82000·P) are correct as written, with no repair needed.
+**Blindness:** it finished its search for a counterexample before opening this file, but the summary of the first
+review above was already here when it read the proof; it fixed its own verdict before opening the first referee's
+folder. The two agree on every item. Not human peer review; no formal verification. A human expert should still
+read Lemma 2 and (5)–(6). The edits below have not been carried out in the text above.
+
+1. **Is the statement true? (evidence only).** For finite instances the bound is equivalent, up to a factor 2, to
+   a deterministic inequality: min energy on Γ ≤ C·min joint energy on Γ × B. On the suggested adversarial
+   families plus 1500 random pairs (exact rationals) the largest P/cap_f is 1.427, for a repetition target.
+   Searches over trees and targets (floating point, depth up to 8): the largest non-Bernoulli ratio is 1.756,
+   against 1.7615 for Bernoulli targets at the same depth, where 2 is a theorem (Lyons). Every lock-and-key start
+   climbed back to about the Bernoulli value; no growth beyond 2 was seen. The searches find local maxima at small
+   depth.
+2. **The proof.** Every line was rederived: Lemmas 1–3, displays (2)–(6), the exchange of sums (total
+   40730 < 41000), compactness for non-closed B, the strong-type step. Numerically, on lock-and-key, repetition,
+   address and 800 random cases, the worst values were: Lemma 2 lhs/rhs 0.97 (allowed 1); Lemma 3 constant 15
+   (allowed 400); the constant in (6) 18.8 (allowed 800); (5) lhs/rhs 0.33 (allowed 1).
+3. **The constant in Theorem B must be at least about 4.** An explicit lock-and-key spine gives 𝓔/J = 3.00 at 100
+   levels (exact, in the limit of infinitely many side branches) and 3.95 at 10⁵ levels. Replace the remark with
+   1.03, which only reflects tiny instances, by this family. Optional: a shorter weak-type argument gives 4C
+   instead of 16C in Theorem 2. Add a sentence on the measurability of A(Γ;B).
+4. **Literature (as the first referee found).** Cite Pemantle–Peres (arXiv:math/0404042, §4: the same Conjecture 1,
+   proved there for spherically symmetric trees and one class of B) and Khoshnevisan (arXiv:0705.0140). Add the
+   corollary: P(S(B)) = 0 < P(B) cannot happen, where S(B) is the Bernoulli target with the same level
+   probabilities; this answers a question in Pemantle–Peres negatively. No proof or disproof was found. Weak or not
+   reached: Crossref; three arXiv queries returned nothing; Salisbury 1994 and Evans 1992 were not opened.
+5. **Not checked:** Salisbury's original problem; the cited theorems of Lyons and the second-moment bound.
