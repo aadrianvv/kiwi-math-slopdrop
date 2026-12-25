@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-25",
+  "lean": "4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Native deterministic physical interpolation and actual Gibbs sign-to-soft-wall escape, fixed integer cutoff and positive-floor interfaces, uniqueness of the modal limit, and terminal conversion of exact original priced limits to the ranked probabilities. The genuine stochastic retained endpoint laws and final paired asymptotic are not asserted by this audit.",
+  "checked_modules": [
+    {
+      "module": "KiwiLean.R007.OrdinaryWindowChoice",
+      "path": "formalization/KiwiLean/R007/OrdinaryWindowChoice.lean",
+      "source_blob_sha1": "a74b5e4c1cb99f75a1fe711c18684521bc4f3564",
+      "source_sha256": "d6cb266272743b12c01fd9df7ac23e97087e8ecd580dc74a498bb160225a341d",
+      "object_sha256": "72f7f2277375fc8941415deeecbe4393428600718a12524fec400355b05547c5",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryModalUniqueness",
+      "path": "formalization/KiwiLean/R007/OrdinaryModalUniqueness.lean",
+      "source_blob_sha1": "3a43954fff54d989615dcbedc50f5a0759a81a7c",
+      "source_sha256": "a8f4f6b623d3d07c91ef47bdbb887a6411416baebc2f77f54c888efd2499978b",
+      "object_sha256": "83cbfbd757554f3210b751fe97ecb7441bb63d324044c1a56ff0cd6070dcff0e",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryPhysicalFloor",
+      "path": "formalization/KiwiLean/R007/OrdinaryPhysicalFloor.lean",
+      "source_blob_sha1": "176696f447f4cf06e52e0ab9a4b63461971f32a4",
+      "source_sha256": "9192a0df39bb789ac65d100fa1dbac86095e271fb9904ecf2fac6edcffa47dd0",
+      "object_sha256": "7f80e27dc4a0ecc55b7bf71310bfc13795ce6c8d1e82d099d66470f5faf5fd11",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryIntegerContinuous",
+      "path": "formalization/KiwiLean/R007/OrdinaryIntegerContinuous.lean",
+      "source_blob_sha1": "ead45007c2a385e1e0bc4bb9918af495330b2af0",
+      "source_sha256": "9ea4dc7cc8c4c52072a8743b543e1bfd8c8d0b5ff3b8040db3a942fb6f85f9d2",
+      "object_sha256": "99897ba5df747761050b5537d719299a33b3ab0de5921968a9d961e0cf4e1935",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryIntegerEscape",
+      "path": "formalization/KiwiLean/R007/OrdinaryIntegerEscape.lean",
+      "source_blob_sha1": "bcfcaf899a24fc4b1495e49614131f18c876bae7",
+      "source_sha256": "734e44a28c2ac2e45fe9bf04dda1e4de6c649ccd61ad80833ef75ff5e52023fb",
+      "object_sha256": "43249cbf419904bccc607bd795023ad4f57befab99b0c44b6493410de13620e0",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryActualEscape",
+      "path": "formalization/KiwiLean/R007/OrdinaryActualEscape.lean",
+      "source_blob_sha1": "4735f628da76c85aa41325798d8713e177ab1877",
+      "source_sha256": "3fc8686aefd054dfd6efbfaf83df4204b9e2c798062f72c4fdb9e09bcc0ab2ee",
+      "object_sha256": "3f3ca80d4645d1b25202282ee99520f3045bbcefd1991f4ad0bba4ba3c146a85",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinarySeamScale",
+      "path": "formalization/KiwiLean/R007/OrdinarySeamScale.lean",
+      "source_blob_sha1": "9611adf09dfa5edeeca3a199e5ec1b2b0ab5751a",
+      "source_sha256": "673df6707091aad99062af92b1d16f8583604fcec0216e632aa987c56d7e1384",
+      "object_sha256": "b32d881ffa8faa30a67e7824b4ca036e87eeac45d410ad829e808ebe02e048a6",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryModalRange",
+      "path": "formalization/KiwiLean/R007/OrdinaryModalRange.lean",
+      "source_blob_sha1": "652aba6004b6c247cabb8b3f3b10e02fe8881ed3",
+      "source_sha256": "e0f99054e914bc0a8a3c40a2029817831870630c77e30e0a5c95b63f7e6dd716",
+      "object_sha256": "9567a0c5eb2362d8f7e0e3675884890b7aa821c2a5add6d811929d2d5a8cb8cb",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.ExactRankedConstants",
+      "path": "formalization/KiwiLean/R007/ExactRankedConstants.lean",
+      "source_blob_sha1": "8da845f450764024a2f10518af7c81ff00365e0f",
+      "source_sha256": "0eb2a4a8139d45f376899a3246d7c1b44c79aa7bd4dbe181b56e68adfaf2c49f",
+      "object_sha256": "b39d1d49e6a3df9a5d72e8bbfc33cac26a772a3a5800e1887022803660507f97",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.OrdinaryTwoStageLimit",
+      "path": "formalization/KiwiLean/R007/OrdinaryTwoStageLimit.lean",
+      "source_blob_sha1": "ae3bc53a5e69f8734f0555c8bd5c7c902668b231",
+      "source_sha256": "302353f05407e8565f58ae23a694d79ad37ee9234401ef3c8a6ff090a0bf97d4",
+      "object_sha256": "f2ad36b1dfac2cbd5295b246459731fef496c58264bdf7b4323f9bd24a90e581",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
