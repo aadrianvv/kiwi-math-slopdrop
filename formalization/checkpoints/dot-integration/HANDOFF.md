@@ -3,7 +3,7 @@
 The 25 December integration includes Dot’s `3314bc867` and the natural-coordinate proof published on main at `738c7e7c3`. Both entries tied at #34 are complete. Prioritize #7, #12, #23 and #33. The record below describes their earlier state.
 
 * **#7**. The compatible sources from `06ad100fa` and four further modules from `984f4647b` use the existing disk declarations. The last module is [Dec25CorridorOpenArmPrices](../../KiwiLean/R404/Dec25CorridorOpenArmPrices.lean). All ten recovered modules now pass strict compilation and kernel replay against the shared imports. The event names `Rim.radial` and `Rim.rings` must stay qualified. The alternative disk and R398 strip file splits on the side branches are compilation aids. Keep a single declaration owner.
-* **#12**. The [Gaussian draft](../../R007-DRAFT-STATUS.md) adds 35 source files from `08a7b1023`. Files already fixed in dot-lean take precedence over earlier draft versions. The extra sources are unverified unless separately replayed. The two actual lower-floor and narrow-classifier files on the earlier root draft were superseded in dot-lean.
+* **#12**. The [Gaussian draft](../../R007-DRAFT-STATUS.md) adds 35 source files from `08a7b1023`. Files already fixed in dot-lean take precedence over earlier draft versions. All 35 recovered R007 sources now pass strict Lean checks and kernel replay, with repairs documented below. The two actual lower-floor and narrow-classifier files on the earlier root draft were superseded in dot-lean.
 * **#23 and #33**. The Kac and split-square branches through `d2c12c3ee`, `6ee5cc08f` and `3c3b63644` are already represented in dot-lean.
 
 ## Branch audit
@@ -41,6 +41,15 @@ Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` fr
 * **#12**. [Reading the entrance](../../KiwiLean/R007/OrdinaryEntranceCapRead.lean) and [rounding](../../KiwiLean/R007/OrdinaryEntranceRounding.lean) control a fixed initial interval of the original sampler.
 * **#23**. [SignedReverseTests](../../KiwiLean/R033/SignedReverseTests.lean) bounds the conditional probability of a failed finite test by the sum of the cut-height cost and the radial tightening cost. Both signs share the same conditioning event.
 * **#33**. [High placements](../../KiwiLean/S0047/EnlargedTwelveHighPlacements.lean) and [optimality under support hypotheses](../../KiwiLean/S0047/EnlargedTwelveHighOptimal.lean) remove the index-12 classification assumption. Physical support and the high-nonhook reduction still need to be discharged.
+
+## Fifth proof checkpoint
+
+The replay list now covers the entire 35-file R007 recovery and the ten corridor files. For the partition drafts this includes fixing the scope of gap definitions, making countable index types inferable, restoring the measurable section identities and resolving strict lint failures. The original source-stage notes describe the earlier draft state.
+
+* **#7**. [Countable panels](../../KiwiLean/R404/RingRoughCountable.lean) reduces the two remaining inputs for this approach to domain charts and joint probability limits for a countable test family.
+* **#12**. [Permanent upper bound](../../KiwiLean/R007/OrdinaryPermanentOuter.lean) gives a geometric tail beyond a raised wall. [Joint integer caps](../../KiwiLean/R007/OrdinaryJointIntegerCaps.lean) retains both ends. [Positive observables](../../KiwiLean/R007/PositiveRawCapObservables.lean) covers shared external randomness.
+* **#23**. [Physical path laws](../../KiwiLean/R033/PhysicalPathObservation.lean) realize the shifted low-frequency path on the original probability space conditioned on both signs. [Weak limits](../../KiwiLean/R033/SignedReverseLimit.lean) have good suffixes. [Uniqueness](../../KiwiLean/R033/ReverseLimitCut.lean) still requires invariance, the prefix representation and the corresponding weak limits at cofinal cuts.
+* **#33**. [Row chains](../../KiwiLean/S0047/EnlargedTwelveRowChain.lean) construct Littlewood–Richardson tableaux for the index-12 case. The [index-10 bound](../../KiwiLean/S0047/EnlargedTenWideWaste.lean) controls waste at the end of the packing.
 
 These are intermediate results. All four ranked statements remain open in Lean.
 

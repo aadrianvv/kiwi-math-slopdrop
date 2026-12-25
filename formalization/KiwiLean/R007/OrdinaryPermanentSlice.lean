@@ -38,9 +38,7 @@ theorem permanent_queried_slice {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsPr
   have op:0<o:=by dsimp only [o];positivity
   have ea:=physical_rate_small ar.le r1
   refine ⟨o*a,Cg+Cs/a^p,mul_pos op ap,add_nonneg g0 (div_nonneg s0 (pow_nonneg ap.le _)),?_⟩
-  intro m hm M mp lim V Ω' T F
-  have bill:=G hm mp lim
-  intro ι κ _ _ t h time tm lev q qm w wp A Q goal
+  intro m hm M mp lim V Ω' T F ι κ _ _ t h time tm lev q qm w wp A Q goal
   let proj:Ω'→Ω:=fun z=>z.1.1.1
   let X:=fun (y:ℝ)(z:Ω)=>J (interior T (log y)) z
   let X':=fun (y:ℝ)(z:Ω')=>X y (proj z)
@@ -50,7 +48,7 @@ theorem permanent_queried_slice {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsPr
   have em:MeasurableSet E:=measurable_queried_interpolation m η (a*w) X (fun _=>eval_meas J _) qq
   have lifted:Q.real (queriedInterpolationBad m η (a*w) X' (range qq))=(P.restrict A).real E:=
     global_packet_event pr E em
-  have i:=bill t h time tm lev wp
+  have i:=G hm mp lim t h time tm lev wp
   rw [show physicalBillAmplitude r (3*w)=a*w by rw [physical_bill_linear];unfold a;ring] at i
   have j:=lifted.le.trans (S time t h tm lev qq ea.1 ea.2 (mul_pos ap wp))
   have H:=actual_queried_escape_price Q hm mp η (a*w) ea.1 (mul_pos ap wp).le F X' (range qq) i j

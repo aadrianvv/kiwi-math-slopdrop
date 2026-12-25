@@ -14,7 +14,7 @@ open scoped ENNReal NNReal MeasureTheory ProbabilityTheory
 
 theorem original_gibbs_uniform_surrogate {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbabilityMeasure P]
     (J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P)(law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P):
-    ∃C:ℝ,0≤C ∧ ∀{m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(lim:(m:ℝ)≤M)
+    ∃C:ℝ,0≤C ∧ ∀{m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(_lim:(m:ℝ)≤M)
     (gain:(b:PacketIndex m)→Fin (packetCount b)→ℝ)(_g0:∀b i,0≤gain b i)(_g1:∀b i,gain b i≤1),
     let U:Measure unitInterval:=volume
     let V:=Measure.pi fun _:PacketIndex m=>U.prod U

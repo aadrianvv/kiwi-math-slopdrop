@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.BlockApprox
 open Set ProbabilityTheory MeasureTheory Filter Real Finset KiwiLean.P4a.Isonormal KiwiLean.R033
-open KiwiLean.R007.Gaussian KiwiLean.R007.BlockFourier
+open KiwiLean.R007.Gaussian KiwiLean.R007.BlockFourier KiwiLean.R007.Switch.Low
 open scoped ENNReal NNReal MeasureTheory ProbabilityTheory
 
 theorem permanent_physical_cut_census {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
@@ -29,7 +29,7 @@ theorem permanent_physical_cut_census {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω
       (fun _ hi=>hybrid_heat_cap hm mp lim b hi) (packetHeat M b) (g e z b) (wingSide e (z.2 b))
     let F:=fun z:X=>(unpackPhysical hm (v false z),unpackPhysical hm (v true z))
     MeasurePreserving F (((P.prod P).prod P).prod V) (pairLaw (expTilt M mp) m) ∧
-    ∀{r u:ℝ},packetGain<r→1/sqrt 2<r→r≤1→0<u→
+    ∀ {r u : ℝ}, packetGain < r → 1/sqrt 2 < r → r ≤ 1 → 0 < u →
     Q.real {z|∃l:ℕ,0<l ∧ l≤m ∧ 2*gridCutAllowance m r u l<
       abs (lowGap M (F z) l-whiteGap (unpackPhysical hm (g false z)) (unpackPhysical hm (g true z)) l)/sqrt l}≤
       2*(P.real A*C*(sqrt (1*packetFactor^(2*p))/u^p)*2/(1-(packetGain/r)^p)):=by

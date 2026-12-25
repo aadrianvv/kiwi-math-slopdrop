@@ -71,7 +71,6 @@ theorem permanent_ordinary_hard_upper {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω
   have Lp:0≤L:=div_nonneg (mul_nonneg (mul_nonneg Vp vp.le) Gp) (sub_nonneg.mpr q1.le)
   refine ⟨V₀+L,q,add_nonneg Vp Lp,qp,q1,?_⟩
   intro m hm M mp lim V Ω' T g Z A F time
-  have S:=slice hm mp lim
   let μ:Measure Ω':=((P.prod P).prod P).prod V
   have mpF:MeasurePreserving F μ (pairLaw (expTilt M mp) m):=
     (reversal_preserves_boltz _ _).comp (permanent_pair_exact J law hm mp lim)
@@ -102,7 +101,7 @@ theorem permanent_ordinary_hard_upper {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω
         (dyadic_height_growth (N:=N) (Nat.le_ceil _) j) bp.le) zm).trans_eq (by dsimp only [V₀,v];ring))
   have err(j:ℕ):(μ.restrict (A (j+1))).real ((F ⁻¹' event m)\A j)≤μ.real (A (j+1))*G/d^j:=by
     let h:=fun i:ℚ=>(2:ℝ)^(j+1)*exp (log r*endDepth T (g i))
-    have R:=S g h time tm (fun _=>mul_nonneg (by positivity) (exp_pos _).le) g tm
+    have R:=slice hm mp lim g h time tm (fun _=>mul_nonneg (by positivity) (exp_pos _).le) g tm
         (div_pos (by positivity:0<(2:ℝ)^j) epos)
     have G₀:E*((2:ℝ)^j/E)=(2:ℝ)^j:=mul_div_cancel₀ _ epos.ne'
     change ((((P.restrict (a (j+1))).prod P).prod P).prod V).real

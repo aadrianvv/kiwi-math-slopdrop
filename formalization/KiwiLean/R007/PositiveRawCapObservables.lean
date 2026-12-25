@@ -65,12 +65,13 @@ theorem actual_positive_observable_limit {Ω X:Type}[MeasurableSpace Ω][Measura
   let S:Set ((ℝ×ℝ)×Ω):={z|z.1.1≤f x z.2 ∧ z.1.2≤g x z.2 ∧ z.2∈A n}
   have sm:MeasurableSet S:=(measurableSet_le (by fun_prop) ((fM x).comp measurable_snd)).inter
         ((measurableSet_le (by fun_prop) ((gM x).comp measurable_snd)).inter (am.preimage measurable_snd))
-  change (∫y,P.real (Prod.mk y ⁻¹' S) ∂V)=_
+  change (∫y,P.real (Prod.mk y ⁻¹' S) ∂V)=∫w in A n,f x w*g x w ∂P
   rw [←finite_real_prod_sections V P sm]
   have sw:MeasurePreserving Prod.swap (P.prod V) (V.prod P):=Measure.measurePreserving_swap
   rw [←sw.measureReal_preimage sm.nullMeasurableSet,finite_real_prod_sections P V (sm.preimage measurable_swap),
      ←integral_indicator am]
   apply integral_congr_ae;apply ae_of_all;intro w
+  change V.real (Prod.mk w ⁻¹' (Prod.swap ⁻¹' S)) = _
   by_cases hw:w∈A n
   · rw [indicator_of_mem hw]
     have eq:Prod.mk w ⁻¹' (Prod.swap ⁻¹' S)={z:ℝ×ℝ|z.1≤f x w ∧ z.2≤g x w}:=by ext y;simp [S,hw]
