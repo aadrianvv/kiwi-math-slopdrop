@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The original Kac polynomial with pairwise independent coefficients of means at least m>0 and variances at most v is globally nonpositive with probability at most v/(n m²). The sharp rare-path comparison now separately controls any simultaneous specified measurable blocks of the actual finite paired replicas. Smooth min-kernel Gram identities include reflected endpoint weights. This is not the final iid leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ReplicaMultipleLevels",
+      "source": "3aacefb9c8828d80cdbe8d46c43fb8cd1529c4f0309437c9ae731e4809138943",
+      "object": "52c06b78b056fae9e06bfc175ce4b9a72606b5b6a3fe5649b0625bd0a7341abf",
+      "deps": {
+        "KiwiLean.R033.PhysicalMultipleLevels": "2b1812fe8e7b3b04d816595e63e98e7716ed0ed553ec0019e405f27f8cb24386",
+        "KiwiLean.R033.ReplicaSelectedRatio": "bf0f98c106038de476f2c43ea4bf792c1ab2690d5b32f2e0fb154247b4b80fb5"
+      },
+      "log": "'KiwiLean.R033.replica_multiple_levels' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReplicaMultipleLevels.lean"
+    },
+    {
+      "module": "KiwiLean.R033.EndpointSmoothCovariance",
+      "source": "ccb0660204d25c8bc778d6eaf719a33f72ab475d977ac55548a5adac2515cbf2",
+      "object": "d35d75686102b483c2cc5b18342ee08d8269af7c5a781b10f8b1331c5f4417cc",
+      "deps": {
+        "KiwiLean.R033.EndpointStieltjes": "a6a17061ac74c9d006a6cb3652a3853e1185c1c9a91772a753097322954d0998"
+      },
+      "log": "'KiwiLean.R033.endpoint_function_min' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.endpoint_function_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/EndpointSmoothCovariance.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WrongSignDrift",
+      "source": "5670f1961e1cfb8eddf7b0c1e4b74527e7a978aa62700eaae00cb34b9bce7419",
+      "object": "3269a18e050f0c3aafba493d5aec062320cb916064b96459ca5b3019cd36afb8",
+      "deps": {
+        "KiwiLean.R033.GoodSiteCount": "471292b72a670c12b35438e6201b926aef9f8a9a8f7130c36974495b68cb9e6c",
+        "KiwiLean.R033.DegreeDrop": "6242d268f114069b4775a24664e946f318f2d549dd7086999877bccae87a1f9c"
+      },
+      "log": "'KiwiLean.R033.wrong_sign_drift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WrongSignDrift.lean"
+    }
+  ]
+}
