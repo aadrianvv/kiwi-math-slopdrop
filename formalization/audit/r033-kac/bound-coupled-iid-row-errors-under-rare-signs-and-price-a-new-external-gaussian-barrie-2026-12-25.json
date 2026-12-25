@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For the original coupled all-degree iid realization the normalized first moment of every signed error row obeys the actual dyadic rate under the two surviving Gaussian signs. Separately, moving a compact external test level by epsilon has relative cost O(epsilon) under arbitrary jointly positive Gaussian survival constraints, provided its strictly lower ordinary barrier has positive mass. These are native partial results, not the full Kac persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PricedPhysicalRows",
+      "source": "77d14e540e17389d960efd21afc7213c56c32d92108901d09b50a3901469787b",
+      "object": "9414c13f4d7407dee884581b2ce41ffb68171cdeb52c144e96b751401db848eb",
+      "deps": {
+        "KiwiLean.R033.ObservedMarkedMoment": "a6bd0e877f6f8aaecd5e6b156c170287b09c25c4838d1d72b0e860ce6baa262a",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+        "KiwiLean.R033.PhysicalMarkDefs": "bd88233e55774ddad63041a32d83dd36b8a4ec0589435cffe9cb7d54881862d9"
+      },
+      "log": "'KiwiLean.R033.priced_physical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PricedPhysicalRows.lean"
+    },
+    {
+      "module": "KiwiLean.R033.OriginalPosteriorRate",
+      "source": "6b7bc104b8f6e0e0b3898377f0ae9318195bf3ba94f4a6c67b47688ff1ae59a5",
+      "object": "f40223e1b032c1d42a2d9373565e068830ac33d86115f6fe61923dc6e74b0ded",
+      "deps": {
+        "KiwiLean.R033.PricedPhysicalRows": "9414c13f4d7407dee884581b2ce41ffb68171cdeb52c144e96b751401db848eb",
+        "KiwiLean.R033.OrdinaryPhysicalKac": "e7535212f7457f9e093cf54817e9dede8ff4ddf347b9397db9d1cbf98fec8002"
+      },
+      "log": "'KiwiLean.R033.original_posterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OriginalPosteriorRate.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalBudgetDefinition",
+      "source": "4d6e78bf67518f07de53aa2aa06ef4c1160a0faba98d2475ff1a9c8d6865703b",
+      "object": "2680253bf96e761e4fc86a9906d09fee4926f9958dc89d611a385815030c3c87",
+      "deps": {
+        "KiwiLean.R033.PhysicalMarkDefs": "bd88233e55774ddad63041a32d83dd36b8a4ec0589435cffe9cb7d54881862d9",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.normalizedRightBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalBudgetDefinition.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ConfigurationRatio",
+      "source": "f47f61777b90f54ab2e62696a4aad6c7c55adaffef868b6191bf974bc2323853",
+      "object": "87ca58506de413f391a3fbedd4e9859ffbca977ca7600ac67d02b16c79cdbb59",
+      "deps": {},
+      "log": "'KiwiLean.R033.configuration_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ConfigurationRatio.lean"
+    },
+    {
+      "module": "KiwiLean.R033.GlobalBarrierScalar",
+      "source": "339c9644b32fb58b5c6c9588301ac37d8fdf0e3cf23e1516e14d21f72c10c2a7",
+      "object": "093cacf603b8281d323317f8af84631cba1b9abdb175e6d7aef6d9288ac6ada1",
+      "deps": {},
+      "log": "'KiwiLean.R033.lower_reference_by_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/GlobalBarrierScalar.lean"
+    },
+    {
+      "module": "KiwiLean.R033.GaussianExternalBand",
+      "source": "ecf79befc9bb1d9eaa1288601dd7c07cf93b2fcf9a1030f464a16ee34b70bcd3",
+      "object": "515dcce2ad310ee21f39e591366c878950795093bc14a0bda5bcddb777701f8a",
+      "deps": {
+        "KiwiLean.R007.GaussianBlockPrice": "36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802"
+      },
+      "log": "'KiwiLean.R033.external_gaussian_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/GaussianExternalBand.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ConditionalStreamLaw",
+      "source": "8775344c76faacd992d7eccfea59d6e6263d6a4a58450075f1b187c7ea01e870",
+      "object": "0442c9c9832de0b72ac4652bb6138807ac23539e55de4277640ef95b74fdd2fa",
+      "deps": {},
+      "log": "'KiwiLean.R033.seqPrefix_iid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.conditional_prefix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ConditionalStreamLaw.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalTesting",
+      "source": "4b6611474345b7c7662f36e48ad7d0f289f59a3966965aa600b2386367be820b",
+      "object": "70b8502569bb524aaa78a37c7ada3eeacce4765c17521ffb48badadad2aaeb21",
+      "deps": {
+        "KiwiLean.R033.ObservedPairData": "0466edce0437bceb1664d7c73275cc1fd242159e90abf633b52b5b409a556065",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d"
+      },
+      "log": "'KiwiLean.R033.PhysicalTestFamily.survival' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalTesting.lean"
+    }
+  ]
+}
