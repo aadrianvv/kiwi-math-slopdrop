@@ -1,0 +1,71 @@
+{
+  "authority": "https://github.com/TauCetiProject/TauCeti",
+  "license": "Apache-2.0",
+  "pin": "cd41bffcb343151b3e58c89392e206b11fe78c1c",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Supplement to TAUCETI-PORT.json: twelve additional imports of the actual Littlewood–Richardson and skew Schur branching closure. Source is unchanged except for one Lean induction case name.",
+  "files": {
+    "TauCeti/Combinatorics/Young/RowInsertion.lean": {
+      "upstream": "53a7f6950ef8bd8a2299a4d54d654695e260da7dda215e6b431857b793252444",
+      "ported": "53a7f6950ef8bd8a2299a4d54d654695e260da7dda215e6b431857b793252444",
+      "upstream_blob": "7e33825703baa15da30a59568bfeb88fab0007e3"
+    },
+    "TauCeti/Data/List/GetD.lean": {
+      "upstream": "748de4fd918347084a607c7b7d1dba7cd247fc273c62043b316e85bbb47635f3",
+      "ported": "748de4fd918347084a607c7b7d1dba7cd247fc273c62043b316e85bbb47635f3",
+      "upstream_blob": "96be6c792849b93b1709576a4b81176eabaaf213"
+    },
+    "TauCeti/Combinatorics/Young/Schensted/Basic.lean": {
+      "upstream": "b9921259d9ad30318549dfc3907a313cc713b2f56d30c6427ba77f37c1000455",
+      "ported": "b9921259d9ad30318549dfc3907a313cc713b2f56d30c6427ba77f37c1000455",
+      "upstream_blob": "c5dc04b038ad566c3a469de28b3322e3f3dd5d7b"
+    },
+    "TauCeti/Combinatorics/Young/RobinsonSchensted.lean": {
+      "upstream": "590d52dc662282e408d3484ebb07d657c296f17cb027aeb8d3f1783f4d31d385",
+      "ported": "590d52dc662282e408d3484ebb07d657c296f17cb027aeb8d3f1783f4d31d385",
+      "upstream_blob": "6b248143d1a0a22c86c76dc905b5956a8fbc111b"
+    },
+    "TauCeti/Data/List/Range.lean": {
+      "upstream": "df8113c8e8742588885b0edbd53e9bfef2c98c852044886c92e937b503ed9ceb",
+      "ported": "df8113c8e8742588885b0edbd53e9bfef2c98c852044886c92e937b503ed9ceb",
+      "upstream_blob": "f75bb2caf87dee05325f238a6b5298c620cfd325"
+    },
+    "TauCeti/Combinatorics/Young/SkewTableau.lean": {
+      "upstream": "2310f70b3dd1a88a718ed4ad4ad155ee51af4d51ce0d531be670d1add25338fe",
+      "ported": "2310f70b3dd1a88a718ed4ad4ad155ee51af4d51ce0d531be670d1add25338fe",
+      "upstream_blob": "04cf1edccbaf38bf17123a1b232102dc07f4d0f3"
+    },
+    "TauCeti/Combinatorics/Young/LittlewoodRichardson/Basic.lean": {
+      "upstream": "c8ded6aeccd23293be44812ffcbbf90a4754f673d9d2f8435e17fb94abd1e3fe",
+      "ported": "c8ded6aeccd23293be44812ffcbbf90a4754f673d9d2f8435e17fb94abd1e3fe",
+      "upstream_blob": "7e1fb38b4d46165c972e31ddb5b947ea7910dd4f"
+    },
+    "TauCeti/Combinatorics/Young/Yamanouchi.lean": {
+      "upstream": "2aa10855a426737646e777830e9f00b168a98f0252f78035738790745dea47ba",
+      "ported": "2aa10855a426737646e777830e9f00b168a98f0252f78035738790745dea47ba",
+      "upstream_blob": "3d3a5d8d5bcdabc89e38a6f290cf75b358a9bdf4"
+    },
+    "TauCeti/Combinatorics/Young/LittlewoodRichardson/Yamanouchi.lean": {
+      "upstream": "156bb55d595b1f5b53f2628d844ebdf92476793ca5d47e5acc55215938e07ccd",
+      "ported": "156bb55d595b1f5b53f2628d844ebdf92476793ca5d47e5acc55215938e07ccd",
+      "upstream_blob": "377a6510056270d7eb6de771a50e472682471ce8"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/LittlewoodRichardson.lean": {
+      "upstream": "f876fe7e04fb5d1cb027db8b0942581b4a593e1067281e780dc4c544872450d3",
+      "ported": "f876fe7e04fb5d1cb027db8b0942581b4a593e1067281e780dc4c544872450d3",
+      "upstream_blob": "a9ad8264f54ce795e854634bfbb1310eba33f24b"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Skew.lean": {
+      "upstream": "8bd4f76afa0d10ec6e1ae902caf43813cbbf031bc1d12e408b4b668c0df8651c",
+      "ported": "8bd4f76afa0d10ec6e1ae902caf43813cbbf031bc1d12e408b4b668c0df8651c",
+      "upstream_blob": "35a00f543feb314f40bf583e29aa2091e6e49e87"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/LatticeWord.lean": {
+      "upstream": "b03c20a95fd9e458fa59cd86e3b3824cb612460ffd583822165611c7e479afe3",
+      "ported": "af63fe288c038850ba8bdc1fba3732d8d474d8d65a0bea2a0deccc871029e24d",
+      "upstream_blob": "4cdbad6be94ace153e2199f91211ef02ca0d4fda",
+      "patch": "tauceti-patches/standard-tableau-lattice-word-lean435.patch"
+    }
+  }
+}
