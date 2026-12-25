@@ -1,7 +1,7 @@
 > **ID:** `Wave 59.2` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2024
 > **Target / Source:** [MathOverflow 468413](https://mathoverflow.net/q/468413)
-> **Verification Status:** ✅ Fully verified in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ `wave59_2_ranked_closure` proves the complete ranked statement in Lean 4: exact coefficient evaluation, uniqueness, integrality at every index, and log-concavity without internal zeros for all positive `t,d`. [Full scope and strict three-module replay](../../../formalization/WAVE59-2-NESTED-BINOMIAL-SCOPE.md), with 24 allowed-axiom reports.
 > **Scope & Prior-Work Credit:** Credits MO 468413 thread for cover counts; prior Lean proof in open-math-agents refutes shifted claims, not the main unshifted log-concavity proved here.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; see checked scope above.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-59-2.md)

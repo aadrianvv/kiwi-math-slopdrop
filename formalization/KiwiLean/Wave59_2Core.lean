@@ -515,6 +515,8 @@ theorem chooseEval_injective : Function.Injective chooseEval := by
     rw [hs] at he
     exact add_left_cancel he
 
+#print axioms chooseEval_injective
+
 /-- The diagonal product convolution before subtracting the already present
 edges. Extending by zero below the index makes the lower boundary explicit. -/
 def addEdge (t : ℕ) (f : ℕ → ℚ) (k : ℕ) : ℚ :=

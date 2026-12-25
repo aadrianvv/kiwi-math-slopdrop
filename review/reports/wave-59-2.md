@@ -1,13 +1,13 @@
 ---
 id: Wave 59.2
-rank: 49
+rank: 1855
 path: results/enumerative-combinatorics/wave-59-2-nested-binomial-log-concavity/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
 correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — same theorem in a later record, He, Zenodo 10.5281/zenodo.25040500 (created 10 Dec 2026, after this collection's public release); MO 468413 (2024) poses it; standard Toeplitz/Cauchy–Binet convolution tools
-replay: NONE-NEEDED
+replay: formalization/replays/check-wave59-2-nested-binomial.sh — strict three-module cold replay, 24 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -88,3 +88,16 @@ Z. He, Zenodo 10.5281/zenodo.25040500 (record created 10 December 2026, 23:09 UT
 collection's public release at 07:26 UTC) states the same theorem, including the normalized and strict interior
 inequalities, with the same marked-edge recurrence and moving-weight comparison. The verdict is
 unchanged; the prior-work class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+The current `integration/ranking.tsv` assigns rank 1855. Re-auditing the actual statements found a
+scope gap in the older formalization: `nestedCoeff` was rational-valued and integrality was not proved.
+Added `nestedCoeff_integral`, which isolates the last term in the triangular evaluation identity and
+uses strong induction to produce an integer witness for every coefficient. Added `nestedCoeff_unique`
+and packaged evaluation, uniqueness, integrality, nonnegativity, interval support, and all adjacent
+log-concavity inequalities as `wave59_2_ranked_closure`.
+
+The former warm replay was replaced by `formalization/replays/check-wave59-2-nested-binomial.sh`.
+It rebuilt all three local modules from empty local oleans with warnings as errors and
+`--error=hasSorry`; all 24 reports use only `propext`, `Classical.choice`, and `Quot.sound`.
