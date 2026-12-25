@@ -219,3 +219,32 @@ Floating point, illustration only, not part of the proof.
 ## Literature search (25 December 2026)
 
 arXiv API (seven queries: entire data, entire harmonic and quadrics, Render, Fischer decompositions, Khavinson–Shapiro, paraboloid, cylindrical extension) and three general web searches, one of them restricted to hexagonmath.org, zenodo.org and preprints.org. Read in part: arXiv:2404.16735, 1602.02837, 2209.03134; 1602.01823 by keyword only, where no statement on the order of the solution was found. No result beyond \(\rho<1-\beta/2\) was found apart from ellipsoids. zbMATH, Crossref, OpenAlex and MathSciNet were not consulted for this question. An empty result is weak evidence.
+
+## Remarks added after the review
+
+An independent AI referee rederived every displayed estimate by hand and found **the theorem correct with a
+one-line repair** ([report](../quadric-order-review/REPORT.md)). It stays conditional on the aldazrender text of
+this branch and on Theorems 2 and 3 of arXiv:2404.16735. Not human peer review. The edits below have not been
+carried out in the text above.
+
+1. **The defect and its repair.** The initial-value step of Lemma 2 compares the weight (4T/r₀)^{2k} with
+   (8T)^{2k}, which silently needs r₀ > 1/2; in general r₀² = min A_i can be any positive number. Repair: dilate
+   first so that r₀ = 1 (dilation preserves harmonicity and order; nothing else changes). Add this to §0. The same
+   repair applies to Proposition 3′.
+2. **Verdicts.** Lemma 2 / Proposition 3: correct with the repair. Lemma 5: correct (when θ decreases, Λ must be
+   raised first; the argument allows this but it deserves a sentence). Lemma 8 and the conclusion: correct (both
+   regions check out, the constants do not depend on ε_{m+1}, the successive choice is not circular). Lemmas 1, 4,
+   7 and Proposition 6: correct.
+3. **Question and scope.** The claim covers every quadric in the source's Definition 1. One solution h satisfies
+   the bound for every ρ′ > ρ, so its order is at most ρ; nothing stronger is asserted. T^{2n} is attained in the
+   round case, so it is the right power.
+4. **Dependence.** Only parts of aldazrender that both of its AI referees confirmed are used; its growth bounds are
+   not used.
+5. **Priority caveat.** For the planar strip, and so the planar parabola, order preservation appears to follow
+   from a classical theorem on F(w+1) − F(w) = g attributed to Whittaker (seen only in a secondary abstract). Cite
+   and check it, and do not advertise those two cases as new.
+6. **Tests by the referee.** Exact checks of the intertwining (p = 2) and the moment lemma (p ≤ 3) pass. On the
+   strip with data of order 3/2 the trace error is about 10⁻³⁴ or better and the solution grows about like the
+   data up to t = 16 (t = 24 did not converge): illustration only.
+7. **Literature.** Nothing later answering the question was found (arXiv, OpenAlex, Crossref, zbMATH, Zenodo, the
+   web): weak evidence. Not read: Armitage 2004, Whittaker's original, the Gardiner–Render papers.
