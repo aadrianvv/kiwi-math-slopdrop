@@ -31,7 +31,7 @@ theorem raw_marked_cap_estimate {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [I
   let w:α⊕β→Gaussian.Driving:=Sum.elim (fun i=>whiteShift 0 (u i)) (fun j=>whiteShift (T-R) (v j))
   have rt:R≤T:=by dsimp [T];linarith [Nat.cast_nonneg (α:=ℝ) n]
   have support:∀j,sheetSupported (Ioc 0 T) (w j):=white_shifted_two_ends_supported rt u v su sv
-  have E:sheetRead J w ⁻¹' joinMark A B=rawEndpointMark J T R u v A B:=rfl
+  have E:(fun (z:Ω) i=>J (w i) z) ⁻¹' joinMark A B=rawEndpointMark J T R u v A B:=rfl
   have G:=bound d0 s0 e0 e1 n hh w support (joinMark A B) (joinMark_meas ma mb)
   dsimp only at G
   rw [E] at G
