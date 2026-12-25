@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native on the true finite Gaussian windows: simultaneously relaxing any finite configuration of physical errors costs at most a product C(1+D)^(13/8) relative to the same four rare baseline events. This genuinely subquadratic power follows from the actual stationary sech rate bracket, not an assumption of exponent 3/16. Original/reversed finite-polynomial endpoint identities are exact for both signs; the full rare survival-equivalent is not yet asserted.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.SignedOrderingProfiles",
+      "source": "1205682d6eb3a3f869a50fd9762efa07f0e64aa41c8e790ef7329ec8a5bc6404",
+      "object": "93d64fee09e4f4428d7fa2ae537e72dfbb7ad08bed92c6520f62838afc415b36",
+      "deps": {
+        "KiwiLean.R033.MeshPrimitive": "f3c527b6f4a79b2fc91ddd4280ab45eddb70403c25e35979186bb81cd6b1dafe",
+        "KiwiLean.R033.PhysicalOrderDefs": "56009acd9c81d06c968decefbd6420b0dac79df23f116bdb827cd42e70559d16",
+        "KiwiLean.R033.TwoPulseScalarBound": "87817a4dd5ae9b3386e8beb3c86407bdd41d1e662a634c84643a18ea8d83e0ea"
+      },
+      "log": "'KiwiLean.R033.physical_two_order_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignedOrderingProfiles.lean"
+    },
+    {
+      "module": "KiwiLean.R033.FourPriceRateCap",
+      "source": "8d8a9bb216c9509ec550bff2bcd804a8171c7fb202bb384c7482db02c24c69bd",
+      "object": "031c06cfc53bf7d914a3ff22e384520dfef4683c82060e1b6497d1ed797c1477",
+      "deps": {
+        "KiwiLean.R033.SharpFourConfig": "27d7a324f11f00e2ca2dddb097a99a14a8cc15fc65393f6472a7089bf3209790"
+      },
+      "log": "'KiwiLean.R033.four_price_of_rate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/FourPriceRateCap.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SubquadraticFourConfig",
+      "source": "388534ea591d586636b0b0d03d1ed0b91c2acb44ace47dba56db6fe21b8ce145",
+      "object": "d7239cb04582d8d8e10e281507dae254d64c52c8416f26a05b077fd93b5825c2",
+      "deps": {
+        "KiwiLean.R033.FourPriceRateCap": "031c06cfc53bf7d914a3ff22e384520dfef4683c82060e1b6497d1ed797c1477",
+        "KiwiLean.R033.SechBrownianQuarter": "e71c60da91ecd25b88b95a692d337e94355c7e0bf0bcb667ef732394c6d57b82"
+      },
+      "log": "'KiwiLean.R033.subquadratic_four_config' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SubquadraticFourConfig.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightExactPolynomial",
+      "source": "456c82e9d8c2c2baecf2868101defac068e29f9ee72863cf239f6c756d5d8779",
+      "object": "acd2c1468ce3058fa9be213907b43babfbdc4cae7337bebdfcde13aa4d8d2930",
+      "deps": {
+        "KiwiLean.R033.PhysicalRightFrequency": "494d8b24aca245c87536dac469208fd981b00f773fa348a4fdbfe53fa72f179f",
+        "KiwiLean.R033.ThreePieceRead": "cf115f2a05aa521da949d9f36874001f3748b6e3b73b8015593dba310d2c1788"
+      },
+      "log": "'KiwiLean.R033.right_finite_actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.right_three_piece' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightExactPolynomial.lean"
+    }
+  ]
+}
