@@ -57,6 +57,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#12**. [Ordinary Gibbs equivalents](../../KiwiLean/R007/OrdinaryGibbsEquivalent.lean) give one positive constant per limiting heat ratio in (0, 1] for every permitted sequence of thresholds. [Removing the wall](../../KiwiLean/R007/OrdinaryWallLimit.lean) controls the approximation uniformly. The [positivity argument](../../KiwiLean/R007/OrdinaryWallPositive.lean) uses the lower bound for the unshifted event.
 * **#33**. [Wide tableaux](../../KiwiLean/S0047/EnlargedTenWideActual.lean) and [flexible reserves](../../KiwiLean/S0047/EnlargedTenFlexibleReserve.lean) cover further index-ten cases.
 
+## Seventh proof checkpoint
+
+* **#12**. [GraphicalLeadingConstants](../../KiwiLean/R007/GraphicalLeadingConstants.lean) proves the **two single-partition equivalents** in [the companion](../../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md). The theorem `graphical_and_conjugate_equivalents` takes no hypotheses. Graphicality along even sizes and conjugate dominance along all sizes both have leading term C n^(−θ/2) with the same C > 0. The independent two-partition equivalent and its ratio to graphicality squared remain open.
+* **#7**. [Plate coupling](../../KiwiLean/R404/RingRoughPlateCoupling.lean) uses an exact average over finitely many centre colours.
+* **#33**. [High maps](../../KiwiLean/S0047/EnlargedTwelveHighMaps.lean) supplies the surjections for the index-twelve high cases. [Signed transfer](../../KiwiLean/S0047/EnlargedMarkedRegularTransfer.lean) uses the regular cyclic level and a band constituent.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a
