@@ -3,7 +3,8 @@
 > **Target / Source:** [arXiv:1710.05103](https://arxiv.org/abs/1710.05103)
 > **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
 > **Scope & Prior-Work Credit:** Elizalde–Troyka (arXiv 2017; JCTA 2019) cover almost all descent sets; retained scope is the sharp uniform cycle-fraction error. Clarified that the exterior-square standard character is +1 for every cycle length d > 2 here.
-> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed and only partially Lean-verified.
+> **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed; the complete ranked statement is Lean-verified.
+> **Lean 4:** [`wave50_8_ranked_closure`](../../../formalization/KiwiLean/Wave50_8Closure.lean) packages the actual permutation/cycle `Nat.card` counts, uniform limit, sharp eventual lower and `1/n + O(1/n²)` upper bounds, and exact value `1/(n−1)` at every sufficiently large odd `n`. The [strict 31-module cold replay](../../../formalization/replays/check-wave50-8-cold.sh) passed with 88 allowed-axiom reports; see the [exact scope](../../../formalization/WAVE50-8-SCOPE.md).
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-50-8.md)
 
 ---

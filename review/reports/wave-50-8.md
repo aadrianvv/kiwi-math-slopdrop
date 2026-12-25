@@ -1,13 +1,14 @@
 ---
 id: Wave 50.8
-rank: 3
+rank: 1166
 path: results/enumerative-combinatorics/wave-50-8-elizalde-troyka-uniform-cycle-descents/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Elizalde–Troyka JCTA 165 (2019) prove special cases; no later full proof found
-replay: ADDED-PASS
+replay: formalization/replays/check-wave50-8-cold.sh — strict 31-module cold replay, 88 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
 math_repairs: 0
@@ -97,3 +98,9 @@ No open gaps. Shared-file requests:
 - `catalog.tsv` row Wave 50.8: `status` → `⚙️`, `has_checks` → `⚙️` (sanity only);
   `credit_and_scope_notes` → `Elizalde–Troyka (arXiv 2017; JCTA 2019) prove the identity and special cases; retained scope is the full conjecture with sharp uniform error. Uses Fomin–Lulov (rim-hook bound) and Rasala's Result 3 (minimal degrees, n ≥ 15). Clarified that the exterior-square standard character is +1 for every cycle length d > 2 here.`
 - `RANKING.md` row for Wave 50.8: status column ⬜ → ⚙️.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave50_8_ranked_closure`, packaging the uniform limit and the sharp eventual lower/upper error bounds together with the exact value at every sufficiently large odd `n`. The audited `beta`, `betaCycle`, `nontrivialCuts`, and `maximumError` definitions use actual permutation `Nat.card` counts and exact descent sets, so the closure is not merely a character-estimate corollary.
+
+The strict 31-module cold replay exited zero with 88 reports using only `propext`, `Classical.choice`, and `Quot.sound`. The separate published-input character companion is not a premise. See `formalization/WAVE50-8-SCOPE.md`.
