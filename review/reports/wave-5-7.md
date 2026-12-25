@@ -1,13 +1,14 @@
 ---
 id: Wave 5.7
-rank: 34
+rank: 1749
 path: partials/wave-5-7-steiner-sparsifiers-bounded-treewidth/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — PPSvL give a polynomial (exponent 142) planar Steiner sparsifier; bounded-treewidth quadratic bound not found
-replay: PASS
+replay: formalization/replays/check-wave5-7-cold.sh — strict 31-module cold replay, 43 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -72,3 +73,9 @@ Queries: workshop page; web "Steiner sparsifier planar graph terminals outer fac
 ## 8. Open gaps and coordinator requests
 
 None.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave5_7_ranked_closure`, packaging the general exact bounded-width upper bound, the outer-cycle specialization, and the explicit planar width-three wheel lower bound together with its bags, drawing, outer rim, and adjacency certificates. This avoids treating the general upper bound alone as the full ranked result.
+
+The strict 31-module cold replay exited zero with 43 reports using only `propext`, `Classical.choice`, and `Quot.sound`. External brute-force checks remain sanity-only; arbitrary plane graphs of unbounded treewidth remain outside scope. See `formalization/WAVE5-7-SCOPE.md`.

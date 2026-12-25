@@ -56,7 +56,19 @@ What this writeup adds: an explicit subgraph sparsifier with at most $`2k\binom{
 
 ## Reproducibility
 
-[Lean 4](../../formalization/KiwiLean/Wave5_7.lean) checks the general upper bound and its boundary-cycle specialization and proves the matching quadratic lower bound for the explicit subdivided wheel. In the lower bound Lean checks the width-three decomposition, a crossing-free straight-line drawing whose rim is the entire outer triangle boundary, opposite-pair forcing, and the final edge count. [Replay script](../../formalization/replays/check-wave5-7-steiner-width.sh). The separate distance-only illustration and the unbounded-treewidth question are not covered by this badge.
+[`wave5_7_ranked_closure`](../../formalization/KiwiLean/Wave5_7Closure.lean)
+proves the complete ranked bounded-treewidth statement: the general exact upper
+bound, its outer-cycle specialization, and the matching quadratic lower bound for
+the explicit subdivided wheel. The closure includes the width-three decomposition,
+a crossing-free straight-line drawing whose rim is the entire outer triangle
+boundary, opposite-pair forcing, and the final edge count.
+
+From `formalization/`, run `./replays/check-wave5-7-cold.sh`. The strict
+31-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and 43 axiom reports using only `propext`, `Classical.choice`,
+and `Quot.sound`. The separate distance-only illustration and the
+unbounded-treewidth question are not covered by this closure. See
+[the verification record](../../formalization/WAVE5-7-SCOPE.md).
 
 
 No computation is theorem-critical. `python3 checks/check_steiner_width.py` (standard library, under 1 s) builds the sparsifier of the proof on 70 random small tree decompositions and compares exact Steiner optima for all 1,100 terminal subsets (SANITY-ONLY). Commands and expected output: [`checks/REPLAY.md`](checks/REPLAY.md). In verification the width-3 family was also checked independently for $`k=8,16,24,32`$ (unique shortest path between opposite boundary vertices of length $`k/4`$, exactly $`k^2/8`$ forced edges, treewidth heuristic bound 3) and the 21-cycle example (no boundary-to-boundary shortest path uses the centre; the 3-terminal optimum is 12); see the report.
