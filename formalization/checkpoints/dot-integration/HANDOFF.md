@@ -120,6 +120,12 @@ the angular tests to axial path observations. For #33,
 [LastProfiles](../../KiwiLean/S0047/EnlargedTenLastProfiles.lean)
 extends the index-10 proof through radius 15.
 
+## Dyadic convergence and large split squares
+
+* **#33**. [The large-size theorem](../../KiwiLean/S0047/EnlargedAllOptimal.lean) gives an optimal split source in every degree at least 65. [Degree 15](../../KiwiLean/S0047/FiniteAtlas15.lean) is also checked. The remaining finite degrees and the separate staircase statement still matter for the ranking.
+* **#23**. [Dyadic convergence](../../KiwiLean/R033/DyadicSymmetricConvergence.lean) identifies the joint conditional limit of both reversed sign histories. The next step is to remove the restriction on the endpoints.
+* **#7**. [Mesh transfer](../../KiwiLean/R404/RingRoughMeshTransfer.lean) reduces the approximation argument to integer path probabilities. The convergence of those probabilities remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
