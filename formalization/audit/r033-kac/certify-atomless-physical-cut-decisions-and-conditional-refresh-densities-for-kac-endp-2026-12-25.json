@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "An actual resampled Brownian frequency prefix has no grazing atom against any bounded-below compact threshold. Finite accepted-refresh invariance identifies the retained conditional-prefix density; true four-channel events and smooth finite Gaussian batches are identified exactly. This does not yet prove the infinite-volume marked law, its uniqueness, or the leading Kac equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PhysicalSmoothCoordinates",
+      "source": "0998bb1110b7e47ac9c4beab6f545a2bcda8e34a551c0980ac25c1517aa9a470",
+      "object": "9a135fb600dbfbdb6b25d34797328bbaeba6be99a9d3cd37f0492262b55312f5",
+      "deps": {
+        "KiwiLean.R033.PhysicalSmoothWindow": "06cc1ed593dd55611f8a6a1622fbc350f71ca4663d58cd70952433888e7ed876",
+        "KiwiLean.R033.FourBoxMass": "a2f306278181256e4b22807eb1cf8975455d21c85008c44371c3bc6f3e1f566a",
+        "KiwiLean.R033.PhysicalNoiseCoordinates": "c98bd57aea8bc38ef977dca8d8eed41b0017bfc623a9297dadc9f85904952390",
+        "KiwiLean.R033.ObservableFourReference": "d401fa53d0f3bc3f75d0f207636a7e651195fa7ab49ef638eae503ba98e222c0"
+      },
+      "log": "'KiwiLean.R033.physical_batch_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.batchWall_meas' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalSmoothCoordinates.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ObservedFourSplit",
+      "source": "33492edeb66aa4c0f7aa40a6524585949b3b4fcd687f20f7626dd7854c5230d9",
+      "object": "1d0b820e830a4e286a63f954e005c87d926f06bc202c062716529123455b712a",
+      "deps": {
+        "KiwiLean.R033.PhysicalShellLaw": "9dcafa5491b42adf7e106d247ebd884c04b3213dfa501d3df0a2e69c4f97f119",
+        "KiwiLean.R033.PhysicalEventRegular": "b9e6942ca77962352102d414c5150fb2ad3aba7c3b4f0abe5cf84627035add89",
+        "KiwiLean.R033.ThreeReplicaPosterior": "67c5d0fe015ae11b0a3a4c640b8a0c94ed604509e93ca1b196a139b9169f06e0"
+      },
+      "log": "'KiwiLean.R033.physical_wall_ends' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ObservedFourSplit.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WeightedPrefixLaw",
+      "source": "1d41a4f56c4eb90c84cb93b7d95f6d3a8187f605e55bfd45173b9ead7fa67760",
+      "object": "facf3b46a87866c6ea90344ca22af8b2b2b0cc8b62005513157b1da1b8ec58e1",
+      "deps": {
+        "KiwiLean.R033.PrefixResampling": "12cb38f1fb5727f96bd24c6b21dd8e3ba9907f5ddc1ba9a62f60183592b187bb"
+      },
+      "log": "'KiwiLean.R033.weighted_prefix_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.represented_prefix_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WeightedPrefixLaw.lean"
+    },
+    {
+      "module": "KiwiLean.R033.CurveWallContact",
+      "source": "27b5b0d2b07fc3de6d649d35b3506d389a2310f038a96720b27ec729b52d2c9f",
+      "object": "013f8a51dacfe62fbf6267bed05d2bc3d8e595a706e05d90d6368ab05a9401ae",
+      "deps": {
+        "KiwiLean.R033.FreshContact": "a62bc6754e84a3351286a80db61809a46eefbffa209098b7cd60eaf37291f5eb",
+        "KiwiLean.R007.PinConcavity": "80675cdd39f11ea8f73e2618636d9db0a447b37cbccf824476fda223154b6940"
+      },
+      "log": "'KiwiLean.R033.gaussian_curve_shave' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.gaussian_curve_null' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/CurveWallContact.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalFreshContact",
+      "source": "b49889e092e6b2bb6e9d042395ef902af9528cc64fa433ca5d19c94dd66e1cf4",
+      "object": "f9e2e0979e34a0023f20bdbeab7de183547510d7f25030889016e1a0f04cf297",
+      "deps": {
+        "KiwiLean.R033.CurveWallContact": "013f8a51dacfe62fbf6267bed05d2bc3d8e595a706e05d90d6368ab05a9401ae",
+        "KiwiLean.R033.ReverseOutsideFloor": "15ebc54cc36263ffda670e8c53b8cb9daa8d14a35d01d12915420f8d7a4f149d"
+      },
+      "log": "'KiwiLean.R033.fresh_physical_clock_null' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalFreshContact.lean"
+    }
+  ]
+}
