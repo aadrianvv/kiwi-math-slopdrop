@@ -918,3 +918,7 @@ The [nineteen-module R229 development](R229-SCOPE.md) proves the complete ranked
 ## P2a: Speyer’s quadratic coefficient (✅ full ranked closure)
 
 [`speyer_p2a_quadratic`](P2A-SCOPE.md) proves both ranked obligations for the actual normalized Fink–Speyer basis-cone `actualG`: the degree-two coefficient is nonnegative for every finite matroid, and it is monotone for every connected minor of a connected matroid when the minor has at least two elements. Chart independence, the actual diagonal formula, mixed positivity, series/parallel and component reductions, and the connected-minor chain are all local proofs; no external positivity or structural interface remains as a premise. Run `./replays/check-speyer-p2a-cold.sh` for the strict 191-module cold replay and 285 allowed-axiom reports.
+
+## Audit C3: sharp closed-neighborhood maxima (✅ full ranked closure)
+
+[`sharp_ratio_kernel`](AUDIT-C3-SCOPE.md) proves the exact universal bound `81215/144144` for the actual expected number of distinct strict closed-neighborhood maximizers in every finite connected simple graph of order at least two, together with equality exactly for a cycle of length at least five with three pendant leaves per core vertex. The former `Certificate` premise is discharged by `checkedCertificate`: all 93 medium batches and the complete low-certificate tree are kernel-checked, with no Python or native-computation input. Run `./replays/check-audit-c3-cold.sh` for the strict 127-module cold replay and 79 allowed-axiom reports.

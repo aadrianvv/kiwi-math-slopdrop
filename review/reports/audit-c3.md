@@ -94,3 +94,9 @@ line (`python3 verify.py`) was corrected; a broken link in `checks/REPLAY.txt` f
 
 None. Lean statement matches the claim. The header still points to the Wave 48.2 history
 (superseded per EXCLUSIONS.md) — harmless. Rank 59 reasonable.
+
+## Addendum (25 December 2026): unconditional strict cold closure
+
+A fresh semantics audit confirmed that `expectedDistinct` integrates the actual number of strict closed-neighborhood maximizers under independent uniform continuous labels, and that the equality witness is an actual graph isomorphism to `threeLeafCycle n` for `n ≥ 5`. The final `sharp_ratio_kernel` has no `Certificate` premise: `checkedCertificate` supplies both finite certificates locally.
+
+The strict source-hashed 127-module cold replay rebuilt all 93 medium-certificate batches and the complete low-certificate tree from an empty local olean directory with warnings as errors and `--error=hasSorry`. All 79 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`; the whole-closure scan found no `sorry`, `admit`, `native_decide`, or custom axioms. See `formalization/AUDIT-C3-SCOPE.md` and `formalization/replays/check-audit-c3-cold.sh`.
