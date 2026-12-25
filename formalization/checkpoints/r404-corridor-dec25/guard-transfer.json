@@ -1,0 +1,82 @@
+{
+  "parent": "7f95739aac780c281f78d86f30cc047dc19d208c",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorSparseObstruction": {
+      "dependencies": {
+        "KiwiLean.R404.Dec23NegativeShellPivots": "f0b4b64f835853e6f91410dc37d180c7a35dc17c02cf05b47f492f70ce589a7a"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "b221d8d0079ae167bf7707068d015ae6ba54e6ebd4dd1a24ba48fe9779efedbe",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "949f3e2caf57ba93c34bcedf5b97b9e9aaa4988a99a576113b58c07f21bf2a62",
+      "peak_rss_kb": 3962220,
+      "source": "62b6fe2c14655050867d0ceb087fd32629269d93b8e7b6b7e3ad98ae1bd275a4",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.flip_balanced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.finite_gate_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorPositiveCylinder": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "10971edb00b5f28f2d5fc8d0002d85456925a1a3d8d3d4855c44e6cc99606e75",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "9b5b9227dd80e20c03cf2ec3b66dcbdb30a02d666d46c61f2f457ca45bcd7e7b",
+      "peak_rss_kb": 2333784,
+      "source": "2b1c3167c09442b27bd302b7d39898b2057d2db867ced97284f1d7e97d63ea7e",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.signed_cylinder_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorPositiveFormula": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorPositiveCylinder": "9b5b9227dd80e20c03cf2ec3b66dcbdb30a02d666d46c61f2f457ca45bcd7e7b"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "c0d547a88438bc2f18dd444bd9425ff988df27b5337aad767dc72eb3fd3c389f",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "d8156368f92233ba8914c056242fe0829c7c97802eb98e493f39027aec83e070",
+      "peak_rss_kb": 2419828,
+      "source": "5ffad335d66f7b04f779fab228139911c9559a88a032e1c7222d96f919386410",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.joint_formula_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorTwoNormalizers": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "568c67227527bcfdd62f0faef70991711ce04b478995cafac9f4cf3407c1c9dc",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "4c21d5b3f549c90087dc49ca2a0ee3d8791629a6511154112342d27115ecbf58",
+      "peak_rss_kb": 3443444,
+      "source": "6e35b1f8e5a3af0e378a13d707f5a779eca370d22b965c1bb0d77444adb25140",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.two_normalizers' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorConditionalPanel": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorPositiveFormula": "d8156368f92233ba8914c056242fe0829c7c97802eb98e493f39027aec83e070",
+        "KiwiLean.R404.Dec25CorridorTwoNormalizers": "4c21d5b3f549c90087dc49ca2a0ee3d8791629a6511154112342d27115ecbf58"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "50d78190d1229d0e406e1c673183346c18a4511a2415c6062227037ac0fc3cff",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "6f58b11a384324f1f6a70b68e237891870c4a1cfa8ff33a02f18df4b7c5f7993",
+      "peak_rss_kb": 3506064,
+      "source": "198d947e040d0bad65a0e59ea17115f42cc74aecf6bf18d16929847e94733394",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.conditional_panel_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorCenterColors": {
+      "dependencies": {
+        "KiwiLean.R404.TriangularModel": "04032e56a3ebe756a484b64393d5ff75112b0001319a50a216995b4b16ed6f74"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "5c32d57829bc2144b26ebfd2fc243bd7616b3c371cb488f0b7da8478c15e60f1",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "ae859506ee2e113c6931d42904970a26a7e486adadb78ebcab4cedbce45776d5",
+      "peak_rss_kb": 3890052,
+      "source": "2e056acfcbdc9bdb1513629c5df04500e7195d09ec17a1099e442178fe0dca98",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.centerFiber_weight' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.centerFiber_half' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
