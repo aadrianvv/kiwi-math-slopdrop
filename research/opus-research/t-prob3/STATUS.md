@@ -38,6 +38,8 @@ Carlo illustration) was drafted but not saved or run: the session's permission c
 
 ## Second round (25 December 2026)
 
-- **Pemantle, Tree-indexed processes (Stat. Sci. 1995), §5, Conjectures 1 and 2** (capacity necessary for an arbitrary target set). LIVE.
-  Proof found on paper: (1) first-witness second moment gives joint energy J <= 2P on Gamma x B; (2) E_p(nu) <= C J(nu) for every nu, by a
-  survival estimate for the density process h along a nu-random path; (3) capacitary strong-type argument for any witness law.
+- **Pemantle, Tree-indexed processes (Stat. Sci. 1995), §5, Conjectures 1 and 2** (capacity is necessary for an arbitrary target set).
+  Proof written: [../pemantle-tree-capacity/PROOF.md](../pemantle-tree-capacity/PROOF.md). Not refereed.
+  Route that fails, for the record: the exact recursion for the joint capacity on Gamma x B uses S/(1+S), S = sum q/(1-q), which is not
+  concave in (q_1,...,q_m), so Jensen's inequality does not give the comparison level by level. It does for spherically symmetric trees, by
+  averaging over automorphisms. The constant in the comparison is larger than 1 in general.

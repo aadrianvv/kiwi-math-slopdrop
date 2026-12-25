@@ -154,3 +154,33 @@ Since s/u→1 uniformly, u≥1 and ℓ_s≤K, this is ≥(2a₀ℓ_s−3ε)Δ fo
 - No simulation was run: the logarithmic regime is out of reach of simulation.
 - Search on 25 December 2026: titles of the six papers citing the source (OpenAlex), OpenAlex, Crossref and zbMATH Open queries on local times of the Brownian sheet along lines, arXiv, general web search, Khoshnevisan's survey *Slices of Brownian Sheet*
   (arXiv:math/0510518; text searched, the problem does not appear). No solution was found. Lacey (1990) and Yor (1983), which the source cites for related work, were not opened. MathSciNet and Google Scholar were not searched.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step by hand and found **no error and no repair needed**
+([report](../sheet-ratio-review/REPORT.md)): the almost sure upper and lower bounds and the convergence in law are
+correct, and problem (4) is answered as posed. This is not a formal verification and not human peer review; a
+human expert should still read Lemma 4.2 and Section 4, Step 1. The edits below have not been carried out above.
+
+1. **Reservation to state when the result is advertised.** The limit is nontrivial literally (non-zero, finite,
+   random), but it is a fixed function |a|^{1/2} times one random variable. The authors cite Yor 1983, where the
+   one-line limit at scale t^{1/4} is a Gaussian field in a, so they may have hoped for a richer process. Without
+   centring, no other normalisation gives a different limit, up to a constant factor. Say plainly that the limit
+   has a deterministic shape.
+2. **Source.** Read in the Numdam PDF: the question is about the process in a and convergence in law, with
+   u ∈ [1,2]; only R_t(a) → 0 is given as known. The quotation above is right but omits the closing sentence,
+   "For some related works, see [1,3,22]."
+3. **The three steps the author doubted hold.** Lemma 4.2 (quadrature of the undrifted overlap agrees with the
+   order used). Q(G^c ∩ 𝒲) ≤ Cx^c (two of the failures are only polynomially small, but no more is claimed or
+   used). The passage from x_k = k^{−m₀} to all x is correct for every m₀; the exponent c does not depend on m₀,
+   so there is no circularity.
+4. **Constant.** Ray–Knight gives variance 4xℓ_u/u per line (ℓ_u = L⁰₁(W_u)); about x^{−2} trials give
+   4(uℓ_u)^{−1/2}, confirming both the 4 and the u^{−1/2}; scaling turns 4 into 2√2.
+5. **inf_u L⁰₁(W_u) > 0.** The source's Theorem 3.3 does imply it; the report also gives a short 0–1 law proof, so
+   the theorem need not depend on the source. Add one clause that O ≤ 1 is finite before A ≤ 1 is known.
+6. **Simulation** (sanity only): one Brownian motion, variance ratio 1.09 and 1.00 (expected 1); discretised
+   sheet, the statistic with limit 4 has medians 2.98, 3.91, 3.84 at x = 0.1, 0.05, 0.025, with a wide spread:
+   consistent with 4, not a test of it.
+7. **Literature.** No earlier answer found (citing works by title, zbMATH Open, arXiv, Crossref, Zenodo, the web;
+   Khoshnevisan's survey does not list the problem). Not opened: Csáki–Földes 1987, Lacey 1990; MathSciNet and
+   Google Scholar not searched. The source's proof of Theorem 3.3 and the companion note's proof were not checked.
