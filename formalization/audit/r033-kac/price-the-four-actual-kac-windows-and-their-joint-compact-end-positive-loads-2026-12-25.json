@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The four original coupled sign/ordering readouts have exactly the physical Gaussian four-event law for arbitrary individual monitoring sets and continuous walls. Each smooth positive right kernel has nonnegative covariance with the true reference pulse on the same Brownian sample. Not the finished leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PulseSmoothLoad",
+      "source": "5ce647c637a9a9b6f90f26d55c2b6b74c2e51a687f3ebfa8a1679675fd3e8f6d",
+      "object": "15d651b98184b7fc17eeaaa8c7e20432376556acf698f8cf86c88cfa1c9c67f6",
+      "deps": {
+        "KiwiLean.R033.SmoothBrownianGram": "c3058af2e493ea497f2aa26984380b20ac334136b043446c81e1e2faa7a31572",
+        "KiwiLean.R033.RightSmoothLoad": "9e5cd8851e8189abc8b94d56b25b8b66c4dd1c0d2e3acfe12c3a8e248e5164a2",
+        "KiwiLean.R033.ClippedReferenceValue": "8435b024382f325ce5a5dcdcdfae4e127080561350056a5d77f860bb332096e4",
+        "KiwiLean.R033.RightSignBlock": "2b5ea3bd7346e1d529e9fc1a875dabb757aeef1b34d25c8e393717055fe6ce03"
+      },
+      "log": "'KiwiLean.R033.right_ref_positive_corr' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PulseSmoothLoad.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalFourBox",
+      "source": "955d1c25c02d40cc67e16bf1bdfe801d514dc1412b5597d26cd5919ed4f521d2",
+      "object": "41a3f1002c933033b64c0eceb2c2fe1555105eb5ebefee910ff88e20b1c32a71",
+      "deps": {
+        "KiwiLean.R033.SectionInput": "947a0ae6d282065040380871b56aacd127a156ce290a6871550e514addbe31df",
+        "KiwiLean.R033.FourBoxMass": "a2f306278181256e4b22807eb1cf8975455d21c85008c44371c3bc6f3e1f566a",
+        "KiwiLean.R033.ObservableFourReference": "d401fa53d0f3bc3f75d0f207636a7e651195fa7ab49ef638eae503ba98e222c0",
+        "KiwiLean.R033.FourWindowPrice": "6d645b91cffb085f298339d367e728e475ee2e10c5ad34939ed3e077714f6dee"
+      },
+      "log": "'KiwiLean.R033.actual_coupled_four_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalFourBox.lean"
+    }
+  ]
+}
