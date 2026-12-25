@@ -261,3 +261,36 @@ for large k, because s_j/u_j→1 uniformly and I_{s_j}≤FK. (If the infimum is 
   restricted to hexagonmath.org, Zenodo's search interface (which returned only irrelevant recent records, so it is weak evidence). No solution of problem (1) was found. Walsh (1978),
   Révész (1985) and Lacey (1990) are cited by the source as giving weaker moduli and were not opened. MathSciNet and Google Scholar were not searched.
 - Inputs used from the literature: Tanaka's formula, BDG, Kolmogorov's criterion, Schilder's theorem, Girsanov's theorem, Khasminskii's lemma.
+
+## Remarks added after the review
+
+An independent AI referee rederived the proof line by line and found **the upper bound and the lower bound both
+correct, with no gap and no repair needed** ([report](../sheet-modulus-review/REPORT.md)). This was a hand
+rederivation with numerics, not a formal verification, and not human peer review: a human expert should read
+Lemma 4.2 and Section 4, Step 1 before anyone relies on the result. The suggestions below have not been carried
+out in the text above.
+
+1. **The constant simplifies:** 4(2/27)^{1/4} = (8/3)^{3/4}. The referee rederived it by a second route (Laplace
+   transform of ∫|β|dψ, then a Legendre transform) and got the same functional H_u and the same constant; scaling in
+   u and t agrees.
+2. **Consistency with the source.** Theorem 2.1 and problem (1) are quoted correctly (Numdam PDF). In units of
+   δ^{1/4}(log 1/δ)^{3/4} the source's upper bound is 4.757·sup ℓ_u(1)^{1/2} and the limit here is
+   2.087·sup(H_u/u)^{1/2}: consistent, and strictly smaller.
+3. **The three steps the author doubted hold.** Lemma 4.2: the overlap exponent, the independent decomposition,
+   the logarithmic-potential estimate and the use of Khasminskii's lemma; an exact Gaussian integral for the
+   untilted overlap confirms the rate δ^{η/2}Λ^{5/2} down to δ = 10⁻⁶⁴. Section 4, Step 1: signs, drift coefficient,
+   the comparison of ℓ_u and ℓ_s and log D; only a polynomial failure probability is claimed and used.
+   Proposition 3.1: the constants depend only on (T, R, ε), uniformly in ψ, u and v − u.
+4. **Structure.** Upper bound: the increment is a martingale in t conditionally on W_v − W_u, the remainder is
+   O(δ^{1/2}Λ), the union bound and interpolation are sound. Lower bound: the random maximiser is handled by
+   countably many rational data; the supermartingale argument is needed (a plain union bound over blocks would
+   fail) and is applied correctly; the buffer does not change the constant.
+5. **Simulation** (evidence only): under P the increment's variance and conditional normality match; under the
+   tilt, log D is centred at the claimed value; the tilted increment sits slightly below its claimed value (−0.14
+   at δ = 10⁻⁵, −0.08 at 10⁻⁷), consistent with the claim but not a confirmation of the limit; two increments from
+   the same line have correlation about 0.3, which shows that the buffer is needed.
+6. **Cosmetic.** Explain why |Y| ≤ r in Lemma 4.2 and mention stopping times there; the kurtosis of about 4 printed
+   by `check.py` comes from a noisy bracket estimator (about 3.0 with the exact discrete bracket).
+7. **Literature.** No earlier answer found (OpenAlex with citing works, arXiv, zbMATH Open, the web, Zenodo).
+   Not opened: Walsh 1978, Adler 1980, Révész 1985, Lacey 1990, the full texts of the papers citing the source;
+   MathSciNet and Google Scholar not searched. Novelty is "not found", not certified.

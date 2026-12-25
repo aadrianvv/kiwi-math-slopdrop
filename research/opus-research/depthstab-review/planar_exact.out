@@ -1,0 +1,14 @@
+$ ./planar_exact check 1 400
+check: seed 1, 400 configurations x 6 weights, 2102 with eta<1/6; violations 0; violations of the per-cover claims of 2(b): 0; dist/eta in [1.0000, 4.0000]
+$ ./planar_exact check 2 600
+check: seed 2, 600 configurations x 6 weights, 3177 with eta<1/6; violations 0; violations of the per-cover claims of 2(b): 0; dist/eta in [1.0000, 3.4000]
+$ ./planar_exact check 3 600
+check: seed 3, 600 configurations x 6 weights, 3147 with eta<1/6; violations 0; violations of the per-cover claims of 2(b): 0; dist/eta in [1.0000, 3.5000]
+$ ./planar_exact climb 1 5 60 1500
+ratio 3.71429  T=210 3T*dist=78 3T*eta=21 : (0,12):44 (7,10):57 (8,10):57 (11,1):20 (11,11):32
+ratio 4.00000  T=201 3T*dist=60 3T*eta=15 : (0,12):40 (7,10):57 (8,10):57 (11,1):15 (11,11):32
+climb: n=5 best ratio 4.00000
+$ ./planar_exact climb 2 6 60 1500
+ratio 3.80000  T=190 3T*dist=76 3T*eta=20 : (2,7):38 (6,6):50 (7,5):26 (7,8):19 (10,1):32 (12,1):25
+ratio 4.00000  T=191 3T*dist=76 3T*eta=19 : (2,7):38 (6,6):51 (7,5):26 (7,8):19 (10,1):32 (12,1):25
+climb: n=6 best ratio 4.00000

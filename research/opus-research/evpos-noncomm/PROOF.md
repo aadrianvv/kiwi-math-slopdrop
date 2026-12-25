@@ -183,3 +183,34 @@ fixed ratio c/κ this tends to ∞ with κ. This proves the Theorem. M is a II�
 
 arXiv listings for "eventually positive" together with "von Neumann", "noncommutative", "non-commutative" (no hits), all recent "eventually positive semigroup" titles, and web searches including zenodo.org, hexagonmath.org and
 preprints.org. The closest works are the two preprints of August and September 2026 quoted in section 0; neither treats the combination asked for in Problem 19. Subscription databases were not consulted.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no error; no repair is needed**
+([report](../evpos-noncomm-review/REPORT.md)): the construction answers Problem 19 of arXiv:2410.00416 (v2)
+negatively for every 1 < p < 2, and 2 < p < ∞ stays open. This is not human peer review. The optional additions
+below have not been carried out in the text above.
+
+1. **Exact growth bound.** The proof of Proposition 5(a) also gives ‖Qⁿ‖ ≤ C·2^{n/p}, so ω₀(A) = 2^{1/p} − c
+   exactly; state it.
+2. **Consistency with the positive theorems.** The referee gives a direct proof that T(t) is not positive for any
+   t > 0 (so there is no conflict with Coine–Laforge–Ricard, Theorem 3.11). With independent commuting copies in
+   place of free ones everything survives except Proposition 5(b): there T(t)λ_∅(1_A) is unbounded below for every
+   t > 0, so there is no conflict with Arnold's Theorem 1.1. The last step of Arnold's proof, a lattice supremum, is
+   false for free projections; the report has an explicit example. Both arguments should be added.
+3. **The definition is met as posed.** Only the negative part of T(t)x is bounded by a multiple of 1, growing like
+   e^t against e^{ct}; no L^∞ bound is needed; the positivity time is finite but unbounded over the cone.
+4. **Excluded exponents.** p = 1: Proposition 5(b) fails by a g log g term. p = 2: the L² bounds fail. p > 2: Q is
+   unbounded (say so). That p = 1, 2 are positive is the source's assertion that the commutative proofs "can be
+   adapted"; it is not used and was not checked.
+5. **Checked in detail.** Proposition 5(b) (exponents in Lemma 4, truncation, both geometric series, limits; the
+   constant does not depend on n because each K occurs at most once per (a, n)); Step 2 (GP₁ maps L¹ → L²; the
+   Neumann series is estimated on L²; no spectral mapping is used); C₀-property, domain and spectrum; the free
+   inequalities (proved in the text, right direction, constants depending only on p).
+6. **Computation by the referee** (floating point, plausibility only; free sums from R-transforms, peaks at the
+   root only): ‖Qⁿx‖_p/‖x‖_p matches 2^{n/p} to about four digits for n ≤ 4; the bottom of the spectrum stabilises
+   near −10.0, −7.06, −6.78, −8.57 for p = 1.2, 1.4, 1.5, 1.8, against about −1.5·10²⁶ at n = 8 with commuting copies.
+7. **Papers to cite:** Prajapati–Sinha–Srivastava (2019, doi:10.7153/oam-2019-13-64), Groh (arXiv:2601.05025),
+   Dobrick (arXiv:2609.00425). None conflicts with the result.
+8. **Not checked:** the proofs in the cited papers (Arnold's was read in full but not verified line by line);
+   MathSciNet. No earlier answer was found in arXiv, zbMATH Open, Crossref, OpenAlex or the web.

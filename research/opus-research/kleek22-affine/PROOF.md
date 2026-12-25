@@ -468,3 +468,11 @@ form (at most r+1 facets) ([report](../kleek22-affine-review/REPORT.md)). This i
    exists only by compactness, so no computation can confirm it as a whole.
 5. **Not checked:** any complete chart family; literature and priority (no search; Lindenstrauss 1966, Davis 1953,
    Melzak 1959, Shephard 1964 unread); Klee's Acta paper beyond its introduction and §4.1–4.2.
+
+## Priority note added on 25 December 2026
+
+A Zenodo deposit dated 24 December 2026 (G. Chambers, *Lean 4 proofs for problems in convex and discrete geometry*,
+record 25583937) lists Lean-checked theorems on Klee's K22 that overlap with this text: see the priority notice in
+the [index](../README.md). Only the deposit's metadata and results table were read, not its proofs. The results
+here were committed on 22–23 December 2026 and should be described as independent and simultaneous, not as the
+only source.

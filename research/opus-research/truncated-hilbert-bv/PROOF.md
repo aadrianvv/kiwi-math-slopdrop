@@ -135,3 +135,29 @@ most 2^{−m}. It is a sanity check and not part of the proof. Run with any Pyth
 - arXiv abstract searches for "truncated Hilbert transform" and for the authors; OpenAlex title searches; three web searches, one
   aimed at Zenodo and hexagonmath.org. No proof or disproof was found.
 - Not reached: Steinerberger's online list of open problems (removed from his page), Zenodo's own search, MathSciNet.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no gap; no repair is needed**
+([report](../truncated-hilbert-review/REPORT.md)). This is not human peer review. The corrections below have not
+been carried out in the text above.
+
+1. **A false side remark.** "|ν| = m+1" in the Checks section is false for odd m (atoms coincide and partly cancel;
+   the total mass is √2 for m = 1). It should read "≤ m+1", which is all the proof uses.
+2. **Confirmed.** Pointwise Bernstein at 0 gives |ν| ≤ m+1, so ψ has variation ≤ m+1; the √(m+1) belongs to q, from
+   averaging over a window of length 1/(m+1). |q| ≤ |q|_TV/2 gives ‖f‖₂ ≥ 1/2 and a ratio ≤ 6√(m+1). I ∖ cl(J) is
+   open and non-empty whenever I ⊄ J, and the support stays at distance ≥ 2ρ from J, also for overlapping or
+   touching intervals and for J ⊂ I. Scaling, the case p < 2, the tail estimate (uniform for |y| ≥ 4 in scaled
+   coordinates) and the smoothing (the moments stay exactly zero) are correct. The bound holds for all large κ, not
+   only along κ_m.
+3. **Source.** The referee read arXiv v4 and the published PDF: the quotations are accurate; the conjecture covers
+   disjoint and overlapping pairs, neither interval containing the other; variation is taken on I, which makes no
+   difference for functions in C_c^∞(I); there is no conflict with Theorems 2.2 or 2.4 of the source.
+4. **Corollary 2** depends on the authors' Theorem 2.4; its main argument was read and its two inputs tested
+   numerically for one pair, but the appendix asymptotics were not verified.
+5. **Numerics by the referee** (floating point at 120 digits, not interval arithmetic): a different measure ν, an
+   explicit C_c^∞ bump, seven interval pairs (two overlapping), m up to 30; all assertions pass. For I = (0,3),
+   J = (−1,1), m = 30: κ ≤ 42.4 and ratio 9.8·10⁻³³. The coordinating session reran this script.
+6. **Literature.** No earlier proof or disproof found (OpenAlex and Semantic Scholar citation lists, the text of 14
+   citing arXiv papers, arXiv, zbMATH, Crossref, the web). OpenAlex lists 19 citing works, not 18. Not reached:
+   MathSciNet, Google Scholar, MathOverflow, four citing works without arXiv versions.

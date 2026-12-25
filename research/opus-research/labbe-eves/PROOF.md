@@ -204,3 +204,36 @@ Divide by F_N(∞), which tends to ∞ as N→∞ because F(N) = log(1+Ĩ(N)) �
 ## 6. Literature search (25 December 2026)
 
 OpenAlex (title and text queries on "Eves", "Eve property", "Λ-Fleming–Viot", and the titles listed as citing the source), general web search including Zenodo, hexagonmath.org and arXiv. The texts of arXiv:2405.10193, 2503.01320, 1506.07298 and 2308.09218 were searched for "Eve" and "Labbé". No resolution of Conjecture 1.10 or of the second assertion of 1.12 was found. Related but different: Duquesne–Labbé, *On the Eve property for CSBP* (EJP 2014), which treats branching processes, where no common environment acts. Two earlier drafts in this repository (`probability/labbe-fleming-viot-dust-activation-criterion.md` and `probability/labbe-cdi-distinct-extinction-times.md`) address the first assertion of 1.12 and Conjecture 1.8, and state that Conjecture 1.10 and the second assertion of 1.12 are not covered. Nothing here relies on them. An empty search is weak evidence of novelty.
+
+## Remarks added after the review
+
+An independent AI referee rederived every displayed formula and found **all three statements correct, with no gap
+and no repair needed** ([report](../labbe-eves-review/REPORT.md)). This is not human peer review. The author's own
+check script was never run: the command that would have saved and run it was refused by the session's permission
+system and was not retried. The wording change below has not been carried out in the text above.
+
+1. **Wording.** "Cannot be weakened" is true only among conditions on ν near 1. The logarithmic moment is not
+   necessary for an individual Λ: with Λ(du) = du on (0, 1/2], Eves exist for every finite ν₁. The text disclaims
+   necessity, but its verdict line should say so too.
+2. **Source** (v4 = the EJP version, read directly). The quotations are accurate. "Infinite no dust" requires only
+   ∫xν = ∞ and ∫^∞ du/Ψ = ∞, with Λ({1}) = 0 as a standing assumption. Conjecture 1.10 says "without further
+   condition on Λ", so statement 3 does contradict it. Statement 1, restricted to the case in 1.12, is that
+   conjecture's second assertion. The example is in the regime: Λ is finite with no atom at 0 or 1 and
+   Ψ(q) = O(q log q).
+3. **The three steps the author doubted hold.** §4.3–4.4 and bound (9): the first-order terms for u ≤ y sum to
+   exactly u²; the J_N terms cancel with K = 2/c₁ (c₁ ≈ 0.169 absolute), so K and C₂ do not depend on N; (9) follows
+   from Fubini and dominated convergence, using exactly the finite logarithmic moment and the absence of dust
+   (numerically sup 𝒜'Φ_N/Ḡ stays below 0.37 for N = 5 to 320). Lemma 3 as θ → 0: the birth term carries an
+   explicit factor θ, matched by c₀(θ) ≥ θην(V), so y₁ depends only on η and (8) holds uniformly in δ. Lemma 1 is
+   a valid version, on an event, of Labbé's Proposition 1.5, and the text proves it.
+4. **Probability exactly 0 or 1.** The text does not rely on "finite variation implies interior limit": it takes
+   initial outside mass δ → 0, so the expected total variation tends to 0 and P(Eves exist) ≤ δ + o(1); that
+   probability does not depend on δ, so it is exactly 0. Existence holds almost surely for countably many atom
+   sets at once.
+5. **Simulation by the referee** (evidence only): E[4q(1−q)] levels off at 0.71 for the text's example and 0.48 for
+   a second infinite-moment case, and falls to 0.005 for a finite-moment case.
+6. **Taken as known, not reproved:** the conditional i.i.d. property of the lookdown construction, coalescent
+   duality, the Ψ criterion for coming down from infinity, Labbé's Proposition 1.3.
+7. **Literature.** No earlier resolution found (OpenAlex with 22 citing titles, zbMATH, Crossref in part, the
+   arXiv API, the web). Worth citing: Achaz–Lambert–Schertzer (arXiv:1801.00683), which restates Conjecture 1.8
+   only. Not reached: Semantic Scholar, MathSciNet, Google Scholar, the citing theses.

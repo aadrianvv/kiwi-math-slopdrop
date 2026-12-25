@@ -123,3 +123,34 @@ be such a sequence with ‖P_n−Q′‖>ε for all minimisers Q′; but T_n^{�
 `python3 verify.py` (exact rational arithmetic, d=2; expected output in `verify.out`; illustration only): the examples of (c) and Proposition 4, nine points in three vertex regions (Π=1/3), and 200 random near-minimisers, for which η ≤ (explicit upper bound for the distance) ≤ 4η.
 
 *Points to check first:* the case j=d in the proof of (b); that L(H_i) equals exactly 1/(d+1) although the H_i overlap; the use of Lemma 1 for open halfspaces.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no error; the repairs are wording only**
+([report](../depthstab-review/REPORT.md)). This is not human peer review. The changes below have not been carried
+out in the text above.
+
+1. **The constant 2d in (a) is sharp for every d ≥ 2** (new, by the referee). The text only shows that the constant
+   is at least d. An exact planar search reached dist/η = 4, and the referee turned it into an explicit
+   (d+3)-atom example with a full proof that dist = 2dη for 0 < η ≤ 1/(3(d+1)(2d+1)). Exact computation confirms it
+   for d = 2 and 3; for d ≥ 4 it rests on the referee's proof, which nobody else has checked. It should replace
+   example (c). For d = 1 the constant is 1.
+2. **(i) Distance bounds:** correct, including the case of exactly d regions; L(H_i) = 1/(d+1) holds because the
+   overlaps carry no L-mass, and L is in M_d for all points.
+3. **(ii) Structure:** correct, but the text asserts "simplex" without proof; the simplex is never degenerate, and
+   the report supplies the proof (Farkas).
+4. **(iii) Median not stable:** correct but elementary. A one-sided statement holds and should be added: medians
+   of P are near-medians of L.
+5. **(iv) s-concave case:** correct (Section 3 of [nsw-depth](../nsw-depth/PROOF.md) rechecked).
+6. **Grünbaum misquotation:** confirmed against the 1960 paper and the survey's arXiv source (the published
+   version of the survey was not compared); the three-discs example is right. Grünbaum's remark is only an
+   "only if", which the text should say.
+7. **Scope of "solved".** Problem 4 is answered for all Borel probability measures, the bound 1/(d+1) and total
+   variation; for uniform measures on nested bodies total variation is exactly Groemer's quantity |KΔC|/|K|. Rates
+   for log-concave or s-concave measures remain open; the verdict should state that scope.
+8. **Novelty wording.** No earlier stability statement for general measures was found, but the argument is
+   Grünbaum's own counting with an error term: say "not found; elementary; may be folklore".
+9. **Computation by the referee:** exact arithmetic found no violation in 1,600 planar configurations (6 weightings
+   each) or 30 random measures in ℝ³. The coordinating session reran the spatial script.
+10. **Not checked:** Donoho–Gasko Lemma 6.3 (the publisher returned a bot-protection page); Groemer 2000, Rado,
+    Birch and Nagy's 2025 review were not read.

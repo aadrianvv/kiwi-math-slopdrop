@@ -276,3 +276,11 @@ referee's remarks, which are part of this document:
   read before any novelty claim; C. Davis 1953; Shephard 1964; Melzak.
 - **Not checked:** the two earlier notes beyond their openings (their results are reproved above); an explicit complete
   set of charts for N = 9.
+
+## Priority note added on 25 December 2026
+
+A Zenodo deposit dated 24 December 2026 (G. Chambers, *Lean 4 proofs for problems in convex and discrete geometry*,
+record 25583937) lists Lean-checked theorems on Klee's K22 that overlap with this text: see the priority notice in
+the [index](../README.md). Only the deposit's metadata and results table were read, not its proofs. The results
+here were committed on 22–23 December 2026 and should be described as independent and simultaneous, not as the
+only source.

@@ -1,0 +1,7 @@
+sharp example d=2: eta=1/45 (expected 1/45), dist=4/45, dist/eta=4
+sharp example d=2: eta=1/100 (expected 1/100), dist=1/25, dist/eta=4
+sharp example d=2: eta=1/1000 (expected 1/1000), dist=1/250, dist/eta=4
+sharp example d=3: eta=1/84 (expected 1/84), dist=1/14, dist/eta=6
+sharp example d=3: eta=1/100 (expected 1/100), dist=3/50, dist/eta=6, Pi by direct depth 13/50 = 13/50
+sharp example d=3: eta=1/1000 (expected 1/1000), dist=3/500, dist/eta=6
+random d=3: 30 measures, 25 with eta<1/12, 0 violations, dist/eta in [1.0000,3.0000]

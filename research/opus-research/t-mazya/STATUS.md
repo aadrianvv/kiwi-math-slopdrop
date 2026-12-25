@@ -30,3 +30,6 @@ Numbering by section (Problem k in the bibliographic counting: §3.1 = 1, ..., �
 
 ## Next candidates, not yet worked on
 §5.23 (Lame, 1/2 < nu < 1: Cosserat eigenvalues / nu = 3/4), §5.15 (Kozlov-Maz'ya formula), §7.1, §5.24.
+
+- §5.23 (Problem 44): disproved for every nu in (1/2,1). See ../mazya44/PROOF.md. mazya52 was refereed (see its remarks).
+- Remaining candidates: §5.15, §7.1, §5.24.

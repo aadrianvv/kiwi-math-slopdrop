@@ -176,3 +176,38 @@ e ≥ f²/2−f⁴/24, 1−e ≥ 0.939. So the right side is at least (π/3)(1�
 * The induction in Corollary 1 does not extend to general unconditional bodies: the second moments of the sections in different directions need not be proportional, and Hölder's inequality then goes the wrong way.
 * Literature, 25 December 2026: web searches (also restricted to arXiv, Zenodo and hexagonmath.org), the titles returned by an arXiv query for "isotropic constant", and an OpenAlex full-text query for "isotropic constant" with "1-symmetric" (first 20 of 24 titles) showed no earlier statement of Theorem A or its corollaries.
   zbMATH and the full texts were not searched. This does not establish novelty. The planar case of the conjecture is known.
+
+## Remarks added after the review
+
+An independent AI referee rederived the one-variable inequality (all real m ≥ 1, with equality cases), Theorem A,
+Corollaries 1–3 and Lemma 2, and found **no error and no gap** ([report](../slicing-axial-review/REPORT.md)). This
+is not human peer review. The additions below have not been carried out in the text above.
+
+1. **Part of the one-variable inequality is known, and the text must say so.** With α = 1 + 2/m the inequality says
+   exactly 12 Var(X) ≤ exp(2h_α(X)), h_α the Rényi entropy, for symmetric X whose density f has f^{1/m} concave.
+   M. Białobrzeski and P. Nayar (arXiv:2108.10100, Theorem 1) prove this for all symmetric log-concave X when
+   α ≤ 1.2411. So the inequality is already known for m ≥ 8.295, and Theorem A for n ≥ 10 follows from their theorem
+   in a few lines. For smaller m their extremal changes and concavity of φ is really needed; there the referee found
+   no earlier source, except m = 1 (the planar case). Novelty of the inequality may be claimed at most for m < 8.295.
+2. **Method credit.** The one-kink reduction is the analogue of the "degrees of freedom" method (Fradelizi–Guédon;
+   Madiman–Nayar–Tkocz) and should credit it. No two-line derivation from Berwald, Borell or
+   Marshall–Olkin–Proschan was found.
+3. **Checks made.** Section 1a: the maximiser exists and the class is closed under the perturbations; the Case B
+   junction inequality points the right way (also run numerically for m = 1, 1.7, 3, 8). Say "locally uniformly on
+   [0,1)" in the existence step. Section 1b, Step 2: the referee's symbolic code, with u and p symbolic, reproduces
+   all ten coefficients, the sign table and the values at w = 1 for all real u (the author's script checks the
+   closed forms only for m = 1,…,5); exponents coincide only at u = 2, harmlessly. Lemma 2: ball arithmetic confirms
+   0.77867 < 0.78872 at N = 5 and the inequality for every odd N up to 1001; a tail bound covers N ≥ 11.
+4. **Sharpness of hypotheses.** Hypothesis (i) with Brunn–Minkowski gives "nonincreasing", and (i) cannot be
+   dropped; m ≥ 1 is sharp (the cone violates the inequality for m < 1).
+5. **The planar input.** Meckes's Corollary 2.10(1) (source read) is exactly the bound used; the proof in
+   [sylvester-uncond](../sylvester-uncond/PROOF.md), Lemma 4, also checks, so Corollary 3 does not depend on the
+   citation.
+6. **Geometric statements.** No earlier source found for Theorem A, Corollary 1 or Corollary 3. The sharp symmetric
+   bound was still quoted as a conjecture on 30 November 2026 (Kipp–Milman, arXiv:2611.41211). Earlier results to
+   cite: ℓ_p balls (Schmuckenschläger); L_K ≤ 1/√2 for unconditional bodies (Schmuckenschläger; Bobkov–Nazarov).
+   [slicing3d](../slicing3d/PROOF.md) and this text do not contain one another; the values for the octahedron agree.
+7. **Optional.** The same argument gives L_K ≤ 1.049/√12 for K = −K ⊂ ℝ³ with a rotation of order 3.
+8. **Not checked.** Schmuckenschläger's 1992 paper (Arch. Math. 58) could not be read; its zbMATH summary mentions
+   only "an explicit numerical bound" for unconditional bases, and someone with access should look for a sharper
+   remark on symmetric bases. The Białobrzeski–Nayar proof was read only in part. OpenAlex search was down.

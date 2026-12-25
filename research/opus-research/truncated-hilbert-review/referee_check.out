@@ -1,0 +1,65 @@
+m=1  mass nu=1.0 (n=2)  sup|q|/h=0.25  TV/h=2.5  ||f||=0.85391  ||g||=0.84037
+   gap      I=(0,1),J=(2,3)               kappa=11.899   ||HF||_J/||F||=8.148e-5    -ln(ratio)/kappa=0.7912  -ln(ratio)/(rho kappa^2)=0.5319
+   gap      I=(-1,1),J=(2,3)              kappa=8.4142   ||HF||_J/||F||=0.0002255   -ln(ratio)/kappa=0.998   -ln(ratio)/(rho kappa^2)=0.4744
+   overlap  I=(0,3),J=(-1,1)              kappa=8.4142   ||HF||_J/||F||=0.001102    -ln(ratio)/kappa=0.8095  -ln(ratio)/(rho kappa^2)=0.3848
+   overlap  I=(0,1),J=(-1,9/10)           kappa=37.629   ||HF||_J/||F||=0.00108     -ln(ratio)/kappa=0.1815  -ln(ratio)/(rho kappa^2)=0.3859
+   touching I=(0,1),J=(1,2)               kappa=11.899   ||HF||_J/||F||=0.001521    -ln(ratio)/kappa=0.5453  -ln(ratio)/(rho kappa^2)=0.3666
+   J in I   I=(0,4),J=(1,2)               kappa=8.4142   ||HF||_J/||F||=0.001085    -ln(ratio)/kappa=0.8113  -ln(ratio)/(rho kappa^2)=0.3857
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=16.828   ||HF||_J/||F||=0.001102    -ln(ratio)/kappa=0.4047  -ln(ratio)/(rho kappa^2)=0.3848
+m=2  mass nu=3.0 (n=3)  sup|q|/h=0.3889  TV/h=3.0  ||f||=0.78633  ||g||=0.77153
+   gap      I=(0,1),J=(2,3)               kappa=19.049   ||HF||_J/||F||=5.893e-8    -ln(ratio)/kappa=0.8739  -ln(ratio)/(rho kappa^2)=0.367
+   gap      I=(-1,1),J=(2,3)              kappa=13.47    ||HF||_J/||F||=3.774e-7    -ln(ratio)/kappa=1.098   -ln(ratio)/(rho kappa^2)=0.3261
+   overlap  I=(0,3),J=(-1,1)              kappa=13.47    ||HF||_J/||F||=6.782e-6    -ln(ratio)/kappa=0.8836  -ln(ratio)/(rho kappa^2)=0.2624
+   overlap  I=(0,1),J=(-1,9/10)           kappa=60.238   ||HF||_J/||F||=6.023e-6    -ln(ratio)/kappa=0.1995  -ln(ratio)/(rho kappa^2)=0.265
+   touching I=(0,1),J=(1,2)               kappa=19.049   ||HF||_J/||F||=9.962e-6    -ln(ratio)/kappa=0.6046  -ln(ratio)/(rho kappa^2)=0.2539
+   J in I   I=(0,4),J=(1,2)               kappa=13.47    ||HF||_J/||F||=6.775e-6    -ln(ratio)/kappa=0.8836  -ln(ratio)/(rho kappa^2)=0.2624
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=26.939   ||HF||_J/||F||=6.782e-6    -ln(ratio)/kappa=0.4418  -ln(ratio)/(rho kappa^2)=0.2624
+m=3  mass nu=3.0 (n=4)  sup|q|/h=0.2917  TV/h=2.75  ||f||=0.85222  ||g||=0.83863
+   gap      I=(0,1),J=(2,3)               kappa=18.55    ||HF||_J/||F||=4.62e-8     -ln(ratio)/kappa=0.9105  -ln(ratio)/(rho kappa^2)=0.3927
+   gap      I=(-1,1),J=(2,3)              kappa=13.117   ||HF||_J/||F||=2.932e-7    -ln(ratio)/kappa=1.147   -ln(ratio)/(rho kappa^2)=0.3497
+   overlap  I=(0,3),J=(-1,1)              kappa=13.117   ||HF||_J/||F||=5.642e-6    -ln(ratio)/kappa=0.9214  -ln(ratio)/(rho kappa^2)=0.281
+   overlap  I=(0,1),J=(-1,9/10)           kappa=58.66    ||HF||_J/||F||=4.997e-6    -ln(ratio)/kappa=0.2081  -ln(ratio)/(rho kappa^2)=0.2838
+   touching I=(0,1),J=(1,2)               kappa=18.55    ||HF||_J/||F||=7.524e-6    -ln(ratio)/kappa=0.636   -ln(ratio)/(rho kappa^2)=0.2743
+   J in I   I=(0,4),J=(1,2)               kappa=13.117   ||HF||_J/||F||=5.636e-6    -ln(ratio)/kappa=0.9214  -ln(ratio)/(rho kappa^2)=0.281
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=26.233   ||HF||_J/||F||=5.642e-6    -ln(ratio)/kappa=0.4607  -ln(ratio)/(rho kappa^2)=0.281
+m=5  mass nu=5.0 (n=6)  sup|q|/h=0.3148  TV/h=2.8333  ||f||=0.83904  ||g||=0.82523
+   gap      I=(0,1),J=(2,3)               kappa=23.787   ||HF||_J/||F||=3.977e-11   -ln(ratio)/kappa=1.007   -ln(ratio)/(rho kappa^2)=0.3386
+   gap      I=(-1,1),J=(2,3)              kappa=16.82    ||HF||_J/||F||=5.729e-10   -ln(ratio)/kappa=1.265   -ln(ratio)/(rho kappa^2)=0.3009
+   overlap  I=(0,3),J=(-1,1)              kappa=16.82    ||HF||_J/||F||=4.491e-8    -ln(ratio)/kappa=1.006   -ln(ratio)/(rho kappa^2)=0.2392
+   overlap  I=(0,1),J=(-1,9/10)           kappa=75.222   ||HF||_J/||F||=3.348e-8    -ln(ratio)/kappa=0.2288  -ln(ratio)/(rho kappa^2)=0.2434
+   touching I=(0,1),J=(1,2)               kappa=23.787   ||HF||_J/||F||=5.928e-8    -ln(ratio)/kappa=0.6996  -ln(ratio)/(rho kappa^2)=0.2353
+   J in I   I=(0,4),J=(1,2)               kappa=16.82    ||HF||_J/||F||=4.491e-8    -ln(ratio)/kappa=1.006   -ln(ratio)/(rho kappa^2)=0.2392
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=33.64    ||HF||_J/||F||=4.491e-8    -ln(ratio)/kappa=0.5029  -ln(ratio)/(rho kappa^2)=0.2392
+m=9  mass nu=9.0 (n=10)  sup|q|/h=0.3359  TV/h=2.8912  ||f||=0.82574  ||g||=0.81169
+   gap      I=(0,1),J=(2,3)               kappa=31.859   ||HF||_J/||F||=4.753e-17   -ln(ratio)/kappa=1.18    -ln(ratio)/(rho kappa^2)=0.2962
+   gap      I=(-1,1),J=(2,3)              kappa=22.528   ||HF||_J/||F||=3.498e-15   -ln(ratio)/kappa=1.478   -ln(ratio)/(rho kappa^2)=0.2624
+   overlap  I=(0,3),J=(-1,1)              kappa=22.528   ||HF||_J/||F||=4.607e-12   -ln(ratio)/kappa=1.159   -ln(ratio)/(rho kappa^2)=0.2057
+   overlap  I=(0,1),J=(-1,9/10)           kappa=100.75   ||HF||_J/||F||=2.154e-12   -ln(ratio)/kappa=0.2666  -ln(ratio)/(rho kappa^2)=0.2117
+   touching I=(0,1),J=(1,2)               kappa=31.859   ||HF||_J/||F||=6.032e-12   -ln(ratio)/kappa=0.8109  -ln(ratio)/(rho kappa^2)=0.2036
+   J in I   I=(0,4),J=(1,2)               kappa=22.528   ||HF||_J/||F||=4.607e-12   -ln(ratio)/kappa=1.159   -ln(ratio)/(rho kappa^2)=0.2057
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=45.055   ||HF||_J/||F||=4.607e-12   -ln(ratio)/kappa=0.5794  -ln(ratio)/(rho kappa^2)=0.2057
+m=14  mass nu=15.0 (n=15)  sup|q|/h=0.372  TV/h=2.9934  ||f||=0.8015  ||g||=0.78701
+   gap      I=(0,1),J=(2,3)               kappa=41.666   ||HF||_J/||F||=1.094e-25   -ln(ratio)/kappa=1.379   -ln(ratio)/(rho kappa^2)=0.2648
+   gap      I=(-1,1),J=(2,3)              kappa=29.462   ||HF||_J/||F||=9.304e-23   -ln(ratio)/kappa=1.722   -ln(ratio)/(rho kappa^2)=0.2338
+   overlap  I=(0,3),J=(-1,1)              kappa=29.462   ||HF||_J/||F||=8.331e-18   -ln(ratio)/kappa=1.335   -ln(ratio)/(rho kappa^2)=0.1812
+   overlap  I=(0,1),J=(-1,9/10)           kappa=131.76   ||HF||_J/||F||=1.69e-18    -ln(ratio)/kappa=0.3106  -ln(ratio)/(rho kappa^2)=0.1886
+   touching I=(0,1),J=(1,2)               kappa=41.666   ||HF||_J/||F||=1.106e-17   -ln(ratio)/kappa=0.9371  -ln(ratio)/(rho kappa^2)=0.1799
+   J in I   I=(0,4),J=(1,2)               kappa=29.462   ||HF||_J/||F||=8.331e-18   -ln(ratio)/kappa=1.335   -ln(ratio)/(rho kappa^2)=0.1812
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=58.925   ||HF||_J/||F||=8.331e-18   -ln(ratio)/kappa=0.6674  -ln(ratio)/(rho kappa^2)=0.1812
+m=20  mass nu=21.0 (n=21)  sup|q|/h=0.3716  TV/h=2.994  ||f||=0.80177  ||g||=0.78728
+   gap      I=(0,1),J=(2,3)               kappa=49.293   ||HF||_J/||F||=3.091e-34   -ln(ratio)/kappa=1.565   -ln(ratio)/(rho kappa^2)=0.254
+   gap      I=(-1,1),J=(2,3)              kappa=34.855   ||HF||_J/||F||=3.03e-30    -ln(ratio)/kappa=1.95    -ln(ratio)/(rho kappa^2)=0.2238
+   overlap  I=(0,3),J=(-1,1)              kappa=34.855   ||HF||_J/||F||=1.874e-23   -ln(ratio)/kappa=1.501   -ln(ratio)/(rho kappa^2)=0.1723
+   overlap  I=(0,1),J=(-1,9/10)           kappa=155.88   ||HF||_J/||F||=1.532e-24   -ln(ratio)/kappa=0.3518  -ln(ratio)/(rho kappa^2)=0.1805
+   touching I=(0,1),J=(1,2)               kappa=49.293   ||HF||_J/||F||=2.469e-23   -ln(ratio)/kappa=1.056   -ln(ratio)/(rho kappa^2)=0.1714
+   J in I   I=(0,4),J=(1,2)               kappa=34.855   ||HF||_J/||F||=1.874e-23   -ln(ratio)/kappa=1.501   -ln(ratio)/(rho kappa^2)=0.1723
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=69.71    ||HF||_J/||F||=1.874e-23   -ln(ratio)/kappa=0.7507  -ln(ratio)/(rho kappa^2)=0.1723
+m=30  mass nu=31.0 (n=31)  sup|q|/h=0.3714  TV/h=2.9959  ||f||=0.80191  ||g||=0.78743
+   gap      I=(0,1),J=(2,3)               kappa=59.915   ||HF||_J/||F||=2.364e-48   -ln(ratio)/kappa=1.83    -ln(ratio)/(rho kappa^2)=0.2444
+   gap      I=(-1,1),J=(2,3)              kappa=42.367   ||HF||_J/||F||=1.365e-42   -ln(ratio)/kappa=2.275   -ln(ratio)/(rho kappa^2)=0.2148
+   overlap  I=(0,3),J=(-1,1)              kappa=42.367   ||HF||_J/||F||=9.772e-33   -ln(ratio)/kappa=1.74    -ln(ratio)/(rho kappa^2)=0.1643
+   overlap  I=(0,1),J=(-1,9/10)           kappa=189.47   ||HF||_J/||F||=1.631e-34   -ln(ratio)/kappa=0.4106  -ln(ratio)/(rho kappa^2)=0.1734
+   touching I=(0,1),J=(1,2)               kappa=59.915   ||HF||_J/||F||=1.28e-32    -ln(ratio)/kappa=1.226   -ln(ratio)/(rho kappa^2)=0.1637
+   J in I   I=(0,4),J=(1,2)               kappa=42.367   ||HF||_J/||F||=9.789e-33   -ln(ratio)/kappa=1.74    -ln(ratio)/(rho kappa^2)=0.1642
+   J in I, common end I=(0,1),J=(0,1/2)   kappa=84.733   ||HF||_J/||F||=9.772e-33   -ln(ratio)/kappa=0.8699  -ln(ratio)/(rho kappa^2)=0.1643
+all assertions passed

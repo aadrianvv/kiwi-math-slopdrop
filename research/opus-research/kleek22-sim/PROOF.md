@@ -250,3 +250,11 @@ judged correct. This is not human peer review. The following is part of this doc
    are new as far as we could find.
 5. **Not checked by the referee:** the remark in Section 6 that (6) can fail for $n\ge3$; exact-arithmetic versions of
    the floating-point tests; the infinite gluing by computer.
+
+## Priority note added on 25 December 2026
+
+A Zenodo deposit dated 24 December 2026 (G. Chambers, *Lean 4 proofs for problems in convex and discrete geometry*,
+record 25583937) lists Lean-checked theorems on Klee's K22 that overlap with this text: see the priority notice in
+the [index](../README.md). Only the deposit's metadata and results table were read, not its proofs. The results
+here were committed on 22–23 December 2026 and should be described as independent and simultaneous, not as the
+only source.
