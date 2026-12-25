@@ -1,13 +1,14 @@
 ---
 id: Wave 10.3
-rank: 1
+rank: 1111
 path: results/algebra-and-coding/wave-10-3-random-bipartite-permanent-mod-3/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NEW-EXTENSION — extends Sun–Yang–Zeng arXiv:2608.06391 (uniform entries) and upgrades Hunter–Kwan–Sauermann arXiv:2603.15856 Thm 1.4 (bounds) to the exact limit
-replay: PASS
+replay: formalization/replays/check-wave10-3-cold.sh — strict 22-module cold replay, 98 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -137,3 +138,9 @@ No open gaps. Requested shared-file edits (credit only):
 
 - `catalog.tsv`, Wave 10.3, `credit_and_scope_notes` → "Credit arXiv:2608.06391 (Sun–Yang–Zeng, Jul 2026) for field-uniform equidistribution over odd prime powers via the same square-zero algebra, and arXiv:2603.15856 (Hunter–Kwan–Sauermann, Thm 1.4) for bounds 1/p ± C/p³ with i.i.d. non-constant entries over F_p. Retained novelty: exact limit 1/p for independent atom-capped entries over F_p (p odd prime), answering Barbados 2017 problem 4."
 - `RANKING.md` row 1 blurb: append "Prior bounds 1/p ± C/p³ for i.i.d. entries: Hunter–Kwan–Sauermann (2026); uniform-entry case: Sun–Yang–Zeng (2026)."
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave10_3_ranked_closure`, packaging the general fixed-odd-prime uniform law for actual mathlib permanents under every independent atom-capped entry law together with the literal uniform-`0/1` modulo-three workshop model. The explicit product-law semantics and all weight axioms are checked locally.
+
+The strict 22-module cold replay exited zero with 98 reports using only `propext`, `Classical.choice`, and `Quot.sound`. External scripts remain sanity-only. See `formalization/WAVE10-3-SCOPE.md`.

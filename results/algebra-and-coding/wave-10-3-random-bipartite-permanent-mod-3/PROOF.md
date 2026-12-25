@@ -342,3 +342,17 @@ $`\mathrm{per}\bmod 3`$ for 0/1 matrices with $`n\le4`$ and seeded Monte Carlo
 estimates up to $`n=14`$ (Barbados model at $`n=14`$: frequencies
 $`0.329, 0.336, 0.335`$). Exact commands, expected output and runtimes are in
 [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+[`wave10_3_ranked_closure`](../../../formalization/KiwiLean/Wave10_3Closure.lean)
+proves the actual `Matrix.permanent` law is asymptotically uniform over every
+residue modulo each fixed odd prime, uniformly over all independent entry laws
+with a common atom cap. It also proves the literal uniform-`0/1` modulo-three
+workshop model as a direct instance, including its probability-mass axioms.
+
+From `formalization/`, run `./replays/check-wave10-3-cold.sh`. The strict
+22-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and 98 axiom reports using only `propext`, `Classical.choice`,
+and `Quot.sound`. External scripts remain sanity-only. See
+[the verification record](../../../formalization/WAVE10-3-SCOPE.md).
