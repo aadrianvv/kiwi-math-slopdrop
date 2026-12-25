@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Uniform multiplicative lower bound for all countable tests under an arbitrary summable near-end displacement. Both shell floors proved jointly, including singular Gaussian laws; not the full original R033 persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.GaussianTighten",
+      "source": "8dbc980e9b8a759ec14eb696d8a6721ed3a1328b79b2b142e583157251cbff3a",
+      "object": "545e435ebf87be7c2f2dacf7b3eaa0bec5965f0c72710d0292b2f6afffb01e1c",
+      "deps": {
+        "KiwiLean.R007.GaussianBlockPrice": "36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802"
+      },
+      "log": "'KiwiLean.R033.finite_tighten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/GaussianTighten.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalNearTighten",
+      "source": "930a245a311bde710ee51abd28bfac9a4755dd854f6b347ce32a73f2f0161def",
+      "object": "128dcba58ada54ef52f5da30fdd5ea6603308e8a2b8533c112cbcf688cdda7fb",
+      "deps": {
+        "KiwiLean.R033.GaussianTighten": "545e435ebf87be7c2f2dacf7b3eaa0bec5965f0c72710d0292b2f6afffb01e1c",
+        "KiwiLean.R033.WindowShellFloor": "1b0c72311388356c87e73efb631a54c3fd3aae2a6f5f55499e64352bcf74a71a"
+      },
+      "log": "'KiwiLean.R033.two_end_shell_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.physical_near_tighten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalNearTighten.lean"
+    }
+  ]
+}
