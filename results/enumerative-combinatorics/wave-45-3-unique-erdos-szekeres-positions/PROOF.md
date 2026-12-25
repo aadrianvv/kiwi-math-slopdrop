@@ -1,7 +1,7 @@
 > **ID:** `Wave 45.3` · **Category:** Result on Externally Posed Problem
 > **Field:** Permutations, words and enumeration · **Source Year:** 2012
 > **Target / Source:** [MathOverflow 91959](https://mathoverflow.net/q/91959)
-> **Verification Status:** ✅ Ranked characterization and exact count verified in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ `wave45_3_ranked_closure` proves the complete ranked characterization, exact position-set count, executable rolling-count correctness, and explicit `47*n^4` scalar-arithmetic bound in Lean 4. [Full scope and strict seven-module replay](../../../formalization/WAVE45-3-UNIQUE-POSITIONS-SCOPE.md), with 15 allowed-axiom reports.
 > **Scope & Prior-Work Credit:** Prior Lean proof in open-math-agents treats the n=2 first-position constraint (and MO thread reports first-position work). Retained scope: arbitrary-n characterization and exact count.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-45-3.md)

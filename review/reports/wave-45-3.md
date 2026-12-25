@@ -1,13 +1,13 @@
 ---
 id: Wave 45.3
-rank: 49
+rank: 1855
 path: results/enumerative-combinatorics/wave-45-3-unique-erdos-szekeres-positions/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
 correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — MO 91959 unanswered; Seidenberg rank labelling, Romik EES, Myers are background
-replay: PASS
+replay: formalization/replays/check-wave45-3-unique-positions.sh — strict seven-module cold replay, 15 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -93,4 +93,13 @@ SANITY-ONLY. Command and expected output added to the proof file.
 ## 8. Open gaps and coordinator requests
 
 None. The catalog scope/credit text is accurate except that the open-math-agents prior-Lean
-remark is unverified by this review (kept as is). Rank 49 looks fine.
+remark is unverified by this review (kept as is). The current `integration/ranking.tsv` assigns rank 1855.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Re-checked the actual order-embedding and `UniqueMonotoneAt` definitions against the ranked question.
+They count sorted position sets and exclude every second increasing or decreasing subsequence.
+Added `Wave45_3Closure.lean`, whose `wave45_3_ranked_closure` conjoins the two-direction characterization,
+exact position-set count, executable rolling-count correctness, and explicit `47*n^4` arithmetic bound.
+The strict seven-module cold replay checks source hashes, uses warnings as errors and `--error=hasSorry`,
+and reports only `propext`, `Classical.choice`, and `Quot.sound` in all 15 axiom audits.

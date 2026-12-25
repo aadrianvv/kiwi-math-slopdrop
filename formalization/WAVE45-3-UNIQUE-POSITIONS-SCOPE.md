@@ -1,31 +1,30 @@
 # Wave 45.3: positions of the unique Erdős–Szekeres subsequence
 
-[WangYao, MathOverflow 91959 (2012)](https://mathoverflow.net/q/91959) asks
-how many position sets can form the unique monotone subsequence of length
-n+1 in a permutation of length n²+1. The checked theorem
-`monotone_position_characterization` gives the exact criterion, with indices
-starting at zero, for every positive n. It includes both the necessity proof
-via increasing/decreasing ending ranks and the explicit realizing permutations.
-Complementing the values handles either monotone orientation.
+Status: ✅ `KiwiLean.Wave45_3.wave45_3_ranked_closure` proves the complete ranked statement and passes the strict seven-module cold replay with 15 allowed-axiom reports.
 
-The checked theorem `count_unique_positions` proves the exact count of
-position sets (not realizing permutations). It uses the interval of feasible
-columns to subtract only consecutive overlaps. `dp_correct` proves the
-prefix recurrence actually counts weakly increasing gap sequences, and
-`fset_eq_dp` proves that those sequences enumerate the required position
-embeddings. The executable `countRolling`
-builds each row with a single prefix scan and an interval mask. It counts
-diagonal bands and adjacent overlaps only. `countRolling_correct` proves that
-this executable returns the exact cardinality for every positive n.
+## Ranked statement and Lean semantics
 
-`countArithmetic_quartic` bounds its scalar-arithmetic cost model by 47 n⁴:
-each noninitial prefix scan adds once per previous-row entry, the final row
-is summed once, and the budget covers evaluating the row bounds and the
-outer loop’s count arithmetic. The model counts unit-cost arithmetic on the
-bounds and counts, not bit operations, comparisons, control, or allocation.
-No machine time or peak-space bound is claimed. The rectangular extension
-and the asymptotic density are separate companions outside this Lean proof.
+[MathOverflow 91959](https://mathoverflow.net/q/91959) asks how many position sets can form the unique monotone subsequence of length `n+1` in a permutation of length `n²+1`, and for an exact counting method. For every positive `n`, the closure packages:
 
-Replay from any working directory:
-`bash formalization/replays/check-wave45-3-unique-positions.sh`.
-These proofs use no external certificate and rely only on Lean's standard axioms.
+- `monotone_position_characterization`: an order embedding `e : Fin (n+1) ↪o Fin (n*n+1)` satisfies `UniqueMonotoneAt e` iff some column `c : Fin n` satisfies all the explicit `Bounds c e` inequalities.
+- `count_unique_positions`: the exact cardinality of the subtype of realizable position embeddings, expressed as diagonal DP counts minus consecutive overlaps.
+- `countRolling_correct`: the executable rolling-prefix evaluator returns that exact cardinality.
+- `countArithmetic_quartic`: the associated scalar-arithmetic cost is at most `47*n^4`.
+
+An order embedding is the literal sorted tuple of a position subset, so the cardinality counts position sets rather than realizing permutations. `UniqueMonotoneAt` requires an actual permutation for which `e` is increasing or decreasing and every increasing-or-decreasing embedding of length `n+1` equals `e`; thus a second subsequence of either orientation is excluded. The iff includes both necessity via ending ranks and sufficiency via the explicit realizing permutation.
+
+The DP correctness theorem `dp_correct` proves that the prefix recurrence counts the required bounded weakly increasing gap sequences. `fset_eq_dp` transfers that count to the actual finite position sets. The runtime bound concerns unit-cost scalar arithmetic on bounds and counts, not bit operations, comparisons, control, allocation, machine time, or peak space.
+
+## Ranked boundary
+
+The rectangular extension and asymptotic density companion are outside this ranked row and are not claimed. No external certificate, finite sample, or published enumeration theorem is a premise. The separate Python replay is sanity-only and is not used by the Lean proof.
+
+## Verification
+
+From `formalization/` run:
+
+```bash
+./replays/check-wave45-3-unique-positions.sh
+```
+
+The replay checks source hashes and rebuilds all five support modules, `Wave45_3UniquePositions.lean`, and `Wave45_3Closure.lean` from an empty local olean directory with `-j1 -DwarningAsError=true --error=hasSorry`. All 15 reports use only `propext`, `Classical.choice`, and `Quot.sound`; `sorry`, `admit`, `native_decide`, and custom axioms are rejected.
