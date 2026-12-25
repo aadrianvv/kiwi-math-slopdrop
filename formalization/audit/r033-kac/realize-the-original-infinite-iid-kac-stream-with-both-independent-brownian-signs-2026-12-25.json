@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Reconstruct the exact law of the whole infinite coefficient stream for the centered variance-one logarithmic-moment hypothesis. Both physical Brownian signs have joint independent Brownian laws. Simultaneous all-block, all-real-cut and both-jump primitive coupling has the native squared price; compact-end one-block comparisons include zero frequency. This is not the final rare-event leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.SignsFromMaximalPaths",
+      "source": "dcfe6f656f9be8b41add8ad6741e733dcd143348964beca68fcfe6df8083adf8",
+      "object": "80ef6e7f7c41f5c0526cfe96e416874a69c8e97d7fc5a061141f48fc1c4e3a2b",
+      "deps": {
+        "KiwiLean.R033.SignedPrimitiveLaw": "7898c75ccb1c2760897ca3f409540f1826fab220df704cea6d8638283c4bf608",
+        "KiwiLean.R033.PhysicalInterleaveLaw": "6df786120e3c11b7e433810e21778a8ea8d4d19816c4eb935a8fdde80541b375",
+        "KiwiLean.R033.PhysicalMarkDefs": "bd88233e55774ddad63041a32d83dd36b8a4ec0589435cffe9cb7d54881862d9",
+        "KiwiLean.R033.SignedNumericRate": "5e52bf642b17f4fa30f6748e948f8046f1f3863dcfbc885ababe8387ea2ed0e6"
+      },
+      "log": "'KiwiLean.R033.signed_blocks_of_maximal_paths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignsFromMaximalPaths.lean"
+    },
+    {
+      "module": "KiwiLean.R033.AllSignedBlocks",
+      "source": "cfc4de6c6a0a34ef2655da23dcd1a2be40add6d23c7abc18efcf88f93219bb3e",
+      "object": "4fe6adbdab4d11b380dfaa135d13500c4924e7857a3889932e9351c67e4f70f3",
+      "deps": {
+        "KiwiLean.R033.AllCellBudgets": "32d060b5ed16586fb0353cd399e5e3c6e4afae787e882616caefb44324fc841a",
+        "KiwiLean.R033.AllDyadicPaths": "a2fda93bc36bbdcc4c711c3e4d5cab741a527b38e6c58560db7372122cead936",
+        "KiwiLean.R033.SignsFromMaximalPaths": "80ef6e7f7c41f5c0526cfe96e416874a69c8e97d7fc5a061141f48fc1c4e3a2b"
+      },
+      "log": "'KiwiLean.R033.all_physical_dyadic_primitives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/AllSignedBlocks.lean"
+    },
+    {
+      "module": "KiwiLean.R033.InfiniteSignedBlocks",
+      "source": "b307229c1224fc4661dc90e2432fda537937e5adee684553d890b609751dbe22",
+      "object": "46a4c74d517260240efea60c02c9df42d4c1edf0430495f18754b44fa2f66e36",
+      "deps": {
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+        "KiwiLean.R033.AllSignedBlocks": "4fe6adbdab4d11b380dfaa135d13500c4924e7857a3889932e9351c67e4f70f3"
+      },
+      "log": "'KiwiLean.R033.independent_physical_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/InfiniteSignedBlocks.lean"
+    },
+    {
+      "module": "KiwiLean.R033.OrdinaryPhysicalKac",
+      "source": "32b612b2b6d2df5d20cf2e345e7e19073041d955559c0d8a7dacafe521a2e7e5",
+      "object": "e7535212f7457f9e093cf54817e9dede8ff4ddf347b9397db9d1cbf98fec8002",
+      "deps": {
+        "KiwiLean.R033.InfiniteSignedBlocks": "46a4c74d517260240efea60c02c9df42d4c1edf0430495f18754b44fa2f66e36",
+        "KiwiLean.R033.ThreeOrderingLaw": "11571ca56687ad2a9ee57f26e136d141586eb3e80996cb0091b97717da93dbf0"
+      },
+      "log": "'KiwiLean.R033.raw_physical_Kac_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OrdinaryPhysicalKac.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalRightFrequency",
+      "source": "ebd7882a6d37bbca9407438fecd498087193cb637314b94a650e992761ededda",
+      "object": "494d8b24aca245c87536dac469208fd981b00f773fa348a4fdbfe53fa72f179f",
+      "deps": {
+        "KiwiLean.R033.EndpointStieltjes": "a6a17061ac74c9d006a6cb3652a3853e1185c1c9a91772a753097322954d0998"
+      },
+      "log": "'KiwiLean.R033.rightFrequency_block_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalRightFrequency.lean"
+    },
+    {
+      "module": "KiwiLean.R033.LiteralSignedReads",
+      "source": "71a8f73d0c619ff7e4e7b2ffd66c16063e7c0444f0c8b3376192318343e3cfab",
+      "object": "9e28caca076fc6631e9b1efbf35cf96e059546eafa03afa3c7827dcfa6972520",
+      "deps": {
+        "KiwiLean.R033.InterleavedIID": "2688ed90e41042b2ed2acf7166877719dda2428693bfe7da6043fdd82893ad42",
+        "KiwiLean.R033.PhysicalOrderDefs": "56009acd9c81d06c968decefbd6420b0dac79df23f116bdb827cd42e70559d16"
+      },
+      "log": "'KiwiLean.R033.literal_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.sampleRead_is_physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/LiteralSignedReads.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightSignBlock",
+      "source": "92f60e91c6d3370fc4a589963573565036ceba557e29f7fdaac157e676c9fb0b",
+      "object": "2b5ea3bd7346e1d529e9fc1a875dabb757aeef1b34d25c8e393717055fe6ce03",
+      "deps": {
+        "KiwiLean.R033.PhysicalRightFrequency": "494d8b24aca245c87536dac469208fd981b00f773fa348a4fdbfe53fa72f179f",
+        "KiwiLean.R033.MeshPrimitive": "f3c527b6f4a79b2fc91ddd4280ab45eddb70403c25e35979186bb81cd6b1dafe",
+        "KiwiLean.R033.PhysicalOrderDefs": "56009acd9c81d06c968decefbd6420b0dac79df23f116bdb827cd42e70559d16"
+      },
+      "log": "'KiwiLean.R033.true_right_block' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightSignBlock.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SechHolders",
+      "source": "3524d577741f2b710a55231397c7384bd6321c4ac4f3c5b7ebeba778664e7868",
+      "object": "d0f80206b24ae7ce613e8d29888f84a939a9af464546b15b22b06a0048efafe3",
+      "deps": {
+        "KiwiLean.R033.SechBrownianQuarter": "e71c60da91ecd25b88b95a692d337e94355c7e0bf0bcb667ef732394c6d57b82",
+        "KiwiLean.R033.PhysicalHolders": "d4ed91f6f82905fe897c7f4de32b4d276e670524249fe0c5a8a361c51ed7f9cc"
+      },
+      "log": "'KiwiLean.R033.sech_all_moment_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SechHolders.lean"
+    }
+  ]
+}
