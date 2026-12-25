@@ -1,0 +1,35 @@
+{
+  "parent": "57a0cdff12700cabe202b5c287181b882828e6e3",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorReferenceRings": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorRankedConditioning": "76c635a87b4779753756e0d80a7537f49b553290053edb074feb204409386fe2",
+        "KiwiLean.R404.Dec25CorridorSingleRealization": "469dc1298274a805ba4a7e4c08cf09964b9d7b44da89dc4fddecc447647b267b"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "6ba695f643b276b001541d2e500162bcaa880ae822998cf3a55b73891f1fc208",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "dc006adc16f51d7e8452eb3b6dc48d6580e9d63540db048a3470f9f12542d68a",
+      "peak_rss_kb": 4179320,
+      "source": "513417e3c80e6447f1484909ef1de32de7432f5eb239653bfb85ecfc221614a1",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.ranked_conditioning_from_one_realization' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorOpenArmPrices": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorOpenWitnessPrice": "a8821c9dbaf36d614e7dedb3e4b0d99278ec6de5bb35e883958a556bc0f90782",
+        "KiwiLean.R404.Dec25CorridorReferenceRings": "dc006adc16f51d7e8452eb3b6dc48d6580e9d63540db048a3470f9f12542d68a"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "ec6a42e9e086127fe296c599191cac85dfbabb8d7bb4efd044cd2db7354f2ea2",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "790e07e9d271c41ec12fe427abbbf8c35b3d2bec02ff7ee331e30f2973f102c6",
+      "peak_rss_kb": 4170724,
+      "source": "d8bf2c44af539a3a3fe3bb6e8e88ae6e04c1098baa58dbcce0b2dcd2085ab4d0",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.ranked_conditioning_from_open_arm_prices' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
