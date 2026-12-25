@@ -43,3 +43,17 @@ Carlo illustration) was drafted but not saved or run: the session's permission c
   Route that fails, for the record: the exact recursion for the joint capacity on Gamma x B uses S/(1+S), S = sum q/(1-q), which is not
   concave in (q_1,...,q_m), so Jensen's inequality does not give the comparison level by level. It does for spherically symmetric trees, by
   averaging over automorphisms. The constant in the comparison is larger than 1 in general.
+
+## Third round (25 December 2026) - closing entries
+
+- **Benjamini, Warwick 2015 Question 5 (inverse-square equilibrium on the line)**. NOT NEW: already answered by
+  arXiv:2610.06944 (2026, title states the result; found by OpenAlex after our proof was written; text not compared). Our own proof,
+  unrefereed, is in `../inverse-square-equilibrium/PROOF.md`. Not to be counted as a closed problem.
+- **Gournay/Mathieu, Warwick 2015 Question 6 (are Green balls Folner?)**. PAPER SKETCH ONLY, nothing written out or checked. With M(t)=t|B_t|:
+  unit flux through each level set suggests |dB_t| >= c/t, so the boundary ratio is >= c/M(t). Hoped for: non-Liouville => M bounded on
+  many radii => not Folner; Liouville => M(t)->infinity off a sparse set of radii => Folner along most radii. Missing: proofs of both,
+  and every radius in the Liouville case (ties, boundary edges on which G is nearly flat). Next step: write the non-Liouville half.
+- **Peres-Sousi fixed-shape Pascal principle**. No result. The first-order one-jump test (flux of the normal derivative) is passed by every
+  centrally symmetric shape, so it cannot classify. Next step: second-order (Hessian) one-jump test, or two jumps.
+- **Pitman-Tang Patterns, Open Problem 2(2)**: too loosely posed to close. **Pemantle Conjectures 3, 4**: no idea independent of the
+  unrefereed text; the unrestricted form of 3 is already false (Sidorenko-type counterexample noted in the repo).

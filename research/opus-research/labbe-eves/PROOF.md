@@ -237,3 +237,29 @@ system and was not retried. The wording change below has not been carried out in
 7. **Literature.** No earlier resolution found (OpenAlex with 22 citing titles, zbMATH, Crossref in part, the
    arXiv API, the web). Worth citing: Achaz–Lambert–Schertzer (arXiv:1801.00683), which restates Conjecture 1.8
    only. Not reached: Semantic Scholar, MathSciNet, Google Scholar, the citing theses.
+
+## Remarks added after the second review
+
+A second independent AI referee found **all three statements correct, with no gap and no repair needed**
+([report](../labbe-eves-review2/REPORT.md)). Not human peer review.
+
+1. **Own analysis first.** With y the mass outside the first Eve and q a sub-type's share of it, q is a martingale
+   with bracket q(1−q)V(y)dt, V(y) = y∫(u/(u+(1−u)y))²ν(du). With L = log(1/y), ∫V dL is infinite exactly when
+   there is no dust; L moves at speed about c + ∫_{u>y}uν(du) when the logarithmic moment is finite and
+   superlinearly when it is infinite. This gives the same thresholds as the text.
+2. **Small jumps in the example of (3):** their contribution is summable (the occupation bound gives
+   ∫σ^{−3/2}dσ < ∞); the example is in "Infinite no dust" as the source defines it.
+3. **Positive probability to almost surely:** the outside mass δ → 0 gives P(Eves) ≤ δ + o(1), and that
+   probability does not depend on δ, so it is 0; no zero-one law is needed.
+4. **Theorem 2 for irregular Λ:** a pointwise generator bound with the obvious logarithmic test function would
+   fail; the corrector KΨ_N fixes this with constants independent of N. A floating-point stress test on a lacunary
+   Λ kept the ratio in bound (10) at or below 0.80 for N = 20 to 8000.
+5. **Simulation** (the referee's own code, evidence only), tracking E[4q(1−q)] until log(1/y) reached 1e40:
+   infinite-moment example, plateau at 0.779; finite-moment case, decay to 0.031.
+6. **Known theorems:** no contradiction. Labbé's Theorems 1.6 and 1.11 and Proposition 1.9 do not cover the
+   counterexample; every Beta(2−α, α) case has a finite logarithmic moment near 1; in Duquesne–Labbé's Theorem 2
+   branching processes lack the common catastrophes y → (1−u)y that cause the failure here.
+7. **Independence.** This file ends with a summary of the first review, which the second referee saw while reading
+   the proof, after its own analysis was written and before its verdicts; it opened the first referee's folder
+   only afterwards. The two reports agree on every point.
+8. **Not checked:** the standard lookdown, duality and coming-down facts and Labbé's Proposition 1.3.

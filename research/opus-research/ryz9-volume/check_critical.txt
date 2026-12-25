@@ -1,0 +1,11 @@
+multiplier of degree 2 : -2.3504628
+multiplier of degree 4 : 3e-07
+multiplier of degree 6 : 0.5276544
+multiplier of degree 8 : -0.0890844
+multiplier of degree 10 : -0.2378849
+[D2S(P4,1)]_4 = 3.5256494424871954  formula 3.525694564357323
+[D2S(P4,P6)]_4 = 0.4930964246372961
+[D2S(P4,P8)]_4 = 0.7106428633522873
+[D2S(P4,P10)]_4 = -6.816741445015922e-06
+[D2S(P4,P12)]_4 = -7.333844567632402e-06
+[D2S(P4,P4)]_4 = 0.5705816392669882  predicted y0/eps ->  -0.08091865748065798

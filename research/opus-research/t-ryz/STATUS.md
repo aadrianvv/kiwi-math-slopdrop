@@ -44,3 +44,16 @@ t = 1, ℓ± = tangent lengths as in ryz9/PROOF.md. Condition: ℓ₊(φ)+ℓ₋
 - **Q9, i = n (slab volumes), n ≥ 3, n ≠ 4: new lead, works on paper.** (i) First moment of a section of a body of revolution is an integral with the kernel of dimension
  n+2: V′(θ)/sin θ ∝ T^{(n+2)}[(|γ|²)′/(2 sin u)]. (ii) Compare K with an explicit body L_y (three even modes y): the y's freeze rotation number and κ and solve the
  kernel equation. (iii) Resonance degree L = p+1 with p from ryz19-dims for dimension n+2. Being written up in ../ryz9-volume/.
+
+## Final state (25 December 2026, campaign wound down)
+
+| lead | state | most promising next step |
+|---|---|---|
+| Q19/20, n >= 3, n != 4 | done, [ryz19-dims](../ryz19-dims/PROOF.md), refereed by an AI referee | - |
+| Q9, i = n, n >= 3, n != 4 | complete text proof, **not refereed**: [ryz9-volume](../ryz9-volume/PROOF.md) (negative) | referee (3.2), (4.1), the Claim in Proposition 2 |
+| Q9, i = n, n = 4 | open; resonances exist, but D kappa = 0 (formula (4.1), lambda = 1) | freeze another quantity instead of kappa, or show that kappa is constant for n = 4 |
+| Q9, i = n, n = 2 | open; no isolated resonance | same obstruction as Q19, n = 2 |
+| Q9, i < n, n >= 3 | not attempted | - |
+| Q19, n = 2 and 4 | left; obstruction in "Session 2" above | - |
+| Q13 | left; numerical evidence for "yes" near the ball, no proof | - |
+| Q11, 14, 15, 16 | surveyed only, no new idea | - |
