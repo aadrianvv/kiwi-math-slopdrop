@@ -7,6 +7,9 @@ if [[ $# == 0 ]]; then set -- R404 R007 R419 R420 R411 R418 R407 R408 S0005; fi
 modules=()
 for result in "$@"; do
   case "$result" in
+    R007)
+      while IFS= read -r mod; do modules+=("$mod"); done < replays/r007-modules.txt
+      ;;
     R404)
       bash optional/r404-schoenflies/prepare.sh
       modules+=(KiwiLean.R398.Dec23CriticalStripWindows)
@@ -236,27 +239,6 @@ for result in "$@"; do
       modules+=(KiwiLean.P25b.{Strip,StripRules,StageReserve,TrimStrip,LocalCopy})
       modules+=(KiwiLean.P25b.{Slice,Semantics,Corridor,Document,ReadPicture,LabelledAge})
       modules+=(KiwiLean.P25b.{SampleStrip,StretchBound,LongStrip,StageBest,Capping,Ranked})
-      ;;
-    R007)
-      modules+=(KiwiLean.R007.{AllAreaCap,PartitionPrice,CubicBallot,ExactWingTail,ExactWingEnergy})
-      modules+=(KiwiLean.R007.{ForwardCuts,AverageBallot,RobustCount,GraphicalPower})
-      modules+=(KiwiLean.R007.{CentralBuffer,CompactCarrier,BufferedSplice,CarrierBins,CarrierPrice,PairComparison,ComparisonPower})
-      modules+=(KiwiLean.R007.{SignWitness,CoordinateSpread})
-      modules+=(KiwiLean.R007.{WindowEnergy,WindowTest,WindowIteration,SparseCuts,GraphicalUpper})
-      modules+=(KiwiLean.R007.{ProbeTest,ProbeIteration,TwinSteps,TwinCuts,ComparisonUpper})
-      modules+=(KiwiLean.R007.{TiltedPrices,TiltedSpread})
-      modules+=(KiwiLean.R007.{TiltedMoment,TiltedMGF,TentScales,TentFunction,TentLoss,TentAccumulation,PeakPenalty,DominanceBudget,DominanceUpper})
-      modules+=(KiwiLean.R007.{PrefixReserve,PrefixTransfer,PrefixSlope,LowSurvivalTransfer,LowDyadicScales,LowDyadicBlock,LowDyadicTransfer,LowDyadicSampler,LowDyadicUpper})
-      modules+=(KiwiLean.R007.{LogCell,LogCellEnergy,LogCellPair,LogCellField,LogCellTail,LogCellGuard,LogCellInterval,LogCellTilt,LogCellRate})
-      modules+=(KiwiLean.R007.{RateScales,RateBarrier,RateLosses,RatePrice,RateSelection,RateConjugate,StationaryUpper,LowerTilt,LowerField})
-      modules+=(KiwiLean.R007.{ArrayHarris,HarrisEvent,LowerTransfer,WeightedBallot,BallotMass,BallotEnergy})
-      modules+=(KiwiLean.R007.{BallotCuts,FullCuts})
-      modules+=(KiwiLean.R007.{LowSurvivalLower,AtomSmooth,PacketSmooth,LowCharge,TailTicket,TailReserve,TailBallot,TailAccepted,BitCorrelation,JointBallot})
-      modules+=(KiwiLean.R007.{HighCuts,LowerMixture,ReserveScales,ReserveLosses,ReserveTransfer,StartCharge,StartScale,StartPrice,StationaryExponent})
-      modules+=(KiwiLean.R007.{TwinTransfer,TwinSlope,TwinExceptions,TwinCosts,TwinLimits,TwinRate})
-      modules+=(KiwiLean.R007.{MiddlePath,MiddleMean,MiddleDrift,MiddleLaw,MiddleEffect,MiddleBias,MiddleCost,MiddleJoin,MiddleSeries,MiddleReserve,MiddleFinish,MiddleGeometry})
-      modules+=(KiwiLean.R007.{MiddleClip,MiddleOrder,MiddleAccess,MiddleProduct,MiddleScale,MiddlePrice,DominanceExponent})
-      modules+=(KiwiLean.R007.{CountableAssociation,PersistenceInf,CuspPath,CuspPersistence,Exponents})
       ;;
     S0005)
       modules+=(KiwiLean.S0005.{Harmonic,PairAverage,Mode})

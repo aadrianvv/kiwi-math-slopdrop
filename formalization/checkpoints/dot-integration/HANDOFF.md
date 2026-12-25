@@ -93,7 +93,21 @@ area sum. In #7, Rim.road_bracket gives the radial price bounds using
 two-terminal paths. In #33, EnlargedShortOptimal gives the unconditional
 index-12 optimum and the index-10 optimum through radius nine.
 
-These are intermediate results. All four ranked statements remain open in Lean.
+## Partition equivalents
+
+[PartitionConstants](../../KiwiLean/R007/PartitionConstants.lean) proves
+the full #12 statement, including the ordered probability and both ratios.
+The proof of tightness combines the negative slope estimate with truncation
+of the area sum and the last contrast. See [R007 scope](../../R007-SCOPE.md)
+for the replay covering 1,158 local modules. Only that dependency list
+and release records belong on main. Keep the research branch separate.
+
+For #7, [RouteSnapshot](../../KiwiLean/R404/RingRoughRouteSnapshot.lean)
+reduces the conditioning limit to domain charts and two couplings for
+ordinary paths. For #23, the reverse pulse estimate controls the modulus
+of continuity. For #33, [DepthThreeComplete](../../KiwiLean/S0047/EnlargedTenDepthThreeComplete.lean)
+reduces the outstanding index-10 cases to the second depth. These three
+ranked statements remain open.
 
 ## Historical handoff at 514ca2d7a
 

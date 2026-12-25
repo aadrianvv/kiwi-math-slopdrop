@@ -1,68 +1,63 @@
 # R007 · Graphical partitions and dominance
 
-## Checked exponents
+## Leading constants
 
-[Exponents](KiwiLean/R007/Exponents.lean) proves
-`KiwiLean.R007.exponents` with no hypotheses. Write p(n) for
-the probability that a uniformly chosen partition of n is graphical,
-and q(n) for the probability of dominance against its conjugate. For two
-independent uniform partitions of n, let u(n) be the probability of
-dominance in a specified direction and r(n) the probability of
-comparability.
+[PartitionConstants](KiwiLean/R007/PartitionConstants.lean) proves
+`KiwiLean.R007.partition_equivalents` without hypotheses. It gives
+the [ranked equivalents](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md)
+with finite positive constants G and C and a common persistence exponent θ.
 
-* −log p(2n) / log n tends to θ/2.
-* −log q(n) / log n tends to θ/2.
-* −log u(n) / log n and −log r(n) / log n both tend to θ.
+| Probability | Equivalent | Sizes |
+| --- | --- | --- |
+| p(n), a uniform partition is graphical | G n^(−θ/2) | even n |
+| q(n), its conjugate dominates it | G n^(−θ/2) | all n |
+| r(n), two independent uniform partitions are comparable | C n^(−θ) | all n |
+| u(n), the first dominates the second | (C/2) n^(−θ) | all n |
 
-Here 0 < θ ≤ 1/2. [CuspPath](KiwiLean/R007/CuspPath.lean) constructs
-a continuous centered Gaussian process with covariance
-(1 + |t|/2) exp(−|t|/2). Write S(T) for its probability of remaining
-nonnegative throughout [0,T]. [CuspPersistence](KiwiLean/R007/CuspPersistence.lean)
-identifies θ as the infimum of −log S(T) / T over T > 0 and proves
-that exp(θT) S(T) has a finite positive limit D. These claims hold
-for every continuous centered Gaussian process with that covariance.
-[Exponents](KiwiLean/R007/Exponents.lean) also converts the log(2n)
-normalization in [DominanceExponent](KiwiLean/R007/DominanceExponent.lean)
-to log n.
+In particular r(2n)/p(2n)² tends to C/G² and p(2n)/q(2n) tends to 1.
+The constants are implicit. [NormalizedEndpoints](KiwiLean/R007/NormalizedEndpoints.lean)
+uses the uniform law on `Nat.Partition n`, with graph realizability
+defined in [DiagramDegrees](KiwiLean/R007/DiagramDegrees.lean).
+[PairComparison](KiwiLean/R007/PairComparison.lean) compares both
+directions of dominance under the product law.
+[TieEquivalent](KiwiLean/R007/TieEquivalent.lean) makes the diagonal
+collision negligible at the scale of the main term.
 
-The graphical and comparability conclusions give the rates in the
-[exponent theorem](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md).
-The even argument is essential because the sum of graph degrees is even.
-Replacing log(2n) by log n leaves the limit unchanged.
+## From survival to the joint constant
 
-## Proof
+[CuspPath](KiwiLean/R007/CuspPath.lean) constructs a continuous centered
+Gaussian process of covariance (1 + |t|/2) exp(−|t|/2). For any such
+process, S(T) denotes its probability of remaining nonnegative on [0,T].
+The theorem identifies θ with the infimum of −log S(T)/T over T > 0,
+proves 0 < θ ≤ 1/2, and gives a positive limit for exp(θT) S(T).
 
-[StationaryUpper](KiwiLean/R007/StationaryUpper.lean) gives the upper
-bound at every power below θ/2. For the other direction,
-[LowSurvivalLower](KiwiLean/R007/LowSurvivalLower.lean) establishes a positive
-margin at the end of the low cuts. [JointBallot](KiwiLean/R007/JointBallot.lean)
-uses exchanges preserving the exact size to control both the later cuts
-and the final slope. [ReserveTransfer](KiwiLean/R007/ReserveTransfer.lean)
-passes to uniform partitions and [StartPrice](KiwiLean/R007/StartPrice.lean)
-shows that the resulting bound suffices at every power above θ/2.
+The last joint limit uses a finite measure on three coordinates of the
+first quarter of the two arrays. These record the cut tolerance and
+the two centered areas.
 
-[TwinRate](KiwiLean/R007/TwinRate.lean) proves that n^σ times the
-comparison probability tends to zero for every σ < θ, for both ordered
-dominance and comparability of independent partitions. The matching
-lower estimate uses [MiddleCost](KiwiLean/R007/MiddleCost.lean)
-to enforce margins in dyadic blocks and
-[MiddleProduct](KiwiLean/R007/MiddleProduct.lean) to complete both
-partitions at the prescribed size. [MiddlePrice](KiwiLean/R007/MiddlePrice.lean)
-controls the cost of the blocks.
-
-## Remaining scope
-
-The positive
-[leading constants](../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/equivalent.md)
-for the partition probabilities require further work. D above concerns
-the Gaussian process only.
+1. [ExactRawOrthantLimit](KiwiLean/R007/ExactRawOrthantLimit.lean)
+   proves convergence for every fixed choice of lower thresholds on
+   the slope, area sum and area difference.
+2. [ExactQuarterMassCap](KiwiLean/R007/ExactQuarterMassCap.lean) bounds
+   the mass after exponential damping and controls the negative slope tail.
+   On each remaining range of slopes, [ExactRawTails](KiwiLean/R007/ExactRawTails.lean)
+   controls the area sum and the positive terminal contrast. The last cut
+   then bounds both centered areas and the positive slope in
+   [ExactReflectedBox](KiwiLean/R007/ExactReflectedBox.lean).
+3. [ExactWeightedTight](KiwiLean/R007/ExactWeightedTight.lean) establishes
+   tightness. [ExactWeakOrthants](KiwiLean/R007/ExactWeakOrthants.lean)
+   identifies the weak limit, and
+   [ExactRankedQuarterLimit](KiwiLean/R007/ExactRankedQuarterLimit.lean)
+   transfers it to the probabilities at fixed size.
 
 ## Replay
 
-From the repository root with the pinned toolchain, run
+Run the following command at the repository root with the pinned Lean toolchain.
 
 ```bash
-bash formalization/replays/check-top50-progress.sh R007
+bash formalization/replays/check-r007.sh
 ```
 
-The exponent theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+The [module list](replays/r007-modules.txt) includes all 1,158 local
+dependencies and the entry point, counted together. The final theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`.
