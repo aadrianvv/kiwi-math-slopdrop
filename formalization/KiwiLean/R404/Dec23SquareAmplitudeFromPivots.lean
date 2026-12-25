@@ -46,14 +46,14 @@ private theorem weighted_sandwich {b R:ℝ} (bp:0<b) (bsmall:b<1/8) (rp:0<R)
     (big:1 ≤ b*R) :
     let W:=∑x∈box ⌊b*R⌋₊,bump b bp (mesh R x)
     let V:=∑x∈box ⌊b*R⌋₊,bump b bp (mesh R x)*prob x R
-    weight (diskExit ((1+3*b)*R))*W ≤ V ∧ V ≤ weight (diskExit ((1-3*b)*R))*W := by
+    Clock.weight (diskExit ((1+3*b)*R))*W ≤ V ∧ V ≤ Clock.weight (diskExit ((1-3*b)*R))*W := by
   dsimp only
   rw [Finset.mul_sum,Finset.mul_sum]
   have L (x:Site) (hx:x∈box ⌊b*R⌋₊) : euclideanRadius x ≤ 2*(b*R) := by
     have bound: (siteRadius x:ℝ) ≤ b*R:=(Nat.le_floor_iff (mul_pos bp rp).le).mp (mem_box.mp hx)
     exact (euclideanRadius_le_two_siteRadius _).trans (mul_le_mul_of_nonneg_left bound (by norm_num))
   have h (x:Site) (hx:x∈box ⌊b*R⌋₊):
-      weight (diskExit ((1+3*b)*R)) ≤ prob x R ∧ prob x R ≤ weight (diskExit ((1-3*b)*R)) := by
+      Clock.weight (diskExit ((1+3*b)*R)) ≤ prob x R ∧ prob x R ≤ Clock.weight (diskExit ((1-3*b)*R)) := by
     have lx:=L x hx
     have br:3*b ≤ 1:=by linarith
     have cost:=mul_le_mul_of_nonneg_right br rp.le
@@ -73,7 +73,7 @@ private theorem weighted_sandwich {b R:ℝ} (bp:0<b) (bsmall:b<1/8) (rp:0<R)
     exact mul_le_mul_of_nonneg_left (h x hx).1 (hat_mem bp _).1
   apply Finset.sum_le_sum
   intro x hx
-  rw [mul_comm (weight _)]
+  rw [mul_comm (Clock.weight _)]
   exact mul_le_mul_of_nonneg_left (h x hx).2 (hat_mem bp _).1
 
 /-- The probability in the conclusion is the literal single-site arm
@@ -105,9 +105,9 @@ theorem square_amplitude_from_expected_pivotal {T:ℝ→Set Site} {C d:ℝ}
       dil.eventually (eventually_ge_atTop (1:ℝ)),Metric.tendsto_nhds.mp low (ε/2) (half_pos ep),
       Metric.tendsto_nhds.mp high (ε/2) (half_pos ep)] with R rp bd vol big nearlo nearhi
     rw [Real.dist_eq] at nearlo nearhi
-    have lownear: |weight (diskExit ((1+3*b)*R))*R^(5/4:ℝ)-d|<ε :=
+    have lownear: |Clock.weight (diskExit ((1+3*b)*R))*R^(5/4:ℝ)-d|<ε :=
       (abs_sub_le _ (d/(1+3*b)^(5/4:ℝ)) _).trans_lt ((add_lt_add nearlo below).trans_eq (add_halves ε))
-    have highnear: |weight (diskExit ((1-3*b)*R))*R^(5/4:ℝ)-d|<ε :=
+    have highnear: |Clock.weight (diskExit ((1-3*b)*R))*R^(5/4:ℝ)-d|<ε :=
       (abs_sub_le _ (d/(1-3*b)^(5/4:ℝ)) _).trans_lt ((add_lt_add nearhi above).trans_eq (add_halves ε))
     let W:=∑x∈box ⌊b*R⌋₊,bump b bp (mesh R x)
     let V:=∑x∈box ⌊b*R⌋₊,bump b bp (mesh R x)*prob x R
@@ -119,8 +119,8 @@ theorem square_amplitude_from_expected_pivotal {T:ℝ→Set Site} {C d:ℝ}
       change fourArm R*R^(5/4:ℝ)*(V/(R^2*fourArm R)/(W/R^2))=_
       field_simp [arm.ne',Wp.ne',rp.ne']
     obtain ⟨hh,jj⟩:=weighted_sandwich bp small rp big
-    have lower:weight (diskExit ((1+3*b)*R)) ≤ V/W:=(le_div_iff₀ Wp).mpr hh
-    have upper:V/W ≤ weight (diskExit ((1-3*b)*R)) :=(div_le_iff₀ Wp).mpr jj
+    have lower:Clock.weight (diskExit ((1+3*b)*R)) ≤ V/W:=(le_div_iff₀ Wp).mpr hh
+    have upper:V/W ≤ Clock.weight (diskExit ((1-3*b)*R)) :=(div_le_iff₀ Wp).mpr jj
     rw [eq,abs_lt]
     exact ⟨by linarith only [(abs_lt.mp lownear).1,mul_le_mul_of_nonneg_right lower power.le],
       by linarith only [(abs_lt.mp highnear).2,mul_le_mul_of_nonneg_right upper power.le]⟩)
