@@ -1,7 +1,7 @@
 > **ID:** `Audit D7` · **Category:** Result on Externally Posed Problem
 > **Field:** Posets, set systems and topology · **Source Year:** 2017
 > **Target / Source:** [Zach Teitler, MathOverflow 288872 Q2](https://mathoverflow.net/questions/288872/poset-of-nonvanishing-minors-of-a-matrix)
-> **Verification Status:** ✅ Full ranked claim · [Lean 4 alternative witness](../../../formalization/KiwiLean/AuditD7/RationalWitness.lean)
+> **Verification Status:** ✅ `audit_d7_ranked_closure` proves the full ranked claim at the explicit witness `L = 2^23`, for both the direct integer matrix and its rational image: an actual nonzero-minor antichain is strictly larger than every rank. [Full scope and strict 25-module replay](../../../formalization/AUDIT-D7-SCOPE.md), with 21 allowed-axiom reports.
 > **Supporting Proofs:** [`supporting/root-determinant-sperner-audit.md`](supporting/root-determinant-sperner-audit.md)
 > **Scope & Prior-Work Credit:** Scoped strictly to ordinary unweighted determinant minors (MO 288872 Q2), not Q1 or permanent layers (the permanent version is already proved in lefttosolve2/open-math-agents). The ranked theorem uses the explicit rational construction. The supporting audit separately discusses a characteristic-two witness and a field-by-field extension.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened and not peer-reviewed; the full ranked claim has a kernel-checked alternative witness.

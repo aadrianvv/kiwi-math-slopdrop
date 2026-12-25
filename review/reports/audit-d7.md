@@ -1,13 +1,13 @@
 ---
 id: Audit D7
-rank: 46
+rank: 1839
 path: results/posets-and-topology/audit-d7-determinant-sperner-mo288872/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
 correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — MO 288872 and its MSE twin have no answers; Left to Solve (2026-11-28) refuted only the permanent version; seed is Huh–Schröter–Wang Example 2
-replay: PASS
+replay: formalization/replays/check-audit-d7.sh — strict 25-module cold replay, 21 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -91,5 +91,15 @@ section.
 ## 8. Open gaps and coordinator requests
 
 None. Archive request: the original agent should say what "Wave42.7" (strongly Rayleigh / determinant-squared
-weighted results) referred to, if anything. Rank 46 looks reasonable (first answer to a 2017 MO
-question, Lean-checked).
+weighted results) referred to, if anything. The current `integration/ranking.tsv` assigns rank 1839.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `AuditD7/Closure.lean` with an explicit existential witness `L = 2^23`. The closure packages both
+the direct integer matrix and its rational image, including every rank inequality, the inclusion
+antichain proof, and actual nonzero-determinant witnesses. This makes the replication threshold a
+chosen witness rather than an additional premise.
+
+After correcting exponent-argument parentheses in the first wrapper, the strict 25-module cold replay
+exited zero. All 21 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`; the
+script also rejects `sorry`, `admit`, `native_decide`, and custom axioms.
