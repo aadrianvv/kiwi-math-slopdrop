@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The actual factored exterior Gaussian process admits a uniform OU upper cap. Adding the missing tail restores the full stationary sech covariance, with the corresponding true finite-grid orthant inequality. Both right orientations over a compact frequency range have a common high ceiling with uniform positive probability. The marked three-replica sum contains two conditional end moments and one ordinary untouched middle moment. Not the iid whole-line leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ThreeObservationSum",
+      "source": "0d32ebddea3f048c4f7252398c67df4fae6fabafcebea9e4f6ecf71e50c86a0b",
+      "object": "8da146fc24fd7e0490375d96ee3a00c79306ae00450939d35296cfbe6ec08cbd",
+      "deps": {
+        "KiwiLean.R033.ThreeReplicaPosterior": "67c5d0fe015ae11b0a3a4c640b8a0c94ed604509e93ca1b196a139b9169f06e0"
+      },
+      "log": "'KiwiLean.R033.three_observation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeObservationSum.lean"
+    },
+    {
+      "module": "KiwiLean.R033.UnitRightHeight",
+      "source": "c6f0822e0607d646d5fd0c5e4e75d145f520692710882ccb03e162e10013a7a0",
+      "object": "d00a3ed1a87245d9d3884b20eecda0a36c340fd8cf6c8de9ad44b2b422d60507",
+      "deps": {
+        "KiwiLean.R033.RightSmoothLoad": "9e5cd8851e8189abc8b94d56b25b8b66c4dd1c0d2e3acfe12c3a8e248e5164a2",
+        "KiwiLean.R033.HeightPolynomial": "8a6904455ccf83d6ec78ff9d5f94b25e6ec4db896b01558ad83775cf6a43f988"
+      },
+      "log": "'KiwiLean.R033.positive_uniform_right_high_wall' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/UnitRightHeight.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ExteriorOU",
+      "source": "6b9676cd9d0c8ca5b50970aa95d8abcbf2c52b80ef0fc4b7314445ee0457a472",
+      "object": "cf64226bd01cc792e3d4b2e18b728278e94ecbbb77c2bda44aab943fb8a2d3bc",
+      "deps": {
+        "KiwiLean.R033.SechUnitPrice": "36b272ca3bff1793fb3c07cce555549c04e12948ab416a605906aa3618ef28bb",
+        "KiwiLean.P4a.UnitBall": "7303839fa821a73982a4265bf58e54ac8a05291d43b4afc7c698ea4c30214de2",
+        "KiwiLean.P4b.FBMQuarterLaw": "248b9a81aad0e240dcb7c9e27595dbc402748357024c5003f600a5a4d9a6c571"
+      },
+      "log": "'KiwiLean.R033.ou_gram_fin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.exterior_ou_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ExteriorOU.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ExteriorAssembly",
+      "source": "7a920e146b291f21615ae552900fec377679524e4a1327363817fb17ecc264ec",
+      "object": "fbfca036ecc0ad978c154fcd8eee706d6c957ae8308e757f77c6353b1c5af6ce",
+      "deps": {
+        "KiwiLean.R033.IndependentWindows": "c0f83d244645f7858b573fb61d527752e94fd6405eb7f1b5af6c959c81c27c0a",
+        "KiwiLean.R033.ExteriorOU": "cf64226bd01cc792e3d4b2e18b728278e94ecbbb77c2bda44aab943fb8a2d3bc"
+      },
+      "log": "'KiwiLean.R033.addition_orthant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.stationary_split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.stationary_add_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ExteriorAssembly.lean"
+    }
+  ]
+}
