@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Complete, normalization-preserving transport of any selected statistic; a mark of the true observed row, not an independent copy, has conditional expectation controlled by its ordinary L2 norm under simultaneous Gaussian sign survival. Not the full leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ReplicaExpectation",
+      "source": "25f998e827fbdf1268990bc0c81b248db7e8bbd53588a2f9ca5724aa02588dbd",
+      "object": "734b766941865fa4e95ea04dc171aaff9a1e486a864fde4c128ae918822f7d6a",
+      "deps": {
+        "KiwiLean.R033.ReplicaSelectedRatio": "bf0f98c106038de476f2c43ea4bf792c1ab2690d5b32f2e0fb154247b4b80fb5",
+        "KiwiLean.R033.PhysicalSetTransport": "a8460a674360816c5659fede044488b09c36344300c14c9fc6d4e420277b9142"
+      },
+      "log": "'KiwiLean.R033.replica_selected_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReplicaExpectation.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MarkedReplicaMoment",
+      "source": "1389dadcb7b64e045dcd95033a7aa0946c924c751737fa29ff1029bd2a8a5a6c",
+      "object": "7c69a61b5357250999e3779c4e90ffc3e8300123aff4aeffbbe5b736e51c7917",
+      "deps": {
+        "KiwiLean.R033.ReplicaExpectation": "734b766941865fa4e95ea04dc171aaff9a1e486a864fde4c128ae918822f7d6a",
+        "KiwiLean.R033.PhysicalPosteriorL2": "ced32134e99521c70c829886e2142a3c2e6b2ce2e0008f13d1875ff8cf251ef0"
+      },
+      "log": "'KiwiLean.R033.marked_replica_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MarkedReplicaMoment.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ObservedMarkedMoment",
+      "source": "7d73dc9ccef9ae8c4e326bf2b01e8d043da28b24d82e2da0d1c980709076b61a",
+      "object": "a6bd0e877f6f8aaecd5e6b156c170287b09c25c4838d1d72b0e860ce6baa262a",
+      "deps": {
+        "KiwiLean.R033.ObservedPairData": "0466edce0437bceb1664d7c73275cc1fd242159e90abf633b52b5b409a556065",
+        "KiwiLean.R033.MarkedReplicaMoment": "7c69a61b5357250999e3779c4e90ffc3e8300123aff4aeffbbe5b736e51c7917",
+        "KiwiLean.R033.FiniteBlockReplicas": "b800778722512fcec519e8956a727bef0f01310f65c2d9500f495598a7f01db1"
+      },
+      "log": "'KiwiLean.R033.observed_marked_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ObservedMarkedMoment.lean"
+    }
+  ]
+}
