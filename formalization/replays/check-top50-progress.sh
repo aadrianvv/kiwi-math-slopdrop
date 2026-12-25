@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Strict replay of completed top-50 proofs. Pass a result ID
-# for a smaller replay. With no arguments all six groups are checked.
+# for a smaller replay. With no arguments all seven groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- S0005 R407 R419 R411 R418 R408; fi
+if [[ $# == 0 ]]; then set -- S0005 R407 R419 R411 R418 R408 R420; fi
 modules=()
 for result in "$@"; do
   case "$result" in
@@ -36,6 +36,9 @@ for result in "$@"; do
         mod=${source%.lean}
         modules+=("${mod//\//.}")
       done
+      ;;
+    R420|P26b)
+      while IFS= read -r mod; do modules+=("$mod"); done < replays/r420-modules.txt
       ;;
     R418)
       modules+=(KiwiLean.R418.{Compression,Assembly,FinitePalette,SetIndiscernible,ExteriorRamsey,CanonicalOrbitTypes})
