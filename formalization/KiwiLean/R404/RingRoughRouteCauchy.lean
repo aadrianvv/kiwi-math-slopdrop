@@ -16,10 +16,10 @@ private theorem reverse_gap {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} 
   rw [measureReal_sdiff' a,measureReal_sdiff' b,union_comm B]
   ring
 
-theorem regular_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
-    (charts : DomainCharts) (prices : RoadPrices)
+theorem RadialComparison.regular_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    (prices : RoadPrices)
     {G : ℕ → Ω → Config} (law : ∀ n, MeasurePreserving (G n) μ (siteLaw critical))
-    {R : ℕ → ℝ} (inf : Tendsto R atTop atTop) {z : ℕ → Site} (read : RoadReads μ G R z)
+    {R : ℕ → ℝ} (inf : Tendsto R atTop atTop) {z : ℕ → Site} (read : RadialComparison μ G R z)
     {u i : ℝ} (ip : 0 < i) (wide : 4*i < u) (reg : Regular u i) :
     eventCauchy μ (placedRadial G R z u i) := by
   intro ε ep
@@ -27,7 +27,7 @@ theorem regular_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFi
   obtain ⟨d,dp,di,space,gap⟩ := reg.squeeze ip wide tiny
   let A := placedRadial G R z u i
   let B := placedRadial G R z (u-d) (i+d)
-  have nest := nested_roads charts law inf read ip (lt_add_of_pos_right _ dp) space
+  have nest := read.nested_roads ip (lt_add_of_pos_right _ dp) space
     (sub_lt_self _ dp) tiny
   have up := inf.eventually (price_upper (u-d) (i+d) tiny)
   have low := inf.eventually (price_lower prices (sub_pos.mpr di) (sub_lt_self i dp)
@@ -52,6 +52,14 @@ theorem regular_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFi
     (eventually_ge_atTop w.swap).mono fun _ h => ⟨h.2,h.1⟩
   filter_upwards [right,flip.eventually right] with p left right
   exact (measureReal_union_le ..).trans ((add_le_add left right).trans_eq (add_halves ε))
+
+theorem regular_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    (charts : DomainCharts) (prices : RoadPrices)
+    {G : ℕ → Ω → Config} (law : ∀ n, MeasurePreserving (G n) μ (siteLaw critical))
+    {R : ℕ → ℝ} (inf : Tendsto R atTop atTop) {z : ℕ → Site} (read : RoadReads μ G R z)
+    {u i : ℝ} (ip : 0 < i) (wide : 4*i < u) (reg : Regular u i) :
+    eventCauchy μ (placedRadial G R z u i) :=
+  (comparison_of_roads charts law inf read).regular_cauchy prices law inf ip wide reg
 
 #print axioms regular_cauchy
 end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Rim

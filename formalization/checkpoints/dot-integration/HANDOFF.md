@@ -109,6 +109,17 @@ of continuity. For #33, [DepthThreeComplete](../../KiwiLean/S0047/EnlargedTenDep
 reduces the outstanding index-10 cases to the second depth. These three
 ranked statements remain open.
 
+The next checkpoint has 363 distinct replay targets. For #23,
+[ReverseJointLimit](../../KiwiLean/R033/ReverseJointLimit.lean) gives one
+subsequence for the entire history. The cumulative paths tend to zero
+at the remote end, which identifies each suffix from the row differences.
+[ReverseFreshBoundary](../../KiwiLean/R033/ReverseFreshBoundary.lean)
+proves that the compact proposal tests have null boundary. For #7,
+[AtlasSnapshot](../../KiwiLean/R404/RingRoughAtlasSnapshot.lean) reduces
+the angular tests to axial path observations. For #33,
+[LastProfiles](../../KiwiLean/S0047/EnlargedTenLastProfiles.lean)
+extends the index-10 proof through radius 15.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on

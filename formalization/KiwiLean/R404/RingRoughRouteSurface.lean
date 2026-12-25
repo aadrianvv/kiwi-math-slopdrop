@@ -14,11 +14,10 @@ def RoadPrices : Prop :=
   ∀ i j u v ε : ℝ, 0 < i → i < j → 4*j < v → v < u → 0 < ε →
     ∃ B : ℝ, ∀ N M : ℝ, B ≤ N → B ≤ M → radialMass u i N ≤ radialMass v j M + ε
 
-theorem road_prices {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
-    (charts : DomainCharts)
+theorem comparison_prices {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (read : ∀ R : ℕ → ℝ, (∀ n, 0 < R n) → Tendsto R atTop atTop →
       ∃ G : ℕ → Ω → Config, (∀ n, MeasurePreserving (G n) μ (siteLaw critical)) ∧
-        RoadReads μ G R (fun _ => 0)) : RoadPrices := by
+        RadialComparison μ G R (fun _ => 0)) : RoadPrices := by
   intro i j u v ε ip ij wide vu ep
   by_contra! h
   choose A B lo hi bad using fun n : ℕ => h ((n:ℝ)+1)
@@ -33,13 +32,23 @@ theorem road_prices {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFinit
   have inf : Tendsto R atTop atTop := tendsto_atTop_mono low
     (tendsto_atTop_add_const_right _ _ (tendsto_natCast_atTop_atTop.comp half))
   obtain ⟨G,law,paths⟩ := read R (fun n => lt_of_lt_of_le (by positivity) (low n)) inf
-  obtain ⟨⟨a,b⟩,ok⟩ := eventually_atTop.mp (nested_prices charts law inf paths ip ij wide vu ep)
+  obtain ⟨⟨a,b⟩,ok⟩ := eventually_atTop.mp (paths.nested_prices law ip ij wide vu ep)
   let n := a+b
   have cmp := ok (2*n,2*n+1) (show a ≤ 2*n ∧ b ≤ 2*n+1 by unfold n;omega)
   change radialMass u i (R (2*n)) ≤ radialMass v j (R (2*n+1)) + ε at cmp
   rw [show R (2*n) = A n by unfold R;rw [ite_eq_left (by omega),show 2*n/2=n by omega],
     show R (2*n+1) = B n by unfold R;rw [ite_eq_right (by omega),show (2*n+1)/2=n by omega]] at cmp
   exact (bad n).not_ge cmp
+
+theorem road_prices {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    (charts : DomainCharts)
+    (read : ∀ R : ℕ → ℝ, (∀ n, 0 < R n) → Tendsto R atTop atTop →
+      ∃ G : ℕ → Ω → Config, (∀ n, MeasurePreserving (G n) μ (siteLaw critical)) ∧
+        RoadReads μ G R (fun _ => 0)) : RoadPrices := by
+  apply comparison_prices (μ:=μ)
+  intro R rp inf
+  obtain ⟨G,law,paths⟩ := read R rp inf
+  exact ⟨G,law,comparison_of_roads charts law inf paths⟩
 
 def surface (u i : ℝ) := limsup (radialMass u i) atTop
 

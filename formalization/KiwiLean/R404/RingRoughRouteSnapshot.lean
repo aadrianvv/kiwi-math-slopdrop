@@ -18,10 +18,11 @@ def SnapshotPathReads {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) : Prop
   ∃ G : ℕ → Ω → Config, (∀ n, MeasurePreserving (G n) μ (siteLaw critical)) ∧
     RankedRoadReads μ G ∧ ∃ᶠ e in 𝓝[>] (0:ℝ), SeparatePathReads μ G e
 
-theorem rings_of_ordinary_paths {Ω : Type*} [MeasurableSpace Ω]
+theorem rings_of_separate_paths {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ] (charts : DomainCharts) (prices : Rim.RoadPrices)
     (G : ℕ → Ω → Config) (law : ∀ n, MeasurePreserving (G n) μ (siteLaw critical))
-    (roads : RankedRoadReads μ G)
+    (roads : ∀ γ : ℝ, 0 < γ → ∀ k : ℕ, ∀ᵐ y : Tuple k, ∀ j : Fin k,
+      Rim.RadialComparison μ G meshRadius (fun n => points γ n y j))
     {e : ℝ} (ep : 0 < e) (input : SeparatePathReads μ G e) : RingTests e := by
   obtain ⟨bad,ct,uniform⟩ := clear_scales ep
   intro S
@@ -34,7 +35,7 @@ theorem rings_of_ordinary_paths {Ω : Type*} [MeasurableSpace Ω]
   filter_upwards [test B k t u tp tu u1,uniform γ out pos k,
     ae_all_iff.mpr (fun i => raster_clear pos B k (T i)),roads γ pos k] with y observe clear pixel pass
   intro inj
-  obtain ⟨ρ,rp,rs,apart,origin⟩ := ranked_conditioning_from_roads μ charts prices G law
+  obtain ⟨ρ,rp,rs,apart,origin⟩ := ranked_conditioning_from_comparisons μ charts prices G law
     ep pos y inj pass
   obtain ⟨a,ap,ae,away,tests⟩ := observe inj
   refine ⟨ρ,rp,rs.le,apart,?_⟩
@@ -54,6 +55,16 @@ theorem rings_of_ordinary_paths {Ω : Type*} [MeasurableSpace Ω]
   refine origin.mono ?_
   rintro η ⟨_,_,cond,floor⟩
   exact raster_compare μ G law hp br pos rp apart cond floor fixed read span
+
+theorem rings_of_ordinary_paths {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] (charts : DomainCharts) (prices : Rim.RoadPrices)
+    (G : ℕ → Ω → Config) (law : ∀ n, MeasurePreserving (G n) μ (siteLaw critical))
+    (roads : RankedRoadReads μ G)
+    {e : ℝ} (ep : 0 < e) (input : SeparatePathReads μ G e) : RingTests e := by
+  refine rings_of_separate_paths μ charts prices G law ?_ ep input
+  intro γ gp k
+  filter_upwards [roads γ gp k] with y hy
+  exact fun j => Rim.comparison_of_roads charts law mesh_big (hy j)
 
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {μ : Measure Ω} [IsFiniteMeasure μ] {ν : Measure Ω'} [IsFiniteMeasure ν]
