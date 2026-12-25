@@ -612,28 +612,35 @@
       "path": "OAI/RepresentationTheory/UniversalSquare/Specht/RepeatedColumns.lean",
       "git_blob": "f272b6bf84e414cd163f901783b0d557fa99e872",
       "upstream_sha256": "254513dc95389301a13e7bd0ac3737c54bdc19e4a210798c3ccd82304fa8cad1",
-      "ported_sha256": "01e2b71a2bec160d8476bf99b04d9ace57d5aa0e78486a32f1c0435b44868a74",
+      "ported_sha256": "a68cd04887ec998deef717e439796f35a0aeb6151ff51fe768f07d11f361a5b8",
       "pieces": [
         [
-          "literal",
-          [
-            "import OAI.RepresentationTheory.Saxl.DominatedSupport\n"
-          ]
-        ],
-        [
           "copy",
-          3,
-          14
-        ],
-        [
-          "copy",
-          188,
-          208
-        ],
-        [
-          "copy",
-          259,
+          1,
           264
+        ]
+      ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Support/WordContents.lean",
+      "git_blob": "66b7fab5fb0adcacb94c13ed38524624d903c68f",
+      "upstream_sha256": "bb2f14c7732f4ae0be4b96b9de747666d08dd9383e4d35dd9cbcf3171d79f4c7",
+      "ported_sha256": "101925015e0942ecb27bc9413329953e001179d919299dcecf92c4d1eb493a90",
+      "pieces": [
+        [
+          "copy",
+          2,
+          3
+        ],
+        [
+          "copy",
+          4,
+          15
+        ],
+        [
+          "copy",
+          69,
+          106
         ]
       ]
     }

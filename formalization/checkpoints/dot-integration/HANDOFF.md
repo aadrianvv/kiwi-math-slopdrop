@@ -69,6 +69,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#7**. [Plate tests](../../KiwiLean/R404/RingRoughPlateTests.lean) use deterministic guard patterns and single-centre component counts.
 * **#33**. [Index ten](../../KiwiLean/S0047/EnlargedTenSecondCorner.lean) includes the second corner. The contraction manifest now also reconstructs the RepeatedColumns fragment needed for band detection. The 51 pinned OpenAI source modules were reconstructed and hash checked.
 
+## Ninth proof checkpoint
+
+* **#12**. [SharpComparisonOrder](../../KiwiLean/R007/SharpComparisonOrder.lean) proves matching upper and lower bounds by positive constants times n^(−θ) for comparability, and by positive constants for the ratio to graphicality squared at even sizes. The theorem `graphical_limits_and_comparison_order` takes no hypotheses. The proof combines a [compact late limit](../../KiwiLean/R007/ExactUniformLatePrice.lean) with two independent copies of a [low box](../../KiwiLean/R007/ExactStationaryLowBox.lean) of full order. Only almost everywhere Cauchy convergence of the local double prices is needed in `ranked_of_side_cauchy`. The [weighted measure](../../KiwiLean/R007/ExactWeightedNonzero.lean) has nonzero mass in any weak limit.
+* **#7**. The [gate criterion](../../KiwiLean/R404/RingRoughGateSnapshot.lean) now uses individual deterministic painted path events in place of component counts.
+* **#33**. [Signed band](../../KiwiLean/S0047/EnlargedTenSignedBand.lean) and [marked transfer](../../KiwiLean/S0047/EnlargedTwelveMarkedSigned.lean) connect the physical representations to the row cases. The new contraction pins extend RepeatedColumns and include WordContents. All 52 source modules reconstructed against the upstream pin.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a
