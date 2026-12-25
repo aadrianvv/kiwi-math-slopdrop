@@ -1,0 +1,179 @@
+{
+  "parent": "1e87d118c15ceb20a4fb9e40464c5176e922bd4a",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorRegularPortAlternative": {
+      "dependencies": {
+        "KiwiLean.R398.ArmDomain": "31cafe565da76b11edd48b00782bf745be5f8342edf8285892bc34f977106830",
+        "KiwiLean.R404.Dec25CorridorChildPortGap": "a542f329301c804debd45e38fc457f19281605d37aa6e51b61cfaab8ef3bb751",
+        "KiwiLean.R404.Dec25CorridorCrossCover": "4d92a5da7fe668a41e915ffdd21f37bc710290078d18cffca29e54d14b2c441f",
+        "KiwiLean.R404.Dec25CorridorMeasurableCross": "9a3dde2717e2883e74e8de38f162571de7116b6d10c66e246b86838e54421e09"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "94cdde3c7f2d7cb2ea56f340df49f6c33b6073ebfb9b1b13713fad8985c01587",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "5283ffc3d417bff8f1499e1ccc391da2afa9caf06486f9b1a1a1e6309dcfb8fc",
+      "peak_rss_kb": 3893360,
+      "source": "75575afcb0db2eb60562dbd4454653a7e4d4e2b56bcd3055d81c738dec2ce1c8",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.regular_port_alternative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.regular_port_alternative_rev' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorSlotGap": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorRegularPortAlternative": "5283ffc3d417bff8f1499e1ccc391da2afa9caf06486f9b1a1a1e6309dcfb8fc",
+        "KiwiLean.R404.Dec25CorridorSlotProjection": "59f5279b4fcee4aa534a3736cff318cc1801c49f69ecd2c6f7a6daad0bf62ed2"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "bcf2dfb7e689558ff75700bd44e6886d47d79f4106928dbfbb839256cff34461",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "91856e0b104ed5ec7efd3b10f17cc597f8c8eec47bcf04380ad0d283cde45759",
+      "peak_rss_kb": 3904352,
+      "source": "f5b4017a5b8df2241b328a1791610fc60e29ea0abffd5dd64b8d85f00a3cb8eb",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.slot_gap_or_many' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorSplitPortGeometry": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorElbowOracle": "d26930e50a245299dffa38cf3f54b6273f12fbc95488dc331e8275678945e120",
+        "KiwiLean.R404.Dec25CorridorMixedRectangle": "ece4c55bd0cf7fe870df1583b54ba37cb73b60d7898e0b0b92d1967cd5f78689",
+        "KiwiLean.R404.Dec25CorridorSnappedLeaf": "8a1964b1a2f56b1ecba2c7354bf4e58b4fe1c01a4a29da620912b92e01c035ea"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "dacdff4f1db4c2b624ef778fc2c6a3b8e7ed4da8f3f1f82a66b69a83a1986335",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "3d00221116fa1affda31de6a2a72e0b505664a93748091cd06c177734b7f383b",
+      "peak_rss_kb": 4022716,
+      "source": "268a82213d431c5da76ecd8f7d398f65960b508152943f031ab33ac6e0a1cf9f",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.box_port_limits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.stable_clip_from_center' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.elbow_rectangle_limits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorRectangularSlots": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorSlotProjection": "59f5279b4fcee4aa534a3736cff318cc1801c49f69ecd2c6f7a6daad0bf62ed2",
+        "KiwiLean.R404.Dec25CorridorSplitPortGeometry": "3d00221116fa1affda31de6a2a72e0b505664a93748091cd06c177734b7f383b"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "b01fa0ebc78866264038aef7ebef5e414680a76fc71f14f241db526fdfe7a2ce",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "477e4f7725f53c95e079904044af2b4238c7479cc5ecd811ea2612b4aac7cb71",
+      "peak_rss_kb": 4021408,
+      "source": "c7c7a1d11e3dc0505a517219ee41e02ea606f65fac46adf32844f09c0db62550",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.selectPort_sites' does not depend on any axioms\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.rectangular_slots' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorElbowSlotsGap": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorElbowCutPrice": "e6918fc2763849110e19b11957118b8180f0764ef32252ee1e93946b2a45b2fc",
+        "KiwiLean.R404.Dec25CorridorSlotGap": "91856e0b104ed5ec7efd3b10f17cc597f8c8eec47bcf04380ad0d283cde45759"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "e21d137ece958a59e45517e4ba4a9ed43abe890340b415a17d574ff01fc3fcac",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "b1259521b60e78d6950f9c75a6937f18890b9310ae1a9f8fe62132243dff12e0",
+      "peak_rss_kb": 3974292,
+      "source": "921b32f5c840982c2873054b7181fd369cf7b20c94ed515ceb32111fd02553be",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.elbow_slots_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorElbowRowLabels": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCrossCover": "4d92a5da7fe668a41e915ffdd21f37bc710290078d18cffca29e54d14b2c441f",
+        "KiwiLean.R404.Dec25CorridorSplitPortGeometry": "3d00221116fa1affda31de6a2a72e0b505664a93748091cd06c177734b7f383b",
+        "KiwiLean.R404.Dec25CorridorStableRowLabels": "28b8f5c6463d1c68fe3fe77029cf8c2fd9a057461be9a14b22f3cd1eeb18b937"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "eeb33f5bb7150e3439a581ee17510b99329139bec91513a5bd2fc96608c32549",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "174c3a0606b376d23b5f359b965a328d55539faab9d609046bddbb95093a4a48",
+      "peak_rss_kb": 4028092,
+      "source": "d7271cf0d103149939bbdb53f169ac92e967dc141448d35ecc036bce26febb83",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.rectangle_center_bit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.cross_center_scaled' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.elbow_row_labels' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorSnappedElbow": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorElbowOracle": "d26930e50a245299dffa38cf3f54b6273f12fbc95488dc331e8275678945e120",
+        "KiwiLean.R404.Dec25CorridorSnappedLeaf": "8a1964b1a2f56b1ecba2c7354bf4e58b4fe1c01a4a29da620912b92e01c035ea"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "02ab2002cfe400e95e73b2eb73bd0044715f5fcfbb0886da917bad928bc90a07",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "3b617fe9c26aaf959b008f1f4690b2d93f132696dc314a677183468a96f805fc",
+      "peak_rss_kb": 4031860,
+      "source": "c4d390ee28407f235df150ab355cea05cd1e5e96b22f45ba4221cb1e7a2c1cf5",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.SnapPort.elbow_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.SnapPort.clip_elbow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorElbowComponentPanel": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorElbowRowLabels": "174c3a0606b376d23b5f359b965a328d55539faab9d609046bddbb95093a4a48",
+        "KiwiLean.R404.Dec25CorridorElbowSlotsGap": "b1259521b60e78d6950f9c75a6937f18890b9310ae1a9f8fe62132243dff12e0",
+        "KiwiLean.R404.Dec25CorridorRectangularSlots": "477e4f7725f53c95e079904044af2b4238c7479cc5ecd811ea2612b4aac7cb71"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "9c7d1baa41a80a1986afe0f60958101c20f2665b51d0bdbfdaf45e1496d54a71",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "9d8d79ba388f93ccf52385ae54366feae8b7abd6d34ecc5797e546c3500745b2",
+      "peak_rss_kb": 4049180,
+      "source": "8f8dc295103badafd70f2780b25639319dea622a3ec67afdb578c00247c63183",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.elbow_panel_from_components' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorCommonCutPhase": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorLatchedScale": "f5fc16642c48da36d24bdf9ca281fb9c90512e1db98ae8841647c121adb88a29",
+        "KiwiLean.R404.Dec25CorridorStableRowLabels": "28b8f5c6463d1c68fe3fe77029cf8c2fd9a057461be9a14b22f3cd1eeb18b937"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "8adbffe8911a6a44ba94c886f06294f92e6a3d60541346ec6a2cb918058ffa80",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "ebd74d37d961996d2df80cff8228e899612ff196c0bb585622b6c54ccca1fbe2",
+      "peak_rss_kb": 3849320,
+      "source": "d34d6df55359046adc8d54475666d1c4a0bd4dadcdb0dfaa240f46d112b44962",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.single_cut_phase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.displaced_not_level' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorElbowSlotRates": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorPhysicalScales": "0989046d20b3941bc488a79e64eacb188324f19bb8239f3ef661efbad68d7734"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "a8920809433dae3bc8460b49d320ac27c67bd6d1cc701d8b21bc58294d0fbbe6",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "d2d1c25eaf50b3302784a67294ab0da6cdd4268ec3d1e4e47a6a4d14b37dbc90",
+      "peak_rss_kb": 3851288,
+      "source": "95d11dead3b9d908b22d2c00676f3c65eee45512b1b8d6242e2afbf97c118be1",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.concrete_slot_rates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorElbowGatePorts": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorElbowComponentPanel": "9d8d79ba388f93ccf52385ae54366feae8b7abd6d34ecc5797e546c3500745b2",
+        "KiwiLean.R404.Dec25CorridorSnappedElbow": "3b617fe9c26aaf959b008f1f4690b2d93f132696dc314a677183468a96f805fc"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "fb84fdfda4cc86b0927bd2d747e8242ba574d51ea89374045c380468b633d463",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "8cd9b3c9cc226f1eeec1181ae44fb679e917c8e911eed95856f20c04a18966f1",
+      "peak_rss_kb": 4041276,
+      "source": "1bbdca0ea380be76ceaa8f8680e05df3c3c09a02a2434074f6a129b35ea127f7",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.SnapPort.readable_elbow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.elbow_gate_readable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.elbow_domain_center' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorLatchedLimits": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCofinalElbow": "0b69b704950b86d689a1626d7624ac7d3e2b65cc86b8934963b8457ecb5e0731",
+        "KiwiLean.R404.Dec25CorridorElbowRowLabels": "174c3a0606b376d23b5f359b965a328d55539faab9d609046bddbb95093a4a48"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "6c62c170645dbe32d164cbf9a43506e50d83eaaabb33f1947d35fc517c5f9877",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "d2481850536724037fc8f7430b61bb9c5b1f84b63b9c69052657494a78523741",
+      "peak_rss_kb": 4051372,
+      "source": "ddbef079e4ec2159522923e159c9ae23ae4528ea4372c26223858e8647d6deeb",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.latch_mesh_limits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.insertLevel_image' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
