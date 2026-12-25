@@ -19,7 +19,7 @@ theorem unmarked_cap_error {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsProb
   let u := fun i : Empty => (nomatch i : Gaussian.Driving)
   have su : ∀i,sheetSupported (Ioc 0 (L+S+L)) (u i) := fun i => nomatch i
   have K:=H hT he he' (capTime L S) (capThreshold L D η) (cap_time_mem hL hS)
-    (cap_threshold_nonneg hD) u su (measurableSet_univ : MeasurableSet (univ : Set (Empty→ℝ)))
+    (cap_threshold_nonneg hD) u su (MeasurableSet.univ : MeasurableSet (univ : Set (Empty→ℝ)))
   simpa only [Set.preimage_univ,Set.univ_inter,white_box_mass law (add_nonneg (add_nonneg hL hS) hL) 0 e,
     cappedMass,whiteCapProxy] using K
 #print axioms unmarked_cap_error

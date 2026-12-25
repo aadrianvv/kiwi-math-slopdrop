@@ -19,7 +19,6 @@ theorem soft_pin_event_order {T e : ℝ} (t k : ι → ℝ) (ht : ∀ i,t i∈Ic
   · rintro ⟨m,box⟩
     refine ⟨?_,box⟩
     intro i
-    change J (load (t i)) x ≤ k i
     rw [s i]
     have m' := m i
     change J (interior T (t i)) x ≤ k i+-e*(exp (-(t i)/2)+exp (-(T-t i)/2)) at m'
