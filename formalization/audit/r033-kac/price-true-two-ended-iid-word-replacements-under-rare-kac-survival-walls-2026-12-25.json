@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Uniform O(2^(-J/2)) conditional first moment for the actual signed row resampling bill, valid for centered unit-variance iid laws including atoms. Includes old-prefix reciprocal/ordinary reserves, genuine original reflected Gaussian cap, and law-preserving resampling of both ends. This is not the final iid leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PrefixClockCylinders",
+      "source": "b6bd3e11e866973864b13729fa7722c902ac10eeb0bf0b4b330eeb712b9ba558",
+      "object": "2ffa6ffacdb69ffd6333a6af56acde100d31ab23bdd8afa0e5f998af11029011",
+      "deps": {
+        "KiwiLean.R033.ReverseAbelWord": "396bc8c173aac4a0a6fc7867cb7474db3ad0c3a16a010384e53c01b5b936c003",
+        "KiwiLean.R033.DyadWordCut": "bea2f4df08f726bdb289ef922a36c682d036624c1f69ed471cf01e642603032b"
+      },
+      "log": "'KiwiLean.R033.clock_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.signed_prefix_clock_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.small_prefix_clock_advance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PrefixClockCylinders.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalReflectedTail",
+      "source": "7ec381fd88e11a9dfd22151197b1eb92091fd3ab9b053ce4cd30203de2874325",
+      "object": "e552ca08be4dc0ee94c28494fc79b6728376860241912a723429e8fb735a0e65",
+      "deps": {
+        "KiwiLean.R033.ReflectedTailFloor": "4c066677fea4a75e63f073c1004df329355918dbc26218bdee8c5029115aca56",
+        "KiwiLean.R033.PhysicalRightLaw": "be54f5b01c7062900aef41dd3b6700e3122848873ac6a49a0a08513db1fd2226"
+      },
+      "log": "'KiwiLean.R033.physical_reflected_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.reflected_small_relative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalReflectedTail.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RowResamplingBudget",
+      "source": "cf863c4acdb7926157d34092011df3ff1086c854a3106166195f17f5e3f24847",
+      "object": "113cdf9f25ba22ad3c1d71e1a2149f521865d7014f6f553b1358d58de452e41c",
+      "deps": {
+        "KiwiLean.R033.DyadRowPrices": "4e00564dfba1a4aaf0fd9951323e6c4fdabdab931dc22224cc3c8826ae6fee3f"
+      },
+      "log": "'KiwiLean.R033.rowBill_decay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RowResamplingBudget.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalResampleRows",
+      "source": "961b883fa42b70682ec410f3665075e6f95fc66b9d970d04681bbc64f8017da2",
+      "object": "05763954f3fe04224ddd78d37934265edf59635d1a36b6649c88ce9f474f4871",
+      "deps": {
+        "KiwiLean.R033.RowResamplingBudget": "113cdf9f25ba22ad3c1d71e1a2149f521865d7014f6f553b1358d58de452e41c",
+        "KiwiLean.R033.SignedRowPosterior": "17379c0219ed68d55ebd094aff0f7f55dcc674eb847e6fd66fa8934f4e633a9c"
+      },
+      "log": "'KiwiLean.R033.physical_resample_row_bill' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalResampleRows.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ResamplePrinted",
+      "source": "59a47741e44aa209f2bd7c9c55a9647c5e597e209c9151b42f50c521a140b08b",
+      "object": "3549a0bba313b0ae35d3f188ab7fb72cefeb9346728070e2488999328f4ec0d5",
+      "deps": {
+        "KiwiLean.R033.ThreeOrderingLaw": "11571ca56687ad2a9ee57f26e136d141586eb3e80996cb0091b97717da93dbf0",
+        "KiwiLean.R033.ThreeEventRatio": "fdfbc3153c66bdb0cc185ed32c86de4d274084cc083cd55bdf6e6ccfdf3f8691"
+      },
+      "log": "'KiwiLean.R033.resampled_ends_iid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.resample_two_ends_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ResamplePrinted.lean"
+    }
+  ]
+}
