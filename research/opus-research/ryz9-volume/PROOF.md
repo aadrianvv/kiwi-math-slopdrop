@@ -278,3 +278,35 @@ quadrature. Lemma 6 for M > 1, Proposition 2 and the iteration were not tested n
 * Contrast: M. Ghomi, R. Howard, M. Lai ([arXiv:2610.06261](https://arxiv.org/abs/2610.06261), abstract read) prove that a convex surface is a sphere if the *surface area* cut off by slabs of one fixed width depends only on the direction of the slab. That is a one-body statement about area, not volume.
 * Search on 25 December 2026: four web searches (two aimed at 2026 preprints), arXiv listings in math.MG (slabs; Barker; non-central sections), the nine works that OpenAlex lists as citing Yaskin–Yaskina (titles; abstracts of a few), one Crossref query, one Zenodo query. No answer to Question 9 with i = n was found in either direction.
  zbMATH gave no usable result, and hexagonmath.org was not searched directly.
+
+## Remarks added after the review
+
+An independent AI referee (one reader) found **no error** ([report](../ryz9-volume-review/REPORT.md)): the theorem
+(n ≥ 3, n ≠ 4, every t > 0) is correct as far as it could determine. It is conditional on the quoted parts of
+ryz19 and on Theorem A of ryz19-dims, both checked by AI only. Not human peer review. The edits below have not
+been carried out in the text above.
+
+1. **Symbol (3.2):** correct, rederived by hand; its two-term prediction matches direct quadrature with error
+   O(k⁻²) for n = 3, 5, 6. Formula (2.1), not tested separately by the author, matches finite differences.
+   **(4.1):** correct; it takes J₁ and J₂ from ryz19, which the referee did not rederive. **Proposition 2 and its
+   Claim:** correct, including the 5×5 count.
+2. **Nonlinear step: not a gap.** The variation, reduction, finite system and approximate solutions are proved for
+   the new functional; the Newton iteration is quoted, but it uses nothing specific to the functional. The
+   stability statement (St) is only a short proof, and an expert should read it most carefully.
+3. **All dimensions.** Theorem A of ryz19-dims applies verbatim in dimension n+2 and covers n = 4 too; n = 4 is
+   excluded only because λ(λ−1) = 0 in (4.1), not by arithmetic. An exact check for n = 3–30, l ≤ 80 found no
+   accidental common zeros.
+4. **The bodies** are convex, origin-symmetric and not rotations of each other; the last point is a one-line
+   addition to the text.
+5. **Numerics by the referee** (floating point): the slab multipliers agree with a formula that uses no meridians;
+   for n = 3 with a non-spherical comparison body the truncated solution leaves a defect O(ε³) and y₀/ε tends to
+   about −0.081, as predicted; n = 6 behaves the same way; n = 5 with the degree-3 zero is irregular at ε ≥ 0.01,
+   probably a small divisor in degree 14 (the proof uses p = 7 there). None of this tests convergence of the full
+   iteration.
+6. **Prior art.** The survey's Question 9 explicitly includes i = n. arXiv:2603.00002 (2026) states this case as an
+   open conjecture and says Yaskin–Yaskina proved it for polytopes, which does not conflict with the claim.
+   **Neither the author nor the referee could read Yaskin–Yaskina 2015** (doi:10.1016/j.aam.2015.09.010); someone
+   should before any announcement. No earlier answer was found, but the search was short. arXiv:2611.35364 is an
+   arithmetic paper (used through ryz19-dims), not the source of the ryz19 scheme.
+7. **Not checked:** the internal proofs of ryz19 and ryz19-dims, Baker–Wüstholz, explicit constants or an
+   admissible ε, the full system with rotation number and κ prescribed.

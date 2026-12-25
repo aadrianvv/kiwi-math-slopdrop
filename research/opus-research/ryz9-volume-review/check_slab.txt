@@ -1,0 +1,27 @@
+n 3 h^2 0.4285714285714285
+  l 2 multiplier -0.37408781 ratio to s^{n-1}W_{l-1}(h) -0.9999999989289842
+  l 4 multiplier 0.0 ratio to s^{n-1}W_{l-1}(h) None
+  l 6 multiplier 0.0839789 ratio to s^{n-1}W_{l-1}(h) -0.9999999893864865
+  l 8 multiplier -0.01417826 ratio to s^{n-1}W_{l-1}(h) -1.0000000013703099
+  l 10 multiplier -0.03786061 ratio to s^{n-1}W_{l-1}(h) -0.9999999789554178
+  eps 0.02 y0/eps -0.051602 max defect fine grid 1.1641836206166545e-07   |c| excluding L-part max 0.0026477535310493027
+  eps 0.01 y0/eps -0.065526 max defect fine grid 1.4981282325798873e-08   |c| excluding L-part max 0.0006841954729833362
+  eps 0.005 y0/eps -0.073004 max defect fine grid 1.9130791395483016e-09   |c| excluding L-part max 0.00017418752512278474
+n 5 h^2 0.3333333333333333
+  l 2 multiplier -0.12830006 ratio to s^{n-1}W_{l-1}(h) -0.5000000031823298
+  l 4 multiplier 0.0 ratio to s^{n-1}W_{l-1}(h) None
+  l 6 multiplier 0.01544353 ratio to s^{n-1}W_{l-1}(h) -0.4999999981427066
+  l 8 multiplier -0.00475185 ratio to s^{n-1}W_{l-1}(h) -0.5000000031817403
+  l 10 multiplier -0.0033659 ratio to s^{n-1}W_{l-1}(h) -0.4999999928825142
+  eps 0.02 y0/eps -0.076948 max defect fine grid 4.1206688375095e-06   |c| excluding L-part max 0.0163650700125427
+  eps 0.01 y0/eps -0.104605 max defect fine grid 1.045739628224851e-08   |c| excluding L-part max 0.007167937047449535
+  eps 0.005 y0/eps -0.10199 max defect fine grid 8.985652777404596e-10   |c| excluding L-part max 0.0009706780947649704
+n 6 h^2 0.29999999999999993
+  l 2 multiplier -0.08981848 ratio to s^{n-1}W_{l-1}(h) -0.40000000387199347
+  l 4 multiplier 0.0 ratio to s^{n-1}W_{l-1}(h) None
+  l 6 multiplier 0.00838306 ratio to s^{n-1}W_{l-1}(h) -0.39999999918783785
+  l 8 multiplier -0.00278709 ratio to s^{n-1}W_{l-1}(h) -0.40000000273213926
+  l 10 multiplier -0.00122103 ratio to s^{n-1}W_{l-1}(h) -0.39999999318709395
+  eps 0.02 y0/eps -0.095715 max defect fine grid 4.254512742107863e-09   |c| excluding L-part max 0.0011906736115869232
+  eps 0.01 y0/eps -0.097408 max defect fine grid 3.3042130143101645e-10   |c| excluding L-part max 0.0003050711216391782
+  eps 0.005 y0/eps -0.098285 max defect fine grid 2.7798818802438063e-11   |c| excluding L-part max 7.724265971719991e-05
