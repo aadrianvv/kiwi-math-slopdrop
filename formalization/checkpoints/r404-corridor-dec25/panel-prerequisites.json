@@ -1,0 +1,50 @@
+{
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "scope": "Four independent prerequistes for the buffered-gate estimate; not yet the final gate-matrix read or a ranked green badge.",
+  "modules": {
+    "Dec25CorridorBufferedRadii": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "1530557871efbfb2cc2b37670a51b51c17c7b1251fc4c0573e8f9df69f190da2",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "0271ed1c64f8176532e39b9cc118f002c54f702d2a00478db61236497eddaf4d",
+      "peak_rss_kb": 3448788,
+      "source": "156c7d11c04e0db63a985cdf1eb61ab14eab6ae1a0d30906dd727a32c772c0a6",
+      "axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.buffered_rounding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "Dec25CorridorConditionalError": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "210b468afdbb6eba19d368e48696350b0095a51bc9636847308340a87ea8a983",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "c2803c4df282be2227dc2a9f4631a2888b15f55903991ec21cb8800105c5e659",
+      "peak_rss_kb": 2320820,
+      "source": "a5e763807385b3e94da5e58a57fd6d1fc8c9ebaca6bf56364c4510f88b54c379",
+      "axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.conditional_replacement' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "Dec25CorridorFiniteWidth": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "3273b90f980bebe43a89dbcb0e47954191682c9857b16e2d2416870caf93d78b",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "7c4881427d8a4b0c03090a21b6996df732d6d0944fa270d85b59dd0b7599feb3",
+      "peak_rss_kb": 3438412,
+      "source": "b36b1350697b9c94fa323dd23133f277696bf289b76bdb40a12918ce5c00c5d5",
+      "axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.panel_quarter_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.panel_decay' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "Dec25CorridorPanelArithmetic": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "1e5eecff1e5e13414f87eee2fd512ed9ebe1f2e36ebb420535ac979b8c2bdaac",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "cdead0e75b4b144ae9dec0f485acd74e83e50c420207d2fbc0b6f8b4ed633914",
+      "peak_rss_kb": 1094500,
+      "source": "33bbe044fd175daeae5f18cd3056f071a8d19aa46c49ae3e39ecf7273c2384fc",
+      "axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.panel_arithmetic' depends on axioms: [propext, Quot.sound]"
+    }
+  }
+}
