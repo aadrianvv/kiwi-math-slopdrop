@@ -10,18 +10,17 @@ noncomputable section
 namespace KiwiLean.R007.BlockFourier.MacroBridge
 open MeasureTheory ProbabilityTheory Filter Real Set Temperature SideCLT PartitionSmooth
 open scoped ENNReal Topology
-theorem numerator_upper_from_quarter {θ A:ℝ}(an:0≤A)(k:ℕ)
+theorem polynomial_from_quarter {θ A:ℝ}(an:0≤A)(k:ℕ)
     (low:∀ᶠ n in atTop,∀(mp:0<temperature n)(lp:0<quarterSide (temperature n)),
       scaledLowUpper (boltzTilt (temperature n) mp) lp (temperature n) ((temperature n)^θ) A k):
-    ∃U:ℝ,0<U ∧ ∀ᶠ n in atTop,twoSideScale θ n*orderedRaw (originalTilt n) n≤U:=by
+    ∃ l : ℕ, ∃ B : ℝ, 0 ≤ B ∧ JointPolynomialBound θ l B := by
   obtain ⟨r,rp,offset⟩:=central_offset_envelope
   let δ:=min r (1/8:ℝ)
   let c:=centralPairFee A k
   have cn:0≤c:=by dsimp only[c,centralPairFee];positivity
   have Ap:0≤c*3^(k*2):=mul_nonneg cn (by positivity)
   have dp:0<δ:=lt_min rp (by norm_num)
-  apply (fun ⟨l,B,b,H⟩=>actual_paired_numerator_upper θ l b H)
-     (fill_global_paired_bound θ (k*2) Ap dp ?_)
+  apply fill_global_paired_bound θ (k*2) Ap dp
   filter_upwards [low,temperature_large.eventually_ge_atTop 32] with n info big
   intro d e hd he
   let M:=temperature n;have mp:0<M:=temperature_pos n
@@ -39,5 +38,13 @@ theorem numerator_upper_from_quarter {θ A:ℝ}(an:0≤A)(k:ℕ)
   change (M^θ)^2*(M*sqrt M)^2*(sidePairPrice q d e n).toReal≤c*(1+o)^(k*2) at H
   rw [S] at H
   exact H.trans ((mul_le_mul_of_nonneg_left Z cn).trans_eq (by ring))
+#print axioms polynomial_from_quarter
+
+theorem numerator_upper_from_quarter {θ A:ℝ}(an:0≤A)(k:ℕ)
+    (low:∀ᶠ n in atTop,∀(mp:0<temperature n)(lp:0<quarterSide (temperature n)),
+      scaledLowUpper (boltzTilt (temperature n) mp) lp (temperature n) ((temperature n)^θ) A k):
+    ∃U:ℝ,0<U ∧ ∀ᶠ n in atTop,twoSideScale θ n*orderedRaw (originalTilt n) n≤U:=by
+  obtain ⟨l,B,b,H⟩ := polynomial_from_quarter an k low
+  exact actual_paired_numerator_upper θ l b H
 #print axioms numerator_upper_from_quarter
 end KiwiLean.R007.BlockFourier.MacroBridge

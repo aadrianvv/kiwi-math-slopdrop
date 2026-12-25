@@ -63,6 +63,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#7**. [Plate coupling](../../KiwiLean/R404/RingRoughPlateCoupling.lean) uses an exact average over finitely many centre colours.
 * **#33**. [High maps](../../KiwiLean/S0047/EnlargedTwelveHighMaps.lean) supplies the surjections for the index-twelve high cases. [Signed transfer](../../KiwiLean/S0047/EnlargedMarkedRegularTransfer.lean) uses the regular cyclic level and a band constituent.
 
+## Eighth proof checkpoint
+
+* **#12**. [Almost everywhere convergence](../../KiwiLean/R007/ExactRankedAE.lean) of the scaled double area prices to a kernel nonzero on a set of positive measure suffices for all five limits. The polynomial bound and the integrable majorant are now separate theorems.
+* **#7**. [Plate tests](../../KiwiLean/R404/RingRoughPlateTests.lean) use deterministic guard patterns and single-centre component counts.
+* **#33**. [Index ten](../../KiwiLean/S0047/EnlargedTenSecondCorner.lean) includes the second corner. The contraction manifest now also reconstructs the RepeatedColumns fragment needed for band detection. The 51 pinned OpenAI source modules were reconstructed and hash checked.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a

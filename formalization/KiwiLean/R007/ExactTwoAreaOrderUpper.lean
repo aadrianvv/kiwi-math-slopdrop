@@ -41,20 +41,16 @@ theorem genuine_two_area_integral (θ:ℝ)(n:ℕ):
   apply congrArg ((w d)*·);rw [←tsum_mul_left]
   apply tsum_congr;intro e;ring
 
-theorem actual_paired_numerator_upper (θ:ℝ)(k:ℕ){K:ℝ}(kp:0≤K)(poly:JointPolynomialBound θ k K):
-    ∃U:ℝ,0<U ∧ ∀ᶠ n in atTop,twoSideScale θ n*orderedRaw (originalTilt n) n≤U:=by
+theorem paired_grid_domination (θ:ℝ)(k:ℕ){K:ℝ}(kp:0≤K)(poly:JointPolynomialBound θ k K):
+    ∃ H : ℝ × ℝ → ℝ, Integrable H (volume.prod volume) ∧
+      ∀ᶠ n in atTop, ∀ z, rawGrid θ n z ≤ H z := by
   obtain ⟨C,cp,cb⟩:=side_density_global_bound temperature_pos temperature_large
   let A:=fun x:ℝ=>(C*polyFee k)*exp (-(1/16:ℝ)*x^2)
   let H:=fun z:ℝ×ℝ=>K*(A z.1*A z.2)
   have I:Integrable A:=(integrable_exp_neg_mul_sq (show 0<(1/16:ℝ) by norm_num)).const_mul _
   have IH:Integrable H (volume.prod volume):=(I.mul_prod I).const_mul _
-  let U:=∫z,H z ∂(volume.prod volume)
-  refine ⟨|U|+1,by positivity,?_⟩
-  filter_upwards [poly,cb,temperature_large.eventually_ge_atTop 1] with n hn cn big
-  rw[genuine_two_area_integral]
-  apply le_trans (b:=U) _ (by linarith only[le_abs_self U])
-  apply integral_mono (actual_raw_grid_integrable θ n) IH
-  intro z
+  refine ⟨H,IH,?_⟩
+  filter_upwards [poly,cb,temperature_large.eventually_ge_atTop 1] with n hn cn big z
   let D:=fun x=>dequantized (temperature n) (temperature_pos n) x
   let v:=fun x:ℝ=>(1+|loc (temperature n) (indexedSide (temperature n) x)|)^k
   have S(x:ℝ):D x*v x≤A x:=atom_weight_domination (temperature_pos n) big cp.le cn k x
@@ -66,5 +62,16 @@ theorem actual_paired_numerator_upper (θ:ℝ)(k:ℕ){K:ℝ}(kp:0≤K)(poly:Join
               mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hn _ _) (D0 _)) (D0 _)
        _=K*((D z.1*v z.1)*(D z.2*v z.2)):=by ring
        _≤_:=mul_le_mul_of_nonneg_left (mul_le_mul (S _) (S _) (mul_nonneg (D0 _) (V0 _)) (A0 _)) kp
+#print axioms paired_grid_domination
+
+theorem actual_paired_numerator_upper (θ:ℝ)(k:ℕ){K:ℝ}(kp:0≤K)(poly:JointPolynomialBound θ k K):
+    ∃U:ℝ,0<U ∧ ∀ᶠ n in atTop,twoSideScale θ n*orderedRaw (originalTilt n) n≤U:=by
+  obtain ⟨H,IH,cap⟩ := paired_grid_domination θ k kp poly
+  let U := ∫ z,H z ∂(volume.prod volume)
+  refine ⟨|U|+1,by positivity,?_⟩
+  filter_upwards [cap] with n hn
+  rw [genuine_two_area_integral]
+  exact (integral_mono (actual_raw_grid_integrable θ n) IH hn).trans
+    (by change U ≤ _; linarith only [le_abs_self U])
 #print axioms actual_paired_numerator_upper
 end KiwiLean.R007.BlockFourier.Temperature

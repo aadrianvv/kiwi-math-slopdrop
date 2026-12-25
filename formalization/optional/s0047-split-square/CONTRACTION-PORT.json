@@ -607,6 +607,35 @@
           99
         ]
       ]
+    },
+    {
+      "path": "OAI/RepresentationTheory/UniversalSquare/Specht/RepeatedColumns.lean",
+      "git_blob": "f272b6bf84e414cd163f901783b0d557fa99e872",
+      "upstream_sha256": "254513dc95389301a13e7bd0ac3737c54bdc19e4a210798c3ccd82304fa8cad1",
+      "ported_sha256": "01e2b71a2bec160d8476bf99b04d9ace57d5aa0e78486a32f1c0435b44868a74",
+      "pieces": [
+        [
+          "literal",
+          [
+            "import OAI.RepresentationTheory.Saxl.DominatedSupport\n"
+          ]
+        ],
+        [
+          "copy",
+          3,
+          14
+        ],
+        [
+          "copy",
+          188,
+          208
+        ],
+        [
+          "copy",
+          259,
+          264
+        ]
+      ]
     }
   ],
   "extracts": [

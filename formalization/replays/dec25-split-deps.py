@@ -15,9 +15,12 @@ for pin in ("TAUCETI-PORT", "TAUCETI-LR-PORT"):
     data = json.loads(Path(f"optional/s0047-finite-work/{pin}.json").read_text())
     tau.update({path: entry["ported"] for path, entry in data["files"].items()})
 
-manifest = Path("optional/s0047-split-square/S0047-PARTIAL-CLOSURE.json")
-hashes = {row["module"]: row["source_sha256"]
-          for row in json.loads(manifest.read_text())["modules"]}
+hashes = {}
+for pin in ("SAXL-PORT", "CONTRACTION-PORT"):
+    data = json.loads(Path(f"optional/s0047-split-square/{pin}.json").read_text())
+    for row in data["files"]:
+        name = row["path"].removesuffix(".lean").replace("/", ".")
+        hashes[name] = row["ported_sha256"]
 seen = set()
 
 def visit(name):
