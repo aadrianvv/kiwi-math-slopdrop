@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For every cropped physical dyad and full continuum of smooth tests, the actual original white-noise samples are jointly centered Gaussian with their complete interval-integral covariance. Own and reflected right weights rescale exactly, including w=0 and the true offset. Also controls one marked-slot probability. Not the final conditional endpoint law or the iid avoidance prefactor.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PhysicalSlotWeight",
+      "source": "83f52d93d6a485c7ec58c050eeab67730536624bed21dabed6f7d261f3638154",
+      "object": "8365f78fd15c884b09347fb765ab6c12666b539e83187217df26836ad8d14c75",
+      "deps": {
+        "KiwiLean.R033.MarkedLevels": "f66b15ac17ab8019177931a21f3c71233f47e895ee54d2abdb00c452c5d5dcf2"
+      },
+      "log": "'KiwiLean.R033.physical_slot_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.probability_moment_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.product_erased_none' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalSlotWeight.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalSmoothWindow",
+      "source": "5c80917f832e40b18bc7859d90b04c03f8e54dc09dbfcda0c830a843e3566326",
+      "object": "06cc1ed593dd55611f8a6a1622fbc350f71ca4663d58cd70952433888e7ed876",
+      "deps": {
+        "KiwiLean.R033.SmoothSumGram": "68149a655e4499479a81d410461f0da5b63d96b3285ce0189405a52a97f4b2f5",
+        "KiwiLean.R033.PulseSmoothLoad": "15d651b98184b7fc17eeaaa8c7e20432376556acf698f8cf86c88cfa1c9c67f6",
+        "KiwiLean.R033.RightReferenceDefs": "b37a361022e53da7d1ac07fb8413ce72f8ad3606a36ca9477454c6224ae440fe"
+      },
+      "log": "'KiwiLean.R033.smooth_actual_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.smooth_actual_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.smooth_actual_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalSmoothWindow.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightRescaling",
+      "source": "2ce33bc70a0ccaae3f18418050ea33b62927faeaf347999d912de812dab075e9",
+      "object": "6f93e2f475593312b8abcd1955eff1d1d0d021efbe7d1f808003f83e925a6407",
+      "deps": {
+        "KiwiLean.R033.PhysicalRightFrequency": "494d8b24aca245c87536dac469208fd981b00f773fa348a4fdbfe53fa72f179f"
+      },
+      "log": "'KiwiLean.R033.two_right_gram_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightRescaling.lean"
+    }
+  ]
+}
