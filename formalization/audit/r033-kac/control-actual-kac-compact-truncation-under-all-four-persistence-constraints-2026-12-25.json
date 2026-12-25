@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For every centered iid coefficient law of variance one and every compact radius r<1, both actual finite polynomial orderings, under four different rare continuous nonnegative barriers on arbitrary physical times, have conditional-mean truncation error ≤C r^m/(1−r) simultaneously bounding every real |x|≤r. Separately, a genuine reflected Brownian endpoint has one all-frequency exponential-polynomial cap of fixed positive probability. Standard three axioms throughout; not the final iid persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ReflectedTailFloor",
+      "source": "44178b73e2ea6505133d1981b4b01a9758ae588003e6790e0bc4f21a39bfefb4",
+      "object": "4c066677fea4a75e63f073c1004df329355918dbc26218bdee8c5029115aca56",
+      "deps": {
+        "KiwiLean.R033.UnitRightHeight": "d00a3ed1a87245d9d3884b20eecda0a36c340fd8cf6c8de9ad44b2b422d60507"
+      },
+      "log": "'KiwiLean.R033.unit_reflected_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.unit_reflected_tail_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReflectedTailFloor.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ThreeEndCompact",
+      "source": "4e9efb67f0cb78abbada4a4d80fadaffea7479cd2f2c79b81e83df8b210525e4",
+      "object": "7619792ecaa3b02b663acff44f57c54f87a535faec99d9c5861156225633e8bc",
+      "deps": {
+        "KiwiLean.R033.ThreeEndMoments": "9eca0f61af74eeda482c148b22e5b8de60b1d4f7c633c5bb31dce9b07726f4b9",
+        "KiwiLean.R033.SignedCompactBudget": "4410984b61d5e57769f6fc4adad1cdf8d4989c977e90fd419e7f61adafe2f20a"
+      },
+      "log": "'KiwiLean.R033.three_end_compact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeEndCompact.lean"
+    },
+    {
+      "module": "KiwiLean.R033.DegreeAssemblySite",
+      "source": "a740975a47bc5df32201429210b2a6b2c818e45f9aa3701112bfc1b6aaafaf53",
+      "object": "75060081e8130c7a677d6fa755de3ab9f085de72a1db9efd5386b5735674d9e7",
+      "deps": {
+        "KiwiLean.R033.FourPhysicalPolynomial": "b227bb0ffb6135cedf33c4b08b1b35cdee3c072cde9dbbe380d15f4d4a3c28a1"
+      },
+      "log": "'KiwiLean.R033.degreeAssembly_at_site' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DegreeAssemblySite.lean"
+    },
+    {
+      "module": "KiwiLean.R033.OriginalCompactTail",
+      "source": "e995b0bd58bed058a6ce395b02d344a8f6c757c7035696742011b8775cd12fa3",
+      "object": "d38f5ddf0981006374e2d5e7d77d285e12c087c254305f2501f36cca80afb859",
+      "deps": {
+        "KiwiLean.R033.PointCoefficientPosterior": "81b7ee55b02adea388591af092683664abda7ff84f922a037b76525c40d73b79",
+        "KiwiLean.R033.ThreeEndCompact": "7619792ecaa3b02b663acff44f57c54f87a535faec99d9c5861156225633e8bc",
+        "KiwiLean.R033.DegreeAssemblySite": "75060081e8130c7a677d6fa755de3ab9f085de72a1db9efd5386b5735674d9e7",
+        "KiwiLean.R033.PhysicalEventRegular": "b9e6942ca77962352102d414c5150fb2ad3aba7c3b4f0abe5cf84627035add89"
+      },
+      "log": "'KiwiLean.R033.original_compact_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OriginalCompactTail.lean"
+    }
+  ]
+}
