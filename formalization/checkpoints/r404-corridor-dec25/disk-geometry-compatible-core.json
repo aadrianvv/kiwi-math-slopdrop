@@ -1,0 +1,128 @@
+{
+  "compatibility": {
+    "wrappers": {
+      "DiskCompare": {
+        "prior_sha256": "8360d838a36024d0f16a24a7089d20b1f8728829fdd545f0887e120c5b5af927",
+        "sha256": "96078abc34927590baf15bd558f64222cc102fe784d145938d02b1fb26d9dae7",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "DiskOrder": {
+        "prior_sha256": "11afab9184f5789c54127c310f69589b6aa10a304517891efad371697da9f877",
+        "sha256": "e370ca6ab8ef8d8227214dfcfc1efa3b81de9e67554e0237efed91b472671f7f",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "DiskPolar": {
+        "prior_sha256": "09e20b43e08181f9ccf1635103c0cfea3df4a5258055d50d2edb0d91046d703b",
+        "sha256": "1b0204606324109109283ff000468ee75f565d8d8ba54df1cd5c0430adc719b9",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "DiskRadial": {
+        "prior_sha256": "a7b365190ae737295970cfd75325037dacff4a15e7b708d553cc918868b3cbfc",
+        "sha256": "f2b1986f87dc114aa370cfea9e36da2250ff332d7132b6b04e48ccec0806d618",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "DiskSpokes": {
+        "prior_sha256": "1c257e235b57348195b0a2765d6d0586374672ff6273d10e2efce8bdd159ff7c",
+        "sha256": "e69707061ee822d1c001e42e4425c784f7c2863acdb4b881c17c032ba777769d",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "MixDiskClusters": {
+        "prior_sha256": "38be3e0a130e5c86babaeefce8fd12ec44191529bc1a1151a52c200846ae8679",
+        "sha256": "d7286ed85b544a42e4e9134504eb33cd7cce9ee1b998f96ced3d5f3f35a5848b",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "MixDiskSplice": {
+        "prior_sha256": "b46c279cfb157e774bc296816a32fcb2991b4203be15e3cd373910b453e3ab3b",
+        "sha256": "2ae8d25f53d15d2bf5c42b3f010fb74c0a3d9f94ca7f39a445a302cb2160879f",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      },
+      "MixDiskTest": {
+        "prior_sha256": "1703020266e284263b576c31b688285e7677ad047dd69062471dccd991224740",
+        "sha256": "d808290b80aee9752b4bf82119cf7b93800a183081a0b11f4f87351cbb025e79",
+        "native": "compatibility import/former declarations; old wrapper not separately replayed"
+      }
+    },
+    "source_graph_acyclic": 1083,
+    "notes": "Original direct imports preserved. Pure geometric bodies move to strictly compiled cores under the original qualified names. The original, wide dependency interfaces have not been independently replayed after the reorganization."
+  },
+  "parent": "18a13223e39804240c489cabe9efda2ca2fec2e4",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorDiskEndsCore": {
+      "dependencies": {
+        "KiwiLean.R398.ArmDisk": "f1d681c9b1820a8f59e8fb4b7d94a1f2bf937ab91e17eb57e8ca1af567d4db1f",
+        "KiwiLean.R404.Dec23GPSClockLandingOrder": "f93066fc4059b18f158d5c85d0987d64e79d96d37d2b6fe5b42a7a6abef9de1d",
+        "KiwiLean.R404.Dec23GPSClockOppositeOrder": "daee81e4c491a9fd9ed62b79116b813145f1cb45e7b38da586aaaaca3ef128d8",
+        "KiwiLean.R404.Dec23GPSExteriorStarWinding": "45f6b1a48f13ce0c0d26bdaad27d17a1b7133d75a79a5154e7b6a02c2a8b1ca3",
+        "KiwiLean.R404.PivotalBox": "16af0249458cbe116c64d1b1f56e375f584a045c418b39109c41bd994ff9a4a6",
+        "KiwiLean.R404.TriangularShortcutClosedArms": "eb106981e962f8eafa278335467031ca688e9bf2591b2d15b14e654d7734abcd"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "6a452e52aee98b926855b94a28e61cf768939c5a32dea86922455f8444b0882e",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "5668acfe40c90334185fe0a224f52608b1ce7f8f59f58af627271c11792b758c",
+      "peak_rss_kb": 4059284,
+      "source": "dc5f6f9b3db41abb3b6fb3395778aacdf6e444dba00231c05ed27453ca99c39a",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Bridge.Ends.arms' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Bridge.Ends.remote_last' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorDiskOrderCore": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorDiskEndsCore": "5668acfe40c90334185fe0a224f52608b1ce7f8f59f58af627271c11792b758c",
+        "KiwiLean.R404.PivotalOpposition": "30cc1c56a014df555f89159fb3d0fe1795f1230110bac89aedb52770b73bee12"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "1d67a30f91071929e5c065fa6181520c9133129c5e406704e42041d5c24aeca0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "6282bc22ece5949bdf0759deb37c96fb3cd319f13eee3139805bd0d7851dd780",
+      "peak_rss_kb": 4043240,
+      "source": "978a792d02ec82673702bbad3d695411198107de0a644256f3491bfa8e87189b",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Rim.missing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Rim.domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorDiskSpokesCore": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorDiskOrderCore": "6282bc22ece5949bdf0759deb37c96fb3cd319f13eee3139805bd0d7851dd780",
+        "KiwiLean.R404.GateAlternation": "5fc5429d329acf2a260fd34ef177fcd878cd8ee963baee9552d03e6b12af435d",
+        "KiwiLean.R404.PivotalRimWalk": "2513921bca0c60f0cf7f850a6736be8a98cef732976306138aa05ddb0bfaf9fc"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "230d4c33a2323867f2a1bef9a7a352d7cfb5817d39bc3f04079eedb29dacb870",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "0b626dc5caa385ecb5b7b75085dddd562cb8f19f60af997328428aa9168e8b4f",
+      "peak_rss_kb": 4082768,
+      "source": "36acf2280cf7d75862b7440c425ea6569674c6d5b9f982b908f5aa3c57fa6cee",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Rim.order' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorDiskPolarCore": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorDiskSpokesCore": "0b626dc5caa385ecb5b7b75085dddd562cb8f19f60af997328428aa9168e8b4f",
+        "KiwiLean.R404.PivotalRanks": "8ba3678c6d2490028e87997f3b182909ad505f0bc6202d84e6fbdeed61c709ec"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "1824f4db9c4a62ea551f282f2d34c525cbc4146ef49a02dd7fa3c349e349a4d0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "4a41d08326544e25884e512d08fe6d3de2cef8a0a8395be86995316533bb4da2",
+      "peak_rss_kb": 4076272,
+      "source": "5dd3cbddfdd83a9e5c5c6eadc6381497d506d39d8a271a7bf63032d05a8fbf89",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Rim.polar' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorDiskRadialCore": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorDiskPolarCore": "4a41d08326544e25884e512d08fe6d3de2cef8a0a8395be86995316533bb4da2",
+        "KiwiLean.R404.TriangularArmTranslation": "92c021734009982f17d8c8290b1373ca694d42b07e97635cf3399b80434ee58d"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "44e85a4a437e05a8f972ad340d7bb5b5f379f8a72d19363b89c9a3c858d13fd9",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "c6a87a10e446bd4020ff6ea5dae4b0f768715c2db7a509c12dbd5d34768c8190",
+      "peak_rss_kb": 4064768,
+      "source": "a8b5f556ca723ee4b1ab6805b7f325f5db72fbb2a4a0d6cce0b5862133cec161",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Rim.included' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}

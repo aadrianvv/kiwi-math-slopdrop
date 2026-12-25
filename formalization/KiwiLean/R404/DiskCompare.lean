@@ -11,9 +11,6 @@ open scoped Classical
 open KiwiLean.R398.Arm.Transform.Stop.Peel
 open scoped Topology
 
-def rings (R : ℝ) (s : ℕ) (A : Finset Site) :=
-  {u : Config | ∀ i ∈ A, shiftConfig i u ∈ radial R s}
-
 theorem gap {G H L : Set Config} {ε : ℝ} (pos : 0 < mass G) (inc : G ⊆ H)
     (sub : H ⊆ G ∪ L) (ep : 0 < ε) (cost : mass L ≤ ε * mass G) (E : Set Config) :
     |Bridge.probe G E - Bridge.probe H E| ≤ ε := by

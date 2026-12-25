@@ -9,9 +9,6 @@ open scoped Classical
 variable {R : ℝ} {w u v : Config} {r b s t : ℕ}
 variable {E : Set Config} {m : ℕ}
 
-def annulus (R : ℝ) (s : ℕ) :=
-  {u : Config | ∃ v, EqOn u v (boxAround 0 s)ᶜ ∧ v ∈ alternating (diskExit R)}
-
 def diskLaw (R : ℝ) (s : ℕ) (E : Set Config) :=
   mass (annulus R s ∩ E) / mass (annulus R s)
 

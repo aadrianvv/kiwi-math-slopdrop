@@ -18,13 +18,6 @@ theorem square_shade (near : 2*((s:ℝ)+1) < R) (u : Config) (c : Bool) :
 namespace Ends
 variable (A : Ends R v)
 
-theorem remote_last (near : 2*((s:ℝ)+1) < R) (i : Fin 4) :
-    s < latticeDist 0 (A.last i) := by
-  by_contra! h
-  have hi := adjacent_euclideanRadius_le (A.edge i)
-  have bd : (latticeDist 0 (A.last i) : ℝ) ≤ s := Nat.cast_le.mpr h
-  linarith only [euclideanRadius_le_two_latticeDist_zero (A.last i),A.far i,hi,bd,near]
-
 theorem passage (wide : r+1 < s) (near : 2*((s:ℝ)+1) < R)
     (same : EqOn u v (boxAround 0 r)ᶜ) (i : Fin 4) :
     ∃ P : Passage u r s (A.col i), P.entry ∈ A.cluster i ∧
