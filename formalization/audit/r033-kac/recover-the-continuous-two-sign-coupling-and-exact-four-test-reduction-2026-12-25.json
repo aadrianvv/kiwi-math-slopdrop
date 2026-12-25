@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The sign coupling bounds both right- and left-continuous cumulative reads on a common event for the actual iid arrays and two independent Brownian paths. The actual degree-even sign event implies all four negative physical readouts. Price the middle and dyadic marks with uniform moment budgets, retaining the native ring-level endpoint summation credited to work-research 30a76ae4. The leading probability equivalent and its positive constant are still open here.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.InterleavedIID",
+      "source": "40b68a316ddafc39ec713d4516fd88075123113998b3b15c5b7a4d486bb3623a",
+      "object": "2688ed90e41042b2ed2acf7166877719dda2428693bfe7da6043fdd82893ad42",
+      "deps": {
+        "KiwiLean.R033.GroupVectors": "3d628ffb42aa21cb214076a090ce0321bfff9e0669fae7debce108774bbf7292"
+      },
+      "log": "'KiwiLean.R033.interleave_iid_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.interleave_at_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/InterleavedIID.lean"
+    },
+    {
+      "module": "KiwiLean.R033.DyadicPhysicalPrices",
+      "source": "39c2fc76251b9f85b723a6ab967f1a3a73ea04f3251c054cac2c65bf1e6217ea",
+      "object": "dab69c3bc44f1d8172219f43dd499a9b2afa1531d22223602968d8238798d8b1",
+      "deps": {
+        "KiwiLean.R033.BlockSqrtPrice": "9626f4d457a840dc6da858e4566d0581576f4fdc48a1491fcae4aaa34b682760"
+      },
+      "log": "'KiwiLean.R033.log_smaller_than_root_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_cell_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DyadicPhysicalPrices.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MeshPrimitive",
+      "source": "105dc7c6ff7853c4dd09c60da65da23387179f358eef1227cfb08edb5b1a600d",
+      "object": "f3c527b6f4a79b2fc91ddd4280ab45eddb70403c25e35979186bb81cd6b1dafe",
+      "deps": {
+        "KiwiLean.R033.CumulativeJumps": "017a97c836d1a85fe61c7d729e5b53ad8afc20cff03a8c2c6f41a60d083fdbe9",
+        "KiwiLean.R033.SignMeshPrice": "0dee1e9edfc6202ce131dbad4d68680d387fad19ce929ac477c3e2e48881202f"
+      },
+      "log": "'KiwiLean.R033.mesh_primitive_match' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MeshPrimitive.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SignedPrimitiveLaw",
+      "source": "0313711b0fc29d04e40ec411abe6e9c3e0383a4f2b30e88091278b6b96b041d0",
+      "object": "7898c75ccb1c2760897ca3f409540f1826fab220df704cea6d8638283c4bf608",
+      "deps": {
+        "KiwiLean.R033.MeshPrimitive": "f3c527b6f4a79b2fc91ddd4280ab45eddb70403c25e35979186bb81cd6b1dafe",
+        "KiwiLean.R033.PhysicalParityLaw": "16aab69913dd335f549cd54526ea6a30f6da62308cdaec5c4f501c576aa4ffc1"
+      },
+      "log": "'KiwiLean.R033.true_two_sign_primitives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignedPrimitiveLaw.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixDyadSum",
+      "source": "afcf38e2d1939b50cd259ed16c5ff6ffaf36f0ccbd39db9bfccacf777102f2a8",
+      "object": "1ff6478960ddc62658e0b6181eabd8b8445adc3e22fd1607b7a9c9aedefc7fd3",
+      "deps": {
+        "KiwiLean.R033.DyadCoordinates": "d21d5a2dcf8c6b104dbcf794f289da634e0dd4fd23338110dcd5d99f2cce83b5"
+      },
+      "log": "'KiwiLean.R033.prefix_dyad_filter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PrefixDyadSum.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SparseDensityPower",
+      "source": "e29fb9db15f04ef06e78f7013ae0e9f89a71f4e0299f5357681d0de8eaaf86ef",
+      "object": "c9d115a3e8935e82c50297b7a50f3a97b7694ac54ed2afddf2dae6c4aeac9971",
+      "deps": {
+        "KiwiLean.R033.SparseWeightInput": "12594c888805fa61bc73eab3d2761c5db2cde6095057442409f51570e344007f"
+      },
+      "log": "'KiwiLean.R033.all_orders_real_density' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.both_channel_density_power' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SparseDensityPower.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PairedSparseDom",
+      "source": "a16cdc18122507c2c01f0989c5a0ebdb4e0c5f5a27d95c92792492fbf8148039",
+      "object": "8026d232b6ad52a9ca3ef4695eeee9edafac145a2a9124f7c4cb9299b20a03e6",
+      "deps": {
+        "KiwiLean.R033.DoubleSection": "65703f3add4964534de27508321c94c4215f4c5910518f1a45ae8dd3eb33319f"
+      },
+      "log": "'KiwiLean.R033.pairedReads_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.paired_sparse_dom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PairedSparseDom.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ProfileEndBounds",
+      "source": "3b956e6432ca46cba5283143163390d81f1d476b9deb20fe0b0e6da4eb7066b4",
+      "object": "8203e423b6139be39221ab1fe66690c7f7a8b9d450afe9cb1143fb9fc4debfcb",
+      "deps": {
+        "KiwiLean.R033.ProfileConvolution": "e03dee549a1127da4ade13518ed81cc6610c677c1660a075f402dd82bbe7f191"
+      },
+      "log": "'KiwiLean.R033.dyadic_baseline_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_baseline_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ProfileEndBounds.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuousMeshProfile",
+      "source": "34a3ad5822f3beba42357c038b5f1c57c744ab00a3cc1c9e560930fd4b85c3b1",
+      "object": "3ea2918643efcc98eed5f3dce94b93c8e2333575b462b6c2f7ca6c3d16d05982",
+      "deps": {
+        "KiwiLean.R033.ProfileEndBounds": "8203e423b6139be39221ab1fe66690c7f7a8b9d450afe9cb1143fb9fc4debfcb",
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824"
+      },
+      "log": "'KiwiLean.R033.mesh_profile_prices' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ContinuousMeshProfile.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MarkBudget",
+      "source": "41c5023eea5372544b7f8f62ebe3d1ddf02f0dfe96b210804d348f38e887c22d",
+      "object": "b5ba3ca674ec26b510c06c66a6d8e30926dcf641cfd2527ef4d7266e6766d642",
+      "deps": {
+        "KiwiLean.R033.TransferScales": "bf7757777cca90972013415de01746907642d236625fcd5de171af9408fb8b30"
+      },
+      "log": "'KiwiLean.R033.uniform_physical_mark_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MarkBudget.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MiddleBlock",
+      "source": "adf773bb73a32f192b0fb9757ea080b6c20fb58b503c473b29dcfe26da726ee9",
+      "object": "77b8b8743b8831ec9654bb6bc29976cf01a335b77b66500d8d7f7fab32e468e1",
+      "deps": {
+        "KiwiLean.R033.PrimitiveProfile": "e105e22081442b1904d1f576a13e4691d4d612a9ba84aca69facbeaf6bea2824"
+      },
+      "log": "'KiwiLean.R033.middle_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.middle_squared_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MiddleBlock.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MiddleReflection",
+      "source": "b35a1b4f3c37a99fd96608781df87905adaa8aff78e458d96f7e51ec77bf48f3",
+      "object": "10011ae2c94b21e91f9ffe922a302e17c85dada4c4fc717bcfcac188e96fa032",
+      "deps": {
+        "KiwiLean.R033.MiddleBlock": "77b8b8743b8831ec9654bb6bc29976cf01a335b77b66500d8d7f7fab32e468e1"
+      },
+      "log": "'KiwiLean.R033.middleMark_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MiddleReflection.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ReversePiece",
+      "source": "4ed63e2c2388b18483cf3a867d74a620f9282fb5f07f36fd0630addfa7fef233",
+      "object": "d7eda0bff060a69ef6a58118acd0ebdbfa5195c28a4ddcd4a9de299ca27eebb6",
+      "deps": {
+        "KiwiLean.R033.ThreePieceRead": "cf115f2a05aa521da949d9f36874001f3748b6e3b73b8015593dba310d2c1788"
+      },
+      "log": "'KiwiLean.R033.shifted_stream_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReversePiece.lean"
+    },
+    {
+      "module": "KiwiLean.R033.OrientationWeight",
+      "source": "4d39a29d9d69d32537b66c4e0f974fbdbee16d4f05e23dcd8e49cbe1cddfa33c",
+      "object": "5b983e8e917cbc543db2d0f2fb3dcad227589875c3e44f46e487d97be7ceb211",
+      "deps": {},
+      "log": "'KiwiLean.R033.orientation_price_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OrientationWeight.lean"
+    },
+    {
+      "module": "KiwiLean.R033.TwoOrientationsPrice",
+      "source": "6050261a30ecfe1d617031733bec854e6d30c196a7361dd8b0b210fe8f8a7c8d",
+      "object": "a8b285612dc6836264b4ffe11f5ae85e0cae5c915b2bfb2cbed7154f17f9ddc9",
+      "deps": {
+        "KiwiLean.R033.FourWindowPrice": "6d645b91cffb085f298339d367e728e475ee2e10c5ad34939ed3e077714f6dee",
+        "KiwiLean.R033.OrientationWeight": "5b983e8e917cbc543db2d0f2fb3dcad227589875c3e44f46e487d97be7ceb211"
+      },
+      "log": "'KiwiLean.R033.two_orientations_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TwoOrientationsPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.DyadicEndpointTransfer",
+      "source": "4f8869a16d8e1c0801025ec4577eaca9642cddd56f9e53f848cc481c590cd8c2",
+      "object": "3cc1552e374b1239b31a005c75d2b7abb9d271d1b0ffb1451380cb79d57e4a46",
+      "deps": {},
+      "log": "'KiwiLean.R033.dyadic_endpoint_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_endpoint_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.kac_middle_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.dyadic_kac_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DyadicEndpointTransfer.lean"
+    },
+    {
+      "module": "KiwiLean.R033.NegativeFourReads",
+      "source": "888c596f542c6d54eac76af640a209caffc1fb74ba819afaeb8e8280c3b21c0f",
+      "object": "0b2fbaeb422b2b32b57df1daf75a7f3cf9dc955b65dfd8dee83cc812b8a4451f",
+      "deps": {
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49",
+        "KiwiLean.R033.ShiftedKacRead": "77edc3d866be0339f4aae2ed324f58780cbbdb60f7fdebcd308dcee0e136aed8"
+      },
+      "log": "'KiwiLean.R033.all_negative_shifted_Kac' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/NegativeFourReads.lean"
+    }
+  ]
+}
