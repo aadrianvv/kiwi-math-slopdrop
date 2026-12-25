@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The prior uniform physical compact path error under the original unconditioned iid law now holds conditionally on both surviving signed physical Gaussian constraints. The abstract limit lemma passes cylinder decisions using separate finite and limiting tail estimates; it does not assert global no-touch or a full leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PhysicalRightPosterior",
+      "source": "f9ed2d95be9d412da381d59dd68db3e58b26bde7117c2cf954661f45b414f1c6",
+      "object": "334023427a95a5df541714487fc0bfe487446ce722ccd64bdcc53e5985bf7267",
+      "deps": {
+        "KiwiLean.R033.OriginalPosteriorRate": "f40223e1b032c1d42a2d9373565e068830ac33d86115f6fe61923dc6e74b0ded",
+        "KiwiLean.R033.PosteriorBudgetSum": "89c27a93cc11c90802f90dab5b6daff9b50e95908441037faab4d5fc304e9b2b"
+      },
+      "log": "'KiwiLean.R033.true_right_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalRightPosterior.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalEventRegular",
+      "source": "2fa3c6952d1eb977256d4c5ec5fd29a035e38f9db5cf155e44fb5c85d350c083",
+      "object": "b9e6942ca77962352102d414c5150fb2ad3aba7c3b4f0abe5cf84627035add89",
+      "deps": {
+        "KiwiLean.R033.PricedPhysicalRows": "9414c13f4d7407dee884581b2ce41ffb68171cdeb52c144e96b751401db848eb",
+        "KiwiLean.R033.PhysicalBudgetDefinition": "2680253bf96e761e4fc86a9906d09fee4926f9958dc89d611a385815030c3c87"
+      },
+      "log": "'KiwiLean.R033.physical_signed_meas' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.normalized_budget_meas' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalEventRegular.lean"
+    },
+    {
+      "module": "KiwiLean.R033.TruncatedDecisions",
+      "source": "a4c9f5b26c57d92a1f7e6aeadcd02459e213e2f3a50adfba4880075a20660f75",
+      "object": "2955afb91273508857ed971a5d14ab1f07cb63fcc56a3f0db1c80bac42538e09",
+      "deps": {
+        "KiwiLean.R033.MovingDecisions": "dfa5bb46c4b6f242de02d58e311f1fd8f99dcb830975942389e29ee743f33898"
+      },
+      "log": "'KiwiLean.R033.weak_decisions_by_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TruncatedDecisions.lean"
+    },
+    {
+      "module": "KiwiLean.R033.TruncatedPrefixInvariance",
+      "source": "c7aa14d267cf9ab436544cf9f2d7414b4651a28a4dfdb2e5e747bb4fdf778a3b",
+      "object": "b826a39c08a62476b4f109394537387743a8ff13d73178e19974279f44e748a8",
+      "deps": {
+        "KiwiLean.R033.TruncatedDecisions": "2955afb91273508857ed971a5d14ab1f07cb63fcc56a3f0db1c80bac42538e09",
+        "KiwiLean.R033.PrefixResampling": "12cb38f1fb5727f96bd24c6b21dd8e3ba9907f5ddc1ba9a62f60183592b187bb"
+      },
+      "log": "'KiwiLean.R033.truncated_prefix_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TruncatedPrefixInvariance.lean"
+    }
+  ]
+}
