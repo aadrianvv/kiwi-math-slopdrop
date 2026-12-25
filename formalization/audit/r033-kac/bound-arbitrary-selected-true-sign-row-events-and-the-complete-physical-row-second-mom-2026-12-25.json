@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "On the shared original coefficient space, any chosen configuration of Borel row events under the two true sign windows has the product Hölder bound, with exact finite-degree height contribution in the ordinary row variance. Smooth finite linear combinations of direct Brownian evaluations are Gaussian. No full root-avoidance equivalent is asserted.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ObservedMultipleLevels",
+      "source": "f19425ea73917a232ae890414b3d2a3e88c2b292e10011e8365ecd232447fd31",
+      "object": "2a7f5907c3cad153c2dfbd5cbfa1d027c299630894c76eb7708dbba80b4ce861",
+      "deps": {
+        "KiwiLean.R033.ReplicaMultipleLevels": "52c06b78b056fae9e06bfc175ce4b9a72606b5b6a3fe5649b0625bd0a7341abf",
+        "KiwiLean.R033.ObservedPairData": "0466edce0437bceb1664d7c73275cc1fd242159e90abf633b52b5b409a556065",
+        "KiwiLean.R033.FiniteBlockReplicas": "b800778722512fcec519e8956a727bef0f01310f65c2d9500f495598a7f01db1"
+      },
+      "log": "'KiwiLean.R033.observed_multiple_levels' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ObservedMultipleLevels.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalAggregateMoment",
+      "source": "e32fd163173879cf088d87500b553b2e089522a0c84040321fe27f826006bdcb",
+      "object": "74a04b239b4a10f8cb30b5a89c9fcbcc3eae58bdb7219c7bff0fe4cf2e1dc6f1",
+      "deps": {
+        "KiwiLean.R033.PhysicalErrorMoment": "2fb2598bcb4551e8fc51597e3d55f104377f2bb89a388cf15a735318f5dac45a",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d"
+      },
+      "log": "'KiwiLean.R033.stream_error_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalAggregateMoment.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SmoothSumGaussian",
+      "source": "e09e18f019bb3b7184814afd8324f6c44b14b66be07294c4005e7972a0c82e62",
+      "object": "f1e04490ed2a51cb11ce0476cbbe04ab08f657268c4bc35645664e56e14f340b",
+      "deps": {
+        "KiwiLean.R033.SmoothBrownianGram": "c3058af2e493ea497f2aa26984380b20ac334136b043446c81e1e2faa7a31572"
+      },
+      "log": "'KiwiLean.R033.smooth_world_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SmoothSumGaussian.lean"
+    }
+  ]
+}
