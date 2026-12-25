@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "All countably many monitored forward/reflected right-frequency Wiener reads on the actual finite Kac window have the exact joint law of their integrals against one common Brownian process, including zero frequency. Future-tail pulse identity holds samplewise. This is not a full asymptotic equivalence or a rank badge.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PrefixClock",
+      "source": "96276f35342f55b203558e72b376586c08161b7284b5e7d888825f7ee9806ffa",
+      "object": "b6f7f57f2ddbc08ed76083fc0e9ba31b7577415ee85198f83fa195161074b16a",
+      "deps": {
+        "KiwiLean.R033.DistanceShells": "8c5504c90a27cbacf4b8f29f0c62746ec233ddb64c77121b3587e0317ee47257"
+      },
+      "log": "'KiwiLean.R033.common_clock_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PrefixClock.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalFutureRead",
+      "source": "65ef93317316c1c1e3d4a13fd42c829df82b4388f1b757f04249742f5db6b32f",
+      "object": "c1b5cb21fd4ae4da5c60dfc0c5879d56a6192620ef39abdc9096523cd70b8d2e",
+      "deps": {
+        "KiwiLean.R033.PhysicalSmoothWindow": "06cc1ed593dd55611f8a6a1622fbc350f71ca4663d58cd70952433888e7ed876"
+      },
+      "log": "'KiwiLean.R033.actual_future_right_read' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalFutureRead.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SameCountableGram",
+      "source": "e5825a45c4ffa43c08dbd40462367dc8a1fd2c377b1768de9acc8f1d971a042d",
+      "object": "b91548cc5e3ab538129f3e0550312e606aca7ebf8bb14c4e176ed5061d23ab03",
+      "deps": {
+        "KiwiLean.R033.SechUnitPrice": "36b272ca3bff1793fb3c07cce555549c04e12948ab416a605906aa3618ef28bb"
+      },
+      "log": "'KiwiLean.R033.same_countable_gram' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SameCountableGram.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalRightLaw",
+      "source": "0b4d34211454afb26f1f8d94a6805f07a076b6c175b99a37d04d47bb53f5fa60",
+      "object": "be54f5b01c7062900aef41dd3b6700e3122848873ac6a49a0a08513db1fd2226",
+      "deps": {
+        "KiwiLean.R033.PhysicalSmoothWindow": "06cc1ed593dd55611f8a6a1622fbc350f71ca4663d58cd70952433888e7ed876",
+        "KiwiLean.R033.RightRescaling": "6f93e2f475593312b8abcd1955eff1d1d0d021efbe7d1f808003f83e925a6407",
+        "KiwiLean.R033.SameCountableGram": "b91548cc5e3ab538129f3e0550312e606aca7ebf8bb14c4e176ed5061d23ab03"
+      },
+      "log": "'KiwiLean.R033.actual_right_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalRightLaw.lean"
+    }
+  ]
+}
