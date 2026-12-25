@@ -34,3 +34,12 @@ AI-generated working notes; not peer reviewed. Problem numbers are those of the 
   https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf . Theorem 6.1 there is the case kappa >= -1 with the sentence
   "We do not know whether any restriction on kappa may be removed." Its tool (Lemma 6.2: 1/W convex for kappa >= -1) confirms the
   referee's guess about the barrier. Section 6 was read; the rest was only searched by keyword.
+
+## Second session
+- DONE: ../depthstab/PROOF.md (Problem 4: two-sided linear stability in total variation, all probability measures). Short proof.
+- Literature check done with OpenAlex, Crossref, zbMATH, arXiv, web: closest is Groemer 2000 and arXiv:2410.12072 (convex bodies only).
+- Open side questions: best constant between d and 2d (d=1: exactly 1; for d=2 a rotation heuristic suggests at most 3).
+- Remaining live idea: near-symmetric end. If Pi(P) >= 1/2 - eps, W1 distance on the sphere from the radial projection of P at its median to the
+  even measures should be of order eps^{min(1,2/d)}; upper bound by smoothing + the hemispherical transform multipliers n^{-d/2} on odd
+  degrees, lower bound by half-space discrepancy (Matousek 1995). Not posed verbatim in the survey (its stability problem concerns the
+  minimal end), so check a source and the literature (Groemer, Hug, Schneider on hemispherical transform stability) first.
