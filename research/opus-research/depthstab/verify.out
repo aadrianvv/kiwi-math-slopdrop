@@ -1,0 +1,7 @@
+(1) e=1/100: Pi=103/300, expected 103/300
+(1) e=1/10: Pi=13/30, expected 13/30
+(2) y=(1,1): Pi=26/75 expected 26/75, deepest: [('1', '1')]
+(2) y=(2,3): Pi=26/75 expected 26/75, deepest: [('2', '3')]
+(2) y=(4,1): Pi=26/75 expected 26/75, deepest: [('4', '1')]
+(3) nine points in three clusters: Pi = 1/3
+(4) 200 random cases: eta <= upper bound <= 4 eta violated in 0 cases; largest ratio 2.000
