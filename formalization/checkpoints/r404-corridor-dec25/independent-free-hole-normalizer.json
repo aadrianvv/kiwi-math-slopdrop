@@ -1,0 +1,93 @@
+{
+  "parent": "c0ae604df182db5ff036f8d076749ab09baf84b3",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorFourRoads": {
+      "dependencies": {
+        "KiwiLean.R398.Dec23CriticalColorReversal": "516035aec8eaf1a9d89b5b9f8b3171cca07b6c45c84c893ae117cb0ba4ca1b7a",
+        "KiwiLean.R398.Dec23RectangleCylinders": "0aef31df002b7a62b0532c0c0440abae9acbf0e77d6aa4f69dec377b889236a8",
+        "KiwiLean.R404.Dec25CorridorArmLastHits": "969c4db2cb4c1d8553582e131a7c62522a32fa556867a1b2330b19fd586ce5fc"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "da262d48e602a38de6c82c9f72fbe714e2b585599563be5f8f01af3943d49423",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "a47d7e656299019cdb8151ac68acca2f75da1390ae8051ea5a4d06388acefa23",
+      "peak_rss_kb": 3916552,
+      "source": "9ae7eab3a4149f09b7fb03db66adb6631363ceeb7ed32e1d2d27b43fb852d0f1",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.roads_apart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.four_roads_probability' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorFreeRoadArms": {
+      "dependencies": {
+        "KiwiLean.R404.Dec23ClockSquareCore": "0536abae3d543f32c5b3afb26d6ce82ebe6296782d840c79e5c1de90a9630fe1",
+        "KiwiLean.R404.Dec25CorridorArmWires": "c8f4301d6376b6de95503c33d56afc7d4caa2686d8646b9c53010b0402e9e1ec",
+        "KiwiLean.R404.Dec25CorridorFourRoads": "a47d7e656299019cdb8151ac68acca2f75da1390ae8051ea5a4d06388acefa23"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "c3eeedd42f40be1502c649474b3d3e9ddab2c92906b668817a624a0d377db0e8",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "4cbe9d06cb572ffbd0e587baef477f70f8a7b5376cb59e2af50264ca30b69377",
+      "peak_rss_kb": 3979116,
+      "source": "c6630b35c09316175251f83ab6440485719a56f5102a36f79c0f366a4cb22d2b",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.four_roads_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorFourRoadFloor": {
+      "dependencies": {
+        "KiwiLean.R398.Dec23CriticalStripWindows": "997ba66beba8a0a11c2566a92ab4341d5925445cc723066bd1a3c6db987a3551",
+        "KiwiLean.R404.Dec25CorridorFourRoads": "a47d7e656299019cdb8151ac68acca2f75da1390ae8051ea5a4d06388acefa23"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "48d6203692ef06c8aea9ea849538134aa1869df29d8b6b7ad2886a9362971814",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "eef89d3291675462ad4081a452cf56c43757acca059fe0ee9122ecab6fae5877",
+      "peak_rss_kb": 3961856,
+      "source": "bb221799e79952ef1fea09782bf709fd2aa16f6e29f78addde590b47eff722e6",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.fixed_road_scale' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorSeparatedCertificates": {
+      "dependencies": {
+        "KiwiLean.R404.TriangularArmTranslation": "92c021734009982f17d8c8290b1373ca694d42b07e97635cf3399b80434ee58d",
+        "KiwiLean.R404.TriangularCylinderHarris": "9053c7904cef8fa4ec84b65941a6dbcb0d881acb2684c695a15bf8e2ad916824"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "22dba612fc6dbfe4798c6558ce622f141e409a519f169a6ca638c00dc9b88a9d",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "77c07cbdb9d19bd33c8b7bec50dc75085b85faa99051a9e98ef7fc2d907df137",
+      "peak_rss_kb": 3837880,
+      "source": "f6d1eebae0dfe57e89e9143e5e5c72cb3a99aba0adc678b53ac2213224f924a5",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.translated_certificates_floor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorFreeRingFloor": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorFourRoadFloor": "eef89d3291675462ad4081a452cf56c43757acca059fe0ee9122ecab6fae5877",
+        "KiwiLean.R404.Dec25CorridorFreeRoadArms": "4cbe9d06cb572ffbd0e587baef477f70f8a7b5376cb59e2af50264ca30b69377",
+        "KiwiLean.R404.Dec25CorridorSeparatedCertificates": "77c07cbdb9d19bd33c8b7bec50dc75085b85faa99051a9e98ef7fc2d907df137"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "0953e964a4bf88db1d0ba0a91ad293a1d5f7614177324218cab4a759a0d1aa62",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "0ba4cde524e010544214143855e67407b0a07e2f429723038c5d083ca601fa26",
+      "peak_rss_kb": 3940828,
+      "source": "9321ad9e73df57fe6a05f933233a9a1bdbad81da43fbf2d52e35e345c251ff90",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.free_rings_floor_from_rectangles' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorCalibratedRings": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorOuterShoulders": "238cd2effe5dda8b34fe22a54a6ddfeddd23ad5eb49c4ecf3e0714306c33c2ec"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "83a41c59d2b0c5b8ba906056ef5c02ff6a9de8fd3d9b558595fa25f9b6a6abdb",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "36f92b20a1d2b59727071b8defa26039b7372ecca78bad99fa22c7b408ac42d7",
+      "peak_rss_kb": 3866080,
+      "source": "00c0fd89262a83e69aa4bd96ec2f1f6468c797e1f958e4d2343012b863a20a6a",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.calibrated_ring_radii' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.rounded_support_spacing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
