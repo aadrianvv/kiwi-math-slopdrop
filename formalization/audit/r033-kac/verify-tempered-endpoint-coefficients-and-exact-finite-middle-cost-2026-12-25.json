@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "A polynomial square-probability loss at each prefix still implies almost-sure subexponential growth at every fixed rate. The genuine untouched middle word has mean exactly (#middle sites) E|a| divided by sqrt(R). Includes the four independent reference box identity. Neither a persistence equivalent nor a placement badge.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.FourBoxMass",
+      "source": "ec2f6297e73e4998e8ecdd846b866945ef15f60744727ab38f16496c0ed59f7a",
+      "object": "a2f306278181256e4b22807eb1cf8975455d21c85008c44371c3bc6f3e1f566a",
+      "deps": {},
+      "log": "'KiwiLean.R033.four_box_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/FourBoxMass.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalMiddleMean",
+      "source": "9a0c95e43761fbbd536c2c8dbf311f913794329664136a85692472296375251d",
+      "object": "4b632d3238aae344ce096ceb24ca5473411fd1332855765a40673579202dc12d",
+      "deps": {
+        "KiwiLean.R033.MiddleBlock": "77b8b8743b8831ec9654bb6bc29976cf01a335b77b66500d8d7f7fab32e468e1",
+        "KiwiLean.R033.OrdinaryPhysicalKac": "e7535212f7457f9e093cf54817e9dede8ff4ddf347b9397db9d1cbf98fec8002"
+      },
+      "log": "'KiwiLean.R033.physical_middle_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalMiddleMean.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixTempered",
+      "source": "645a41eddb485d77e01cba55a8b704e583487f38c18df3de2af1a0c04db0d3d8",
+      "object": "861d26da127f661f212a19db44745b8ba2aa0eb0f32d6fe82b8a2c5972ec3071",
+      "deps": {
+        "KiwiLean.R033.SeriesTail": "9b58019f0736001ec903acd7f89a58139f9c8fd3338f5d75ecbd267684fe74a5",
+        "KiwiLean.R033.ProfileConvolution": "e03dee549a1127da4ade13518ed81cc6610c677c1660a075f402dd82bbe7f191"
+      },
+      "log": "'KiwiLean.R033.ae_tempered_of_square_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PrefixTempered.lean"
+    }
+  ]
+}
