@@ -9,7 +9,7 @@ def tipDist {V : Set Site} (D : Pointed V) (t : ℝ) (x : Site) :=
   dist (D.relative (center x)) (direction t)
 
 theorem bank_center_near {V : Set Site} (D : Pointed V) {a b e : ℝ}
-    (mesh : D.Mesh e) {x : Site} (h : x ∈ D.bank a b) :
+    (mesh : D.Mesh e) {x : Site} (h : x ∈ D.openArcBank a b) :
     ∃ t ∈ Ioo a b, D.tipDist t x ≤ e := by
   obtain ⟨y,edge,tag⟩ := h
   let t := D.offset (middle x y)
@@ -20,12 +20,12 @@ theorem bank_center_near {V : Set Site} (D : Pointed V) {a b e : ℝ}
   exact p
 
 theorem bank_trim_sub {V : Set Site} (D : Pointed V) (a b : ℝ) {h : ℝ} (hp : 0≤h) :
-    D.bank (a+h) (b-h) ⊆ D.bank a b := by
+    D.openArcBank (a+h) (b-h) ⊆ D.openArcBank a b := by
   rintro x ⟨y,edge,lo,hi⟩
   exact ⟨y,edge,by linarith only [lo,hp],by linarith only [hi,hp]⟩
 
 theorem bank_lost_at_tip {V : Set Site} (D : Pointed V) {a b h e : ℝ} (mesh : D.Mesh e)
-    {x : Site} (full : x ∈ D.bank a b) (miss : x ∉ D.bank (a+h) (b-h)) :
+    {x : Site} (full : x ∈ D.openArcBank a b) (miss : x ∉ D.openArcBank (a+h) (b-h)) :
     D.tipDist a x ≤ e+h ∨ D.tipDist b x ≤ e+h := by
   obtain ⟨y,edge,lo,hi⟩ := full
   let t := D.offset (middle x y)
@@ -42,7 +42,7 @@ theorem bank_lost_at_tip {V : Set Site} (D : Pointed V) {a b h e : ℝ} (mesh : 
 
 theorem opposite_bank_far {V : Set Site} (D : Pointed V) {a b e d t : ℝ}
     (mesh : D.Mesh e) (far : ∀ q ∈ Ioo a b, d ≤ dist (direction q) (direction t))
-    {x : Site} (bank : x∈D.bank a b) : d-e ≤ D.tipDist t x := by
+    {x : Site} (bank : x∈D.openArcBank a b) : d-e ≤ D.tipDist t x := by
   obtain ⟨q,hq,near⟩ := D.bank_center_near mesh bank
   have cmp := dist_triangle (direction q) (D.relative (center x)) (direction t)
   rw [dist_comm (direction q) (D.relative (center x))] at cmp

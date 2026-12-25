@@ -10,8 +10,8 @@ open KiwiLean.R404.Triangular.RimRead
 theorem angular_charge {I : Type*} {V : Set Site} (D : Pointed V) (angle : I → ℝ) (i j : I)
     {h e cut outer : ℝ} (mesh : D.Mesh e) (small : e+h≤cut) {T : Set Site}
     (far : ∀ y∈T, y∈V → outer≤D.tipDist (angle i) y ∧ outer≤D.tipDist (angle j) y) :
-    EndpointCharge V (fun k => D.tipDist (angle k)) cut outer (D.bank (angle i) (angle j))
-      (D.bank (angle i+h) (angle j-h)) T := by
+    EndpointCharge V (fun k => D.tipDist (angle k)) cut outer (D.openArcBank (angle i) (angle j))
+      (D.openArcBank (angle i+h) (angle j-h)) T := by
   intro x hx miss y hy vy
   obtain ⟨fy,gy⟩ := far y hy vy
   rcases D.bank_lost_at_tip mesh hx miss with lo|hi
@@ -29,8 +29,8 @@ theorem literal_tip_charge {V : Set Site} (D : Pointed V) (dom : Domain V) (a : 
     let Q := D.quad dom a
     let C := roundTiles D.toDiskMap s
     |(siteLaw critical).real (G ∩ {w | read (netPanel Q C Q.source Q.target w)}) -
-      (siteLaw critical).real (G ∩ {w | read (netPanel Q C (D.bank h (a 0-h))
-        (D.bank (a 1+h) (a 2-h)) w)})| ≤
+      (siteLaw critical).real (G ∩ {w | read (netPanel Q C (D.openArcBank h (a 0-h))
+        (D.openArcBank (a 1+h) (a 2-h)) w)})| ≤
       ∑ k : Fin 4, (siteLaw critical).real (arm V (D.tipDist (tips (a 0) (a 1) (a 2) k)) cut outer) := by
   let Q := D.quad dom a
   let C := roundTiles D.toDiskMap s
@@ -39,8 +39,8 @@ theorem literal_tip_charge {V : Set Site} (D : Pointed V) (dom : Domain V) (a : 
   rw [src,tgt]
   have sep := D.bank_tip_clear mesh gp a0 ord mid last
   let p := tips (a 0) (a 1) (a 2)
-  have bankL := D.angular_charge p 0 1 mesh small (T:=shore C ∪ D.bank (a 1) (a 2)) (outer:=outer)
-  have bankR := D.angular_charge p 2 3 mesh small (T:=shore C ∪ D.bank 0 (a 0)) (outer:=outer)
+  have bankL := D.angular_charge p 0 1 mesh small (T:=shore C ∪ D.openArcBank (a 1) (a 2)) (outer:=outer)
+  have bankR := D.angular_charge p 2 3 mesh small (T:=shore C ∪ D.openArcBank 0 (a 0)) (outer:=outer)
   have innerAll (y : Site) (hy : y ∈ shore C) (vy : y∈V) (k : Fin 4) :
       outer ≤ D.tipDist (p k) y := inner.trans (D.round_shore_clear disk vy hy _)
   have paidL := bankL (fun y hy vy => by

@@ -22,8 +22,8 @@ theorem four_tip_erosion_from_gap (rings : RingGap) {g ep : ℝ} (gp : 0<g) (eps
           let Q := D.quad dom a
           let C := roundTiles D.toDiskMap s
           |(siteLaw critical).real (G ∩ {w | read (netPanel Q C Q.source Q.target w)}) -
-           (siteLaw critical).real (G ∩ {w | read (netPanel Q C (D.bank h (a 0-h))
-              (D.bank (a 1+h) (a 2-h)) w)})| < ep := by
+           (siteLaw critical).real (G ∩ {w | read (netPanel Q C (D.openArcBank h (a 0-h))
+              (D.openArcBank (a 1+h) (a 2-h)) w)})| < ep := by
   obtain ⟨cut,L,cp,armPrice⟩ := small_tip_arms rings (portRadius_pos gp) (min_le_right ..)
     (div_pos eps eight_pos)
   obtain ⟨h,M,hp,threshold⟩ := port_tolerances (C:=tileConstant) gp cp holder_pos

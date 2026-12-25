@@ -20,8 +20,8 @@ theorem opposite_chords {g a b c x y : ℝ} (gp : 0<g) (mid : g≤b-a) (last : g
 
 theorem bank_tip_clear {V : Set Site} (D : Pointed V) {g a b c e : ℝ} (mesh : D.Mesh e)
     (gp : 0<g) (ap : 0≤a) (bc : b≤c) (ab : g≤b-a) (last : g≤2*π-c) :
-    (∀ x∈D.bank 0 a, g/8-e ≤ D.tipDist b x ∧ g/8-e ≤ D.tipDist c x) ∧
-    (∀ y∈D.bank b c, g/8-e ≤ D.tipDist 0 y ∧ g/8-e ≤ D.tipDist a y) := by
+    (∀ x∈D.openArcBank 0 a, g/8-e ≤ D.tipDist b x ∧ g/8-e ≤ D.tipDist c x) ∧
+    (∀ y∈D.openArcBank b c, g/8-e ≤ D.tipDist 0 y ∧ g/8-e ≤ D.tipDist a y) := by
   constructor
   · intro x hx
     have result (t : ℝ) (ht : t∈Icc b c) := D.opposite_bank_far mesh

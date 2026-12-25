@@ -11,11 +11,11 @@ noncomputable section
 namespace KiwiLean.R398.Arm.Transform.Stop.Peel.Pointed
 open Set Metric Real Cardy Boundary KiwiLean.R404.Triangular
 
-def bank {V : Set Site} (D : Pointed V) (a b : ℝ) :=
+def openArcBank {V : Set Site} (D : Pointed V) (a b : ℝ) :=
   {x : Site | ∃ y, Exposed V x y ∧ D.offset (middle x y) ∈ Ioo a b}
 
 theorem quad_banks {V : Set Site} (D : Pointed V) (dom : Domain V) (a : Triple) :
-    (D.quad dom a).source = D.bank 0 (a 0) ∧ (D.quad dom a).target = D.bank (a 1) (a 2) := by
+    (D.quad dom a).source = D.openArcBank 0 (a 0) ∧ (D.quad dom a).target = D.openArcBank (a 1) (a 2) := by
   refine ⟨?_,rfl⟩
   ext x
   constructor
@@ -26,8 +26,8 @@ theorem quad_banks {V : Set Site} (D : Pointed V) (dom : Domain V) (a : Triple) 
 
 theorem bank_tile_footprint {V : Set Site} (D : Pointed V) {r a b : ℝ}
     (rp : 0 < r) (mesh : D.Mesh r) (ap : 0 ≤ a) (bt : b ≤ 2*π) :
-    (∀ t ∈ Ioo (a+8*r) (b-8*r), direction t ∈ D.relative '' unionTiles (D.bank a b)) ∧
-    (∀ w ∈ D.relative '' unionTiles (D.bank a b),
+    (∀ t ∈ Ioo (a+8*r) (b-8*r), direction t ∈ D.relative '' unionTiles (D.openArcBank a b)) ∧
+    (∀ w ∈ D.relative '' unionTiles (D.openArcBank a b),
       ∃ t ∈ Ioo a b, dist w (direction t) ≤ r) := by
   constructor
   · intro t h
