@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-25",
+  "lean": "4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Conditional exact pooled numerator to the first two ranked uniform equivalents, and simultaneous independent geometric terminal reserves; no proof of the required ordinary rare-event coefficient or full ranked-entry completion is claimed.",
+  "modules": [
+    {
+      "module": "KiwiLean.R007.ExactRankedOnePart",
+      "path": "formalization/KiwiLean/R007/ExactRankedOnePart.lean",
+      "source_blob_sha1": "be41b09c2d2a4ecebef793b046a189b2abc59882",
+      "source_sha256": "d1588d68283d068a5f3e3292c6681f44db8ccd2415ab1a436ef9a15427bb19c6",
+      "object_sha256": "3805d6f3d8cf09d5f0f12c12525a4bbc604e8c36b1250555c052ca7e0f54bd78",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.TwoSizeFiberLikelihood",
+      "path": "formalization/KiwiLean/R007/TwoSizeFiberLikelihood.lean",
+      "source_blob_sha1": "ea5415d37fb04fce62cb1ff50b22ffb791506b3b",
+      "source_sha256": "49492f278eba65494dd534fd0723259d451783370eb25785e568b9b1ee13faa5",
+      "object_sha256": "06a25bb9e59a97a6dd863b478eeda7bf84e3c618c2a4fc702317287a0d1fac1b",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "KiwiLean.R007.TwoGeometricBridgeWeight",
+      "path": "formalization/KiwiLean/R007/TwoGeometricBridgeWeight.lean",
+      "source_blob_sha1": "fcc58fc6cacabca395091416c17b9c0a2e494712",
+      "source_sha256": "da79e2aa613d7b4fa87144d3800f8774c98f658f5addf9999427ab5a38d1c1ec",
+      "object_sha256": "4ebf3da79dd611aaa61ed785ef916d586dfb983725704c020d558279cbf1e247",
+      "native_exit": 0,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

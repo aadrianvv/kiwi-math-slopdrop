@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Same actual continuous Brownian sample, arbitrary continuously differentiable loads (including increasing/reversed and constant ones): exact covariance integral and nonnegative covariance for nonnegative kernels. Includes a quantitative diagonal-bounded Gaussian column comparison and the independent punctured-origin mass limit, valid with an atom. This does not claim endpoint uniqueness or the full leading constant.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.SmoothPathRead",
+      "source": "19acbd7b12f68c085787edd74c19a012cbc378297419375de2b5869105dd5d5d",
+      "object": "ac62d35b405bf3ec86acfe5b818e82b90cafb39bddab93dd44c5191d3bdf9db5",
+      "deps": {
+        "KiwiLean.R033.EndpointSmoothCovariance": "d35d75686102b483c2cc5b18342ee08d8269af7c5a781b10f8b1331c5f4417cc",
+        "KiwiLean.R033.BrownianPath": "6177ed800f442e9abb1417a8751f46ab6366432d753c1488644ef5bb059dfb15"
+      },
+      "log": "'KiwiLean.R033.smoothBrown_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.smoothBrown_physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SmoothPathRead.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SmoothBrownianGram",
+      "source": "a3cbfb9b4eff16c2d635f1c8f4dd4a744d601a04c2e9772f08bbc44ad5abcd4c",
+      "object": "c3058af2e493ea497f2aa26984380b20ac334136b043446c81e1e2faa7a31572",
+      "deps": {
+        "KiwiLean.R033.SmoothPathRead": "ac62d35b405bf3ec86acfe5b818e82b90cafb39bddab93dd44c5191d3bdf9db5",
+        "KiwiLean.R033.BrownianCovariance": "eaa60a88f099872adbab20f0a774e5c7ea54e16fcb8ad3f4a12639031f28c14a"
+      },
+      "log": "'KiwiLean.R033.smoothBrown_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.smoothBrown_nonnegative_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SmoothBrownianGram.lean"
+    },
+    {
+      "module": "KiwiLean.R033.BoundedColumn",
+      "source": "a6b706e88157aed094b169fa3080738d789e6effa6de21f398557cf0898dcfd7",
+      "object": "139d29f486c85720ef279d2206d8b11cc635759a6295e57c62934c00995734dd",
+      "deps": {
+        "KiwiLean.R033.OrthantColumn": "2246b4cc88f718db7cbb5375532cb45a548db72e5e817ff85dccc935021cb4bf"
+      },
+      "log": "'KiwiLean.R033.bounded_column_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/BoundedColumn.lean"
+    },
+    {
+      "module": "KiwiLean.R033.OriginAtomMass",
+      "source": "168d27b81c7df969916ba69c532eac1d0a93e9799df1d939a9e179c6767919c6",
+      "object": "63c27ad2668ca94b9886d7fe57b21acdadd5a46e73e968be88fda54749656434",
+      "deps": {},
+      "log": "'KiwiLean.R033.tiny_positive_atom_free' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OriginAtomMass.lean"
+    }
+  ]
+}
