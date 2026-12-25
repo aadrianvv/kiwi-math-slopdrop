@@ -1,13 +1,14 @@
 ---
 id: Wave 13.4
-rank: 37
+rank: 2045
 path: partials/wave-13-4-all-finite-depth-pop-stack-gf/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NEW-EXTENSION — a sortability criterion and per-length counts for every depth, and a series for unlimited depth, are in He, Zenodo 10.5281/zenodo.24668448 (created 30 Nov 2026); the algebraic generating function and automaton are not in it; Mansour–Skogman–Smith (arXiv:2401.06662v6) characterize depth-k sortability and give recursions/depth-2 generating tree only
-replay: PASS
+replay: formalization/replays/check-wave13-4-cold.sh — strict eight-module cold replay, five allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -106,3 +107,9 @@ generating function, so the entry's algebraic generating function is not in it. 
 explicit series for the unlimited-depth case (MSS Open Question 5.2), which the catalog scope line
 calls open; a replacement line is proposed in `review/notes/zenodo-compare-reviewed.md`. The
 verdict and the prior-work class are unchanged.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave13_4_ranked_closure`, packaging the actual sortable/walk count equality, algebraicity at every positive finite ordinary depth, the explicit transfer formula, and uniqueness of the graded excursion solution. The count theorem uses actual lists filtered by the inversion predicate and executable pop-stack execution, so the generating function is tied directly to the ranked objects rather than only to an abstract encoding.
+
+After warm-checking the legacy wrapper, the strict eight-module cold replay exited zero with five reports using only `propext`, `Classical.choice`, and `Quot.sound`. Unlimited depth and generalized stacks remain outside scope; external brute-force scripts are sanity-only. See `formalization/WAVE13-4-SCOPE.md`.

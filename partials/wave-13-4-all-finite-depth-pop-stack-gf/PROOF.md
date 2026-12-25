@@ -184,3 +184,18 @@ The proof is computer-free; the bundled computations are **SANITY-ONLY**.
   is independent of the encoding.
 
 Commands and expected output: [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+[`wave13_4_ranked_closure`](../../formalization/KiwiLean/Wave13_4Closure.lean)
+proves, for every positive ordinary depth, the actual sortable/walk count equality,
+an algebraic generating function, the explicit finite transfer formula, and
+uniqueness of the graded excursion solution. The bijection starts from actual
+length-`n` lists satisfying the inversion predicate and executable pop-stack
+sorting, not merely an abstract encoding.
+
+From `formalization/`, run `./replays/check-wave13-4-cold.sh`. The strict
+eight-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and five axiom reports using only `propext`,
+`Classical.choice`, and `Quot.sound`. Unlimited depth and generalized stacks are
+outside scope. See [the verification record](../../formalization/WAVE13-4-SCOPE.md).
