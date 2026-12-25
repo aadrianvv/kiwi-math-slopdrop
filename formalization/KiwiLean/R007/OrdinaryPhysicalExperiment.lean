@@ -44,8 +44,8 @@ theorem hybrid_heat_cap {m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(mM:(m:ℝ)≤M)(b:PacketI
     (hi:i<packetCount b):hybridHeat M b i≤1:=by
   unfold hybridHeat
   split
-  · have l:1≤packetStart b:=by have pos:0<packetStart b:=by unfold packetStart;positivity
-                                omega
+  · have pos:0<packetStart b:=by unfold packetStart;positivity
+    have l:1≤packetStart b:=pos
     exact (one_div_le_one_div_of_le zero_lt_one (show 1≤(packetStart b:ℝ) by exact_mod_cast l)).trans_eq (by norm_num)
   · exact packetHeat_le hm mp mM b hi
 

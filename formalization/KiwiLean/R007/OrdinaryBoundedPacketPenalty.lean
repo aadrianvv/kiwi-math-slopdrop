@@ -5,11 +5,12 @@ thresholds. No control of the globally unconditioned error is used. -/
 set_option autoImplicit false
 noncomputable section
 namespace KiwiLean.R007.BlockApprox
-open Set ProbabilityTheory MeasureTheory Filter Real
+open Set MeasureTheory Filter Real
 theorem even_sqrt_price (S A x:ℝ)(s:0≤S)(a:0≤A)(xp:0<x)(p:ℕ):
     sqrt (S*A^(2*p)/x^(2*p))=sqrt S*(A/x)^p:=by
   have E:=relaxed_packet_sqrt S A 1 x s a zero_lt_one xp p 1
-  simpa only [pow_one,one_pow,mul_one,div_one,div_pow,div_mul_eq_mul_div] using E
+  calc _=(sqrt S/x^p)*A^p:=by simpa only [pow_one,one_pow,mul_one,div_one] using E
+       _=_:=by rw [div_pow];ring
 
 theorem bounded_packet_penalty {Ω:Type*}[MeasurableSpace Ω](ν:Measure Ω)[IsFiniteMeasure ν]
     (B:Ω→ℝ)(Z C K A u:ℝ)(p:ℕ)(z0:0≤Z)(c0:0≤C)(k0:0≤K)(big:1≤A)(u0:0≤u)
@@ -40,4 +41,3 @@ theorem bounded_packet_penalty {Ω:Type*}[MeasurableSpace Ω](ν:Measure Ω)[IsF
       nlinarith only [mul_nonneg z' (pow_nonneg (mul_nonneg (by norm_num) u0) p)]))
 #print axioms bounded_packet_penalty
 end KiwiLean.R007.BlockApprox
-

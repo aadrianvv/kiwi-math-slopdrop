@@ -18,12 +18,13 @@ theorem decoded_packet_push_bill {S Y:Type*}[MeasurableSpace S][MeasurableSpace 
       lintegral_map (mF.pow_const (2:ℝ)) law.measurable]
   exact B (F ∘ f) (mF.comp law.measurable)
 
+set_option maxHeartbeats 600000 in
 theorem true_two_wing_packet_likelihood {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbabilityMeasure P]
     {J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P}(law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P):
     ∃C:ℝ≥0∞,C≠⊤ ∧ ∀{ι B E:Type}[Fintype B][MeasurableSpace E][Countable ι]
-    {T:ℝ}(t k:ι→ℝ){L n:ℕ}(lp:0<L)(nl:n≤L)(h:ℕ→ℝ)(hp:∀i,0<h i)
-    (gain:Fin n→ℝ)(g0:∀i,0≤gain i)(g1:∀i,gain i≤1)(T1:1≤T)(fin:log ((L:ℝ)+n)≤T)
-    (times:∀i,t i∈Icc 0 T)(levels:∀i,0≤k i)(b:B)(H:Measure E)[IsProbabilityMeasure H]
+    {T:ℝ}(t k:ι→ℝ){L n:ℕ}(_lp:0<L)(_nl:n≤L)(h:ℕ→ℝ)(hp:∀i,0<h i)
+    (gain:Fin n→ℝ)(_g0:∀i,0≤gain i)(_g1:∀i,gain i≤1)(_T1:1≤T)(_fin:log ((L:ℝ)+n)≤T)
+    (_times:∀i,t i∈Icc 0 T)(_levels:∀i,0≤k i)(b:B)(H:Measure E)[IsProbabilityMeasure H]
     (draw:(Fin n→ℝ)×unitInterval→E)
     (_base:MeasurePreserving draw ((normalCells (windowVars h hp) n).prod volume) H),
     let U:Measure unitInterval:=volume

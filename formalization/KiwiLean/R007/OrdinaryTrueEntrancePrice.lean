@@ -12,9 +12,13 @@ open scoped ENNReal
 
 theorem unit_rank_readout {d k:ℕ}(kp:0<k)(x:Fin (d+1)→ℕ)(v:Fin d→ℕ)(j:ℕ):
     rdgap k (x,Fin.cons j v)=rdgap k (x,Fin.cons 0 v)+(j:ℝ):=by
-  simp only [rdgap,cappedMass,Fin.sum_univ_succ,Fin.val_zero,Nat.zero_add,Fin.cons_zero,
-    Fin.cons_succ,min_eq_right kp,one_mul,mul_zero,Nat.cast_add,Nat.cast_zero,zero_add]
-  ring
+  have base:min k 1=1:=min_eq_right (by omega:1≤k)
+  have plus:cappedMass k (Fin.cons j v)=cappedMass k (Fin.cons 0 v)+j:=by
+    simp only [cappedMass,Fin.sum_univ_succ,Fin.val_zero,Fin.cons_zero,Fin.cons_succ,zero_add,
+      base,one_mul]
+    omega
+  unfold rdgap
+  simp only [Prod.snd,Prod.fst,plus,Nat.cast_add];ring
 
 theorem literal_cut_entrance_price {Ω:Type*}[MeasurableSpace Ω](μ:Measure Ω)
     {d:ℕ}(s:Finset ℕ)(ne:s.Nonempty)(pos:∀k∈s,0<k)

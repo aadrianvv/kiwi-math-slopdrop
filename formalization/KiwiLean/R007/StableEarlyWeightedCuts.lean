@@ -34,7 +34,8 @@ theorem frozen_weighted_rounding_short (L n:ℕ)(Lp:0<L)(nl:n≤L):
   have bound(i:Fin n):abs (rowWeight k L i.val)*(a i+h)≤W*(3/(L:ℝ)):=by
     have a0:0≤a i:=by dsimp only [a];positivity
     have hh:0≤h:=by dsimp only [h];positivity
-    exact mul_le_mul (B i) (by dsimp only [h];linarith only [tempUp i]) (add_nonneg a0 hh) wp
+    exact mul_le_mul (B i) (by dsimp only [h];calc a i+1/(L:ℝ)≤2/(L:ℝ)+1/(L:ℝ):=add_le_add (tempUp i) le_rfl
+                                                  _=3/(L:ℝ):=by ring) (add_nonneg a0 hh) wp
   calc _≤∑_i:Fin n,W*(3/(L:ℝ)):=sum_le_sum (fun i _=>bound i)
        _=(n:ℝ)*(W*(3/(L:ℝ))):=by simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
        _≤(L:ℝ)*(W*(3/(L:ℝ))):=mul_le_mul_of_nonneg_right (by exact_mod_cast nl) (mul_nonneg wp (by positivity))

@@ -14,10 +14,10 @@ open scoped ENNReal NNReal MeasureTheory ProbabilityTheory
 theorem realised_permanent_marked_packet {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
     [IsProbabilityMeasure P]{J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P}
     (law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P):
-    ∃C:ℝ,0≤C ∧ ∀{B ι:Type}[Fintype B][Countable ι]{L n:ℕ}(lp:0<L)(np:0<n)(nl:n≤L)
-    (h:ℕ→ℝ)(hp:∀i,0<h i)(cap:∀i<n,h i≤1)(a:Fin n→ℝ)(a0:∀i,0≤a i)(a1:∀i,a i≤1)
-    {T:ℝ}(t k:ι→ℝ)(T₁:1≤T)(finish:Real.log ((L:ℝ)+n)≤T)
-    (times:∀i,t i∈Set.Icc 0 T)(levels:∀i,0≤k i)(b:B)(e:Bool),
+    ∃C:ℝ,0≤C ∧ ∀{B ι:Type}[Fintype B][Countable ι]{L n:ℕ}(_lp:0<L)(np:0<n)(_nl:n≤L)
+    (h:ℕ→ℝ)(hp:∀i,0<h i)(cap:∀i<n,h i≤1)(a:Fin n→ℝ)(_a0:∀i,0≤a i)(_a1:∀i,a i≤1)
+    {T:ℝ}(t k:ι→ℝ)(_T₁:1≤T)(_finish:Real.log ((L:ℝ)+n)≤T)
+    (_times:∀i,t i∈Set.Icc 0 T)(_levels:∀i,0≤k i)(b:B)(e:Bool),
     let U:Measure unitInterval:=volume
     let A:={z:Ω|∀i,J (interior T (t i)) z≤k i}
     let Q:=(((P.restrict A).prod P).prod P).prod (Measure.pi fun _:B=>U.prod U)

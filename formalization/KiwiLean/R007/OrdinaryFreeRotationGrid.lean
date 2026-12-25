@@ -31,7 +31,7 @@ theorem unretained_free_rotation_price {Ω:Type}[MeasurableSpace Ω]{P:Measure �
   intro m hm time v amp w wp
   let T:=log ((m:ℝ)+1)
   let t:Empty→ℝ:=Empty.elim
-  let A:={z:Ω |∀i:Empty,J (interior T (t i)) z≤t i}
+  let A:Set Ω:={z|∀i:Empty,J (interior T (t i)) z≤t i}
   let X:=fun (z:Ω)(j:ℕ⊕ℝ)=>J (Sum.elim logCell (interior T) j) z
   let E:=fun s:ℕ→ℝ=>X ⁻¹' thermalCutBad m r w s
   have ae:A=univ:=by ext z;simp [A]

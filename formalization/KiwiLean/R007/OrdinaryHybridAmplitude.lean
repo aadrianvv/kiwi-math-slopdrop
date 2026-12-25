@@ -54,16 +54,24 @@ theorem hybrid_packet_amplitude {m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(lim:(m:ℝ)≤M)(
     · simp only [hybridHeat,hybridGain,ite_eq_left q,add_zero,mul_zero]
       have S:sqrt (L:ℝ)≤L:=(sqrt_le_left ol.le).mpr (by nlinarith only [mul_le_mul_of_nonneg_right one ol.le])
       have inv:=one_div_le_one_div_of_le (sqrt_pos.mpr ol) S
-      dsimp only [B]
-      linarith only [inv,show 0≤1/sqrt (L:ℝ) by positivity,show 0≤(L:ℝ)/m by positivity]
+      change _ ≤ 4*(L:ℝ)/m+4/sqrt (L:ℝ)
+      have A:0≤(L:ℝ)/(m:ℝ):=by positivity
+      have B:0≤1/sqrt (L:ℝ):=by positivity
+      change 1/(L:ℝ)≤1/sqrt (L:ℝ) at inv
+      simp only [div_eq_mul_inv,one_mul] at A B inv ⊢
+      linarith only [inv,A,B]
     · simp only [hybridHeat,hybridGain,ite_eq_right q]
       have div₀:=div_le_div_of_nonneg_left (Nat.cast_nonneg j) nm lim
       have div₁:=div_le_div_of_nonneg_left (Nat.cast_nonneg j) nm (by linarith: (m:ℝ)≤m+1)
       have bound:=div_le_div_of_nonneg_right ij nm.le
       have eq:(↑(packetStart b):ℝ)+↑v.val=j:=by simp [j,v]
       rw [eq]
-      dsimp only [B,packetHeat]
-      linarith only [div₀,div₁,bound,show 0≤4/sqrt (L:ℝ) by positivity]
+      dsimp only [packetHeat]
+      change _ ≤4*(L:ℝ)/m+4/sqrt (L:ℝ)
+      have X:0≤4/sqrt (L:ℝ):=by positivity
+      simp only [div_eq_mul_inv] at div₀ div₁ bound X ⊢
+      first | change (j:ℝ)*M⁻¹+j*((m:ℝ)+1)⁻¹≤_ | change 2*((j:ℝ)*((m:ℝ)+1)⁻¹)≤_
+      linarith only [div₀,div₁,bound,X]
 
 #print axioms hybrid_packet_amplitude
 end KiwiLean.R007.BlockApprox
