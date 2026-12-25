@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native pathwise implication for the genuine complete even-degree polynomial, both original and reciprocal orders and both signs, charging the same independent middle word once per tested chart. On the exact iid coupled law the compact right error budget has verified unconditioned mean tending to zero. This does not yet assert the rare four-sign price or leading persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.TruePolynomialBarrier",
+      "source": "f96da5c2967abbb6caddc8601dcf4d228c9d732c563b7cf62115a2d9197e4cb5",
+      "object": "735ab730c51d73bb69509e97f9f61ee0c224344225211dd3734b8cbf34bececf",
+      "deps": {
+        "KiwiLean.R033.FourPhysicalPolynomial": "b227bb0ffb6135cedf33c4b08b1b35cdee3c072cde9dbbe380d15f4d4a3c28a1",
+        "KiwiLean.R033.NegativeFourReads": "0b2fbaeb422b2b32b57df1daf75a7f3cf9dc955b65dfd8dee83cc812b8a4451f",
+        "KiwiLean.R033.GlobalBarrierScalar": "093cacf603b8281d323317f8af84631cba1b9abdb175e6d7aef6d9288ac6ada1",
+        "KiwiLean.R033.MiddleReflection": "10011ae2c94b21e91f9ffe922a302e17c85dada4c4fc717bcfcac188e96fa032"
+      },
+      "log": "'KiwiLean.R033.true_polynomial_gaussian_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TruePolynomialBarrier.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalBudgetEstimate",
+      "source": "48737a62e7831dd83bcb3de93d4b4ec55906d11a45ec1be23e6d6519052f5e6c",
+      "object": "09cc2763472e9f3d13ca45b1577e71d5b2c110ec70458a22c8ee3697ce88eef5",
+      "deps": {
+        "KiwiLean.R033.PhysicalBudgetDefinition": "2680253bf96e761e4fc86a9906d09fee4926f9958dc89d611a385815030c3c87",
+        "KiwiLean.R033.RightMeanEnvelope": "984600f2ed8121ee97b0a60e8b08cf5bcc45d75b853c108908c2e8bdbe84eba1"
+      },
+      "log": "'KiwiLean.R033.physical_budget_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalBudgetEstimate.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalRightMean",
+      "source": "ce66085d84249f3113eb780138bc3b60f991a3b11e962aac3a7cc66536d72e26",
+      "object": "21c545e2e69478faf6df59dfd71380549b2dc0501ce9115387a7f4a1bcfd6cce",
+      "deps": {
+        "KiwiLean.R033.PhysicalBudgetDefinition": "2680253bf96e761e4fc86a9906d09fee4926f9958dc89d611a385815030c3c87",
+        "KiwiLean.R033.PhysicalBudgetEstimate": "09cc2763472e9f3d13ca45b1577e71d5b2c110ec70458a22c8ee3697ce88eef5",
+        "KiwiLean.R033.OrdinaryPhysicalKac": "e7535212f7457f9e093cf54817e9dede8ff4ddf347b9397db9d1cbf98fec8002",
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.true_right_budget_expected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalRightMean.lean"
+    }
+  ]
+}
