@@ -142,3 +142,9 @@ polytopes with the same $O_d(1/w)$ coefficientwise rate, proved as in the entry'
 toric contributions charged to facet volumes, facet volume $O_d(V/w)$). The sharpness of the exponent
 and the subdivision-based proof of §§1–3 are not in the record. The verdict is unchanged; the prior-work
 class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.
+
+## Addendum (25 December 2026): complete Lean ranked closure
+
+`KiwiLean.Wave1_1.wave1_1_ranked_closure` now packages all three ranked obligations: the explicit coefficientwise inverse-width rate, positivity and the complete actual root-multiset statement for arbitrary full-dimensional lattice polytopes, and scaled-simplex sharpness. The formal ambient dimension convention and the ordinary-versus-factorial volume normalizations were audited against the manuscript; they cover every positive dimension and differ only by the stated factorial scaling.
+
+The strict source-hashed 141-module cold replay passed with warnings as errors and `--error=hasSorry`. All 213 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`, and the scan found no `sorry`, `admit`, `native_decide`, or custom axioms. See `formalization/WAVE1-1-SCOPE.md` and `formalization/replays/check-wave1-1-cold.sh`.

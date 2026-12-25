@@ -7,6 +7,8 @@
 > **Independent overlapping work.** This result was also obtained independently by Zixuan He ([Zenodo 10.5281/zenodo.24858577](https://doi.org/10.5281/zenodo.24858577)) as part of a large-scale rapid publication campaign preceding the public release of this collection. The present proof was developed independently under a research workflow prioritizing mathematical review, reproducibility, and formal verification over speed of publication. The accompanying Lean 4 formalization is original to this project.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-1-1.md)
+>
+> **Lean ranked closure (2026-12-25):** [`wave1_1_ranked_closure`](../../../formalization/KiwiLean/Nill/Wave1_1Closure.lean) packages the complete rate, real-root/positivity, and sharpness statement for arbitrary full-dimensional lattice polytopes. The [strict 141-module cold replay](../../../formalization/WAVE1-1-SCOPE.md) passed with 213 reports using only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ---
 
