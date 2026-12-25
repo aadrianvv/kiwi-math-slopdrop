@@ -46,7 +46,8 @@ theorem retained_arbitrary_packet {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[Is
   have mset:MeasurableSet {z|y≤E z}:=measurableSet_le measurable_const em
   have Ebase:= V.measure_preimage mset.nullMeasurableSet
   change P {w|y≤E (x w)} = _ at Ebase
-  rw [Measure.real,Ebase]
+  change (P {w|y≤E (x w)}).toReal ≤ _
+  rw [Ebase]
   exact raw_nonnegative_tail _ E e0 integr lim yp
 
 #print axioms retained_arbitrary_packet

@@ -19,7 +19,7 @@ theorem unit_physical_cells {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbab
     (eval_gaussian law u).iIndepFun_of_covariance_eq_zero (fun i j ne=>by
        rw [covariance_eq_sub (Lp.memLp _) (Lp.memLp _),eval_mean law,zero_mul,sub_zero]
        change (∫w,(J (u i) w)*(J (u j) w) ∂P)=0
-       rw [eval_inner,gram,if_neg ne])
+       rw [eval_inner,gram,ite_eq_right ne])
   have laws(i:Fin n):HasLaw (fun w=>J (u i) w) (gaussianReal 0 1) P:=by
     have V:‖u i‖₊^2=1:=by
       apply NNReal.coe_injective
@@ -66,7 +66,8 @@ theorem retained_thermal_packet {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsPr
   have mset:MeasurableSet {z|y≤E z}:=measurableSet_le measurable_const em
   have Ebase:= V.measure_preimage mset.nullMeasurableSet
   change P {w|y≤E (x w)} = _ at Ebase
-  rw [Measure.real,Ebase]
+  change (P {w|y≤E (x w)}).toReal ≤ _
+  rw [Ebase]
   exact raw_nonnegative_tail _ E e0 integr lim yp
 #print axioms retained_thermal_packet
 end KiwiLean.R007.Gaussian

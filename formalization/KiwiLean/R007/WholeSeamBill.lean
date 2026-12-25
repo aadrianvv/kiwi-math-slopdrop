@@ -45,6 +45,11 @@ theorem physical_queried_seam_bill {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
   classical
   choose B BM BC BR BT using (fun k:ℕ=>fun hk:0<k=>S k hk)
   let E:=fun k:ℕ=>if K:0<k then {z|∃y∈Icc (0:ℝ) 1,w*k/sqrt 2<abs (B k K y z)} else ∅
+  have Epos(k:ℕ)(kp:0<k):E k={z|∃y∈Icc (0:ℝ) 1,w*k/sqrt 2<abs (B k kp y z)}:=by
+    dsimp only [E]
+    split
+    · rfl
+    · rename_i h;exact False.elim (h kp)
   let G:=P.real A*C*(sqrt N/c^p)/w^p
   have non:0≤G:=by dsimp only [G];positivity
   have incl:queriedInterpolationBad m η w U (Set.range query)≤ᵐ[P.restrict A] ⋃k∈Finset.Icc 1 m,E k:=by
@@ -64,7 +69,7 @@ theorem physical_queried_seam_bill {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
     simp only [←mul_assoc] at eq
     rw [eq,abs_mul,abs_of_nonneg (by positivity:0≤sqrt 2/(k:ℝ))] at bad
     refine mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨mem_Icc.mpr ⟨K,km⟩,?_⟩⟩
-    rw [show E k={z|∃y∈Icc (0:ℝ) 1,w*k/sqrt 2<abs (B k K y z)} by simp only [E,dite_eq_left K]]
+    rw [Epos k K]
     refine ⟨query j-k,⟨sub_nonneg.mpr iy.1,by linarith only [iy.2]⟩,?_⟩
     exact bad_seam_forces_excursion T η w (query j) _ k K en eh wp.le
       ((show (1:ℝ)≤k by exact_mod_cast K).trans iy.1) bad
@@ -77,7 +82,7 @@ theorem physical_queried_seam_bill {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[I
     change (P.restrict A).real {z|∃y∈Icc (0:ℝ) 1,c*(w*k)/(1-b)<abs (B k K y z)}≤
        P.real A*C*sqrt (N/(c*(w*k))^(2*p)) at H
     rw [R] at H
-    simp only [E,dite_eq_left K]
+    rw [Epos k K]
     refine H.trans_eq ?_
     have pd:0≤(c*(w*k))^p:=by positivity
     rw [show (c*(w*k))^(2*p)=((c*(w*k))^p)^2 by rw [←pow_mul,Nat.mul_comm],

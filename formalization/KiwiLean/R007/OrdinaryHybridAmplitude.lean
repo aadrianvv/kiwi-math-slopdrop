@@ -51,12 +51,12 @@ theorem hybrid_packet_amplitude {m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(lim:(m:ℝ)≤M)(
   apply And.intro (st.1.trans _) (st.2.trans _)
   all_goals
     by_cases q:stablePacket b
-    · simp only [hybridHeat,hybridGain,if_pos q,add_zero,mul_zero]
+    · simp only [hybridHeat,hybridGain,ite_eq_left q,add_zero,mul_zero]
       have S:sqrt (L:ℝ)≤L:=(sqrt_le_left ol.le).mpr (by nlinarith only [mul_le_mul_of_nonneg_right one ol.le])
       have inv:=one_div_le_one_div_of_le (sqrt_pos.mpr ol) S
       dsimp only [B]
       linarith only [inv,show 0≤1/sqrt (L:ℝ) by positivity,show 0≤(L:ℝ)/m by positivity]
-    · simp only [hybridHeat,hybridGain,if_neg q]
+    · simp only [hybridHeat,hybridGain,ite_eq_right q]
       have div₀:=div_le_div_of_nonneg_left (Nat.cast_nonneg j) nm lim
       have div₁:=div_le_div_of_nonneg_left (Nat.cast_nonneg j) nm (by linarith: (m:ℝ)≤m+1)
       have bound:=div_le_div_of_nonneg_right ij nm.le

@@ -54,8 +54,10 @@ theorem rotated_coefficient_envelopes {m L n:ℕ}(lp:0<L)(hm:0<m)(nl:n≤L)
   have B:b≤(2*(L:ℝ))/m:=br.trans ((div_le_div_of_nonneg_left pos.le mp (by linarith)).trans
         (div_le_div_of_nonneg_right (by exact_mod_cast jl) mp.le))
   obtain ⟨u,v⟩:=thermal_rotate_cost h0 h1 b0 b1
-  constructor <;> linarith only [u,v,H,B]
+  change abs (cellSD h*keepGain b-1)≤h+b at u
+  change abs (cellSD h*b)≤2*b at v
+  exact ⟨u.trans ((add_le_add H B).trans_eq (by ring)),
+    v.trans ((mul_le_mul_of_nonneg_left B (by norm_num:0≤(2:ℝ))).trans_eq (by ring))⟩
 #print axioms all_discrepancy_curve
 #print axioms rotated_coefficient_envelopes
 end KiwiLean.R007.BlockApprox
-

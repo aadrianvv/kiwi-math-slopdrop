@@ -1,5 +1,6 @@
 import KiwiLean.R007.EndpointNoiseRotation
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 /-! Genuine continuum exit kernel on a compact physical scale. For a moving
 positive modal temperature ratio and an arbitrary convergent sequence of cuts,
@@ -64,14 +65,29 @@ theorem moving_exitKernel {a x z:ℝ}(ap:0<a)(zp:0<z)(reserve:Bool){α β γ:ℕ
     (tendsto_const_nhds.max (tendsto_const_nhds.min (heat.tendsto.comp (la.mul lz))))).mul
     (amp.continuousAt.tendsto.comp lz)
 
+theorem measurable_exitKernel (reserve:Bool)(c t:ℝ):Measurable (exitKernel reserve c t):=by
+  cases reserve with
+  | false =>
+    change Measurable (fun z:ℝ=>unitClip (t/z)*heatClip (c*z)*keepGain (unitClip z))
+    unfold unitClip heatClip keepGain cellSD
+    fun_prop
+  | true =>
+    change Measurable (fun z:ℝ=>unitClip (t/z)*heatClip (c*z)*unitClip z)
+    unfold unitClip heatClip cellSD
+    fun_prop
+
 theorem true_exit_energy_limit {a x ε:ℝ}(ap:0<a)(ep:0<ε)(reserve:Bool)
     {α β:ℕ→ℝ}{N:ℕ→ℕ}(la:Tendsto α atTop (𝓝 a))(lx:Tendsto β atTop (𝓝 x))
     (large:Tendsto N atTop atTop):
     Tendsto (fun n=>∫v in Icc ε 1,(exitKernel reserve (α n) (β n) (exitMesh (N n) v)-exitKernel reserve a x v)^2)
       atTop (𝓝 0):=by
   let G:=fun (n:ℕ)(v:ℝ)=>(exitKernel reserve (α n) (β n) (exitMesh (N n) v)-exitKernel reserve a x v)^2
+  have ke (c t:ℝ):Measurable (exitKernel reserve c t):=measurable_exitKernel reserve c t
   have mg(n:ℕ):Measurable (G n):=by
-    cases reserve <;> unfold G exitMesh exitKernel heatClip unitClip exitAmplitude keepGain cellSD <;> fun_prop
+    have cast:Measurable (fun k:ℕ=>(k:ℝ)):=measurable_of_countable _
+    have fl:Measurable (fun v:ℝ=>⌊v*(N n:ℝ)⌋₊):=Nat.measurable_floor.comp (measurable_id.mul_const _)
+    have mesh:Measurable (exitMesh (N n)):=(cast.comp fl).div_const _
+    exact (((ke _ _).comp mesh).sub (ke _ _)).pow_const 2
   have hlim:∀ᵐv ∂(volume.restrict (Icc ε 1)),Tendsto (fun n=>G n v) atTop (𝓝 (0:ℝ)):=by
     filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Icc (a:=ε) (b:=1))] with v hv
     have vp:=ep.trans_le hv.1
@@ -88,7 +104,7 @@ theorem true_exit_energy_limit {a x ε:ℝ}(ap:0<a)(ep:0<ε)(reserve:Bool)
        rw [←sq_abs]
        have E:= (sq_le_sq₀ (abs_nonneg _) (by norm_num : (0:ℝ)≤2)).mpr
          (abs_le.mpr ⟨by linarith only [h.1,k.2],by linarith only [h.2,k.1]⟩ : |exitKernel reserve (α n) (β n) (exitMesh (N n) v)-exitKernel reserve a x v|≤2)
-       norm_num at E;exact E)) hlim
+       simpa only [sq_abs] using E.trans_eq (by norm_num))) hlim
   simpa only [integral_zero] using H
 #print axioms true_exit_energy_limit
 end KiwiLean.R007.Gaussian

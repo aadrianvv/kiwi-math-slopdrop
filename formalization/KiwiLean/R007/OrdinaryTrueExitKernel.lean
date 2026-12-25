@@ -47,8 +47,8 @@ theorem actual_macroscopic_row_kernel {m:ℕ}(hm:0<m){M:ℝ}(mp:0<M)(lim:(m:ℝ)
   have H:(j:ℝ)/M/((j:ℝ)/N)=N/M:=by field_simp [jp.ne',np.ne',mp.ne']
   have W:(k:ℝ)/N/((j:ℝ)/N)=k/j:=by field_simp [jp.ne',np.ne']
   have pre:=physical_hybrid_coincide M b i
-  have hheat:physicalSeedHeat m M j=j/M:=by rw [pre.1,hybridHeat,if_neg late];rfl
-  have hgain:physicalSeedGain m j=j/N:=by rw [pre.2,hybridGain,if_neg late];simp only [j,N,Nat.cast_add]
+  have hheat:physicalSeedHeat m M j=j/M:=by rw [pre.1,hybridHeat,ite_eq_right late];rfl
+  have hgain:physicalSeedGain m j=j/N:=by rw [pre.2,hybridGain,ite_eq_right late];simp only [j,N,Nat.cast_add]
   have K(r:Bool):=compact_exit_exact_letter (div_pos jp mp) ((div_le_one mp).mpr jM) z j1 x0 r
   change _ ∧ _
   dsimp only [own,reserve,heat,gain]

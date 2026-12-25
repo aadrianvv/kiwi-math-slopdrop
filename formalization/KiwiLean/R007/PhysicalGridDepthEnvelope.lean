@@ -27,7 +27,7 @@ theorem physical_end_wall {m k:ℕ}(kp:0<k)(km:k≤m+1){r:ℝ}(rp:0<r)(r1:r≤1)
   · have eq:k=m+1:=by omega
     subst k
     simp only [Nat.cast_add,Nat.cast_one,endDepth,sub_self]
-    have t:0≤log ((m:ℝ)+1):=log_nonneg (by positivity)
+    have t:0≤log ((m:ℝ)+1):=log_nonneg (by linarith only [Nat.cast_nonneg (α:=ℝ) m])
     rw [min_eq_right t,Nat.floor_zero];exact Nat.zero_le _
 
 theorem physical_rate_small {r:ℝ}(above:1/sqrt 2≤r)(r1:r≤1):0≤-log r ∧ -log r≤1/2:=by

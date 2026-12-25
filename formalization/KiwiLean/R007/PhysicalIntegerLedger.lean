@@ -25,13 +25,13 @@ theorem true_capped_packet_sum {m:ℕ}(hm:0<m)(k:ℕ):
   calc physicalCellSum k m = ∑j∈range m,f (j+1) := by
          unfold physicalCellSum
          apply sum_congr rfl;intro i _
-         simp only [f,dif_pos (Nat.succ_pos i)]
+         simp only [f,dite_eq_left (Nat.succ_pos i)]
        _ = ∑b:PacketIndex m,∑i:Fin (packetCount b),f (packetStart b+i.val) := physical_packet_sum hm f
        _ = _ := by
          apply sum_congr rfl;intro b _
          apply sum_congr rfl;intro i _
          have H:0<packetStart b+i.val:=by have P:=(packet_limits hm b).1;omega
-         simp only [f,dif_pos H]
+         simp only [f,dite_eq_left H]
 
 theorem physical_normalized_integer_ledger {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
     (J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P){m:ℕ}(hm:0<m)(σ:ℕ→ℝ):
