@@ -1,0 +1,13 @@
+# Certified finite character evaluation
+
+This checkpoint contains the degree-13 and degree-14 numerical problem statements and native agreement of the compact evaluator with the genuine Specht character. No certificate of an entire new finite degree is claimed here. Lean 4.35.0, single native verifier; no sorry, new axioms or unchecked evaluation. Each row gives the source SHA-256, native object SHA-256 and cold or incremental target time in seconds.
+
+```tsv
+module	source_sha256	olean_sha256	replay_seconds
+KiwiLean.S0047.CompactSmallChar	153bfc4a89fdef6e7a1df98bddeacbcabb6476a2a741500fcf0ec139648c43bd	3ef123fdbde758b4fb751deaabb5b8900d13416d2dc16ff6a510a8a5bc51474f	3.483
+KiwiLean.S0047.FinitePref13Data	9be782f1ba066be520e5097e9a03b76931455454b1e87d9156061285589d0fb5	d25b457eaf0a68b1feff78c1dcd4a3415248668dbc5cc5c70960a8499a4af0ff	4.435
+KiwiLean.S0047.Finite13FastData	c3e9d5de7e620fb7cb4f4ec3851117e8aa58d07fd65086f3b2d1ee89e70a4af5	76cb53f62fb127836196e4b341f82683c5752157f2ce0b396af2ff2a19816a27	3.617
+KiwiLean.S0047.FinitePref14Data	5c89c394f41ad89c8b417053f83f1cda5f3bd067cdcf230d1674198c082a0d4a	8838e4532d7583edc8914c97cc5a0a345fe89530d6d5d79c03a79aed47c38c41	4.913
+KiwiLean.S0047.Finite14FastData	3a4d9e7bc3deac777bb2bdc4e2b58d1067ac3ce3dc76f55bf52663515dbab3de	933bd503b16f535f442bb130469ccf0ad2ceb3be97b07e0c30c236a71ccfbf97	3.644
+KiwiLean.S0047.CompactSmallCharSound	e2764e78e285717ef44cef1f2358e054646ad06b0aff73e906f70a805322b929	48f91bcd9709537211c1c89ed49289fdc0a0ab3f2c792389962e95ca6af852ce	4.279
+```
