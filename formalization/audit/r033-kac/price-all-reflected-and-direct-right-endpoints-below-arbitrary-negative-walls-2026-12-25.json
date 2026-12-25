@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Positive probability for every prescribed negative threshold uniformly over all frequencies in a fixed compact, for direct and reflected reads on the same true finite white-noise blocks. Separately, a uniform cap extends over the entire far incoming halfline on the asymmetric reverse window. Native partial results; not the final iid persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.ReverseOutsideFloor",
+      "source": "5c221fd40faf1f3b801d28a4bd9c64d9af26c1c7388e06fa6231646d22b94f79",
+      "object": "15ebc54cc36263ffda670e8c53b8cb9daa8d14a35d01d12915420f8d7a4f149d",
+      "deps": {
+        "KiwiLean.R033.ScaledWindowBarrier": "196ed3e28b9cd63efb88058c500e31b39c5e6fd97ec3a02a312a25679bd5a240",
+        "KiwiLean.R033.ExteriorOU": "cf64226bd01cc792e3d4b2e18b728278e94ecbbb77c2bda44aab943fb8a2d3bc",
+        "KiwiLean.R033.NegativeCompactSech": "751acb5166a264c23b79c1a8bdc916ea26320b2f7d24a376120a4d5545400111"
+      },
+      "log": "'KiwiLean.R033.window_far_left_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.window_initial_strip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.reverse_outward_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReverseOutsideFloor.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ReverseSectionGrid",
+      "source": "a9821376fa87d5521d39793dbcaa957a8a4b8370967447d275daaca0cb1cf6c4",
+      "object": "9e3b463303b29cd2dacb640e744f53cfb98be08af5bbc6b653defbb26c8321df",
+      "deps": {
+        "KiwiLean.R033.GaussianTighten": "545e435ebf87be7c2f2dacf7b3eaa0bec5965f0c72710d0292b2f6afffb01e1c",
+        "KiwiLean.R033.ContinuumMargin": "8ce79a9050aa6caf11d6c1f9125e3cb075771ea7a90e97c314f0d92ed86069f3"
+      },
+      "log": "'KiwiLean.R033.window_join_two_caps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReverseSectionGrid.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ReverseCommonClock",
+      "source": "21aa882a306109bb0af7a611130070995e635cd232159864bef6aa1a64262a55",
+      "object": "fccca6787fd2cf4a10e6d5edbca02ca3a75a4345f1f9ca519073fa2cdbffcf78",
+      "deps": {
+        "KiwiLean.R033.PrefixClock": "b6f7f57f2ddbc08ed76083fc0e9ba31b7577415ee85198f83fa195161074b16a"
+      },
+      "log": "'KiwiLean.R033.reverse_clock_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ReverseCommonClock.lean"
+    },
+    {
+      "module": "KiwiLean.R033.UnitRightFloor",
+      "source": "5d3c6e8441492600232249d9c3cb5018d2bce04dd42cb41ba5cd256a042a4ab3",
+      "object": "5bbbf22ba5ccae27cba1b3aeae6432947a7bb5a9684eaf87d869dd9a4db23b78",
+      "deps": {
+        "KiwiLean.R033.UnitRightHeight": "d00a3ed1a87245d9d3884b20eecda0a36c340fd8cf6c8de9ad44b2b422d60507",
+        "KiwiLean.R033.BoundedColumn": "139d29f486c85720ef279d2206d8b11cc635759a6295e57c62934c00995734dd",
+        "KiwiLean.R033.SechUnitPrice": "36b272ca3bff1793fb3c07cce555549c04e12948ab416a605906aa3618ef28bb"
+      },
+      "log": "'KiwiLean.R033.unit_right_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/UnitRightFloor.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalRightFloor",
+      "source": "7b260bf1ba85c4537e89fdfbf1788173d13a0ad9d7d71eb2aa842b07c53a284c",
+      "object": "b00299dd94d7f1502743cbd06d23e2015991038b3c2da0aeefb9c00b96d59a92",
+      "deps": {
+        "KiwiLean.R033.PhysicalRightLaw": "be54f5b01c7062900aef41dd3b6700e3122848873ac6a49a0a08513db1fd2226",
+        "KiwiLean.R033.UnitRightFloor": "5bbbf22ba5ccae27cba1b3aeae6432947a7bb5a9684eaf87d869dd9a4db23b78"
+      },
+      "log": "'KiwiLean.R033.actual_right_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalRightFloor.lean"
+    }
+  ]
+}
