@@ -1,13 +1,14 @@
 ---
 id: Wave 4.5
-rank: 24
+rank: 1697
 path: results/posets-and-topology/wave-4-5-sperner-multicolor-proof/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — closest: Calvo et al. (arXiv:2506.05581 / PLOS ONE 2026) for j=2 on the regular triangulation
-replay: PASS
+replay: formalization/replays/check-wave4-5-cold.sh — strict nine-module cold replay, 13 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -104,3 +105,9 @@ source column for Wave 4.5:
 and of the credit column:
 
 > Credits Calvo, Merchán, Raboso, Rodrigo, Rodríguez (arXiv:2506.05581, June 2025; PLOS ONE Aug 28, 2026, Thms 1.1–1.2) for j=2 on the regular triangulation with sharper constants; the signed-volume/degree identity and Hadamard's inequality are classical. Retained scope: all fixed j, arbitrary triangulations with mesh O(1/q) (explicit constant), matching O(q^(k−j)) on equal-volume grids; exact minimum open.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave4_5_ranked_closure`, packaging the arbitrary-subdivision weighted diameter theorem with the actual Section 6 grid’s universal admissible-label lower bound and first-positive-color upper bound. The closure therefore includes both ranked growth directions rather than only the general inequality.
+
+The strict nine-module cold replay exited zero with 13 reports using only `propext`, `Classical.choice`, and `Quot.sound`. External Python checks remain sanity-only; exact finite-`q` minima and optimal constants remain open. See `formalization/WAVE4-5-SPERNER-SCOPE.md`.

@@ -1,43 +1,38 @@
-# Wave 4.5: quantitative multicolored Sperner bounds
+# Wave 4.5 scope: quantitative multicolored Sperner bounds
 
-With the pinned mathlib cache installed, run from the repository root:
+Status: ✅ `KiwiLean.Wave4_5.wave4_5_ranked_closure` proves the complete ranked asymptotic statement and passes the strict nine-module cold replay with 13 allowed-axiom reports.
 
-```sh
-bash formalization/replays/check-wave4-5-sperner-diameter.sh
+## Ranked statement and Lean semantics
+
+The closure packages three obligations:
+
+- `geometric_sperner_weighted_diameter` for an arbitrary finite geometric simplicial complex whose space is the actual homogeneous simplex region. For every basis/orientation chart, vertex embedding, barycentric labeling satisfying the Sperner nonzero-coordinate rule, nonnegative cell weights `δ`, outer diameter bound `D`, and `r ≤ d`, it proves
+  ```lean
+  o.volumeForm b / D^r ≤
+    ∑ w ∈ (regionOrderedCells K hfin (d+1) e).filter
+      (fun w => r < (colorSet (l (w 0)) (fun i : Fin d => l (w i.succ))).card),
+        δ w ^ (d-r).
+  ```
+  The cell-distance and outer-label-distance bounds are explicit hypotheses about the actual Euclidean chart; no signed-facet or incidence certificate is assumed. The signed-volume ledger is derived from the simplicial complex.
+- `sourceGrid_multicolor_lower_bound` for the actual normalized Section 6 lattice triangulation. For every positive `d,q`, every admissible labeling, and every `r ≤ d`, at least
+  ```lean
+  (Real.sqrt (d+1) / ((Real.sqrt 2)^r * (2*Real.sqrt (d+1))^(d-r))) * q^(d-r)
+  ```
+  top cells have more than `r` colors.
+- `sourceGrid_firstColor_upper_bound` for the first-positive-coordinate labeling, proving at most `d.factorial * q^(d-r)` such cells. Thus the Section 6 grid has the matching `Θ(q^(d-r))` order.
+
+With `d = k−1` and `r = j−1`, these are the ranked `Ω(q^(k−j))` arbitrary-mesh lower bound and matching Section 6 grid order. The grid construction uses actual cumulative-coordinate sorting, integer threshold rounding, common-face proofs, and exact simplex coverage.
+
+## Ranked boundary
+
+This does not determine the exact finite-`q` minimum or optimal leading constant. The separate general-mesh upper-bound observation requiring a uniform lower cell-volume bound is not needed for the concrete grid and is not claimed here.
+
+## Verification
+
+From `formalization/` run:
+
+```bash
+./replays/check-wave4-5-cold.sh
 ```
 
-[GeometricBound](KiwiLean/Wave4_5SpernerSupport/GeometricBound.lean) checks the
-weighted diameter inequality and its mesh bound for geometric triangulations.
-The proof derives the signed-volume identity from the simplicial complex:
-it does not take cancellation or a signed facet ledger as an assumption.
-It uses the Euclidean metric on the simplex's affine chart.
-
-[KuhnGrid](KiwiLean/Wave4_5SpernerSupport/KuhnGrid.lean) constructs the
-actual normalized Section 6 lattice grid. It sorts cumulative coordinates in
-each unit cube, uses integer threshold rounding to prove that subfaces
-intersect in common faces, and proves exact coverage of the simplex. The
-vertices are exactly the points whose barycentric coordinates become
-integers when multiplied by q.
-Adjacent differences give the mesh bound without an assumed
-coordinate-spread certificate.
-
-[KuhnBounds](KiwiLean/Wave4_5SpernerSupport/KuhnBounds.lean) proves the
-two-sided order bound on this grid. Write d = k − 1 and r = j − 1.
-For every q ≥ 1 and every admissible labeling, the number of cells with at
-least j colors is at least
-
-```math
-\frac{\sqrt{d+1}}{(\sqrt{2})^r(2\sqrt{d+1})^{d-r}}\,q^{d-r}.
-```
-
-The first-positive-coordinate labeling attains at most d! q^(d−r) such
-cells: seeing a color of index at least r forces the first r cumulative
-base coordinates of the cell's unit box to be zero. The remaining d−r
-base coordinates and a permutation determine the cell.
-
-This checks the ranked asymptotic claim including the matching order for
-the source grid. It does not determine the exact finite-q minimum or the
-optimal leading constant. The separate written upper-bound observation
-for general fine meshes with a uniform lower cell-volume bound is not
-needed for the concrete grid and has not been formalized. The executable
-replay checks Lean source, not a certificate from an external solver.
+The replay checks all nine source hashes and rebuilds every local module from an empty local olean directory with `-j1 -DwarningAsError=true --error=hasSorry`. All 13 reports use only `propext`, `Classical.choice`, and `Quot.sound`; nested Lean comments are removed before the script rejects `sorry`, `admit`, `native_decide`, and custom axioms. External Python checks are sanity-only.

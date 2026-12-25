@@ -82,3 +82,17 @@ The [Calvo Pascual et al. paper](https://doi.org/10.1371/journal.pone.0356507) p
 ## Reproducibility
 
 The proof uses no computation. Both bundled scripts are **SANITY-ONLY**: `checks/check_sperner_mixed.py` tests the signed-volume polynomial identity and the rank vanishing on the regular grid; `checks/check_irregular_triangulations.py` (added in the verification campaign) tests the identity, the vanishing and the theorem's inequality on random irregular triangulations (random stellar subdivisions, exact rationals), and tabulates the first-choice counts on the grid. Commands and expected output: [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+[`wave4_5_ranked_closure`](../../../formalization/KiwiLean/Wave4_5Closure.lean)
+packages the arbitrary-subdivision weighted diameter inequality with the actual
+Section 6 grid’s explicit lower bound for every admissible labeling and the
+first-positive-color upper bound. Thus it proves both the general ranked lower
+bound and the matching grid order, without assuming a signed-facet certificate.
+
+From `formalization/`, run `./replays/check-wave4-5-cold.sh`. The strict
+nine-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and 13 axiom reports using only `propext`, `Classical.choice`,
+and `Quot.sound`. Exact finite-`q` minima and optimal constants remain outside
+scope. See [the verification record](../../../formalization/WAVE4-5-SPERNER-SCOPE.md).
