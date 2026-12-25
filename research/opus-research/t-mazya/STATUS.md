@@ -33,3 +33,11 @@ Numbering by section (Problem k in the bibliographic counting: §3.1 = 1, ..., �
 
 - §5.23 (Problem 44): disproved for every nu in (1/2,1). See ../mazya44/PROOF.md. mazya52 was refereed (see its remarks).
 - Remaining candidates: §5.15, §7.1, §5.24.
+
+## Note on §5.23 (Problem 44): misprint or narrower class?
+Not known. What can be said: the list prints "where nu < 1", "holds provided nu <= 1/2", "The proof fails for nu > 1/2" and "under the assumption 1/2 < nu < 1", so the range is
+stated consistently three times. Dindos-Maz'ya (arXiv:1007.5495) treat only nu <= 1/2. The strongly elliptic range beyond Stokes is nu > 1 (1/(1-2nu) > -1), which the list excludes. §5.21 of the same list
+does impose alpha > -1. No erratum was looked for beyond the web searches listed in mazya44/PROOF.md.
+
+- §5.15 (Problem 36): solved with (5.15) read as "bounded above"; a corollary of the Kozlov-Maz'ya formula, which is also reproved. See ../mazya36/PROOF.md.
+- Remaining candidates: §7.1, §5.24.

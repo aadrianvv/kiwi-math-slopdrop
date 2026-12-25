@@ -35,3 +35,12 @@ t = 1, ℓ± = tangent lengths as in ryz9/PROOF.md. Condition: ℓ₊(φ)+ℓ₋
  (c ≥ (2/3)max f² there, against c = mean(f²+½|∇f|²)); the other case is open. Least squares over odd harmonics (degree ≤ 17 axial,
  ≤ 7 general, 5 random starts each) never got the relative deviation of the left side from its mean below 0.84, always near f linear.
 - So the answer looks like YES near the ball; no proof for general bodies, and the exact problem for bodies of revolution is also not settled. Left.
+
+## Session 2 (25 December)
+- **Q19, n = 2: left.** The reduction to one twist map with both separatrices unsplit stands, but removing the splitting leads to an equation w − w∘ϖ = h on a circle
+ with ϖ a near-identity circle map that changes with the unknown: small divisors with a moving rotation number and loss of derivatives. No norm-gap argument helps
+ (the averaging operator has norm close to 1 at high frequency). Dead ends: algebraic (biquadratic/QRT) invariant curves (the evenness condition fails);
+ families of closed circumscribed polygons (parity obstruction for k = 2 mod π; otherwise needs three degeneracies along a curve). n = 4 has the same structure.
+- **Q9, i = n (slab volumes), n ≥ 3, n ≠ 4: new lead, works on paper.** (i) First moment of a section of a body of revolution is an integral with the kernel of dimension
+ n+2: V′(θ)/sin θ ∝ T^{(n+2)}[(|γ|²)′/(2 sin u)]. (ii) Compare K with an explicit body L_y (three even modes y): the y's freeze rotation number and κ and solve the
+ kernel equation. (iii) Resonance degree L = p+1 with p from ryz19-dims for dimension n+2. Being written up in ../ryz9-volume/.

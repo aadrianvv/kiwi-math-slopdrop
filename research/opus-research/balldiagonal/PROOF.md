@@ -171,3 +171,35 @@ Searched: web (general, and restricted to hexagonmath.org and zenodo.org), OpenA
 and two related papers), Crossref, Zenodo. The recorded works citing the source are Pascu–Gageonea (2010/11), a 2013 paper on reflected Bessel densities, and a 2021
 paper on obstacles and Dirichlet heat content; none treats Conjecture 5.7 as far as titles, and for the last a text search, show. No proof or counterexample was found.
 The arXiv query interface returned empty results for heat-kernel queries, which may be a malfunction. MathSciNet and Google Scholar were not reached.
+
+## Remarks added after the first review
+
+An independent AI referee rederived the proof by hand and found **no error that affects the theorems**
+([report](../balldiagonal-review/REPORT.md)): monotonicity, strictness and the two-point inequality are correct,
+and Conjecture 5.7 is proved as posed (read in arXiv:0707.4299v1: unit ball, d ≥ 1, all t > 0, strict for
+0 ≤ |x₁| < |x₂| ≤ 1), with one line to add. This is not human peer review. A second referee was started on
+25 December 2026. The fixes below have not been carried out in the text above.
+
+1. **Line to add.** The text says the limit at |x| = 1 is finite but gives no reason: p_t is smooth up to the
+   sphere and vanishes there, while ∂φ₁/∂n ≠ 0.
+2. **Lemma 2:** the algebra is exact. Both a ≥ 0 and σ ≥ 0 are needed for the bound on z_⊥·μ, and both are
+   available.
+3. **Coupling:** the normal n has no martingale part and no Itô correction; neither copy reaches the sphere, so
+   the blow-up of the drift there does no harm; the null set is common to all z; the case σ(0) = 0 is handled
+   separately by perturbing z.
+4. **Two points to the diagonal:** with z = re and starting points (r ± ε)e the inequality gives ∂₁q ≥ 0 on the
+   diagonal, and symmetry gives d/dr q_t(re, re) = 2∂₁q ≥ 0. There is no gap there.
+5. **Strictness:** bounds (a)–(c), the termwise averaging and the isolation of the frequency j_{ν+1,1} hold,
+   including d = 1. **Lemma 1** is correct, with d = 1 and d = 2 checked separately.
+6. **Credit.** The mirror-coupling framework is Pascu–Gageonea's; new here is the control of a mirror that the
+   drift moves at all times, through (1 − q)G(q) being nonincreasing. The attribution in the text is fair.
+7. **Numerics by the referee** (evidence only): no violation beyond rounding for d = 1, 2, 3. An early
+   adversarial run of Lemma 2 gave large negative values; recomputing the six worst in 50 digits showed they were
+   cancellation errors. The two-point inequality fails often if |x| ≤ |x′| is dropped, so that hypothesis is
+   needed. The coordinating session reran the referee's d = 1 check at 60 digits.
+8. **Cosmetic.** Remark 2 undercounts the slacks; Remark 1 is only a sketch for general φ (no theorem uses it);
+   the path to the earlier note should begin `research/major-open-problems-2026-12-16/analysis/`.
+9. **Literature.** No earlier proof or counterexample found (OpenAlex with the citing works of the source and of
+   Pascu–Gageonea, Semantic Scholar, zbMATH, Crossref, arXiv, the web). Not reached: MathSciNet, Google Scholar,
+   a 2013 paper on reflected Bessel processes, Burdzy's 2014 chapter "Neumann heat kernel monotonicity";
+   hexagonmath.org was not browsed. Novelty is likely, not certain.

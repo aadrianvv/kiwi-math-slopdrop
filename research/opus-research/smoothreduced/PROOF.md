@@ -80,3 +80,32 @@ complete bodies in H^d are of constant width, which settles the conjecture state
 Searched on 25 December 2026: web searches (including Zenodo and hexagonmath.org by general search engine), arXiv listings for "constant width" with "hyperbolic" and for reduced bodies in hyperbolic space, and the
 texts of arXiv:2303.16814, 2403.07900, 2403.11360, 2410.03666, 2502.04427, 2602.19300, 2203.16636, 2011.14739 for "smooth". No answer to the question was found. OpenAlex and Crossref did not answer that day, so the list of papers citing Lassak
 2024 was not read, and the journal version of the source was not opened. Because the proof is so short, an unpublished or passing remark elsewhere is possible.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step ([report](../smoothreduced-review/REPORT.md)): **the theorem and
+both corollaries are correct as written, but Corollary 1 is not a new statement, and the literature claim above
+must be changed.** This is not human peer review. The changes below have not been carried out in the text above.
+
+1. **Earlier source (required change).** Á. Sagmeister's PhD thesis (ELTE, dated 2023, defended 8 February 2024,
+   doi:10.15476/ELTE.2023.318) states Corollary 1 as Corollary 7.0.6, p. 60, for ℝⁿ, Sⁿ and Hⁿ; the chapter is
+   unpublished joint work with K. J. Böröczky and A. Freyer. It uses the "extended Leichtweiss width" and says
+   the Lassak width would also work. "No answer to the question was found" must be withdrawn.
+2. **What this text adds.** According to the referee the thesis's one-line proof has a gap in Hⁿ: when the
+   extreme point lies on the equidistant side of the strip, nothing gives the width at its supporting hyperplane,
+   and the rhombus shows the inference fails for general bodies. The proof above handles that case by working at
+   a diametral endpoint, and the report adapts it to the thesis's width, so the answer is "yes" under both
+   definitions. What can be claimed: a complete proof and a local strengthening (one smooth diametral endpoint is
+   enough), not the first statement of the answer.
+3. **A short note.** Step 1 is the case e = p of Theorem 1 of Lassak's arXiv:2403.07900 (Rocky Mountain J. Math.
+   56 (2026), no. 5, 1357–1361), which does not mention smooth bodies. Given that theorem and Lemma 3 of
+   arXiv:2306.04412 (which is fact F3 for convex bodies; cite it), the result follows in about five lines.
+4. **Credit.** The reduced rhombus is due to Böröczky, Freyer and Sagmeister, not Lassak.
+5. **Checks.** The definitions match arXiv:2306.04412v4, including Proposition 1. For the regular triangle, a
+   long rhombus and the quarter disc (floating point) the argument stops exactly at the smoothness step; the
+   referee did not verify that this particular rhombus is reduced. The proof transfers word for word to E^d and
+   gives nothing false; on S^d fact F3 needs a small change and then the proof works for diameter < π/2 (nothing
+   is claimed for S^d here).
+6. **Literature.** Eight of the nine works OpenAlex lists as citing the source were checked; only the thesis has
+   the statement. Not reached: Semantic Scholar, the Springer version of the source, the Project Euclid page of
+   2403.07900, and the full Böröczky–Freyer–Sagmeister manuscript, which may contain a fuller proof.

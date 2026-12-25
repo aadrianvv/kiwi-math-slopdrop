@@ -35,3 +35,9 @@ A script pulled the title and the scope sentences of all notes l–z. I read the
 
 A small verification script for `labbe-eves` (symbolic check of the generator identities, numerical check of two inequalities, a Monte
 Carlo illustration) was drafted but not saved or run: the session's permission check refused the command. The proof does not use it.
+
+## Second round (25 December 2026)
+
+- **Pemantle, Tree-indexed processes (Stat. Sci. 1995), §5, Conjectures 1 and 2** (capacity necessary for an arbitrary target set). LIVE.
+  Proof found on paper: (1) first-witness second moment gives joint energy J <= 2P on Gamma x B; (2) E_p(nu) <= C J(nu) for every nu, by a
+  survival estimate for the density process h along a nu-random path; (3) capacitary strong-type argument for any witness law.
