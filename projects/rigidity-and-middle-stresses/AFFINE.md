@@ -1,6 +1,6 @@
 # Natural affine reconstruction from middle stresses in every even dimension
 
-> **Verification campaign (2026-12):** VERIFIED (internal review) — [report](../../review/reports/r420.md). This is not peer review or formal verification.
+> **Verification campaign (2026-12):** VERIFIED (internal review) — [report](../../review/reports/r420.md). This is not peer review. **Full Lean 4 verification:** [exact natural-coordinate theorems and replay](../../formalization/R420-SCOPE.md).
 
 This proof is independent of generic-parameter statements and includes dimension four; the shorter [four-dimensional argument](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/7cd969449ea50530b93ed2b1849978f172010ac2/research/nevo-missing-faces-rigidity/KALAI.md) uses the same lifting principle but a different route to the algebra of invisible forms.
 

@@ -18,7 +18,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | **23.** | [Valtr’s large-hole conjecture in even dimensions](../../results/discrete-geometry-and-tilings/r052-large-holes-in-even-dimensions/PROOF.md) | R052 | ✅ | [✓](../../review/reports/r052.md#5-prior-work) |
 | **27.** | [Rademacher–Vempala random-section convexity conjecture](../../results/discrete-geometry-and-tilings/s0006-rademacher-vempala-sections/PROOF.md) | S0006 | ✅ | [✓](../../review/reports/s0006.md#5-prior-work) |
 | **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ✅ | [✓](../../review/reports/r419.md#5-prior-work) |
-| **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | 🟡 | [✓](../../review/reports/r420.md#5-prior-work) |
+| **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ✅ | [✓](../../review/reports/r420.md#5-prior-work) |
 | **38.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) |
 | **39.** | [Boundary-sampled polytope flags and fluctuations](../../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](../../review/reports/s0008.md#5-prior-work) |
 | **43.** | [Sharp fastest intrinsic-volume approximation by random hulls](../../projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](../../review/reports/r550.md#5-prior-work) |

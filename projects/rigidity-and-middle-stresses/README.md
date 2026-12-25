@@ -14,4 +14,4 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (2) | | | |
 | **34.** | [Higher generic rigidity without large missing faces](../../projects/rigidity-and-middle-stresses/RIGIDITY.md) | P26a | ✅ | [✓](../../review/reports/r419.md#5-prior-work) |
-| **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | 🟡 | [✓](../../review/reports/r420.md#5-prior-work) |
+| **34.** | [Natural affine reconstruction from middle stresses](../../projects/rigidity-and-middle-stresses/AFFINE.md) | P26b | ✅ | [✓](../../review/reports/r420.md#5-prior-work) |

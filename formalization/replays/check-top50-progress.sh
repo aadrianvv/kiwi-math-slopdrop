@@ -107,6 +107,7 @@ for result in "$@"; do
       modules+=(KiwiLean.R420.{FacetRows,FacetPivot,PolytopeSocle,Duality,VertexFigure,FigureFace,FigureFrame,FigureSubstitution,PositiveTrace,LocalToGlobal,FigureKernel,FigureSlice})
       modules+=(KiwiLean.R420.{FigureInduction,ShellBasis,Quadrature,SignatureBound,OddSign,ParityCount})
       modules+=(KiwiLean.R420.{PrimitiveSignature,MiddleSignature,Circuit,InertiaOpen,Inertia,InertiaPull,InertiaOrthogonal,InertiaHR})
+      while IFS= read -r mod; do modules+=("$mod"); done < replays/r420-modules.txt
       ;;
     R411)
       modules+=(KiwiLean.R411.{SplineEnvelope,SplineRegularity,SplineWitness,ChebyshevEndpoint})
@@ -286,6 +287,7 @@ for result in "$@"; do
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac
 done
+mapfile -t modules < <(printf "%s\n" "${modules[@]}" | awk '!seen[$0]++')
 lake build "${modules[@]}"
 exec lake env bash -euc '
   for mod in "$@"; do
