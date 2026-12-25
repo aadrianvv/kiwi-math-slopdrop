@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Replay the new work-lean endpoints separately from completed ranked proofs.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ $# == 0 ]]; then set -- R404 R007 R033 S0047; fi
+modules=()
+split=()
+for result in "$@"; do
+  case "$result" in
+    R404)
+      modules+=(KiwiLean.R404.{RingRoughChildPrice,RingRoughRowStep,RingRoughRowBudget,RingRoughTripleGrid,RingRoughTriplePatch,RingRoughTripleUniform,RingRoughMissTriple,RingRoughAttachment})
+      ;;
+    R007)
+      modules+=(KiwiLean.R007.{ExitStencilCensus,ActualExitStencilEnergy,ExitStencilWhiteLimit,OrdinaryExitObservation,OrdinaryExitWhiteLimit,OrdinaryExitMeshTransfer,OrdinaryExitPairTransfer})
+      ;;
+    R033)
+      modules+=(KiwiLean.R033.{SequenceRefresh,GoodSuffixMinorant,SuffixUniqueness,SuffixPriceUnique,CommonPrefixBox})
+      ;;
+    S0047)
+      split+=(KiwiLean.S0047.{EnlargedTwelveResidualGeometry,EnlargedTwelveResidualProfiles,EnlargedTwelveResidualTiles,EnlargedTwelveResidualRows,EnlargedTwelveResidualCuts,EnlargedTwelveResidualTwisted,EnlargedTwelveResidualDirect})
+      ;;
+    *) echo "Unknown result $result" >&2; exit 2 ;;
+  esac
+done
+if ((${#split[@]})); then
+  stage=$(mktemp -d)
+  if [[ -z "${SAXL_SRC:-}" ]]; then
+    SAXL_SRC=$stage/src
+    python3 optional/s0047-split-square/reconstruct-saxl.py --output "$SAXL_SRC"
+  fi
+  python3 replays/dec25-split-deps.py "$SAXL_SRC" "${split[@]}" > "$stage/order"
+  lake env bash -euc '
+    stage=$1
+    export LEAN_PATH="$stage/out:$LEAN_PATH"
+    while read -r mod; do
+      path=${mod//./\/}.lean
+      out="$stage/out/${path%.lean}.olean"
+      mkdir -p "$(dirname "$out")"
+      root=.
+      if [[ $mod == OAI.* ]]; then root=$2; fi
+      lean -j1 --error=hasSorry -R "$root" -o "$out" "$root/$path"
+    done < "$stage/order"
+    shift 2
+    for mod in "$@"; do
+      lean -j1 -DwarningAsError=true --error=hasSorry "${mod//./\/}.lean"
+    done
+    leanchecker --verbose "$@"
+  ' replay "$stage" "$SAXL_SRC" "${split[@]}"
+fi
+if ((!${#modules[@]})); then exit 0; fi
+lake build "${modules[@]}"
+exec lake env bash -euc '
+  for mod in "$@"; do
+    lean -j1 -DwarningAsError=true --error=hasSorry "${mod//./\/}.lean"
+  done
+  leanchecker --verbose "$@"
+' replay "${modules[@]}"

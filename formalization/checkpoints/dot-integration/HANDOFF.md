@@ -6,6 +6,23 @@ The 25 December integration includes Dot’s `3314bc867` and the natural-coordin
 * **#12**. The [Gaussian draft](../../R007-DRAFT-STATUS.md) adds 35 source files from `08a7b1023`. Files already fixed in dot-lean take precedence over earlier draft versions. The extra sources are unverified unless separately replayed. The two actual lower-floor and narrow-classifier files on the earlier root draft were superseded in dot-lean.
 * **#23 and #33**. The Kac and split-square branches through `d2c12c3ee`, `6ee5cc08f` and `3c3b63644` are already represented in dot-lean.
 
+## Branch audit
+
+The [25 December snapshot](dec25-tips.tsv) records all 54 live `dot*` heads. Compared with [the earlier snapshot](tips.tsv), 42 hashes match, four moved and eight names are new. No Mistral or DeepSeek heads were selected.
+
+The first two flags record equality with the old tip and ancestry of `e720ab048`. For each tip, the last four columns count Lean files added or modified since its merge base with `514ca2d7a`, then partition them by comparison to `e720ab048`. A different blob includes edits such as corrected imports and later proofs. The 13 absent paths are eight alternative R398 files from `a9ef51c86` and five alternative disk core files from `984f4647b`. Those branches split existing declarations to speed compilation.
+
+## New intermediate theorems
+
+Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` from the repository root. Each argument can also be run separately. S0047 uses two pinned external Saxl modules. Set `SAXL_SRC` to an existing reconstructed source directory to replay offline.
+
+* **#7**. [Local attachment](../../KiwiLean/R404/RingRoughAttachment.lean) controls both colours simultaneously over incoming paths and boundary marks.
+* **#12**. [Paired exit transfer](../../KiwiLean/R007/OrdinaryExitPairTransfer.lean) handles two observations on moving meshes.
+* **#23**. [Suffix prices](../../KiwiLean/R033/SuffixPriceUnique.lean) suffice for uniqueness of two invariant sequence laws along cofinally many cuts. [Common boxes](../../KiwiLean/R033/CommonPrefixBox.lean) give the required minorant.
+* **#33**. [Direct](../../KiwiLean/S0047/EnlargedTwelveResidualDirect.lean) and [twisted](../../KiwiLean/S0047/EnlargedTwelveResidualTwisted.lean) allocations handle the twelve residual profiles for the bounded case.
+
+These are intermediate results. All four ranked statements remain open in Lean.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on

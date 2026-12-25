@@ -1,6 +1,8 @@
 # Top 50 Lean work on work-lean
 
-The branch retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. S0005, P25a, P25b, P26a, P26b, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
+See the [current handoff](HANDOFF.md) for the 54-branch audit and new proof replays.
+
+The previous checkpoint retains the earlier research drafts, the reviewed catalog at `62732ccf8`, and all 46 Dot tips in [the snapshot](tips.tsv). The rank order is unchanged. S0005, P25a, P25b, P26a, P26b, R411 and R418 now have full Lean coverage on this branch. Other intermediate theorems below retain their stated hypotheses.
 
 ## Completed ranked theorems
 
