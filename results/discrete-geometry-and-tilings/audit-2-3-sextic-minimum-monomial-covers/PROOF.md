@@ -206,3 +206,19 @@ are in [`checks/REPLAY.md`](checks/REPLAY.md).
   reports infeasibility for $`n=4,5,6,7`$. Its optional third argument restricts the
   search to a neighbourhood and is explicitly not a nonexistence proof.
 
+## Lean ranked closure
+
+[`audit_2_3_ranked_closure`](../../../formalization/KiwiLean/Audit2_3Closure.lean)
+proves the complete ranked statement for every positive `n`: the minimum over all
+actual finite degree-six monomial covers equals the smallest residue-colour class,
+the explicit colour-one class, and the integer Möbius formula `L2 n`. Lean uses
+`Sym (ZMod n) 6` for monomials and literal multiset containment for divisibility;
+the weighted-incidence lower bound, parity/mod-three defects, colour count, and
+Möbius arithmetic are local proofs. No external necklace theorem or computation is
+a premise.
+
+From `formalization/`, run `./replays/check-audit2-3-cold.sh`. The strict 16-module
+cold replay passed with source hashes, warnings as errors, `--error=hasSorry`, and
+28 axiom reports using only `propext`, `Classical.choice`, and `Quot.sound`. See
+[the scope and verification record](../../../formalization/AUDIT2-3-SCOPE.md).
+

@@ -1,13 +1,14 @@
 ---
 id: Audit 2.3
-rank: 17
+rank: 1633
 path: results/discrete-geometry-and-tilings/audit-2-3-sextic-minimum-monomial-covers/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
+replay: formalization/replays/check-audit2-3-cold.sh — strict 16-module cold replay, 28 allowed-axiom reports
 scope_change: none
 prior_work: NEW-EXTENSION — extends Merino et al. 2010 (n≤4) and Merino–Antonio 2022 (degrees 4, 5-odd) to degree 6 for all n
-replay: ADDED-PASS
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -110,3 +111,9 @@ argument is a closed-form inequality chain valid for every $n$).
 No open gaps. Requested catalog.tsv `credit_and_scope_notes` for Audit 2.3:
 
 > Merino et al. (2010) settle f=f̄ for ≤3 variables and for 4 variables in degree ≤6 (so degree 6 with n≤4 was known; also GGR 1986 for n=3, Merino–Antonio 2022 for n=4); the colour-class cover and its necklace count are Merino–Antonio Props. 2.1, 3.7–3.8. Retained scope: optimality in degree 6 for every n (new for n≥5); other degrees remain open.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Audited the Lean semantics rather than relying on the existing verified badge. `minimumCover` is the minimum over cardinalities of all finite `IsCover` families of actual `Sym (ZMod n) 6` objects, and `IsCover` requires every degree-five multiset to divide a member. Added `audit_2_3_ranked_closure`, packaging the minimum-cover equality, smallest/explicit colour-class equalities, and integer `L2 n` formula for every positive `n`.
+
+The strict 16-module cold replay exited zero from empty local oleans with source hashes, warnings as errors, and `--error=hasSorry`. All 28 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`; the script rejects `sorry`, `admit`, `native_decide`, and custom axioms. The older Python/MILP checks remain sanity-only. See `formalization/AUDIT2-3-SCOPE.md`.
