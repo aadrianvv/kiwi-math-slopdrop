@@ -51,6 +51,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#23**. [Physical path laws](../../KiwiLean/R033/PhysicalPathObservation.lean) realize the shifted low-frequency path on the original probability space conditioned on both signs. [Weak limits](../../KiwiLean/R033/SignedReverseLimit.lean) have good suffixes. [Uniqueness](../../KiwiLean/R033/ReverseLimitCut.lean) still requires invariance, the prefix representation and the corresponding weak limits at cofinal cuts.
 * **#33**. [Row chains](../../KiwiLean/S0047/EnlargedTwelveRowChain.lean) construct Littlewood–Richardson tableaux for the index-12 case. The [index-10 bound](../../KiwiLean/S0047/EnlargedTenWideWaste.lean) controls waste at the end of the packing.
 
+## Sixth proof checkpoint
+
+* **#7**. [Coupled observations](../../KiwiLean/R404/RingRoughCoupledSharp.lean) reduce the sharp profile to chart data and countable joint probability limits.
+* **#12**. [Ordinary Gibbs equivalents](../../KiwiLean/R007/OrdinaryGibbsEquivalent.lean) give one positive constant per limiting heat ratio in (0, 1] for every permitted sequence of thresholds. [Removing the wall](../../KiwiLean/R007/OrdinaryWallLimit.lean) controls the approximation uniformly. The [positivity argument](../../KiwiLean/R007/OrdinaryWallPositive.lean) uses the lower bound for the unshifted event.
+* **#33**. [Wide tableaux](../../KiwiLean/S0047/EnlargedTenWideActual.lean) and [flexible reserves](../../KiwiLean/S0047/EnlargedTenFlexibleReserve.lean) cover further index-ten cases.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a
