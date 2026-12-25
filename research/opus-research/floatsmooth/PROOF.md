@@ -238,3 +238,34 @@ extract). Say "not found", not "new".
 
 (A) identity (1) for a smooth non-symmetric chord at β=2.3: both sides 0.5668084526. (B) q+q″ computed from half-plane masses for exp(−|x|₁) and (1+|x|_∞)^{−2−α}, whose level sets are squares: the minimum over directions is positive (0.0015 at δ=0.45 for
 exp(−|x|₁)). (C) plateau density: lines through (0.3,0) of slopes 0 to 0.69 cut off equal masses to 15 digits.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step and found **no mathematical gap**
+([report](../floatsmooth-review/REPORT.md)). Lemma A and Theorems 1, 3, 4, 5 are correct; Theorem 2 is correct after
+the repair in item 1. This is not human peer review. The corrections below have not been carried out in the text above.
+
+1. **Repair for Theorem 2 (required).** Read literally, the thesis's definition of "strictly s-concave" (strict
+   inequality whenever A ≠ B, for all Borel sets and all λ ∈ [0,1]) holds for no measure: take A = ℝ^d and B = ℝ^d
+   minus a point, or λ = 0. So Theorem 2 as written is vacuous. Repaired definition: strict inequality for
+   λ ∈ (0,1) and all open convex A ≠ B of positive measure. The proof above then works word for word. The referee
+   proved that the repaired class contains every density g^{−d} with g strictly convex, and Gaussians, and never
+   contains a uniform measure. With strictness required only for compact convex sets, d ≥ 3, the theorem is unproved.
+2. **Scope of "Q2 answered".** C¹ is characterised within symmetric (−∞)-concave measures; for C² there is only a
+   sufficient condition. The sentence in the verdict is too strong.
+3. **A wrong aside.** The "compactly supported variant" mentioned after Theorem 5 is supported on an unbounded strip.
+4. **Credit to add.** N. Chevallier, A. Fruchard, C. Vîlcu, arXiv:1509.02084 (2015): for uniform measures on planar
+   symmetric convex bodies, the boundary of the floating body is C¹ for all δ if and only if the body is strictly
+   convex. That is a special case of Theorems 1 and 3.
+5. **The three steps the author doubted hold.** c = 1 is legitimate because z is an interior point of U; escape of
+   mass is controlled by bound (2), with no uniform integrability needed; the boundary layer is correct and
+   essential (for the uniform disc the whole limit comes from it).
+6. **Numerics by the referee** (floating point). The identity for q + q″ agrees to 7 decimals with values computed
+   from half-plane masses alone, in 8 cases with asymmetric chords or non-smooth norms. For the positive density of
+   Theorem 5, masses agree to 12 digits over directions |φ| ≤ π/4, corners are confirmed for δ in (0.4391, 0.5), and
+   the report has a short direct proof. The coordinating session reran the Theorem 5 script.
+7. **Optional:** Proposition 13(ii) of the survey fails without strict convexity (rounded square).
+8. **Priority.** No earlier answer to Q1 was found; say "not found", not "new". Not reached: Nagy's 2025 review
+   (HTTP 403); Meyer–Reisner (1991), known only through a review; Gijbels–Nagy (2016), of which only the summary
+   was read: it reports smooth, symmetric, quasi-concave densities with non-smooth contours, and if one of those
+   is s-concave it would anticipate Theorem 5. Theorem 4 was checked by hand only.

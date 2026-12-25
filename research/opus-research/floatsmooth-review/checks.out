@@ -1,0 +1,35 @@
+## check_identity.py
+smooth, asymmetric     beta=2.3 delta=0.2 phi=0.4: LHS 0.7094484  RHS 0.7094484 = 0.000028+0.340358+0.369062  min(Phi,D+,D-)=1.1e-16
+smooth, asymmetric     beta=2.3 delta=0.2 phi=1.1: LHS 1.2250727  RHS 1.2250727 = 0.000265+0.656746+0.568061  min(Phi,D+,D-)=4.1e-15
+smooth, asymmetric     beta=2.3 delta=0.2 phi=2.3: LHS 0.5094168  RHS 0.5094168 = 0.001783+0.165584+0.342050  min(Phi,D+,D-)=2.2e-14
+smooth, asymmetric     beta=2.05 delta=0.4 phi=0.4: LHS 0.0391150  RHS 0.0391150 = 0.000000+0.018086+0.021028  min(Phi,D+,D-)=8.9e-18
+polygon norm (6-gon)   beta=2.2 delta=0.15 phi=0.5: LHS 0.0496467  RHS 0.0496467 = 0.000247+0.032581+0.016818  min(Phi,D+,D-)=3.2e-15
+polygon norm (6-gon)   beta=2.2 delta=0.15 phi=1.7: LHS 0.1119086  RHS 0.1119086 = 0.000660+0.070746+0.040502  min(Phi,D+,D-)=1.5e-13
+polygon norm (6-gon)   beta=2.05 delta=0.42 phi=2.6: LHS 0.0005164  RHS 0.0005164 = 0.000001+0.000402+0.000113  min(Phi,D+,D-)=2.2e-16
+sup-type norm (square) beta=2.4 delta=0.3 phi=0.35: LHS 0.0168206  RHS 0.0168206 = 0.000215+0.002877+0.013728  min(Phi,D+,D-)=8.8e-14
+## check_limit.py
+square   K=1e+02: Phi 0.00000 D+ 0.00551 D- 0.00551 | sum 0.01102 (interior part 0.00904) | exact limit 0.00000
+square   K=1e+04: Phi 0.00000 D+ 0.00005 D- 0.00005 | sum 0.00009 (interior part 0.00009) | exact limit 0.00000
+square   K=1e+06: Phi 0.00000 D+ 0.00000 D- 0.00000 | sum 0.00000 (interior part 0.00000) | exact limit 0.00000
+square   K=1e+08: Phi -0.00000 D+ 0.00000 D- 0.00000 | sum 0.00000 (interior part 0.00000) | exact limit 0.00000
+disc     K=1e+02: Phi -0.00000 D+ 0.31632 D- 0.31632 | sum 0.63264 (interior part 0.00656) | exact limit 0.58657
+disc     K=1e+04: Phi -0.00000 D+ 0.29599 D- 0.29599 | sum 0.59197 (interior part 0.00006) | exact limit 0.58657
+disc     K=1e+06: Phi 0.00000 D+ 0.29356 D- 0.29356 | sum 0.58712 (interior part 0.00000) | exact limit 0.58657
+disc     K=1e+08: Phi 0.00000 D+ 0.29331 D- 0.29331 | sum 0.58662 (interior part 0.00000) | exact limit 0.58657
+sq.adj   K=1e+02: Phi 0.00035 D+ 0.48592 D- 0.63346 | sum 1.11973 (interior part 0.00500) | exact limit 0.69941
+sq.adj   K=1e+04: Phi 0.00002 D+ 0.32403 D- 0.41375 | sum 0.73780 (interior part 0.00004) | exact limit 0.69941
+sq.adj   K=1e+06: Phi 0.00000 D+ 0.30915 D- 0.39404 | sum 0.70320 (interior part 0.00000) | exact limit 0.69941
+sq.adj   K=1e+08: Phi 0.00000 D+ 0.30768 D- 0.39210 | sum 0.69979 (interior part 0.00000) | exact limit 0.69941
+## check_thm5.py
+eta(1/2)=0.249999999999 (should be 0.25)
+max of G(mid)-(G+G)/2 over 2e6 pairs: 1.1e-12 (rounding/interpolation level expected)
+a=0.05 phi=0.000: 0.493225625914 (y-centroid 0.0e+00) phi=0.200: 0.493225625914 (y-centroid 9.2e-17) phi=0.500: 0.493225625914 (y-centroid 0.0e+00) phi=0.785: 0.493225625914 (y-centroid 9.2e-17) phi=1.200: 0.495523924718 (y-centroid 1.6e-02) phi=1.400: 0.497892704456 (y-centroid 8.4e-03)
+a=0.25 phi=0.000: 0.466128129569 (y-centroid 9.2e-17) phi=0.200: 0.466128129569 (y-centroid 0.0e+00) phi=0.500: 0.466128129569 (y-centroid 9.2e-17) phi=0.785: 0.466128129569 (y-centroid 9.2e-17) phi=1.200: 0.477639557398 (y-centroid 8.2e-02) phi=1.400: 0.489465570373 (y-centroid 4.2e-02)
+a=0.45 phi=0.000: 0.439030633225 (y-centroid 0.0e+00) phi=0.200: 0.439030633225 (y-centroid 9.2e-17) phi=0.500: 0.439030633225 (y-centroid 9.2e-17) phi=0.785: 0.439030633225 (y-centroid 9.2e-17) phi=1.200: 0.459834493001 (y-centroid 1.5e-01) phi=1.400: 0.481046617639 (y-centroid 7.5e-02)
+## check_thm3.py
+lens    delta=0.45 min(q+q'')=0.0490
+lens    delta=0.25 min(q+q'')=0.2452
+lens    delta=0.05 min(q+q'')=0.4098
+rounded square (C^1 body) delta=0.45 min(q+q'')=-2.8e-12 at phi=1.10
+rounded square (C^1 body) delta=0.25 min(q+q'')=-3.3e-12 at phi=0.12
+rounded square (C^1 body) delta=0.05 min(q+q'')=7.0e-01 at phi=0.79

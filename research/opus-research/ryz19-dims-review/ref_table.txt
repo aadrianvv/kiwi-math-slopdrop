@@ -1,0 +1,23 @@
+p=3: good residues n mod p: [0]; 0 good: True; -2 good: False
+p=5: good residues n mod p: [0, 3]; 0 good: True; -2 good: True
+p=7: good residues n mod p: [0, 3]; 0 good: True; -2 good: False
+p=11: good residues n mod p: [0, 5, 7, 9]; 0 good: True; -2 good: True
+p=13: good residues n mod p: [0, 3, 5, 9, 11]; 0 good: True; -2 good: True
+p=17: good residues n mod p: [0, 3, 7, 9, 13, 15]; 0 good: True; -2 good: True
+p=19: good residues n mod p: [0, 3, 5, 7, 11, 13, 15, 17]; 0 good: True; -2 good: True
+p=23: good residues n mod p: [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]; 0 good: True; -2 good: True
+p=29: good residues n mod p: [0, 5, 7, 13, 17, 19, 21, 23, 25, 27]; 0 good: True; -2 good: True
+p=31: good residues n mod p: [0, 5, 11, 15, 17, 19, 21, 23, 25, 27, 29]; 0 good: True; -2 good: True
+p=37: good residues n mod p: [0, 3, 5, 9, 13, 17, 19, 21, 25, 27, 29, 31, 35]; 0 good: True; -2 good: True
+p=41: good residues n mod p: [0, 3, 5, 7, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 37, 39]; 0 good: True; -2 good: True
+p=43: good residues n mod p: [0, 3, 5, 7, 9, 11, 13, 15, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41]; 0 good: True; -2 good: True
+failing classes with a real common zero (n<=60, l<=400):
+ p 3 classes with ABC tested, none has a common zero: 20 ; accidents: [(13, (False, None, None), [9])]
+ p 5 classes with ABC tested, none has a common zero: 24 ; accidents: []
+ p 7 classes with ABC tested, none has a common zero: 17 ; accidents: []
+ p 11 classes with ABC tested, none has a common zero: 21 ; accidents: []
+ p 13 classes with ABC tested, none has a common zero: 22 ; accidents: []
+controls n=2: [(3, (True, True, False), [9, 15, 21, 27]), (5, (True, True, False), [15, 25, 35, 45]), (7, (True, True, False), [21, 35, 49]), (11, (True, True, False), [33, 55])]
+controls n=4: [(3, (False, None, None), [7, 11, 15, 19], True), (5, (False, None, None), [2, 8, 11, 14], True), (7, (False, None, None), [3, 11, 15, 19], True), (11, (False, None, None), [2, 3, 5, 7], True)]
+k in 3..199, k!=4, with 2^(k-1)+1 a power of 3 or divisible by 7: []
+Lemma 3 (n=0 mod p) and Lemma 4 (n=-2 mod p, fails exactly at p=7) by brute force for 124 primes p<700: OK

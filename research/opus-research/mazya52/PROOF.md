@@ -177,3 +177,35 @@ Run: `python cone_check.py` (numpy, scipy; a few seconds).
 - Only the p-Laplacian is treated. General operators with p-growth, and p ≥ n, are not.
 - Novelty: searches on arXiv, OpenAlex (including the works citing Maz'ya's list), Crossref, the open web and a web search restricted to hexagonmath.org,
   zenodo.org and preprints.org found only the preprint above, which leaves the normalised statement open. Its full text could not be opened.
+
+## Remarks added after the review
+
+An independent AI referee rederived every step ([report](../mazya52-review/REPORT.md)): **Theorem A is correct with
+one harmless local repair; Theorem B is correct after a sign misprint is fixed.** What is settled is a corrected
+Problem 52: the printed formula is false; with the normalisation of Maz'ya's 1967 theorem the conjecture holds for
+all 1 < p < n. This is not human peer review. The repairs below have not been carried out in the text above.
+
+1. **Repair (sign).** In the display in the proof of Theorem B the exponent must read
+   M(r_k) r_k^β exp(−c∫γ dt/t) → 0. That is what the negation gives and what Theorem A needs.
+2. **Repair (scope of a claim).** "Every ball B(x, κρ), x ∈ B̄, contains a ball in R_1" fails for some x with
+   |x| < 2ρ. It is used only for x ∈ K_ρ ∩ B̄, where it is true; restrict it to those x.
+3. **§7 is too cautious.** It says the falsity of the printed formula is not proved, but the header example
+   (punctured ball) proves it for every p.
+4. **Optional.** "r < r_0(u)" cannot be replaced by "2r < δ" in general; the report has a counterexample on a
+   disconnected Ω.
+5. **The three steps the author doubted are sound.** §4 Step 1 for p < 2: the large values near the inner boundary
+   are discarded legitimately and Poincaré from the outer sphere works. §4 Step 2: the Kilpeläinen–Malý estimate is
+   applied to a constant minus w, not to a difference of two solutions, so −Δ_p s = μ exactly, and the constants
+   are chosen in a non-circular order. Lemma 2: signs, powers and admissibility of test functions check. Only
+   (±u − m − M(r)w)_+ is tested, which is sound for sign-changing u and irregular boundary points. Constants depend
+   only on n and p; p = n is excluded for a real reason (the capacity ratio becomes 0/0).
+6. **Source.** The referee read p. 27 of the list and the key pages of the 1967 paper: Theorem 3 there bounds the
+   normalised mean, and the corrected statement is its p-version, not a weaker one.
+7. **Numerics by the referee** (floating point, its own angular equation, validated against Legendre zeros and the
+   p → n limit): thin-cone exponents confirm the first power of γ, including for p > 2. No non-conical domain was
+   tested. The coordinating session reran this script.
+8. **Priority.** No earlier proof or disproof of the normalised statement was found. Still to be checked by someone
+   with library access before novelty is claimed: A. A. Kon'kov, Izv. Math. 78 (2014), 758–808 (capacity-type
+   bounds for nonnegative solutions in annular domains; could not be opened), and his 2016 Dokl. Math. note.
+   preprints.org 202606.1541 returned a bot-protection page; its abstract says it does not settle the normalised
+   problem. The original Kilpeläinen–Malý text was not read (statement confirmed through arXiv:math/0501483).

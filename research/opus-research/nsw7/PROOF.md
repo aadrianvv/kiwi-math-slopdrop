@@ -184,3 +184,10 @@ Steps 1–5 by hand before the referee reported, and found no error.
 6. **Priority is not established.** Bobkov's 2010 paper was not reachable (HTTP 503); its Section 6 should be read
    before any novelty claim. Nagy's 2025 review *Halfspace depth* was not read in full. Works citing the survey (64)
    and Bobkov's paper (46) were screened by title only.
+
+## Remark added on 25 December 2026
+
+S. Bobkov's 2010 paper (Section 6) has now been read by the referee of [floatsmooth](../floatsmooth/PROOF.md):
+Theorem 6.1 there proves existence only for κ ≥ −1, and the paper says "We do not know whether any restriction on κ
+may be removed." So the range s < −1 treated above is what that paper leaves open. This removes the caveat about
+that paper; no systematic search for later papers covering s < −1 was made.

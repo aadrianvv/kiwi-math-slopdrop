@@ -135,3 +135,34 @@ infinitely many degrees vanish. In the criterion, for n = 4 condition (A) fails 
  Eisenstein/Newton-polygon arguments at a prime p for degree p are classical for Legendre polynomials. No novelty is claimed for that technique. A statement like Theorem A for all
  n was not found, but the search was short.
 * Search on 25 December 2026 (web): no answer to Question 19 or 20 was found. See the ryz19 file for the earlier search and for one deleted Zenodo record that could not be read.
+
+## Remarks added after the review
+
+An independent AI referee rederived Proposition 2, Lemmas 3, 4, 5 and the choice of p in full and found **no error
+and no repair needed** ([report](../ryz19-dims-review/REPORT.md)). This is not human peer review. The additions
+below have not been carried out in the text above.
+
+1. **Theorem 1 of ryz19 with L > 3.** The referee tabulated every use of L, h and n there: the proof is uniform in L;
+   no step or constant is specific to L = 3, which enters only through ryz19's Theorem 2, replaced here by
+   Theorem A. The hypotheses used are exactly (R1)–(R3), "2i, 2j > 2L", L odd, L ≥ 3. The referee did not rederive
+   Lemma 8's hand calculation or the strip bookkeeping of (St) and relies there on the earlier referees. Corollary B
+   is therefore only as certain as that theorem: three AI readers, no human.
+2. **The suspect points hold.** z = h² has valuation 2/(p−1) (integral, not a unit); c_i has valuation
+   (s_p(2i+1) − 1)/(p−1) ≥ 0, so S is p-integral before reduction; the double zero of Φ_k is exactly what the second
+   half of (C) gives, with no information mod p² needed. In Lemma 4 the values 2/3 and −7/24 are correct, and p = 7
+   is excluded only because 7 divides that sum (and 7 never divides 2^m + 1). All l and all positive zeros are covered
+   by proof, not computation; irreducibility comes from the one-segment Newton polygon.
+3. **Credit to add.** arXiv:2611.35364 proves (Theorem 1.4) that Gegenbauer polynomials with λ = r + ½ are
+   irreducible in large degree, i.e. for every odd dimension; with its Corollary 1.7 this gives a suitable large L
+   for every odd n (the referee's deduction; that paper's proof was not checked). What Theorem A adds: all even
+   n ≥ 6, an explicit small L, and a short self-contained proof. arXiv:2611.09312 (Kadets–Mangoubi) should be cited.
+4. **To state in the text:** why (C) fails for n = 2 (for n = 4, (A) fails for every p), and that the admissible
+   size ε of the perturbation depends on L.
+5. **Computations by the referee.** Exact: 53 further pairs (n, p), including n = 512 (p = 257) and n = 4096
+   (p = 683), with l up to 3000 (1500 for p ≥ 60): no common zero, no rational angle. Lemmas 3 and 4 confirmed by
+   brute force for all odd primes p < 700. Floating point, evidence only: truncated Newton residuals fall to
+   10⁻¹⁵–10⁻¹⁷ for n = 7, 8, 10 at small ε, but the iteration fails for n = 32, L = 17 at ε = 0.002 and for n = 7
+   at the largest zero with ε = 0.01, so the admissible ε appears to shrink quickly with n and L.
+6. **Not checked:** explicit constants, the original Baker–Wüstholz paper, the proofs in the cited preprints,
+   rigorous numerics for an actual body. OpenAlex was unavailable; zbMATH and Crossref got one or two queries each.
+   No answer to Questions 19/20 in any further dimension was found.
