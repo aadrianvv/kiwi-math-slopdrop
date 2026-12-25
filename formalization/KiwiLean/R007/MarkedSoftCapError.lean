@@ -19,7 +19,7 @@ theorem marked_soft_to_capped_pin {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} 
     ∀ n:ℕ,1≤(n:ℝ)+S+n→∀{κ:Type} (u:κ→Gaussian.Driving),
     (∀i,sheetSupported (Ioc 0 ((n:ℝ)+S+n)) (u i))→∀(G:Set (κ→ℝ)),MeasurableSet G →
     let T:ℝ:=n+S+n;let t:=capTime n S;let k:=capThreshold n D η
-    let M:=sheetRead J u ⁻¹' G
+    let M:=(fun (w:Ω) i=>J (u i) w) ⁻¹' G
     let Q:=P.real (M∩{w|∀q:ℚ,J (interior T (grid T q)) w≤softProfile T D η (grid T q)})
     let H:=P.real ((M∩{w|∀i,J (load (t i)) w≤k i})∩whiteBox J T 0 e)/independentPinMass 0 e
     0≤Q-H ∧ Q-H≤((exp (c*D*exp (-η)^n/(1-exp (-η)))-1)+d*e)*cappedMass P J n S D η:=by
@@ -42,9 +42,10 @@ theorem marked_soft_to_capped_pin {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} 
     filter_upwards [hgrid] with w eq;exact propext eq.symm
   have caps:=C D0 S0 n hT
   have Pn:=D hT e0 e1 t k (cap_time_mem (Nat.cast_nonneg n) S0) (cap_threshold_nonneg D0) u hu mg
-  have hB:=white_box_mass law (zero_le_one.trans hT) 0 e
-  change 0≤P.real (M∩A)-P.real ((M∩{w|∀i,J (load (t i)) w≤k i})∩whiteBox J T 0 e)/P.real (whiteBox J T 0 e) ∧ _ at Pn
-  simp only [hB] at Pn
+  have hB:P.real (whiteBox J T 0 e)=independentPinMass 0 e:=white_box_mass law (show 0≤T from zero_le_one.trans hT) 0 e
+  let K:=P.real ((M∩{w|∀i,J (load (t i)) w≤k i})∩whiteBox J T 0 e)
+  change 0≤P.real (M∩A)-K/P.real (whiteBox J T 0 e) ∧ P.real (M∩A)-K/P.real (whiteBox J T 0 e)≤d*e*P.real A at Pn
+  rw [hB] at Pn
   change 0≤P.real (M∩A)-H ∧ P.real (M∩A)-H≤d*e*P.real A at Pn
   have Cn:P.real A=cappedMass P J n S D' η:=rfl
   have gap:=marked_set_gap (μ:=P) (M:=M) az ma mm
