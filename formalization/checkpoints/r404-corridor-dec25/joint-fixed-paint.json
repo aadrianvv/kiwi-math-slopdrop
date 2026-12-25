@@ -1,0 +1,153 @@
+{
+  "parent": "e49fb49e18472902e0958d054602d3b81d4714e9",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "RingWiredExterior": {
+      "dependencies": {
+        "KiwiLean.R404.TriangularContourBoxes": "dd8ee9cb0108197c31641fc6892a1e8195d48b675d7b367f634b263d23c0dbd4"
+      },
+      "exit": 0,
+      "extras": {},
+      "lean": "4.35.0",
+      "log": "d4a8e1d5a6c6513af1a87a7145ebe5fe6db793e3b4de50ba4da3a9bd411f7d35",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "e3ecbe3aff256dfc5b530105be9c53f174c475512370fb19c630091fd2df2d0b",
+      "provider_commit": "79a866e411be0aae1ede85953cff128c5f4b2516",
+      "source": "909dafcc1cc9d9dbae41515a9ee4f28629aca6e9da89cb997bcb777aae12adfa",
+      "print_axioms": "'KiwiLean.R404.Triangular.RimRead.wired_switch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RimRead.box_contact_rim' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "RingWiredNetwork": {
+      "dependencies": {
+        "KiwiLean.R404.RingWiredExterior": "e3ecbe3aff256dfc5b530105be9c53f174c475512370fb19c630091fd2df2d0b"
+      },
+      "exit": 0,
+      "extras": {},
+      "lean": "4.35.0",
+      "log": "4afe90eb576fe607f02d914190f05d3e9d2ebd37c2f6d10edc4c6f4d9b927a84",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "9fd15f5a525bcf49621ee6e5f212f310a355cd225a62820e7c4f3fed7a217bea",
+      "provider_commit": "79a866e411be0aae1ede85953cff128c5f4b2516",
+      "source": "9437c135b0ed09d44daf236244b2c8a795c8c19c32471d481e96e61e92fff86d",
+      "print_axioms": "'KiwiLean.R404.Triangular.RimRead.wired_with_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RimRead.network_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RimRead.network_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "RingWiredOracle": {
+      "dependencies": {
+        "KiwiLean.R404.RingWiredNetwork": "9fd15f5a525bcf49621ee6e5f212f310a355cd225a62820e7c4f3fed7a217bea"
+      },
+      "exit": 0,
+      "extras": {},
+      "lean": "4.35.0",
+      "log": "368a9e8453ab725467d3892e24732f1437daf2c953c08129cba49e8c119e1b07",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "29d86ba7285f1b05bc618ae73f9c5066964db25b12b8b30fdd6f74cdb7596116",
+      "provider_commit": "79a866e411be0aae1ede85953cff128c5f4b2516",
+      "source": "5ceeb441cf7264ef86849d85b5267f2c50761a2c98e4c67894c87f5812b7f905",
+      "print_axioms": "'KiwiLean.R404.Triangular.RimRead.panel_read_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.Triangular.RimRead.panel_bit_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorQuarterCharge": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "e182e42f402d7cbb73923b611cb34e3a43f08179ebc40a157e98b2c41d2017c3",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "53c330600f6806d4d93e07c7381d75095eed9079399248175974b42728038a59",
+      "peak_rss_kb": 3446160,
+      "source": "2ad89d978a821423d97322639ee9e9521bbda102a47c0c07845f5c11dde3c061",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.quarter_charge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorClippedPaint": {
+      "dependencies": {
+        "KiwiLean.R404.TriangularReservoirAtoms": "48d4e8125376530d48d5be81e20824178be50450dc63a53c84e102e053df0bdd",
+        "KiwiLean.R404.TriangularReservoirScale": "19f60640135b178b2834b439cd1cc6cd591073d1330ca04d85547763196be292"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "8eb7b1818ae322439019c34505635b3ece0b6bd6f424dde45984ee2fd4b97a1f",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "11288baeff2aadb35857a63fdd4b2f8c5032572e57626f137ac7f8bbd8635bbf",
+      "peak_rss_kb": 4387012,
+      "source": "ca3a4fd7e5757823d3ad8e27ada100362fb96d5456926a1775e03a15a188b6e8",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.clipped_paint_connected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.punctured_paint_connected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorPaintedDomain": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorClippedPaint": "11288baeff2aadb35857a63fdd4b2f8c5032572e57626f137ac7f8bbd8635bbf"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "fa19421558b1452a976fdb4a3df2f2c8a2755c9240a0deed65c98e98fca77b9d",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "4af46ceda8794ef74fdfa89bd26b488f1d18fd982a073c8bf7e7829a40960dca",
+      "peak_rss_kb": 3890764,
+      "source": "f67d791f8543338bc5b404ff73ad954008baaddaa7761e57519de76f4f397ad9",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.fixedCoat_color_in_domain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.annular_pieces_connected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorWholePaint": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorPaintedDomain": "4af46ceda8794ef74fdfa89bd26b488f1d18fd982a073c8bf7e7829a40960dca"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "425f8627d0fca89f6b760648db8e7523be7b4ea60c51f21ec7824b8358476fb7",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "626bd27557fed13f6b84154cef7350c93f457397d6e0761f5743caccabc203c9",
+      "peak_rss_kb": 3885648,
+      "source": "cf36f44c3ff46d19d69bca2ede3589f5d67612f4661c5ebe4485d548eafd5834",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.annular_piece_whole_or_empty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.separate_paint_shoulders' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "Dec25CorridorDisintegrate": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCenterColors": "ae859506ee2e113c6931d42904970a26a7e486adadb78ebcab4cedbce45776d5",
+        "KiwiLean.R404.TriangularCylinderHarris": "9053c7904cef8fa4ec84b65941a6dbcb0d881acb2684c695a15bf8e2ad916824"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "32738303a65536edd3a0d8805d5c51de29f82e46da226d4ef4a042b161d04473",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "eb476c4c67e3d5e099e499e755288308a19c1b7113e08bc99cd2164b02cdb8ea",
+      "peak_rss_kb": 3901628,
+      "source": "9caa5e9a10b6dab683a4a347a03f278496f6decb7c02f1fd82bc9e90014ccdbe",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.center_mixture' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.uniform_center_mixture' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorPaintLaw": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorDisintegrate": "eb476c4c67e3d5e099e499e755288308a19c1b7113e08bc99cd2164b02cdb8ea",
+        "KiwiLean.R404.Dec25CorridorPaintedDomain": "4af46ceda8794ef74fdfa89bd26b488f1d18fd982a073c8bf7e7829a40960dca"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "21a1bae7e929ea1965effa0d83e5e75d615dc1c7a121c600087edc109fa1bfe2",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "03cd3a710470dba17bc87990ddd4f1955fda65ed279935163dec3a5216805b7d",
+      "peak_rss_kb": 3886032,
+      "source": "ac5df4e1cacdaa800265cd0208903898d65c5b5690c40ea849a77d72d475441c",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.actual_center_paint_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorWiredPaint": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorPaintedDomain": "4af46ceda8794ef74fdfa89bd26b488f1d18fd982a073c8bf7e7829a40960dca",
+        "KiwiLean.R404.RingWiredOracle": "29d86ba7285f1b05bc618ae73f9c5066964db25b12b8b30fdd6f74cdb7596116"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "aee6fac12a1dc5e4082b5c8511d17f63aed488917f28cd05bdeec1f75d4578a7",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "0bf393f4a58dbbb7ed062e62201c161a9727a7bf6f61a878d76fd5fcd05a2f4c",
+      "peak_rss_kb": 3906320,
+      "source": "383c80faaff0e6b9706705e0703ad4e2486d56a6fd80cd688ac5cf6547f3bc53",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.annular_paint_oracle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorMiddlePadding": {
+      "dependencies": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "64e740d0ff8f46dd816a49690356edd951654280862ba87b8692f444deab5f09",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "82813c0572bf5838fcc768e93c1ef3085364e5c35ede83120c1972ac89aa7e29",
+      "peak_rss_kb": 2422520,
+      "source": "11c6e4b4580cd74176efbbf4f5d680e889d6054a13f76dca8e9829cc92a6c716",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.regular_padding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Corridor.fixed_chart_collar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
