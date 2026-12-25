@@ -1,19 +1,20 @@
 ---
 id: Wave 32.3
-rank: 11
+rank: 1555
 path: results/graphs-and-algorithms/wave-32-3-drera-spiga-johnson-triples/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Drera–Spiga arXiv:2604.13887 (Mediterr. J. Math. 2026): Thm 1.3 bounds 36/59 and 8/13, conjecture 8/13
-replay: ADDED-PASS
-computation_role: SANITY-ONLY
+replay: formalization/replays/check-wave32-3-cold.sh — strict 20-module cold replay, 24 allowed-axiom reports
+computation_role: THEOREM-CRITICAL
 status_change: ⬜→⚙️
 math_repairs: 0
 open_gaps: 0
 confidence: high
-depends_on: none (external: Drera–Spiga Theorem 1.3 upper bound)
+depends_on: none (all ranked proof obligations and finite certificates are local Lean theorems)
 summary: The weighted double count gives dim J(n,3) ≥ ⌈8(n−1)/13⌉, proving the Drera–Spiga 8/13 conjecture and dim J(13q,3)=8q; the k=4 companion (58/117) also checks out; edits are notation, credit and a sanity check.
 ---
 
@@ -121,3 +122,9 @@ No gaps. Status ⬜→⚙️. Requested shared-file updates:
 - `catalog.tsv` row Wave 32.3: `status` `⚙️`, `has_checks` `⚙️`; append to
   `credit_and_scope_notes`: " The file also proves a companion k=4 theorem, dim J(n,4) = (58/117)n + O(1) (new lower and upper bounds; Drera–Spiga Thm 1.2 gives 6/13 and 1/2)."
 - README / RANKING rows showing the status icon for Wave 32.3: ⬜ → ⚙️.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Replaced the OOM-prone monolithic block computation with a shared exposed module and four independent certificate trees. The trees cover 2,600 + 352 + 9,139 + 781 = 12,872 codes; every leaf sort, merge, strict-order check, and reverse-lexicographic word-enumeration equality is kernel-checked. Separate Lean processes eliminated the memory accumulation without dropping any case.
+
+Added `wave32_3_ranked_closure`, packaging the actual graph metric-dimension bounds for every `n≥6`, exact value `8q` at every positive `13q`, and the `8/13` ratio limit. The strict 20-module cold replay exited zero with 24 reports using only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE32-3-SCOPE.md`.
