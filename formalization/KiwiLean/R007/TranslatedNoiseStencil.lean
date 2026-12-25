@@ -24,10 +24,13 @@ theorem translated_stencil {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω}
       J (observedAt o (c+(t-h))) w=J (whiteShift c (cellLoad t h)) w:=by
   rw [translate_noise_cell]
   cases e:o with
-  | none => simpa only [observedAt,add_assoc,add_sub_assoc] using (noise_cell_readout J (c+t) h).symm
+  | none =>
+    filter_upwards [(noise_cell_readout J (c+t) h).symm] with w H
+    simpa only [observedAt,add_assoc,add_sub_assoc] using H
   | some T =>
     obtain ⟨hl,hr⟩:=inside T e
-    simpa only [observedAt,add_assoc,add_sub_assoc] using (finite_noise_cell_readout J hh hl hr).symm
+    filter_upwards [(finite_noise_cell_readout J hh hl hr).symm] with w H
+    simpa only [observedAt,add_assoc,add_sub_assoc] using H
 #print axioms translate_noise_cell
 #print axioms translated_stencil
 end KiwiLean.R007.Gaussian

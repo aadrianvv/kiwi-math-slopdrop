@@ -21,7 +21,7 @@ theorem stationary_raw_end_mark {Ω κ:Type} [MeasurableSpace Ω] [Countable κ]
        (fun t:V=>J (load (c+(t.val:ℝ))) w)∈E:=by
   let I:∀_:ℝ,Driving →ₗᵢ[ℝ] Lp ℝ 2 P:=fun _=>J
   let o:=fun _:ℝ=>(none:Option ℝ)
-  have inside:∀i T,o i=some T→0≤i+0 ∧ i+R≤T:=by intro i T e;cases e
+  have inside : ∀ i T : ℝ, o i = some T → 0 ≤ i + 0 ∧ i + R ≤ T:=by intro i T e;cases e
   choose d m H using fun j=>universal_cap_readout (Ω:=fun _:ℝ=>Ω) (P:=fun _:ℝ=>P)
     I id o inside (hu j)
   let B:=fun x:(Icc 0 R→ℝ)=>fun j:κ=>d j x
@@ -30,11 +30,11 @@ theorem stationary_raw_end_mark {Ω κ:Type} [MeasurableSpace Ω] [Countable κ]
   refine ⟨V,E,vc,me,?_⟩
   intro c
   filter_upwards [ae_all_iff.mpr (fun j=>H j c)] with w he
-  let rec:=fun t:Icc 0 R=>J (load (c+t.val)) w
-  have vals:B rec=rawCapRead J c u w:=funext fun j=>he j
-  change rawCapRead J c u w∈A ↔ V.domRestrict rec∈E
+  let obs:=fun t:Icc 0 R=>J (load (c+t.val)) w
+  have vals:B obs=rawCapRead J c u w:=funext fun j=>he j
+  change rawCapRead J c u w∈A ↔ V.domRestrict obs∈E
   rw [←vals]
-  change rec∈B ⁻¹' A ↔ _
+  change obs∈B ⁻¹' A ↔ _
   rw [eq]
   rfl
 #print axioms stationary_raw_end_mark
