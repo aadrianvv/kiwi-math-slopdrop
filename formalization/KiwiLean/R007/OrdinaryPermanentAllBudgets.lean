@@ -38,7 +38,7 @@ theorem permanent_all_packet_budgets {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
   refine ⟨C+K,add_nonneg c0 k0,?_⟩
   intro m hm M mp lim ι _ T t k T1 finish times levels U V A Q X w g v f e b
   by_cases one:packetStart b=1
-  · have stable:stablePacket b:=by unfold stablePacket;rw [one];simpa only [one_pow] using hm
+  · have stable:stablePacket b:=by unfold stablePacket;rw [one];rw [one_pow];exact hm
     have n₁:packetCount b=1:=(stable_packet_is_full b stable).trans one
     have h₁:hybridHeat M b=fun _=>1:=by funext i;simp only [hybridHeat,ite_eq_left stable,one,Nat.cast_one,div_one]
     have g₁:hybridGain b=fun _=>0:=by funext i;simp only [hybridGain,ite_eq_left stable]
@@ -49,19 +49,22 @@ theorem permanent_all_packet_budgets {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
     let x:=fun z:X=>freshExpVector (packetCount b) (wingSide e (z.2 b))
     let B:=fun z:X=>freshCellBudget (x z ⟨0,(packet_limits hm b).2.1⟩,g e z b ⟨0,(packet_limits hm b).2.1⟩)
     refine ⟨B,?_,?_⟩
-    · simpa only [f,v,roundedSeedValues,seedValues,singletonFree,one,decide_true,ite_true] using price.1
+    · have free : singletonFree b = true := by simp [singletonFree,one]
+      filter_upwards [price.1] with z hz d
+      dsimp only [f,v]
+      rw [free]
+      exact hz d
     · intro y yp
       exact (price.2 y yp).trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left c0) measureReal_nonneg) (sqrt_nonneg _))
   · have nf:singletonFree b=false:=by simp only [singletonFree,decide_eq_false_iff_not,one,not_false_eq_true]
-    have λB:=S hm mp lim b nf e t k T1 finish times levels
-    let n:=packetCount b
+    have otherPrice:=S hm mp lim b nf e t k T1 finish times levels
     let h:=hybridHeat M b
     let B:=fun z:X=>(markedSeedCertificate (packet_limits hm b).2.1 h (hybrid_heat_pos mp b)
       (fun _ hi=>hybrid_heat_cap hm mp lim b hi) (g e z b) (wingSide e (z.2 b))).2+3
-    refine ⟨B,λB.1,?_⟩
+    refine ⟨B,otherPrice.1,?_⟩
     intro y yp
-    exact (λB.2 y yp).trans (mul_le_mul_of_nonneg_right
+    exact (otherPrice.2 y yp).trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right k0) measureReal_nonneg) (sqrt_nonneg _))
 
 #print axioms permanent_all_packet_budgets

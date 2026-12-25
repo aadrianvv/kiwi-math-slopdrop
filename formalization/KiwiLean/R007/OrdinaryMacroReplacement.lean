@@ -32,7 +32,13 @@ theorem permanent_macro_replacement {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
   have down:2*((Nat.log 2 m:ℝ)+1)*macroCeiling m≤δ*sqrt ((m:ℝ)+1):=by
     exact ((div_lt_iff₀ root).mp close).le.trans
        (mul_le_mul_of_nonneg_left (sqrt_le_sqrt (le_add_of_nonneg_right zero_le_one)) dp.le)
-  exact (measureReal_mono (fun _ ⟨k,bad⟩=>⟨k,down.trans_lt bad⟩) (measure_ne_top Q _)).trans
+  have sub : {z | ∃ k : ℕ, δ*sqrt ((m:ℝ)+1) <
+      abs (lowGap M (permanentGibbsPair J hm mp lim z) k-permanentThermalRead J M k z)} ⊆
+      {z | ∃ k : ℕ, 2*((Nat.log 2 m:ℝ)+1)*macroCeiling m <
+      abs (lowGap M (permanentGibbsPair J hm mp lim z) k-permanentThermalRead J M k z)} := by
+    rintro z ⟨k,bad⟩
+    exact ⟨k,down.trans_lt bad⟩
+  exact (measureReal_mono sub (measure_ne_top Q _)).trans
     (bound.trans (mul_le_mul_of_nonneg_left small.le measureReal_nonneg))
 
 #print axioms permanent_macro_replacement

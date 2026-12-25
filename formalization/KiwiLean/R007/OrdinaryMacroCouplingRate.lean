@@ -20,12 +20,13 @@ theorem dyadic_count_over_power {a:ℝ}(ap:0<a):
   have H:Tendsto (fun n:ℕ=>log (n:ℝ)/(n:ℝ)^a) atTop (𝓝 0):=
     (isLittleO_log_rpow_atTop ap).tendsto_div_nhds_zero.comp large
   have I:Tendsto (fun n:ℕ=>1/(n:ℝ)^a) atTop (𝓝 0):=by
-    simpa only [one_div] using tendsto_inv_atTop_zero.comp ((tendsto_rpow_atTop ap).comp large)
+    simp only [one_div]
+    exact tendsto_inv_atTop_zero.comp ((tendsto_rpow_atTop ap).comp large)
   apply squeeze_zero (fun n=>by positivity) (g:=fun n:ℕ=>(log (n:ℝ)/(n:ℝ)^a)/(log 2)+1/(n:ℝ)^a)
   · intro n
     have H₁:((Nat.log 2 n:ℝ)+1)≤log (n:ℝ)/log 2+1:=by
       simpa only [Real.logb, Nat.cast_ofNat] using add_le_add_left (Real.natLog_le_logb n 2) 1
-    have E:=div_le_div_of_nonneg_right H₁ (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+    have E:=div_le_div_of_nonneg_right H₁ (Real.rpow_nonneg (Nat.cast_nonneg n) a)
     linarith only [E,show (log (n:ℝ)/log 2+1)/(n:ℝ)^a=
         (log (n:ℝ)/(n:ℝ)^a)/(log 2)+1/(n:ℝ)^a by ring]
   · simpa only [zero_div,zero_add] using (H.div_const (log 2)).add I

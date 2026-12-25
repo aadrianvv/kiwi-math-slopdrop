@@ -14,12 +14,19 @@ The first two flags record equality with the old tip and ancestry of `e720ab048`
 
 ## New intermediate theorems
 
-Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` from the repository root. Each argument can also be run separately. S0047 uses two pinned external Saxl modules. Set `SAXL_SRC` to an existing reconstructed source directory to replay offline.
+Run `bash formalization/replays/check-dec25-progress.sh R404 R007 R033 S0047` from the repository root. Each argument can also be run separately. S0047 uses pinned external Saxl modules checked against the partial closure manifest. Set `SAXL_SRC` to an existing reconstructed source directory to replay offline.
 
 * **#7**. [Local attachment](../../KiwiLean/R404/RingRoughAttachment.lean) controls both colours simultaneously over incoming paths and boundary marks.
 * **#12**. [Paired exit transfer](../../KiwiLean/R007/OrdinaryExitPairTransfer.lean) handles two observations on moving meshes.
 * **#23**. [Suffix prices](../../KiwiLean/R033/SuffixPriceUnique.lean) suffice for uniqueness of two invariant sequence laws along cofinally many cuts. [Common boxes](../../KiwiLean/R033/CommonPrefixBox.lean) give the required minorant.
 * **#33**. [Direct](../../KiwiLean/S0047/EnlargedTwelveResidualDirect.lean) and [twisted](../../KiwiLean/S0047/EnlargedTwelveResidualTwisted.lean) allocations handle the twelve residual profiles for the bounded case.
+
+## Second proof checkpoint
+
+* **#7**. [Interior determination](../../KiwiLean/R404/RingRoughInteriorPrice.lean) works simultaneously for the deep repaintings. [Conditional price](../../KiwiLean/R404/RingRoughConditionalPrice.lean) separates the outer-shell error from deep probes.
+* **#12**. [Integer minimum](../../KiwiLean/R007/OrdinaryExitMinimum.lean) and [permanent sign replacement](../../KiwiLean/R007/OrdinaryPermanentExitMinimum.lean) compare late decisions under the permanent sampler. Several retained draft dependencies needed corrections. The endpoint distribution and the final partition constants are still open.
+* **#23**. [ReverseContinuumBox](../../KiwiLean/R033/ReverseContinuumBox.lean) proves a uniform overlap bound on the entire reversed half-line by Gaussian positive association. [ReverseCuts](../../KiwiLean/R033/ReverseCuts.lean) deduces uniqueness from invariance and cofinal physical cuts with likely good suffixes. Establishing these hypotheses for the candidate limits remains necessary.
+* **#33**. [Integral packing](../../KiwiLean/S0047/EnlargedTwelveResidualPacking.lean) supplies the matrix or layout in the residual range. [Optimality](../../KiwiLean/S0047/EnlargedTwelveResidualOptimal.lean) still requires the reduction and transfer interfaces.
 
 These are intermediate results. All four ranked statements remain open in Lean.
 

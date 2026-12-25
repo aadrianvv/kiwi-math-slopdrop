@@ -55,7 +55,7 @@ theorem genuine_all_cut_finite_readout_strip {Ω I E:Type}[MeasurableSpace Ω][M
       @packetStep m (hybridReserveCoeff m M) (fun j=>J (logCell j) z.2) (K i)/sqrt ((m:ℝ)+1)))≤δ}=ᵐ[μ.prod P]
     {z:E×Ω|abs (s.inf' non (fun i=>f i z.1+J (macroCutLoad m M (K i)) z.2))≤δ}:=by
     filter_upwards [(Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae ev] with z hz
-    apply propext;change _≤δ↔_≤δ
+    apply propext
     simp_rw [hz]
   rw [measureReal_congr E]
   exact genuine_uniform_all_macro_strip J law μ hm mp lim a0 a1 big late s non K inRange f meas dp
@@ -87,7 +87,7 @@ theorem genuine_negative_finite_readout_strip {Ω I E:Type}[MeasurableSpace Ω][
       @packetStep m (hybridReserveCoeff m M) (fun j=>J (logCell j) z.2) (K i)/sqrt ((m:ℝ)+1)))≤δ}=ᵐ[μ.prod P]
     {z:E×Ω|abs (s.inf' non (fun i=>f i z.1+J (-G i) z.2))≤δ}:=by
     filter_upwards [(Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=P)).ae body] with z h
-    apply propext;change abs (s.inf' non _)≤δ ↔ abs (s.inf' non _)≤δ
+    apply propext
     have H(i:I):f i z.1+J (-G i) z.2=f i z.1-
       @packetStep m (hybridReserveCoeff m M) (fun j=>J (logCell j) z.2) (K i)/sqrt ((m:ℝ)+1):=by
       rw [h.1 i,show J (G i) z.2=_ from h.2 (K i),sub_eq_add_neg]

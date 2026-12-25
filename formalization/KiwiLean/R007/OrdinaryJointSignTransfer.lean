@@ -13,7 +13,7 @@ open Set Finset MeasureTheory Real
 
 theorem normalized_joint_gap (x u v b r s:ℝ)(rp:0<r)(sp:0<s):
     |(x/(r*s)-b)-((u+v)/s-b)|=|x-r*(u+v)|/(r*s):=by
-  have H:x/(r*s)-(u+v)/s=(x-r*(u+v))/(r*s):=by field_simp [rp.ne',sp.ne'];ring
+  have H:x/(r*s)-(u+v)/s=(x-r*(u+v))/(r*s):=by field_simp [rp.ne',sp.ne']
   rw [sub_sub_sub_cancel_right,H,abs_div,abs_of_pos (mul_pos rp sp)]
 
 theorem normalized_reflected_gap (x u v b r s:ℝ)(rp:0<r)(sp:0<s):
@@ -27,7 +27,7 @@ theorem finite_sign_disagreement {I:Type*}(s:Finset I)(e:s.Nonempty)
     (h:¬((∀i∈s,0≤X i)↔(∀i∈s,0≤Y i))):|s.inf' e Y|≤δ:=by
   by_cases hx:∀i∈s,0≤X i
   · have hy:¬∀i∈s,0≤Y i:=fun h'=>h ⟨fun _=>h',fun _=>hx⟩
-    push_neg at hy
+    push Not at hy
     obtain ⟨j,hj,bad⟩:=hy
     apply abs_le.mpr
     constructor
@@ -36,7 +36,7 @@ theorem finite_sign_disagreement {I:Type*}(s:Finset I)(e:s.Nonempty)
       linarith only [(abs_le.mp (near i hi)).2,hx i hi]
     · exact (Finset.inf'_le _ hj).trans (bad.le.trans d0)
   · have hy:∀i∈s,0≤Y i:=by by_contra no;exact h ⟨fun a=>False.elim (hx a),fun b=>False.elim (no b)⟩
-    push_neg at hx
+    push Not at hx
     obtain ⟨j,hj,bad⟩:=hx
     rw [abs_of_nonneg ((Finset.le_inf'_iff e Y).2 hy)]
     exact (Finset.inf'_le _ hj).trans (by linarith only [(abs_le.mp (near j hj)).1,bad])
@@ -44,11 +44,11 @@ theorem finite_sign_disagreement {I:Type*}(s:Finset I)(e:s.Nonempty)
 theorem price_simultaneous_sign_replacement {Ω I:Type*}[MeasurableSpace Ω]
     (μ:Measure Ω)[IsFiniteMeasure μ](s:Finset I)(e:s.Nonempty)
     (X Y:I→Ω→ℝ)(B:Set Ω){δ u v:ℝ}(dp:0≤δ)
-    (cost:μ.real {z|∃i∈s,δ<|X i z-Y i z|}≤u)
+    (cost:μ.real {z|∃i∈s,δ < |X i z-Y i z|}≤u)
     (strip:μ.real {z|abs (s.inf' e (fun i=>Y i z))≤δ}≤v):
     abs (μ.real (B∩{z|∀i∈s,0≤X i z})-
       μ.real (B∩{z|∀i∈s,0≤Y i z}))≤u+v:=by
-  let C:Set Ω:={z|∃i∈s,δ<|X i z-Y i z|}
+  let C:Set Ω:={z|∃i∈s,δ < |X i z-Y i z|}
   let D:Set Ω:={z|abs (s.inf' e (fun i=>Y i z))≤δ}
   let H:Set Ω:=B∩{z|∀i∈s,0≤X i z}
   let K:Set Ω:=B∩{z|∀i∈s,0≤Y i z}

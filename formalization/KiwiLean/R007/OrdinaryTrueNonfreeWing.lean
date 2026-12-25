@@ -41,16 +41,16 @@ theorem permanent_nonfree_true_wing {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}
   intro m hm M mp lim b nf e ι _ T t k T1 finish times levels U A Q X L n h a np hp hc w g θ x err H
   have lp:0<L:=(packet_limits hm b).1
   have nl:n≤L:=(packet_limits hm b).2.2.1
-  have partial:log ((L:ℝ)+n)≤T:=le_trans (log_le_log (by positivity)
+  have packetEnd:log ((L:ℝ)+n)≤T:=le_trans (log_le_log (by positivity)
     (by exact_mod_cast (packet_limits hm b).2.2.2)) finish
   have cert:=S lp np nl h hp hc (hybridGain b) (fun i=>(hybrid_gain_bounds hm b i).1)
-    (fun i=>(hybrid_gain_bounds hm b i).2) t k T1 partial times levels b e
+    (fun i=>(hybrid_gain_bounds hm b i).2) t k T1 packetEnd times levels b e
   have physical:=realised_original_heat_budget law hm mp lim b e t k T1 finish times levels
   refine ⟨?_,cert.2⟩
   filter_upwards [physical,cert.1] with z h₁ h₂ d
   let v:=markedSeedCertificate np h hp hc (g z) (θ z)
   have ex:(fun i:Fin n=>rounded (h i.val) (x z i))=v.1:=by
-    simp only [x,nf,seedValues,Bool.false_eq_true,if_false,v,markedSeedCertificate]
+    simp only [x,nf,seedValues,Bool.false_eq_true,ite_false,v,markedSeedCertificate]
   let nominal:=∑i∈range n,rowWeight d L i*observedError h hp v.1 (g z) i
   have transfer:=h₁ d
   change abs (err d z)≤

@@ -24,7 +24,7 @@ theorem macro_relative_rate (p:ℕ)(pp:0<p)(C S:ℝ)(s0:0≤S):
   have P2:0<((2:ℝ)*(m:ℝ))^a:=rpow_pos_of_pos (mul_pos (by norm_num) P) _
   have cm:0<macroCeiling m:=by dsimp only [macroCeiling];exact rpow_pos_of_pos P _
   have sr:=relaxed_packet_sqrt S ((2*(m:ℝ))^a) 1 (macroCeiling m) s0 P2.le zero_lt_one cm p 1
-  simp only [pow_one,one_pow,mul_one,div_one] at sr
+  simp only [pow_one,mul_one,div_one] at sr
   have E:(2*(m:ℝ))^a / macroCeiling m=(2:ℝ)^a/(m:ℝ)^q:=by
     unfold macroCeiling
     rw [mul_rpow (by norm_num : (0:ℝ)≤2) P.le,

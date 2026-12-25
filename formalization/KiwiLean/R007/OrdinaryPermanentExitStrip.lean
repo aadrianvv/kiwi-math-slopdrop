@@ -51,6 +51,7 @@ theorem permanent_right_minimum_strip {Ω I:Type}[MeasurableSpace Ω][Countable 
     have H(i:I):-permanentNormalCut J M (K i) z-b i=own i z.1.1.1-free i z.1.1.2:=by
       unfold permanentNormalCut;dsimp only [own,free,N];ring
     simp_rw [H]
+    rfl
   rw [E,lawL.measureReal_preimage me.nullMeasurableSet]
   have H:=genuine_negative_finite_readout_strip J law μ hm mp lim a0 a1 big late s non K inRange own o dp
   simpa only [μ,measureReal_restrict_apply_univ] using H

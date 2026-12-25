@@ -8,16 +8,16 @@ split=()
 for result in "$@"; do
   case "$result" in
     R404)
-      modules+=(KiwiLean.R404.{RingRoughChildPrice,RingRoughRowStep,RingRoughRowBudget,RingRoughTripleGrid,RingRoughTriplePatch,RingRoughTripleUniform,RingRoughMissTriple,RingRoughAttachment})
+      modules+=(KiwiLean.R404.{RingRoughChildPrice,RingRoughRowStep,RingRoughRowBudget,RingRoughTripleGrid,RingRoughTriplePatch,RingRoughTripleUniform,RingRoughMissTriple,RingRoughAttachment,RingRoughForkChain,RingRoughForkGrid,RingRoughForkPrice,RingRoughForkTransit,RingRoughForkCrop,RingRoughTubeAnchor,RingRoughDeleteFork,RingRoughInteriorRead,RingRoughInteriorPrice,RingRoughCompactSwitch,RingRoughCompactPrice,RingRoughConditionalPrice})
       ;;
     R007)
-      modules+=(KiwiLean.R007.{ExitStencilCensus,ActualExitStencilEnergy,ExitStencilWhiteLimit,OrdinaryExitObservation,OrdinaryExitWhiteLimit,OrdinaryExitMeshTransfer,OrdinaryExitPairTransfer})
+      modules+=(KiwiLean.R007.{ExitStencilCensus,ActualExitStencilEnergy,ExitStencilWhiteLimit,OrdinaryExitObservation,OrdinaryExitWhiteLimit,OrdinaryExitMeshTransfer,OrdinaryExitPairTransfer,OrdinaryLocalWhiteMoment,OrdinaryWhitePrefix,OrdinaryExitDeletion,OrdinaryFullExitApproximation,OrdinaryExitCurve,OrdinaryExitModulus,OrdinaryExitPairModulus,OrdinaryMacroUniformReserve,OrdinaryPinnedMeshPrice,OrdinaryJointSignTransfer,OrdinaryExitGrid,OrdinaryExitMinimum,OrdinaryMacroUniformCoupling,OrdinaryPermanentAllBudgets,OrdinaryTrueNonfreeWing,OrdinaryMacroMinStrip,OrdinaryMacroCouplingRate,OrdinaryMacroFiniteReadout,OrdinaryMacroRelativeRate,OrdinaryMacroReplacement,OrdinaryPermanentExitStrip,OrdinaryPermanentExitMinimum})
       ;;
     R033)
-      modules+=(KiwiLean.R033.{SequenceRefresh,GoodSuffixMinorant,SuffixUniqueness,SuffixPriceUnique,CommonPrefixBox})
+      modules+=(KiwiLean.R033.{SequenceRefresh,GoodSuffixMinorant,SuffixUniqueness,SuffixPriceUnique,CommonPrefixBox,ReversePrefixPrice,ReverseEnvelope,ReverseContinuumBox,ReverseCuts})
       ;;
     S0047)
-      split+=(KiwiLean.S0047.{EnlargedTwelveResidualGeometry,EnlargedTwelveResidualProfiles,EnlargedTwelveResidualTiles,EnlargedTwelveResidualRows,EnlargedTwelveResidualCuts,EnlargedTwelveResidualTwisted,EnlargedTwelveResidualDirect})
+      split+=(KiwiLean.S0047.{EnlargedTwelveResidualGeometry,EnlargedTwelveResidualProfiles,EnlargedTwelveResidualTiles,EnlargedTwelveResidualRows,EnlargedTwelveResidualCuts,EnlargedTwelveResidualTwisted,EnlargedTwelveResidualDirect,EnlargedTwelveResidualTransfer,EnlargedTwelveResidualPacking,EnlargedTwelveResidualInterfaces,EnlargedTwelveResidualOptimal,EnlargedTwelveClosedCorner})
       ;;
     *) echo "Unknown result $result" >&2; exit 2 ;;
   esac

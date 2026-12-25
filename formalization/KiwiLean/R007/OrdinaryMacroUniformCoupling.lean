@@ -45,7 +45,9 @@ theorem entire_macro_uniform_coupling {Ω:Type*}[MeasurableSpace Ω](ν:Measure 
     by_contra miss
     have low(e:Bool)(b:PacketIndex m):B e b z≤y:=by
       apply le_of_not_gt; intro yy;have h:z∈E e:=mem_iUnion.mpr ⟨b,yy.le⟩
-      cases e <;> simp_all only [mem_union,not_or]
+      cases e with
+      | false => exact miss (Or.inl h)
+      | true => exact miss (Or.inr h)
     have one(e:Bool):abs (∑b:PacketIndex m,f e b k z)≤J*y:=by
       calc _ ≤∑b:PacketIndex m,|f e b k z|:=abs_sum_le_sum_abs _ _
            _ ≤∑_b:PacketIndex m,y:=by

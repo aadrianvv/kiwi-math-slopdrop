@@ -11,15 +11,15 @@ open scoped ENNReal NNReal MeasureTheory ProbabilityTheory
 
 theorem physical_exit_mesh_price {Ω:Type}[MeasurableSpace Ω]{P:Measure Ω}[IsProbabilityMeasure P]
     {J:Driving→ₗᵢ[ℝ]Lp ℝ 2 P}(law:∀u,HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
-    (R:ℕ):∃C:ℝ,0≤C ∧ ∀{d m:ℕ}(mp:0<m)(L N:ℕ)(Lp:0<L)(w:ℕ→ℝ)
-      {B:ℝ}(B0:0≤B)(wb:∀i∈range d,|w i|≤B)(u:Fin d→Driving)
-      (std:MeasurePreserving (fun z i=>J (u i) z) P (normalCells (fun _=>1) d))
-      {T:ℝ}{ι:Type}[Countable ι](t h:ι→ℝ)(T1:1≤T)(ti:∀i,t i∈Icc 0 T)(h0:∀i,0≤h i)
-      (supp:∀i,sheetSupported (capSupport T R) (u i)){mesh δ:ℝ}(mz:0<mesh)(dz:0<δ),
+    (R:ℕ):∃C:ℝ,0≤C ∧ ∀{d m:ℕ}(_mp:0<m)(L N:ℕ)(_Lp:0<L)(w:ℕ→ℝ)
+      {B:ℝ}(_B0:0≤B)(_wb:∀i∈range d,|w i|≤B)(u:Fin d→Driving)
+      (_std:MeasurePreserving (fun z i=>J (u i) z) P (normalCells (fun _=>1) d))
+      {T:ℝ}{ι:Type}[Countable ι](t h:ι→ℝ)(_T1:1≤T)(_ti:∀i,t i∈Icc 0 T)(_h0:∀i,0≤h i)
+      (_supp:∀i,sheetSupported (capSupport T R) (u i)){mesh δ:ℝ}(_mz:0<mesh)(_dz:0<δ),
       let A:={z|∀i,J (interior T (t i)) z≤h i}
       let X:=fun z=>thresholdCurve L w (fun i=>J (u i) z)
       (P.restrict A).real {z|∃k l:ℕ,k≤l ∧ l≤N ∧ ((l-k:ℕ):ℝ)/m≤mesh ∧
-        δ<|(X z l-X z k)/sqrt (m:ℝ)|} ≤ P.real A*C*
+        δ < |(X z l-X z k)/sqrt (m:ℝ)|} ≤ P.real A*C*
           sqrt (((N:ℝ)*(((1/(L:ℝ))*B*sqrt (d:ℝ))^2*normalMoment 2))/(δ^2/mesh)):=by
   obtain ⟨C,c0,S⟩:=retained_joint_cap_event law R
   refine ⟨C,c0,?_⟩

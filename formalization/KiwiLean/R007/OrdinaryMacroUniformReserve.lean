@@ -25,7 +25,7 @@ theorem macro_reserve_band {m:ℕ}(hm:0<m){a:ℝ}(a0:0<a)(a1:a≤1)(big:8≤a*((
   have lp:0<L:=by exact_mod_cast r.trans_le lo
   have nn:0≤N:=by unfold N;positivity
   have an:a*N≤N:=mul_le_of_le_one_left nn a1
-  have h:{j:ℕ}→j∈s→ L≤j ∧ j<2*L:=fun _ hj=>Finset.mem_Ico.mp hj
+  have h:{j:ℕ}→j∈s→ L≤j ∧ j<2*L:=fun {_} hj=>Finset.mem_Ico.mp hj
   have bound:∀j∈s,(a/8)*N≤j ∧ (j:ℝ)≤a*N/2:=by
     intro j hj
     have H:=h hj
@@ -35,7 +35,10 @@ theorem macro_reserve_band {m:ℕ}(hm:0<m){a:ℝ}(a0:0<a)(a1:a≤1)(big:8≤a*((
   refine ⟨by simpa only [card] using lo,?_,?_⟩
   · intro j hj
     have H:=(bound j hj).2
-    have jm:(j:ℝ)≤m:=by dsimp only [N] at H an;have one:(1:ℝ)≤m:=by exact_mod_cast hm;linarith
+    have jm:(j:ℝ)≤m:=by
+      dsimp only [N] at H an
+      have one:(1:ℝ)≤m:=by exact_mod_cast hm
+      linarith only [one,H,an]
     exact Finset.mem_Icc.mpr ⟨lp.trans_le (h hj).1,by exact_mod_cast jm⟩
   · intro j hj
     exact ⟨(bound j hj).1,(bound j hj).2.trans (by linarith only [r,show a*N=8*((a/8)*N) by ring])⟩
@@ -63,8 +66,7 @@ theorem genuine_uniform_macro_direction {m:ℕ}(hm:0<m){a M:ℝ}(mp:0<M)(lim:(m:
   have floor:sqrt N*macroReserveFloor a≤‖V‖:=by
     unfold macroReserveFloor;change sqrt N*(sqrt (a/8)*c)≤_
     have expand:(sqrt N*(sqrt (a/8)*c))^2=((a/8)*N)*c^2:=by
-      ring_nf
-      simp only [sq_sqrt np.le,sq_sqrt rp.le]
+      rw [mul_pow,mul_pow,Real.sq_sqrt np.le,Real.sq_sqrt rp.le]
       ring
     nlinarith only [expand,bound,norm_nonneg V]
   refine ⟨(sqrt N)⁻¹ • V,?_,?_⟩
