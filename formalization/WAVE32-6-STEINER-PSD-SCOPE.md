@@ -1,40 +1,34 @@
-# Wave 32.6: exact PSD zero forcing for Steiner triple systems
+# Wave 32.6: exact PSD zero forcing and treewidth for Steiner triple systems
 
-Replay: `bash formalization/replays/check-wave32-6-steiner-psd.sh`.
+Status: ✅ `KiwiLean.Wave32_6.wave32_6_ranked_closure` proves the complete ranked statement and passes the strict ten-module cold replay with 10 allowed-axiom reports.
 
-`TripleSystem.psd_exact` answers Deaett–Hall Question 5.1: every
-Steiner triple system on v ≥ 3 points has PSD zero forcing number v−2
-for its point–block incidence graph. The definition of white-component
-reachability is proved equivalent to Mathlib's reachability on the
-graph induced by the white vertices.
+## Ranked statement and Lean semantics
 
-The lower bound uses the verified W32.6 monotone component choice
-(haven), including the exceptional three-survivor case and the
-exclusion of four isolated survivors. Instead of routing through a
-treewidth inequality, the Lean proof proves a direct invariant:
-maintain a cut of the initial size protecting an all-white haven
-component. If a legal PSD move hits that component, replace its forcer
-in the cut by its target. The one-neighbour rule prevents the
-newly restored forcer from connecting the next protected component
-back to the blue set. Some white vertex therefore always remains.
+For every finite `TripleSystem P B` with `3 ≤ Fintype.card P`, the closure proves:
 
-The upper bound checks the all-but-two-points start for every system:
-force the common block, use pair uniqueness in the remaining
-components, and finish the two point vertices. No external graph
-theorem or finite search is used.
+```text
+psdNumber D.graph = Fintype.card P - 2
+HasFiniteTreewidth D.graph (Fintype.card P - 2).
+```
 
-## Treewidth companion
+`TripleSystem` contains actual three-element blocks and an exact unique block for every distinct pair of points; `D.graph` is the point–block incidence graph on `P ⊕ B`. The theorem is universe-polymorphic over a common universe for `P` and `B`, with the usual finite/decidable-equality typeclasses and no additional mathematical hypothesis.
 
-`TripleSystem.treewidth_exact` checks that the same graph also has
-finite treewidth exactly v−2. The definition uses actual Mathlib trees,
-bags covering vertices and edges, and connected support for each
-vertex. The lower bound orients each decomposition edge toward its
-adhesion's haven component; opposite directions are impossible, and a
-sink follows by counting the edges of a finite tree. The upper bound
-builds the decomposition explicitly with three core bags and a leaf
-bag for each block. Bag sizes, graph-edge coverage, and connected
-support are all checked. This proof does not assume a treewidth versus
-zero-forcing inequality.
+`psdNumber` is the minimum cardinality of an initial blue set that reaches `Finset.univ` through actual `PSDForces` steps. A `PSDMove` requires a blue forcer, a white target, adjacency, and uniqueness of that forcer's neighbor in the target's white-component reachability class. `Away.iff_induce_reachable` identifies this custom reachability predicate with mathlib reachability on the induced white subgraph.
 
-The neighbouring minimum-rank questions are not formalized. No ranking
-or badge changes.
+The lower bound constructs a monotone haven directly and proves that every smaller initial set leaves a white vertex. The upper bound proves that all but two points form a PSD forcing set using pair uniqueness and the common block. No external zero-forcing inequality or finite search is assumed.
+
+`HasFiniteTreewidth G k` contains both sides of the exact value: an actual finite tree decomposition with every bag of size at most `k+1`, and, for every finite actual tree decomposition, a bag of size at least `k+1`. `TreeDecomp` includes the tree, vertex/edge coverage, and connected-support fields. The lower bound orients decomposition edges using the locally constructed haven; the upper bound gives explicit core and leaf bags. The proof does not assume a treewidth-versus-zero-forcing theorem.
+
+## Ranked boundary
+
+The neighboring minimum-semidefinite-rank questions are outside this row and are not claimed. The random Python sanity check is not a premise. The ranked finite-system statement has no independent-universe quantifier; the closure records the existing common-universe signature rather than disguising it.
+
+## Verification
+
+From `formalization/` run:
+
+```bash
+./replays/check-wave32-6-steiner-psd.sh
+```
+
+The replay checks source hashes and rebuilds all eight support modules, `Wave32_6SteinerPSD.lean`, and `Wave32_6Closure.lean` from an empty local olean directory with `-j1 -DwarningAsError=true --error=hasSorry`. All 10 reports use only `propext`, `Classical.choice`, and `Quot.sound`; `sorry`, `admit`, `native_decide`, and custom axioms are rejected.

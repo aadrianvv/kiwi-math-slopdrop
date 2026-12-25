@@ -1,7 +1,7 @@
 > **ID:** `Wave 32.6` · **Category:** Result on Externally Posed Problem
 > **Field:** Graphs, algorithms and games · **Source Year:** 2017
 > **Target / Source:** [Discrete Mathematics, DOI 10.1016/j.disc.2017.07.009, Q5.1](https://doi.org/10.1016/j.disc.2017.07.009)
-> **Verification Status:** ✅ Ranked claim checked in Lean 4 · [exact scope and replay](../../../formalization/SCOPES.md)
+> **Verification Status:** ✅ `wave32_6_ranked_closure` proves the complete ranked claim in Lean 4: minimum PSD forcing number and exact finite treewidth are both `v−2` for every finite Steiner triple system on `v≥3` points. [Full scope and strict ten-module replay](../../../formalization/WAVE32-6-STEINER-PSD-SCOPE.md), with 10 allowed-axiom reports.
 > **Scope & Prior-Work Credit:** General tw = Z+ = v-2 classification (general inequality is prior and credited; this is not a minimum-rank theorem). Explicit deduction /S/ <= v-3 => h <= t-3 added.
 > **Epistemic Status:** Proposed AI-assisted proof (GPT-6.2 / Dot), pre-release literature-screened, not peer-reviewed.
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/wave-32-6.md)

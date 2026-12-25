@@ -1,19 +1,19 @@
 ---
 id: Wave 32.6
-rank: 37
+rank: 1769
 path: results/graphs-and-algorithms/wave-32-6-deaett-hall-steiner-psd-zero-forcing/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
 scope_change: none
 prior_work: NO-EARLIER-MATCH — Deaett–Hall (Discrete Math. 2017, arXiv:1708.07741) Q5.1 and Table 5.1; tw ≤ Z+ from Barioli et al. (JGT 2013)
-replay: ADDED-PASS
+replay: formalization/replays/check-wave32-6-steiner-psd.sh — strict ten-module cold replay, 10 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
 math_repairs: 0
 open_gaps: 0
 confidence: high
-depends_on: none (external: tw(G) ≤ Z+(G), Barioli et al. 2013)
+depends_on: none — the Lean closure proves the haven lower bound and explicit decomposition directly, without the external tw(G) ≤ Z+(G) inequality
 summary: The haven of order v−1 and the explicit PSD forcing set of v−2 points are correct, giving tw = Z+ = v−2 for every STS incidence graph and answering Deaett–Hall Question 5.1; definitions, citations and a sanity check were added.
 ---
 
@@ -102,4 +102,16 @@ should be filled in by someone with access (a second reader may add it).
 Status changed ⬜→⚙️. Requested shared-file updates:
 - `catalog.tsv` row Wave 32.6: `status` `⚙️`, `has_checks` `⚙️`.
 - README / RANKING rows showing the status icon for Wave 32.6: ⬜ → ⚙️.
-Scope/credit text in `catalog.tsv` is accurate.
+Scope/credit text in `catalog.tsv` is accurate. The current `integration/ranking.tsv` assigns rank 1769.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Re-checked the actual forcing and decomposition definitions. `psdNumber` minimizes over genuine legal
+PSD forcing sequences, and `HasFiniteTreewidth` includes both an attaining decomposition and a lower
+bound for every actual tree decomposition. The haven and bag proofs are local; the external
+`tw ≤ Z+` inequality is not a premise. The existing treewidth theorem is universe-polymorphic over a
+common point/block universe, which the new closure states explicitly.
+
+Added `Wave32_6Closure.lean` with `wave32_6_ranked_closure`. The strict ten-module cold replay checks
+source hashes, uses warnings as errors and `--error=hasSorry`, and gives 10 reports containing only
+`propext`, `Classical.choice`, and `Quot.sound`.
