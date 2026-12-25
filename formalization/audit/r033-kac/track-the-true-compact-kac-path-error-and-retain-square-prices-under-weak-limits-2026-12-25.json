@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Uniform pathwise normalized error of the original forward and reciprocal Kac paths at every compact right frequency, including zero and the unsampled middle; a conditional geometric budget, original mark binning, and stability of squared Borel probability costs under weak convergence. Not a complete leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.DyadConfiguredWeights",
+      "source": "4135929f773f7abd277a2669d54b018b2137afdd0e22264c55eaf4f28fd8f672",
+      "object": "79fa80b4284ff6bc90d342341cbdcc556f95271fd2c9f82d3f16dc40ab8e24e2",
+      "deps": {
+        "KiwiLean.R033.DyadicLevels": "f8bc5e0b5e584c8827fe1de79008415dc1d78bb1e823d3d03c16bdf088f96c52",
+        "KiwiLean.R033.SharpFourConfig": "27d7a324f11f00e2ca2dddb097a99a14a8cc15fc65393f6472a7089bf3209790"
+      },
+      "log": "'KiwiLean.R033.dyad_configured_wall' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DyadConfiguredWeights.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalBudgetPath",
+      "source": "159da6f9ebb32bce87645f2e44722bd64dce2f9027147022e1940ef3d685cc99",
+      "object": "68c1eac03503062c5a00a683c9c2b173f2bd1cf2724521cfa6f959579fd99c83",
+      "deps": {
+        "KiwiLean.R033.RightWholeCompact": "564d52f198c313b78b6d7cb5276e2350f610c4e3f529f6568a9b269e9a40591d",
+        "KiwiLean.R033.PhysicalBudgetDefinition": "2680253bf96e761e4fc86a9906d09fee4926f9958dc89d611a385815030c3c87"
+      },
+      "log": "'KiwiLean.R033.whole_right_sample_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalBudgetPath.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PosteriorBudgetSum",
+      "source": "ed73bd1f3c5da3aad6d58673fd0680c043f27dee521bc55844a409cb16d25b23",
+      "object": "89c27a93cc11c90802f90dab5b6daff9b50e95908441037faab4d5fc304e9b2b",
+      "deps": {
+        "KiwiLean.R033.ConditionalRightBudget": "2e5f062fa70432871449b73136d197f9c0297653fd0917525b49fd3b31d3d055",
+        "KiwiLean.R033.PhysicalBudgetDefinition": "2680253bf96e761e4fc86a9906d09fee4926f9958dc89d611a385815030c3c87",
+        "KiwiLean.R033.RightBudgetClock": "66bb27c008d916cf851bcf4b3df165b199411d6b8da7f5a3975998ac47d4d966"
+      },
+      "log": "'KiwiLean.R033.aggregate_posterior_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PosteriorBudgetSum.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WeakSquareProbability",
+      "source": "c22f125ccf66ab36285af32371195da4eb5dc8658f5c89bf29cad34c6a12234c",
+      "object": "9f5b7ca98216a43e0fda8c31949173015cfda98b666726d0f38b9ecf37f36d0c",
+      "deps": {},
+      "log": "'KiwiLean.R033.weak_square_probability' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WeakSquareProbability.lean"
+    }
+  ]
+}
