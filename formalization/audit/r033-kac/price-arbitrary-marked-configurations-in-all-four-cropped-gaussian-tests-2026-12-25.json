@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native exact-source continuation: a clipped final Brownian window, uniform terminal mesh budgets, stochastic four-way replicas, one continuum baseline, and multiplicative four-window control for finitely many heterogeneously located marks at exponent 6 times the persistence rate plus tolerance. These estimates concern genuine Gaussian survival; they are not the original iid leading equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.AllCellBudgets",
+      "source": "eb61030e58c1d9ec04eff117c24258ac04145440db6c223579aade344b8796c6",
+      "object": "32d060b5ed16586fb0353cd399e5e3c6e4afae787e882616caefb44324fc841a",
+      "deps": {
+        "KiwiLean.R033.DyadicPhysicalPrices": "dab69c3bc44f1d8172219f43dd499a9b2afa1531d22223602968d8238798d8b1"
+      },
+      "log": "'KiwiLean.R033.all_cell_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/AllCellBudgets.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedNoiseChain",
+      "source": "ec299c5699a0cf5562fe8a009dfed98ee309056e77f2230a791fcf0ad658dd83",
+      "object": "21d83e4ca19e1cd31ac35a8b9c48f7c6dd20f55a5a77525dcec994a6bb32bec8",
+      "deps": {
+        "KiwiLean.R033.DyadPathCore": "fc6aa6e47d64d7e6f65120fa4f415422bfbc3374ee6b3f8f45a8d8ef433efbee"
+      },
+      "log": "'KiwiLean.R033.clipBrownWindow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.clipped_dyad_profile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedNoiseChain.lean"
+    },
+    {
+      "module": "KiwiLean.R033.FiniteBlockReplicas",
+      "source": "5734c955bbe70b72630c67b955a553aecb8eb657fbda61588e0373e2379c0068",
+      "object": "b800778722512fcec519e8956a727bef0f01310f65c2d9500f495598a7f01db1",
+      "deps": {},
+      "log": "'KiwiLean.R033.finite_block_replica_probability' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/FiniteBlockReplicas.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuumBaseline",
+      "source": "0176f99524ceb3c74b4686879255ca93d6df69b272c116ee11200d202ecca9d1",
+      "object": "5aadc37f2e381249eee2c34b610d091baf95fb9c5dc5853e2ac3cc624c94e91c",
+      "deps": {
+        "KiwiLean.R033.ContinuousMeshProfile": "3ea2918643efcc98eed5f3dce94b93c8e2333575b462b6c2f7ca6c3d16d05982"
+      },
+      "log": "'KiwiLean.R033.continuum_physical_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ContinuumBaseline.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalMarkDefs",
+      "source": "26035176fdf129eed07642fe293a8198cd396a4c523d9dfe92c4ac5df3e5e26c",
+      "object": "bd88233e55774ddad63041a32d83dd36b8a4ec0589435cffe9cb7d54881862d9",
+      "deps": {
+        "KiwiLean.R033.SignBlockPriceDefs": "370bf32653c6a97d620547f81a941301bc980b85341b9cec248a2b7db6ace869"
+      },
+      "log": "'KiwiLean.R033.physicalMark_sq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalMarkDefs.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SignedNumericRate",
+      "source": "232dfc3beffe0f6aa4171a8f8c55c9aedc75e8e70662a93196825b0fc170c626",
+      "object": "5e52bf642b17f4fa30f6748e948f8046f1f3863dcfbc885ababe8387ea2ed0e6",
+      "deps": {},
+      "log": "'KiwiLean.R033.signed_numeric_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignedNumericRate.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PrefixCutGeometry",
+      "source": "9292697c6881b39b817483ffb67d3f4f3af76da572439e2b3efc8130ecca39bc",
+      "object": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e",
+      "deps": {
+        "KiwiLean.R033.PrefixDyadSum": "1ff6478960ddc62658e0b6181eabd8b8445adc3e22fd1607b7a9c9aedefc7fd3"
+      },
+      "log": "'KiwiLean.R033.prefixCover_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PrefixCutGeometry.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SharpFourConfig",
+      "source": "20a2ac5a3c642b125aabd0c985a58234580f0133c8a08f981c6e971afa40f4da",
+      "object": "27d7a324f11f00e2ca2dddb097a99a14a8cc15fc65393f6472a7089bf3209790",
+      "deps": {
+        "KiwiLean.R033.TwoOrientationsPrice": "a8b285612dc6836264b4ffe11f5ae85e0cae5c915b2bfb2cbed7154f17f9ddc9"
+      },
+      "log": "'KiwiLean.R033.sharp_four_config' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SharpFourConfig.lean"
+    }
+  ]
+}
