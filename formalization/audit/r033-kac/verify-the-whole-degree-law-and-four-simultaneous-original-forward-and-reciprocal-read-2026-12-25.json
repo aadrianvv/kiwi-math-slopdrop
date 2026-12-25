@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The true all-degrees vector has independent original coefficient law before conditioning. The same realization gives the signed Gaussian envelope on both polynomial orderings, with one common middle part. Also records exact right mean budget and data for observing both dependent Gaussian constraints on this space. This is not the final iid persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.FourPhysicalPolynomial",
+      "source": "c5083cab9806adaca4ca4ddf8e794542c4485cc303cebc3060c9aefc0facb4f7",
+      "object": "b227bb0ffb6135cedf33c4b08b1b35cdee3c072cde9dbbe380d15f4d4a3c28a1",
+      "deps": {
+        "KiwiLean.R033.ThreeOrderingLaw": "11571ca56687ad2a9ee57f26e136d141586eb3e80996cb0091b97717da93dbf0",
+        "KiwiLean.R033.PhysicalPolynomialEnvelope": "59e49db6ffefda5feb1230773f1f436620c3d23a01e284fc769cb2761ed516fe",
+        "KiwiLean.R033.ReversePiece": "d7eda0bff060a69ef6a58118acd0ebdbfa5195c28a4ddcd4a9de299ca27eebb6",
+        "KiwiLean.R033.FourCharts": "1decc9a3c4fe4de1785bbdb1e04755e271512352ffdffd6d76dba30815e2dc49"
+      },
+      "log": "'KiwiLean.R033.degreeAssembly_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.degreeAssembly_four_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/FourPhysicalPolynomial.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ObservedPairData",
+      "source": "d27c4cf8f87c67ba71b8a4c52b9bb7bd9c125c3699a64061a1de661d02e8ff9a",
+      "object": "0466edce0437bceb1664d7c73275cc1fd242159e90abf633b52b5b409a556065",
+      "deps": {
+        "KiwiLean.R033.MarkedReplicaPullback": "3da5e2fd65c61629ad70b75f4e639ef7322f3e44b360cd43e4ebb5f14f90b514",
+        "KiwiLean.R033.WindowChainBridge": "48122d5fffdba2507d0ab331ca96e5c189905b2be7720ded4af19f5f8260214b"
+      },
+      "log": "'KiwiLean.R033.replica_pair_meas' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ObservedPairData.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightMeanEnvelope",
+      "source": "19518d28c638537373cd18cb6aa8ddc0cba38fe3df474d56cbf681fb60feb36a",
+      "object": "984600f2ed8121ee97b0a60e8b08cf5bcc45d75b853c108908c2e8bdbe84eba1",
+      "deps": {
+        "KiwiLean.R033.RightMomentGeometry": "2c29000ae3a90d151305585be52d2736938eb9e29da921c7ee460aaa4804892e"
+      },
+      "log": "'KiwiLean.R033.right_mean_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightMeanEnvelope.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightReferenceDefs",
+      "source": "63cd60401f5402b2670e12bb1f167c33e74759b22159b13fde6ec774d1d97286",
+      "object": "b37a361022e53da7d1ac07fb8413ce72f8ad3606a36ca9477454c6224ae440fe",
+      "deps": {
+        "KiwiLean.R033.RightPrefixUniform": "9efd12d569b668fa3a0b9d700397bca96516fa170a0507e71e12628265bca1d9"
+      },
+      "log": "'KiwiLean.R033.right_end_errors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightReferenceDefs.lean"
+    }
+  ]
+}
