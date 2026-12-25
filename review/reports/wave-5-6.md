@@ -1,13 +1,14 @@
 ---
 id: Wave 5.6
-rank: 17
+rank: 1633
 path: results/enumerative-combinatorics/wave-5-6-consecutive-avoidance-not-entire/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: PARALLEL-WORK — the 254163 counterexample is also in He, Zenodo 10.5281/zenodo.25035614 (made public 10 Dec 2026); the infinite families are specific to this entry; Elizalde–Noy Prop. 6.5 (u=2, pattern 2413) and Ehrenborg 2014 reduction are the closest
-replay: PASS
+replay: formalization/replays/check-wave5-6-cold.sh — strict seven-module cold replay, 39 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: none
 math_repairs: 0
@@ -105,3 +106,9 @@ repository's first commit), Theorem 1, gives the same counterexample 254163 to E
 $-R$). The entry's infinite families (inflations, every even length $m\ge6$, a density-one set of
 lengths) are not in the record. The record listed in `review/ZENODO-OVERLAPS.md`, 25063796, does not
 overlap. The verdict and the prior-work class are unchanged. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave5_6_ranked_closure`, using the direct actual-count/cluster-coefficient development to prove the literal 254163 counterexample, radius at most eight, no entire reciprocal germ, every even length from six, and the sparse-exception family. This avoids making the separate 37-module meromorphic-continuation development a premise of the ranked closure.
+
+The strict seven-module cold replay exited zero with 39 reports using only `propext`, `Classical.choice`, and `Quot.sound`. External Python checks remain sanity-only. See `formalization/WAVE5-6-SCOPE.md`.

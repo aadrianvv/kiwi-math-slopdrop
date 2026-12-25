@@ -68,6 +68,20 @@ Zenodo record (added in the verification campaign, 11 December 2026): the counte
 
 [Lean 4](../../../formalization/KiwiLean/Wave5_6Continuation/FullPole.lean) checks the literal 254163 counterexample, including its negative pole at radius at most 8, and the pole family for every even length from six and for the lengths outside the two stated exceptional sequences. The continuation of the actual pure avoidance generating function is proved in Lean; it is no longer an external premise. [Proof scope and replay](../../../formalization/WAVE5-6-POLE-SCOPE.md).
 
+## Lean ranked closure
+
+[`wave5_6_ranked_closure`](../../../formalization/KiwiLean/Wave5_6Closure.lean)
+proves the ranked negative answer directly from the actual avoidance counts and
+cluster coefficients. It supplies the literal 254163 pattern, radius at most eight,
+and no entire function with the reciprocal avoidance germ; it also covers every
+even length from six and every length outside the two sparse exceptional sequences.
+This direct proof does not use the stronger continuation companion as a premise.
+
+From `formalization/`, run `./replays/check-wave5-6-cold.sh`. The strict
+seven-module cold replay passed with source hashes, warnings as errors,
+`--error=hasSorry`, and 39 axiom reports using only `propext`, `Classical.choice`,
+and `Quot.sound`. See [the ranked verification record](../../../formalization/WAVE5-6-SCOPE.md).
+
 
 The proof is pure mathematics; every shift set is checked by hand in the text. The bundled [`checks/check_consecutive_not_entire.py`](checks/check_consecutive_not_entire.py) re-verifies the shift sets, the periodic windows and the merge construction for many parameters, and the campaign added [`checks/independent_series_check.py`](checks/independent_series_check.py), which computes the avoidance counts of 254163 by a rank-vector transfer method and checks $`1/P_\sigma(0,z)=1-z-R_\sigma(-1,z)`$, the absence of cancellation and the nonnegativity of the coefficients of $`\omega_\sigma(0,-z)`$ through $`z^{14}`$. Both are `SANITY-ONLY`. Commands and expected output: [`checks/REPLAY.md`](checks/REPLAY.md).
 
