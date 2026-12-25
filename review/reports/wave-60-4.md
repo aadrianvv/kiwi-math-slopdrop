@@ -1,13 +1,13 @@
 ---
 id: Wave 60.4
-rank: 155
+rank: 2230
 path: results/number-theory-and-additive/wave-60-4-xor-quotient-dynamics/PROOF.md
 date: 2026-12-11
 verdict: VERIFIED
 correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — OEIS A182418 conjecture (2012); same divergence stated without proof for d=2,4,8 (A182310/A182417/A182419), reversibility noted there; Gray code/xorshift for d=2^j
-replay: NONE-NEEDED
+replay: formalization/replays/check-wave60-4.sh — strict three-module cold replay, 12 allowed-axiom reports
 computation_role: NONE
 status_change: none
 math_repairs: 0
@@ -81,4 +81,14 @@ NONE.
 No gaps; no Lean-statement mismatch. Shared-file request — `catalog.tsv` credit column: "OEIS
 A182418 records problem and data; A182310/A182417/A182419 state the same divergence for d=2,4,8
 (reversibility noted for d=2,8); retained scope is the even-d proof, parity dichotomy and exact
-orbit classification." Rank 155 looks fine (short argument; open OEIS conjecture).
+orbit classification." The current `integration/ranking.tsv` assigns rank 2230.
+
+## 9. Ranked-closure campaign audit (2026-12-25)
+
+Re-read both Lean modules against the current ranked row and rebuilt them with warnings as errors.
+Added `Wave60_4Closure.lean`: `periodic_iff_not_zero_tail` makes the all-periodic-seeds obligation
+explicit, and `wave60_4_ranked_closure` conjoins divisor-six divergence, the parity dichotomy, the
+odd orbit formula, periodic seeds, and unbounded orbits. No premise or classification case is omitted.
+`formalization/replays/check-wave60-4.sh` rebuilt all three local modules from empty local oleans with
+`--error=hasSorry`; all 12 axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`.
+The full scope is `formalization/WAVE60-4-SCOPE.md`.

@@ -556,6 +556,7 @@ strict five-module cold replay has 33 allowed-axiom reports. The separate
 
 | Result | Scope | Lean entry point |
 |---|---|---|
+| Wave 60.4 | ✅ Full ranked closure: divisor-six divergence, the exact even/odd zero-orbit dichotomy and odd formula, plus the explicit periodic-seed and unbounded-orbit classifications for every even divisor. | [`wave60_4_ranked_closure`](KiwiLean/Wave60_4Closure.lean); [scope and strict three-module replay](WAVE60-4-SCOPE.md), 12 allowed-axiom reports |
 | Wave 27.8 | ✅ Full ranked closure: every finite `K_{2,3}`-free graph with a medico vertex has an actual injective Boolean-cube embedding preserving all graph distances; connectivity is proved from median uniqueness. | [`wave27_8_ranked_closure`](KiwiLean/Wave27_8Closure.lean); [scope and strict two-module replay](WAVE27-8-PARTIAL-CUBE-SCOPE.md), 4 allowed-axiom reports |
 | Wave 42.1 | ✅ Full ranked closure: actual prescribed-size disjoint left-translate packings have density at least one third in every finite group with a sufficiently large solvable subgroup, and one third is sharp. | [`wave42_1_ranked_closure`](KiwiLean/Wave42_1Closure.lean); [scope and strict two-module replay](WAVE42-1-SCOPE.md), 11 allowed-axiom reports |
 | Wave 10.4 | ✅ Full ranked closure: balanced binary biadjacency matrices have exact degree `3m−3`, nonzero determinant mod 3, zero permanent after every single-entry residue edit, and arbitrarily large strict-density examples. | [`wave10_4_ranked_closure`](KiwiLean/Wave10_4Closure.lean); [scope and strict two-module replay](WAVE10-4-SCOPE.md), 4 allowed-axiom reports |
@@ -607,12 +608,7 @@ external computation is claimed kernel-verified. From this directory run
 Cache the additional import with
 `lake exe cache get Mathlib.Combinatorics.SimpleGraph.DegreeSum`.
 
-**Full Lean answer to the original target of Wave 60.4.** [The zero-orbit
-diverges for divisor six](KiwiLean/Wave60_4.lean). Lean also verifies the
-divergence iff parity theorem and the exact zero-orbit values for odd divisors.
-The separate all-start dyadic block classification and fixed-point companion
-in the written packet are not yet formalized. See
-`lake exe cache get Mathlib.Data.Nat.Bitwise Mathlib.Order.Filter.Cofinite`.
+**Full Lean answer to the original target of Wave 60.4.** [`wave60_4_ranked_closure`](KiwiLean/Wave60_4Closure.lean) proves divisor-six divergence, the exact even/odd zero-orbit dichotomy and odd formula, and the complete periodic-seed and unbounded-orbit classifications for every even divisor. The all-start dyadic block classification and fixed-point companion are also formalized in [Wave60_4Orbits](KiwiLean/Wave60_4Orbits.lean). Run `./replays/check-wave60-4.sh` for the strict three-module cold replay with 12 allowed-axiom reports; see [the full scope](WAVE60-4-SCOPE.md).
 
 **Full Lean answer to TheoremDB P2550 (Wave 60.1).** [The sharp dyadic-grid
 constant at denominator 256 is 1](KiwiLean/Wave60_1.lean). The file proves a
