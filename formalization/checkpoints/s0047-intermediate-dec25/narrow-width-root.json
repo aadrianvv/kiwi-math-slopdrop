@@ -1,0 +1,23 @@
+{
+  "scope": "Intermediate indices 13,15\u201321, all literal target widths 2\u20135, same prescribed source, both signs; not whole ranked entry.",
+  "toolchain": "Lean 4.35.0 / mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "endpoint": "KiwiLean.S0047.intermediate_narrow_width",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_warning_as_error": true,
+  "exact_source_object_pairs": [
+    {
+      "source": "KiwiLean/S0047/EnlargedTwistedIntermediateSlim.lean",
+      "source_sha256": "972c1d07135ee904fbe5e85b55aa89d29815be7a076fd222c19df6a0de1a942f",
+      "olean_sha256": "45f4c081d1e1304bbd6049a0e6b3335ece9efc024dd37cce2429898d1b8a8819"
+    },
+    {
+      "source": "KiwiLean/S0047/EnlargedTwistedIntermediateSlimActual.lean",
+      "source_sha256": "2932dd14f8e8c720be69a378cef164e4995fb3616fb93b9f87448e9cbc371742",
+      "olean_sha256": "039ff16f704c0ec53ac9b3aa1bf1a330a6cc2458e9c83c9f2a1ba6714d35fc7f"
+    }
+  ]
+}
