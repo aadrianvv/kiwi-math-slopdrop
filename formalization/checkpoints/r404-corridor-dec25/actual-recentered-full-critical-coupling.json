@@ -1,0 +1,62 @@
+{
+  "parent": "3a40eb90c3723d7d56cba3c359ce714a71a4a8a0",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorTranslatedQuads": {
+      "dependencies": {
+        "KiwiLean.R404.Dec23GPSStationaryTranslations": "077bb15155787870589560a4780d29bab3dac94732250791ece06679c80fe705",
+        "KiwiLean.R404.Dec24BoundaryScaleTests": "f0274e7724fd67724894e780955ebdb689fa1d809a2cccbeb0fd038b80992aa2"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "ae0a47448325696a7ea5e6fd4d1debccdc5c580f428b8e4b86987b12b90edadf",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "1c58424ebf3432d40b3688ec723c70ac40830aacf920e235e090d8d17c0b6be4",
+      "peak_rss_kb": 3873188,
+      "source": "7e99d0ff5729c0dbbb242fd47d6342c4ef235051f56e0c8e338eeb7859efc963",
+      "print_axioms": "'KiwiLean.R404.GPSBoundary.strict_translateAmbient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSBoundary.orbit_shift_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorFullTranslation": {
+      "dependencies": {
+        "KiwiLean.R404.Dec24ActualLatentCritical": "e7422d310e9bc6144c4ca86c0929c6457e3e7478ed06c548c0b2b72f9b253140",
+        "KiwiLean.R404.Dec25CorridorTranslatedQuads": "1c58424ebf3432d40b3688ec723c70ac40830aacf920e235e090d8d17c0b6be4"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "c601f646c69317a4b662331213a4136f4fcdc08394ad66974e0242499d8e211d",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "ea07fdb3abb6325affff6ba7ebbc3a4eed6edb24c8af8d5390b873c5b0079d61",
+      "peak_rss_kb": 3904716,
+      "source": "173a65cdb6f3bf8c33764d7298757d6565bf10acaa012115383da1f9e6984024",
+      "print_axioms": "'KiwiLean.R404.Triangular.DiskThreshold.translate_boundaryFullEncode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.DiskThreshold.cofinal_translateBound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorRecenteredCoupling": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorFullTranslation": "ea07fdb3abb6325affff6ba7ebbc3a4eed6edb24c8af8d5390b873c5b0079d61",
+        "KiwiLean.R404.TriangularSpatialRounding": "1d2e340d96ee6a20e74d66cca31fe5b47a7c818a988cfea0c0781f0627239264"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "9141a94eeb2ce78a576d8a53fc27546d6063302ca346b04095f8bc338aeaa0b8",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "3f9e8e9cb0529570acae052a6fde037e3b2d7360744e520b49286123826ac374",
+      "peak_rss_kb": 3903920,
+      "source": "555e1818ad691e188f6c0ff68fccd04ffa76d781d8a157a33a4a2a5d2d64b1f3",
+      "print_axioms": "'KiwiLean.R404.Triangular.DiskThreshold.recentered_full_state' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorRecenteredLaw": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorRecenteredCoupling": "3f9e8e9cb0529570acae052a6fde037e3b2d7360744e520b49286123826ac374"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "e25cc21465a7d5c05f022f95e5e8a8b682346259f0213f7c354ad5089afc584e",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "e87673311578be5cdcc4b3d9bb51e284b8d884ce5ba169c4db7ec1ac0ea7a602",
+      "peak_rss_kb": 3897624,
+      "source": "9628c273fa28eaa410dec0b96a971626560ee741e821dd34d54df42ece01469e",
+      "print_axioms": "'KiwiLean.R404.Triangular.DiskThreshold.recentered_full_state_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
