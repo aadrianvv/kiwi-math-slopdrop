@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Any law on full series whose finite-prefix square probabilities cost at most an arbitrary fixed polynomial times true centered unit-variance iid probabilities almost surely cannot graze zero on compact sets away from zero and one. The ordinary coefficient law may have atoms. Native standard three axioms; requires the finite-prefix bound and does not alone identify the physical conditioning law or the Kac prefactor.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PrefixTailPrice",
+      "source": "95d5afb0af395c27836e8d0db3b3a5b7b6447519653d432338acb973df380bdb",
+      "object": "95eeffe6d76d184e8f8ccce89d3720a87db54ba626876f0c880fff385576593b",
+      "deps": {
+        "KiwiLean.R033.PrefixTempered": "861d26da127f661f212a19db44745b8ba2aa0eb0f32d6fe82b8a2c5972ec3071",
+        "KiwiLean.R033.ConditionalStreamLaw": "0442c9c9832de0b72ac4652bb6138807ac23539e55de4277640ef95b74fdd2fa"
+      },
+      "log": "'KiwiLean.R033.weak_priced_kac_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PrefixTailPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PackedKacContact",
+      "source": "c3e1bd2d8e18c1ea7f9dcbc953ea36f045df30e02e1166cfa471134abcc8b8d5",
+      "object": "6d6d1ff1ec8f5c6160a0d7cb538575608831e5dfcc57af40505e1cad564fcfd7",
+      "deps": {
+        "KiwiLean.R033.LacunarySuperpoly": "aaad0021285e7a5b97aa2d06962b55bb82b6999f3b63b67a1a41e42c69e0180f",
+        "KiwiLean.R033.DyadSequenceLaw": "5ce0a9d0c24354a0e3e663e65888173a37e2ab214fe3bda4fda26afdef274f79"
+      },
+      "log": "'KiwiLean.R033.packed_kac_contact_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.unit_centered_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PackedKacContact.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WeakKacContact",
+      "source": "04a118418346cd23cdfeae2ebc44930dfe23c43ee7e4be4a8624cb58f9215c2d",
+      "object": "e8e26bc4856b4b4102ba80274cc9a452c3db77ad642a295aaeda544826418840",
+      "deps": {
+        "KiwiLean.R033.PrefixTailPrice": "95eeffe6d76d184e8f8ccce89d3720a87db54ba626876f0c880fff385576593b",
+        "KiwiLean.R033.PackedKacContact": "6d6d1ff1ec8f5c6160a0d7cb538575608831e5dfcc57af40505e1cad564fcfd7",
+        "KiwiLean.R033.ConditionalSeriesContact": "fb653e1e9ff4c455d4f2f9d32fc22eeccdcdb0b724473bd03e7f30d18d6c0f4f"
+      },
+      "log": "'KiwiLean.R033.weak_priced_contact_null' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WeakKacContact.lean"
+    }
+  ]
+}
