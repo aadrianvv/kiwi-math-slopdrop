@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Finite-degree strict original-coefficient conditional prefix pricing and arbitrary-atom anti-grazing on a compact away from zero and the unit circle, plus the continuum two-zone survival comparison. The limiting prefactor and whole placement are not certified.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.RawWindowPrefixPrice",
+      "source": "05c8b3d4a0b5a900c4f1563d8ab8e9eac5da7d1f1d5602b59b9889e0e2032a8a",
+      "object": "0309f8e0f75015601498e57cb18dd94dd0818a1bd5f5fdfaef111041e4fc9d89",
+      "deps": {
+        "KiwiLean.R033.ObservedJointSquares": "710acb06a2a3b7886bddfb00eaceb71fe2e1c4c954bb59cdf51607f3a3ad1e59",
+        "KiwiLean.R033.RawPrefixCost": "46a9a109ea8738cb4fad5839281409109975c6d1d40d835f1a0139a4379997fc",
+        "KiwiLean.R033.RawPrefixObservables": "f8a69539afacc7c0e14b7d5a39778e4e6fe67e600d275b593b58380914e00bdb"
+      },
+      "log": "'KiwiLean.R033.coupled_original_prefix_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RawWindowPrefixPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.LocalCoupledContact",
+      "source": "986ec178181ab492e069d28a73c6b5dd419218d8d8fd16f1638bedd2d6196b90",
+      "object": "49b4105c1c1cec2183aa14c9524ab4c60f1f71cbfd954c4241b1a67c338714dd",
+      "deps": {
+        "KiwiLean.R033.PackedKacContact": "6d6d1ff1ec8f5c6160a0d7cb538575608831e5dfcc57af40505e1cad564fcfd7",
+        "KiwiLean.R033.RawWindowPrefixPrice": "0309f8e0f75015601498e57cb18dd94dd0818a1bd5f5fdfaef111041e4fc9d89"
+      },
+      "log": "'KiwiLean.R033.local_coupled_contact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/LocalCoupledContact.lean"
+    },
+    {
+      "module": "KiwiLean.R033.CompactDecision",
+      "source": "356eb43902c6c1fc0a6830c2764ba23a56079ebc8dcd7dd5a5fb82c045891776",
+      "object": "3808cf4ef934132bf5c426b3d9addb506bff16f78c245b0e67a2911a03e71536",
+      "deps": {
+        "KiwiLean.R033.FiniteKacWitness": "871fbe8e9a69b44c1a6b74f4fc381930a4744e317e70c026367bd416fbf39471",
+        "KiwiLean.R033.SignedCompactBudget": "4410984b61d5e57769f6fc4adad1cdf8d4989c977e90fd419e7f61adafe2f20a"
+      },
+      "log": "'KiwiLean.R033.changed_compact_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.conditional_markov_real' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/CompactDecision.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ContinuousTwoZones",
+      "source": "b5536e5679a8a3f1fdc3291586c1de51dc63568341f3a39402f1d868b7549bb7",
+      "object": "c50e3399e3e813d015567899b2782f3997b44955de4f736a2de6ba27d55ce297",
+      "deps": {
+        "KiwiLean.R033.TwoZonePrice": "64ba70b6c31a9e28bec5ba50048d92396289de90ad02d0c2a58cb3df9515fa6b",
+        "KiwiLean.R033.ContinuousWallPrice": "5172c247f52121d7b03932a16d2b7b0416e6437834ac4bf762fc78b4b3f1b383"
+      },
+      "log": "'KiwiLean.R033.continuous_two_zone_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ContinuousTwoZones.lean"
+    }
+  ]
+}
