@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Five native Lean modules, including a uniform posterior price for one unbounded observation of a genuine Kac coefficient, product-replica normalized expectations, and setwise prefix convergence. These are endpoint ingredients, not the limiting avoidance prefactor.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.SetwisePrefix",
+      "source": "f6f408213dc50522b6660a32fd4c9136fc76b4f48f91de11f4d8b7d53e6040eb",
+      "object": "d5ae45a598f26439daf7efc05d5042a192b34454286e4836541db15ddcd50295",
+      "deps": {
+        "KiwiLean.R033.ConditionalStreamLaw": "0442c9c9832de0b72ac4652bb6138807ac23539e55de4277640ef95b74fdd2fa",
+        "KiwiLean.R033.SquareSetwise": "a888f11181fa1982a4f9d2781de5846e4c7f326745fea36ddc74cc33f898a2f8"
+      },
+      "log": "'KiwiLean.R033.setwise_physical_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SetwisePrefix.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SingleSiteRead",
+      "source": "419d824325b7ad14cd72adecc66e74e5300312d983d8fb03d07538885db2f101",
+      "object": "0d0d8a448472f3d857eefe34c6ede2edbec7f1803b93ee1f485153718b21baa9",
+      "deps": {
+        "KiwiLean.R033.RawPrefixObservables": "f8a69539afacc7c0e14b7d5a39778e4e6fe67e600d275b593b58380914e00bdb"
+      },
+      "log": "'KiwiLean.R033.single_site_read' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SingleSiteRead.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SiteObservation",
+      "source": "b08bde595294fc6b718e1a1da66a3311d129da1863f9a7a0d17668bc464f8e40",
+      "object": "eda00e176b994c13b1cc9dd476649a9b4f0bcd603454b71420c8223bce15017f",
+      "deps": {
+        "KiwiLean.R033.ObservedMarkedMoment": "a6bd0e877f6f8aaecd5e6b156c170287b09c25c4838d1d72b0e860ce6baa262a",
+        "KiwiLean.R033.SingleSiteRead": "0d0d8a448472f3d857eefe34c6ede2edbec7f1803b93ee1f485153718b21baa9"
+      },
+      "log": "'KiwiLean.R033.site_observation_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SiteObservation.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ThreeReplicaPosterior",
+      "source": "ef44a66ca449b95f86fc78080aa5ffa7f3ccaa7c350258c0910d019718d7b83c",
+      "object": "67c5d0fe015ae11b0a3a4c640b8a0c94ed604509e93ca1b196a139b9169f06e0",
+      "deps": {
+        "KiwiLean.R033.IndependentPosterior": "7261c5294c1085afd967e1fdeb58196291790af8d3c3f85366a7f0c4a5569a53",
+        "KiwiLean.R033.PhysicalNoiseCoordinates": "c98bd57aea8bc38ef977dca8d8eed41b0017bfc623a9297dadc9f85904952390"
+      },
+      "log": "'KiwiLean.R033.ends_posterior_means' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeReplicaPosterior.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ThreeEndMoments",
+      "source": "d376c17189df4b3827fd45527ae860237f9163a28016201d1eaad1ac9dbd3872",
+      "object": "9eca0f61af74eeda482c148b22e5b8de60b1d4f7c633c5bb31dce9b07726f4b9",
+      "deps": {
+        "KiwiLean.R033.ThreeReplicaPosterior": "67c5d0fe015ae11b0a3a4c640b8a0c94ed604509e93ca1b196a139b9169f06e0",
+        "KiwiLean.R033.ThreeOrderingLaw": "11571ca56687ad2a9ee57f26e136d141586eb3e80996cb0091b97717da93dbf0"
+      },
+      "log": "'KiwiLean.R033.three_end_point_moments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeEndMoments.lean"
+    }
+  ]
+}
