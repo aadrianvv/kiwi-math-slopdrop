@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native strict proofs for arbitrary finite independent Brownian blocks: centered world and summed Gram pairing, and a nondegenerate covariance floor for both direct and reflected Kac compact-end loads, including frequency zero. Does not assert any conditional endpoint limit or entire rank.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.SmoothSumGram",
+      "source": "ba6fb8c29ff24833e7f0f3023e198783be98fc99bd6ba83b07b1577fb8ee5489",
+      "object": "68149a655e4499479a81d410461f0da5b63d96b3285ce0189405a52a97f4b2f5",
+      "deps": {
+        "KiwiLean.R033.SmoothSumGaussian": "f1e04490ed2a51cb11ce0476cbbe04ab08f657268c4bc35645664e56e14f340b"
+      },
+      "log": "'KiwiLean.R033.smooth_world_centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.smooth_world_gram' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SmoothSumGram.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightSmoothLoad",
+      "source": "301ff3c1dcf66cf83f2736791beb833a38957b44c9c9be85c1ba55dbbbaa18e8",
+      "object": "9e5cd8851e8189abc8b94d56b25b8b66c4dd1c0d2e3acfe12c3a8e248e5164a2",
+      "deps": {
+        "KiwiLean.R033.PhysicalRightFrequency": "494d8b24aca245c87536dac469208fd981b00f773fa348a4fdbfe53fa72f179f",
+        "KiwiLean.R033.SmoothBrownianGram": "c3058af2e493ea497f2aa26984380b20ac334136b043446c81e1e2faa7a31572"
+      },
+      "log": "'KiwiLean.R033.unit_right_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.unitRightRead_cov' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightSmoothLoad.lean"
+    }
+  ]
+}
