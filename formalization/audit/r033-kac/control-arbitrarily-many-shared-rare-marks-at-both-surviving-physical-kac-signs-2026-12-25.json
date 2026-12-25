@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Uniform relative product-price bound for arbitrary sets of marked local rows and both physical sign-survival events; no post-conditioning independence. Includes cropped final blocks, exact pullback and L² cost for true raw/noise errors. Strict standard-axiom native proofs. The original full leading equivalent remains open.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.OrdinaryPrefixRead",
+      "source": "56ab4cbdf2035aa5d7eb556053ecf6ac71513728378c3ef64a9b2e45069a4205",
+      "object": "d8f0322ae2b8e053ee5e089847769aef066c9ec44925d88acbbbb5fb118cd58c",
+      "deps": {
+        "KiwiLean.R033.PrefixDyadSum": "1ff6478960ddc62658e0b6181eabd8b8445adc3e22fd1607b7a9c9aedefc7fd3",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+        "KiwiLean.R033.LiteralSignedReads": "9e28caca076fc6631e9b1efbf35cf96e059546eafa03afa3c7827dcfa6972520"
+      },
+      "log": "'KiwiLean.R033.original_prefix_as_physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/OrdinaryPrefixRead.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MarkedRowCoordinates",
+      "source": "221b525be4112defdfb539f376706d685c9154be97cb4847f891d20db8020e5c",
+      "object": "7bd7d5d6bfd062c27dcad5e2663f371b2b7d9fed5c7d5bc17fefe0be0d74a6d3",
+      "deps": {
+        "KiwiLean.R033.PhysicalNoiseCoordinates": "c98bd57aea8bc38ef977dca8d8eed41b0017bfc623a9297dadc9f85904952390",
+        "KiwiLean.R033.PairedSparseDom": "8026d232b6ad52a9ca3ef4695eeee9edafac145a2a9124f7c4cb9299b20a03e6"
+      },
+      "log": "'KiwiLean.R033.marked_row_coordinates_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MarkedRowCoordinates.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightMomentGeometry",
+      "source": "42da8e9eef4cb2feb8221dd7477935227127e6f30ca4ada473e47dae452ab213",
+      "object": "2c29000ae3a90d151305585be52d2736938eb9e29da921c7ee460aaa4804892e",
+      "deps": {
+        "KiwiLean.R033.MarkBudget": "b5ba3ca674ec26b510c06c66a6d8e30926dcf641cfd2527ef4d7266e6766d642",
+        "KiwiLean.R033.ProfileConvolution": "e03dee549a1127da4ade13518ed81cc6610c677c1660a075f402dd82bbe7f191"
+      },
+      "log": "'KiwiLean.R033.right_moment_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightMomentGeometry.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ThreeSquareIntegral",
+      "source": "aa4664f57243ea9d658fdf508dabc3edb3113d474e4c408b5dcd40f30d9ce33b",
+      "object": "3cf60fa9472c48157585ecd0a6c0fc17dfcb2c0a3f04dd69075beae1ece07ed7",
+      "deps": {},
+      "log": "'KiwiLean.R033.three_square_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeSquareIntegral.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalErrorMoment",
+      "source": "73bb0dde0f86497f67259dc417a73b714e2a3ace64a4bd78dc798433932ba286",
+      "object": "2fb2598bcb4551e8fc51597e3d55f104377f2bb89a388cf15a735318f5dac45a",
+      "deps": {
+        "KiwiLean.R033.PhysicalOrderDefs": "56009acd9c81d06c968decefbd6420b0dac79df23f116bdb827cd42e70559d16",
+        "KiwiLean.R033.ThreeSquareIntegral": "3cf60fa9472c48157585ecd0a6c0fc17dfcb2c0a3f04dd69075beae1ece07ed7"
+      },
+      "log": "'KiwiLean.R033.physical_error_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalErrorMoment.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalMultipleLevels",
+      "source": "3392cef759322f85beebf1bc583bbf61062055384a45e420e56cf80e06af2b5b",
+      "object": "2b1812fe8e7b3b04d816595e63e98e7716ed0ed553ec0019e405f27f8cb24386",
+      "deps": {
+        "KiwiLean.R033.ClippedPairedDensity": "0121dfa8b9fc51fff77ed299e020d9827a8832e9e76ebd46d35175338e9757dc",
+        "KiwiLean.R033.SparseDensityPower": "c9d115a3e8935e82c50297b7a50f3a97b7694ac54ed2afddf2dae6c4aeac9971",
+        "KiwiLean.R033.WindowChainBridge": "48122d5fffdba2507d0ab331ca96e5c189905b2be7720ded4af19f5f8260214b",
+        "KiwiLean.R033.SectionFacade": "06dc7fee0d805806ebc8db911101049f0c572bf703c2d5bc09b30da5f136f624",
+        "KiwiLean.R033.SparseWeightReady": "6a15cbb68580ef10d8f027be7926eb5e7f4e9108e2db03583a6c44ee044b93c4",
+        "KiwiLean.R033.MarkHolder": "89d2a3775b998138b1b275cc8c701e10a584d644bc65c7fa4c7d1fbddafe8ca4"
+      },
+      "log": "'KiwiLean.R033.physical_multiple_levels' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalMultipleLevels.lean"
+    },
+    {
+      "module": "KiwiLean.R033.MarkedReplicaPullback",
+      "source": "75931479319ecc6ae857be688c0c7f3413d42b9d70b07378f9ee122016fdd568",
+      "object": "3da5e2fd65c61629ad70b75f4e639ef7322f3e44b360cd43e4ebb5f14f90b514",
+      "deps": {
+        "KiwiLean.R033.MarkedRowCoordinates": "7bd7d5d6bfd062c27dcad5e2663f371b2b7d9fed5c7d5bc17fefe0be0d74a6d3",
+        "KiwiLean.R033.SelectedPhysicalWindow": "58a961fd9414f2ac780967bdf23d8a37f91eed35162462cec939c9073c9f3871",
+        "KiwiLean.R033.ClippedReferenceValue": "8435b024382f325ce5a5dcdcdfae4e127080561350056a5d77f860bb332096e4",
+        "KiwiLean.R033.DoubleSection": "65703f3add4964534de27508321c94c4215f4c5910518f1a45ae8dd3eb33319f"
+      },
+      "log": "'KiwiLean.R033.replica_pair_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/MarkedReplicaPullback.lean"
+    }
+  ]
+}
