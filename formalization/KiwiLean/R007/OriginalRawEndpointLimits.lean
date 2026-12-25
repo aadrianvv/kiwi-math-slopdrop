@@ -40,7 +40,8 @@ theorem raw_endpoint_limits_from_semigroup {Ω:Type} [MeasurableSpace Ω] {P:Mea
   let b:=fun i j h s=>P.real (rawPinCap J R (L h) s D η (e h) u v (optionalRaw i A) (optionalRaw j B))
   have L0(j):0≤L j:=Nat.cast_nonneg _
   have RL(j):R≤L j:=by
-    exact (Nat.le_ceil R).trans (by exact_mod_cast (Nat.le_add_left m j))
+    change R≤((j+m:ℕ):ℝ)
+    exact (Nat.le_ceil R).trans (Nat.cast_le.mpr (show ⌈R⌉₊≤j+m from Nat.le_add_left m j))
   obtain ⟨M,UM⟩:=soft_scale_bounds law D0 η0 cp hard
   obtain ⟨_,_,cap⟩:=soft_vs_caps law η0
   obtain ⟨c,d,c0,d0,E⟩:=raw_marked_cap_estimate law η0

@@ -40,7 +40,7 @@ theorem cap_ramp_L2_price (l r:ℝ) {h:ℝ} (hh:0<h):
     rw [a,b,u,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (indicator_nonneg (fun _ _=>zero_le_one) x)]
     exact cap_ramp_point_error l r hh x
   have sz:volume.real S≤2*h:=by
-    apply (measureReal_union_le (μ:=volume)).trans
+    apply (measureReal_union_le (μ:=volume) (Icc l (l+h)) (Icc (r-h) r)).trans
     rw [volume_real_Icc_of_le (by linarith : l≤l+h),volume_real_Icc_of_le (by linarith : r-h≤r)]
     linarith
   have normU:‖U‖=sqrt (volume.real S):=by

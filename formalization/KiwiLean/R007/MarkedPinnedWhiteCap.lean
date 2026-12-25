@@ -29,7 +29,7 @@ theorem marked_pinned_white_cap {Ω Ω' ι κ:Type} [MeasurableSpace Ω] [Measur
   have hs:∀i,s i∈Icc 0 (L+S+L):=by
     rintro (q|i|j)
     · exact cap_time_mem hL hS q
-    · change L+(l i:ℝ)∈_;obtain a:=(l i).property;obtain b:=hl i;constructor <;> linarith
+    · change L+(l i:ℝ)∈_;have a:(l i:ℝ)≤0:=(l i).property;have b:=hl i;constructor <;> linarith
     · change L+(S+r j)∈_;obtain ⟨a,b⟩:=hr j;constructor <;> linarith
   let E:Set ((CapIndex⊕(ι⊕κ))→ℝ):={x|(∀i,x (.inl i)≤capThreshold L D η i) ∧
     (fun i=>x (.inr (.inl i)))∈A ∧ (fun j=>x (.inr (.inr j)))∈B}
