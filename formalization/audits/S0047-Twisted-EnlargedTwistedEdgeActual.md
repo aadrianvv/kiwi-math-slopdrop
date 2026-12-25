@@ -1,0 +1,14 @@
+# Split-Specht physical three-block replay
+
+All low-four-row-sum targets (width at least two) for every size at least 275 have both signs in the square of the prescribed source. This does not claim the high-four-row-sum case or the whole ranked statement. Lean 4.35.0, single native verifier; no sorry, new axioms or unchecked evaluation. Each row gives the source SHA-256, native object SHA-256 and cold or incremental target time in seconds.
+
+```tsv
+module	source_sha256	olean_sha256	replay_seconds
+KiwiLean.S0047.EnlargedTwistedEdgeHall	f3bbcb9c5c0832940022a9536c25ec18f7c57bb10283f9cf3016b8c01f70c737	8301ed6bd025be344c4a3bbafbc369e7508ed45b20a95f4360ba96d033b5724b	2.341
+KiwiLean.S0047.EnlargedTwistedEdgePalette	f260e4c5a791e318baa71aaa8502c0e68f486aa6586cc6ebb2418654f4246460	f6ba9557777a8ac9e23e107ba616e79e64b89da6766209238d7d189c2f579d6f	4.541
+KiwiLean.S0047.EnlargedTwistedEdgeColours	296a71a9b2e5f4569f9954398774ea75d32e5f37c0726b9c7ed179e3d74111fd	599dcb8af265b60ba305e93c10a052a9c530ff5adb3536f1102556cb87e9b74d	3.863
+KiwiLean.S0047.EnlargedTwistedEdgeTop	44319fb7525210fbce848d4f71ef0c93a0691383738d45d8f9475aef73e5d675	31c60a37e0ebf8a4b48b9b682c679b249ed66f39ca5c7bc36545cfda73f1bb6f	4.166
+KiwiLean.S0047.EnlargedTwistedEdgeAllocation	2d0348983c171fee1e2f9b34de4acc884680200d2b4479509fed067054e832d5	b99dcb2aa7a814ecff5cce8083d7312e989747f425f8c39d61e0d2f58137547c	4.451
+KiwiLean.S0047.EnlargedTwistedEdgeComplete	414d850dfa7bef715bf14ec07affe38298b4b5f18d964e366ab35e15a009c7f9	e194323c25784b4d4aca1c73eff53c170e2f7c59ec7b65afc453c3502d603ce8	4.179
+KiwiLean.S0047.EnlargedTwistedEdgeActual	a1956fcbe336ce111329ff142eef0f660bae76ec7312755b86836b6e9efd15f8	dcc449cb10cb497e1cfa3c9082f75aab74bf4cfe0e8d23011d6624278977dcd8	4.941
+```
