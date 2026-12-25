@@ -123,3 +123,27 @@ the conjecture was found.
 a range of m, d, j, n. Parts 3 and 4 are floating-point sanity tests and are not part of the proof. Part 3 builds the values yᵢ as in the
 proof for m = 1, d = 2 (uniform, Cantor and clustered points) and tests 300 Lipschitz functions per point set, 100 of them chosen greedily
 to avoid the values. Part 4 tests Lemma 2. The last line of the output should be `all assertions passed`.
+
+## Remarks added after the review
+
+An independent AI referee tried to break the proofs and found **Theorem A, Proposition B and Lemma 2 correct, with
+no repair needed** ([report](../lipschitz-review/REPORT.md)). The case m = d ≥ 2 is still open, as stated above.
+Not human peer review.
+
+1. **Capacity recursion:** the total rounding loss is below 4/3, because Rᵐ/qᵈ ≤ 2^{−d} ≤ 1/4, so the root
+   capacity exceeds 5/3. **Induction step:** the distribution of small cubes does not depend on f, children use
+   disjoint indices, and the final error is at most 3/4. **Reduction to finite sets:** fine, and the same as in
+   the source.
+2. **Source (arXiv v2).** The definition covers Lipschitz functions with any constant; repeated and accumulating
+   points are allowed. **What is new:** sufficiency for 2 ≤ m < d with no condition on how the points are
+   distributed. **Already covered by the source's Theorem 2:** sequences carried by a Lipschitz curve (clusters;
+   thin annuli when m = 2). A case that needs Theorem A: sparse filled discs for m = 2, d = 3; a sentence on this
+   could be added.
+3. **Sanity test (m = 2, d = 3).** The proof uses only the number of points in each smallest cube, so it does not
+   need spread-out points. The referee's script used the true constants on four point configurations with 1500
+   random Lipschitz functions per setting: the error never exceeded 0.688, against the proof bound 0.75.
+4. **Literature.** No progress on Conjecture 3 found: OpenAlex and Crossref list no citing works; arXiv, zbMATH,
+   Zenodo and web searches found nothing, mostly at title level. Not tried: Google Scholar, MathSciNet; the
+   published Mathematika text was not seen.
+5. **Not checked:** the source's Theorem 1 in detail; sharpness of the logarithmic power in Proposition B; the
+   informal remarks on m = d.
