@@ -190,7 +190,7 @@ Priority checking remains separate.
 
 ## Reproducibility
 
-**MIXED.** The finite bridge in the binary exceptional range is **THEOREM-CRITICAL**:
+**Original written-proof replay: MIXED.** The finite bridge in the binary exceptional range is **THEOREM-CRITICAL for that written proof only**:
 [`checks/verify-monic-sharp-onset.py`](checks/verify-monic-sharp-onset.py) enumerates all
 $`29`$ exceptional triples $`(q,e,k)`$ with $`q<64`$, $`q<e<2q`$,
 $`\kappa_{e+q}\le k<\kappa_e+e-q`$, checks the three conditions of the uniform argument for
@@ -201,3 +201,20 @@ parts since $`p=2`$) for the remaining four. The added script
 36 small cases against the recurrence, the iff statement for $`p\in\{2,3,5,7\}`$ and
 $`d\le24,18,14,12`$ (3640 cases), and a recount of the 29 triples. Commands and expected
 output: [`checks/REPLAY.md`](checks/REPLAY.md).
+
+## Lean ranked closure
+
+[`audit_a3_ranked_closure`](../../../formalization/KiwiLean/AuditA3Closure.lean)
+proves the complete ranked iff for every prime `p`, positive degree `d`, and every
+precision `k`. The Lean `maxRoots` is proved to be the genuine maximum over monic
+integer polynomials by an attainment theorem and a universal competitor bound.
+All recurrence laws and the exceptional binary bridge are local Lean theorems.
+In particular, the residual enumeration, recurrence table, and exceptional ratios
+are checked with `decide +kernel`; the Python bridge above is historical sanity,
+not a premise of this closure.
+
+From `formalization/`, run `./replays/check-audit-a3-cold.sh`. The strict 16-module
+cold replay passed with fresh source hashes, warnings as errors,
+`--error=hasSorry`, and 32 axiom reports using only `propext`,
+`Classical.choice`, and `Quot.sound`. See
+[the scope and verification record](../../../formalization/AUDIT-A3-SCOPE.md).

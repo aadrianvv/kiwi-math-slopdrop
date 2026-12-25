@@ -1,14 +1,15 @@
 ---
 id: Audit A3
-rank: 22
+rank: 1672
 path: results/algebra-and-coding/audit-a3-monic-padic-root-stabilization/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — the recurrence, saturation and p>=d case are the MO 515610 asker's; no earlier proof of the exact onset found
-replay: PASS
-computation_role: MIXED
+replay: formalization/replays/check-audit-a3-cold.sh — strict 16-module cold replay, 32 allowed-axiom reports
+computation_role: MIXED for the original written proof; SANITY-ONLY for the Lean closure
 status_change: none
 math_repairs: 0
 open_gaps: 0
@@ -104,3 +105,11 @@ general $p$, knapsack over $\le p$ parts): brute force vs recurrence in 36 cases
 ## 8. Open gaps and coordinator requests
 
 None.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Audited the actual Lean maximum: `rootsMod` contains residues in `range (p^k)` with divisibility of the integer evaluation, and `maxRoots_attained` plus `rootCount_le_maxRoots` prove that `maxRoots` is the genuine maximum over monic integer polynomials of the prescribed degree. Added `audit_a3_ranked_closure` for the complete prime/positive-degree/all-precision iff.
+
+The first strict replay passed, but review found that the large `smallCheck_all` certificate used plain `by decide`. It was changed to `decide +kernel`, and the entire replay was rerun from empty local oleans with fresh hashes. The final 16-module replay exited zero with 32 reports using only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The Python finite bridge described in the original review was theorem-critical for that written proof, but it is **not** a premise of the Lean closure: the residual enumeration, recurrence table, and four exceptional ratios are all kernel-checked locally. See `formalization/AUDIT-A3-SCOPE.md`.

@@ -161,7 +161,7 @@ private def smallCheck (q : ℕ) : Bool :=
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 5000000 in
-private theorem smallCheck_all : (List.range 64).all smallCheck = true := by decide
+private theorem smallCheck_all : (List.range 64).all smallCheck = true := by decide +kernel
 
 private theorem small_binary_good_or_exception {q e k : ℕ} (hq : q < 64)
     (he : q < e) (he' : e < 2*q) (hlo : κ₂ (e+q) ≤ k) (hhi : k+q < κ₂ e+e) :
