@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Exact shared original sample: the two signs at each of both independent ends form four actual independent physical Gaussian processes, including the terminal incomplete dyadic block and an exactly zero continuation; all identities are simultaneous over continuous test times. Exact Borel section domination on arbitrarily selected clipped rows, and original signed coefficient prefixes at all frequencies down to zero. No full prefactor claimed.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.CutPhysicalError",
+      "source": "e00b0e47446dc6ac042932c3f998262d10cef76af5380dc4259f6d24ce53b6cb",
+      "object": "1cd25611429f3c311cc6c221b5a0eb3b2562b712d491b1ee3f44b5260f92c901",
+      "deps": {
+        "KiwiLean.R033.SignedOrderingProfiles": "93d64fee09e4f4428d7fa2ae537e72dfbb7ad08bed92c6520f62838afc415b36",
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.physicalAtomRead_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.own_opposite_original_block' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/CutPhysicalError.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedSelectionOps",
+      "source": "fe7d6fa20b99d95ef63f287a930f7c5697ee5328c443ba21d51b94e92039d25c",
+      "object": "ecd03c9107973924cd228e9f826cbdeb816eefe7b36d0533e27bf6bbb69b0bf1",
+      "deps": {
+        "KiwiLean.R033.SelectedSumDifference": "fc13b76fcea14cbe8ed6eaca018951a55c814a6805c63181fe03dc11827c153e",
+        "KiwiLean.R033.ClippedNoiseChain": "21d83e4ca19e1cd31ac35a8b9c48f7c6dd20f55a5a77525dcec994a6bb32bec8",
+        "KiwiLean.R033.DyadSelectionOps": "bfa157ab483677e7df123a86321bd8bea4fa6eafba89d517cd70ef724e01c64c"
+      },
+      "log": "'KiwiLean.R033.clipped_selection_change' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedSelectionOps.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedSparseSection",
+      "source": "5c2d26f6938ae75d67ae957db04d95c14e594304a6355046437b226d7f7e3d57",
+      "object": "55333fe50e8223f3afabde58c460d4f44d4922b8550db7fb28a512dccf2c09d2",
+      "deps": {
+        "KiwiLean.R033.ClippedChainRead": "2fbfd7c7c01b486e84268bc1ddbd7da39f0d76d4901b939a4231c4caaafef40c",
+        "KiwiLean.R033.ClippedSelectionOps": "ecd03c9107973924cd228e9f826cbdeb816eefe7b36d0533e27bf6bbb69b0bf1",
+        "KiwiLean.R033.DyadPathCore": "fc6aa6e47d64d7e6f65120fa4f415422bfbc3374ee6b3f8f45a8d8ef433efbee",
+        "KiwiLean.R033.WindowChainInput": "4bb2bc452e6c920a969f774e09aa5ddaf81ffc186c1b761cf09e010a0aa9dad8",
+        "KiwiLean.R033.SectionInput": "947a0ae6d282065040380871b56aacd127a156ce290a6871550e514addbe31df"
+      },
+      "log": "'KiwiLean.R033.clipped_sparse_brownian_section' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedSparseSection.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SelectedPhysicalWindow",
+      "source": "286e690a935151eb5ee8c6ee1cc35fb87fd965cbfacfb915d13019ea16e5307a",
+      "object": "58a961fd9414f2ac780967bdf23d8a37f91eed35162462cec939c9073c9f3871",
+      "deps": {
+        "KiwiLean.R033.ClippedSparseSection": "55333fe50e8223f3afabde58c460d4f44d4922b8550db7fb28a512dccf2c09d2"
+      },
+      "log": "'KiwiLean.R033.selectFront_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.selectedKacWindow_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SelectedPhysicalWindow.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedSparseDensity",
+      "source": "b8afb08733117b56b59e6d727fc4b876ea5f703cd806ad6c8c94b9dabea8557b",
+      "object": "132e1f524b9280e29c01e813e2b2d2141559fb5fd203bd36877246df4a7b0cfc",
+      "deps": {
+        "KiwiLean.R033.ClippedSparseSection": "55333fe50e8223f3afabde58c460d4f44d4922b8550db7fb28a512dccf2c09d2",
+        "KiwiLean.R033.SparseWeightInput": "12594c888805fa61bc73eab3d2761c5db2cde6095057442409f51570e344007f"
+      },
+      "log": "'KiwiLean.R033.clipped_sparse_weighted_density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedSparseDensity.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedOneDensity",
+      "source": "6b3f33bfe209e30a0345a98215600c3cb59c4187f4764990a51bfb12584329da",
+      "object": "b9b51d2d46951711774818107d24b63d4f51f3a03cf6c41fceee044c98869fc9",
+      "deps": {
+        "KiwiLean.R033.SelectedPhysicalWindow": "58a961fd9414f2ac780967bdf23d8a37f91eed35162462cec939c9073c9f3871",
+        "KiwiLean.R033.ClippedSparseDensity": "132e1f524b9280e29c01e813e2b2d2141559fb5fd203bd36877246df4a7b0cfc"
+      },
+      "log": "'KiwiLean.R033.true_clipped_one_density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedOneDensity.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalNoiseCoordinates",
+      "source": "f5594385d9805f370860a834b01575556836f603f5956b3ba29b72a37e31f66c",
+      "object": "c98bd57aea8bc38ef977dca8d8eed41b0017bfc623a9297dadc9f85904952390",
+      "deps": {},
+      "log": "'KiwiLean.R033.paired_noise_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.first_two_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalNoiseCoordinates.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalPairReference",
+      "source": "7ea3d902b6593b3a7a545e8a2a84ffe3719f8c2a54e7134eeb8e89e8b50d9cbc",
+      "object": "09dc193048c1824a4f979e33e553ca4000d362e6ab21933a3de91778c1e3e66f",
+      "deps": {
+        "KiwiLean.R033.PhysicalNoiseCoordinates": "c98bd57aea8bc38ef977dca8d8eed41b0017bfc623a9297dadc9f85904952390",
+        "KiwiLean.R033.ClippedReferenceValue": "8435b024382f325ce5a5dcdcdfae4e127080561350056a5d77f860bb332096e4",
+        "KiwiLean.R033.WindowChainInput": "4bb2bc452e6c920a969f774e09aa5ddaf81ffc186c1b761cf09e010a0aa9dad8"
+      },
+      "log": "'KiwiLean.R033.physical_pair_reference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalPairReference.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ObservableFourReference",
+      "source": "3088f7280798f0d2052fc304c0a364afd123fd8b0b949417f5f35b3117b3527c",
+      "object": "d401fa53d0f3bc3f75d0f207636a7e651195fa7ab49ef638eae503ba98e222c0",
+      "deps": {
+        "KiwiLean.R033.PhysicalPairReference": "09dc193048c1824a4f979e33e553ca4000d362e6ab21933a3de91778c1e3e66f",
+        "KiwiLean.R033.WindowChainBridge": "48122d5fffdba2507d0ab331ca96e5c189905b2be7720ded4af19f5f8260214b"
+      },
+      "log": "'KiwiLean.R033.physical_four_reference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ObservableFourReference.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RightOriginalRead",
+      "source": "4bb8062f0d16b0a715bb0ca12f1e6e1fbc19a2743dd7f9c702bee7ffe4dda699",
+      "object": "c8d998fcb478db198bcd70878f7ee1a5773cbb28403c9ef45b51ba0ea2cb24b8",
+      "deps": {
+        "KiwiLean.R033.RightSignBlock": "2b5ea3bd7346e1d529e9fc1a875dabb757aeef1b34d25c8e393717055fe6ce03",
+        "KiwiLean.R033.LiteralSignedReads": "9e28caca076fc6631e9b1efbf35cf96e059546eafa03afa3c7827dcfa6972520",
+        "KiwiLean.R033.PrefixDyadSum": "1ff6478960ddc62658e0b6181eabd8b8445adc3e22fd1607b7a9c9aedefc7fd3",
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d"
+      },
+      "log": "'KiwiLean.R033.right_original_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RightOriginalRead.lean"
+    }
+  ]
+}
