@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Weak-compactness and passage of arbitrary finite Borel marks via a uniform square-probability bound, without any zero-atom restriction. General closure tools, not yet the complete physical persistence ratio.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.EventualCoordinateTight",
+      "source": "d4adf0bc47e74772695461e7b58d4d6a225d9766f381256edfc71d97e19ecaab",
+      "object": "003cfec5b6262b1b3cc497daabaee02db63fbb71b12f61f14c8115c26fc24844",
+      "deps": {
+        "KiwiLean.R033.MarkTight": "42d8d2abd7c05020690ea9eb29c4f64fc9f63692c940abbc67f3d4609869ea6b"
+      },
+      "log": "'KiwiLean.R033.compact_of_eventual_coordinate_squares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/EventualCoordinateTight.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PricedStreamCompact",
+      "source": "2b0fa10cb2f7125d1363661fc6c04f12e9faef4867202e783cfd36879dc84a2d",
+      "object": "72b9c2b9e5400259eb1ccdae41958f599ead8cc27858ac0fec5c066f9bc75953",
+      "deps": {
+        "KiwiLean.R033.EventualCoordinateTight": "003cfec5b6262b1b3cc497daabaee02db63fbb71b12f61f14c8115c26fc24844",
+        "KiwiLean.R033.ConditionalStreamLaw": "0442c9c9832de0b72ac4652bb6138807ac23539e55de4277640ef95b74fdd2fa"
+      },
+      "log": "'KiwiLean.R033.priced_stream_compact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PricedStreamCompact.lean"
+    },
+    {
+      "module": "KiwiLean.R033.WeakPrefixPrice",
+      "source": "1e7443ef5f7bc355717c0bdf18a267ba2b4f281f7a19889ac7224de51be36eb3",
+      "object": "4d02d55cdf62862f51e4aa03890035efba1941747afeef578102c12636e5a01f",
+      "deps": {
+        "KiwiLean.R033.ConditionalStreamLaw": "0442c9c9832de0b72ac4652bb6138807ac23539e55de4277640ef95b74fdd2fa",
+        "KiwiLean.R033.WeakSquareProbability": "9f5b7ca98216a43e0fda8c31949173015cfda98b666726d0f38b9ecf37f36d0c"
+      },
+      "log": "'KiwiLean.R033.weak_prefix_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/WeakPrefixPrice.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RawPrefixObservables",
+      "source": "537ed606ff875d56be33889a641574a7a9e064441ce5664c2332b3394b37c4e2",
+      "object": "f8a69539afacc7c0e14b7d5a39778e4e6fe67e600d275b593b58380914e00bdb",
+      "deps": {
+        "KiwiLean.R033.PhysicalStreamDefs": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+        "KiwiLean.R033.PrefixCutGeometry": "87a329d349fab29a8ee9fee8236ccf892e45d3a9acff2f84f8aec5c32297206e"
+      },
+      "log": "'KiwiLean.R033.rowSiteRead_actual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RawPrefixObservables.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SquareSetwise",
+      "source": "b0475f6708f0c65d892dc3e92ef321cdb8a8713b5c8f9f788379386c29784408",
+      "object": "a888f11181fa1982a4f9d2781de5846e4c7f326745fea36ddc74cc33f898a2f8",
+      "deps": {},
+      "log": "'KiwiLean.R033.setwise_from_square_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SquareSetwise.lean"
+    }
+  ]
+}
