@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The complete infinite iid coefficient law survives dyadic assembly and the finite reversal and shared middle use disjoint sites for every degree. Also verifies simultaneous two-pulse discrepancy on arbitrary cropped Gaussian blocks, the Brownian comparison witness and all eligible logarithmic moments. This does not yet prove the leading Kac persistence equivalent.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.DyadSequenceLaw",
+      "source": "8a8fe7ae63b1c5cad7cfb8560cdd7c5786b21b3fbdd3d9982287106e24760640",
+      "object": "5ce0a9d0c24354a0e3e663e65888173a37e2ab214fe3bda4fda26afdef274f79",
+      "deps": {
+        "KiwiLean.R033.DyadCoordinates": "d21d5a2dcf8c6b104dbcf794f289da634e0dd4fd23338110dcd5d99f2cce83b5"
+      },
+      "log": "'KiwiLean.R033.genuine_iid_from_dyadic_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/DyadSequenceLaw.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalStreamDefs",
+      "source": "b033035e6cd708dbe277de5cf2e532e83ea3a16ded9792bd43e233f8522365fc",
+      "object": "ff9501def679953a05c88786a5d5e1005fa84b471d2f7fe348b5aa9be359e88d",
+      "deps": {
+        "KiwiLean.R033.DyadSequenceLaw": "5ce0a9d0c24354a0e3e663e65888173a37e2ab214fe3bda4fda26afdef274f79",
+        "KiwiLean.R033.InterleavedIID": "2688ed90e41042b2ed2acf7166877719dda2428693bfe7da6043fdd82893ad42",
+        "KiwiLean.R033.SignBlockPriceDefs": "370bf32653c6a97d620547f81a941301bc980b85341b9cec248a2b7db6ace869"
+      },
+      "log": "'KiwiLean.R033.raw_dyad_site' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalStreamDefs.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ThreeOrderingLaw",
+      "source": "ed3e4664e039f7b6662569a583fbb6a7e6b28a491748e2f6d0b11ca54fe70b80",
+      "object": "11571ca56687ad2a9ee57f26e136d141586eb3e80996cb0091b97717da93dbf0",
+      "deps": {
+        "KiwiLean.R033.DyadSequenceLaw": "5ce0a9d0c24354a0e3e663e65888173a37e2ab214fe3bda4fda26afdef274f79"
+      },
+      "log": "'KiwiLean.R033.whole_end_iid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ThreeOrderingLaw.lean"
+    },
+    {
+      "module": "KiwiLean.R033.TwoPulseScalarBound",
+      "source": "e1fa67b7c83d7def9f97dd1c5c672471f93297e2d63c9f41849d2491266a6efd",
+      "object": "87817a4dd5ae9b3386e8beb3c86407bdd41d1e662a634c84643a18ea8d83e0ea",
+      "deps": {
+        "KiwiLean.R033.ClippedOpposite": "409ca454c938380b43ce92cf159a4972aed5c0fd13e5e776e9ce092003dd3d87",
+        "KiwiLean.R033.ClippedPhysicalReads": "daff6f4dfcdfc4b6487baf6485a01b295dcb582bfa620df31df771dfd889a7ff"
+      },
+      "log": "'KiwiLean.R033.two_pulse_scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/TwoPulseScalarBound.lean"
+    },
+    {
+      "module": "KiwiLean.R033.IntegratedQuarterWitness",
+      "source": "316ff9879d7485edca91271263a59dde2e4ca8483be5ed8c7b2ceb434f4a15b5",
+      "object": "f132b600a424ab1c414c6a602e4760bd97d0575cc8b2e650fd19bffb12181895",
+      "deps": {
+        "KiwiLean.P4b.FBMCanonical": "48e1def4dfa424d67c3102d4b56bc6777912464828e239bae6d1272104839565",
+        "KiwiLean.P4b.QuarterBenchmark": "33915ccbf8c5ef7f4492d122a404be99cb426719d24db39a6db952e7f3181daa"
+      },
+      "log": "'KiwiLean.R033.integrated_quarter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/IntegratedQuarterWitness.lean"
+    },
+    {
+      "module": "KiwiLean.R033.PhysicalHolders",
+      "source": "c62bde0e41b7ddfd11aa6b7e3b1d64067b9f4bd9fdcabca980cf75f3f1069105",
+      "object": "d4ed91f6f82905fe897c7f4de32b4d276e670524249fe0c5a8a361c51ed7f9cc",
+      "deps": {},
+      "log": "'KiwiLean.R033.physical_holder_choice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PhysicalHolders.lean"
+    },
+    {
+      "module": "KiwiLean.R033.ClippedChainRead",
+      "source": "0361ad460d8c4aa9f8ec7220636b4592ed130e0738ddc50a2529839907677730",
+      "object": "2fbfd7c7c01b486e84268bc1ddbd7da39f0d76d4901b939a4231c4caaafef40c",
+      "deps": {
+        "KiwiLean.R033.ClippedNoiseChain": "21d83e4ca19e1cd31ac35a8b9c48f7c6dd20f55a5a77525dcec994a6bb32bec8"
+      },
+      "log": "'KiwiLean.R033.clippedChainRead' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/ClippedChainRead.lean"
+    }
+  ]
+}
