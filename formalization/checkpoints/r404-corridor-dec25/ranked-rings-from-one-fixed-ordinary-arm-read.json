@@ -1,0 +1,137 @@
+{
+  "parent": "c2a44e481445a1bd5ef77097a328dfed2ab4b8fd",
+  "base": "514ca2d7a8be946620710434503a9a5959f55428",
+  "note": "Each entry is a strict, source- and direct Kiwi dependency-bound native Lean receipt; Mathlib is pinned. These modules discharge only their named intermediate statements, not R404 unconditionally.",
+  "modules": {
+    "Dec25CorridorRoundedCenters": {
+      "dependencies": {
+        "KiwiLean.R404.Dec23EuclideanMaxRadius": "0f6b0b39498ba720e5679aa28f03107c60d2bb2e0fd297c4b0b0e2c786145e89",
+        "KiwiLean.R404.TriangularSpatialRounding": "1d2e340d96ee6a20e74d66cca31fe5b47a7c818a988cfea0c0781f0627239264"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "61a2d289acc368cb53786ec39e25afc8b418c57d513942370342a74db48f57cb",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "28a7c61161c75f1ffbf85bcd5d6505240f9c46fed94e84d99caee4c2946b06a2",
+      "peak_rss_kb": 3885120,
+      "source": "82ee4d21a058a746f55bde4fb03ffe970ab2e950c6d71cc5834832cc5c7d428d",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.rounded_center_slip' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.euclidean_slide' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorAnnularSlack": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorRoundedCenters": "28a7c61161c75f1ffbf85bcd5d6505240f9c46fed94e84d99caee4c2946b06a2"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "b01b07da2621a189e82622fc846eb82d124477d0c8db293d185d64d6c24e2f45",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "ab207ba3227b2cdaf24e5e079a78a34add895116e10939cd6bede76ec3c57d05",
+      "peak_rss_kb": 3891344,
+      "source": "e1d0c81c3d8b9530501a41f384cabeff6cea6e267fa4ff8b0538a681267e390d",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.annular_slack' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorFixedShapeAnnulus": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorFaceCylinder": "043a75193321d5b2abfcbd5369bcfa263246c1a5f0f6d983db1c5b306c1d28c4",
+        "KiwiLean.R404.Dec25CorridorPhysicalAxes": "da5fd7a2b8c3a39b3294875fae6963696ce9859eaf32cd8aef6698c61f8acfcf",
+        "KiwiLean.R404.TriangularSpatialRounding": "1d2e340d96ee6a20e74d66cca31fe5b47a7c818a988cfea0c0781f0627239264"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "28a1b8fcad014e072903bf18997233f302f002b796c9c64fe162391fe3e73ef5",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "3869ed09c539ec2182c5604c97266058c7abcaaf686547c63da9e770f1f69c9f",
+      "peak_rss_kb": 3973116,
+      "source": "e558c6ccf6bd2456a2ea5eec0c4f4f529ad9416709d954b9ff9c1bf51552b1e2",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.fixed_physical_annulus' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorArmInnerOrder": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorArmShift": "faaf4f620f1c752acd0e0f78ab80dd426582ce31add46eb4b614e3023b7be5ca",
+        "KiwiLean.R404.Dec25CorridorDiskRadialCore": "c6a87a10e446bd4020ff6ea5dae4b0f768715c2db7a509c12dbd5d34768c8190"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "ee036e0d9565fa7b4184e7ca5a99cdffb78d909cb45a17613187be331e204b7c",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "0eca1efe918d9bdb285f341349692646fb720cd9d2422bc63e3439f6637cdd5d",
+      "peak_rss_kb": 4060940,
+      "source": "a5804d71b3efb68b680de57400d1f471c42313cf7e23c9acc88e4b46c70862ad",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.radial_shifted_ordered' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.radial_gives_ordered' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorFaceSlide": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorAnnularSlack": "ab207ba3227b2cdaf24e5e079a78a34add895116e10939cd6bede76ec3c57d05",
+        "KiwiLean.R404.Dec25CorridorArmInnerOrder": "0eca1efe918d9bdb285f341349692646fb720cd9d2422bc63e3439f6637cdd5d",
+        "KiwiLean.R404.Dec25CorridorArmWires": "c8f4301d6376b6de95503c33d56afc7d4caa2686d8646b9c53010b0402e9e1ec",
+        "KiwiLean.R404.Dec25CorridorFaceCylinder": "043a75193321d5b2abfcbd5369bcfa263246c1a5f0f6d983db1c5b306c1d28c4"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "4f23596ee32f6054a976b88a7322452bc1f23fee1cca1a6dad783342f97e4930",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "0dd68a6918241a505effb2da42e46d60e0b881a5a3c27d3ddcd7fea3999e2178",
+      "peak_rss_kb": 4125480,
+      "source": "2e95aa837caaf817905c6f14cf17d91c907c203a1747139ca264c16aab9305e6",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.face_slide' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorFaceDistribution": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorAnnularMass": "de3ee155a27f4c1f2eb06cc0045afacf307b9df42178d20a0474a2a4f3ef2424",
+        "KiwiLean.R404.Dec25CorridorFaceSlide": "0dd68a6918241a505effb2da42e46d60e0b881a5a3c27d3ddcd7fea3999e2178",
+        "KiwiLean.R404.Dec25CorridorStrictRadiation": "26c5ddf6efa17aab785ae7a05eb83fdac432e49c54408458977e39557ab7490b"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "a0243a0f0dbff294aa8f99bddcb6b232c145fd551dd4a43d8ca808675fb0db29",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "c57cfaed437de00f4701b9025d8443b330de3307e87c199f3a59f2726dd5048d",
+      "peak_rss_kb": 4121092,
+      "source": "f75e296a30a7758e7add62342ffaf30905f0f379f257d4eee3f83340eb676d19",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.face_mass_translation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.face_distribution' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorCornerSandwich": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCauchyPanel": "91805484064d5675c2839b1af9ca9be09a764519b89ab8ba6d7e26be4e3fd7b7"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "f8a7b09f6bb2f7ffde97e30b17a21e7eba6898c84d8568eba9435a702e474918",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "b8e548d1f9316d99bd95e3ccea3936a070e1b2b4f2216ba1b7499314e66aed7e",
+      "peak_rss_kb": 2998688,
+      "source": "389aabc1872de723d5bb497ea490ccb9a0895d8e47fac2529fe5a4c2e8f5b484",
+      "print_axioms": "'KiwiLean.R404.GPSRoom.corner_sandwich_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R404.GPSRoom.eventCauchy_from_arm_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Dec25CorridorRankedFromFaces": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorCornerSandwich": "b8e548d1f9316d99bd95e3ccea3936a070e1b2b4f2216ba1b7499314e66aed7e",
+        "KiwiLean.R404.Dec25CorridorDiskRadialCore": "c6a87a10e446bd4020ff6ea5dae4b0f768715c2db7a509c12dbd5d34768c8190",
+        "KiwiLean.R404.Dec25CorridorFaceDistribution": "c57cfaed437de00f4701b9025d8443b330de3307e87c199f3a59f2726dd5048d"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "49ab9ad88cbf34a283410b0f1bce8d552713361bf5d1ef3c975dae7552876a61",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "d0475a2b935f964ab2578ba47a23dbb1e15792f38ef12f0ed441ccaa3e61cb06",
+      "peak_rss_kb": 4125356,
+      "source": "5f3558671c929501c268164e635790508a4f3c1ea8a7243bafeac8666ddec99a",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.moving_ranked_from_face' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.physical_rings_from_face_tests' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Dec25CorridorOriginAnnularSource": {
+      "dependencies": {
+        "KiwiLean.R404.Dec25CorridorFixedShapeAnnulus": "3869ed09c539ec2182c5604c97266058c7abcaaf686547c63da9e770f1f69c9f",
+        "KiwiLean.R404.Dec25CorridorRankedFromFaces": "d0475a2b935f964ab2578ba47a23dbb1e15792f38ef12f0ed441ccaa3e61cb06",
+        "KiwiLean.R404.Dec25CorridorRecenteredLaw": "e87673311578be5cdcc4b3d9bb51e284b8d884ce5ba169c4db7ec1ac0ea7a602"
+      },
+      "exit": 0,
+      "lean": "4.35.0",
+      "log": "cb93c9c025f1a15a8ae2af20fba7544d3dbcbc115bf02178edbed07a997c825b",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "object": "8a4c5782599376bde61ee54382ee49deeaec71562c0d942eb06eab1860188d63",
+      "peak_rss_kb": 4127152,
+      "source": "346633fabe4b7064b6dc59f9a9e89d78c7dd2f2deffa79661549bf6dee4e2d83",
+      "print_axioms": "'KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms.ranked_rings_from_one_origin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
