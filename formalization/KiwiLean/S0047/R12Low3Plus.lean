@@ -1,6 +1,5 @@
+import KiwiLean.S0047.TwelveFourClassJoin
 import KiwiLean.S0047.QuickExactRank
 namespace KiwiLean.S0047
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 18000
-theorem rect_3_true_numerator : quickRowNumerator 12 (fastSmallChar 2) [6,4,2] [4,4,4] true = (2*Nat.factorial 12:ℤ)*9 := by decide
+theorem rect_3_true_numerator : quickRowNumerator 12 (fastSmallChar 2) [6,4,2] [4,4,4] true = (2*Nat.factorial 12:ℤ)*9:=TwelveFour.num_0_true
 end KiwiLean.S0047
