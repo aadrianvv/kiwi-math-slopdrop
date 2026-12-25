@@ -1,0 +1,14 @@
+(A) M+ - M- = 0.0e+00 ; lhs 0.5668084526 rhs 0.5668084526
+(B) exp(-|x|_1), delta=0.45: min(q+q'') = 0.00153
+(B) exp(-|x|_1), delta=0.25: min(q+q'') = 0.16505
+(B) exp(-|x|_1), delta=0.05: min(q+q'') = 1.93175
+(B) exp(-|x|_1), delta=0.01: min(q+q'') = 2.00046
+(B) (1+|x|_inf)^-3.0, delta=0.40: min(q+q'') = 0.03352
+(B) (1+|x|_inf)^-3.0, delta=0.10: min(q+q'') = 2.13954
+(B) (1+|x|_inf)^-2.3, delta=0.40: min(q+q'') = 0.25228
+(B) (1+|x|_inf)^-2.3, delta=0.10: min(q+q'') = 92.05504
+(C) slope 0.00: mass to the right of the line through (0.3,0): 0.394439758566671
+(C) slope 0.05: mass to the right of the line through (0.3,0): 0.394439758566671
+(C) slope 0.20: mass to the right of the line through (0.3,0): 0.394439758566671
+(C) slope 0.50: mass to the right of the line through (0.3,0): 0.394439758566671
+(C) slope 0.69: mass to the right of the line through (0.3,0): 0.394439758566671

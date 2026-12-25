@@ -4,6 +4,11 @@ AI-generated research drafts. None has been peer reviewed. Each folder holds a
 `PROOF.md` (a question closed at the scope stated in the file) or a `STATUS.md`
 (work in progress, partial, or not solved, with the obstructions found).
 
+## Reopened 25 December 2026
+
+The campaign was reopened on 25 December 2026. Rows added after that date say so; results claimed after it are
+not included in the count below until the count is updated.
+
 ## Status at close (23 December 2026)
 
 The campaign was closed on 23 December 2026. Nothing here has been read by a human expert, and nothing is formally
@@ -121,6 +126,7 @@ Repairs that referees asked for are listed in the "Remarks added after the revie
 | [froberg](froberg/STATUS.md) | Fröberg's conjecture on Hilbert series of generic forms (1985) | **Stopped; nothing is claimed.** The attempt was dropped in its first minutes; the file holds only the source statement and a plan. |
 | [lefschetz](lefschetz/STATUS.md) | Strong Lefschetz property for complete intersections in codimension three | **Stopped; nothing is claimed.** The attempt was dropped in its first minutes; the file holds only the source statement and a plan. |
 | [steiner](steiner/STATUS.md) | M. Pilipczuk's question on Steiner sparsifiers of plane graphs (Barbados 2018, item 21) | **Stopped; nothing is claimed.** The attempt was dropped early; the file holds the source statement and a short literature note. |
+| [floatsmooth](floatsmooth/PROOF.md) | S. Nagy's habilitation thesis (short version, p. 11): do strictly symmetric s-concave distributions with smooth densities have smooth floating bodies? Also, for symmetric s-concave measures, the ninth problem of Nagy–Schütt–Werner (arXiv:1809.10925): when are the boundaries of floating bodies C¹ or C²? | **Claimed, under review (25 December 2026; not yet refereed).** Claim: yes under strictness (no smoothness of the density needed), no without it. A necessary and sufficient criterion for C¹; C^{1,1} when the density has a strict maximum or the support is strictly convex; C^{k+1} for C^k densities; and a positive C^∞ symmetric log-concave density whose floating bodies have corners for all δ near 1/2. Rests on [nsw7](nsw7/PROOF.md). Written very fast; floating-point checks only. Priority: "not found", with zbMATH and four key papers unchecked. |
 
 ## Credits: what is not ours
 
@@ -333,3 +339,5 @@ results below also rest directly on earlier work:
   formula is the referee's.
 - **bangplank**: the proof is A. Balitskiy and D. Krachun's (hexagonmath 2612.01526, December 2026); nothing in
   that folder is ours beyond a reading of their proof and a numerical sanity check.
+- **floatsmooth**: rests on the convexity theorem of [nsw7](nsw7/PROOF.md); the questions are S. Nagy's (habilitation
+  thesis) and Nagy–Schütt–Werner's; S. Bobkov's Theorem 6.1 (2010) is the earlier result for κ ≥ −1.
