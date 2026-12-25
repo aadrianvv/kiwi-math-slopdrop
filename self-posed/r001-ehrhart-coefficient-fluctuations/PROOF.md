@@ -4,9 +4,7 @@ Research draft, 12 December 2026. AI-assisted and unrefereed.
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../review/reports/r001.md)
 
-> **Lean 4:** The [two-way characterization](../../formalization/KiwiLean/R001/FullCharacterization.lean)
-> and [least-period corollary](../../formalization/KiwiLean/R001/PeriodSpectrum.lean)
-> are kernel-checked, with an [axiom-checking replay](../../formalization/replays/check-r001.sh).
+> **Lean 4:** [`r001_ranked_closure`](../../formalization/KiwiLean/R001Closure.lean) packages the independent [two-way characterization](../../formalization/KiwiLean/R001/FullCharacterization.lean), [fixed-index period spectrum and minimal-index corollary](../../formalization/KiwiLean/R001/PeriodSpectrum.lean), exact face indices, and optional origin symmetry using actual positive-dilation lattice counts. The [strict 100-module cold replay](../../formalization/replays/check-r001-cold.sh) passed with 264 allowed-axiom reports; see the [exact scope](../../formalization/R001-SCOPE.md).
 
 Write $L_P(k)=\sum_{i=0}^d c_i(k)k^i$ for the Ehrhart quasipolynomial of a full-dimensional rational polytope in $\mathbb R^d$. Put $f_i(k)=c_i(k)-c_i(0)$. The $i$-index $m_i(P)$ is the least positive integer $m$ such that every $i$-face of $mP$ has affine span meeting $\mathbb Z^d$.
 

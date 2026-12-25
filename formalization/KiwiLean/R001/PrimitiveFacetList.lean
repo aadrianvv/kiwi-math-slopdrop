@@ -4,6 +4,7 @@ import KiwiLean.Wave3_7RationalGraft
 import KiwiLean.Nill.Wave1_1FaceGrading
 import KiwiLean.Nill.Wave1_1ActiveFaces
 import Mathlib.Data.Rat.Lemmas
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 /-! Primitive facet coordinates of an arbitrary full-dimensional rational
 vertex hull, compatible with the signed radial and lattice-slice APIs. -/

@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Tactic
 
 /-! Pointwise Fourier–Motzkin elimination for finite rational inequalities. -/
 namespace KiwiLean.R001
