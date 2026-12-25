@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "pinnedMathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Native: degree-independent first absolute moment of each original coefficient given both surviving Gaussian cuts, geometric tail under a common conditional moment bound, and explicit polynomial prefix charge. General compact endpoint assembly pending. No ranked badge.",
+  "modules": [
+    {
+      "module": "KiwiLean.R033.PointCoefficientPosterior",
+      "source": "fed2c481e5d24b13793b2e9d8bc51dcf2677dc620c7a06866363123421487030",
+      "object": "81b7ee55b02adea388591af092683664abda7ff84f922a037b76525c40d73b79",
+      "deps": {
+        "KiwiLean.R033.SiteObservation": "eda00e176b994c13b1cc9dd476649a9b4f0bcd603454b71420c8223bce15017f"
+      },
+      "log": "'KiwiLean.R033.point_coefficient_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/PointCoefficientPosterior.lean"
+    },
+    {
+      "module": "KiwiLean.R033.SignedCompactBudget",
+      "source": "38b0a80dc80d5e5c2eec9d920950740f7786b6d86e35697285fdb061fee92530",
+      "object": "4410984b61d5e57769f6fc4adad1cdf8d4989c977e90fd419e7f61adafe2f20a",
+      "deps": {
+        "KiwiLean.R033.IIDCovariance": "16dfedfb2a62ed2130c233cfed187f6668171d5c791e169d0f66f2ce6d06a70b"
+      },
+      "log": "'KiwiLean.R033.compact_remainder_osc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R033.compact_remainder_conditional_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/SignedCompactBudget.lean"
+    },
+    {
+      "module": "KiwiLean.R033.RawPrefixCost",
+      "source": "c1d394963b1aedb72afde5f04bef1212c236033f02de05675011b6b6c8d43af5",
+      "object": "46a9a109ea8738cb4fad5839281409109975c6d1d40d835f1a0139a4379997fc",
+      "deps": {
+        "KiwiLean.R033.RawPrefixObservables": "f8a69539afacc7c0e14b7d5a39778e4e6fe67e600d275b593b58380914e00bdb",
+        "KiwiLean.R033.PrefixCauchy": "2eed8e334854473755f45e5af57dcce7b3b8208ec4134c5cae9e695f18370401"
+      },
+      "log": "'KiwiLean.R033.raw_prefix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "path": "formalization/KiwiLean/R033/RawPrefixCost.lean"
+    }
+  ]
+}
