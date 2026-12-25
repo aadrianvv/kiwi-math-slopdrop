@@ -101,3 +101,37 @@ So u ≠ 0 is a continuous solution with g = 0, and (5.19) fails. ∎
 - Nothing is said about ν ≤ 1/2 or ν > 1, where the system is strongly elliptic (Stokes at 1/2).
 - The Cosserat spectrum, including the special role of 1/2 and the ball eigenvalues, is classical (E. and F. Cosserat, Mikhlin, Maz'ya–Mikhlin, Kozhevnikov); the ellipsoid field in Theorem 2 may be known. What is offered as new is only the application to this problem.
 - Priority: OpenAlex, zbMATH, arXiv, Crossref and web searches (25 December 2026), including one restricted to hexagonmath.org, zenodo.org, preprints.org and ssrn.com, found no earlier answer to this problem. Some API queries failed, so this is provisional.
+
+## Remarks added after the review
+
+An independent AI referee looked for an error in every step and found none
+([report](../mazya44-review/REPORT.md)). This is not human peer review. The changes below have not been carried out
+in the text above.
+
+1. **How to present the result (required).** The problem is refuted *as printed*. But the system is strongly
+   elliptic iff ν < 1/2 or ν > 1, so (1/2, 1) is exactly the range where strong ellipticity fails and where null
+   solutions are classical. §5.21 of the same list assumes 1/(1−2ν) > −1; clearing the denominator without regard
+   to sign gives the printed "ν < 1". The intended question is most likely ν > 1, which this text does not answer.
+   This is the referee's inference; no erratum was found. The header should say "false as printed", add the
+   strong-ellipticity remark, and say that ν > 1 is untouched.
+2. **Claim 1 (ν = 3/4, every domain in the class, n ≥ 2): correct.** (Δ + c∇div)(x_n∇h) = (2+c)∇∂_n h for harmonic
+   h; the geometry and size bounds hold in every n ≥ 2 (on balls, s·ratio tends to about 0.50, 0.885, 0.65 for
+   n = 2, 3, 4). Claim 1 alone refutes the printed statement.
+3. **Claim 2 (ellipsoid): correct, all of (1/2, 1) covered,** but an ellipsoid is not literally in the problem's
+   class (no boundary point where ∂Ω coincides with a cone), and the field should be presumed classical: E. and
+   F. Cosserat have an 1898 note on the ellipsoid. State both.
+4. **Claim 3 (a true conical vertex): correct, and proved, not only plausible.** §3.1(i): the referee read
+   Costabel–McIntosh at source; their operator depends only on the fixed ball, not on Ω, so the gap is uniform.
+   §3.2: norm continuity in τ needs one extra sentence (supplied in the report). §3.3 (constant rank) and §3.4
+   (continuity at the vertex) hold. The cones are close to a half-space; for ν ≠ 3/4 nothing is shown for cones
+   that are not Lipschitz graphs. Claim 3 is needed only for "no ν in the range can be saved".
+5. **Other readings.** "Solvable for every g, with the bound" also fails for suitable domains when ν ≠ 3/4 (some
+   smooth data have no W^{1,2} solution; short argument in the report). "Given Ω and ν such that uniqueness
+   holds" stays open, except at ν = 3/4.
+6. **Source.** The list was read in the author's copy linked above, which is quoted correctly; no arXiv version of
+   the list was found (the arXiv number given to the referee by the coordinating session was wrong). The journal
+   version, Maz'ya–Plamenevskii [81] and Kozlov–Maz'ya–Rossmann Chapter 3 were not reached.
+7. **Literature.** No earlier answer found. Several 2026 papers settle neighbouring items of the list (43, 32–35,
+   54, 56); judged by title, none concerns §5.23. Kresin–Maz'ya's half-space kernel is singular exactly at ν = 3/4.
+8. **Not checked:** standard L^p elliptic theory, the Bogovskiĭ and Weyl theorems (used as quoted); no numerics on
+   a domain with a conical dent.
