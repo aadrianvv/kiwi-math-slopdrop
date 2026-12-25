@@ -1,0 +1,73 @@
+{
+  "compiler": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "modules": [
+    {
+      "module": "KiwiLean.R007.ShellGeometry",
+      "receipt": "KiwiLean.R007.ShellGeometry\ta3ac5d41d5dd0c11b3d5f698b88d0ad9547c8cf8c68a0f7814e9fe8406420170\t8741aae53c507f0ab6db3e32ba6802372a99978fc79b03a4e1a621af1c2ad984\t2.796",
+      "axiom_audit": "'KiwiLean.R007.Gaussian.shell_location' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KiwiLean.R007.Gaussian.shell_right' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "source": "a3ac5d41d5dd0c11b3d5f698b88d0ad9547c8cf8c68a0f7814e9fe8406420170",
+      "dependencies": {},
+      "object": "8741aae53c507f0ab6db3e32ba6802372a99978fc79b03a4e1a621af1c2ad984",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "module": "KiwiLean.R007.MiddleGeometricBudget",
+      "receipt": "KiwiLean.R007.MiddleGeometricBudget\tcfbb502edd737dac3a06823ced1de4a3af2fa627aaacc4bdf09d6d87838d0e1f\tc4817b002f852d4bd06f837eed2a45887f52ba821c283a0e2ada19a3502d0bbf\t3.421",
+      "axiom_audit": "'KiwiLean.R007.Gaussian.middle_geometric_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "source": "cfbb502edd737dac3a06823ced1de4a3af2fa627aaacc4bdf09d6d87838d0e1f",
+      "dependencies": {
+        "KiwiLean.R007.ShellGeometry": "8741aae53c507f0ab6db3e32ba6802372a99978fc79b03a4e1a621af1c2ad984"
+      },
+      "object": "c4817b002f852d4bd06f837eed2a45887f52ba821c283a0e2ada19a3502d0bbf",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "module": "KiwiLean.R007.MiddleTubeReduction",
+      "receipt": "KiwiLean.R007.MiddleTubeReduction\tec2287bc7e993102658596ea9e6fd0df0a8b7688d58d15568d9d89a161eeb5b9\t1595780089d94bb6439a43d0ffdba215666255afdd99b57e54703d152f11010a\t5.137",
+      "axiom_audit": "'KiwiLean.R007.Gaussian.middle_tube_of_contact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "source": "ec2287bc7e993102658596ea9e6fd0df0a8b7688d58d15568d9d89a161eeb5b9",
+      "dependencies": {
+        "KiwiLean.R007.MiddleGeometricBudget": "c4817b002f852d4bd06f837eed2a45887f52ba821c283a0e2ada19a3502d0bbf"
+      },
+      "object": "1595780089d94bb6439a43d0ffdba215666255afdd99b57e54703d152f11010a",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "module": "KiwiLean.R007.MiddleTubeInterface",
+      "receipt": "KiwiLean.R007.MiddleTubeInterface\tff2233a19bc6a28c1d2ad0f72803f9b2718f44e57cffad1d46959b5a8ce8d25d\tb70b7d324552097842f9179e5224298e943e77f937f3e59149daf7685b550007\t3.330",
+      "axiom_audit": "'KiwiLean.R007.Gaussian.whole_middle_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "source": "ff2233a19bc6a28c1d2ad0f72803f9b2718f44e57cffad1d46959b5a8ce8d25d",
+      "dependencies": {
+        "KiwiLean.R007.MiddleTubeReduction": "1595780089d94bb6439a43d0ffdba215666255afdd99b57e54703d152f11010a"
+      },
+      "object": "b70b7d324552097842f9179e5224298e943e77f937f3e59149daf7685b550007",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "module": "KiwiLean.R007.ReferenceShellEscape",
+      "receipt": "KiwiLean.R007.ReferenceShellEscape\t31e98b9aa1639229546df5a808cb7a0e9b7bac6f1312478b203e94977eb0e60a\t7da0e4ac054ce0c7a4eb1ca79bf61315e7238ed3f2e5d74db864cf5b8f391d40\t4.440",
+      "axiom_audit": "'KiwiLean.R007.Gaussian.exit_shell_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "source": "31e98b9aa1639229546df5a808cb7a0e9b7bac6f1312478b203e94977eb0e60a",
+      "dependencies": {
+        "KiwiLean.R007.MiddleGeometricBudget": "c4817b002f852d4bd06f837eed2a45887f52ba821c283a0e2ada19a3502d0bbf"
+      },
+      "object": "7da0e4ac054ce0c7a4eb1ca79bf61315e7238ed3f2e5d74db864cf5b8f391d40",
+      "extras": {},
+      "exit": 0,
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    }
+  ]
+}
