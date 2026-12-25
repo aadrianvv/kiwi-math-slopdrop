@@ -211,6 +211,32 @@ theorem face_flip_step {A D M : Finset V} (hD : D⊆A) (hM : M⊆A) {d j : ℕ}
   rw [flip_coefficient hD hM size le, Polynomial.coeff_sub] at c
   exact eq_add_of_sub_eq' c
 
+/-- All proper faces of a (d+1)-vertex simplex give one h-vector entry in
+every degree 0,...,d. -/
+theorem simplex_face_polynomial (A : Finset V) {d : ℕ} (size : A.card=d+1) :
+    ∑ T ∈ A.powerset.erase A,
+      (Polynomial.X : Polynomial ℤ)^T.card*(1-Polynomial.X)^(d-T.card) =
+    ∑ k ∈ Finset.range (d+1), (Polynomial.X : Polynomial ℤ)^k := by
+  let X : Polynomial ℤ := Polynomial.X
+  have ne : 1-X ≠ 0 := by
+    intro he
+    have e := congrArg (fun p : Polynomial ℤ => p.coeff 1) he
+    simp [X,Polynomial.coeff_one] at e
+  apply mul_left_cancel₀ ne
+  rw [mul_neg_geom_sum]
+  have h := proper_interval_weight (R:=(∅ : Finset V)) (Finset.empty_subset A) size X
+  simpa only [Finset.empty_subset,Finset.filter_true_of_mem (fun _ _ => True.intro),
+    Finset.card_empty,pow_zero] using h
+
+theorem simplex_face_coefficient (A : Finset V) {d j : ℕ} (size : A.card=d+1) :
+    (∑ T ∈ A.powerset.erase A,
+      (Polynomial.X : Polynomial ℤ)^T.card*(1-Polynomial.X)^(d-T.card)).coeff j =
+      if j≤d then 1 else 0 := by
+  rw [simplex_face_polynomial A size,Polynomial.finsetSum_coeff]
+  simp only [Polynomial.coeff_X_pow,Finset.sum_ite_eq,Finset.mem_range]
+  simp only [Nat.lt_succ_iff]
+
+#print axioms simplex_face_coefficient
 #print axioms face_flip_step
 #print axioms shell_weight
 #print axioms shell_coefficient
