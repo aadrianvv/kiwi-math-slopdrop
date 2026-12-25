@@ -81,6 +81,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#7**. The [angular estimate](../../KiwiLean/R404/RingRoughNetStable.lean) uses unpainted path tests. [Shell observations](../../KiwiLean/R404/RingRoughBareSnapshot.lean) retain only the padded guard.
 * **#33**. [High cases](../../KiwiLean/S0047/EnlargedShortSignedHigh.lean) reduce to levels 8 and 9 and the short arm seeds. The [index-ten reduction](../../KiwiLean/S0047/EnlargedTenResidualSigned.lean) isolates the narrower cases.
 
+## Eleventh proof checkpoint
+
+* **#12**. [Weak convergence from orthants](../../KiwiLean/R007/ExactWeakOrthants.lean) reduces the five limits to mass and tightness bounds for the damped measure, plus convergence of ordinary orthant masses. This works even with atoms on the faces. The [layer integral](../../KiwiLean/R007/ExactQuarterLayerLimit.lean) handles the damping.
+* **#7**. The [raster comparison](../../KiwiLean/R404/RingRoughRasterSnapshot.lean) now uses unpainted path events throughout, plus a centred face-arm witness and a marginal upper bound.
+* **#33**. [Index ten through radius nine](../../KiwiLean/S0047/EnlargedTenThroughNine.lean) establishes both signed multiplicities for the high nonhook cases in this range. [Index twelve](../../KiwiLean/S0047/EnlargedTwelveHighActual.lean) now uses the certified short-arm seeds and requires regular levels 8 and 9.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a
