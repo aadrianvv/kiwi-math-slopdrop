@@ -1,6 +1,10 @@
-# Wave 51.2: exact finite singleton law
+# Wave 51.2: exact singleton law and zero-radius forests
 
-Replay: `bash formalization/replays/check-wave51-2-forest.sh`.
+Status: ✅ `KiwiLean.Wave51_2.wave51_2_ranked_closure` proves the complete ranked statement and passes the strict 16-module cold replay with 15 allowed-axiom reports.
+
+Replay from `formalization/`: `./replays/check-wave51-2-cold.sh`.
+
+The closure has two components. First, for every admissible histogram `h`, positive `m < h.length`, and `j < m`, `forestPmf h m j` equals `hypergeomPmf (h.length-1) (h.count (-1)) (m-1) j`. Second, for nonnegative degree weights with positive leaf weight and nonsummable weight series at every positive radius, every fixed positive `m`, every size sequence tending to infinity, and every size with positive partition function, the actual recursive plane-forest probability of exactly `m-1` singleton components and one remaining component of size `n-m+1` tends to one. The positive-partition-function premise is exactly the source's restriction to admissible sizes, including weight supports with gaps.
 
 For a fixed histogram on `n > m > 0` vertices and ordered components,
 the proportion of forests with exactly `j` singleton components equals
@@ -57,4 +61,6 @@ series at every positive argument), and positive partition functions.
 The cycle lemma and zero-radius leaf concentration are not claimed
 as new mathematical results. The exact conditional singleton law and
 its stronger forest consequence are the contributions verified here.
-No external theorem premises, computation, rank or badge edits.
+## Strict verification
+
+The cold replay checks all 16 source hashes and rebuilds every local module from an empty local olean directory with `-j1 -DwarningAsError=true --error=hasSorry`. All 15 reports use only `propext`, `Classical.choice`, and `Quot.sound`; the script rejects `sorry`, `admit`, `native_decide`, and custom axioms. No external theorem or computation is a premise. The older Python forest enumeration remains sanity-only.

@@ -1,13 +1,14 @@
 ---
 id: Wave 51.2
-rank: 10
+rank: 1672
 path: results/analysis-probability-and-optimization/wave-51-2-berzunza-ojeda-janson-zero-radius-forests/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — leaf concentration is Janson 2012 Thm 10.4/7.11; the answer to BOJ Problem 3.4 is a short corollary
-replay: ADDED-PASS
+replay: formalization/replays/check-wave51-2-cold.sh — strict 16-module cold replay, 15 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
 math_repairs: 0
@@ -69,3 +70,9 @@ The proof needs no computation. Added `checks/check-forest-singleton-law.py` (SA
 
 No open gaps. Status changed ⬜→⚙️ (sanity-only check added). Requested `catalog.tsv` edits for `Wave 51.2`: `status`/`has_checks` → `⚙️`; `credit_and_scope_notes` →
 "Source arXiv:2009.00572 / CPC 31 (2022) Problem 3.4. Leaf concentration N_0/n→1 is prior (Janson 2012, Thm 7.11 for trees; Thm 10.4 applies to forests via the cycle-lemma histogram identity); retained contribution is the exact conditional hypergeometric singleton law and the resulting (stronger) positive answer to Problem 3.4."
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave51_2_ranked_closure`, containing both the exact finite histogram-conditional hypergeometric law and the stronger zero-radius recursive plane-forest limit. The latter proves probability tending to one for exactly `m−1` singleton components and one component of size `n−m+1`, for every fixed positive `m` and every size sequence tending to infinity through positive-partition-function sizes. This is precisely the source's admissible-size restriction, including possible gaps in weight support.
+
+The wrapper was converted to legacy module style to match the existing development and warm-checked before replay. The final strict 16-module cold replay exited zero with 15 reports using only `propext`, `Classical.choice`, and `Quot.sound`; no external theorem or computation is a premise. See `formalization/WAVE51-2-FOREST-SCOPE.md`.

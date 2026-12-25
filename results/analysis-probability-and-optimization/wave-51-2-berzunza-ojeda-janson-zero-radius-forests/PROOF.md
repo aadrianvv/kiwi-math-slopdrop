@@ -87,3 +87,18 @@ python3 checks/check-forest-singleton-law.py        # Python 3 standard library,
 ```
 
 Expected first line of output: `Part 1: n<=12: 618 (n,m,histogram) classes, 2421 point probabilities, 0 mismatches`. An optional argument raises the bound (`14` takes about 15 s: 5219 point probabilities, 0 mismatches).
+
+## Lean ranked closure
+
+[`wave51_2_ranked_closure`](../../../formalization/KiwiLean/Wave51_2Closure.lean)
+proves both ranked obligations: the exact histogram-conditional hypergeometric
+singleton law for every admissible finite histogram, and the stronger zero-radius
+limit for actual recursive plane forests. For every fixed positive `m` and sizes
+tending to infinity through positive-partition-function values, the probability of
+exactly `m−1` singleton components and one component of size `n−m+1` tends to one.
+This is the source's admissible-size scope, not an additional hidden restriction.
+
+From `formalization/`, run `./replays/check-wave51-2-cold.sh`. The strict 16-module
+cold replay passed with source hashes, warnings as errors, `--error=hasSorry`, and
+15 axiom reports using only `propext`, `Classical.choice`, and `Quot.sound`. See
+[the scope and verification record](../../../formalization/WAVE51-2-FOREST-SCOPE.md).
