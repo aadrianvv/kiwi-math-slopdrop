@@ -1,13 +1,14 @@
 ---
 id: Wave 3.7
-rank: 2
+rank: 161
 path: results/discrete-geometry-and-tilings/wave-3-7-ehrhart-all-convex-period-sequences/PROOF.md
 read: first
 date: 2026-12-10
 verdict: VERIFIED
+correctness_basis: Lean
 scope_change: none
 prior_work: NO-EARLIER-MATCH — same theorem in a later record, He, Zenodo 10.5281/zenodo.25038504 (created 10 Dec 2026, after this collection's public release); McAllister arXiv:2002.03257 (arbitrary periods, nonconvex balls; convex (p0,p1,1,…,1))
-replay: ADDED-PASS
+replay: formalization/replays/check-wave3-7-cold.sh — strict 37-module cold replay, 97 allowed-axiom reports
 computation_role: SANITY-ONLY
 status_change: ⬜→⚙️
 math_repairs: 0
@@ -137,3 +138,9 @@ period sequence of a full-dimensional convex rational polytope in $\mathbb R^n$.
 construction (shear-and-shadow pieces with coordinate segments, convex unimodular assembly) is a
 different route from the entry's (rational-apex caps, wedge lift, moment-matched packages, grafting).
 The verdict is unchanged; the prior-work class is now KNOWN-RESULT. The comparison is recorded in `review/notes/zenodo-compare-reviewed.md`.
+
+## Ranked-closure campaign audit (2026-12-25)
+
+Added `wave3_7_ranked_closure`, with the actual positive-dilation `dilatedLattice` count identity, positive constant leading coefficient, full-dimensional convex rational semantics, and the translation-divisibility iff proving every lower period minimal and the leading period one. The construction is entirely local; He's later record remains a prior-work comparison, not a Lean premise.
+
+The strict 37-module cold replay exited zero with 97 reports using only `propext`, `Classical.choice`, and `Quot.sound`. See `formalization/WAVE3-7-SCOPE.md`.
