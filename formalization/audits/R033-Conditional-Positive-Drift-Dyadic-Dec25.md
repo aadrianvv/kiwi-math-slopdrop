@@ -1,0 +1,5 @@
+# R033 conditional positive-drift near-edge dyadic bound
+
+For H=2^J, an arbitrary conditional law of the actual centered coefficient row maxima satisfying the specified quadratic conditional mean estimates yields a probability price C'/mu * 2^(-J/2) for the positive-drift polynomial to be nonpositive anywhere on [exp(-1/H),1]. The one weighted dyadic budget controls all actual prefixes, including cuts inside a row, not just integer time samples. This is a genuine continuum interval bound conditional on the explicit row estimates, but not yet the actual iid one-sign specialization or full ranked result. Lean 4.35.0/mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Terminal strict native exit 0; conditional_positive_drift_dyadic prints only propext, Classical.choice, Quot.sound.
+159d45194ca875670dda233baea222df21e46eede897d40b80592bde5b459675  formalization/KiwiLean/R033/PhysicalDriftDyadic.lean
+ac799ffa10d9b3207d10da240c4d3cc45f81c01f8b26d732c0bebee619c430fe  formalization/.lake/build/lib/lean/KiwiLean/R033/PhysicalDriftDyadic.olean
