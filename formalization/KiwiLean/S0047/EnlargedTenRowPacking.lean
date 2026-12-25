@@ -27,10 +27,19 @@ private theorem list_get (xs : List ℕ) (f : ℕ → ℕ) :
   exact congrArg List.sum (List.ofFn_getElem_eq_map xs f)
 
 set_option maxHeartbeats 500000 in
-theorem pack_rows {μ : YoungDiagram} {r : ℕ} (size : μ.card = 55+2*r)
-    (H : Rows μ r) : packedRows μ r := by
-  obtain ⟨f,b,c,q,v,l,ys,rows,hf,hv,F,M,U,P,K⟩ := H
-  refine ⟨f,b,c,q,v,l,ys,rows,hf,hv,F,M,U,P,?_⟩
+theorem pack_row_cuts {μ : YoungDiagram} {r f b c q v : ℕ} {l ys : List ℕ}
+    (size : μ.card = 55+2*r) (rows : μ.rowLens = f::b::c::q::v::l)
+    (hf : 6 ≤ f) (hv : 0 < v) (F : Fits ys (l.map (min 4))) (M : ys.sum = r)
+    (K : ∀ a k, a ≤ 4 → k ≤ (Demand.other 10).length →
+      RowCuts r f b c q v (remain l ys) a k) :
+    let w := (f-6)::b::c::q::remain l ys
+    let A := Demand.marked 10 r
+    let B := Demand.other 10
+    ∃ U : Option (Fin w.length) → Finset (Fin A.length),
+    ∃ V : Option (Fin w.length) → Finset (Fin B.length),
+      (∀ i, (univ.filter (fun j => i ∈ U j)).card = A.get i) ∧
+      (∀ i, (univ.filter (fun j => i ∈ V j)).card = B.get i) ∧
+      U none = ∅ ∧ (∀ j, (U j).card + (V j).card = j.elim (v-r%2) w.get) := by
   let w := (f-6)::b::c::q::remain l ys
   let A := Demand.marked 10 r
   let B := Demand.other 10
@@ -69,6 +78,12 @@ theorem pack_rows {μ : YoungDiagram} {r : ℕ} (size : μ.card = 55+2*r)
     ac_rfl
   obtain ⟨V,W,H₁,H₂,G,E⟩ := NarrowGate.fill_gates A.get B.get z g mass rank
   exact ⟨V,W,H₁,H₂,Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero (G none)),E⟩
+
+theorem pack_rows {μ : YoungDiagram} {r : ℕ} (size : μ.card = 55+2*r)
+    (H : Rows μ r) : packedRows μ r := by
+  obtain ⟨f,b,c,q,v,l,ys,rows,hf,hv,F,M,U,P,K⟩ := H
+  refine ⟨f,b,c,q,v,l,ys,rows,hf,hv,F,M,U,P,?_⟩
+  exact pack_row_cuts size rows hf hv F M K
 
 #print axioms pack_rows
 end

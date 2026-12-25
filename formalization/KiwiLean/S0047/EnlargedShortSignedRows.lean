@@ -17,11 +17,12 @@ open OAI.Saxl OAI.Saxl.Columns ColumnLR Shape Shape.ArmPacket ShortTail Greedy F
 open Contraction
 
 set_option maxHeartbeats 600000 in
-theorem ColumnLR.signed_packed_rows {m r f b c q v : ℕ} (μ : YoungDiagram)
-    (hm : 10 ≤ m) (seeds : ShortArmSeeds)
+theorem ColumnLR.signed_packed_rows_of_arm {m r f b c q v : ℕ} (μ : YoungDiagram)
+    (hm : 10 ≤ m)
     (l ys : List ℕ) (rows : μ.rowLens = f::b::c::q::v::l) (six : 6 ≤ f)
-    (pos : 0 < v) (F : Fits ys (l.map (min 4))) (M : ys.sum = r)
-    (ysBound : ∀ i ∈ ys, i ≤ 4) (P : r%2=1 ∨ ∀ j, 0 < j → ys.count j%2=0)
+    (pos : 0 < v) (F : Fits ys (l.map (min 4)))
+    (ysBound : ∀ i ∈ ys, i ≤ 4)
+    (someArm : SomeSign (armShape (r/2) (1+r%2)) (tailDiagram ys))
     (packed : let w := (f-6)::b::c::q::remain l ys
               let A := Demand.marked m r
               let B := Demand.other m
@@ -32,7 +33,6 @@ theorem ColumnLR.signed_packed_rows {m r f b c q v : ℕ} (μ : YoungDiagram)
                 U none = ∅ ∧ (∀ j, (U j).card + (V j).card = j.elim (v-r%2) w.get)) :
     Both (enlarged m (r/2) (1+r%2) (by omega) (by omega)) μ := by
   obtain ⟨U,V,vU,vV,empty,fill⟩ := packed
-  obtain ⟨_,someArm⟩ := arm_of_load seeds ys M ysBound P
   let w := (f-6)::b::c::q::remain l ys
   let D:=m+r/2+r%2
   let ds:=Demand.middle 3 (m-6)
@@ -88,6 +88,23 @@ theorem ColumnLR.signed_packed_rows {m r f b c q v : ℕ} (μ : YoungDiagram)
     · rw [sum,finSuccEquiv_succ];simp [extra,z]
   rw [A,restore,YoungDiagram.transpose_transpose] at B
   exact B
+
+theorem ColumnLR.signed_packed_rows {m r f b c q v : ℕ} (μ : YoungDiagram)
+    (hm : 10 ≤ m) (seeds : ShortArmSeeds)
+    (l ys : List ℕ) (rows : μ.rowLens = f::b::c::q::v::l) (six : 6 ≤ f)
+    (pos : 0 < v) (F : Fits ys (l.map (min 4))) (M : ys.sum = r)
+    (ysBound : ∀ i ∈ ys, i ≤ 4) (P : r%2=1 ∨ ∀ j, 0 < j → ys.count j%2=0)
+    (packed : let w := (f-6)::b::c::q::remain l ys
+              let A := Demand.marked m r
+              let B := Demand.other m
+              ∃ U : Option (Fin w.length) → Finset (Fin A.length),
+              ∃ V : Option (Fin w.length) → Finset (Fin B.length),
+                (∀ i, (univ.filter (fun j => i ∈ U j)).card = A.get i) ∧
+                (∀ i, (univ.filter (fun j => i ∈ V j)).card = B.get i) ∧
+                U none = ∅ ∧ (∀ j, (U j).card + (V j).card = j.elim (v-r%2) w.get)) :
+    Both (enlarged m (r/2) (1+r%2) (by omega) (by omega)) μ := by
+  exact signed_packed_rows_of_arm μ hm l ys rows six pos F ysBound
+    (arm_of_load seeds ys M ysBound P).2 packed
 
 theorem TwelveResidual.rows_of_seeds (r : ℕ) (seeds : ShortArmSeeds) : TwelveResidual.RowsSupport r := by
   intro μ size H

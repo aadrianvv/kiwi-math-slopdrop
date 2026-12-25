@@ -87,6 +87,12 @@ The replay list now covers the entire 35-file R007 recovery and the ten corridor
 * **#7**. The [raster comparison](../../KiwiLean/R404/RingRoughRasterSnapshot.lean) now uses unpainted path events throughout, plus a centred face-arm witness and a marginal upper bound.
 * **#33**. [Index ten through radius nine](../../KiwiLean/S0047/EnlargedTenThroughNine.lean) establishes both signed multiplicities for the high nonhook cases in this range. [Index twelve](../../KiwiLean/S0047/EnlargedTwelveHighActual.lean) now uses the certified short-arm seeds and requires regular levels 8 and 9.
 
+The next 24 modules prove convergence for every fixed upper orthant in #12,
+bound the damped mass and negative slope tail, and control the retained
+area sum. In #7, Rim.road_bracket gives the radial price bounds using
+two-terminal paths. In #33, EnlargedShortOptimal gives the unconditional
+index-12 optimum and the index-10 optimum through radius nine.
+
 These are intermediate results. All four ranked statements remain open in Lean.
 
 ## Historical handoff at 514ca2d7a
