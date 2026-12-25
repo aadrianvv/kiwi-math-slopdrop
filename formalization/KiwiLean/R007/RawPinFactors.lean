@@ -11,6 +11,7 @@ open scoped ENNReal RealInnerProductSpace
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
 
+omit [IsProbabilityMeasure P] in
 theorem raw_soft_pin_factor {ι κ : Type} [Countable κ] (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
     (T a b : ℝ) (t k : κ → ℝ) (u : ι → Driving) (hu : ∀ i, sheetSupported (Ioc 0 T) (u i))
     {F : Set (ι → ℝ)} (mF : MeasurableSet F) :
@@ -23,13 +24,15 @@ theorem raw_soft_pin_factor {ι κ : Type} [Countable κ] (law : ∀ u, HasLaw �
     | inr i => exact interior_exterior _ _ _
     | inl i =>
       cases j with
-      | false => exact disjoint_sheet_inner (hu i) (restricted_support _ measurableSet_Iic 0)
-          (Set.disjoint_left.mpr fun _ x y => x.1.not_ge y)
+      | false =>
+        apply disjoint_sheet_inner (hu i) (restricted_support (Iic 0) measurableSet_Iic 0)
+        exact Set.disjoint_left.mpr fun _ x y=>x.1.not_ge y
       | true => exact disjoint_sheet_inner (hu i) (restricted_support _ measurableSet_Ioi T) Ioc_disjoint_Ioi_same
   let V := {z : (ι ⊕ κ)→ℝ | (fun i => z (.inl i)) ∈ F ∧ ∀ q : κ, z (.inr q) ≤ k q}
   let W := {y : Bool → ℝ | ∀ i, y i ∈ Icc a b}
   have mV : MeasurableSet V := by
-    refine (mF.preimage (Measurable.of_eval (fun i => measurable_pi_apply (.inl i)))).inter ?_
+    refine (mF.preimage (Measurable.of_eval (fun i => measurable_pi_apply (X:=fun _:ι⊕κ => ℝ) (Sum.inl i : ι⊕κ)))).inter ?_
+    change MeasurableSet {z : (ι ⊕ κ)→ℝ | ∀ q : κ, z (.inr q) ≤ k q}
     simp only [ofPred_forall];exact MeasurableSet.iInter fun i => measurableSet_le (measurable_pi_apply _) measurable_const
   have mW : MeasurableSet W := by
     simp only [W,ofPred_forall];exact MeasurableSet.iInter fun j => (measurable_pi_apply j) measurableSet_Icc

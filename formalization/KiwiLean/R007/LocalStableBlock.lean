@@ -30,7 +30,9 @@ theorem permanent_seed {W:Type} [MeasurableSpace W] [StandardBorelSpace W] [None
   obtain ⟨sam,ms,S⟩:=sample_given_statistic ν V mV
   refine ⟨sam,ms,?_⟩
   intro Ω _ P _ g hg Q out
-  have E:ν.map V=μ.map v:=by rw [V,←Measure.map_map mv measurable_fst,F.map_eq]
+  have E:ν.map V=μ.map v:=by
+    change ν.map (v ∘ Prod.fst)=μ.map v
+    rw [←Measure.map_map mv measurable_fst,F.map_eq]
   have gg:MeasurePreserving g P (ν.map V):=by rw [E];exact hg
   obtain ⟨outLaw,outEq⟩:=S P g gg
   refine ⟨F.comp outLaw,Y.comp outLaw,?_,?_⟩

@@ -23,7 +23,7 @@ theorem finite_block_lower_band {Ω ι T : Type} [MeasurableSpace Ω] [Countable
   let E (m : ℕ) := {w | ∀ i, X (t i) w ≤ k i+d m i}
   have cn : 0 ≤ -log p := neg_nonneg.mpr (log_nonpos hp.le h1)
   have mono {m : ℕ} (hmn : m≤n) : P.real (E m) ≤ P.real (E 0) := by
-    apply measureReal_mono
+    apply measureReal_mono _ (measure_ne_top P _)
     intro w hw i
     have dn : d m i ≤ 0 := by
       dsimp [d];split_ifs with h

@@ -26,9 +26,10 @@ theorem soft_vs_caps {Ω:Type} [MeasurableSpace Ω] {P:Measure Ω} [IsProbabilit
   let t:=capTime L S
   let k:=capThreshold L D η
   have hL:0≤(L:ℝ):=Nat.cast_nonneg _
-  have m := three_grid_measure law hL hS (soft_profile_cont T D η)
+  have m : softMass P J T D η = P.real {w|∀i:CapIndex,J (interior T (t i)) w ≤ softProfile T D η (t i)} :=
+    three_grid_measure law hL hS (soft_profile_cont T D η)
   change cappedMass P J L S D η≤softMass P J T D η ∧ softMass P J T D η≤_
-  simp only [softMass,m];constructor
+  rw [m]; constructor
   · apply measureReal_mono _ (measure_ne_top P _)
     exact fun w h i=>(h i).trans (cap_uses_tail hS hD L i).2
   · have E:= C hT hD L t (fun _=>0) (cap_time_mem hL hS) (fun _=>le_rfl)
