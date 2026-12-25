@@ -1,0 +1,554 @@
+{
+  "label": "JointPhysicalPacket-2026-12-25",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler": "lean -j1 -DwarningAsError=true --error=hasSorry",
+  "checked_modules": 131,
+  "targets": [
+    {
+      "module": "KiwiLean.R007.ActualPairPacketBill",
+      "receipt": "KiwiLean.R007.ActualPairPacketBill\t737bad9a64b19c1acb179640fce424f3b81e2f3a0e140e78e03392747d223680\tac84263ba4efe6f1fd91ccc8f72c5b935fd6d302637c2b748d9b520d66ead70f\t3.633",
+      "axiom_audit": [],
+      "direct_dependencies": {
+        "KiwiLean.R007.PacketMomentTensor": "d24a651b9f1250c128f8b9f79e769465beb4122ae0e715573d2b7d0553b28a37",
+        "KiwiLean.R007.RawLocalConditionalMoments": "1ba9807d973e89c415e51602c65f34f6b3ef7446cb8f6e0cb81fca49323d6b73"
+      }
+    },
+    {
+      "module": "KiwiLean.R007.PairPacketAudit",
+      "receipt": "KiwiLean.R007.PairPacketAudit\tb67d8f46503fe9d552b4b4123ce876c4dfcd8db0e98e51f0afc163e1167728d2\td0a37fc36e20051b9255b6e7858ca5b98c1729a102849261c31d090d4e22cb66\t2.825",
+      "axiom_audit": [
+        "'KiwiLean.R007.Gaussian.actual_two_sheet_packet_bill' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "direct_dependencies": {
+        "KiwiLean.R007.ActualPairPacketBill": "ac84263ba4efe6f1fd91ccc8f72c5b935fd6d302637c2b748d9b520d66ead70f"
+      }
+    }
+  ],
+  "source_object_manifest": {
+    "KiwiLean.P4a.CausalCut": [
+      "f13d03cc8667b31eec62c37edf38ad8b03c4815f0c11ae1db52e497085ee5d31",
+      "585ed1c1e60e533e1cb8f7c36db00c09715519aaae172e4f1ba3d50e5bef1576"
+    ],
+    "KiwiLean.P4a.CausalLoad": [
+      "07fdde3fd2b5382f1afa27efc508202e30d7a2dead60311e989cc5e797d1b62e",
+      "bd6decb1a81e42d40832f9abe174fd62462af3d16655e8713a498cd51059d622"
+    ],
+    "KiwiLean.P4a.CausalMarkov": [
+      "9f2d16e0d150997f8e0f85531538154869c2f8cbaa6e25d0801c8ebf42665d6a",
+      "defe4f1000985bdf82e3b982d5ee63ade2125341bf7d50d2961f60de9cf731f5"
+    ],
+    "KiwiLean.P4a.CausalPredict": [
+      "bfecf1bd83956a8acca7e928162dac4c242aae9ea06b5920d12da65ec5e8a01a",
+      "952d0e8f4f106e286fef882b63f2a528df2866ed4baab46eb1efbf46729eb6ac"
+    ],
+    "KiwiLean.P4a.CausalShift": [
+      "4b5f3d56c3a059cbfaca0510ba9479878b56c467e6c72539ca468c34036f3d42",
+      "200021bac2dc8af5673d6dd897e434855e491f05d0dccf9f31d33c6af7146c95"
+    ],
+    "KiwiLean.P4a.CausalState": [
+      "ae7735efe625ccbdf01b440a84682c93cf03f0d24c095e731cd1457c2f7e8c81",
+      "fbe8fcd31d13322e07bdbaeb1eaacd662a3861a24575347bf9088ebfca10d8b0"
+    ],
+    "KiwiLean.P4a.ChannelPairing": [
+      "17d58f698b42b75d524b059ea3bcbe0cc26b859395432dbb74b07b4a7ddacc6b",
+      "7f425655486c0cb184793bea95cc404d12f79f2208e0c6c4097af65d64a84633"
+    ],
+    "KiwiLean.P4a.FastProducts": [
+      "f6bb2b73c300db6bf0ed112e1622b79fc643a95c71a3b9372a8716260eeae50f",
+      "42c127e70dd8241317cb9383b09016a1d73e18273af520842185fa9668cb6b39"
+    ],
+    "KiwiLean.P4a.FilterRegression": [
+      "7cdb61d7fbde96334483d41a5c75498a48cfdbf190dbf1a7e7d026c1121582c2",
+      "e4d5bec8238e0b8592c19781c629a1182e02ef0c34a610bdb510e20b42f34e0e"
+    ],
+    "KiwiLean.P4a.FilteredModes": [
+      "c16656f2f9cfb47aec3490769f30a637fd008fb16c334974f641f2ec92b79454",
+      "872f3b9c119dab6e3e093075fc2f021c98722461e25ecd61892d2bee434570e5"
+    ],
+    "KiwiLean.P4a.FiniteDensity": [
+      "8c0f46d08fc380fd5f1da75c718e77bae30300549339d00019ecb218955a804b",
+      "cbe6397c4ae8ec380803af5c79e8cba1d2f8d7003a09976da24d998dc2ca5d77"
+    ],
+    "KiwiLean.P4a.Isonormal": [
+      "343fc8ca5bd772d6ec10492e8de59e65c8d79025f16653244ff668f80078c676",
+      "127e231dacde6cb468a30e908207b5a6074a6eeed343f3d69823088c8ef5efee"
+    ],
+    "KiwiLean.P4a.IsonormalLaw": [
+      "c12331fc484bf881e269177966a73766d285f157da8a263836f4db57ef44c56d",
+      "635ce62ed61a10c8bba342516edde6aa89cf3ffce4cf2f24ee6430f1bd350f48"
+    ],
+    "KiwiLean.P4a.IsonormalProcess": [
+      "b0efade24f878720ccd51f6381641807bb19f44f7c776559270aae81060c659b",
+      "3053effd2c70ea793fcd04652eb96a2ed787f64d144537d926fad12f15b71760"
+    ],
+    "KiwiLean.P4a.IsonormalShift": [
+      "d48765a7f5dc6386f1a0faefacf8cd29480ea7e8c1ecc99fbe36d3dc07918ac0",
+      "ffade7688a6793c8c8009f3fd8f3a34c4d110fa8c36a481b30ac1156f8bdd3d3"
+    ],
+    "KiwiLean.P4a.KernelCovariance": [
+      "4637d52eb9f6998762169d419d58d57643aa82a837f412f76c4ce36ec02bf381",
+      "eb72886cd377df18b479c40a47394f35711e2ad12d8bfb4d648d364efaa40b57"
+    ],
+    "KiwiLean.P4a.KernelImpulse": [
+      "80015a9b0733a1331c817e0cab25a456b9060979d17d2aa2f2c547bc8962d063",
+      "956f97345ec1bbdf0cfa3e0e3edb8df6439bc9c667ccb314a0f2d6f1d440f9c7"
+    ],
+    "KiwiLean.P4a.LampertiLoad": [
+      "82d66abff80d8b3b6c530060796475c2ff77c3b98906caf2430c1c7f7a4d8680",
+      "8adcfa6a87d1cac0f21a400e6cb3a47e571e0d6f67f4cb8e0149547fa9b83d6f"
+    ],
+    "KiwiLean.P4a.LampertiSeries": [
+      "4aa19d8c0801143bfc607814c27a55911b7ef0312b50d813e77ab00f8ea67df2",
+      "ee04aa94f9b428025d3127cb3fb154528cd61debac1738bcfd564bc7e526f451"
+    ],
+    "KiwiLean.P4a.LampertiWeights": [
+      "c8caa464ba32d2a3b8378ae71dd560ef8efd43670e0a0e2e7654fac7a7640c9a",
+      "d81cc97ad3e690871f2957c2eb579361ffccd160619791c796296f7b4a8c8041"
+    ],
+    "KiwiLean.P4a.MarkovFuture": [
+      "3270167915b0abefb8d9dfebbcb71888f95efac6fda0eb99d58438070eee08ba",
+      "9fa421c027b15c8fadce06527f2c9a9377a3c1b8f2059afc2665d5d830178374"
+    ],
+    "KiwiLean.P4a.MarkovWindow": [
+      "b8191530f3ee622ca16720862d308a2e3102ff3ea799d8f3cad3f746a85e6a5d",
+      "45c4596b4d9775d22bf8597fe25015b1fd9b18b6395a6e21eb44097e1c894af2"
+    ],
+    "KiwiLean.P4a.ModePredict": [
+      "c5e3b9dd013e4381f6237e0fe7658e10f408e6d5df14178fd634f6e7036b7566",
+      "fdb227a65e41a4e1beaea09b9b1596d55d7b87fefb9b79c62850e66859e71040"
+    ],
+    "KiwiLean.P4a.OrdinaryDet": [
+      "fb9db1892ef9d4e856a10d9454d0dc53f5d616cd2e77348cfdac8c21b053f9a8",
+      "2424623d4be4d2eb6bae073d552b100c5a56fc27bdb37332dbe77e510c6217bd"
+    ],
+    "KiwiLean.P4a.OrdinaryGram": [
+      "e510d0b39ab7fcb65717d28974adda4faf63a2c7714d0d812467ae35d1a03cdc",
+      "7845a212e3f7a5ae80e61d81c54a3b3c85a874f62cb4b946ff463d75a85b5b4f"
+    ],
+    "KiwiLean.P4a.ProjectedDet": [
+      "b2a1d3ce4de25f8af04bf7a6de5092c9cd324d917e07d21ff21f6438b5a0f82a",
+      "473bcaad7ada58df3088cac4cf5ed5752bc30a33f62a367efdedb790119fc80c"
+    ],
+    "KiwiLean.P4a.ProjectedPositive": [
+      "d47bc13ff92e2f209c033281af55d5d6b21db809b617986ebc2f2abe1ec9c163",
+      "d425b3371adfe873f129930eadb7420579ca615829cf6d2b7c3eb0a2800f3300"
+    ],
+    "KiwiLean.P4a.SchurBudget": [
+      "f132e58e9c5fda930f44c1bb0fbc648ee4853030605047cbd4fba91becb464a8",
+      "a1d06bb7a3040b235f88d7f9c73ba7ca121bf6ecd76a08475a2385fe0290396d"
+    ],
+    "KiwiLean.P4a.ShiftPairing": [
+      "3a8eec21aed3425586e864204e181aa2239c0ed481f580e5d9c004e284456273",
+      "b7f66cc8cbc2934b3984961d84cd1bcf5eaa60d39306e35ac37129d21358b0ba"
+    ],
+    "KiwiLean.P4a.SignedBinomial": [
+      "a50a2610427df1ec89fe978f06506585bd983bcc71188f71dba36a6ba813e29a",
+      "cf8f0e9210386a1745fe68fe5f3bf005ee2777ef509562d0c632150f0f1ddc8d"
+    ],
+    "KiwiLean.P4a.StateReadout": [
+      "042afd1cd67bc4cff2f9e9b99053185950104b7ad3fdf7ee614cd3f9c37fdf70",
+      "dd5fb94a43f9439def72ae111cad02b42c4e2aa66c8ea4a1b84af773d5f7f09c"
+    ],
+    "KiwiLean.P4a.StrictMix": [
+      "273ecdd2659f5127448e257d59d4c9db380b0a5400f9328e4c30789f293e4d3d",
+      "f03fe0d6251f531bc829cea5e4874f656ca196965c446f88e741f5fb5d848347"
+    ],
+    "KiwiLean.P4a.TriangularFactor": [
+      "e05d377eb68beed893c60207f76cd703fb7501272d66af7385312eb1ead470c2",
+      "301592aea8ba372b594c7afa81a7276220e3605266e84e3d5d2a6c2686a1827e"
+    ],
+    "KiwiLean.P4a.TriangularModes": [
+      "78fe3bba81454eb0ee8138c63657520992cbdca0a326f6a066eb8acfe53ed34f",
+      "fa7a41d9905d5e42cf44857672729e02880757e5341bdf8c08ba3d47e4caff18"
+    ],
+    "KiwiLean.P4a.WhiteGram": [
+      "ea3d07e5244e9afbdf24151fa32a3ac1c695b7cf656fe0bdb054032bce4eb10f",
+      "d2df5436f5017939b87f4fe9eea288615f752104ce4915de33d2e836c5142f11"
+    ],
+    "KiwiLean.P4a.WindowGrid": [
+      "36707dd451d303ca26f051f4b62e6089e53f02d136f2efb9a1fe296430884703",
+      "79fdfc4df020cc2f711282e3e4f4c5a01b5d32ea609f0ca4c2c96d92c5eeda85"
+    ],
+    "KiwiLean.P4b.Association": [
+      "addee0208dfd47be42f468c45f59139eb28f77aee2c48471759b5ff2004704fc",
+      "b2743c5ec69c5e2081c3747f8df970d2edacad6b14880fdd19ee8e013e44128f"
+    ],
+    "KiwiLean.P4b.BlockGrid": [
+      "38ab2a7712c82629241ea451f4bcefc985ac7f8d21d9fb26f527797d80b47e8c",
+      "459e10994577094241baea5c7d3b2f93c5a0ed677479a24028ac0de0e29356a9"
+    ],
+    "KiwiLean.P4b.DyadicGrid": [
+      "fc3b00b3cb06767d31080e9d86b38648c7cf2c9e2b5a006f1a083cbf5b2acfd0",
+      "ef3c5ae8bd5387fd24dcdfadfa5447f6f33e436d39a5961af9a33f205bd490b1"
+    ],
+    "KiwiLean.P4b.DyadicGuard": [
+      "f1b4b0b5a81467965bdbb5dbdcfee4af50d076a265def4f407f796769a0ccbba",
+      "55aeeb26d3ca2631d77460c1c32d8d4d1f31cb97434a38a3aa9bfe04d0c82846"
+    ],
+    "KiwiLean.P4b.DyadicProbability": [
+      "7e746d171ad5cbba0174d51f5ba1b38590075bbf37603b2b1876a92ce57f72fe",
+      "a25289ec6f33dd34c43cc0a87dd4eb9254ef6a6ef50767899817d14cf062c6fa"
+    ],
+    "KiwiLean.P4b.DyadicVersion": [
+      "c21d5448c3b6d272e02fd06909eebd95701cf5d9e7a781837d3086715df2d1e7",
+      "695126fa898b6fa9fbfb5ec884ccc02d800e85fbde4455f034fe0151007fa7df"
+    ],
+    "KiwiLean.P4b.FBMContinuous": [
+      "841f2d1e6ee59f9de7f99037eef2d6f90e3a7310c392a9b5c2a59e078c45a309",
+      "2738c8d063a866a90b29fc353b2dbdad8cc82a9f47f63d8634a1f11b7b7d07ec"
+    ],
+    "KiwiLean.P4b.GateLimit": [
+      "7d131fecb3b1d38027f4d744e0a854604f03995fdb3de9f565f9461f6313d1b7",
+      "9ccbcbf66b8a3525f2029cd4149e4c9835dd796b9bd971f9d0372205a4628f18"
+    ],
+    "KiwiLean.P4b.GaussianAngle": [
+      "9cb24271a14fec557fc386c314438fb38e9ac66583ebbe6e00b481ca964fac27",
+      "d7d4adf85b4bb5b02f74dffcea406c4ef6c0574bc2498bc77a81aff9aed9910d"
+    ],
+    "KiwiLean.P4b.GaussianFactor": [
+      "1fc8fb8ac4dc6f9c256f0a6bc7c5857e311ddff7925c5be763de7c9697728976",
+      "ae5c836b5962b15892ea8b475a01d5a07b547a8e7c9e4a62f760476c23a41680"
+    ],
+    "KiwiLean.P4b.GaussianGrid": [
+      "e030b3e2e77ff7531921ed4ec29b2660adf026a71860bebaba10113154f6ef20",
+      "96bb1530199b4f15954b8392a767312d14e1d58388e60303adf02031a933fb54"
+    ],
+    "KiwiLean.P4b.GaussianIncrements": [
+      "01037114c242449d6673881ecbc9b7dbdb23453963693c26c3a3acc6046b9a86",
+      "7bf3bc1caabac10fb293120b852c7ae6b647191b70d832fa8db97ad2e718aed9"
+    ],
+    "KiwiLean.P4b.GaussianLine": [
+      "5887a5a2e884eff241e3d531688a869c0c74913557e5a251a4af82aa6fb2d801",
+      "263ab1b9913b4e1e9b757f4c180b67296bca73e9c5536a7f6c8f95ebfe459df5"
+    ],
+    "KiwiLean.P4b.GaussianMixture": [
+      "18d13184dbd177d40ee38660193b5c118004e18b62ed65557d816e3ed3d2d29e",
+      "9e21be2d84d3210c5f62cb7028fa1df584bc4b20a3a2050133043a27e83ab09c"
+    ],
+    "KiwiLean.P4b.GaussianModel": [
+      "6954325c1d9c756e8fa29106c6375709353661cdc70c800502d55993f236b7d9",
+      "bddb27c17575b93d3b7b011714ded0cae34ffd87b4f013dd9dbe2daf230db1a2"
+    ],
+    "KiwiLean.P4b.GaussianRotate": [
+      "3737e4eed1e643a3ab72882dc104e67b65c5292ffd0e32872dd4070a15cf88cc",
+      "32e47c12c50b4a4d650e4b6b6aa58f33120ad8f4a55bb72ec6b94589a71b69b8"
+    ],
+    "KiwiLean.P4b.GaussianSign": [
+      "ca25e7ccc938924dc5fd4cc7ded762e8876f8fc5817b319655eacd34f1ce25a7",
+      "ef67511465e8aa3bd3911ee1ceaab644434a37443d20ce97e9960d8c3b407a8d"
+    ],
+    "KiwiLean.P4b.GaussianTensor": [
+      "1bf1e532e01f8f51b1696b17082370e002adfbded3d1cf373de78b9625f6300f",
+      "ea091afc9635fab1c098676392b2732f0fae4643cdc43756ed23703e8cc289b8"
+    ],
+    "KiwiLean.P4b.LogSupport": [
+      "a302f685f0c72506813afcd0b34701140019f796e44b920b29df435438291d9a",
+      "300743ea7ed7d5386142fe0e4e43de58a57c7aac17dd5fa87d9f336d9a609c8e"
+    ],
+    "KiwiLean.P4b.LogisticGate": [
+      "31d529c6219ba4cd867d5b88b744e31de3e83093c953cd3dba8c86b00f96c2d0",
+      "d9d2bdc13caa63a6f719f2e65f0fbe53a08dc771eb743ab4f8ffcf5f5b647635"
+    ],
+    "KiwiLean.P4b.MassTransport": [
+      "34b4f3b263fc87364ef4a3dac45dead85ef24959375c7c2fa4bb04b3b6adeeb4",
+      "ec899055c8ba352261d677cf98d28c6bc6f98c37a49d544e3a5be16467ed1555"
+    ],
+    "KiwiLean.P4b.Orthant": [
+      "540f5fdad4245ddef52e66824105ffd8a952152bd50008716dd988c8ad7bc593",
+      "1b9250b85d9340cd995dd3f1ddfe97d532178d6d711c4a5a5e3a36046d4f639e"
+    ],
+    "KiwiLean.P4b.OrthantEnergy": [
+      "6d1dd75dcb38fb334bd3daea808b1d715ff68114921063e2f9e9beada7e7c3e0",
+      "21bfb555dafb1f9cb59be1979a1cc93f4c1f820e52446a3c2796b2bf54985b64"
+    ],
+    "KiwiLean.P4b.OrthantSoft": [
+      "7d095c0b71c7fa1c114c201a74828bc616315e518d9581d3e03319cdd2ff8e4f",
+      "71f750466a1bde33c537aded1401b39d19109d48f33f23f3473e5a9b8169c749"
+    ],
+    "KiwiLean.P4b.ProductGate": [
+      "4af2f43a759df6193ae1f49e6233f32fb9a907990fd674672139bebdabbb7ba5",
+      "3f99e6ace5645add6604bf45c7cc906021183774818b3cc66e78e3fbbf4ae95c"
+    ],
+    "KiwiLean.P4b.ShiftBarrier": [
+      "b26e6bacc6533f937dd56c7b99d78981e42617f7685b415f5b2008003d65ed95",
+      "8d1c1aecf17c5dab567fd3f3536f8454c87631577f8ba4639dd17211411ab631"
+    ],
+    "KiwiLean.P4b.SmoothTest": [
+      "507a4694b1d62eae61e0d95216e2ecb9fe2858a384ac9101bb1ae0cf6524cfb8",
+      "77a3d1303b596bbc7f0ece273fbbcc88f12c87638f9f6e6f242aa9f7cb6a3b83"
+    ],
+    "KiwiLean.P4b.Stein": [
+      "759990d01097780e2acba6e031033ff74ab6476b4216fa99638a02ff2afbdd41",
+      "85712c5c25da37cb023fb99b863a464384cb1ce207626252939e39cdd7835ea9"
+    ],
+    "KiwiLean.P4b.SteinIntegral": [
+      "3cc8250a505a35d215e74a253fdb22f29cd972296326d3302e27755cb6a99c42",
+      "9f198379c559ffb938d95439ae44e9e26869e89964108ed630d2d25ba7dade97"
+    ],
+    "KiwiLean.P4b.SupportingEnergy": [
+      "5bdd3dc9c9e730f1c890f80d426463449c9c8b55231d3ccd0194a608d64744dc",
+      "21b3d68b3e9aa9e1bf6fe0515e8a1f0859cb5c3c7798b49d4cc40d29e0b15b8a"
+    ],
+    "KiwiLean.R007.ActualGaussian": [
+      "961bcaade90895effc5c9c6d1729a67020aff4dec1934214e7716006300e2b4a",
+      "91e718d756a587fca1437a475b80f4b098e2f519049b4a6047ab2aac632ab954"
+    ],
+    "KiwiLean.R007.ActualPacketSection": [
+      "e303e654fbf1f6173cfeaff9666b5c6ea28f6fe8d61b882824e8862f881eb213",
+      "260f593a6c0196d6d8933ae031696e0f3a75733a129b78d350a697246c4551be"
+    ],
+    "KiwiLean.R007.ActualPacketSectionCore": [
+      "479b282331f4bf0e4e7811f63f0a66651deb63f8f08b7e8a6710d6f2ba33eb03",
+      "c38a085bc2415c365c539023a6cc860243b4b46024d28e31c43ca673a817140c"
+    ],
+    "KiwiLean.R007.ActualPairPacketBill": [
+      "737bad9a64b19c1acb179640fce424f3b81e2f3a0e140e78e03392747d223680",
+      "ac84263ba4efe6f1fd91ccc8f72c5b935fd6d302637c2b748d9b520d66ead70f"
+    ],
+    "KiwiLean.R007.CentralShellFromUnit": [
+      "0b67a540effa5726997ee5044698e8632af535b4a5d8f1481914163a84e7d89f",
+      "1b1fd4e482c6b52173534195392af22ee0ee2acab86eac4da834e2830321e93f"
+    ],
+    "KiwiLean.R007.CentralShellGeometry": [
+      "282a54c8df02e5faec060dc3272a973c95531046c49e9d3a3a1144fe2386ce40",
+      "159467122cf6aac986756d801fd3d06e36229d7c9109b0560806fd4c2cb4c62c"
+    ],
+    "KiwiLean.R007.CentralShellSupport": [
+      "2020791a8a8068f9d5cb33db5c52531edaa298efe1b2866c1406020e59deed88",
+      "8f3b28a02c3b46d8a884b1808bc2c23f75b44ebda470ca6acc8e7e372707f54b"
+    ],
+    "KiwiLean.R007.CentralSoftWindow": [
+      "413262cf09da9abbeecbe1a24ceb14b584b37b6020f70bdc8a3f97a0b4a9e17b",
+      "11b356376ed1093b65fd185c09c604d5f44dada9ac6955f9dab36dc7b5da7f2a"
+    ],
+    "KiwiLean.R007.ClippedGeometricBudget": [
+      "a5165a4b6d33919d40070d518322bee30156e71da1f224bfaf241993e6e9d0fa",
+      "2df96eb6930da4c638e087ec2bb8877e364fae65588dece991f539b5c1994d02"
+    ],
+    "KiwiLean.R007.ContinuousReference": [
+      "c5b9192bb73d5a228bd8b962b16b1f68ecf6f43272a11d3269e5026f71808640",
+      "be19317de41526c339e2ee2fac8b0a3d3367178f5a1a1999c50b3c8c9fa609cb"
+    ],
+    "KiwiLean.R007.CountableAssociation": [
+      "57b83e85db79935c7b3d582063d610128f8576a0a96adf269010c250b4eb89b6",
+      "cd42e7f1dbdbdef16c4fddf7e6efa05afc0c6bdf70d1a1274cb5319fe0aa8d63"
+    ],
+    "KiwiLean.R007.CoupledReference": [
+      "ee43cea9a46e0a0db4cdd35a84356dbe6b1e1ca5222b1e5f981f0be7e2538a13",
+      "ad4b47daa5563a43876a2aec90d6617c61d718ed7a8a7abcf6bef46e77bacb08"
+    ],
+    "KiwiLean.R007.CuspCovariance": [
+      "1cebbf31a537c549620df47a9887bfe5d1064b5eba43c118628aa917a9e1a346",
+      "e27b731a9e6f9dc03a78b82494d94656827faa1a758710e4483618bec9d6eaba"
+    ],
+    "KiwiLean.R007.CuspKernel": [
+      "a7a4358d666fd131576ccca00174b290c739eddcda80d5dce8c5f07d4e66a3ee",
+      "a2a68a610c372afdd07744fe3385430f7c81df7409ef2d747024a78e6cd05c87"
+    ],
+    "KiwiLean.R007.CuspSupportColumn": [
+      "cf668f9ab71f56a9ff832787f0cd42ae2d0307fae63581f9e810cf423b0806ed",
+      "8a42a6425744e838228bb6519b4bffea02c1b626893c3110daca0015545dcc69"
+    ],
+    "KiwiLean.R007.CuspUnitSupport": [
+      "63b46982dcca6636d44307c589c4d55cd7b491fcece5a8a22515085ae0bb1bf1",
+      "54a7438c84e0eaa61515f6e7680c01869b2a21be4aac28ea9edab870d0bc14c0"
+    ],
+    "KiwiLean.R007.DeletedUnitPrice": [
+      "6cafafebf6d03175683defd569d080a6da02a87d58b8c11f6860962a4dd0506a",
+      "c4a43c82c7c3379690ecf90efbd3a5de45cd4c2c9afae5e82d99c037bdf0548e"
+    ],
+    "KiwiLean.R007.ExteriorBoxMass": [
+      "7dbee42a8d69330375fd4d7fcfb342c1a8fa2fad0c9e7551807b3a571cba8990",
+      "43d3b0d4e560a1f3d8b6f7f0479286f3fb23863d681fa39670526002a3c66b4b"
+    ],
+    "KiwiLean.R007.FiniteBlockPrice": [
+      "d1b6596aa12a527d501214046cf8485919546e90e531379fd197cccf4ccbc1c2",
+      "f4e1bf291324a5ee912fc2161b4a513d7144bd3851a6742b22c1cb5fc30c09b1"
+    ],
+    "KiwiLean.R007.GaussianBlockPrice": [
+      "85b55e0aaeaee6c34b0a5de98a1e1f7e94e0d884a4ab4a4d91c6c83edd0e823f",
+      "36f4aada45987cac631d26c7b1e2297de35ce8e12842188194f2a41ae682a802"
+    ],
+    "KiwiLean.R007.GaussianDownwardSupport": [
+      "7ada0dcebce1240b60f4b65ab87bfe121b8364aa154eff2dfddc844f0240fa4a",
+      "ca6b5624d070148a36bbbd2511a061f8b18b19681c06535787253797a393e0e5"
+    ],
+    "KiwiLean.R007.GaussianExportMoment": [
+      "93c1576d4e3ec5ed01b951348ae678b80cbcbc3d485472aa962d66eb190d9aea",
+      "0d824671b02c8c1fdafe853c60779f214f3a8d0e9a041926e2e7c8dee40d6f65"
+    ],
+    "KiwiLean.R007.GaussianExportSquare": [
+      "576e6ec707f2b1b0e379a953023ddd25917c91633415ed29563d2f88ecdbb0f2",
+      "f806f0ff39d5cee1fb659be99bb5665acf803aaca3fb81f7ef171403f6d17fb2"
+    ],
+    "KiwiLean.R007.GaussianManyBlocks": [
+      "3f1aecd658a01bafc3290ed6572956c9791c4f01c6ef53d1f58f317dcec396d2",
+      "a9d07c5cf14eaa46f4107741d54d171d3a9157d6c5b4d9c45fa12a3186dbe705"
+    ],
+    "KiwiLean.R007.GeometricZonePrice": [
+      "15340b27ed84363364f17afd5ccc7eb2de8051599fbda437e8e50e642a730a86",
+      "7bf93599fd795715c84951fa6b8066041608e83e56194b0852a8bbf3ee46da91"
+    ],
+    "KiwiLean.R007.JointGramLaw": [
+      "ad7060392499deaaae5a0d5c6732f183091ec89f6ce72b445eac9e3124e72504",
+      "454a4098575a778e8618cae75ca499656932531dad3a69d4de21b1a337c88635"
+    ],
+    "KiwiLean.R007.LocalLogPrice": [
+      "74510d4df8a25ef730e366b154eeaf7a5b3cb7f2b244a03edf51ec7601dbf231",
+      "8307ceaeee223be6e0a743a973e1d5db1602f716fbe9c1f0d20ffc91bbc94f1b"
+    ],
+    "KiwiLean.R007.LocalMomentAuxiliary": [
+      "fcbb29f3340c3d20b663006448cc54926133f8a280f9c534feced2191f21f3e7",
+      "57287ee1791d6ecc0002d83fee40c11cdaa79907cce7637f4b548c5d55e74668"
+    ],
+    "KiwiLean.R007.LocalPacketCut": [
+      "e912e14d73cdd7c7d6b57d3bf775925dac3c30683644864499c16f8605427077",
+      "b80850c5547f4cbe229982d90f70cc48322b371181fc480fde95b025603d4024"
+    ],
+    "KiwiLean.R007.LocalResampling": [
+      "2f61dd662c52b396ce144aa5dc7ee86a8ece689b0792746c4db5819eb3738a95",
+      "904dc0f029b3a9d3846ca939556edf68b8a04066cd64d01345bdb805672fc442"
+    ],
+    "KiwiLean.R007.LocalWeightedHolder": [
+      "292eef26e721aa81d937c3cbc4f94226c287a637e9fa782f84f034646edfefec",
+      "f32df9425fec1e7e9832ac3b390607ecc1e11f38f78ba4fd1dce50a4664f5367"
+    ],
+    "KiwiLean.R007.NoiseVariance": [
+      "c293131d0acc5088ccb5dd0469aba46cbb6618ede487b2e7da8062931909482e",
+      "61314e43bdcb0b013a946fb29842ed03895220e0fe5a9fea1d1b368511b807b6"
+    ],
+    "KiwiLean.R007.OutsidePacketPrice": [
+      "3b62035561e43683329ecd30c6cbbcba719218d0514f4e2bf47a3469d4356ff1",
+      "c7c3e3e5e96979686e42dedc0493369fe491e92d11fc67a39a0482572f0f6abd"
+    ],
+    "KiwiLean.R007.OutsidePacketPriceCore": [
+      "aad0dfbadb3243df28bc04bef2b1adefa77e747a9b17f960a535511d183ea0b4",
+      "6f1ac1d0207d20a9c9f41fb18e1700d10a7ad7463300792ef5a15c8a77b2b1e5"
+    ],
+    "KiwiLean.R007.PacketCoordinates": [
+      "7f96261539339b18012edde6e32d167ec9d78046d898655599b9353b8e33692a",
+      "6cdd9c74e36d5fc51c36002f1c28fde67a537638a6c4ae117d36505bece1db8d"
+    ],
+    "KiwiLean.R007.PacketCylinderLaw": [
+      "247d07203142b54244e1c9fecd39339ea4a10138f05abe85b369bdcbbdf2f3ba",
+      "fdfb7c83c464e2fdd31820e899a8660f42aa61b16bf129da1f7daffd386fc80a"
+    ],
+    "KiwiLean.R007.PacketMomentTensor": [
+      "dd2a76cc702caabec41c8dfa085af40069070e414d9c8626e82304e328cac8b7",
+      "d24a651b9f1250c128f8b9f79e769465beb4122ae0e715573d2b7d0553b28a37"
+    ],
+    "KiwiLean.R007.PacketReplacementEnvelope": [
+      "a8eee1bf9a742ee44ce02f00c975d2b7e5fd2b6701de9bf7781736a783e5966a",
+      "48cf561658b14ef5eea26520b89efbe04410fbac906a8ae81ab5f93edc375a90"
+    ],
+    "KiwiLean.R007.PacketSectionBound": [
+      "c4817d9f04693ceef7bb039fa2313aa5ab6c71d71a4fded31b0726e3afcecbcd",
+      "7b7f3e671d21d41e7d419f1ee8248c6039551c31b3b5f235977b7258af6291d4"
+    ],
+    "KiwiLean.R007.PacketTestLaw": [
+      "671149669a9f6cd43af08708b0a8e4c98e10a77cfe3994f14251192ddf619c2a",
+      "c2b7ed1bda12d0161ea47dabfbedfe569255be372405c230ad8be68f28c15004"
+    ],
+    "KiwiLean.R007.PairPacketAudit": [
+      "b67d8f46503fe9d552b4b4123ce876c4dfcd8db0e98e51f0afc163e1167728d2",
+      "d0a37fc36e20051b9255b6e7858ca5b98c1729a102849261c31d090d4e22cb66"
+    ],
+    "KiwiLean.R007.PatchPreservesNegative": [
+      "fa03b2f8db9d1a8e9aa95d77198242f587108c047e887ba299ea86869bcfee31",
+      "80f1f66ba80f52eec9cabea562fbf712b06c8f4d537ffce660b83afb82af7d30"
+    ],
+    "KiwiLean.R007.PinBoxes": [
+      "55e8793a72d8c8a4e9e803b70df65b39ee6299c40841b659c59141c46c887612",
+      "21823324ba090554b1d516442f328baf906f9cc181c220d1765a7358b511aecf"
+    ],
+    "KiwiLean.R007.PinConcavity": [
+      "eb538dd38925760e2900143726f339a1b7cb4e7c41d292ca082355f937f75cb8",
+      "80675cdd39f11ea8f73e2618636d9db0a447b37cbccf824476fda223154b6940"
+    ],
+    "KiwiLean.R007.PinUnitSupport": [
+      "85dabd45179fb8edc898fa17ecf7b4ec1b5d9d48f4b68524182023146dd7aa99",
+      "66e85aabd40f37f3252ad9e70d37c416e343d0fb21ca2513c201f18abb55dcce"
+    ],
+    "KiwiLean.R007.PinWindowSqueeze": [
+      "b2f412b9c4db501c5932326e85a2508044021d324f706c0442f7524c0a5e8b45",
+      "60594b6a59194bbdcbc94be3522dc352745f103e72ea9dcfab89a3491aeff1d0"
+    ],
+    "KiwiLean.R007.RawLocalConditionalDensity": [
+      "58af7312a994c09bd1bb36c85ec2725ea853e6fe25f498d264b1ebd297823d96",
+      "964a31ce87ff61ce91535aee47d855194a25659f54dc3ed3fed8ab635fbdcc67"
+    ],
+    "KiwiLean.R007.RawLocalConditionalDensityCore": [
+      "d394bcc001e422f512ff17af7485d7c8d9f390e9c807683289c0bda3eeda3316",
+      "ef7fcbc2c61d9b2db0e58c6aadb6a72f97480bb1124205f1206d89037ee01a2d"
+    ],
+    "KiwiLean.R007.RawLocalConditionalMoments": [
+      "3b3b916e9b4e35f676f44f26bd868667927fa283ff8186837711bced57a9f952",
+      "1ba9807d973e89c415e51602c65f34f6b3ef7446cb8f6e0cb81fca49323d6b73"
+    ],
+    "KiwiLean.R007.RawLocalConditionalMomentsCore": [
+      "ad403d35122f646945d1ed80002411c6b95f97b7c1b35bf7962ef93f6750dfb3",
+      "f18c99f1db7191ed40ecf970ceec2bae2377d3f39002c6fca2ce85b5c23af7bc"
+    ],
+    "KiwiLean.R007.RawPacketBudget": [
+      "2cda40911783892f288842326774c810d7507eb24e27c319b562299e14a0aa07",
+      "a44fdbfebcec5b3e3bcf4fb9af485fbb1c3b1282bffb2586c7f3e54cca9c359d"
+    ],
+    "KiwiLean.R007.RawPacketEnvelope": [
+      "1453a73014df422162f3c987b32dbb2aab9b2c88bc9fc8612b801201bc28324a",
+      "b67644de196d856f8606ba7e9f5eae564cb37c89e3b63d0428f3b2991863e0f1"
+    ],
+    "KiwiLean.R007.ShellGeometry": [
+      "a3ac5d41d5dd0c11b3d5f698b88d0ad9547c8cf8c68a0f7814e9fe8406420170",
+      "8741aae53c507f0ab6db3e32ba6802372a99978fc79b03a4e1a621af1c2ad984"
+    ],
+    "KiwiLean.R007.TruncatedCovariance": [
+      "95db3eeb071ea843f18849d979b857c626d207c51f85d17bbb946c33324a28ec",
+      "d9e160fcc0fb2936a9083174d8bb0b1d1f7a3125e6e91e60c9e8814d99d0a1b2"
+    ],
+    "KiwiLean.R007.UnitGridTransport": [
+      "376a91056092d207e28c1d115bed34f1f015d93867f14d1875ca6ed033ef4c96",
+      "481d3462055aa6adadab16adc37a5d7e909628ae597830a3d131b10b1ce718ad"
+    ],
+    "KiwiLean.R007.UnitPatchDominance": [
+      "ee9db059c330217136a076314c09e4a3fd08b74f00bd372720fa8abc9dc05a00",
+      "a0bb6df6633114e26c7887752aa0ba3a673c9a03e4b138207889accc55a84249"
+    ],
+    "KiwiLean.R007.UnitPatchGram": [
+      "fe5126fdb973b5464fc7534f9f3d36385263dc994c54ab976acf60c5df0200d1",
+      "508730844b149e5e66f83097941bf25da83cc3a9f67431c021a9051f50d70097"
+    ],
+    "KiwiLean.R007.UnitPatchObservation": [
+      "72e0b8ee416f1689f280d2799172f1ffab30ad83dbbf6a877ab7c9ef225d340e",
+      "7f0b2d167eb6614a60a5c9d10ca8181cf07045c830fe7d1ff74c6bb9bd7256bd"
+    ],
+    "KiwiLean.R007.UnitPinnedBox": [
+      "8a88d426c71960ef6f510dc398aa2ea3347372946e66d72c957e4a0c57e39279",
+      "9b31697dec1ebdec12bd1bd982d60031785f1de692859c7ce7343a4e168b6494"
+    ],
+    "KiwiLean.R007.WhiteCutFlux": [
+      "cb93413cc6e4164720f2ab6fae887a1df3c73c7649dc9007734d4a6ffc5ed198",
+      "e7b19f702379a30d109e78272ec59054e8fd46136112fb4f3031670b5d65c52c"
+    ],
+    "KiwiLean.R007.WhiteCutSupport": [
+      "d46b306dac9460096282285f230a8922adfcb7258ff667af8a0968b9be88527b",
+      "1d6d110b9db3b315c03b8b17786a6f13b4a593d41e56ad1b18bb0352be88a5c2"
+    ],
+    "KiwiLean.R007.WhiteLoads": [
+      "7da1ed931a8395fa3f6796c4fc3d50d3adf388adf2e2712c68ec11b1f674604c",
+      "7ebf2f6b3ad486834e6967788640822fdab529b37d94f4a87fabf5a06fd1a787"
+    ],
+    "KiwiLean.R007.WhiteResidualCap": [
+      "3ff2c9220af19404c613cbb042bd5512e377a533cfd5527daaa7b28c8330382c",
+      "b7a7148b0b592699d607b564534b129c1b2144ddd06b81a84c78618a4af2022a"
+    ],
+    "KiwiLean.R007.WhiteSheetProduct": [
+      "31c6b1a65e6fc1b6e7844d1cb8159eb4bec96a38f78322e8a04d9bc8111fd3e9",
+      "1645a829a15f5d59583a4d05ef477ff4beea59fe734e955989e9a614b394bafa"
+    ],
+    "KiwiLean.R007.WindowLimit": [
+      "ca4f7222d09ce5aa2b70e18551dd386983fdbda0ff1a9950362197efbb0b87eb",
+      "7f2e7e202baeb4119b40d506a851b7ab8ee847e4e7d631563839e482dbe97bc2"
+    ]
+  }
+}
