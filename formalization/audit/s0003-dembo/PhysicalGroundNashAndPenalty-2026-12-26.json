@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-26",
+  "base": "cf79878f42df3a6ebfbc89b2c40364ef59fd4568",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "On an actual compact connected boundaryless Riemannian manifold with its chart volume, every proper closed positive-volume obstacle has a genuine weak normalized ground state, and smooth functions satisfy the all-small-scale unnormalized original-energy Nash inequality. Also exact closed form of the bounded occupation penalty; a genuine original smooth nested obstacle cutoff; general all-start density consequences under Feller and almost-everywhere smoothing. This is not a Brownian-law identification or a cover-time theorem.",
+  "terminal_observations": {
+    "KilledGroundFromAffineMinimum": 4.44,
+    "GenuinePhysicalKilledGround": 4.24,
+    "GenuineNashInterpolation": 3.9,
+    "GenuineNestedCutoff": 3.55,
+    "GenuinePointStartDensity": 3.62,
+    "SoftEnergyEffectiveRead": 3.39
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "KilledGroundFromAffineMinimum": {
+      "imports": {
+        "KiwiLean.S0003.GroundFromParallelogram": "overlay:988f303051d7002ef6316c053fc4839415aec3900700c07caa7ecf5b32a86957",
+        "KiwiLean.S0003.KilledAffineForm": "overlay:ea6dd09ee68f72b45e84c55d51847fc4143b7ee79393fe0cad44ee60e80e1502"
+      },
+      "source": "fc3a22fd57260d6541d7d4c293ef8dfc52686d8f6aaaee8c32ccacac3583e7a8",
+      "git_blob": "2ee70b47d8142d1b5e9231e195b523460dcd35e6",
+      "object_sha256": "0493c1de2450807e59e913526c68ab60912324ab48f377a9d4eb53fbfc1fe65e",
+      "audited": [
+        "bottom_of_normalized_minimum",
+        "ground_of_true_killed_minimum"
+      ]
+    },
+    "GenuinePhysicalKilledGround": {
+      "imports": {
+        "KiwiLean.S0003.GenuineKilledAffineData": "overlay:fd875577bc46ad29b43d1076b40fb725024c9da431df06af87b5c8fc9eda1c0a",
+        "KiwiLean.S0003.GenuineProperKilledGround": "overlay:93d991cc8acef1c7d89cab99576b7a3f585689aa20bde8673d89b8db56d13c9c",
+        "KiwiLean.S0003.KilledGroundFromAffineMinimum": "overlay:5584a3179518ca9590e724bc1b8fc5bd5eb510ffb23aa810681e641fab4412d2"
+      },
+      "source": "781b3ab6d7a32ea640a8f7aee0b5ae897f421173b092b93e3278f13c3f453d5c",
+      "git_blob": "344d715f247f427c6e835358c3b6a9b0d18014e8",
+      "object_sha256": "1273c700d562ee40b512cd22b4760edc60ad113a127b364b7ed363b28576442c",
+      "audited": [
+        "true_physical_killed_ground"
+      ]
+    },
+    "GenuineNashInterpolation": {
+      "imports": {
+        "KiwiLean.S0003.FiniteNashCells": "overlay:b595387957addcb23f5f29d521441c0698900bc09d061ace52bad554483c2536",
+        "KiwiLean.S0003.GenuineNashChartMesh": "overlay:ac17b748a0ca8bb8e0372bb716d7e45f15ac238dfe3c8266f95948d2e0b88b39"
+      },
+      "source": "1d07d896d563fadbedfa6c2cffe95bdb31368644856480b98e71daa7ee98bf4c",
+      "git_blob": "2e2e91a45b54e150915c55d5f43bf7bbb85f37c2",
+      "object_sha256": "85269005d87b99a4cb2e8ac5330ec1a0bcf51466559db65dedbf61022560b12a",
+      "audited": [
+        "true_smooth_scale_nash"
+      ]
+    },
+    "GenuineNestedCutoff": {
+      "imports": {
+        "KiwiLean.S0003.GenuineCompactSmoothSlope": "overlay:a80ae1187e9d518643800e271f853b13c18d719394e87a13137ce5675b10365c",
+        "Mathlib.Geometry.Manifold.PartitionOfUnity": "external"
+      },
+      "source": "2f96991b58363d2522b612bae13e56894ff9de8c2dc13e257d78f4fae79820d2",
+      "git_blob": "758c8f89eac3195c1a1bffacf4d1867b0072420a",
+      "object_sha256": "ba72631fa3a5860e1dce8aa8d59133a476e06ae8af8c0e2bc3e40ee97780d992",
+      "audited": [
+        "genuine_nested_cutoff"
+      ]
+    },
+    "GenuinePointStartDensity": {
+      "imports": {
+        "Mathlib.Analysis.SpecificLimits.Basic": "external",
+        "Mathlib.MeasureTheory.Measure.HasOuterApproxClosed": "external",
+        "Mathlib.MeasureTheory.Measure.OpenPos": "external",
+        "Mathlib.MeasureTheory.Measure.Regular": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "8b983c256fe4d96e58fa794f4b2daaf9b57b14e36d061cabf20287168a9154c1",
+      "git_blob": "fcb6678a15c492f505f08df244d9e423dca50876",
+      "object_sha256": "0c25e871ddc34b88f0c7eb61adf2e6d9025234da14bbec1b4b5db75e11e8991c",
+      "audited": [
+        "finite_test_smoothing_ac",
+        "every_feller_point_has_density"
+      ]
+    },
+    "SoftEnergyEffectiveRead": {
+      "imports": {
+        "KiwiLean.S0003.ClosedCoreShiftedResolvent": "overlay:898a2516e7e8e0b6ad7d9beb49a096a9bf2e8cb468d7be6c2fc9fa794cacfc19",
+        "KiwiLean.S0003.ClosedObservationEpigraph": "overlay:b888e520f6ad92eaa9ea2c5fa4dd31d2dd657b86cf5d629dad369b558fc5537c"
+      },
+      "source": "81bdbb88d8bf38a971cae36c277e4e629a152b7975324f5fff041cc3ed45f470",
+      "git_blob": "f82c624aad29ac207c19950531463c1cbcd5bd24",
+      "object_sha256": "e768df9ee392e24309426b1ccc50148272370828e683878016d739312859b9cc",
+      "audited": [
+        "soft_domain_read",
+        "soft_exact_energy",
+        "soft_exact_polar",
+        "true_soft_weak_read"
+      ]
+    }
+  }
+}
