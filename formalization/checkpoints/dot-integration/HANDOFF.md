@@ -268,6 +268,22 @@ maximal bounds, a modulus in probability on compact clock intervals, and
 removal of auxiliary clock padding. These estimates concern the driver.
 Identifying the corresponding curve and joint crossings remains open.
 
+## R406 open-gap classification and R404 chart transitions
+
+ThreeRays.exceptional proves that a ray configuration strictly between 60 and
+90 degrees has angle 72 degrees and satisfies the pentagon equation.
+ThreeRays.unique and ThreeRays.origin give positive-dilation uniqueness and
+the exact origin value in this class. These use only the two infinite value
+sets, their prescribed rays and differentiability. SchottkyFinite derives
+finite order and OrderTransfer upgrades the central bound to the sharp global
+order. This checkpoint does not yet exclude the larger angles or give
+the required existence constructions.
+
+DriveLaw gives the joint completed driver law with a modulus for the stopped
+driver. DriveCharts and DriveRound track actual chart transitions.
+DriveCompare compares with the radial Loewner solution on compact subdisks.
+Further geometric work is required to identify the joint crossing events.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
