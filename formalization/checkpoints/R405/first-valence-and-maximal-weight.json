@@ -1,0 +1,40 @@
+{
+  "scope": "Prove extension of generic fiber bounds and the largest admissible orbifold weight",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "FiniteValence": {
+      "source": "fac8c150b641d8254062191d16bdd111cc6a945a046fe7805790be8f3de4d77a",
+      "olean": "6c8ef4dada351cdf81f65dda093530d9add1631f7f3e764711f81d60fe5bf1ea",
+      "imports": {
+        "Mathlib.Topology.Separation.Hausdorff": "external"
+      }
+    },
+    "MaximumWeight": {
+      "source": "bd1cad29855d4764f4e83cbd128eb33a64f9fd8fa22a7752e7faac995e3fbe5a",
+      "olean": "aeae82513fb953e42b950389248c8373b9968f3ee672ca4162876f7f555c126f",
+      "imports": {
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset": "external",
+        "Mathlib.Data.Nat.Find": "external",
+        "Mathlib.Data.Set.Card": "external",
+        "Mathlib.Logic.Function.Iterate": "external"
+      }
+    },
+    "GoodWeights": {
+      "source": "665c1af2e5cb2b999cf13981d3eb9eb0ca087e57be5c09fd1fb9d9b929a34392",
+      "olean": "5b3982e338a6bebe7a5e4c348cc277e357aaa2b5514afa651b8181ae9210cf19",
+      "imports": {
+        "KiwiLean.R405.MaximumWeight": "overlay:ec238fdce0eb2ad86541dd2563b7fad5567e18726c2d3092e9569539f819d4c5",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
