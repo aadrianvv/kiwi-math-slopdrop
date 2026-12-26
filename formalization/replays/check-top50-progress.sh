@@ -3,10 +3,13 @@
 # for a smaller replay. With no arguments all listed groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- R404 R007 R419 R420 R411 R418 R407 R408 S0005; fi
+if [[ $# == 0 ]]; then set -- R404 R033 R007 R419 R420 R411 R418 R407 R408 S0005; fi
 modules=()
 for result in "$@"; do
   case "$result" in
+    R033)
+      while IFS= read -r mod; do modules+=("$mod"); done < replays/r033-modules.txt
+      ;;
     R007)
       while IFS= read -r mod; do modules+=("$mod"); done < replays/r007-modules.txt
       ;;
