@@ -1,0 +1,44 @@
+{
+  "scope": "Recover the actual normalized rational pair of a nonconstant intrinsic sphere map and bound both singular real mass charts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "PhysicalSphericalRepresentation": {
+      "source": "b8a7efbf814908b5ac1472a01bd361c429db3a42671ad0a9c5725180a2115746",
+      "olean": "2e85e6244d9f2f94ae968bb49cd83e9c26636cbb830bf10b93b673622c2fe2ae",
+      "imports": {
+        "KiwiLean.R405.ActualSphereAnalyticity": "overlay:f0ced61fff6c7ec42f26bd948cd9a98fa23c8453a7ee4c5ce61077e5053bd0f4",
+        "KiwiLean.R405.CompactSchwarzAlgebraic": "overlay:cff9d2cfe376b0ba0e99d682839cf8c38d4d3c47a89ec710d75a1460c2fe2508",
+        "KiwiLean.R405.CompactSphereRationalPair": "overlay:07c0e5a93231c4561ccef77e28fb44d2cf4bb56ca2a47934de79c71f1a10bc85",
+        "Mathlib.Topology.Algebra.Module.Cardinality": "external",
+        "Mathlib.Topology.DenseEmbedding": "external"
+      }
+    },
+    "FlatConeLocalBounds": {
+      "source": "67941ec0736c15f8c6fef5983b51eb994d28266df6217be2edeca776ef80d19e",
+      "olean": "bc970af4fa647049d999a11c5cfde1666f5edba1d2e729d51fd446f92d5637e9",
+      "imports": {
+        "KiwiLean.R405.FlatConeTwoCharts": "overlay:c2609ca91032ae63d8d7913c5035c064b92d4d757d803480ab5dfd65e3c046d5",
+        "KiwiLean.R405.FlatLengthMultiplier": "overlay:c1f29f55257d5be42694e84d17ad68f1271a54ba814495fb463b45bcecdb645a",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "external"
+      }
+    },
+    "RealInversionMass": {
+      "source": "5aa3ddb0b05e74cb4f342ce59ec4dd450d0d65b0a23d479da8b8f10b512cbe30",
+      "olean": "ad2a0907576c436173f2a72a70b318b924d8dbf80d3e075830942d5ca6ba63bb",
+      "imports": {
+        "Mathlib.Analysis.Calculus.Deriv.Inv": "external",
+        "Mathlib.MeasureTheory.Function.JacobianOneDim": "external",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable": "external",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass": "external"
+      }
+    }
+  }
+}
