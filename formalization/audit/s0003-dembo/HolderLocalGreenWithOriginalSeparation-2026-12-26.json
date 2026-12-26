@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-26",
+  "base": "3f2bb3a3499f8831299b1457bc791e7e7744084c",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Under a genuine local Green comparison of Hölder order α (0<α≤1), separated dual spectral energy incurs O(D^α+(r/D)^β+r^β), keeping the original far-field and separation inequality. At logarithmic outer radius the same original saddle and p+1<Jβ suffice. The 17 cited upstream dependencies are identical to the already-existing dot-lean modules; the new endpoints are exactly GreenHolderScale, GreenHolderTransport, GreenHolderRates. Not a construction of Riemannian heat or a full cover-time law.",
+  "terminal_observations": {
+    "GreenHolderRates": 3.12,
+    "GreenHolderScale": 2.85,
+    "GreenHolderTransport": 3.16
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "CenterExpansion": {
+      "imports": {
+        "KiwiLean.S0003.Centering": "overlay:4b2dc7cac89de49a945d5bd8bb32fd1e709c9ae173fc74918e1f964e013f4bf1"
+      },
+      "source": "4af35aa980e3c1346aa4c2558f4716437fd7c2c77495ee6de183005d9a0c91e5",
+      "git_blob": "628ad275b3978cad2a91d90b48a413e4bddf182c",
+      "object_sha256": "fffef5f4abd4e0413585c1088e1f4dec14a4d25858659143387e16b29b90a45a",
+      "audited": [
+        "center_expansion"
+      ]
+    },
+    "CenterIntensity": {
+      "imports": {
+        "KiwiLean.S0003.CenterExpansion": "overlay:027f47b224512b5dc43c4aac5ef4e69fa6b7d398d95f1eb2ab3e6c0cf2686139"
+      },
+      "source": "4e74febb360ce7c44427c60eeb3cccc64f8589f9ce765e69cde6d5cb02d9b957",
+      "git_blob": "d7a3d2904c0a62b0ce9908c67b4f556a29bf5000",
+      "object_sha256": "4f0c8c9f339e9f40712b7e46b95f43e517d67b2008b002177ddb49da767b3e00",
+      "audited": [
+        "center_intensity"
+      ]
+    },
+    "CenterShift": {
+      "imports": {
+        "KiwiLean.S0003.CenterIntensity": "overlay:f0251988b1f0cd1804a654da7c8ef13ff41af08738822916671e1d671e13fe49"
+      },
+      "source": "2839005be03201b4f957996bf86663e06ed029c8604b0d3f785f50efe3c798de",
+      "git_blob": "7c938c7438df491d45542933202795eb2860a283",
+      "object_sha256": "e6c15baedcbe8df6b2e4b410acaae4f4aa9e8a3493c062b2181f083274ecc7b4",
+      "audited": [
+        "shifted_intensity"
+      ]
+    },
+    "Centering": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic": "external",
+        "Mathlib.Topology.Order.IntermediateValue": "external"
+      },
+      "source": "fcb96f321adfa429858f3278e602238ed99f289a73e5f0f9c793e4c67a12f09f",
+      "git_blob": "6c572e9b6f958752cf6d527d0c5afe35f30c300c",
+      "object_sha256": "df88aa135790f09d53113c711769f9914e64d6578b47d9edd585cf7eb2c02202",
+      "audited": []
+    },
+    "DualCapacity": {
+      "imports": {
+        "KiwiLean.S0003.Equilibrium": "overlay:be37622b36ae8b1aa84d1bd9071a9a114b9b4ac725eb00915b765f08e2640359"
+      },
+      "source": "d3ff507f044f495d2da503b71301cae940b6542d82fd17faea17fb74071194c3",
+      "git_blob": "77b54f2bdc1d56b54859a99086e8ee9283417408",
+      "object_sha256": "d01c8e5513351cd7d44e8fa146b668b8aa602dcfa07db6f80ec6f4172f038699",
+      "audited": [
+        "dual_capacity"
+      ]
+    },
+    "Equilibrium": {
+      "imports": {
+        "KiwiLean.S0003.Obstacle": "overlay:cb507ee93ed6b4f9774b558e4d571acfc5940d3a9bdfc61f6b80c272e147863e"
+      },
+      "source": "f02be54abf582fcc8008c89d626c23935c36d54fc07e246b8286e5a6972f10d2",
+      "git_blob": "6499dc38915aa2d2207e812f423740019fc1c158",
+      "object_sha256": "4dc78f3f994551cb83fe9c25afe19d573a22a7de448a281f370bbd9121b50578",
+      "audited": []
+    },
+    "GreenDistortion": {
+      "imports": {
+        "KiwiLean.S0003.GreenMixture": "overlay:bf0834222b322c695ce68de5795cfc7c9f6d83b36b579c87c732f8f1bd3ed402"
+      },
+      "source": "b9017c53d85b9bed026f3fca9b86eb0336c949a25e0187fd838e202616c667e0",
+      "git_blob": "ff7a4bb8bcfcc2330b924c67d63144105431fb4e",
+      "object_sha256": "c1bad7682604f8ac88cd8a291ed7481ef1c2dd365e5de32da7b84b6b6f11decc",
+      "audited": []
+    },
+    "GreenHolderRates": {
+      "imports": {
+        "KiwiLean.S0003.LogRates": "overlay:0ef524524936256ffc935d706056f6109c507ffc44d8e8fed460a734b43e483b",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "external"
+      },
+      "source": "a4aebe2d21adfba4d97aa2c4261621d1efc73c9e6aef271ee8aa7670d2066ba9",
+      "git_blob": "ff92a3ab31bc92abbf1a45261deae5e181ec9144",
+      "object_sha256": "79058da5d4c128c26d84d6c07f6fa9b719b1022653af6d725c8c0ecd8ea57f0d",
+      "audited": [
+        "holder_outer_decay",
+        "holder_deviation_rate",
+        "holder_exponent_rate"
+      ]
+    },
+    "GreenHolderScale": {
+      "imports": {
+        "KiwiLean.S0003.GreenScale": "overlay:acc68e78416b961b14875a395b3697c28b6dfda5f9e85463fbe3b93e1c9c70e7"
+      },
+      "source": "7b723623d99d070fa63d57b797fdf09f339eb44c6b3e55551c527de126b84103",
+      "git_blob": "777ffdd4e129613a8c5cced474e5759bddc573d9",
+      "object_sha256": "ab558d06049a39f5a191386c1d54544e379ef14f13e58b2e0a061b349aa3e405",
+      "audited": [
+        "holder_scale_error"
+      ]
+    },
+    "GreenHolderTransport": {
+      "imports": {
+        "KiwiLean.S0003.GreenTransport": "overlay:a8bb296c98eba8b45af4894f387db712d758f26d7dbc26eec138cedde2676664"
+      },
+      "source": "e46a953f6b1aeb8180ac9f5a79b569b280b1a37116bd17b9da4c5373287c1cb9",
+      "git_blob": "a17e5a2c6dabddc14d18ebe4f31d0809ba24a488",
+      "object_sha256": "cc74ced8b94c1a338146af70167f3c9ca621fb6ccae4a9c272a327513526d9c9",
+      "audited": [
+        "holder_transport"
+      ]
+    },
+    "GreenMinimum": {
+      "imports": {
+        "KiwiLean.S0003.GreenMixture": "overlay:bf0834222b322c695ce68de5795cfc7c9f6d83b36b579c87c732f8f1bd3ed402"
+      },
+      "source": "a3bd9358f47c6a462b0d2a31f75f14a85077fa6ef39be7f2469da6c43884288c",
+      "git_blob": "c47e69f04c50863d4c0e5cf7b384219782c12212",
+      "object_sha256": "a36c33b1e351072e64ce463f387fb55026182d61f5dcaadff0e67a860cbc8498",
+      "audited": []
+    },
+    "GreenMixture": {
+      "imports": {
+        "KiwiLean.S0003.GreenSplit": "overlay:b68ad5499171cfd31d33d5903895ee28f1481f2fd71fd1a498dc762f7009bad7"
+      },
+      "source": "81dda309fa8b80c333b9f1a9a00fcff068334550add1aa7efc76c1f6e7064c35",
+      "git_blob": "f192e4c045b74ed79614227a598fcbab05830736",
+      "object_sha256": "9f9bad4e356d681980e8fdfaf67a52707702d02994b45695f69561a3aa34a905",
+      "audited": []
+    },
+    "GreenScale": {
+      "imports": {
+        "KiwiLean.S0003.DualCapacity": "overlay:1d0c079ea3ee711b15da3665f16a2b1c360011ad6efe9bf8c18040368c2d64c8",
+        "KiwiLean.S0003.GreenSpectrum": "overlay:d0f78ca83b129b8aa7dbaf05430ddfa19f2f6689ab842cb10ad1190d775bee22"
+      },
+      "source": "12f902a19a6d1f66fbf8f788d19613178f5abc8df339f717e05a80f91b4466df",
+      "git_blob": "b285363891c10cb3de1cd8390ddd71dcc62f6479",
+      "object_sha256": "6fc3d5726bd2613bfcf66e026bae98d69290df49642f0ae873baf6642a221b10",
+      "audited": []
+    },
+    "GreenSpectrum": {
+      "imports": {
+        "KiwiLean.S0003.GreenMinimum": "overlay:c7d89b406f154b0e9b8733e98973eab2564ae6f238adead87d9e7f92047251f8",
+        "KiwiLean.S0003.SpectralComparison": "overlay:59c00fe227c0de6996a83b8539718f3d2ab9cfb30a599acc30cd8e1e48c49f67"
+      },
+      "source": "3e5c24f07b1eac20d44f4ce38d7dd9b86dcf3934f36cefbbdf7a28209fd75cac",
+      "git_blob": "c8ae5777c408d6d0bbf5d2f2d9874addfc9887d3",
+      "object_sha256": "b04a4abdd4b2823f8b8e311b1cbd7b2c6e1aead8485decb2a33ef739544c9917",
+      "audited": []
+    },
+    "GreenSplit": {
+      "imports": {
+        "Mathlib.Algebra.BigOperators.Field": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external"
+      },
+      "source": "3f2ca5e4058aa85868f949538edeeeee2cb2acb1079fd69b2e9230faf84a7362",
+      "git_blob": "88a59aae355929afee96fe00f11e000f839b8e0e",
+      "object_sha256": "85cf42e9846f9a0d60433b5601016fce023329ab11d9ca03466d4ca4f8151fda",
+      "audited": []
+    },
+    "GreenTransport": {
+      "imports": {
+        "KiwiLean.S0003.GreenDistortion": "overlay:0315095b0485f6c67723bfef2fa1b70daefc0c00f7251250cff16c59a11dea83",
+        "KiwiLean.S0003.IntegratedGreen": "overlay:75a63c830cda214799ab607fb4762ee3fb801f23ba50c4b581e953bde2e19845"
+      },
+      "source": "2669f64d29f60c86f248c37e79c9f1292cc3489041aeeb2cd713ed2a397e84ff",
+      "git_blob": "e3393d53e96e601b8ea1f4a239c311456d37d3aa",
+      "object_sha256": "4aeea6bf8e9d2eb6f80dc4d2fed39d02e0bfe1f8f2d58c17396d935c5202a873",
+      "audited": [
+        "transport"
+      ]
+    },
+    "IntegratedGreen": {
+      "imports": {
+        "KiwiLean.S0003.GreenMixture": "overlay:bf0834222b322c695ce68de5795cfc7c9f6d83b36b579c87c732f8f1bd3ed402",
+        "Mathlib.MeasureTheory.Integral.Prod": "external"
+      },
+      "source": "b1de042a94928fff01ddfd205490e529e53e10a1eee290622ca852314572ef70",
+      "git_blob": "96fb4ba98479854024bcc67baeb49bb1e9eb2781",
+      "object_sha256": "96cbb3cd0c4d0b445c3138f8970c784cb06480251e42ee54284d687158326d41",
+      "audited": [
+        "integrated"
+      ]
+    },
+    "LogRates": {
+      "imports": {
+        "KiwiLean.S0003.CenterShift": "overlay:e6c2de07451f02062de83f0c8bb571474a368bb52743135466f13ff0a0ef1c23",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics": "external"
+      },
+      "source": "0b536b3c76f0585632d05a2ca6cc74c7326f1b8aac605633a675e17547de8e5b",
+      "git_blob": "f6f29a1049af5d7a688b459d9a60e70ba77d19c1",
+      "object_sha256": "4de6b896d141c087be6490fc25289a21b79318d5a11b45199cd896357d19c894",
+      "audited": []
+    },
+    "Obstacle": {
+      "imports": {
+        "KiwiLean.S0003.SpectralComparison": "overlay:59c00fe227c0de6996a83b8539718f3d2ab9cfb30a599acc30cd8e1e48c49f67"
+      },
+      "source": "5cee83daaaf1c8942af7ef93f174257a956526e9ceb2c1d1f9368a901c522116",
+      "git_blob": "b5d8b8ec1e63268173f481764528ab63b5d82a44",
+      "object_sha256": "e88aaf4cbab3639f937228b3f1377aca72d62560fb5ecc492514be0673d10214",
+      "audited": []
+    },
+    "SpectralComparison": {
+      "imports": {
+        "KiwiLean.S0003.RayleighForm": "overlay:b76b8a2435fbd3d9c70028cf62bd108cb106b4703c99a2f57efa64ed7418b81a"
+      },
+      "source": "8823e8f868bbe8f0761d82902671af66f0e09c29d7bd856bdb98908f5f11de70",
+      "git_blob": "a4a517d13525c7419c5fcf79682c85651c19b499",
+      "object_sha256": "12986ed53ed90eb20739956872f1216d0efd41ec7b358d0be078e8a8cc7f58eb",
+      "audited": [
+        "spectral_comparison"
+      ]
+    }
+  }
+}
