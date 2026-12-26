@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Strict replay of completed top-50 proofs. Pass a result ID
-# for a smaller replay. With no arguments all eight groups are checked.
+# for a smaller replay. With no arguments all nine groups are checked.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ $# == 0 ]]; then set -- S0005 R407 R419 R411 R418 R408 R420 R007; fi
+if [[ $# == 0 ]]; then set -- S0005 R407 R419 R411 R418 R408 R420 R007 R033; fi
 modules=()
 for result in "$@"; do
   case "$result" in
+    R033)
+      while IFS= read -r mod; do modules+=("$mod"); done < replays/r033-modules.txt
+      ;;
     R007)
       while IFS= read -r mod; do modules+=("$mod"); done < replays/r007-modules.txt
       ;;

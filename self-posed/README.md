@@ -9,7 +9,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **23.** | [A leading constant for real-root avoidance in iid Kac polynomials](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](../review/reports/r033.md#5-prior-work) |
+| **23.** | [A leading constant for real-root avoidance in iid Kac polynomials](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ✅ | [✓](../review/reports/r033.md#5-prior-work) |
 | | **Tier 2. Landmark results** (2) | | | |
 | **121.** | [Exact Drury–Arveson norm witnesses from apolar length](../self-posed/s0057-drury-arveson-apolar-matrix-dimension/PROOF.md) | S0057 | ⬜ | [✓](../review/reports/s0057.md#5-prior-work) |
 | **146.** | [A leading constant for Gaussian Kac polynomials with no real roots](../self-posed/r031-finite-gaussian-kac-polynomials/PROOF.md) | R031 | ⬜ | [✓](../review/reports/r031.md#5-prior-work) |

@@ -166,7 +166,7 @@ The following entries have a different primary field.
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **23.** | [A leading constant for real-root avoidance in iid Kac polynomials](../../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ⬜ | [✓](../../review/reports/r033.md#5-prior-work) | 60G | 26C | assigned |
+| **23.** | [A leading constant for real-root avoidance in iid Kac polynomials](../../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) | R033 | ✅ | [✓](../../review/reports/r033.md#5-prior-work) | 60G | 26C | assigned |
 | **26.** | [A universal subsequence exponent for walks with fixed covariance](../../projects/monotone-subsequences-of-walks/p5d-fixed-covariance.md) | P5d | ✅ | [✓](../../review/reports/r006.md#5-prior-work) | 60G | 28A | assigned |
 | **29.** | [Analytic Jordan curves preserved by rational maps](../../results/analysis-probability-and-optimization/r405-analytic-invariant-jordan-curves/PROOF.md) | R405 | ⬜ | [✓](../../review/reports/r405.md#5-prior-work) | 37F | 30C | assigned |
 | **49.** | [Full-dimensional nonuniform consistent flows on Galton–Watson trees](../../results/analysis-probability-and-optimization/s0012-gw-consistent-flow-dimension/PROOF.md) | S0012 | ✅ | [✓](../../review/reports/s0012.md#5-prior-work) | 60J80 | 60J50 28A78 | assigned |

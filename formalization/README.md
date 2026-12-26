@@ -12,6 +12,14 @@ two independent uniform partitions. Conjugate dominance shares the
 graphicality constant. [Scope and replay](R007-SCOPE.md) give the
 normalizations and both ratio limits.
 
+## Real-root avoidance for iid Kac polynomials (R033)
+
+[The full theorem](KiwiLean/R033/KacLeadingConstant.lean) gives a positive
+leading constant for each coefficient law satisfying the logarithmic
+moment hypothesis. In even degree the probability of no real root
+decays with power $3/4$ at zero mean and $3/8$ otherwise.
+[Scope and replay](R033-SCOPE.md) includes the stationary Gaussian rate.
+
 ## Natural affine reconstruction (P26b / R420)
 
 [Both ranked theorems](KiwiLean/R420/NaturalAffineComplete.lean) are
