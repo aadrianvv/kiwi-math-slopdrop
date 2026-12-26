@@ -1,0 +1,84 @@
+{
+  "method": "Numerical exact integer checks. Counts are per-term selected-bill reads, not native Lean proof coverage.",
+  "other_method": "The 23 near-column targets at each of degrees 37 and 39 have an independent small-rank restriction formula.",
+  "suites": [
+    {
+      "excluding_the_three_near_column_layers": {
+        "max_source_reads": 4000,
+        "max_target_reads": 2351,
+        "rows": 288,
+        "target_read_thresholds": {
+          "100": 0,
+          "1600": 283,
+          "200": 20,
+          "3200": 288,
+          "400": 194,
+          "800": 244
+        }
+      },
+      "first_pass_admitted": 3972,
+      "first_pass_source_cap": 1000,
+      "gzip_sha256": "69f33a20134d2cf180176821eeeb0e0aa5078d0213748a1d50c9d09bdccb6760",
+      "n": 37,
+      "second_pass_reads": {
+        "max_source_reads": 8000,
+        "max_target_reads": 5237,
+        "rows": 311,
+        "target_read_thresholds": {
+          "100": 0,
+          "1600": 283,
+          "200": 20,
+          "3200": 302,
+          "400": 194,
+          "800": 244
+        }
+      },
+      "second_pass_replay": {
+        "all_bills_exact": true,
+        "n": 37,
+        "passed": 311,
+        "replay_input_sha256": "6b4cf649b7c7940cb2cee8613a36f07ab05b6b1e09620142f854387b6ed87b5a"
+      },
+      "total_residual_superset": 4283
+    },
+    {
+      "excluding_the_three_near_column_layers": {
+        "max_source_reads": 4000,
+        "max_target_reads": 3832,
+        "rows": 419,
+        "target_read_thresholds": {
+          "100": 0,
+          "1600": 353,
+          "200": 0,
+          "3200": 413,
+          "400": 0,
+          "800": 260
+        }
+      },
+      "first_pass_admitted": 8307,
+      "first_pass_source_cap": 500,
+      "gzip_sha256": "c1ee201c53add0aaa2c127ff8241bf0e0f5fca1adb7eb2cd3ae1b63a1059e7e4",
+      "n": 39,
+      "second_pass_reads": {
+        "max_source_reads": 15613,
+        "max_target_reads": 9255,
+        "rows": 442,
+        "target_read_thresholds": {
+          "100": 0,
+          "1600": 353,
+          "200": 0,
+          "3200": 413,
+          "400": 0,
+          "800": 260
+        }
+      },
+      "second_pass_replay": {
+        "all_bills_exact": true,
+        "n": 39,
+        "passed": 442,
+        "replay_input_sha256": "258faa2e84db722b0de8c3c8700d95abb357932e1faaeeb781311e720f76318b"
+      },
+      "total_residual_superset": 8749
+    }
+  ]
+}
