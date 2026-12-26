@@ -132,6 +132,11 @@ extends the index-10 proof through radius 15.
 * **#7**. [BankSnapshot](../../KiwiLean/R404/RingRoughBankSnapshot.lean) reduces the angular tests to rectangle events. [BankClean](../../KiwiLean/R404/RingRoughBankClean.lean) allows simultaneous choices of levels avoiding any given countable set.
 * **#33**. Degrees [16](../../KiwiLean/S0047/FiniteAtlas16.lean) and [17](../../KiwiLean/S0047/FiniteAtlas17.lean) now have optimal split sources.
 
+## Signed terminal paths and separated rectangles
+
+* **#23**. [SignedLaplaceFour](../../KiwiLean/R033/SignedLaplaceFour.lean) gives convergence of all four terminal transforms including negative frequencies. [SignedLaplaceLimitContact](../../KiwiLean/R033/SignedLaplaceLimitContact.lean) rules out compact contact with any continuous threshold. [WindowMarkedMixing](../../KiwiLean/R033/WindowMarkedMixing.lean) handles extra selections on low frequencies.
+* **#7**. [WallSnapshot](../../KiwiLean/R404/RingRoughWallSnapshot.lean) reduces the angular convergence problem to separated rectangular terminals in a domain with a square removed. These path probabilities remain to be proved.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
