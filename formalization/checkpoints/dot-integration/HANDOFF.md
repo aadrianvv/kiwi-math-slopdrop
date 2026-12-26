@@ -356,6 +356,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [WalkTest](../../KiwiLean/S0009/WalkTest.lean) proves both directions of the Shi–Tóth integral test on the canonical space of increments. In the divergence case every favourite crosses the threshold at infinitely many common times. [GridCLT](../../KiwiLean/S0009/GridCLT.lean) establishes the open-set lower bound for walk samples on any fixed uniform grid. Independent normalized blocks converge jointly to the standard Gaussian increments, and summing the increments recovers the positions. The Brownian local-time comparison is still separate.
 
+## Degree 35
+
+[FiniteThirtyFive](../../KiwiLean/S0047/FiniteThirtyFive.lean) proves optimality in degree 35. The proof combines cut inequalities, donor estimates and a signed support library with a finite scan. These 25 modules passed independent kernel replay. The checked endpoints on this branch now cover 38 of the 55 finite degrees.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
