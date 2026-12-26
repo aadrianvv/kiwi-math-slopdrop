@@ -1,0 +1,36 @@
+{
+  "scope": "Prove meromorphic extension at punctures and actual affine rigidity of cyclic lifts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "FiniteValentEnd": {
+      "source": "575a50041a26e089bbf2207aa1f2adab14427349c07e2b48929ca5c484c9687b",
+      "olean": "4eb714b1a37f9f4006f132ff84b99cf2fd9c060d3fe6152ae1d7cde104a67421",
+      "imports": {
+        "KiwiLean.R405.FiniteEndOmission": "overlay:acbdb709b8b43984ae7ae30773055394b0c16c0bc8de246a030038a7b306b895",
+        "Mathlib.Analysis.Complex.OpenMapping": "external",
+        "Mathlib.Analysis.Complex.RemovableSingularity": "external",
+        "Mathlib.Analysis.Meromorphic.Basic": "external",
+        "Mathlib.Tactic": "external"
+      }
+    },
+    "CyclicDeckAffine": {
+      "source": "5f896fda089b1f5c6f96de85ae8deba983393c11c43810de0677b2e939f0ba63",
+      "olean": "289b2f84b23e70e6c1a903a79a477eae39d908fc9507667406f70385ba2d49c1",
+      "imports": {
+        "KiwiLean.R405.FiniteValentEnd": "overlay:5671128d5e2b22c0728d4417bff13e75f2ee876266ef76a216af014d7b8bce56",
+        "KiwiLean.R405.PolarPolynomial": "overlay:7b2d978ea8422a520df6c337ac516cb8ad9c762aaa9065eb11e0f48f8563d732",
+        "Mathlib.Algebra.Polynomial.Roots": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
