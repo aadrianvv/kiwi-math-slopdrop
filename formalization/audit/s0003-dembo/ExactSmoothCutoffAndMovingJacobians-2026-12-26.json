@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-26",
+  "base": "966b217535be356a3224fa5088d50dd17989b051",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Sharp compact transition with exact constant plateaus and near-optimal smooth Lipschitz bound, and true Jacobian ratios on varying target fibers with density continuity; no assertion of a killed Brownian law.",
+  "terminal_observations": {
+    "SharpSmoothPlateau": 4.38,
+    "MovingGramDensity": 4.44
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "SharpSmoothPlateau": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv": "external",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue": "external",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition": "external",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "e36ff053af93614ee6765f7bfc4e0f9f538beb7a0a570b8f8a7f094af721ddfe",
+      "git_blob": "db11f69a8f8dd256972d726ed43aec30f9d1e7d7",
+      "object_sha256": "b8e9f562c31c4cf588b8f12268307e6e5e7ba912f8919bb10c95d4854e1423cb",
+      "audited": [
+        "sharp_smooth_plateau"
+      ]
+    },
+    "MovingGramDensity": {
+      "imports": {
+        "KiwiLean.S0003.MetricChartJacobian": "overlay:8cf36e8be9ca0fd8ced5fe672b38e800277986ea9bcd18baee8f5a5e6681de6e",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "external"
+      },
+      "source": "fdcc977ff18d90ab5a9128f2f44c60e4687bc72d0c860620219c4b24d5eb4577",
+      "git_blob": "80fef5e1d2bf5920ef4899b20b50a81b13a5f8c7",
+      "object_sha256": "948cb6587140280ae151676334173f1fc4d3c4b02fbe93dd77d89eb96da10b6c",
+      "audited": [
+        "real_jacobian_comparison",
+        "compared_density_continuous"
+      ]
+    }
+  }
+}
