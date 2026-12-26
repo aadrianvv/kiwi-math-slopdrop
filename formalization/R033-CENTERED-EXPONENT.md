@@ -7,7 +7,7 @@ $$
 \alpha=\begin{cases}4\beta&\text{for zero mean},\\2\beta&\text{for nonzero mean}.\end{cases}
 $$
 
-The leading constant is unconditional. The remaining step for the ranked theorem is to prove $\beta=3/16$.
+[The exact stationary rate](KiwiLean/R033/SechExactRate.lean) is $\beta=3/16$. [The full theorem](KiwiLean/R033/KacLeadingConstant.lean) proves both powers, $3/4$ and $3/8$, with a positive leading constant depending only on the common law.
 
 ## Centered exponent estimates
 
@@ -59,6 +59,6 @@ Consequently [the joining ratio](KiwiLean/R033/SechAbsoluteEquivalent.lean) $S(2
 
 ## Scope and replay
 
-This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The [combined theorem](KiwiLean/R033/IIDPrefactor.lean) and [stationary prefactor](KiwiLean/R033/SechAbsoluteEquivalent.lean) give the ranked powers $3/4$ and $3/8$ once the rate is identified. The [finite-grid plan](checkpoints/dot-integration/R033-RATE.md) records the remaining argument.
+[The ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md) is theorem `kac_iid_leading_constant`. The [finite-grid proof](checkpoints/dot-integration/R033-RATE.md) evaluates the stationary rate. [Transfer across probability spaces](KiwiLean/R033/IIDLawEquivalent.lean) gives one constant for every iid realization of the same law, including laws with an atom at zero.
 
 From the repository root, run `bash formalization/replays/check-dec25-progress.sh R033` for the campaign replay. The combined theorem prints its axiom dependencies. They are `propext`, `Classical.choice`, and `Quot.sound`.

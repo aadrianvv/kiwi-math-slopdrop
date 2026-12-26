@@ -1,6 +1,6 @@
 # A finite-grid route to the sech exponent
 
-This note describes both checked steps and the remaining work for the exact exponent. Write $p(T)$ for stationary zero-wall survival on $[0,T]$, with
+The [exact exponent](../../KiwiLean/R033/SechExactRate.lean) is $\beta=3/16$. Write $p(T)$ for stationary zero-wall survival on $[0,T]$, with
 covariance $r(t)=\operatorname{sech}(t/2)$. Let $p_N(h)$ be the orthant
 probability on $0,h,\ldots,(N-1)h$. All matrix indices start at zero.
 
@@ -16,8 +16,7 @@ $$
 
 For strictly ordered observation times, the even sign-product moments
 are the principal Pfaffians of $A$ (using the corresponding time
-differences). To prove this one can interpolate the first time toward
-the second. Conditioning out the scalar at $s$ gives the representation
+differences). The [limit argument](../../KiwiLean/R033/SpinLimit.lean) moves the first time to $-\infty$. Conditioning out the scalar at $s$ gives the representation
 
 $$
 X_t=r(t-s)W+\tanh((t-s)/2) Y_t
@@ -34,7 +33,7 @@ $2\varphi(0)\sum_{j>0}(-1)^{j-1}r(t_j-s)
 E[\prod_{i\ne 0,j}\operatorname{sgn}X_{t_i}]$.
 The sign comes from the factors $\tanh((t_i-t_j)/2)$.
 These are exactly the derivatives in the first-row Pfaffian expansion.
-At coincidence the equal pair cancels. For both differentiations the
+Both expressions vanish at $-\infty$, which fixes the integration constant. For both differentiations the
 scalar crossing interval has length proportional to the perturbation.
 The remaining signs converge almost surely, and Gaussian first moments
 dominate the rescaled integrals.
@@ -63,7 +62,7 @@ It has norm less than one for each finite interval, by a strict row-sum bound.
 The boundary Schur complement has equal diagonal entries and equal
 off-diagonal entries by reflection. Its first column is the two original
 boundary rows applied to the vector $v$ with $v_0=1$, $v_{N-1}=0$, and
-$v_i=\sum_j K_{ij}v_j$ in the interior. By iteration $0\le v_i\le1$ and
+$v_i=\sum_j K_{ij}v_j$ in the interior. By a [paired maximum principle](../../KiwiLean/R033/GridDirichlet.lean) $0\le v_i\le1$ and
 $v_i\ge v_{N-1-i}$ on the left half, using the monotonicity of the weights.
 
 The sum of the two boundary rows at column $j$ is
@@ -77,7 +76,7 @@ $$
 \frac{1}{2N}\log\det(I-K_I)+O(\log N/N).
 $$
 
-The [interior rows](../../KiwiLean/R033/SignGridRows.lean) and [strict row-sum bound](../../KiwiLean/R033/JumpMatrix.lean) are checked. The determinant comparison still needs its boundary argument. They avoid a general Toeplitz determinant theorem.
+The [interior rows](../../KiwiLean/R033/SignGridRows.lean) and [strict row-sum bound](../../KiwiLean/R033/JumpMatrix.lean) are checked. [Schur reduction](../../KiwiLean/R033/GridSchur.lean) and [boundary bounds](../../KiwiLean/R033/GridResponseBounds.lean) give the [determinant comparison](../../KiwiLean/R033/SechGridCompare.lean).
 
 ## Traces and the shrinking mesh
 
@@ -87,25 +86,15 @@ $$
 -\log\det(I-K_I)=\sum_{m\ge1}\operatorname{tr}(K_I^m)/m.
 $$
 
-Each trace is at most $N\kappa^{*m}(0)$ by deleting the intermediate
-killing constraints. For fixed $h,m$ the trace divided by $N$ tends to
-$\kappa^{*m}(0)$ by first retaining only walks of bounded range. For
-the lower bound on $\beta$, use $p((N-1)h)\le p_N(h)$, take $N\to\infty$
-at fixed $h$ with only finitely many trace terms, then let $h\downarrow0$
-and increase the truncation.
+Write $n=N-2$. Each trace is at most $n\kappa^{*m}(0)$ by deleting the intermediate killing constraints. For fixed $h,m$ the trace divided by $n$ tends to $\kappa^{*m}(0)$ by first retaining only walks of bounded range. [Summing the series](../../KiwiLean/R033/JumpEntropy.lean) gives an upper bound uniform in $n$ and convergence to that bound for fixed $0<h\le1/2$. The [lower bound on the rate](../../KiwiLean/R033/GridRateLower.lean) follows by using $p((n+1)h)\le p_{n+2}(h)$, taking $n\to\infty$ at fixed mesh and then letting $h\downarrow0$.
 
-For the upper bound on $\beta$, one can avoid interchanging limits.
-The trace upper bound is uniform in $N$. Choose $T=(N-1)h$ with
-$N$ even and $h$ of order $T^{-2}$ so the determinant error is $o(T)$.
-Grid success implies survival at wall $O(hT)$ on the full interval
-except when the derivative supremum exceeds $T$. A Gaussian unit derivative
-tail and union bound should make this exceptional probability
-$O((T+1)e^{-cT^2})$. Alternatively, a dyadic mesh refinement with
-increment thresholds geometrically decreasing from $hT$ uses only
-$\operatorname{Var}(X_t-X_s)\le C(t-s)^2$. Price the resulting uniform
-positive displacement by the countable Gaussian block comparison on
-$O(T+1)$ unit intervals, at cost $\exp(O((T+1)hT))=\exp(o(T))$.
-The concentration and relative-price details remain open.
+For the other direction the [cell estimate](../../KiwiLean/R033/SechMeshCell.lean) splits the process at the right endpoint of each mesh interval. The residual process has an exponential tail for its envelope. A [uniform wall shift](../../KiwiLean/R033/SechUniformWall.lean) and a union bound give the [continuum comparison](../../KiwiLean/R033/SechGridContinuum.lean) for $T=(n+1)h$,
+
+$$
+p_{n+2}(h)\le e^{C(T+1)hD}p(T)+(n+1)C e^{-D}.
+$$
+
+The [upper bound](../../KiwiLean/R033/GridRateUpper.lean) uses $n=2k^3$, $h=1/(2k^2)$ and $D=k$. Thus $T=k+h$, the wall price stays bounded, and the known estimate $\beta<1$ absorbs the exponentially small additive error.
 
 ## Evaluating the trace constant
 
@@ -122,14 +111,7 @@ integers $j$, with $f(u)=\operatorname{sech}(u/2)/(2\pi)$. Thus the symbol
 $\phi_h(x)=\sum_j\kappa_{|j|}\cos(jhx)$ tends to the Fourier transform
 $\operatorname{sech}(\pi x)$ on fixed compact frequency intervals.
 Fourier inversion on the lattice integrates over $[-\pi/h,\pi/h]$.
-For domination, summing second differences twice gives
-$|\phi_h(x)|\le C/x^2$ there because
-$\sum|\Delta^2\kappa_j|\le C h^2$ by integrability of $f''$.
-Near zero, use a fixed physical interval of jumps with positive mass
-to bound $1-\phi_h(x)\ge c x^2$. Away from zero on compact frequencies
-use uniform convergence. These estimates also bound the absolute
-power-series tail after integration, or one may sum the series before
-taking the mesh limit. The [checked proof](../../KiwiLean/R033/JumpLogRate.lean) instead subtracts the linear term before dominated convergence. Its [integral](../../KiwiLean/R033/JumpLinearLimit.lean) tends to $1/2$. One [summation by parts](../../KiwiLean/R033/JumpSymbolDecay.lean) controls the nonlinear remainder by an integrable multiple of $x^{-2}$ at infinity. For $0<x\le1$, lifting to frequency $\lceil1/x\rceil x$ yields the [uniform bound](../../KiwiLean/R033/JumpSymbolGap.lean) $1-\phi_h(x)\ge x^2/8$ for $0<h\le1$.
+The [checked proof](../../KiwiLean/R033/JumpLogRate.lean) subtracts the linear term before dominated convergence. Its [integral](../../KiwiLean/R033/JumpLinearLimit.lean) tends to $1/2$. One [summation by parts](../../KiwiLean/R033/JumpSymbolDecay.lean) controls the nonlinear remainder by an integrable multiple of $x^{-2}$ at infinity. For $0<x\le1$, lifting to frequency $\lceil1/x\rceil x$ yields the [uniform bound](../../KiwiLean/R033/JumpSymbolGap.lean) $1-\phi_h(x)\ge x^2/8$ for $0<h\le1$.
 
 On the positive half-line
 $\log(1-\operatorname{sech}(\pi x))=

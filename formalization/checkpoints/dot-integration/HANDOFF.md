@@ -220,6 +220,11 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 
 * **#33**. [The degree-23 atlas](../../KiwiLean/S0047/FiniteAtlas23.lean) certifies the next finite case. [The four-row exclusion](../../KiwiLean/S0047/FiniteThirdTall.lean) reduces the remaining finite verification to diagrams of height at least six and at most the degree minus four.
 
+## Ranked Kac theorem and marked quadrilaterals
+
+* **#23**. [The full theorem](../../KiwiLean/R033/KacLeadingConstant.lean) gives one positive constant per iid law. The powers are $3/4$ at zero mean and $3/8$ otherwise. [The finite-grid proof](R033-RATE.md) evaluates the stationary rate at $3/16$. The final theorem and [stationary equivalent](../../KiwiLean/R033/SechExactRate.lean) report only the three standard axioms. The targeted kernel replay passed. Release requires the separate rebuild and fresh replay of the full import closure.
+* **#7**. The [prefix construction](../../KiwiLean/R404/QuadPrefix.lean) extends the geometric estimates for slit quadrilaterals. General crossing prices remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
