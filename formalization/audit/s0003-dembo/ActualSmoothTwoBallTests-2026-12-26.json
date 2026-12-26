@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-26",
+  "base": "b1f646b1db32ab1cd7a6cdbbe127e17e167752b4",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual polar lower bounds for compactly supported smooth two-ball tests at small and at large separation, true translated physical chart and energy rescaling, and a radial boundary cost in terms of actual mass. The combined infimum and local two-collar theorem are separate. No claim about the Brownian law.",
+  "terminal_observations": {
+    "BallRayTest": 5.76,
+    "BallTestIntegral": 4.08,
+    "BallFarRay": 3.21,
+    "BallFarEnergy": 5.2,
+    "BallNearEnergy": 4.9,
+    "BallSimilarity": 4.69,
+    "BallChartSimilarity": 4.13,
+    "BallChartImage": 3.3,
+    "BallAverageTrace": 3.8
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallRayTest": {
+      "imports": {
+        "KiwiLean.S0003.BallRayGeometry": "overlay:556db1d49187d726bdd280c47a8b64ae3812c7043d3ebb01d7c772ccc94ca1e2",
+        "KiwiLean.S0003.RadialContrast": "overlay:ed48334e9b60fa1334fac6018d30f2c0becde41116565df7bc131a9ea2c2fb73",
+        "Mathlib.Analysis.Calculus.Deriv.Mul": "external",
+        "Mathlib.MeasureTheory.Constructions.HaarToSphere": "external",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence": "external"
+      },
+      "source": "2a34f2e48a22f59c366b071c517606f7637bdfcc0214aefce9cc439d867f4f3d",
+      "git_blob": "197f440000555b8d6e4a3ac4d850d91a07724f99",
+      "object_sha256": "3bba4f3bac581463d15fb120094d5d0c33ed673593e8185e0977503782cf6930",
+      "audited": [
+        "actual_ray_contrast",
+        "actual_ray_read",
+        "two_ball_ray_floor"
+      ]
+    },
+    "BallTestIntegral": {
+      "imports": {
+        "KiwiLean.S0003.BallAngularRead": "overlay:ec490c53e933fc321240ce83eb44310f9fe440389f0ab356663557beff21a642",
+        "KiwiLean.S0003.BallRayTest": "overlay:7c04ae802f874d120e3dcf623fafeecb375e6f5abb580e3091391624c8acdcb3",
+        "Mathlib.MeasureTheory.Group.Integral": "external"
+      },
+      "source": "595efcc431fd57c21af83983bb77f57ff3a48bbfc6fa44fbb213fed487d6e5f9",
+      "git_blob": "9fc1efa0e9ffbae376c0c01b7bf45d289631e55a",
+      "object_sha256": "a5ad7a7ac14cdfdcd3ebef10299f0b15cba863f5f6bf7f56aef17ed7951b6380",
+      "audited": [
+        "rayRead_continuous",
+        "actual_centered_energy"
+      ]
+    },
+    "BallFarRay": {
+      "imports": {
+        "KiwiLean.S0003.BallRayTest": "overlay:7c04ae802f874d120e3dcf623fafeecb375e6f5abb580e3091391624c8acdcb3"
+      },
+      "source": "f1dd85b5441397fe90a622f29469342af3a8cf857e496c084fcc5de6049bce2f",
+      "git_blob": "5ae44a5d670d06c63455c840f9218ac8d0bd0c90",
+      "object_sha256": "e591697990f517766b31c20c3359806194bd18c6cc9f86a7171ae8abcbc66f38",
+      "audited": [
+        "far_trace_budget"
+      ]
+    },
+    "BallFarEnergy": {
+      "imports": {
+        "KiwiLean.S0003.BallFarRay": "overlay:14ad6229616798cdecbd591c5602c6dbcd9e5fc0b89c84c2c1cffb0111402052",
+        "KiwiLean.S0003.BallTestIntegral": "overlay:cc63ba8d0d3af41522a83a446677d5e85ab05c303b99ae90b6eeea9c7fddb693"
+      },
+      "source": "36c286ab7c058b110e5b6466a3b2b65f37c1fca2aca96b6d97d103882064d494",
+      "git_blob": "e8839d5623d0c280597b5223f8211ac34875025c",
+      "object_sha256": "6e1534b72c24a0d8a4accb60aae57eede47b15705d1e9d76c0d67ef1a488de8f",
+      "audited": [
+        "actual_far_trace",
+        "actual_far_ball_energy"
+      ]
+    },
+    "BallNearEnergy": {
+      "imports": {
+        "KiwiLean.S0003.BallTestIntegral": "overlay:cc63ba8d0d3af41522a83a446677d5e85ab05c303b99ae90b6eeea9c7fddb693"
+      },
+      "source": "0f04984e37e8359330925ca3965b28b6bd3ad67e1c9a0012cd6c4c5bf2bc5125",
+      "git_blob": "ef758e8c153482ff57cb6bfecb34b33a20412a5b",
+      "object_sha256": "6197a90ec7d115f434381bfb1e166d69023fc78ca65549fc42a4ae6414cfa5d3",
+      "audited": [
+        "actual_near_ball_energy"
+      ]
+    },
+    "BallSimilarity": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension": "external",
+        "Mathlib.MeasureTheory.Group.Integral": "external",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "15d24972b37d95be956d206a37914492dd30da2de5bc08703c8f94b66114a0fc",
+      "git_blob": "d21874f47d46f3c2708c23fb93807e0d1deb3dd5",
+      "object_sha256": "f6d86d5f8ac057b21378eb9707dec1e24e1c1131e2e726f50256c436ed4eb8ac",
+      "audited": [
+        "pullToUnit_compact",
+        "physical_energy_rescale"
+      ]
+    },
+    "BallChartSimilarity": {
+      "imports": {
+        "KiwiLean.S0003.BallSimilarity": "overlay:194bd64fc71c0ec23ce9b56035f2afacfef789201f07cc8c4f241b03b5355fe3"
+      },
+      "source": "eeba25f2df5ce4e8e6731b4f1944197877c9891eaf63bb5ea45df9ec0661a025",
+      "git_blob": "09c8d0c4beb552459d5d78966a4d9b481d249fe6",
+      "object_sha256": "612f5e806e2dd9d5a1e872d1baba11c6a7c2e8b5f7e5cd6feaca432ac41fd1f4",
+      "audited": [
+        "physical_set_integral",
+        "physical_set_energy"
+      ]
+    },
+    "BallChartImage": {
+      "imports": {
+        "KiwiLean.S0003.BallChartSimilarity": "overlay:3da1c5e2e5dd8861fe40809432bc91b229777ae1c4bdb2b2980f7f8bffa52f22"
+      },
+      "source": "0134837fdcdd4d81feee37d6071f6bfd946900cea2e2a27fd7422f59fd2296bf",
+      "git_blob": "e53ecc656c69d61579d837ec2509b40bf105e81e",
+      "object_sha256": "c2544665adba0cb0185be975924ddf37a489e0b3f9b2f488c8615f02a47dd688",
+      "audited": [
+        "physicalImage_closedBall"
+      ]
+    },
+    "BallAverageTrace": {
+      "imports": {
+        "KiwiLean.S0003.RadialContrast": "overlay:ed48334e9b60fa1334fac6018d30f2c0becde41116565df7bc131a9ea2c2fb73"
+      },
+      "source": "d2b00cf10f8c8da5a239f0fe5ba29bfefb433e982d455c879865a5baec00d42b",
+      "git_blob": "f9583fb652de7655c34e5c36e14a594829ef47f7",
+      "object_sha256": "38f9596f37a150ef45424fc3f4c48e141fb7e905e7f4ab9afd20859ff95e06af",
+      "audited": [
+        "boundary_trace_young",
+        "ray_trace_into_volume"
+      ]
+    }
+  }
+}
