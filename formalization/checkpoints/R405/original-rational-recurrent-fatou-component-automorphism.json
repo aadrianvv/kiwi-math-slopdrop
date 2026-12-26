@@ -1,0 +1,35 @@
+{
+  "scope": "R405: identify recurrent analytic automorphism of actual marked Fatou component",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "TrueFatouAutomorphism": {
+      "source": "5650173b8086c9b6ba7f00f4a8de0611951fd24a4e13f56879c1fb13087a69a6",
+      "olean": "7234d6eb7cd7f7885b5634d6726eeee86f1749edfa52394eb0b6992756d7eaac",
+      "imports": {
+        "KiwiLean.R405.ChartedOmission": "overlay:54289b6e133ea4166e75740ed72041d33e7a52aef44d61735297750a7493a5e1",
+        "KiwiLean.R405.CompactOpenRecurrenceLimits": "canonical:a8a2a443ba1c9fc7aa8bf208c3de007f17c5785875741f7b847d9acef6e50920",
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.SpecificLimits.Basic": "external",
+        "Mathlib.Dynamics.FixedPoints.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.CompactOpen": "external",
+        "Mathlib.Topology.Connected.LocallyConnected": "external",
+        "Mathlib.Topology.ContinuousMap.SecondCountableSpace": "external",
+        "Mathlib.Topology.MetricSpace.Equicontinuity": "external",
+        "Mathlib.Topology.UniformSpace.Ascoli": "external",
+        "Mathlib.Topology.UniformSpace.CompactConvergence": "external",
+        "Mathlib.Topology.UniformSpace.CompleteSeparated": "external",
+        "Mathlib.Topology.UniformSpace.UniformApproximation": "external"
+      }
+    }
+  }
+}

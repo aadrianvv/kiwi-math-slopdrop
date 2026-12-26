@@ -1,0 +1,568 @@
+{
+  "axiom_reporting": "Both representation-theoretic theorems print their full transitive axiom sets. Individual closed arithmetic slices have strict source/object receipts; they do not have individual printed #print axioms, and none is attributed in this receipt.",
+  "census_scope": "For every degree-27 cycle partition with largest part 1 through 14; the first ten are in our preceding checkpoint, Lean checks the exact set selected, the selected target row square-energy subtotal, and the remaining squared-class centralizer budget. Each displayed arithmetic theorem is proved by kernel decision, not an external oracle. This is a partial class-file audit, not the fully rebound target proof nor all of degree 27.",
+  "checked_modules": [
+    {
+      "axioms_printed": [
+        [
+          "KiwiLean.S0047.TargetSquareFibers.actual_one_fibre",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ],
+      "module": "KiwiLean.S0047.OneFibreSpecht",
+      "strict_seconds": 4.88
+    },
+    {
+      "axioms_printed": [
+        [
+          "KiwiLean.S0047.TargetSquareFibers.true_sparse_fibres",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ],
+      "module": "KiwiLean.S0047.SparseFibreSpecht",
+      "strict_seconds": 16.5
+    },
+    {
+      "axioms_printed": [],
+      "module": "KiwiLean.S0047.Middle27SparseFoot11",
+      "strict_seconds": 8.4
+    },
+    {
+      "axioms_printed": [],
+      "module": "KiwiLean.S0047.Middle27SparseFoot12",
+      "strict_seconds": 6.61
+    },
+    {
+      "axioms_printed": [],
+      "module": "KiwiLean.S0047.Middle27SparseFoot13",
+      "strict_seconds": 5.59
+    },
+    {
+      "axioms_printed": [],
+      "module": "KiwiLean.S0047.Middle27SparseFoot14",
+      "strict_seconds": 4.7
+    }
+  ],
+  "classes_by_maximum_part": {
+    "1": 1,
+    "10": 267,
+    "11": 219,
+    "12": 172,
+    "13": 134,
+    "14": 101,
+    "2": 13,
+    "3": 61,
+    "4": 150,
+    "5": 255,
+    "6": 331,
+    "7": 364,
+    "8": 352,
+    "9": 318
+  },
+  "native_modules": 6,
+  "original_classes_checked": 2738,
+  "original_classes_total": 3010,
+  "signature_census": {
+    "failed": {},
+    "local_modules": 46,
+    "modules": {
+      "KiwiLean.S0047.ClassSum": {
+        "dependency_key": "canonical:e573f0ff310ddb4e003c07580346b1eb198a3ea72996bc0a88354a599a316a8b",
+        "imports": [
+          "KiwiLean.S0047.FlipCharacter",
+          "Mathlib.GroupTheory.Perm.Centralizer"
+        ],
+        "object_sha256": "adbab0f368e6b2b63ccbf79f52b352448785a9ab09d677b642f4c9d4ab683e04",
+        "readback": "current",
+        "source_sha256": "bc5d533918396a7d301f8310dd9a7ff5221dcb575c7c3c95a91262aec1931f47"
+      },
+      "KiwiLean.S0047.CyclePower": {
+        "dependency_key": "canonical:78487a5eb495e309c08d03ed3976cce0f9528daa06444c1ff5f2294c5ac6903d",
+        "imports": [
+          "Mathlib.GroupTheory.Perm.Centralizer",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "4897633547a89c3ec656a34f2a62399690b66c2b41859aa4ffad6764e94ab469",
+        "readback": "current",
+        "source_sha256": "44db89dc221e4b27dbed4defbd53b2bdd9fab859cfa663272ef9299cba38b97b"
+      },
+      "KiwiLean.S0047.FiniteMemoReplay": {
+        "dependency_key": "canonical:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+        "imports": [
+          "Mathlib.Data.List.Basic"
+        ],
+        "object_sha256": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d",
+        "readback": "current",
+        "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+      },
+      "KiwiLean.S0047.FiniteOracle26NativeChars": {
+        "dependency_key": "canonical:514317bd69bc012ac73fac7f037080e58189f9b2d72f15fd5025cfb2ad6e0826",
+        "imports": [
+          "KiwiLean.S0047.FiniteMemoReplay",
+          "Mathlib.Data.Nat.Pairing",
+          "Mathlib.GroupTheory.Perm.Centralizer"
+        ],
+        "object_sha256": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba",
+        "readback": "current",
+        "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+      },
+      "KiwiLean.S0047.FlipCharacter": {
+        "dependency_key": "canonical:34f921b907e07be9849e3b0f1af06aab6a3b248125640beb301d8c53379628bc",
+        "imports": [
+          "Mathlib.LinearAlgebra.Eigenspace.Basic",
+          "Mathlib.LinearAlgebra.TensorProduct.Matrix",
+          "Mathlib.RepresentationTheory.Character",
+          "Mathlib.RepresentationTheory.Subrepresentation",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+        "readback": "current",
+        "source_sha256": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7"
+      },
+      "KiwiLean.S0047.IdentityCut": {
+        "dependency_key": "canonical:fbb1325c477a72f3d2a3d93d205cadd28c8562e3a33e6aeb7cab5167c548c244",
+        "imports": [
+          "KiwiLean.S0047.ShortSourceCertificate"
+        ],
+        "object_sha256": "72c873884aaff3294fbb3ea695ea8cd8bf60f60c37641389b11806ca1d525f6e",
+        "readback": "current",
+        "source_sha256": "dfe7f419de4062d87aef0f3c5df222e9a974ddf5604a561a71dc1a8ddf1b3336"
+      },
+      "KiwiLean.S0047.Middle27SingleArithmetic": {
+        "dependency_key": "canonical:d04a28e86233e1f75153f0f51e1faaca4a6cc5c327586f68463b036700743531",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Group.List.Basic",
+          "Mathlib.Algebra.Group.Prod",
+          "Mathlib.Algebra.Order.Ring.Abs",
+          "Mathlib.Data.Nat.Factorial.Basic",
+          "Mathlib.Data.Nat.Sqrt"
+        ],
+        "object_sha256": "7e6a764f82ef431fe07109009951832705d0b4844321a1dd2e836f4ae5f027f7",
+        "readback": "current",
+        "source_sha256": "1bd319dc06ed4f7eead60755d284f1e48fcf4c372b9bb5873779113faef0de35"
+      },
+      "KiwiLean.S0047.Middle27SparseData": {
+        "dependency_key": "canonical:2d695293d0a1ac94a1a9c7ea472b5dc6b2b045b87f8ac34d63529a212e69dca8",
+        "imports": [
+          "KiwiLean.S0047.Middle27TrueArithmetic"
+        ],
+        "object_sha256": "dce0ed226f5d4fe4d9dbb559c5cde4220c45c7b75b26e6e49efa293f5c58d236",
+        "readback": "current",
+        "source_sha256": "80a0c4e9ff25a6e155f08531a3a83a4e8a5da26fcfb5214359b4b4b020cb7bb8"
+      },
+      "KiwiLean.S0047.Middle27SparseFoot11": {
+        "dependency_key": "canonical:a16095668dffb2a63aa4b6c81c2ea739a192b4fa2c57091d1690730aec7668d0",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "5d739808bb02dd260cc39c1b69928bf165b4391dca747d6f3b6de7c259a92268",
+        "readback": "current",
+        "source_sha256": "9fc420f000e82bb0d5b571ac42b0cb95636f525d30abe25f6142cc9ddb2de27b"
+      },
+      "KiwiLean.S0047.Middle27SparseFoot12": {
+        "dependency_key": "canonical:c6eea0c15ba0ab610a9a3f9f3ade5efe9fc18d88d2b5dc000f0cc394e1b165c6",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "0393014bcaa6bd808c2a6d3547ea82d464a869696779c5dbe10bd6803b8c806a",
+        "readback": "current",
+        "source_sha256": "3d1ed3e98319f3ade3902cd3c167b3c20fd6e605c748f83ae85dea209c78d41f"
+      },
+      "KiwiLean.S0047.Middle27SparseFoot13": {
+        "dependency_key": "canonical:38db8eaf7203ee7f5e1d727566b54ac30f4863a11fe9f4a00adda5206836984b",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "f74d2d997b995a244a8e6c8e2c260084dcd07c31da9a7000914f86f67bccca7a",
+        "readback": "current",
+        "source_sha256": "090a17980bab0db1b7b946262be1b77ca49a6133b398e364dd8f62b6304e3589"
+      },
+      "KiwiLean.S0047.Middle27SparseFoot14": {
+        "dependency_key": "canonical:0831da6cc6cb4ea8bbaf3bf26441079fa6dcb7054609f7766de4782eb1ced97c",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "b2be78dc5f5e3edd0c8bcc03b137258006a6b967348c0d9b985fdae0c76e7130",
+        "readback": "current",
+        "source_sha256": "24d6c37a9dde690a5f5ae112eb7d7b9bf4659ff6bf0fc00a7b3aee470a81408c"
+      },
+      "KiwiLean.S0047.Middle27TrueArithmetic": {
+        "dependency_key": "canonical:455912dd8686672446a2b9ccad37f2fb306516c3228765b00583cc47ff54eae8",
+        "imports": [
+          "KiwiLean.S0047.FiniteOracle26NativeChars",
+          "KiwiLean.S0047.Middle27SingleArithmetic",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+        ],
+        "object_sha256": "975bd6f9c28922e5e87be21390b2d0559419a9b5e28b52f25e2dad018d1e7b3a",
+        "readback": "current",
+        "source_sha256": "b4b2417d091e8fffbaf2ea881e802544127a0a7a12dc3d30bb3a3628457bffad"
+      },
+      "KiwiLean.S0047.OneFibreSpecht": {
+        "dependency_key": "canonical:49a430b61aa54d0fc1604d6064125668f1ece2329362df30fe9e83e46be25355",
+        "imports": [
+          "KiwiLean.S0047.IdentityCut",
+          "KiwiLean.S0047.SourceSquareSpecht",
+          "KiwiLean.S0047.SquareFiberOneCut"
+        ],
+        "object_sha256": "efce2da3694c21b08b45641c26a99a2d77dde61e24e268156bd4231ef6c32d23",
+        "readback": "current",
+        "source_sha256": "4d348e81939cc2285ac2dc6275785dc5fd44910e8e2137e6af72c7ec9f8526f4"
+      },
+      "KiwiLean.S0047.PackedEnumeration": {
+        "dependency_key": "canonical:2269de2ed9ca07a319046eb30cd19611b3d97f223fce6cb7ca4ef7d005c0c52d",
+        "imports": [
+          "KiwiLean.S0047.RimRows"
+        ],
+        "object_sha256": "0e1757aff39be860df31364dc5b1754f98248a1aa4e702bbfa6ba8c0d070ba78",
+        "readback": "current",
+        "source_sha256": "e6574375dbecac381ab604d23f6484c0bdb31af469ad0c6199fdbcb6d93d1cb4"
+      },
+      "KiwiLean.S0047.PartitionCodes": {
+        "dependency_key": "canonical:7bc0101a958a00a8f0da3ecb3cc61bca8f35023eec88733f47dbf0429b567045",
+        "imports": [
+          "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+          "Mathlib.Combinatorics.Young.YoungDiagram",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0",
+        "readback": "current",
+        "source_sha256": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b"
+      },
+      "KiwiLean.S0047.PartitionSums": {
+        "dependency_key": "canonical:8c3412f415223794ef6299e51b326050c2dcad131eb68226b81a5eb7a702d2fe",
+        "imports": [
+          "KiwiLean.S0047.RimRows",
+          "Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram"
+        ],
+        "object_sha256": "c658def175330b1a2cbb8c6f63bbc46a6a3738a6583fba01547ead2be1f8969b",
+        "readback": "current",
+        "source_sha256": "6d29328e4071f9f616f6e39a94aa2617607738b7aa93dca0c823d87650124e96"
+      },
+      "KiwiLean.S0047.PermutationTwistNorm": {
+        "dependency_key": "canonical:a075e87d00d974e37549661c4b6c86c698a9fac19d55c7ac35f8ca6017ce9499",
+        "imports": [
+          "KiwiLean.S0047.PartitionSums",
+          "Mathlib.GroupTheory.GroupAction.CardCommute",
+          "TauCeti.RepresentationTheory.Symmetric.Partitions"
+        ],
+        "object_sha256": "35864d627a4ef2d15e5de9bdff55bf0d21bbfa8b9782c5836244f73370ca04b9",
+        "readback": "current",
+        "source_sha256": "22f0bede920efec83c9a60db1b21b8666ca9b24135015fb578ed54d327df2ed3"
+      },
+      "KiwiLean.S0047.RimRows": {
+        "dependency_key": "canonical:f935c5e62e71c9a022c8ad1a35572ac56ab07c705e47f8777a3bc4517e75c7b1",
+        "imports": [
+          "KiwiLean.S0047.PartitionCodes",
+          "Mathlib.Order.Interval.Finset.Nat"
+        ],
+        "object_sha256": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+        "readback": "current",
+        "source_sha256": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890"
+      },
+      "KiwiLean.S0047.ShortSourceCertificate": {
+        "dependency_key": "canonical:557ce346a31be54b291eeb9b62b9e1d312aa6b12dffedb7f1d6faabb265b9d48",
+        "imports": [
+          "KiwiLean.S0047.SourceTailCut",
+          "KiwiLean.S0047.SupportCatalogue"
+        ],
+        "object_sha256": "b5a7c91d2a0cfd3bd34a08b0d52d7396321a2b16111e4a7f5bd69a45eab38adf",
+        "readback": "current",
+        "source_sha256": "8b89faaf419e839706b631f6d12e7b91bf5b1614457fcb90f0dc790c76052f32"
+      },
+      "KiwiLean.S0047.SignTransfer": {
+        "dependency_key": "canonical:7ddac615c17980ebf469dd39514574c417c88d851d239076a01bb9f595c4d012",
+        "imports": [
+          "KiwiLean.S0047.SignedSpecht",
+          "OAI.RepresentationTheory.Saxl.SignEquivalence",
+          "OAI.RepresentationTheory.Saxl.TableauTransport"
+        ],
+        "object_sha256": "01181c98bc85a6a15852d198bd067eb9649cd21a0958edc78565461cd90bc46c",
+        "readback": "current",
+        "source_sha256": "2ed8cc4c52ba97eecc1c99d4896c4e1af334f011736d365df282c69490afef0c"
+      },
+      "KiwiLean.S0047.SignedSpecht": {
+        "dependency_key": "canonical:568cd3ba4bf544333b6606b75ba6d59bbd30ea9ae670cfc5fc784850e640b386",
+        "imports": [
+          "KiwiLean.S0047.FlipCharacter",
+          "OAI.RepresentationTheory.Saxl.Basic"
+        ],
+        "object_sha256": "c4c5b110d6cd7b86b00dd7a0af3fe14ddd5c626617864bc86e59881aa6011e1a",
+        "readback": "current",
+        "source_sha256": "ca138b8df84ceb4279b55ea06c518e4e3af6181537fd2f066742ad1be83df2de"
+      },
+      "KiwiLean.S0047.SourceSquareColumnFloor": {
+        "dependency_key": "canonical:02c22d9cee2ac8e99f90cee799f8eea599f36acb31e56ddd460e94d821a305e2",
+        "imports": [
+          "KiwiLean.S0047.SourceSquareEnvelope",
+          "Mathlib.Algebra.Order.Group.Unbundled.Int",
+          "Mathlib.Data.Nat.Sqrt"
+        ],
+        "object_sha256": "27d8fdc0d3a35fddf91ede214e3cd2c0d0b9249f19c71a6548bb5c79ae9f6727",
+        "readback": "current",
+        "source_sha256": "9c84c20b153e99ad0b64da711bc94b8ee4d3eacbe15e725ba68220e16bb6c0ce"
+      },
+      "KiwiLean.S0047.SourceSquareEnvelope": {
+        "dependency_key": "canonical:9d565a94f47c42c45e7fe0ffd285c9c609764a19d5cfd41e0049f575c94834a1",
+        "imports": [
+          "KiwiLean.S0047.TargetSquareFibers"
+        ],
+        "object_sha256": "b7b329f9d12e9d83c6c13ff116e6dc8890899675a3f4a0d33dc48f07de472761",
+        "readback": "current",
+        "source_sha256": "6b00580625ef0136cac216ad99c16afe1a2bb949938546a78e0328825978f815"
+      },
+      "KiwiLean.S0047.SourceSquareSpecht": {
+        "dependency_key": "canonical:2a36f74912e2149d91935dead3d74a689b50f11aa30297113a866e78e9d872fb",
+        "imports": [
+          "KiwiLean.S0047.SourceSquareColumnFloor",
+          "KiwiLean.S0047.SupportCatalogue",
+          "KiwiLean.S0047.TargetSquareSpecht"
+        ],
+        "object_sha256": "13dbc1ac19916a3a16762c6d27da76efb31b276795239e4df5110006a5c4bf12",
+        "readback": "current",
+        "source_sha256": "9528693c9a8c6fe483efc5cd700265b6f84b3101adbd29e28bd1ce7b83d68acb"
+      },
+      "KiwiLean.S0047.SourceTailCut": {
+        "dependency_key": "canonical:f6bd3978a87273ecd596e50a9e661ac7473b2013cab9e7d4658ceb687f608c4e",
+        "imports": [
+          "KiwiLean.S0047.PermutationTwistNorm",
+          "KiwiLean.S0047.SpechtCertificate"
+        ],
+        "object_sha256": "1fbcad088b468c5aadd9cc40c8cca5c889ab5754cd446829202fe9f72a0dc851",
+        "readback": "current",
+        "source_sha256": "042b1b1d732dd730090f4a0fa6833daafea32a0e9cc930208143d238c105b7a8"
+      },
+      "KiwiLean.S0047.SparseFibreSpecht": {
+        "dependency_key": "canonical:5fd88ee62809546e8c9ca895548536710d5d7cadfdbe3259f4dc6b2442da51fd",
+        "imports": [
+          "KiwiLean.S0047.OneFibreSpecht",
+          "KiwiLean.S0047.SquareSparseFibre"
+        ],
+        "object_sha256": "b7ce863bc39e879f1811e4b049bdac85c24a6a5f824932a6fa0bd31bba1d4968",
+        "readback": "current",
+        "source_sha256": "bcee554700ec0315a84c95786a577a4ea41673fe9d813c53b2df22605a430e16"
+      },
+      "KiwiLean.S0047.SpechtCertificate": {
+        "dependency_key": "canonical:cbcb525b6e4ec8fe3e8d3785b683502f212dc2f858094ccb1ad17b26e2222ae0",
+        "imports": [
+          "KiwiLean.S0047.CyclePower",
+          "KiwiLean.S0047.SignedSpecht",
+          "KiwiLean.S0047.SpectralCertificate",
+          "OAI.RepresentationTheory.Saxl.SpechtSubmodule"
+        ],
+        "object_sha256": "d444a09ed047353786a42ca2c444dc030967080d84da76840ac2014632fb6508",
+        "readback": "current",
+        "source_sha256": "48f80518b2aa1139e7237d9571037f9570913eddd931d43aff266eff7cc75f5d"
+      },
+      "KiwiLean.S0047.SpectralCertificate": {
+        "dependency_key": "canonical:c3a75bc0142adac123b7fd9a2cb7d4bff3703fad63215f82ff50530a7f7ca58c",
+        "imports": [
+          "KiwiLean.S0047.ClassSum",
+          "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+          "Mathlib.Analysis.Complex.Polynomial.Basic"
+        ],
+        "object_sha256": "4a97018c4e9aba9c44205e34f4bed0324562ac1e20f0e5875d418d4f43962fe2",
+        "readback": "current",
+        "source_sha256": "c1eba9302221e2a5c1219d3951f88935ba1dadab808bda1a85356d1d18f2e986"
+      },
+      "KiwiLean.S0047.SquareFiberOneCut": {
+        "dependency_key": "canonical:ea05d04e4fe42db43fcee4f57599fd1f0df7153ba960121616df47abc19a4209",
+        "imports": [
+          "KiwiLean.S0047.TargetSquareFibers",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+        ],
+        "object_sha256": "4db06ee8e34f714287e89d9f279208bd5331346eeea64d0bf4efcdc63dfc00c8",
+        "readback": "current",
+        "source_sha256": "dca0c70dc1ee00cf13baa8c0308d7228de31c7b057d8349c2a69484492344d76"
+      },
+      "KiwiLean.S0047.SquareSparseFibre": {
+        "dependency_key": "canonical:79875abc91745bbd67715844fb6b483f7b20801c9746e7c8a72d3a265bff112e",
+        "imports": [
+          "KiwiLean.S0047.TargetSquareFibers",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+        ],
+        "object_sha256": "99178bd0a26628bc9d3da1465f473a093a33b81010fec09512e5f65088e42f01",
+        "readback": "current",
+        "source_sha256": "2de3b2d971bbd96adcb7e0b417cffbd6f58a8aac4779532b1f4c94bec5032c66"
+      },
+      "KiwiLean.S0047.SupportCatalogue": {
+        "dependency_key": "canonical:7191f6729408eb2b891904609c98312f2b323950048ba8f00374e6e4ca9c0a30",
+        "imports": [
+          "KiwiLean.S0047.PackedEnumeration",
+          "KiwiLean.S0047.PartitionSums",
+          "KiwiLean.S0047.SpechtCertificate",
+          "Mathlib.Data.Nat.Choose.Multinomial"
+        ],
+        "object_sha256": "12148c6c604017d12d811354a9a80d182de044bdfe8461977575c13a6253141d",
+        "readback": "current",
+        "source_sha256": "5ddf9642e86ccd0917d37a49d0142fe401e2b2553057f88d2107b4e39960627e"
+      },
+      "KiwiLean.S0047.TargetSquareFibers": {
+        "dependency_key": "canonical:3e518625f11e4f9751993dce95fa394cfb27ad1db42fdfe37f247491686b1468",
+        "imports": [
+          "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring"
+        ],
+        "object_sha256": "0dc2e45ea213ba2bd50f0a1d2e2e23a280d61f3fa9c49e892c94f6b872e78316",
+        "readback": "current",
+        "source_sha256": "b76accdaea007dc758b93dab5118bd95e5964739ca7661efa3bcff2078872377"
+      },
+      "KiwiLean.S0047.TargetSquareSelective": {
+        "dependency_key": "canonical:7991aed288bae3eefcfd314cb7655a8e365893922109fb9baa866a759aa05b2c",
+        "imports": [
+          "KiwiLean.S0047.TargetSquareFibers"
+        ],
+        "object_sha256": "01b0778e65163caf56bb210de38047e68d7bbf1c31e9dea96bd87b9a14bc53c2",
+        "readback": "current",
+        "source_sha256": "0046931359b9913be33dc5bad0ab47aaf039cf37683ce2380053044417b77455"
+      },
+      "KiwiLean.S0047.TargetSquareSpecht": {
+        "dependency_key": "canonical:dd4fd35c6618af682aa7190558f0b65ba546ae33ad3d2262263cdddbeedaa0bd",
+        "imports": [
+          "KiwiLean.S0047.SignTransfer",
+          "KiwiLean.S0047.SpechtCertificate",
+          "KiwiLean.S0047.TargetSquareSelective"
+        ],
+        "object_sha256": "bde349202660d5472876c60bb306cd5893506151215bdde7c6285d6735f37ec6",
+        "readback": "current",
+        "source_sha256": "539dff0fd4155684f1294f00770c42ca40e1e9488c5ca11f396a9ea414f6abb5"
+      },
+      "OAI.RepresentationTheory.Saxl.Basic": {
+        "dependency_key": "canonical:26f027cd24f892d37af9139de711410b8bcf60f656049922ed084d9c8e944d5f",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.Model"
+        ],
+        "object_sha256": "e6d94f85430be83f5f3a39e2dcf8f9a27ba41a512cbca6ff09cd26f08c79e059",
+        "readback": "current",
+        "source_sha256": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4"
+      },
+      "OAI.RepresentationTheory.Saxl.HighProjection": {
+        "dependency_key": "canonical:44a086cadfb1da7453bd543299629ed89daf293aa0938191009e79842c3300ac",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.StaircaseTensor"
+        ],
+        "object_sha256": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2",
+        "readback": "current",
+        "source_sha256": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359"
+      },
+      "OAI.RepresentationTheory.Saxl.Model": {
+        "dependency_key": "canonical:5bae2505305fb1b4964f3ef6038f12a013adee6316af6779dc382df2a0cc7e69",
+        "imports": [
+          "Mathlib.Analysis.Complex.Basic",
+          "Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram",
+          "Mathlib.GroupTheory.Perm.Cycle.Type",
+          "Mathlib.GroupTheory.Perm.Sign",
+          "Mathlib.LinearAlgebra.TensorProduct.Matrix",
+          "Mathlib.LinearAlgebra.TensorProduct.Pi",
+          "Mathlib.LinearAlgebra.TensorProduct.Submodule",
+          "Mathlib.RepresentationTheory.Character",
+          "Mathlib.RepresentationTheory.FinGroupCharZero",
+          "Mathlib.RepresentationTheory.Subrepresentation",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "548200c6aa9a7de11f35205d4acd8dee3c5762c9b16ab144cf26834408d7850e",
+        "readback": "current",
+        "source_sha256": "5f190d459f5f9079696202342cee23d5d6121013488ef34570293291c6b91e7d"
+      },
+      "OAI.RepresentationTheory.Saxl.Polytabloid": {
+        "dependency_key": "canonical:fa78acaf39b68e4173e3ca721fa66c8853ef25036bbea297e61587266825c781",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.Basic"
+        ],
+        "object_sha256": "8cb57be45cea3efdae6247926d5377da5c2675291cc461ebc5add1c04ad9e08d",
+        "readback": "current",
+        "source_sha256": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31"
+      },
+      "OAI.RepresentationTheory.Saxl.SignEquivalence": {
+        "dependency_key": "canonical:ab92f2da370db6fd3a97b6ec7136bc6f65d6fe1918458fa444d31538c5e2fa02",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.HighProjection"
+        ],
+        "object_sha256": "79888d844ca20cb6facf94ea20682f17ed3bd4a9ed4da8f390a04f50035869bd",
+        "readback": "current",
+        "source_sha256": "478c47dc684a8f4b8ab1e9602dba228b1a84663584d754e3c79064cc186b5210"
+      },
+      "OAI.RepresentationTheory.Saxl.SpechtDuality": {
+        "dependency_key": "canonical:6268d152f58634b6e5c802e243b8297a4864e3460566a0e508a1c7f44cc55bb7",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.SpechtSubmodule"
+        ],
+        "object_sha256": "c51f3b1e5f88878c5ab6a04b6652672a71e1239f6da0f8a253d7ca96178d1fc1",
+        "readback": "current",
+        "source_sha256": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f"
+      },
+      "OAI.RepresentationTheory.Saxl.SpechtSubmodule": {
+        "dependency_key": "canonical:27fa8252c737443f64cef9b26b9e12b81e74371b7bf5f54e8f779eaca3f2c17c",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.Polytabloid"
+        ],
+        "object_sha256": "5a0b3108f3e6561572ba674f7f84ce2aa007fd2823c9bce59f52c73a259503a2",
+        "readback": "current",
+        "source_sha256": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b"
+      },
+      "OAI.RepresentationTheory.Saxl.StaircaseTensor": {
+        "dependency_key": "canonical:082e298785d01e440011599a4cad1d63683c8aae1c22450188e851a869f902c2",
+        "imports": [
+          "Mathlib.RingTheory.Flat.Basic",
+          "OAI.RepresentationTheory.Saxl.TableauTransport"
+        ],
+        "object_sha256": "1056a86444bbd53ff5b2e4010067c89f6ee82ef0c2eccf0134184b8e15c96d2f",
+        "readback": "current",
+        "source_sha256": "de67241b79875228e573e56b3b4a66271987438b3220834fe4787a2a10714bef"
+      },
+      "OAI.RepresentationTheory.Saxl.TableauTransport": {
+        "dependency_key": "canonical:f4683a73dffe10366e2b11853714271d7560477dddb3d8672956aef1efc2f389",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.SpechtDuality"
+        ],
+        "object_sha256": "6437a546173403d0133e5e5d76569fd57d52b2ff05022ba2e306fec2993ce63a",
+        "readback": "current",
+        "source_sha256": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906"
+      },
+      "TauCeti.Combinatorics.Enumerative.Partition.Basic": {
+        "dependency_key": "canonical:2e2c320ccd3074ba2f12ce6c7e4c1cd77bd3dea253a3582fbc849109d9a11c69",
+        "imports": [
+          "Mathlib.Combinatorics.Enumerative.Partition.Basic"
+        ],
+        "object_sha256": "48bd92f5dc437bbde08d6a5aea6462e9dad8d9f7f21348c2c1ec5d825818e92b",
+        "readback": "current",
+        "source_sha256": "5682174af161536cd16631ea367e7e3577af43a8e0146f24af51b8751707f038"
+      },
+      "TauCeti.RepresentationTheory.Symmetric.Partitions": {
+        "dependency_key": "canonical:f1558ece8ca9bd240027e8d3733fcb952a62a11bb249732fea6d5de97038b226",
+        "imports": [
+          "Mathlib.Algebra.Group.ConjFinite",
+          "Mathlib.GroupTheory.Perm.Cycle.PossibleTypes",
+          "TauCeti.Combinatorics.Enumerative.Partition.Basic"
+        ],
+        "object_sha256": "a45038e5a0e5f7c537ac986c4b211fbb438b80ce5aa1b0709b4a45a2e4f2e1f5",
+        "readback": "current",
+        "source_sha256": "0b1436e13622bdea17148109f56d13192ab205408a3c3fed94d3329b97065dae"
+      }
+    },
+    "targets": [
+      "KiwiLean.S0047.OneFibreSpecht",
+      "KiwiLean.S0047.SparseFibreSpecht",
+      "KiwiLean.S0047.Middle27SparseFoot11",
+      "KiwiLean.S0047.Middle27SparseFoot12",
+      "KiwiLean.S0047.Middle27SparseFoot13",
+      "KiwiLean.S0047.Middle27SparseFoot14"
+    ]
+  },
+  "sparse_certificate": "The true complex Specht square of an actual self-conjugate source has strictly positive multiplicity in both exchange signs if the explicit two sparse prices hold. The size of each true target value is estimated by actual row orthogonality divided by its original positive class size. The only required source character value is the identity dimension. The sparse certificate works from only listed original target values; all unlisted target values are charged from Parseval. The one-fibre alternate certificate at the same commit is also an actual representation-connection theorem.",
+  "strict_flags": [
+    "-DwarningAsError=true",
+    "--error=hasSorry",
+    "-j1"
+  ],
+  "toolchain": "Lean 4.35.0"
+}
