@@ -474,6 +474,15 @@ network condition at each threshold. All passed an independent strict
 rebuild and kernel replay. The remaining problem includes unrestricted
 mixed events on the same field.
 
+## S0003 — initial locations, pair increments and shell potentials (176 modules)
+
+An upper bound for starts anywhere now yields exponential suppression
+from the capacity gain at one enlarged group. The estimate tracks
+the correction for a shrunk mesh. The Newtonian development includes
+a regularized shell potential, its monotonicity and a uniform angular
+gain. All 16 additions passed strict Lean and kernel replay. The full
+manifold theorem remains conditional.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
