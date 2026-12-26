@@ -352,6 +352,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [WindowUpper](../../KiwiLean/S0009/WindowUpper.lean) and [WindowLower](../../KiwiLean/S0009/WindowLower.lean) transfer the stopped-path estimates to the original simple symmetric walk. [AtomLower](../../KiwiLean/S0009/AtomLower.lean) and [AtomUpper](../../KiwiLean/S0009/AtomUpper.lean) bound endpoint probabilities on the inverse square-root scale. This checkpoint includes 23 independently replayed modules.
 
+## The full walk test and convergence on fixed Brownian grids
+
+[WalkTest](../../KiwiLean/S0009/WalkTest.lean) proves both directions of the Shi–Tóth integral test on the canonical space of increments. In the divergence case every favourite crosses the threshold at infinitely many common times. [GridCLT](../../KiwiLean/S0009/GridCLT.lean) establishes the open-set lower bound for walk samples on any fixed uniform grid. Independent normalized blocks converge jointly to the standard Gaussian increments, and summing the increments recovers the positions. The Brownian local-time comparison is still separate.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
