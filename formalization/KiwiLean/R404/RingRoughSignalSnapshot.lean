@@ -13,16 +13,23 @@ open KiwiLean.R398.Arm KiwiLean.R398.Arm.Transform.Stop.Peel
 open KiwiLean.R404.GPSRoom GPSRoom.Signals Seam.Arms PivotalAngle.Amplitude Corridor
 open scoped Topology Classical
 
-def TuplePathPrices (e : ℝ) : Prop :=
+abbrev RasterSchedule :=
+  ∀ S : Finset Index, ∀ t u : ℚ, 0 < t → t < u → u < 1 → (↥S → PixelTest)
+
+def ValidRaster (R : RasterSchedule) : Prop :=
+  ∀ S (t u : ℚ) tp tu u1, Bracket S t u (R S t u tp tu u1)
+
+def TuplePricesAt (R : RasterSchedule) (e : ℝ) : Prop :=
   ∀ Z : Set ℝ, Z.Countable → ∀ S : Finset Index,
     ∃ᶠ γ in 𝓝[>] (0:ℝ), γ ∉ Z ∧ ∀ (B : Finset Site) (k : ℕ),
       ∀ (t u : ℚ) (tp : 0 < t) (tu : t < u) (u1 : u < 1), ∀ᵐ y : Tuple k, Function.Injective y →
         ∃ a : ℝ, 0 < a ∧ 3*a ≤ e ∧ (Pairwise fun i j => 7*a < γ*dist (y i) (y j)) ∧
           ∃ᶠ δ in 𝓝[>] (0:ℝ), ∃ L M, PositivePrices
-            (tupleSignals e γ δ a (chosenRaster S t u tp tu u1) B y L M)
+            (tupleSignals e γ δ a (R S t u tp tu u1) B y L M)
 
-theorem rings_of_path_prices (charts : DomainCharts) (prices : Rim.RoadPrices)
-    {e : ℝ} (ep : 0 < e) (input : TuplePathPrices e) : RingTests e := by
+theorem rings_of_tuple_prices {R : RasterSchedule} (valid : ValidRaster R)
+    (charts : DomainCharts) (prices : Rim.RoadPrices)
+    {e : ℝ} (ep : 0 < e) (input : TuplePricesAt R e) : RingTests e := by
   obtain ⟨bad,ct,clearances⟩ := clear_scales ep
   obtain ⟨A,ac,outer⟩ := Rim.regular_surface prices
   choose! E ec reg using outer
@@ -30,9 +37,8 @@ theorem rings_of_path_prices (charts : DomainCharts) (prices : Rim.RoadPrices)
   refine ((input bad ct S).and_eventually self_mem_nhdsWithin).mono ?_
   rintro γ ⟨⟨out,test⟩,gp⟩ B k t u tp tu u1
   have pos : 0 < γ := gp
-  let T := chosenRaster S t u tp tu u1
-  have br : Bracket S t u T := (bracket_exists S (by exact_mod_cast tp : (0:ℝ) < t)
-    (by exact_mod_cast tu : (t:ℝ) < u) (by exact_mod_cast u1)).choose_spec
+  let T := R S t u tp tu u1
+  have br : Bracket S t u T := valid S t u tp tu u1
   filter_upwards [test B k t u tp tu u1,clearances γ out pos k,
     ae_all_iff.mpr (fun i => raster_clear pos B k (T i))] with y observe clear pixel
   intro inj
@@ -69,6 +75,15 @@ theorem rings_of_path_prices (charts : DomainCharts) (prices : Rim.RoadPrices)
   filter_upwards [mesh_big.eventually mass,separated_disks pos rp apart] with n pay sep
   exact pay _ (Finset.card_image_le.trans (by simp)) sep
 
+def TuplePathPrices (e : ℝ) := TuplePricesAt chosenRaster e
+
+theorem rings_of_path_prices (charts : DomainCharts) (prices : Rim.RoadPrices)
+    {e : ℝ} (ep : 0 < e) (input : TuplePathPrices e) : RingTests e := by
+  refine rings_of_tuple_prices (R:=chosenRaster) ?_ charts prices ep input
+  intro S t u tp tu u1
+  exact (bracket_exists S (by exact_mod_cast tp : (0:ℝ) < t)
+    (by exact_mod_cast tu : (t:ℝ) < u) (by exact_mod_cast u1)).choose_spec
+
 theorem snapshot_of_path_prices (charts : DomainCharts) (angular : AngularPathPrices)
     (paths : ∃ᶠ e in 𝓝[>] (0:ℝ), TuplePathPrices e) :
     ∃ v, Tendsto (nearState (-1)) atTop (𝓝 v) := by
@@ -78,6 +93,7 @@ theorem snapshot_of_path_prices (charts : DomainCharts) (angular : AngularPathPr
   refine (paths.and_eventually self_mem_nhdsWithin).mono ?_
   exact fun _ h => rings_of_path_prices charts (read.prices charts) h.2 h.1
 
+#print axioms rings_of_tuple_prices
 #print axioms rings_of_path_prices
 #print axioms snapshot_of_path_prices
 end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment

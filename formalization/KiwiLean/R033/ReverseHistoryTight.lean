@@ -26,18 +26,16 @@ theorem ExpandingReverseWindows.comp {F : FBM.{0} (1/2)} {P : ℕ → Probabilit
     (mono : StrictMono k) : ExpandingReverseWindows F (P ∘ k) s f :=
   fun i w h => mono.tendsto_atTop.eventually (obs i w h)
 
-theorem reverse_history_compact {F : FBM.{0} (1/2)} {P : ℕ → ProbabilityMeasure ReverseHistory}
-    {s : ℝ} {f : ℝ → ℝ} (obs : ExpandingReverseWindows F P s f) :
+theorem reverse_history_compact_of_marginals {P : ℕ → ProbabilityMeasure ReverseHistory}
+    (cap : ∀ j (δ : ℝ≥0), 0 < δ → ∃ K : Set C(ℝ,ℝ), IsCompact K ∧
+      ∀ᶠ n in atTop, ((P n).map (reverseAt j) : Measure C(ℝ,ℝ)) Kᶜ ≤ δ) :
     IsCompact (closure (Set.range P)) := by
   apply isCompact_closure_of_isTightMeasureSet
   apply tight_of_block_compacts
   intro j δ dp
-  obtain ⟨K,kc,small⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
-    (reverse_path_tight F (reverseClock s j)) (δ:ℝ≥0∞) (ENNReal.coe_pos.mpr dp)
+  obtain ⟨K,kc,small⟩ := cap j δ dp
   let μ := fun n => ((P n).map (reverseAt j) : Measure C(ℝ,ℝ))
-  obtain ⟨N,hn⟩ := eventually_atTop.mp (obs j 0 le_rfl)
-  have late (n : ℕ) (h : N ≤ n) : μ n Kᶜ ≤ δ :=
-    small _ ⟨(P n).map (reverseAt j),⟨f,0,hn _ h⟩,rfl⟩
+  obtain ⟨N,late⟩ := eventually_atTop.mp small
   have early (k : Fin N) : ∃ L : Set C(ℝ,ℝ), IsCompact L ∧ μ k Lᶜ ≤ δ := by
     obtain ⟨L,lc,init⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
       (isTightMeasureSet_singleton (μ := μ k)) (δ:ℝ≥0∞) (ENNReal.coe_pos.mpr dp)
@@ -56,6 +54,17 @@ theorem reverse_history_compact {F : FBM.{0} (1/2)} {P : ℕ → ProbabilityMeas
   let k : Fin N := ⟨n,lt_of_not_ge h⟩
   have sub : L k ⊆ A := (subset_iUnion L k).trans subset_union_right
   exact (measure_mono (compl_subset_compl_of_subset sub)).trans (init k)
+
+theorem reverse_history_compact {F : FBM.{0} (1/2)} {P : ℕ → ProbabilityMeasure ReverseHistory}
+    {s : ℝ} {f : ℝ → ℝ} (obs : ExpandingReverseWindows F P s f) :
+    IsCompact (closure (Set.range P)) := by
+  apply reverse_history_compact_of_marginals
+  intro j δ dp
+  obtain ⟨K,kc,small⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
+    (reverse_path_tight F (reverseClock s j)) (δ:ℝ≥0∞) (ENNReal.coe_pos.mpr dp)
+  refine ⟨K,kc,?_⟩
+  filter_upwards [obs j 0 le_rfl] with n hn
+  exact small _ ⟨(P n).map (reverseAt j),⟨f,0,hn⟩,rfl⟩
 
 theorem reverse_history_cluster {F : FBM.{0} (1/2)} {P : ℕ → ProbabilityMeasure ReverseHistory}
     {s : ℝ} {f : ℝ → ℝ} (obs : ExpandingReverseWindows F P s f) :

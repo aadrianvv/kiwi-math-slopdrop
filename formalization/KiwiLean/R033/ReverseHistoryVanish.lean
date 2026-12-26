@@ -48,19 +48,15 @@ theorem reverse_history_vanish {s : ℝ} {z : ReverseHistory}
       congr 1; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (exp_le_exp.mpr (by linarith only [lt])) (pow_nonneg qp.le _)
 
-theorem reverse_history_small_ae {F : FBM.{0} (1/2)}
-    {P : ℕ → ProbabilityMeasure ReverseHistory} {μ : ProbabilityMeasure ReverseHistory}
-    {s : ℝ} {f : ℝ → ℝ} (obs : ExpandingReverseWindows F P s f) (weak : Tendsto P atTop (𝓝 μ)) :
+theorem reverse_history_vanish_of_price {μ : ProbabilityMeasure ReverseHistory}
+    {s C : ℝ} (price : ∀ j, ∀ {D : ℝ}, 0 < D →
+      (μ.map (reverseAt j) : Measure C(ℝ,ℝ)).real (reverseDecay (reverseClock s j) D)ᶜ ≤ C/D) :
     ∀ᵐ z ∂(μ : Measure ReverseHistory), Tendsto z atTop (𝓝 0) := by
-  obtain ⟨C,_,L⟩ := reverse_decay_limit F
   let M := (μ : Measure ReverseHistory)
   let A := fun j => reverseAt j ⁻¹' (reverseDecay (reverseClock s j) (1/reverseRatio^j))ᶜ
   obtain ⟨qp,qu⟩ := reverseRatio_mem
   have cost (j : ℕ) : M.real (A j) ≤ C * reverseRatio^j := by
-    have H := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous P μ weak
-      (reverseAt_continuous j)
-    have G := L (s := reverseClock s j) H ((obs j 0 le_rfl).mono
-      (fun _ h => ⟨f,0,h⟩)) (by positivity : 0 < 1 / reverseRatio^j)
+    have G := price j (by positivity : 0 < 1 / reverseRatio^j)
     rw [measureReal_def,ProbabilityMeasure.map_apply' μ
       (reverseAt_continuous j).measurable.aemeasurable (reverseDecay_closed _ _).measurableSet.compl,
       one_div,div_inv_eq_mul] at G
@@ -77,6 +73,18 @@ theorem reverse_history_small_ae {F : FBM.{0} (1/2)}
   apply reverse_history_vanish (s:=s)
   filter_upwards [h] with j hj
   exact not_not.mp hj
+
+theorem reverse_history_small_ae {F : FBM.{0} (1/2)}
+    {P : ℕ → ProbabilityMeasure ReverseHistory} {μ : ProbabilityMeasure ReverseHistory}
+    {s : ℝ} {f : ℝ → ℝ} (obs : ExpandingReverseWindows F P s f) (weak : Tendsto P atTop (𝓝 μ)) :
+    ∀ᵐ z ∂(μ : Measure ReverseHistory), Tendsto z atTop (𝓝 0) := by
+  obtain ⟨C,_,L⟩ := reverse_decay_limit F
+  apply reverse_history_vanish_of_price (s:=s) (C:=C)
+  intro j D dp
+  have H := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous P μ weak
+    (reverseAt_continuous j)
+  exact L (s := reverseClock s j) H ((obs j 0 le_rfl).mono
+    (fun _ h => ⟨f,0,h⟩)) dp
 
 #print axioms reverse_history_small_ae
 end KiwiLean.R033

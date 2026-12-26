@@ -14,20 +14,24 @@ variable {m : ℕ}
 def trialLaw (P : ProbabilityMeasure ReverseHistory) (γ : ProbabilityMeasure (ReverseHead m)) :=
   (P.map (reverseSplit m)).prod γ
 
-theorem finite_trial_tail (F : FBM.{0} (1/2)) {s hi : ℝ}
+theorem finite_trial_tail_of_gap {s hi : ℝ}
+    (obsOf : ProbabilityMeasure ReverseHistory → (ℝ → ℝ) → ℝ → Prop)
+    (tail : ∀ {ε : ℝ}, 0 < ε → ∃ R : ℝ, 0 ≤ R ∧
+      ∀ {P : ProbabilityMeasure ReverseHistory} {f : ℝ → ℝ} {w : ℝ}, R ≤ w → obsOf P f w →
+        (P.map (reverseAt m) : Measure C(ℝ,ℝ)).real
+          {y | ∀ t ∈ Icc (s-w) (s-R), y t ≤ f t - exp ((t-s)/2)}ᶜ ≤ ε)
     {γ : ProbabilityMeasure (ReverseHead m)}
     (small : ∀ᵐ w ∂(γ : Measure (ReverseHead m)), ∃ d : ℝ, w ∈ remotePrefix m s d)
     {ε : ℝ} (ep : 0 < ε) :
     ∀ᶠ i : ℕ in atTop, ∀ (f : ℝ → ℝ) {w : ℝ}, (i : ℝ) ≤ w →
       ∀ {P : ProbabilityMeasure ReverseHistory},
-      Nonempty (ReverseObservation F (P.map (reverseAt m)) s f (fun y t => y t) w) →
+      obsOf P f w →
       (trialLaw P γ : Measure (ReverseTrial m))
         (prefixCandidate ⁻¹' (reverseAccept m (Icc (s-i) hi) f \ reverseAccept m (Icc (s-w) hi) f))
         ≤ ENNReal.ofReal ε := by
-  obtain ⟨R,rp,gap⟩ := reverse_far_gap F (half_pos ep)
+  obtain ⟨R,rp,gap⟩ := tail (half_pos ep)
   filter_upwards [remotePrefix_likely small (half_pos ep),
     tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop R)] with i fresh big f w le P obs
-  obtain ⟨O⟩ := obs
   let G := {y : C(ℝ,ℝ) | ∀ t ∈ Icc (s-w) (s-R), y t ≤ f t - exp ((t-s)/2)}
   have mg : MeasurableSet G := by
     apply IsClosed.measurableSet
@@ -35,7 +39,7 @@ theorem finite_trial_tail (F : FBM.{0} (1/2)) {s hi : ℝ}
     exact isClosed_iInter fun _ => isClosed_iInter fun _ =>
       isClosed_le (by fun_prop) continuous_const
   have good : (P.map (reverseAt m) : Measure C(ℝ,ℝ)) Gᶜ ≤ ENNReal.ofReal (ε/2) := by
-    have H := gap (big.trans le) (fun _ => by fun_prop) O
+    have H := gap (big.trans le) obs
     rw [← ENNReal.ofReal_toReal (measure_ne_top _ _)]
     exact ENNReal.ofReal_le_ofReal H
   let Q : Measure (ReverseTrial m) := trialLaw P γ
@@ -73,6 +77,22 @@ theorem finite_trial_tail (F : FBM.{0} (1/2)) {s hi : ℝ}
   · exact hz.1 t ⟨l,ht.2⟩
   have y := g t ⟨ht.1,l.trans (sub_le_sub_left big _)⟩
   exact (add_le_add (h t l) y).trans_eq (by ring)
+
+theorem finite_trial_tail (F : FBM.{0} (1/2)) {s hi : ℝ}
+    {γ : ProbabilityMeasure (ReverseHead m)}
+    (small : ∀ᵐ w ∂(γ : Measure (ReverseHead m)), ∃ d : ℝ, w ∈ remotePrefix m s d)
+    {ε : ℝ} (ep : 0 < ε) :
+    ∀ᶠ i : ℕ in atTop, ∀ (f : ℝ → ℝ) {w : ℝ}, (i : ℝ) ≤ w →
+      ∀ {P : ProbabilityMeasure ReverseHistory},
+      Nonempty (ReverseObservation F (P.map (reverseAt m)) s f (fun y t => y t) w) →
+      (trialLaw P γ : Measure (ReverseTrial m))
+        (prefixCandidate ⁻¹' (reverseAccept m (Icc (s-i) hi) f \ reverseAccept m (Icc (s-w) hi) f))
+        ≤ ENNReal.ofReal ε := by
+  apply finite_trial_tail_of_gap (fun P f w =>
+    Nonempty (ReverseObservation F (P.map (reverseAt m)) s f (fun y t => y t) w)) _ small ep
+  intro δ hp
+  obtain ⟨R,rp,gap⟩ := reverse_far_gap F hp
+  exact ⟨R,rp,fun b o => gap b (fun _ => by fun_prop) o.some⟩
 
 #print axioms finite_trial_tail
 end KiwiLean.R033

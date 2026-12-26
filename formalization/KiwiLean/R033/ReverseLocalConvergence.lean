@@ -8,28 +8,34 @@ namespace KiwiLean.R033
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4b KiwiLean.P4b.FBM
 open scoped ENNReal NNReal Topology MeasureTheory ProbabilityTheory
 
-theorem reverse_local_cuts {F : FBM.{0} (1/2)}
+theorem reverse_local_cuts_of_prices
     {γ : ∀ m, Measure (ReverseHead m)} [∀ m, IsProbabilityMeasure (γ m)]
     {s hi : ℝ} {f : ℝ → ℝ} (std : StandardReversePrefix γ s hi) (le : s ≤ hi)
     (cf : Continuous f) (fp : ∀ t ∈ Iic hi, 0 ≤ f t)
-    {P Q : ℕ → ProbabilityMeasure ReverseHistory} {μ ν : ProbabilityMeasure ReverseHistory}
-    (p : LocalReverseWindows F P s f) (q : LocalReverseWindows F Q s f)
-    (u : Tendsto P atTop (𝓝 μ)) (v : Tendsto Q atTop (𝓝 ν)) :
+    {μ ν : ProbabilityMeasure ReverseHistory}
+    (sm : ∀ᵐ z ∂(μ : Measure ReverseHistory), Tendsto z atTop (𝓝 0))
+    (sn : ∀ᵐ z ∂(ν : Measure ReverseHistory), Tendsto z atTop (𝓝 0))
+    (prices : ∀ ε : ℝ, 0 < ε → ∃ J D : ℝ, 0 ≤ J ∧ 0 ≤ D ∧ ∀ m : ℕ,
+      (μ.map (reverseAt m) : Measure C(ℝ,ℝ)).real
+        (localGoodPaths (reverseClock s m) hi J D f)ᶜ ≤ ε ∧
+      (ν.map (reverseAt m) : Measure C(ℝ,ℝ)).real
+        (localGoodPaths (reverseClock s m) hi J D f)ᶜ ≤ ε) :
     ReverseCuts ((μ : Measure ReverseHistory).map reverseRows)
       ((ν : Measure ReverseHistory).map reverseRows) γ (fun m => reverseRowAccept m (Iic hi) f) := by
   intro ε ep
-  obtain ⟨J,D,jp,dp,lim⟩ := local_reverse_good F ep
+  obtain ⟨J,D,jp,dp,lim⟩ := prices ε ep
   refine ⟨J,D,jp,dp,fun n => ?_⟩
   let m := n+1
   let G := localGoodPaths (reverseClock s m) hi J D f
   have mg : MeasurableSet G := localGoodPaths_meas ..
-  have bound {L : ℕ → ProbabilityMeasure ReverseHistory} {ρ : ProbabilityMeasure ReverseHistory}
-      (obs : LocalReverseWindows F L s f) (weak : Tendsto L atTop (𝓝 ρ)) :
+  have bound {ρ : ProbabilityMeasure ReverseHistory}
+      (small : ∀ᵐ z ∂(ρ : Measure ReverseHistory), Tendsto z atTop (𝓝 0))
+      (cost : (ρ.map (reverseAt m) : Measure C(ℝ,ℝ)).real Gᶜ ≤ ε) :
       ((ρ : Measure ReverseHistory).map reverseRows).real
         (suffixAt m ⁻¹' (reverseSum ⁻¹' G)ᶜ) ≤ ε :=
-    (congrArg ENNReal.toReal ((reverse_suffix_push (obs.small weak) m).measure_preimage
-      mg.compl.nullMeasurableSet)).trans_le (lim obs weak m hi)
-  refine ⟨m,Nat.le_succ n,reverseSum ⁻¹' G,reverseSum_measurable mg,bound p u,bound q v,⟨{
+    (congrArg ENNReal.toReal ((reverse_suffix_push small m).measure_preimage
+      mg.compl.nullMeasurableSet)).trans_le cost
+  refine ⟨m,Nat.le_succ n,reverseSum ⁻¹' G,reverseSum_measurable mg,bound sm (lim m).1,bound sn (lim m).2,⟨{
     a := exp (reverseClock s m)
     b := exp hi
     pos := exp_pos _
@@ -55,17 +61,34 @@ theorem reverse_local_cuts {F : FBM.{0} (1/2)}
     simp only [reverseRowAccept,reverseSection,mem_ofPred_eq,mem_Iic,log_exp]
     rfl
 
-theorem unique_local_history_limits {F : FBM.{0} (1/2)}
+theorem reverse_local_cuts {F : FBM.{0} (1/2)}
     {γ : ∀ m, Measure (ReverseHead m)} [∀ m, IsProbabilityMeasure (γ m)]
     {s hi : ℝ} {f : ℝ → ℝ} (std : StandardReversePrefix γ s hi) (le : s ≤ hi)
     (cf : Continuous f) (fp : ∀ t ∈ Iic hi, 0 ≤ f t)
     {P Q : ℕ → ProbabilityMeasure ReverseHistory} {μ ν : ProbabilityMeasure ReverseHistory}
     (p : LocalReverseWindows F P s f) (q : LocalReverseWindows F Q s f)
-    (u : Tendsto P atTop (𝓝 μ)) (v : Tendsto Q atTop (𝓝 ν))
+    (u : Tendsto P atTop (𝓝 μ)) (v : Tendsto Q atTop (𝓝 ν)) :
+    ReverseCuts ((μ : Measure ReverseHistory).map reverseRows)
+      ((ν : Measure ReverseHistory).map reverseRows) γ (fun m => reverseRowAccept m (Iic hi) f) := by
+  apply reverse_local_cuts_of_prices std le cf fp (p.small u) (q.small v)
+  intro ε ep
+  obtain ⟨J,D,jp,dp,lim⟩ := local_reverse_good F ep
+  exact ⟨J,D,jp,dp,fun m => ⟨lim p u m hi,lim q v m hi⟩⟩
+
+theorem unique_history_of_prices (F : FBM.{0} (1/2))
+    {γ : ∀ m, Measure (ReverseHead m)} [∀ m, IsProbabilityMeasure (γ m)]
+    {s hi : ℝ} {f : ℝ → ℝ} (std : StandardReversePrefix γ s hi) (le : s ≤ hi)
+    (cf : Continuous f) (fp : ∀ t ∈ Iic hi, 0 ≤ f t)
+    {μ ν : ProbabilityMeasure ReverseHistory}
+    (sm : ∀ᵐ z ∂(μ : Measure ReverseHistory), Tendsto z atTop (𝓝 0))
+    (sn : ∀ᵐ z ∂(ν : Measure ReverseHistory), Tendsto z atTop (𝓝 0))
+    (prices : ∀ ε : ℝ, 0 < ε → ∃ J D : ℝ, 0 ≤ J ∧ 0 ≤ D ∧ ∀ m : ℕ,
+      (μ.map (reverseAt m) : Measure C(ℝ,ℝ)).real
+        (localGoodPaths (reverseClock s m) hi J D f)ᶜ ≤ ε ∧
+      (ν.map (reverseAt m) : Measure C(ℝ,ℝ)).real
+        (localGoodPaths (reverseClock s m) hi J D f)ᶜ ≤ ε)
     (i : ReverseInvariant μ γ hi f) (j : ReverseInvariant ν γ hi f) :
     μ = ν := by
-  have sm := p.small u
-  have sn := q.small v
   let M := (μ : Measure ReverseHistory).map reverseRows
   let N := (ν : Measure ReverseHistory).map reverseRows
   let : IsProbabilityMeasure M :=
@@ -77,10 +100,24 @@ theorem unique_local_history_limits {F : FBM.{0} (1/2)}
       (fun m => reverseRowAccept m (Iic hi) f)
       (fun m => reverseRowAccept_meas m (Iic hi) f)
       (fun m => reverse_split_to_row sm (γ m) (Iic hi) f (i m))
-      (fun m => reverse_split_to_row sn (γ m) (Iic hi) f (j m)) (reverse_local_cuts std le cf fp p q u v)
+      (fun m => reverse_split_to_row sn (γ m) (Iic hi) f (j m)) (reverse_local_cuts_of_prices std le cf fp sm sn prices)
   apply Subtype.ext
   exact (reverse_restore_eq sm).symm.trans
     ((congrArg (Measure.map reverseRestore) eq).trans (reverse_restore_eq sn))
+
+theorem unique_local_history_limits {F : FBM.{0} (1/2)}
+    {γ : ∀ m, Measure (ReverseHead m)} [∀ m, IsProbabilityMeasure (γ m)]
+    {s hi : ℝ} {f : ℝ → ℝ} (std : StandardReversePrefix γ s hi) (le : s ≤ hi)
+    (cf : Continuous f) (fp : ∀ t ∈ Iic hi, 0 ≤ f t)
+    {P Q : ℕ → ProbabilityMeasure ReverseHistory} {μ ν : ProbabilityMeasure ReverseHistory}
+    (p : LocalReverseWindows F P s f) (q : LocalReverseWindows F Q s f)
+    (u : Tendsto P atTop (𝓝 μ)) (v : Tendsto Q atTop (𝓝 ν))
+    (i : ReverseInvariant μ γ hi f) (j : ReverseInvariant ν γ hi f) :
+    μ = ν := by
+  apply unique_history_of_prices F std le cf fp (p.small u) (q.small v) _ i j
+  intro ε ep
+  obtain ⟨J,D,jp,dp,lim⟩ := local_reverse_good F ep
+  exact ⟨J,D,jp,dp,fun m => ⟨lim p u m hi,lim q v m hi⟩⟩
 
 theorem reverse_local_tendsto {F : FBM.{0} (1/2)}
     {γ : ∀ m, Measure (ReverseHead m)} [∀ m, IsProbabilityMeasure (γ m)]

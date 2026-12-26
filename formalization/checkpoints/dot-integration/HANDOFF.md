@@ -126,6 +126,12 @@ extends the index-10 proof through radius 15.
 * **#23**. [Dyadic convergence](../../KiwiLean/R033/DyadicSymmetricConvergence.lean) identifies the joint conditional limit of both reversed sign histories. The next step is to remove the restriction on the endpoints.
 * **#7**. [Mesh transfer](../../KiwiLean/R404/RingRoughMeshTransfer.lean) reduces the approximation argument to integer path probabilities. The convergence of those probabilities remains open.
 
+## Real cutoffs and bounded changes of measure
+
+* **#23**. [WindowHistoryConvergence](../../KiwiLean/R033/WindowHistoryConvergence.lean) removes the restriction on the lower cutoff. Bounded changes of measure that eventually preserve each fixed prefix update have the same limit. [PhysicalTerminalConvergence](../../KiwiLean/R033/PhysicalTerminalConvergence.lean) transfers convergence to the four original Gaussian paths under the symmetric wall.
+* **#7**. [BankSnapshot](../../KiwiLean/R404/RingRoughBankSnapshot.lean) reduces the angular tests to rectangle events. [BankClean](../../KiwiLean/R404/RingRoughBankClean.lean) allows simultaneous choices of levels avoiding any given countable set.
+* **#33**. Degrees [16](../../KiwiLean/S0047/FiniteAtlas16.lean) and [17](../../KiwiLean/S0047/FiniteAtlas17.lean) now have optimal split sources.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
