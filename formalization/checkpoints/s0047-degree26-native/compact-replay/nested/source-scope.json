@@ -1,0 +1,4272 @@
+{
+  "canonical_pin": "901802aa44bd2666f1bb168f94a367f88b36299f",
+  "endpoints": {
+    "Finite26RecursiveSourceComplete": {
+      "non_mathlib_inputs": 89,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativePrefixMemo.prefix_all"
+    },
+    "Finite26RecursiveSourceCorrect": {
+      "non_mathlib_inputs": 43,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativePrefixMemo.correct_with_prior"
+    },
+    "Finite26RecursiveSourceFirst128": {
+      "non_mathlib_inputs": 714,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativePrefixMemo.first_128_actual"
+    },
+    "Finite26RecursiveSourcePhysical": {
+      "non_mathlib_inputs": 713,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativePrefixMemo.actual_character"
+    },
+    "Finite26RecursiveSourcePilot": {
+      "non_mathlib_inputs": 8,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativePrefixMemo.bounded_pilot"
+    },
+    "Finite26RecursiveTargetComplete": {
+      "non_mathlib_inputs": 158,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativeTargetMemo.prefix_targets"
+    },
+    "Finite26RecursiveTargetCorrect": {
+      "non_mathlib_inputs": 93,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativeTargetMemo.fast_agrees"
+    },
+    "Finite26RecursiveTargetOptimal": {
+      "non_mathlib_inputs": 1056,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativeMemoJoin.degree_26_optimal"
+    },
+    "Finite26RecursiveTargetPilot": {
+      "non_mathlib_inputs": 9,
+      "qualified_endpoint": "KiwiLean.S0047.FiniteAtlas26.NativeTargetMemo.bounded_pilot"
+    }
+  },
+  "files": {
+    "KiwiLean/S0047/ActualTenSpectrum.lean": {
+      "checksum": "6f4f4077285b7d99462b5b816e9dcc11b98758d3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ClassSum.lean": {
+      "checksum": "a09bdb5010fdf686c4cd8c1479af16996b967cd8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ColumnPacketFrequency.lean": {
+      "checksum": "3e14c2bc20bb7a5afec87c378cac8101a70d0f4f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CompactSmallChar.lean": {
+      "checksum": "3135d34530aefc68552f9b0078d69abb44d7f314",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CompactSmallCharSound.lean": {
+      "checksum": "5fe43f5107f60f50bff84fd90b644915afb0a10d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookArithmetic.lean": {
+      "checksum": "3c11ca5eefe60656fe7932c8c921dc21b2d0e8dc",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookArmBudget.lean": {
+      "checksum": "6faed2d7e4e3bcbb50e7412b9f75d0d1f42502dc",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookArmCount.lean": {
+      "checksum": "048d882d5948a16f068f63dc0e585f17966f5cf7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookArms.lean": {
+      "checksum": "e70ba6cdc9260c0f1b19ae8e3c586d3882f617a7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookCauchy.lean": {
+      "checksum": "85b824f7a7afffd867beb03f633713cbf5c05d9a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookCharacterSquares.lean": {
+      "checksum": "8bfbdd5da4f64ace1e1d7f662a37f7b7a56cbb7e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookCorners.lean": {
+      "checksum": "9442332111017d7e112eaea7b878706cfc9e2f17",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookDifferential.lean": {
+      "checksum": "394f878f3a7f2c72865e88e3abc563aa195f7536",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookExactCount.lean": {
+      "checksum": "5cb7ef0ad89227f5663bec7d010d605f526cc089",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookFrobeniusBase.lean": {
+      "checksum": "402f2ad0431db231e6f6c8902fe18293f0ee93fa",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookGrowth.lean": {
+      "checksum": "2b91856a11e8d1434088bb9e7c1519b775df1083",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookIndicators.lean": {
+      "checksum": "427e045ffbd125fc1772a7ebb483fa9a53d4dc8a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookIsolatedColor.lean": {
+      "checksum": "59b71387341a5af94d51e6796ad7118c2c7818e7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookLRBlock.lean": {
+      "checksum": "e9d136fce7fa9775d38a8376de9e0fa734b41afd",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookLRBound.lean": {
+      "checksum": "b9d984fb4d7814a01a71b100bc52fcd327a01c13",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookLRPolynomial.lean": {
+      "checksum": "da5d2511a429ef3995ae7cfd064352474de9114a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookLRRestricted.lean": {
+      "checksum": "5e8b17ec94d4b87950ec5117dcd185807cc70661",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookLRStep.lean": {
+      "checksum": "207168518bf790ffedb23e965247b9f75630e3f2",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookOrdinaryAlgebra.lean": {
+      "checksum": "1333ae728380cafc11819d438f38d5d709711f5e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookOrdinaryLayer.lean": {
+      "checksum": "7b3b87df35fa4e46f76eb0da92a63ecf7c4624df",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookPieriActual.lean": {
+      "checksum": "6923c5ad05a2c5892d6260ee1981a911518f6a28",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookPieriFrobenius.lean": {
+      "checksum": "063af271d7e10e4520b7c659925e0bbf1440fb67",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookPieriReduction.lean": {
+      "checksum": "b105f7381ba9096b7aeeda366fbc843c4fd04b2c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookPieriShapes.lean": {
+      "checksum": "140f50db362a409b783133b4b0443d6d36122edd",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookPieriSingle.lean": {
+      "checksum": "0af74edae367ed930a19bc5f98b03cadb29468b0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookPieriTransfer.lean": {
+      "checksum": "80433cb504ef6703df17202dc5fb626446d3526c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookRestoreFactor.lean": {
+      "checksum": "3204b9fbe680f795b8040569a0d892998e393106",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookRestrictedTrace.lean": {
+      "checksum": "b3074fe2152333987166e929e600d01da2f0ea17",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookSchurLR.lean": {
+      "checksum": "de1994395b0b05ec49cc07dad50629be66395f31",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookSkewMultiplicity.lean": {
+      "checksum": "7fb14a4581db94f45f85117ea802b47591f59b5e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabCount.lean": {
+      "checksum": "236af1b104d7602c06752b25ce8b36a7dbfa7771",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabCut.lean": {
+      "checksum": "e87a656e032fab48b506fe5b750cf9a9a262a547",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabCutWeight.lean": {
+      "checksum": "32c511edc9aefa9fb3c4d4fcee6ce7dcbc25f8da",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabFiberCount.lean": {
+      "checksum": "c827935ad6faa2c49b95c2bc87603e9101ceb57b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabLabels.lean": {
+      "checksum": "ccea7ff9a475955583f12ee49a42957863951eca",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabSplit.lean": {
+      "checksum": "cfc8f6ff36f5f7e2c85ccec17febc4ef05dd90b0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTabWeight.lean": {
+      "checksum": "e303ebb5aac9d3b7cfbc0e0d2e6215600e691184",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookTrueBudget.lean": {
+      "checksum": "6c6ec85510d948ab66988fc321716b3ec5087e04",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookYoungCorners.lean": {
+      "checksum": "93fe518650fa10204721175cd13a5ad89886ce88",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CriticalHookYoungDiamond.lean": {
+      "checksum": "01f2c92088fe70c19ea5f1d854fe2ac2bec5ac71",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CutWordGeometry.lean": {
+      "checksum": "342dd2336e88c8c61c7cfe7282969ffecf6de64f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CyclePower.lean": {
+      "checksum": "a03544c22a3b8fbc8f870f80a3de57fa324e13f0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CyclicFlip.lean": {
+      "checksum": "45ba8de3b3a9e779add1d3f8a6af5d41c8633e52",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/CyclicOrthogonality.lean": {
+      "checksum": "b89269195b4a369a41a8599df8341038ed1f79d3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/DominatingCyclic.lean": {
+      "checksum": "b9d372e75bf4aae8a37c12bf1f2c236ffbaac837",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ExteriorGelfand.lean": {
+      "checksum": "6235bfc7b69ccff2a76731a03bdaf87486dd9048",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ExteriorNearRows.lean": {
+      "checksum": "7d880c3530add82c49503733582c3623f3736c93",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ExteriorUniversality.lean": {
+      "checksum": "345bc45672ec09ad9037d96a14179088bf20be59",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/Finite26DirectAgrees.lean": {
+      "checksum": "e3f1dd7281b3cac44397a94d27b0e84a50a87eadb7f2f4063553857d35b0867d",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks0P0.lean": {
+      "checksum": "b35f7ebdd2dc532d47469e46824b4e23f01277ba",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks0P1.lean": {
+      "checksum": "1b802d67b48fcafcf8081d6a5758dbe216aa860a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks0P2.lean": {
+      "checksum": "3a38df6fcc6255d546e80bddd47035a59af035dc",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks0P3.lean": {
+      "checksum": "0641870ae80874d0e9f6e97409dc9a691b2d6ca9",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks1P0.lean": {
+      "checksum": "312a152824a196f88839a22e4ea35408f15971a8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks1P1.lean": {
+      "checksum": "630c1dc1e08da55b29ff93caf8f530c12d40e0f9",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks1P2.lean": {
+      "checksum": "6fa336d48405731bdd593cdd7a63e975ab5f563b",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks2P0.lean": {
+      "checksum": "17603d7dc26f2e24871e16dbebcc63b579bf5139",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks2P1.lean": {
+      "checksum": "8e2f64051531e953cce03dc6fd16435d48847e69",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks2P2.lean": {
+      "checksum": "376fddd3bc5c0c5477881f063a0f4c3c294d01dc",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks2P3.lean": {
+      "checksum": "a0f7ad3af7a19364edff3b024f517ff558c5dc31",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks3P0.lean": {
+      "checksum": "7339adf62e1f441945d0ca5b49698d518b9aabc9",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks3P1.lean": {
+      "checksum": "30ba14ce5d84da2a60dd4a724cbcadd840b6125d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks3P2.lean": {
+      "checksum": "13470e4c1da6e5031f5b7b9bd44446e7f813d5c2",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks4P0.lean": {
+      "checksum": "206c20e5ee3be9849206c3d698868c3c43be57f7",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks4P1.lean": {
+      "checksum": "a8d4c2a7e6d96c35d0c0c7cae8a8909e01352d55",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks4P2.lean": {
+      "checksum": "e2208409dd91a6df15b54ca86b33a9e4d3635d0c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks5P0.lean": {
+      "checksum": "86237f571072b9cb922577721aea99ceb4d7a9fe",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks5P1.lean": {
+      "checksum": "4d4d3219166e2922cb07a1c589c0b0c38696b04d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks5P2.lean": {
+      "checksum": "25790e57bb59ff838866c42ba3e7ce00a9085518",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks6P0.lean": {
+      "checksum": "9a5f2f9db86df0a5594b643f4cd58d5cc0137dd4",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks6P1.lean": {
+      "checksum": "950d5b250f338f5c8605b99df05b530409cefa0b",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks6P2.lean": {
+      "checksum": "f6710a2e99b3bfeaa667d5b2e21d8018bb2e4927",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks7P0.lean": {
+      "checksum": "8969d353693345a609a88c98437bf46f90fcc39d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks7P1.lean": {
+      "checksum": "a4164b3413f1f566d857a5e9f18267f907a501b7",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceChecks7P2.lean": {
+      "checksum": "de264d6b4d457c71a03eb8150def372e3843ae94",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceComplete.lean": {
+      "checksum": "d041918f3b40eac311cf60cf85358026cd39c472",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceCorrect.lean": {
+      "checksum": "8acf22eb62e2c2221d6fbdaa5290fd09fed073cc",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceFirst128.lean": {
+      "checksum": "a7cf24efe4c030c4d7e13d1e986ac5b992099a2f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceOracle.lean": {
+      "checksum": "af966cd945843c7fb65e40e4b3499fd1ff1f8709",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourcePhysical.lean": {
+      "checksum": "6d939445a624d17cfde9f0ad7f7be18560b7dc94",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourcePilot.lean": {
+      "checksum": "4eeec7c552e066390f2438cc6538a4dbc881a345",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads0.lean": {
+      "checksum": "fcc7b6aca99fe7d523aa8b1080e037f2358a40b8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads1.lean": {
+      "checksum": "a6b97c180f7f8bf272701ef6da7569200cd3ac50",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads10.lean": {
+      "checksum": "bdd299cba39fa584adab8bc534a0567ad3a606b0",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads11.lean": {
+      "checksum": "974bc696159df88f2a7459249603d35c59c713db",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads12.lean": {
+      "checksum": "4955c4fb39e1256e545c151b860a77df21b49d2c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads13.lean": {
+      "checksum": "b0ccebec288eab989b7875f168ffb3d17b468cc2",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads14.lean": {
+      "checksum": "3bdf8af7f3a6642fde5af0cf1d689612987352d5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads15.lean": {
+      "checksum": "4576caec6e37ae900d5e5377d60fcd5912c77f9f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads16.lean": {
+      "checksum": "d3d3cc4a7e049cfc1f6f61e3d4ca350ee3c525ec",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads17.lean": {
+      "checksum": "0f4d6bc06c14571a02415e36509dc5d9dabb7b66",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads18.lean": {
+      "checksum": "648357011a2a71c94e7f1bdbc51c684424aab626",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads19.lean": {
+      "checksum": "d1c6f4958f313a4e31fcf61b3f64f91822b6cd9a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads2.lean": {
+      "checksum": "3c878159c951aebbbef3de50d74beb94ee1e9f1c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads20.lean": {
+      "checksum": "6af440c6461304c2520f866fdf27695ce7aa393e",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads21.lean": {
+      "checksum": "c016c9ab2db5ca0abebcc0c8ea0e61d1d87bd619",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads22.lean": {
+      "checksum": "0e8f03253cdc0901e9e1442685de7a8d8df7b1d8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads23.lean": {
+      "checksum": "2317727f9044a12cf09b96e966de790fcf2669db",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads24.lean": {
+      "checksum": "4820de264a753432bde5a1afc6888ac4558a79b2",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads25.lean": {
+      "checksum": "220eab970daa91807026f485fccd553015e75d45",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads26.lean": {
+      "checksum": "87afb7ba7d2763830cb4f0e20af7a0b0470c20c7",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads27.lean": {
+      "checksum": "0aeb85e53ae11fa42c5d4808701576063b2ca043",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads28.lean": {
+      "checksum": "4f6488bcb1c7e8f87d58360b635ab493f437fc47",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads29.lean": {
+      "checksum": "292383d29da3ab7464d0fb97f29e16e67d194a64",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads3.lean": {
+      "checksum": "1f43290d674a2d60678aa0f11187638c70a15a78",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads30.lean": {
+      "checksum": "6f67de7823c1812874d106e60b42e9e762e3c3fd",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads31.lean": {
+      "checksum": "873551459c3c821d873ec4611c94b1aeb5a6339f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads32.lean": {
+      "checksum": "123450cd6ca48f4e4f72669d98360949512c22fb",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads33.lean": {
+      "checksum": "67592e5cd2fe8f4b9d4c8e67374467c0b77e06cb",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads34.lean": {
+      "checksum": "e990d88d3657ce592c4472bda321c8d72fd4c50f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads35.lean": {
+      "checksum": "361c4330d1d0bb62480158a71477c942b1cc3497",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads36.lean": {
+      "checksum": "9429196dec90590b5b219c00ce6adf5b39d13606",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads37.lean": {
+      "checksum": "94163e15ccb74195e599c41535d0c1e81741dd23",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads38.lean": {
+      "checksum": "7f34cd4799603137ebd772461798bf6b9f264916",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads39.lean": {
+      "checksum": "7baa38acf8b1c7ab32181bba9f0b96175ad605ea",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads4.lean": {
+      "checksum": "df6892e7ed53cb4436584ae375de64214add9b23",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads40.lean": {
+      "checksum": "5d46854b60acbcc61bd017243409f9473c77c2c7",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads41.lean": {
+      "checksum": "2a7828fdae7e497e56ca4dd906bf11ab4958f6a4",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads42.lean": {
+      "checksum": "68b174e18c1e86e612e8aae01a0aa389785acd4e",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads5.lean": {
+      "checksum": "1bb049a1d2fac187ff8d83e71a56e756390e65a9",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads6.lean": {
+      "checksum": "dec92e4830eced581e176c748e51872319eb925b",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads7.lean": {
+      "checksum": "22c033c4021cf044fc824e67f8819555f1197239",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads8.lean": {
+      "checksum": "d70795bfa141b28a4d7228c6ab94888c1759e63d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceReads9.lean": {
+      "checksum": "602e434b0d7ff557ff9d004dc902edc2e95497f3",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated0.lean": {
+      "checksum": "94dd72e9919925fd34cc7cd56e2cf8380d3cac1b",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated1.lean": {
+      "checksum": "ace17d1da79c125febefa6a1039ae87a559bc248",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated2.lean": {
+      "checksum": "3ba7d0e0ffe8f55875806443826ab50e9f1bed04",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated3.lean": {
+      "checksum": "bb17a74cb42f75da296dbd1a36c3e674685b7d2f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated4.lean": {
+      "checksum": "781c0dcc3fe0c73bb3ee5ec439a7d8fc89aa6582",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated5.lean": {
+      "checksum": "8e627a346d84a821bf6f245a1a1e29f7f5524b0a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated6.lean": {
+      "checksum": "918b2abbb2d6a48d8966ee8b711e443896e59447",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveSourceValidated7.lean": {
+      "checksum": "b90cc4e023f21aaeca40925a3b62988cfae9b1f1",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock0.lean": {
+      "checksum": "a0bb708a1f363b04b65b0f8f363527c033f531e9",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock1.lean": {
+      "checksum": "2e78256cf49b5ef1b440c7733cce5addd7d45d84",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock10.lean": {
+      "checksum": "57a2ae3a550f737efda836ad761694e5b3748a95",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock11.lean": {
+      "checksum": "6a5cd5dc2129c7e38161c8353525aa998d8a4d8c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock12.lean": {
+      "checksum": "43e0fe77bd18cedc9997387c40030fb61a648f92",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock13.lean": {
+      "checksum": "04a47a6685b6e7c1d15310dfc286bee6b94deb52",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock14.lean": {
+      "checksum": "08f71eddf53917d82a3f80b3c5bd41b06c340528",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock15.lean": {
+      "checksum": "d23bd2167ff6814293565d155349985fb235580b",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock16.lean": {
+      "checksum": "afe0c72059faf7e43cfa7568748666724ac78f9c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock17.lean": {
+      "checksum": "562736fcdfb5a0dee2dee5112b0227413748a714",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock18.lean": {
+      "checksum": "19749d296ef08f5fdc6a114313bc6d79b2ea3888",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock19.lean": {
+      "checksum": "db518fd4b84d041ed8d02edcdaf9061edffc5af3",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock2.lean": {
+      "checksum": "5bca3654ded59887f74a1e18cc062436ca126317",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock20.lean": {
+      "checksum": "2fdee6962818e5da0cc93bd3116eedbb55639c07",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock21.lean": {
+      "checksum": "b687b97217d9f9fd15504e987a9c1366d6359a06",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock22.lean": {
+      "checksum": "273a28476874c7352b53c231f0965987c6a01496",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock23.lean": {
+      "checksum": "8fea9bfd35a0f9c4a5992e51fec9cb3d9b8c9e26",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock24.lean": {
+      "checksum": "67c517c23a47d8b5a19aa3fd996596b4014c4399",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock25.lean": {
+      "checksum": "e21486cb68168729ec051c2cdf0d8d482337f18c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock26.lean": {
+      "checksum": "1d65fcaafd9294d66acc865d4746a43768933545",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock27.lean": {
+      "checksum": "4d1a0fd5b0dcfd234d8d3f8a6774369068c363f5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock28.lean": {
+      "checksum": "5ac5b7b160b6b0dec1a81ff9ea4d13e2b485fb93",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock29.lean": {
+      "checksum": "5bcb600c49edd458f1441ac5d36ffe5d7c956eb7",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock3.lean": {
+      "checksum": "e01d7632a2b5c41bbe6ee9e46f7de1dcbdb5308f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock30.lean": {
+      "checksum": "4043aa3cdfe13a5c12f93473c1b6619e90632de1",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock31.lean": {
+      "checksum": "b8b643b17018a8eb7d27cacfca08792223c73345",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock32.lean": {
+      "checksum": "27a7d3f32ab2b03d0969400f513933d538b061d0",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock33.lean": {
+      "checksum": "716584c26f043a7649c64d178f9565ff783d44d4",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock34.lean": {
+      "checksum": "75c18081b6589a95c39138ab9e6e9ac077a2c07c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock35.lean": {
+      "checksum": "0ec1d0048a1e433d8246fe77f444b0ecf7b1d8ab",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock36.lean": {
+      "checksum": "81cd8cfe0ede7814407ed9f167d980ad114d5504",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock37.lean": {
+      "checksum": "47b3a1f438577273ec7121ea712f2b7652b06ebf",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock38.lean": {
+      "checksum": "90cbf88884fe19989f17094009abc9f21dd84a25",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock39.lean": {
+      "checksum": "079fd3ef71e5ccb89b3e075461b59ebc41518d7e",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock4.lean": {
+      "checksum": "e5eb16861dcae0e72575b2faefb2d531c04fc757",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock40.lean": {
+      "checksum": "68bea80965422691b6990f269a10987bc010238e",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock41.lean": {
+      "checksum": "65532196fb286ec932285d96a507231efd52cccf",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock42.lean": {
+      "checksum": "ba0039c4dc5429862d23ca44e93dc225a6ea7dac",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock43.lean": {
+      "checksum": "2b5af113bfb97f035775f453f71839e1fbdbaadc",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock44.lean": {
+      "checksum": "df151322548b6bf28bd6aeb071a9d2cb809a0fd8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock45.lean": {
+      "checksum": "53ff94f21931f2aead5159063c7ed2c3863f2af8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock46.lean": {
+      "checksum": "2b7e752f1e6a768f39eaf6ebc1f4d501c6d0800f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock47.lean": {
+      "checksum": "d4abbdd9d5e003aa08c639d4735a92eccb2e2aa8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock48.lean": {
+      "checksum": "299cbe1147bb6ce136f306adf211bb4a04102170",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock49.lean": {
+      "checksum": "5186b50e5abfb824e9f268c21bad72dbab446c55",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock5.lean": {
+      "checksum": "44356168163b410f8ea9d895a305032d86b22655",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock50.lean": {
+      "checksum": "6362d646c43468f84780a81057a28ab2cd2265f3",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock51.lean": {
+      "checksum": "890646d82dbc4e8a88766348fee3d776b95f0256",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock52.lean": {
+      "checksum": "e54dc2204465598bc5d99c4a83d13b4ce07291c5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock53.lean": {
+      "checksum": "ac03358ecb9d52d69700c3216ab9e0ada2f15b3a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock54.lean": {
+      "checksum": "1ea88392e5f32d0be20df9168df1fe37163ecf56",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock55.lean": {
+      "checksum": "6a6d93a8ee0e43617ce1ce194e6077adf59f79fd",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock56.lean": {
+      "checksum": "f232d2c54207d206e3861757dda8db5a440c5c34",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock57.lean": {
+      "checksum": "c297e11cb51c964a231a81c0f3c21b3275422cea",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock58.lean": {
+      "checksum": "3aac8dfe4f0c44f3bd3c89263415f219a041bc80",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock59.lean": {
+      "checksum": "0ee2d502c2a752a29593f769469e1e5118cdced3",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock6.lean": {
+      "checksum": "58d976996cc2974a496e6a1de93086a96ba14fd6",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock60.lean": {
+      "checksum": "4cd136bda0e979bd00623594ad33879a3c51e228",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock61.lean": {
+      "checksum": "10199010e8dc00f425984ee3e92bd7da2c18512a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock7.lean": {
+      "checksum": "bf3139af425f1723094fd607c654ef2cc54e5119",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock8.lean": {
+      "checksum": "0781f01437cd1447ae4ba4658b8f897182c41a8c",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetBlock9.lean": {
+      "checksum": "d51d82dcf380f13f1ff28f234c6727446c997ccb",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks0P0.lean": {
+      "checksum": "ac16f63fd044362c8cf151e4a039c563c6bedfc5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks0P1.lean": {
+      "checksum": "94b4190c071f779b86014e6a462d6355f8e250a8",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks0P2.lean": {
+      "checksum": "4ab084a0a8c797dbdffa741593400e9d9c30753f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks0P3.lean": {
+      "checksum": "c987cb9d35b85afdf13dac75b7602ec311beb2c5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks0P4.lean": {
+      "checksum": "e3fac3536e7d89033215f8eb8ac8d2b0fa701bac",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks1P0.lean": {
+      "checksum": "b2270bc9bfff70ca512775160693d4c992bc4fbf",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks1P1.lean": {
+      "checksum": "c732772986ced4fb52b6cb22c10bf78678470d37",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks1P2.lean": {
+      "checksum": "d2b0e73f678443a19413f0516accad68d538c85a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks1P3.lean": {
+      "checksum": "d2cd753e0f3a5e4e7e0c54204ca54500d8f40b97",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks1P4.lean": {
+      "checksum": "387cf0844990f9471f291263a5e03379e89ad3c5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks2P0.lean": {
+      "checksum": "849727d12a652b03db170e4e8ed393c568c8a642",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks2P1.lean": {
+      "checksum": "57bd271e48c545175e689c2830acce540c48c529",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks2P2.lean": {
+      "checksum": "d8e773cc3d4faa52423f093cba6a4297e0eac60d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks2P3.lean": {
+      "checksum": "1eac0337a1504c78bf7994f7f67dd4abf32f82ce",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks3P0.lean": {
+      "checksum": "e9ffc801ba646110bad9b1feee533dbb7a7c5d49",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks3P1.lean": {
+      "checksum": "3d5faf0105bcae792112d821f20e22e6267ec48d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks3P2.lean": {
+      "checksum": "267bcf3044a454ad0eff1b8ffd8aebe738683609",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks3P3.lean": {
+      "checksum": "3b92096b7b26e80992994997fb10e1561ab5ec00",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks4P0.lean": {
+      "checksum": "6b7a7170a45d66af0383ade03c7b38a1bbd76209",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks4P1.lean": {
+      "checksum": "6b8a9b533ee3d99931805156b2da6bb097b87789",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks4P2.lean": {
+      "checksum": "bbb14cde6d5039e98a79da8c1148dcdb4d2e22c5",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks4P3.lean": {
+      "checksum": "3a2ee17c2587363ef2f3d646f9841b8394ae9673",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks4P4.lean": {
+      "checksum": "b4d62ed5216de905f21215203a88576a5cdebd1f",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks5P0.lean": {
+      "checksum": "5c4a408032bfce668a0ff6f9abaf69a935d29ad1",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks5P1.lean": {
+      "checksum": "050ee5f7aea90de3f71c42f8490bea7a847f5e08",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks5P2.lean": {
+      "checksum": "3559816fc8d11b71274e6a76d0d187f2a9007c4d",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks5P3.lean": {
+      "checksum": "3a46d69b8d1200742d7faaf4f3b6150d7a91d320",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks5P4.lean": {
+      "checksum": "1f285101cce9c4aec7bc04435ebd98df07545b68",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks6P0.lean": {
+      "checksum": "0dd97c0e6f02b3d0b5ba3c559a97a29c09587fef",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks6P1.lean": {
+      "checksum": "f611de2bf6c79b7c5b13ed8d9556c1c2cb49ca28",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks6P2.lean": {
+      "checksum": "65fb98463c81c514945237348be6873132933d26",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks6P3.lean": {
+      "checksum": "992b7029e4e9b6ec291a707a7961449068d40f03",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks6P4.lean": {
+      "checksum": "da2fd20d151127c7eddb882b6fc3b9d2221a8199",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks6P5.lean": {
+      "checksum": "e667ad8d5d0f82e6c9756bdd02728fcd76681497",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks7P0.lean": {
+      "checksum": "3e1ed2dc3c35d4b4baf2ed025a346964192083cb",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks7P1.lean": {
+      "checksum": "38d919da903c27edac11da3b2fae751fa276e56b",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks7P2.lean": {
+      "checksum": "db1240543bffa1d81223282176794b3d63747ddb",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks7P3.lean": {
+      "checksum": "50534b1d99bef20cc03f75698778c3a42c889529",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetChecks7P4.lean": {
+      "checksum": "60add4a1e023fc1e75786fd37d6a4b5cd362b6dd",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetComplete.lean": {
+      "checksum": "7b067a76a69212e21e9e1adf73030fcbaf90218a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetCorrect.lean": {
+      "checksum": "c36ece4b86a1a363d99e90432871fe90729d96b7",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetOptimal.lean": {
+      "checksum": "b79db8addef5d9424884128a2605780ab56f0374",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetOracle.lean": {
+      "checksum": "8b91ff509a2316e1c25b9c7a2c9e4d08f80c44fb",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetPilot.lean": {
+      "checksum": "ccfb8aeb4eeed940b4ce19981a8b15bdc1be6a60",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated0.lean": {
+      "checksum": "cb7bd54cc8da51ba001d89d3dd9ebe410424daf2",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated1.lean": {
+      "checksum": "072c05a95d199621a250e527f283b32a8663cb84",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated2.lean": {
+      "checksum": "2dea7ffc788f6df1ab30300e542ec807bf70cfcd",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated3.lean": {
+      "checksum": "c5ad466b7dc57700df682b6571031b8a9cae9bb6",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated4.lean": {
+      "checksum": "5240c0e5614fe4df51fe20e521314d3123ca3ebe",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated5.lean": {
+      "checksum": "cf88acfcec14cc3c91434fdfcb65dab476efff87",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated6.lean": {
+      "checksum": "6e6a896c6d34fd947f83bb23edc7488d160f4ec9",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26RecursiveTargetValidated7.lean": {
+      "checksum": "567a832ad709eea28863357cca42d3fe0b42e35a",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/Finite26ScopedLow.lean": {
+      "checksum": "d3543ad8a6b79b757d1605f418f8662a5492ac31922c24e1ac45494379616ebe",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26ScopedNarrow.lean": {
+      "checksum": "5a1090d882958a7594a3b2086b49b7622f548092bd57c5b2912b602cad43ba03",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26ScopedTall.lean": {
+      "checksum": "c7feb991f5562fdb9b37199b62ae5358c851fde6bc3509cc64c6edeee2265527",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26SuffixAllSource.lean": {
+      "checksum": "65d5e88edc4dd7e9bacf220378abf52e0560391b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock0.lean": {
+      "checksum": "8cf268498a524ac6f3a9b0c65d2c1c3d6b51b811",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock1.lean": {
+      "checksum": "c84bc762a2c4aebeea2f5312c36c56d2f7adeca6",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock10.lean": {
+      "checksum": "ab60f00667b4b24bdcd70d2348289faf2d876671",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock11.lean": {
+      "checksum": "3d605a50a72bae1b21a334bf8bfc4049a6365e7a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock12.lean": {
+      "checksum": "b7e479916695f9972ef1f77c323cbd5b7b788ce4",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock13.lean": {
+      "checksum": "93295d2328b2295d6fdd13a1283a084566f8cbcb",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock14.lean": {
+      "checksum": "5b837e760ad06242e0e4d110c436380c66fc3d3c",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock15.lean": {
+      "checksum": "f2751f2a8592317d1abde62feefb849cab2d81ab",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock16.lean": {
+      "checksum": "3e476d06bae579618f8372b86ca4b861c0c11665",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock17.lean": {
+      "checksum": "f5ec1f71c2152d4c275d4ba1e7115fbb5897b77a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock18.lean": {
+      "checksum": "8039cfb91ab216ceffb45202c5cd40db4f10ea4b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock19.lean": {
+      "checksum": "2382ec80fdea11ffae2689f7bb29f8ffaeb22fd0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock2.lean": {
+      "checksum": "49902ebba5b9717e67d0f56e0673fa5751c42847",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock20.lean": {
+      "checksum": "00b91485e496586b9cd5a6c2d6628b62c1a32506",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock21.lean": {
+      "checksum": "116553f512eb737341b732f2b52f9362137fcc02",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock22.lean": {
+      "checksum": "b8c4b21386c16eb823d27b888a8e1cd9ec55ebfc",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock23.lean": {
+      "checksum": "ff225993a4029887a31db9a66168854e943497a0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock24.lean": {
+      "checksum": "e0c42d16c5d47827aef8cae1e58e3d69c1ccf5ee",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock25.lean": {
+      "checksum": "a9016730819335b41254886e936dabdc3b97baae",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock26.lean": {
+      "checksum": "ecd59073a3d1d1d50440fcf20d9c46c592baa343",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock27.lean": {
+      "checksum": "4e76e556a62be7d00c5018a96b1b9e410e67d644",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock28.lean": {
+      "checksum": "3c3d4557b58b3b3053b22842127860958b12fbe6",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock29.lean": {
+      "checksum": "a05fcf9e1c3408cfd30309e988a9636df88c6013",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock3.lean": {
+      "checksum": "2ddaaa13c40b9dcd46539572ba2843c38da29e10",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock30.lean": {
+      "checksum": "b9360cc7713cdc95503cea59744aa1894d8d2d22",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock31.lean": {
+      "checksum": "7a58045b2d21e0233d6590269bae8d969680b49f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock32.lean": {
+      "checksum": "910fa4ada5a451c2db075ebafb7ffe5f846db59b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock33.lean": {
+      "checksum": "0e7e0b999f2d886a50492cd5be84ece78963ab2a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock34.lean": {
+      "checksum": "5daa0eedb6454153bc7ce045f75b04343f3aaac9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock35.lean": {
+      "checksum": "da2fc8aa6c768defd44ed63a438f12679f09e2a5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock36.lean": {
+      "checksum": "a997706673e5f13ef9595ddb655a04f4ba86a67c",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock37.lean": {
+      "checksum": "0ea0e8d8183ccdd5485bc65664ef0e6f516a808e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock38.lean": {
+      "checksum": "d83dc674dea715874c4efc28115b87ae51709ff2",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock39.lean": {
+      "checksum": "1a02d48aa122ae28400e566451a04165483cd3a0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock4.lean": {
+      "checksum": "1d3458db9aee05012753c3024bdcee86cbfcbc37",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock40.lean": {
+      "checksum": "3e84ca980a6e86bddb11fbf57d848934f73e183f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock41.lean": {
+      "checksum": "002346ce141984d366f8a4c234c612de9d68995b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock42.lean": {
+      "checksum": "3ced787caf4617b3c0877cdd9d959bf6246082c5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock43.lean": {
+      "checksum": "5572369fe6880e1de7ccd5d3664d4a05b2238601",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock44.lean": {
+      "checksum": "43e216acff4bcb9811eb424ef33e7486097b6f88",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock45.lean": {
+      "checksum": "2df21c3e55608960c3d7a0b1e4d336abdf944e13",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock46.lean": {
+      "checksum": "d7e869bb3b761282384952dd30b0f7441799e121",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock47.lean": {
+      "checksum": "ab452834e1a3cceb58b2ed34907611951b72559c",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock48.lean": {
+      "checksum": "679382355b677a0dc18d28ae39ce6e943212684e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock49.lean": {
+      "checksum": "1f8bfde7009268a6070f1d5738674aad8e12c863",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock5.lean": {
+      "checksum": "cf75317bcfeecbc1c19e7a52ba45e9f2bd94467a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock50.lean": {
+      "checksum": "20fbed366002c53a9a12d6aca42951e671db56f0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock51.lean": {
+      "checksum": "80e1dcc1b5862bb653b155c250eeeb344353ef4b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock52.lean": {
+      "checksum": "4f89f861ab3de52a1488fdfb3a6952277595cca4",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock53.lean": {
+      "checksum": "8fc295a78038ae04db387762224b6a79acc45f7e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock54.lean": {
+      "checksum": "670ef17e2c84db1659d091cfa385a66a141f16b6",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock55.lean": {
+      "checksum": "7adbd518c48f3704a9279775976060d34f069460",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock56.lean": {
+      "checksum": "4e03c465a724e2cce78bc9d7238a11aece4450f2",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock57.lean": {
+      "checksum": "418b69fd03682dde5da89e8a0e57dfd7c83eb575",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock58.lean": {
+      "checksum": "01ec80157ea9700d0ca5628f70b483c94c1eb56e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock59.lean": {
+      "checksum": "53a37db75afb00e2d5ecf946d820a6329ac97f7f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock6.lean": {
+      "checksum": "2f951065412bec499e8afd040a338a8095a9f849",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock60.lean": {
+      "checksum": "0d6a3f111cd0f2192dfdabcf2243c7387886774e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock61.lean": {
+      "checksum": "d5f47a6c9ccdec26f61574fe1e51294a844c3de5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock62.lean": {
+      "checksum": "0d31e704e3b2a27506cc511565f4861b2df254b7",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock63.lean": {
+      "checksum": "4ffc406c8495d43b9bb0ec02da28f403d86d1073",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock64.lean": {
+      "checksum": "d31e618096b29ddfdbeee3cce2597cf415399402",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock65.lean": {
+      "checksum": "5dc6dea7ae51037eab23db6a0d1a48060d2932d1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock66.lean": {
+      "checksum": "2c0fef5863d8ba32cd642e2838a6ac1adc5332b4",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock67.lean": {
+      "checksum": "3e333008545c322434188619dce8a2417919d988",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock7.lean": {
+      "checksum": "ce720358c9137f292905f0226174f65047f9521c",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock8.lean": {
+      "checksum": "db8235eaf1b4d7cc0fd928c8d4c698e60792dba9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixBlock9.lean": {
+      "checksum": "23e0f54a693864c52f09bdae7cf3cfec731618ed",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks0P0.lean": {
+      "checksum": "4e43f9a4f16742738df90a25c0dd703dad727f45",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks0P1.lean": {
+      "checksum": "f78e95c3696df4163a79b27df388a7df27fa06a5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks0P2.lean": {
+      "checksum": "44a48666d0d9a9d8c2032780c6d6020af57fb744",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks0P3.lean": {
+      "checksum": "3363054f964f809634278b7a6e60d8e7a9652c77",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks0P4.lean": {
+      "checksum": "819c74a8ba84f90168f18f3e7163afd9fc1d13d4",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks0P5.lean": {
+      "checksum": "4fd3dd3f0b92c2920f84c9aa8dd8f438665edd83",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks10P0.lean": {
+      "checksum": "b49d60a352718bc1e0a8c68e64f3bd5f06ddd590",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks10P1.lean": {
+      "checksum": "fdc01b5a883cd124c09d58f004b69306bd9bf817",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks10P2.lean": {
+      "checksum": "c79dc381a73445c387c1dee0a17fb3a094598bb9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks10P3.lean": {
+      "checksum": "b1905932658e496f0df52a283f43216e010f10c1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks10P4.lean": {
+      "checksum": "38435db9b8f15ce3460580dcdf1e897c5b5e7cd6",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks10P5.lean": {
+      "checksum": "bc8944e6380cb80c281699eb419fd66f37766c0b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P0.lean": {
+      "checksum": "4708d1cf1f0bf7dfa8613cc0bde922b64fb1e008",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P1.lean": {
+      "checksum": "1619cccef74aeadad37eb816a96b7d765f4456a2",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P2.lean": {
+      "checksum": "8fdb03f25fc97787e9f72710ddf704485b8d7c3b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P3.lean": {
+      "checksum": "7f7556fd9d604ad401875b937382beea6b6b1c5e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P4.lean": {
+      "checksum": "93ea40c4d38554f57b1d0f395dacff753f9e8a1b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P5.lean": {
+      "checksum": "dcc515b295d1a871246e8436a81ce7ce56cac25d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks11P6.lean": {
+      "checksum": "93950b6c77f57f0ea84ccdf7edcf8f10a10a9942",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks12P0.lean": {
+      "checksum": "76f821dc7873af05811843caf71d9b2116594d10",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks12P1.lean": {
+      "checksum": "41d654d847fcb541f0427db51cdd3e3b0d07e64d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks12P2.lean": {
+      "checksum": "7613db85108ee27b93c35d06b8bdd8e43bc5bba9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks12P3.lean": {
+      "checksum": "a63b3f9b9727b2d42f0e496a104a451f705b926f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks12P4.lean": {
+      "checksum": "adf10f3d885ffd915268d2b1af100ecf6deb14dd",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks12P5.lean": {
+      "checksum": "2f7edd782a2e20a2a93362ebb615789b7b7d2fab",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P0.lean": {
+      "checksum": "3c3a93d29bad3d6b584af32adb2eb71325a56bb0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P1.lean": {
+      "checksum": "aeed401cbbb0a40920709c5141c3b476f31544c8",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P2.lean": {
+      "checksum": "18ad6fc821fd261ddaf6dc4ef69199fa8a174429",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P3.lean": {
+      "checksum": "c58c75bfe76ef467bfcfee802de1f64e9a13b79f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P4.lean": {
+      "checksum": "aaff5eb319fac24b676779ea9e4836cc7c580d84",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P5.lean": {
+      "checksum": "b0b28a6fa7ac5893103b2e0a5c0fef4a76585906",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks13P6.lean": {
+      "checksum": "31025bcc0742da75559970554dc064ac5abd0b77",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks14P0.lean": {
+      "checksum": "9e7ca0e837b815392ab0fbb7681ab0850a93a473",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks14P1.lean": {
+      "checksum": "2ef60e640e19601540f18cca82ea109d82863547",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks14P2.lean": {
+      "checksum": "bdd28070dde097b2038d0798ec7ec5548001adf5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks14P3.lean": {
+      "checksum": "7481b0d05f0a2696e1bec140947dd5d7863191e8",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks14P4.lean": {
+      "checksum": "28005c1a3f7572f3efb7d9073c3a92822fc5e24a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks14P5.lean": {
+      "checksum": "e5f6ec653e2b03ef49b1d07f9fb023ac6eef3bdc",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks15P0.lean": {
+      "checksum": "2de4cdfa7031fc296557baeb2b2cbf33e2ef9bcd",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks15P1.lean": {
+      "checksum": "db0edb24e68b6e72de5b3c3da746d11dd4d87c29",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks15P2.lean": {
+      "checksum": "ee0afcb9bd899182a7ff3eaa2ec2945a1ec189ef",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks15P3.lean": {
+      "checksum": "45935699b3edcb8eace5db349e776ac01f26a1bd",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks15P4.lean": {
+      "checksum": "b9e7d23429ae9b3e3b138746bd2437328404eb17",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks15P5.lean": {
+      "checksum": "2b8d0762a393ce6ba7759571b14c98da5c2d6481",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks1P0.lean": {
+      "checksum": "6add4b3cf7f2ccd40eedf07400ff00fbb3f85cf0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks1P1.lean": {
+      "checksum": "957081361cff1265a80155edfbc1b6ac226ec076",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks1P2.lean": {
+      "checksum": "419b9cba993df0e65eb5249d72851b9029c3b926",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks1P3.lean": {
+      "checksum": "586504922148df1af1704fbc2ed8c75a53986b18",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks1P4.lean": {
+      "checksum": "083a941e6e4dacf5574c38a26b6ff088798df02f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks1P5.lean": {
+      "checksum": "2a523666a43ed4aced1c0f17a165024d1342e15f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P0.lean": {
+      "checksum": "57047a5fe6d56c55f69db7cc2940a877ef8b77ea",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P1.lean": {
+      "checksum": "436eb4383857d560af6a36c51e27065f818dc1a1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P2.lean": {
+      "checksum": "4bd5aa242aaa777eeebeef3d66c309ec7b10bf9f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P3.lean": {
+      "checksum": "e0ec1b3cc9ea9f50421227d1f96c181a4cf15e05",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P4.lean": {
+      "checksum": "ac5a7407e9a1a83bb86390355a6769b978ef7761",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P5.lean": {
+      "checksum": "a98b80b0126fe13fd6aaccc49227b8a57d46b275",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P6.lean": {
+      "checksum": "c6cf1ff1774500c072b1be493cdd851c65237ee8",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks2P7.lean": {
+      "checksum": "1ede562243a3c0c3978d9172a8d1f2d326ce7ee1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P0.lean": {
+      "checksum": "52835051be53a5e7b50d8e8aba87c1aefeac376c",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P1.lean": {
+      "checksum": "de21b97c7c4a0250ec957200149c2f7a7268395d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P2.lean": {
+      "checksum": "a8fe5855f244a34eb8f101e365d7d10408bab1ac",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P3.lean": {
+      "checksum": "00fad6fbdbf7dc587c19c2b1059e38466cc6e8cf",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P4.lean": {
+      "checksum": "ac16069bf8af14ea20f71dc0ab72c2d8c2e81848",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P5.lean": {
+      "checksum": "2fe5f32bd4a0673d988aea8d3c344bcc10ceb7b9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks3P6.lean": {
+      "checksum": "8e5f5e6430e35388059b3f4784109efbfeba4905",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks4P0.lean": {
+      "checksum": "8ab0c27cb1413735ec9e2b404ace9ed9353732d7",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks4P1.lean": {
+      "checksum": "b1d3b765af7a868aaadc7adc223d929b95429ba5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks4P2.lean": {
+      "checksum": "2f2ef61352a6d3e57b81d3bd0c11f4c1e09f04f6",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks4P3.lean": {
+      "checksum": "a75162a230e2bb2f12b7b3df7b3dd992244c60ba",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks4P4.lean": {
+      "checksum": "be58e09ff2c1f6a606817c9cfe13e1b82027596a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks4P5.lean": {
+      "checksum": "96c6d5e43b2869a4e2a80c56abb5c7f35045217b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks5P0.lean": {
+      "checksum": "06dea11dc0f9e34006b430caf738a5876cee20f7",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks5P1.lean": {
+      "checksum": "c6e3c30b50ddf43502ff3b2a5955f83f1c7d6e29",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks5P2.lean": {
+      "checksum": "73245c0c228c6fbf1bc85c5d711fefde5fe38328",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks5P3.lean": {
+      "checksum": "bc7d9a612fe83393cb1c45d7b99b63dcccec5556",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks5P4.lean": {
+      "checksum": "f4968ad4fc2cf1b27e89149635a125e2d200aa1e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks5P5.lean": {
+      "checksum": "2d2a82b429395187defe9e496a3141d94afcec8b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks6P0.lean": {
+      "checksum": "4f1a5edb076643af0cad7d8dd8d598a290ca0a36",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks6P1.lean": {
+      "checksum": "b8f9b7a9950a9ff5e49004fa918b929ed422dd07",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks6P2.lean": {
+      "checksum": "8189526a64d2d0f7dee6fe8e1310d4d0aee297ca",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks6P3.lean": {
+      "checksum": "c23dd077244099b10f0d404de6ff03d017e9aac1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks6P4.lean": {
+      "checksum": "f1b4e81198589e0ba83c4685b1d78f79342c75ef",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks6P5.lean": {
+      "checksum": "db82919a0bccc2a77cc026113b42c747b6af72b6",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P0.lean": {
+      "checksum": "a99693fdfe1c698446e8f6b22f3f0649f5936b0f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P1.lean": {
+      "checksum": "2636998737591a01fc8507c8e0f6c02285f359fa",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P2.lean": {
+      "checksum": "0c0500f88098c4d0fbbf91b062d3224a4e1178a3",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P3.lean": {
+      "checksum": "985d51c2abf0e62a29017eff78186126d6e7e327",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P4.lean": {
+      "checksum": "5aa5f1ec90ad8753ba1b94fb3bdd8f97f70e7d9a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P5.lean": {
+      "checksum": "b97b35da0c7597d71cb4114496acfd2f546e48a0",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks7P6.lean": {
+      "checksum": "c1b1eb167534f5cf97f24c8f4fa3373c8fb1de36",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks8P0.lean": {
+      "checksum": "bfcbcce1aacee1a6a142b0ea098d6abae0d2036b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks8P1.lean": {
+      "checksum": "2cb8f1672030f57b9d91b87b5a6502ffba635eb3",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks8P2.lean": {
+      "checksum": "2f62d51683ff8aab8fd0b04d3ea9b5457bc5058b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks8P3.lean": {
+      "checksum": "3ad1cbf443c273c01e102c7938978af0d30c4dbb",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks8P4.lean": {
+      "checksum": "c3734fd51d609f9060c39b497ca51d46b044d313",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks8P5.lean": {
+      "checksum": "24f958f87ed468ed6769d6cf95e293a9c61b879a",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P0.lean": {
+      "checksum": "ab7786672bc4e0dad83851bef4be93b05d376df4",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P1.lean": {
+      "checksum": "db639553aee6359619d4e9a58b9e0d70db383ac1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P2.lean": {
+      "checksum": "c9b34a0d2d88f40d7d76031a97bcc9d809b2c7c2",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P3.lean": {
+      "checksum": "065ea9ecfea6d87600f96085f326fa95bd70beb9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P4.lean": {
+      "checksum": "545dba8eb86a212a691df6b709e47465ac64756b",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P5.lean": {
+      "checksum": "65007aac42328c5054963b8694cdbee57558fdd5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P6.lean": {
+      "checksum": "e2ab3d9b6853139667f71c255b0fa132ba534536",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixChecks9P7.lean": {
+      "checksum": "4952a4e90bb0790b35fc00518552706fc5ad2afc",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixComplete.lean": {
+      "checksum": "d6a9a783094dc4cc813c6dc6b9dc13b4118755df",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixCorrect.lean": {
+      "checksum": "6ac153c25860da8f043d1515e5bc504789fa00a5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixInputs.lean": {
+      "checksum": "0fa96a59308eb6fe73d2320636e57262cde6db77",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixOracle.lean": {
+      "checksum": "036bb107047ff2b02b1526399bbbe2ca69a55e8d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixRows0.lean": {
+      "checksum": "9220243b04df406d0bbb71d4b679980e1b3b502e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixRows1.lean": {
+      "checksum": "8178e8f0cba94c6803ebceef57418dd2eff57cff",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack0.lean": {
+      "checksum": "89bbb854c1ba5385a07a8c4235344bee60a19bd9",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack1.lean": {
+      "checksum": "78ec335303c9033eeb81b64f9888ded338f880a2",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack2.lean": {
+      "checksum": "59b850269aa17def6e82d5a70991e725162339ea",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack3.lean": {
+      "checksum": "34a7b7d7057514536d85b8ea01aac49351666723",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack4.lean": {
+      "checksum": "63e48aa2f4c27a3d513257aefee5c7eebf0ddd29",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack5.lean": {
+      "checksum": "dfc9a105252a759c2d121f0d5436f7e1ebcbbb1e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack6.lean": {
+      "checksum": "eadb35ead5edba376c06cc0ccb2f3bcdda34acf1",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixSourcePack7.lean": {
+      "checksum": "0cf2c9a254b86ed5c9edae64cf76d5840a12da4f",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated0.lean": {
+      "checksum": "aa407f041cb3a5a464f89a6327732debded266c4",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated1.lean": {
+      "checksum": "2e458e6d8ce6a1976a087d2344560619d917d201",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated10.lean": {
+      "checksum": "739e7b5a86a1640520700e77ca4f8e4e294d6280",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated11.lean": {
+      "checksum": "fe9f6e6a42a32c5b4cba5f9fc80d9f68f3f9be34",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated12.lean": {
+      "checksum": "7668dfe90f9af8fa35e1c100acc3ff6a877eba38",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated13.lean": {
+      "checksum": "d23d235aec78fe76cb1c9bbcc73d75e5cd5e6541",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated14.lean": {
+      "checksum": "3ccdf471c74a5cf9416cf8654f55eeb98ffba8ad",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated15.lean": {
+      "checksum": "b80819bd1b5856b71a48b01de1bb74e8463ab123",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated2.lean": {
+      "checksum": "eafd8103fcd29d0be928ab426cf3fb4f2c6603c5",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated3.lean": {
+      "checksum": "34c7cfb897f8ff84ede15bdf16e328007bade9f2",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated4.lean": {
+      "checksum": "38be4f6172fe721ab2541705af306e2f31b76a00",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated5.lean": {
+      "checksum": "2ae20cbc1291795712ddc519fdb6699915e6cb61",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated6.lean": {
+      "checksum": "7435152c238be593967a2d014d65ede71b03cd9c",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated7.lean": {
+      "checksum": "8bfb6184aedafafd6a4e840139ff4c5728c9e86d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated8.lean": {
+      "checksum": "21765186e2990a6291076a50e25f8dd8106151df",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixValidated9.lean": {
+      "checksum": "73102417474786551daa2eb9f02045cf655d3c76",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26Weight18Part0.lean": {
+      "checksum": "881762e4ceeff2cc1d281c81d37936c11b0bcb18dc1bd9fd8cb659f32a36f8d6",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight18Part1.lean": {
+      "checksum": "26ed5d19f2dc0f0b735bd03746302b6ced85ff2c5ef73a1d3173ff5ee9fefdcb",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight18Part2.lean": {
+      "checksum": "cfd00ba372ded164e2572c093f12fd113533b6ff94eefa60c73259dece99b5a8",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight18Part3.lean": {
+      "checksum": "41f491461063b20f79f95f1d46360fce73a6bf6e8344fe9e8901ff7b72dc79ec",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight19Part0.lean": {
+      "checksum": "d4b03e3734673220d0c281745e655308db1143d920b1a202dd9c23f6496c8122",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight19Part1.lean": {
+      "checksum": "b661fe3a6c267fbbf3d89ce62a917cb5d04cf6264b88cc04858798692214a7fd",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight19Part2.lean": {
+      "checksum": "57c09b78fbfc2ad5e97022381ee5df9d233bfe36c2fb2210d0d2c9c29c9cd91f",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight19Part3.lean": {
+      "checksum": "f58cc1a0572b89971ad7f5d2ca17dd7dabd8e614746edcca96b9064ef3ca6159",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight20Part0.lean": {
+      "checksum": "9850aaba2dfee2fa1b741ce0d3ff5a0ebcf6be3f0c4c5eb0861054a7c5bf8bb4",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight20Part1.lean": {
+      "checksum": "98e6e41b89d1077f96f3236d9d8d44e4247f841bb206dbf544a59d04e2e0c2d1",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight20Part2.lean": {
+      "checksum": "8095920ae9cbd62c4179b3467ee578b61d0d72a729860c9c243e24fcca757d62",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight20Part3.lean": {
+      "checksum": "4965baf8fb2229d5bcf4774184f2804377c798a14adcdd98e9eb9abdb4745b98",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight21Part0.lean": {
+      "checksum": "8b1c29f52703d832614a79286bb375b1ed326dc12839ee71b694af1565e55002",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight21Part1.lean": {
+      "checksum": "8757880f2d3fa347d344d2964012ae8b3f7428593971e0f840ed1d0d32ed8d17",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight21Part2.lean": {
+      "checksum": "6747d505366a6c7b7ba3bcdf6470ae2409d5e4987b3871d4aacf79daf0701fa5",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight21Part3.lean": {
+      "checksum": "9230a4cd5e08ec6eebcb1e0092b7be30f8371ec6fd99ca5a791babe41f709800",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight22Part0.lean": {
+      "checksum": "f863f26b9ca268f6c9b36664a1a19d362795dcfb2512cd8cc956fa515a16dfef",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight22Part1.lean": {
+      "checksum": "06901f40cefc94ef450672c36f0974c9a6601194551cbcdc1eda91be2c1d3e77",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight22Part2.lean": {
+      "checksum": "f4a5562f292a6ee683516ffa0846eb9ec2fe735ed26ca98a70ca6a7d9a76d49e",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight22Part3.lean": {
+      "checksum": "8c65e22bf3c5ddfd3a9aeff38544ab43fc8636b937fc4459d2e4d75997cc5c90",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight23Part0.lean": {
+      "checksum": "1388ced8af50c1189426a877409785935ed4c4d2238ceccb01f0a1934a47739d",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight23Part1.lean": {
+      "checksum": "15ab953bf11b3764531b76cf3236ce8070cc8abaffb497a6f99901bd74518fe0",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight23Part2.lean": {
+      "checksum": "8f4d9ddca021c6dec3095769bcc92189b573c77812ed5e48657259248ee9d50e",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight23Part3.lean": {
+      "checksum": "fd27ea0366adcf826a455735aa99ef9db6decc1639eb8d06d86fae9eccdecaee",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight24Part0.lean": {
+      "checksum": "0759ba2c1653ec8a6016d04090cb288854e2d31853aec1d22295f72c4eb05ed4",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight24Part1.lean": {
+      "checksum": "4d449d33d707042bcce236c54666eefb7886584332f0f629531c9d774ec1131b",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight24Part2.lean": {
+      "checksum": "775191b7a22a9c72fd897945024aef48176b4fdf37330afbee2cd95a09e25564",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight24Part3.lean": {
+      "checksum": "90326ea51ae94c8a260380cd41ed33596192be17eb17a49667111565c9472c84",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight25Part0.lean": {
+      "checksum": "ea2d8c08ed9035caf53a821caa2a8e41a2f1e5cebb8b3d06cbb23577ef0734b2",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight25Part1.lean": {
+      "checksum": "8997874282edf06b77054b267a69ffe7edee25660bbb8645fface632731c4634",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight25Part2.lean": {
+      "checksum": "3300fc5b293eb95254f0f9b06a7c0174a54bb8827f16419004487f108baee5bd",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight25Part3.lean": {
+      "checksum": "49feb08ded17b8bdf6646f65cef531bc611ac9965cbff26e630a82f838479c77",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight26Part0.lean": {
+      "checksum": "606f47baa82486bf38cb7452833cfbddd638fff1021d535c92ef83769bf491fc",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight26Part1.lean": {
+      "checksum": "2e345afdebfe010b7e91350ced47d4aad4367ba2c5a51bd8a619008e57a25e47",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight26Part2.lean": {
+      "checksum": "ae7a13a801d631ff3ad9d28433b05196f3e5b882b827325dc761a8305a9a5d40",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight26Part3.lean": {
+      "checksum": "e567af78a6b07995149c70e10ab1a585683d88cecaa951218c1bb8a81f1efa8e",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight27Part0.lean": {
+      "checksum": "9e95a3e3bdc71dacb78ba56dac3bd89d8e1a4dfb716125db077df62a14d88979",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight27Part1.lean": {
+      "checksum": "a6ff1c894254dcfaf391945b7a7162bda07f5b6674c201cdd477219435c3f5da",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight27Part2.lean": {
+      "checksum": "41123537df6184c3ae917ec09822c59b3c1a9feb0f3161783f54902be74a5717",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight27Part3.lean": {
+      "checksum": "5819df62f8fd203f1972aa5635b5ef4f7b2a1fdb11068bfe4c260e812cc3e2ba",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight28Part0.lean": {
+      "checksum": "d81cda617309fd9be09279983fe314882ce1721baf37836a79e3840fd0747e70",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight28Part1.lean": {
+      "checksum": "b8d2514236a9f2e18686d926abc7ee95a97b265d7ead84a159c6e05c1a0fc94e",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight28Part2.lean": {
+      "checksum": "6c283191e6208b58790acc100326495df53d07474eaf78c2cb130c91b61d4f20",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight28Part3.lean": {
+      "checksum": "473985d58fb2fe90730134289d1d07335c1783a30f1dd2d96d5aab72c2e155f7",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight29Part0.lean": {
+      "checksum": "d8db8bd378e322bb5ee5d85a7b96ff8c3b35ad2de3c8518ce69c7e73bae4290e",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight29Part1.lean": {
+      "checksum": "8f62faf6ab6e2c5e96cc8d7c573ebb18115e7fa6c0d7b3558b728d0d2b86d7e7",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight29Part2.lean": {
+      "checksum": "ae8daf1022a4344bf55c99be79bbab178c0ef76b01fdd53477118a4ab3bcf4b8",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight29Part3.lean": {
+      "checksum": "bb8ab3f12b198787fd40309898e4a89ab8fe5655f86de2699b59566b17a670c5",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight30Part0.lean": {
+      "checksum": "c2b38f9fb91f179e068a46ca19bba7899c7d0e15cd8bd967adae9babb1c400c9",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/Finite26Weight30Part1.lean": {
+      "checksum": "197381da654228d179646a62ca972863e2d9d83a90ad5a66fb32ba47e3bc2ed5",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteAtlas15.lean": {
+      "checksum": "0da326d50dd7cf40d789e209c2e913f9986951f6",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas15Data.lean": {
+      "checksum": "d333ee919ee7934cbf48ffb6dbc965c8ff086fa1",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22.lean": {
+      "checksum": "bb2e239c664e77dee63839ef0e5ed6b88608b561",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block0.lean": {
+      "checksum": "37149054a2bf35c11d12bc99ca12ba1c2c1ad8df",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block1.lean": {
+      "checksum": "67571262b5c2b6a9ad648c5202df7e4ba4492628",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block2.lean": {
+      "checksum": "c0d8056ac28255e9014b9c6d52f37ae48df7703c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block3.lean": {
+      "checksum": "934aa30913bddc8b36b202dda5f30951388b0f5b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block4.lean": {
+      "checksum": "ddf2350d87eeb8f8e7def52136ef17856d2ca7d2",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block5.lean": {
+      "checksum": "f72ca38b7612cecbe2920680b11dea1052fb750b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Block6.lean": {
+      "checksum": "b406e6a209a9e29e142defecd1ca09f222e65f7f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Checks.lean": {
+      "checksum": "92bda271756273ce5607e14dee8ece741ac7f8a4",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas22Data.lean": {
+      "checksum": "414686e0cba96697bd6b08b698446fa12f86d703",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Data.lean": {
+      "checksum": "f7d35a955fb5518592bd7409c9fec52c6ca4f4e1",
+      "type": "thin"
+    },
+    "KiwiLean/S0047/FiniteClassListEnergy.lean": {
+      "checksum": "99e01bdab2ceddcc54d1c8a331ed121a5fa87328",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCornerBranch.lean": {
+      "checksum": "80920c39101364e25e072e4e140bc475edcd8d32",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCornerFloor.lean": {
+      "checksum": "c4d6118ef3acf25bee3dab07c50921419612a8aa",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCornerHook.lean": {
+      "checksum": "ea42ae30004b35be1e10da60b2c3765c6b66ece9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCornerSector.lean": {
+      "checksum": "6717bc7af90acc38db83cf3f9fd1d73aa4d10791",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCornerThree.lean": {
+      "checksum": "e17bb25bf4d126e7cdd99e2c4151cd726065b5b7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCornerUpper.lean": {
+      "checksum": "9958c867b17eac3bf217ab6ca9490f854d931b46",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCutAtomsLarge.lean": {
+      "checksum": "aa2c624c13d4c9e6037aad15672f57adf63b115f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCutAtomsSmall.lean": {
+      "checksum": "b38cea0ccc09796c45460220d4297e4400780db0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteCutPaths.lean": {
+      "checksum": "dbcf18b3e5e52103cfbf33a98c1c5bf8af273617",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteEarlyTriple.lean": {
+      "checksum": "f7d9d3217054d60366343084ce20d2a3b495ff9c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteEarlyTripleSeeds.lean": {
+      "checksum": "63d7daaa4f63aee96ceb4a1e3d08d2723deb379d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteEightCoreSeed.lean": {
+      "checksum": "ce338e9352ab75363287b449482d69383eb933d3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteEndpointCharacter.lean": {
+      "checksum": "d04bfaf5506bc9acfab84acd7808fc12e83139f3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteEvenCoreGeometry.lean": {
+      "checksum": "194e5db00e23f79851579fd9110d25eec43246a4",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteEvenCoreTable.lean": {
+      "checksum": "389a863cba0e37e29fe9c245eaa7b25ff8085b80",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFastCharacter.lean": {
+      "checksum": "f677394646fc3e23dd630f4efd66f4d054ab10bc",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveAtoms.lean": {
+      "checksum": "48f082c0f47cd86761a053211b5268af3e978385",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveFifteenAtoms.lean": {
+      "checksum": "f826cb018e1c1bc9c9943546e24097d3f0eaa194",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLargeAtoms.lean": {
+      "checksum": "d4e450567df78e39d1bbb2342bacb8e6eedc9592",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLowFirst.lean": {
+      "checksum": "355ba9333d6fa7fca7e900be3c20deb350f58993",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLowFirstPaths.lean": {
+      "checksum": "9d0cefc44e22a168f747cfcfe68f95feb1583769",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLowLargeAtoms.lean": {
+      "checksum": "9770f7fb34df885d174297db053116b9ae73ddb8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLowMiddleAtoms.lean": {
+      "checksum": "ff113003fc6d6bd1059048a513f9cc21f5c6810b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLowNineAtoms.lean": {
+      "checksum": "3441dadc901575a61e63a9ff10a5928c9abed847",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveLowTenAtoms.lean": {
+      "checksum": "f4efe3b51e9d663e4be875b44299525174396a47",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveMiddleAtoms.lean": {
+      "checksum": "76a706ac4b6c12ed2ce07bef05f5bb643133a62b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFivePadded.lean": {
+      "checksum": "6020c629d7bb383646820fa10423fdfbce5b9b98",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFivePaths.lean": {
+      "checksum": "a47d74331b5a5baff3b6f40b86e7a3518bfdc1ae",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveSmallAtoms.lean": {
+      "checksum": "53aad290afaecedff2e10790f55dd7acfeb858b0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFiveTransfer.lean": {
+      "checksum": "1fefa6081e2e7b3e2446b7fa77bb14aad0c7929c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourActual.lean": {
+      "checksum": "f224d83a747773b216617f8be9914fc4f4a5968a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourAtoms.lean": {
+      "checksum": "5459d0774c40a10bed80847e1ab0daf3eafa0f10",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourComplete.lean": {
+      "checksum": "40de3e307df6e064a2188178ca037eb530b78daa",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourCut.lean": {
+      "checksum": "d0c3ebf2eb7811671133b5d875c0b8495b234833",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourLower.lean": {
+      "checksum": "1f3e6a4d701ca3e45f0ce2652cd169a7d6570072",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourMiddleAtoms.lean": {
+      "checksum": "5bc1828b708077ecf41c2af1adfc3320c09f53eb",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourPaths.lean": {
+      "checksum": "b55d94132e5cdfae7a0c3d17578ba43b848bab7e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourSeeds.lean": {
+      "checksum": "427c113db18091de0abcb5bf35256d9f057f6d20",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourSmallAtoms.lean": {
+      "checksum": "4884cd2b1974e527544a6ff1084a68d1e7cdd360",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourThirtyEight.lean": {
+      "checksum": "e4c6f320a9b48a5373d2a847e5c80138da6d09f6",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteFourTransfer.lean": {
+      "checksum": "0cb7484d0d8dee5ac7f3062eade6b90f04ac2dee",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteHorizontalBounds.lean": {
+      "checksum": "b113a601090b9a99e16d6a1e030884c661ef5ea0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteIndependentBounds.lean": {
+      "checksum": "5999c62b2c727b9a135f8fcc253d07f55ebd7398",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteIndependentRows.lean": {
+      "checksum": "f11aba349ad2b78a30f6c2881bcb5bd0a2529bff",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteListCertificate.lean": {
+      "checksum": "8dacec378afa5a085ce3757eb2a7ab5463f8b170",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteLowTripleSeeds.lean": {
+      "checksum": "403dcf155cb389b83a33e71fc3b5d586f56ddd4a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteMemoReplay.lean": {
+      "checksum": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteNearRow.lean": {
+      "checksum": "83cc3a7150f2d59f0e7e4f2f625d8639cf2fa3b2",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteOracle26NativeChars.lean": {
+      "checksum": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26NativeWeights.lean": {
+      "checksum": "6bc77a46afdeb07ef9a70ca68d57cf0e56a3dc19548d962f75ad491c7aa38889",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch0.lean": {
+      "checksum": "12bb31130f5a16d89b16978db6f4d009b48bdd9a8902d5392f53621ba703bc4c",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch1.lean": {
+      "checksum": "94eb2bca0bf251a9e2f15c3a91d453dc341218c0de14a02a73552b47884f0e15",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch10.lean": {
+      "checksum": "46e6c0eeef3b21d0875056b4b5afe91963babc1aa98f4ca027f9910199754a65",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch11.lean": {
+      "checksum": "1d0d01bfcd43a2bfe7115295b17a95f7c78d1c3c70b4ee669221e999555de545",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch12.lean": {
+      "checksum": "cb990d624e863680cd267997399ed29520badebc76cf5b1dfab6f8f91bd0dd8b",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch13.lean": {
+      "checksum": "f2b63852755f3e3dbf25ba253b5a1daeb5b577a7799a1e87c1428c2a1c73259c",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch14.lean": {
+      "checksum": "c2b0871315a11043b4d3a16a6aa0760f064af02e5a394009c42065090e5bc848",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch15.lean": {
+      "checksum": "251154ac3e49f3e6263469d994592dbf2a69769875c429aceadfee16b5b00f79",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch16.lean": {
+      "checksum": "f55813d0ab488d54d60f7060f4259e12361c87c0678452027291b2816a95c284",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch17.lean": {
+      "checksum": "259d197472871ba39fa86c2c8affc96625c8bf6733fb91f9da39cd6c03f60689",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch18.lean": {
+      "checksum": "074755c1980e7b12efbfe7be30193eb8926d730ea4078d73ac4716651fa3bb7e",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch19.lean": {
+      "checksum": "17334c5092c98d457b21b39204de23120300370b54649e372a613034f73a2d7c",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch2.lean": {
+      "checksum": "e3bcd245c5ae1127f83b767d52cab3b0ce66880b669a97cfe682a3edc4f0d9be",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch20.lean": {
+      "checksum": "7727e2f1f285ca996de2346b7f9508d68ae874bb45c833c9aceeb56d7299f5f3",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch21.lean": {
+      "checksum": "a3dda2638d27a548161c79dd362426036e05be07334d9f660406b6c820ee0624",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch22.lean": {
+      "checksum": "eece48bccdb5c568b618608d4187450dcd4c8612758e8ecf0e65ea16822af18f",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch23.lean": {
+      "checksum": "30b0583bd2db3ed0926b536dbb8578f2b50dbc2519bec32059ad2215e36b355b",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch24.lean": {
+      "checksum": "f0c647118d6f417fe901108ec15900cd6da1e82ff6f10c1507cf7d66a8fe6268",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch25.lean": {
+      "checksum": "e9c96544d2288e26b5349bff3de24c2b5babe105451268996681362cd5e90930",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch26.lean": {
+      "checksum": "1fc84fb7de36b15613476ecf18511c67ed8c508f1eaa534d080dc6ad4a5b753f",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch27.lean": {
+      "checksum": "de5ea99a7be0ff42f28e12aee4098ad11170c8a2731874930ba9b308a924f4c6",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch28.lean": {
+      "checksum": "f46a89fbe6185690a5a2815388aeffdab007dbad76b2dd9b2ba62fdde8475880",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch29.lean": {
+      "checksum": "dc6d1bc49be42cf913b4a7af766ff03f8974a79ca818bff7fb92a456331b80bb",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch3.lean": {
+      "checksum": "ff9ef2f528d6cfaaf2f8829f6cd0cbdf987b0530a10d076a63fab70ce3b19d9a",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch30.lean": {
+      "checksum": "178869449d9ff5eb08aa5f102444f76377813c84811b654134d9ec0a3981fd01",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch4.lean": {
+      "checksum": "730e28c2d8702c5ffdafe4b27bdb3cc76d4d4d7f9d70b86baaf283e9c97a04b2",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch5.lean": {
+      "checksum": "3e94904d8de8136d0c2c8bb0132844acb930a2f505400f3b1eb4109d4e466e22",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch6.lean": {
+      "checksum": "17398a0eb7e3dda5b620a2624cbdfcb299705a2c196894c13e7f51c6d6b50c93",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch7.lean": {
+      "checksum": "927a1ac4a5f2b93df2bf2c9bb2cf36559ed9c11f9ea10b0579b7d1d80be63699",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch8.lean": {
+      "checksum": "8249e38f7bb39c498cbe03e39a64d6ef097c229bb156c93a41dfd0e80fe65f36",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightBatch9.lean": {
+      "checksum": "1f4145556971114ebb30b9c7c73efd73c1ea2952b35b48efaafec64bed48d2be",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FiniteOracle26WeightsComplete.lean": {
+      "checksum": "b9f4ef78b5367477f2bf9dadc928de1ddbd1d865f017025c23ca88e596b0689f",
+      "type": "original_overlay"
+    },
+    "KiwiLean/S0047/FinitePacketCone.lean": {
+      "checksum": "b5df37a4d137203949e5620c9bf5086e430e4d14",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePacketPrefix.lean": {
+      "checksum": "0557aa4f0fbbdbfb5355f35fe09e03a7504d4d91",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairBranch.lean": {
+      "checksum": "8a512b20893b04b08679122ea216702f35eebf5a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairFloor.lean": {
+      "checksum": "f957e22c44fe150a078a856c6495902f25cf5567",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairGeometry.lean": {
+      "checksum": "6c5644f579e254ed4f65832045c9e45a1e58c515",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairHook.lean": {
+      "checksum": "57e9dcd0690e36336a8053e6a5bf0eb4e1417927",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairPieri.lean": {
+      "checksum": "0b36db8d4891f7c21eb2b80c61bb12ed91863db8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairSector.lean": {
+      "checksum": "56f062ad87749e8c3a77e744024b1f5e37dcbca9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePairWidth.lean": {
+      "checksum": "1cb9f020d359f10459eca75a96bfa81227036f8e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePeakFrequency.lean": {
+      "checksum": "20bab515595e1fdf332cf343466917226a622de2",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FinitePrefixShell.lean": {
+      "checksum": "b79892783ffa55ee8ed869d6978fe395559c52c9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteRecursiveEndpointOracle.lean": {
+      "checksum": "5a72003eb343192acd3732c37d4f8f5813296588",
+      "type": "recursive"
+    },
+    "KiwiLean/S0047/FiniteRimEndpoint.lean": {
+      "checksum": "843f4a2fcb64eb1ab1c7aeb87f77959af546bdaa",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteShortPrefix.lean": {
+      "checksum": "1d03f8ec65438c41a1fbc0aa05e75d9ee794daa8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteShortTurn.lean": {
+      "checksum": "42da3ba852661da07e00108644f02fda9473150d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixAtoms.lean": {
+      "checksum": "b63e2fbd970a5548d4816915bb74c9ca7e0f91b5",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixAtoms26Low.lean": {
+      "checksum": "3168b7a81a0dc28f0456fdc0ba0b15152a5fa1a9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixAtoms26Middle.lean": {
+      "checksum": "1e92697638d12a70771ffd85cb0f8811177d3925",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixClassifier.lean": {
+      "checksum": "ddabc7393378b5227003b85a883ebfaa575bd325",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixClosed26.lean": {
+      "checksum": "f67803490b17a1d40db593d4b45733713041053a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCone0.lean": {
+      "checksum": "f9bfe8bb77e65241ca241ce816ec8bb148ccfbf8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCone1.lean": {
+      "checksum": "76a16308067c943435f0384c3030e7053ce6223e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCone2.lean": {
+      "checksum": "093ee0755fbc57c8df17e5ecf4ac55e357ef5c12",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCoreActual.lean": {
+      "checksum": "b4acf06fbbd9ab9badacc334199d65979e65bff9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCorePackets.lean": {
+      "checksum": "5296a64227e4d19c05e66b8bee2272d7fb51a91d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCoreSeed.lean": {
+      "checksum": "d6ee1dc5696b4496f7d7328564a6c1dacd3f37bd",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCoreTable.lean": {
+      "checksum": "2cf1b19e123538fd5230b150cbd8034b0a1e0197",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixCover.lean": {
+      "checksum": "66f937a2241f3f5e531f4ffb00f40eb902aa6286",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixOffPredicate.lean": {
+      "checksum": "0d9740c257591d2687cb128f19d318927b850d89",
+      "type": "thin"
+    },
+    "KiwiLean/S0047/FiniteSixPaths26.lean": {
+      "checksum": "0236977f071a9c2a31d685654550af00644271ba",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixPaths27.lean": {
+      "checksum": "e59da0ae82aa44639fd62ccc3f9fca849e70c1c8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixPaths28.lean": {
+      "checksum": "86b0ed0d1453ccb8e01d99ba20fb8d351187036c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixPaths29.lean": {
+      "checksum": "9d07d71eead6150b949565bc63f73061d6b0fe9b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixRegion26.lean": {
+      "checksum": "096ed75084aba04e980a5acb49ff3864466ba981",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixTransfer.lean": {
+      "checksum": "e21807f627647226af552ed9fa95513b4d9c23d8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSixValid26.lean": {
+      "checksum": "f5f532bf04ecd84f39091969fdcf2c51dfd27960",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSortedCertificate.lean": {
+      "checksum": "b68a00a4af4b66fda75dc44b1f1dcf77139a7ab3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSourceNorm.lean": {
+      "checksum": "4e31620cdcf5c9d4f11e9bcfdb95b344bb8705d7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteSources.lean": {
+      "checksum": "c6b6f69f23dd9a0ba583eab607e35aecfb6d3221",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteStripPrefix.lean": {
+      "checksum": "92c76ad35b2c5462bbb04ff15d22dfcf21c2c683",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteStripReconstruction.lean": {
+      "checksum": "e2f40be5368f8f80379c14c02561b477780a93de",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteStripReconstructionTable.lean": {
+      "checksum": "0f2a53ad40ea091e030c05a6ca78988cbbf41eba",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenChecks.lean": {
+      "checksum": "4940cb330881a34393d3683e7e4cbe88fd7ce7ef",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10Last0.lean": {
+      "checksum": "f5699ae73360fe2e464726a6cd3c30316885be29",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10Last1.lean": {
+      "checksum": "c74bd99f445b278585c9bfeb43249742276b864c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10Last2.lean": {
+      "checksum": "2b842c45b944955cf7462257e633e64ad91bba34",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x0.lean": {
+      "checksum": "f988c633b6d0df582014cf2746c843186c02a362",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x12.lean": {
+      "checksum": "8f6d72d51865baf6c471aa94cf0374067ee93569",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x15.lean": {
+      "checksum": "12c4ee241807486bcdae1ccaf7e38c134c6d0e81",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x18.lean": {
+      "checksum": "21e097d60a504fa6fe770f823e5ec645750b1287",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x21.lean": {
+      "checksum": "80cbf5326a839525aa63c8ccc2ebc5efb082e8c8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x24.lean": {
+      "checksum": "4069bb259b9d9ff5f77adb81b14d7b3bc2d836cf",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x27.lean": {
+      "checksum": "d186a292744fbb90fb5ed5117c978a1001198cd9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x3.lean": {
+      "checksum": "22fff30ec6b152148188bd8bf4f71a20cbdb4790",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x30.lean": {
+      "checksum": "e877725068650dbf616448d1939dd4495d23be9f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x33.lean": {
+      "checksum": "1955fe050bff0ea43bb89c5e29b267d4331b287f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x36.lean": {
+      "checksum": "7347f641dd5806d6788521aea5b89e7faf512e15",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x39.lean": {
+      "checksum": "cd60166acf7f1b0c28995bb6fe43e34e38565897",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x6.lean": {
+      "checksum": "27a3fab4bec58e3af0ba8e99e4f39e13f0397b34",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel10x9.lean": {
+      "checksum": "0873dcd74d40538c1c11be6282cbb34577a19452",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel6x0.lean": {
+      "checksum": "f5ac59a8fc1d58d5d923ed98872e4a0faf97ad77",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel6x7.lean": {
+      "checksum": "99792b529f4a1fed66ac28d58fd4802093afe4d7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel7x0.lean": {
+      "checksum": "493f0cafca4ccb661c45e748ee7c128b1494529f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel7x14.lean": {
+      "checksum": "58c86273917f6e18d8646096692b303dceec69eb",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel7x7.lean": {
+      "checksum": "3ffc83e3564d9cb59a7a4331e90097232f4518a0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel8x0.lean": {
+      "checksum": "492da3d12d384ed7471f430ebbc982c5c9aca4d5",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel8x14.lean": {
+      "checksum": "146d90dc48dbec4e04c7b95bfdc8372451a8e1ad",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel8x21.lean": {
+      "checksum": "0bd4d26ecf8f4957d981d68a6b9e90ac79496db1",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel8x7.lean": {
+      "checksum": "304ac7803a3d79cff572dac3432c8b660ab27d43",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel9x0.lean": {
+      "checksum": "75b2c5d25ce76b3aad28f5f249ce2728b61fecd7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel9x14.lean": {
+      "checksum": "1daef8c578e2a2b8e0b159f4f6da4c67d8dcbde9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel9x21.lean": {
+      "checksum": "1ce3615f8bfe25a2f9bfc474798d747269b11044",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel9x28.lean": {
+      "checksum": "9c3432e7d686019363008290756b5a295811f922",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenKernel9x7.lean": {
+      "checksum": "ff72f275d0d854a7c92c9e672a31ff936d9cad06",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenPairing.lean": {
+      "checksum": "5b4b5273b498b682292c83e55605f5b803f7441f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenSmoke.lean": {
+      "checksum": "c5ddb9ceb9d0fe68594ea8d2dbde52705b0e68d7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenSpectrum.lean": {
+      "checksum": "154b7a76068c25b35d9552abbade2b1940ada2be",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTenTable.lean": {
+      "checksum": "b9eae98be39760f6250cd03b6b24b37a946fd5e3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdAltFloor.lean": {
+      "checksum": "e919f2be8641d4f748c245b53900ab0a7a41bde8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdAltPieri.lean": {
+      "checksum": "55dc2e38ef4d721aef8dac30c2a24a2c042006d3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdAltWidth.lean": {
+      "checksum": "963a76ea49cf11a5f71afcccd21b2b033f538368",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdBlocks.lean": {
+      "checksum": "f8e6737a2951b06a0fbf74206c6d2eb249a63e5a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdCoefficients.lean": {
+      "checksum": "ed5a0e8720fa9e869efa4698a0ffa15d6f1583fb",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdDiagonal.lean": {
+      "checksum": "79be78983ff34c9a5d74e292fa6c5ffa8a735943",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdExpansion.lean": {
+      "checksum": "df2da365ac2fe8eb3a23aee800d17a7d6539b079",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdFloor.lean": {
+      "checksum": "3ec366339d853c40376db4027d3c3a28bf49e7b0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdGeometry.lean": {
+      "checksum": "b592077c397e8f30f2ec243cd3d1c057a17ad4a8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdHook.lean": {
+      "checksum": "fc5e1c14b57bc504c78c9ae480c760649c1af2ca",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixed.lean": {
+      "checksum": "560e04d95bef0261cda9cae503589976c03cbece",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixedCut.lean": {
+      "checksum": "bf93a0747df36ea90b83b1b1c24ec9698aa0186f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixedFloor.lean": {
+      "checksum": "5bf03d580cd6dc059b77893a71870ee29ed34800",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixedPieri.lean": {
+      "checksum": "a83997c1e41d3cb82a34981221f6e4756f4d577c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixedShape.lean": {
+      "checksum": "db388f6bb2f9a6b2157cbaa0c1dc113e0c33a109",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixedStep.lean": {
+      "checksum": "f4ad023fe722d1b4c783f6d8a2e103f6873d22d0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdMixedWidth.lean": {
+      "checksum": "4083902a9402ad1241c813a749b5eddfcf51dec6",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdNested.lean": {
+      "checksum": "70edb66f64ec716ef361f972c8cd78a81d928106",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdPath.lean": {
+      "checksum": "2f7100477a5d6cc663b528610e01fa1acef4a867",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteThirdSector.lean": {
+      "checksum": "fa8a6565416b8792230243ce7fbcb1019d365876",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTripleActual.lean": {
+      "checksum": "45cb2e1ddb2d1d0cad03633ee42d9a41559247f6",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTripleComplete.lean": {
+      "checksum": "ba472a5791c2fc6edb556cda7156ebff98bc325b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTriplePackets.lean": {
+      "checksum": "811cb2cbc380c1e168227806a61b38e9ea96707f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTripleSeeds.lean": {
+      "checksum": "770125fd3af0869e73e6920ef47c4fe0fdafc6e4",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTripleTable.lean": {
+      "checksum": "3f2bd2c12d2a6210775d4a5b4446da9e874e22a5",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTripleTransfer.lean": {
+      "checksum": "0720da8009236b37f4daf4c9cf0f8d6142181a86",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTripleTwentyFour.lean": {
+      "checksum": "7b61153383289724fb89bcddf10dbd6ccb45cf59",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTurnSeeds.lean": {
+      "checksum": "3e4ad8da02aa350fa5f380e91a2fe4b9337b35f9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTurnedFour.lean": {
+      "checksum": "1dfcb4836c3ce581b7732cc4e281a89161f44adc",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTurnedTriple.lean": {
+      "checksum": "6528a42f2e8871251d00b7276d6c1b334897b4a4",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTwoRowBoundaryActual.lean": {
+      "checksum": "f5b2331577d5e502fd0c561b35a75e3eb2de182c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteTwoRowStrip.lean": {
+      "checksum": "43251689f21f081c89dc6fe1a9dc3409fe01dd57",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteUniversalPeel.lean": {
+      "checksum": "98b876b643693281333e2877d9278ec3b4d49a4b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FlipCharacter.lean": {
+      "checksum": "edd7dc5a3e0f968ddbf293c0e0507b2bb26d088d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FlipCompatibleCut.lean": {
+      "checksum": "102c89202b782fee5f92939be7e9c9804cfac8e3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/HookData.lean": {
+      "checksum": "3d0d4919e781f947dc06fcb1ab42f2f914af737a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/HookRepresentation.lean": {
+      "checksum": "832dba362a05c9462742c34df0064b6155a86cb5",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/HookRows.lean": {
+      "checksum": "33e1a2a18950626f276fd33ef6aea2ee0a0fda43",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/MatrixCoefficient.lean": {
+      "checksum": "8bc7969b2ba6b123589a2809aed9b2359452351c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/MurnaghanRows.lean": {
+      "checksum": "ebdc3eca6b853b2e6ead59746df6c8f1a721af3e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/PackedEnumeration.lean": {
+      "checksum": "258ce0352803317dec0757229505eeabc27e3255",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/PaddedMN.lean": {
+      "checksum": "290835c8d9077e873cfd3603384a5c9d6c70c78d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/PairReversal.lean": {
+      "checksum": "5d479b6f79902ee2e4ae14d93c275707461e9bb6",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/PartitionCodes.lean": {
+      "checksum": "aae36c7257f9733f0946a511603633fad95d3f44",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/PartitionSums.lean": {
+      "checksum": "4333d3f357e79dddc33c497b5375d9e7be78999a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/PrefixPairDataCore.lean": {
+      "checksum": "523442ed09dc0e31d0495f464c6fe89c849bbec1",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ProjectedAmbient.lean": {
+      "checksum": "73a0f54056d2e97a0d8843a2c948671fc36ec1ba",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ProjectedContraction.lean": {
+      "checksum": "b7b9119935cd4418e8943b3218154ea51f3e1e7d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ProjectedPacketProduct.lean": {
+      "checksum": "ce44fd1c10d0f9f6e828c5dc186bc393bb0897b8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ProjectedPacketRealization.lean": {
+      "checksum": "d511ddda06a6799c58711751a3070585a72a3694",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ProjectedSectorIdentification.lean": {
+      "checksum": "63beca46644b1cb0df3fd91834736e35ffa1ec7d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ProjectedWordMask.lean": {
+      "checksum": "d8a3daa95e5f4d85531694a5e49e562d7ac8a9d3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/RankedReduction.lean": {
+      "checksum": "4989a18277b045b76218e74679916d2848626f4c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/RequiredTen.lean": {
+      "checksum": "e9e08208f9012259c6ace0b7685e6679e1716e41",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/RimGeometry.lean": {
+      "checksum": "318cb21a7607a00f08e12363e4c971203ec46403",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/RimRows.lean": {
+      "checksum": "b10b2ce6bae9b65ad666edbed2428b586e57dff2",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/RowClasses.lean": {
+      "checksum": "d3be2a4846fd591a19304ed2fff23b11d9b69c89",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/RowMultiplicity.lean": {
+      "checksum": "756b852c9fa5c4416eb10c1d9e301942f665bab9",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ScalarComparison.lean": {
+      "checksum": "1c71afffd2838ccfc6c22bd90f35dc877c734a89",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/ShiftedSignedSeed.lean": {
+      "checksum": "8bdf768855880cc29b3b1e10856365509fd0f41f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignMultiplicityLocation.lean": {
+      "checksum": "e230938149bb9fde587e16f5503a69f64ba2a90a",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignOrbit.lean": {
+      "checksum": "27bec6c92ef63bf45d94568a0ed7d7b288a44930",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignOrbitSupport.lean": {
+      "checksum": "05beb62953f52bac20d17a03166a327c9008f321",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignOrbitTableau.lean": {
+      "checksum": "071c9e6bfc52954cdc08001ade0f7be22d23dbcd",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignParity.lean": {
+      "checksum": "702bc1b3ce2eb612c9f558034ed2fe5beed5c6eb",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignTransfer.lean": {
+      "checksum": "678f9f18848975d3acca7abdafda77e76ae9f888",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignedContractionKernel.lean": {
+      "checksum": "c34facaeb76392b7c9e2191c972c4cc6bffb301c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignedCyclic.lean": {
+      "checksum": "6c3007e168c29b31c86a0fbe30a3b4102d8308ff",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignedHorizontalCut.lean": {
+      "checksum": "2b9d659e64add987552d5a22dbbe681f3e05372b",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignedShapeSemigroup.lean": {
+      "checksum": "8919ea329923588b07d87df731802932285e773d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignedSourceTranspose.lean": {
+      "checksum": "c3f2c3bbb2a579a474f756bf211de2575e26e500",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SignedSpecht.lean": {
+      "checksum": "8cc1240d6cd3092ca332addeccd252b458ce0918",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SmallCharLift.lean": {
+      "checksum": "7f344dc9532c235cb6b467ff33599105114de39c",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SmallHookLift.lean": {
+      "checksum": "6f357542a46db5f05f85797b3225c59cf580c112",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SparseMN.lean": {
+      "checksum": "24560b2e251caa76bcca653a035cdce7a5d7af26",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SparseRims.lean": {
+      "checksum": "c2d86ae21ccf206b84777fc71b71d8474b029102",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SpechtCertificate.lean": {
+      "checksum": "4a16746d9241a6013971a66305f81f21408cf799",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SpechtPolytabloidTransport.lean": {
+      "checksum": "28ca5a1603c9290c1446861bfd58e0fb8eb3cfa0",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SpechtRowCharacter.lean": {
+      "checksum": "9e2ce35e34d9565465ccc03ef2a1037645e02031",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SpectralCertificate.lean": {
+      "checksum": "9c6d2c2cf86470f194694487bd45535bc8fc7aa4",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SpectralHint.lean": {
+      "checksum": "3a096278c4227cdc9ba7a8e1a0ff174fda31f1ba",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/StaircaseFourAll.lean": {
+      "checksum": "69d016ab7f5dbe91a33ca65c24b002f407f47af1",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/StaircaseFourData.lean": {
+      "checksum": "a02ce1ce7517e8112ad65abfaabcb65852b798da",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/StaircaseOrdinary.lean": {
+      "checksum": "acb2da61dac3d788e77b1481f603eb80927ff798",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SubrangeTransport.lean": {
+      "checksum": "2a62289b1dc5f90f2b71da9b695d6e6e69c5fdae",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/SupportCatalogue.lean": {
+      "checksum": "93d8e0f93894f548e5704c1c8a0e30bdd28a90e8",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TableauCoordinates.lean": {
+      "checksum": "b9f0db2f8e34a9e5ced401b2b6c1a92d271b322f",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TabloidWords.lean": {
+      "checksum": "a6aa75eb057fc3180ad0318da12d185c13377500",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TensorPolytabloidSpan.lean": {
+      "checksum": "faaf80f8729173b5d5dce483f57d4b1ecb3568c2",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TwoRowFiniteInputs.lean": {
+      "checksum": "088f9c602ce2fe86a9f044f84b054192993def73",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TwoRowRectanglePacking.lean": {
+      "checksum": "43724e6d4d33afd699166b55e756bb0c6d9bfce3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TwoRowReduction.lean": {
+      "checksum": "c8ba72bdf147672dc47ef6776d87e49c2be3ee2d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/TwoRowShapeGeometry.lean": {
+      "checksum": "9bec84e11dd7e46df19343ec2fa5727e19d09504",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/UnmaskedSignedSemigroup.lean": {
+      "checksum": "aac25292dd9980a805c0ee89e7aba140afb892a3",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/WordFrequencyShape.lean": {
+      "checksum": "ba87ad1c0fcf9fea0fbb71dacf74586d2ead7dac",
+      "type": "canonical"
+    },
+    "OAI/RepresentationTheory/Saxl/BandFactorization.lean": {
+      "checksum": "9e12fad0a351df8d534a4b66295a132e23a44d523ec68a599c8636efaae06240",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/BandGlue.lean": {
+      "checksum": "8bef7e4f030fb3716b914b770a4f5c7092b70175fe2e7b8f96acae336ae30c25",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/BandMatrices.lean": {
+      "checksum": "1d8bd1142a42a1673d0c34d4ed8f3f79c14cefd02f47f1039bb3b9ff2f9822d3",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/BandOrbit.lean": {
+      "checksum": "633617eb0deb74a34d13cfa9a04539db80860af1cd3f72def5f90a4c72f5bb1e",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/BandPairing.lean": {
+      "checksum": "a1fd365f0b2c57118f9d2b081a778c7d98a1563de3aea82abeca2bf1b0e05552",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/BandSupport.lean": {
+      "checksum": "b18c54674c2aca30ee4107d22f23f3bd2ec7f7f2ef02e3b18fe4ee2817614851",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/Basic.lean": {
+      "checksum": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/ColumnContraction.lean": {
+      "checksum": "a17f8fa936c971130eb3a163d44a609d3478649a02e7bc3e602651785d4a5b16",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/CoordinateSector.lean": {
+      "checksum": "775ae62f4775816886a393a6ea0b87178561da2b6fbb7dc2b1ad815a4cd8032c",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/CyclicSector.lean": {
+      "checksum": "72caca74383818ce1f751fc37a7d372b139b417729e3e346d601b054f46345de",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/CyclicTensor.lean": {
+      "checksum": "ac140a625632947a3578f39b6051f26c984c176884f1e236fb3eb3cba672a864",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/DominatedQuotient.lean": {
+      "checksum": "03736998bf49afd6280d0b8b44f8ac1c78fc609c1db6973f95e458061ceeeb92",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/DominatedSupport.lean": {
+      "checksum": "62d4aaed14af81b4d49d78f36612b76e75b9d5c5f6b4303c1301ac9f9bc31204",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/HighProjection.lean": {
+      "checksum": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/HorizontalRemoval.lean": {
+      "checksum": "afda38c3d9144737073f28b11554c17663ddf926301c749a2ccb2e014d51cbf6",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/Main.lean": {
+      "checksum": "d75823f7a9d4ec4cec8b0f8e445da4012da8508ad31056754210fd52781f61c0",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/Model.lean": {
+      "checksum": "5f190d459f5f9079696202342cee23d5d6121013488ef34570293291c6b91e7d",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/PathAlternation.lean": {
+      "checksum": "79cf89d5ad9a9b53486b21ca970db5b4b9b2907c553f492e691e115b86ae8550",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/PathContraction.lean": {
+      "checksum": "5b9e7d369b9920ea9b711d8e0910035fda824cc9010b3ef3dd483b0db563dda9",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/PieriRestriction.lean": {
+      "checksum": "a0e331a843fc064ec1201f44dd97fd8f94b3a9818ef7e66e1b19a45391551037",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/Polytabloid.lean": {
+      "checksum": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/PositionSplit.lean": {
+      "checksum": "10b460f2af9e6c32a23ffc4a086c2de34513f738f2f37c974833105092818b7b",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/PositionTensor.lean": {
+      "checksum": "9e2d11819f7671616f45f172c187dba59900358032b0b0c599305b4231e244b4",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/RepeatedProjection.lean": {
+      "checksum": "1e8ee7c3e7c140a41aeb547949f1a4c8fd9b282b948327df7af91735de8e460a",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/ShapeRigidity.lean": {
+      "checksum": "89e106b01db2a07caee1f9fc1649abcc2c2671dd8778e94d316775d1f1b09bad",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/SignEquivalence.lean": {
+      "checksum": "478c47dc684a8f4b8ab1e9602dba228b1a84663584d754e3c79064cc186b5210",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/SizedStrips.lean": {
+      "checksum": "944877c957e85086d46f798f12733b5003af0ef7d400bc83b1781cdda5320d7a",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/SpechtClassification.lean": {
+      "checksum": "9ad6ea97397bc3ca9128aff0dba3ddacfcb37f39f1b198b7d24afc26a4490121",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/SpechtDuality.lean": {
+      "checksum": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/SpechtSubmodule.lean": {
+      "checksum": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/StaircaseSign.lean": {
+      "checksum": "96db55d677ce22c8e43db2cdd9f668887736991a4c2d3c001c704916e1f1d43e",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/StaircaseTensor.lean": {
+      "checksum": "de67241b79875228e573e56b3b4a66271987438b3220834fe4787a2a10714bef",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/StripExtension.lean": {
+      "checksum": "944fb8aac073d8deee58c76f2b41cc6c3caa0be694d44e1dd5eb5fbbce8f08d0",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/StripReduction.lean": {
+      "checksum": "554adbebea7003af936501976ae9b66c5901369cb892045b8230818186e78cbb",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/StripSupport.lean": {
+      "checksum": "124bf126ad0edce83ee3cf28326883d78b5d3f3ba81859f23b7a3a43c01bd141",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/SupportSeparation.lean": {
+      "checksum": "20818125d48e4c96891b8e6163cf1ef5835fe05ade340db6767618353bb18eb6",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/TableauTransport.lean": {
+      "checksum": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/Saxl/YoungRule.lean": {
+      "checksum": "e90a0ac63458595a3b5719a8e9c9f7eef5e48cd9086e1fb2b7dfe435ddf1b5e9",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Contraction/GeneralDetection.lean": {
+      "checksum": "042bb354992ef3ff25372d4b32ae9b414ebe5a1d48791f80fa310109d295411e",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Contraction/PolynomialDetection.lean": {
+      "checksum": "136c0fb246df7c4e37d92a484170d38078007df1220aecebe8f5b4ee3a403756",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Contraction/SquareDetection.lean": {
+      "checksum": "5356ab5293323db9d8122eef0ffa6fac4922802f2cd1585680d33b415d36e904",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Contraction/SymmetricPairs.lean": {
+      "checksum": "31f2672aea9c6e77a018d5aa18745036129ab4cc1e3eeb55145077a95db3a889",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Semigroup/SemigroupTensor.lean": {
+      "checksum": "2d56e4a81b2d2eeef69f1a60d3d2971aebd2295c3deebbf2bcab7ba46afa3244",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Specht/ColumnReorder.lean": {
+      "checksum": "6d9c28ff7267bce4e2ac8368946f287cc447f74a1b30cd8ccd63917573a5b5b1",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Specht/FlagColumns.lean": {
+      "checksum": "dc0b49082828d62e5e07879be8e1782be545832ca0d89fe36eb020a891fc2e99",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Specht/RepeatedColumns.lean": {
+      "checksum": "a68cd04887ec998deef717e439796f35a0aeb6151ff51fe768f07d11f361a5b8",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Specht/StandardColumns.lean": {
+      "checksum": "bf0d9d442c5c09f1dd3919740f263e36efd194653c3336b35868b1a6467cd5fa",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Specht/ZeroColumns.lean": {
+      "checksum": "441e2e546b4fac82d3884bb4bcfe48254f751e8b242ca323dc6d2fb73b27ae70",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Support/CommonBasis.lean": {
+      "checksum": "64b071c1b6141ee7b6849be03d2b4bcbaa9bb93fb4111a3130d04d6ae283abcb",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Support/SingletonPairs.lean": {
+      "checksum": "8e70ec83925f6db5553ba86b1ef35d87a128ba61836925ad75f46b051bc5b25f",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Support/WordContents.lean": {
+      "checksum": "101925015e0942ecb27bc9413329953e001179d919299dcecf92c4d1eb493a90",
+      "type": "OAI"
+    },
+    "OAI/RepresentationTheory/UniversalSquare/Support/WordRelabel.lean": {
+      "checksum": "38c089981c7074dd9546564c50a83396041db78a7d3f953054c47d402a653286",
+      "type": "OAI"
+    },
+    "TauCeti/Algebra/Algebra/Pi.lean": {
+      "checksum": "19826629cbfbd14ae0196a68cb2cd6e21434d7c2e8ca03d4fa7ea8f1cc9b65f3",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/BigOperators/Finset/Range.lean": {
+      "checksum": "0251949c9399c59bf81675b35d01612c5cab4320cb2d848f08a6911a4582b041",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/BigOperators/Finset/Swap.lean": {
+      "checksum": "5b46b09474adcec8d644b6ca9e4e993de9bf1c2142455871e301e4ebb7db444d",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/BigOperators/Group/List.lean": {
+      "checksum": "60cbf36b8c25f332fd2c85d259fa37f023db886cd49bcee1afeeae012bdbb4ad",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Category/FGModuleCat/Basic.lean": {
+      "checksum": "2a78db82c7ada50196b9fa55d77a68945f257fa9fb1f8ab44a0115a7b54c6546",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Group/Conj.lean": {
+      "checksum": "9dbdde5afab0e0f8f482b9931c2758b59e7a800c214a97e88ba9cddef8c5af80",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Group/ConjFinite.lean": {
+      "checksum": "7df9b24957fc64468937b82424f7916e0af98066492519f8ecdf4b305ab0d65d",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Group/NormalizerQuotient/Basic.lean": {
+      "checksum": "bd219c8fdf0b187abc4eeecf7e8ba3d0ba8ea01279f370f4a51f2e57c8968d51",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Group/Subgroup/Finite.lean": {
+      "checksum": "1c1738dacfa6786fedfb01a89683d71083479e28b6a198aa87332f174caa396b",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Group/Subgroup/Pointwise.lean": {
+      "checksum": "d8254d40561b3b5333e3740d8432d55db377b1cefa6851331232e266f47a88d0",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/GroupAction/OrbitRelQuotient.lean": {
+      "checksum": "cab45ed6adec3f2b5336dfa23c84e405658fcbd0b22f7020461211ac24103595",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Matrix/Pi.lean": {
+      "checksum": "6d63668a7ed4e82bebbec3112dcc1334351971c7ddcb34386e9ff41e2b5922b9",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Module/Equiv/Basic.lean": {
+      "checksum": "68d9c7da276778cd7f2086186626fb7186fff1d0cf5fa0c3788a1780e8f942c3",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/Antipode.lean": {
+      "checksum": "14f59fdf2d64f9d4f45bf0bc4bd3fe66a988cf62ed4c8d01d69b358988f2c3c5",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/Basic.lean": {
+      "checksum": "d2ad3dd16d7b17a600df943fd685131e02b05fd87694470578ec95117a44767b",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/CharacterTwist.lean": {
+      "checksum": "cb9735553a1f7469b33d41b4f02f279ae42aaab877cfaa25904f21acd262553e",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/MapDomain.lean": {
+      "checksum": "f68f8cea92b2f89bdd12fe5af759458f213333aed8c21bf4ceae308b4fc2240a",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/MonoidAlgebra/SubgroupCharSum.lean": {
+      "checksum": "c31b566542c6a4055331ac31853ed2ac756892fee0a5169a3c6c5520a1a4e1bf",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/MvPolynomial/Monomial.lean": {
+      "checksum": "88114369aeaa5ef7a0f5ba1be63126dc8b234bbed4ccef3090eea47ad95245a8",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Order/BigOperators/Sum/LtSum.lean": {
+      "checksum": "7277b3750dcdd64451d5d7c8ed669efb59b29033be6a91d86aa8e709d3e7ed6c",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Polynomial/BigOperators.lean": {
+      "checksum": "a75dc173b3a7fe71b7114ce17df4fd65c96ee2d1642df23ded5b61697a3f1cd6",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Polynomial/Degree/Operations.lean": {
+      "checksum": "4a7ecee86aff58202c2c7d3c510407fb8d2f12fffb1606bdf857bb4e0b1c8557",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Polynomial/Reverse.lean": {
+      "checksum": "4985909c404bec8334a84ccc29026e6a04a2003611270a466377952938e9f3b3",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Polynomial/Taylor.lean": {
+      "checksum": "9b6def02fcf5d8112ae0b87e60ad0edd4f6e1cc0827b23f7a612cd6e74dbf076",
+      "type": "TauCeti"
+    },
+    "TauCeti/Algebra/Subalgebra/Center.lean": {
+      "checksum": "5cc52b801dfc68d52be32b4517a5b86cbe88d731fba7a1bd7a3e8f9e8645b7d9",
+      "type": "TauCeti"
+    },
+    "TauCeti/Analysis/RCLike/Sum.lean": {
+      "checksum": "d6e09e6256229582f78e2259b053a17d63502d985f3f5a95167aa03baa1cf6cd",
+      "type": "TauCeti"
+    },
+    "TauCeti/CategoryTheory/Action/Restriction.lean": {
+      "checksum": "4ba88adc78b1ac453b6c82b6742592c145233fa041b79be93e5ff25a939ec733",
+      "type": "TauCeti"
+    },
+    "TauCeti/CategoryTheory/Linear/FullyFaithful.lean": {
+      "checksum": "a9e2e840f951a10cacbf575c3f749554bd2596fd67a3055cca293fb782226d6e",
+      "type": "TauCeti"
+    },
+    "TauCeti/CategoryTheory/ObjectProperty.lean": {
+      "checksum": "5df46c37f343a8ea2ca1d3a26f6ac60993c6d39e4f4511e87474c81b1da5762a",
+      "type": "TauCeti"
+    },
+    "TauCeti/CategoryTheory/Skeletal.lean": {
+      "checksum": "e00c4b78e4ef2388b86dcd7e0e4d0f9c46c800658d6b7cc964ab6227b8edb931",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Enumerative/Partition/Basic.lean": {
+      "checksum": "5682174af161536cd16631ea367e7e3577af43a8e0146f24af51b8751707f038",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Enumerative/Partition/Conjugate.lean": {
+      "checksum": "386518c39fa46cc33006cfe852b7586cb220281542f406a45d372e80527e39a5",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Enumerative/Partition/Dominance.lean": {
+      "checksum": "d8b622d0d527ae55f22f3b45bef8b0d614b1a08ebcc76360925d388f2bc033d0",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/BenderKnuth.lean": {
+      "checksum": "5b4d13ef2d7d39097ae0c3570b7c39598f42ba0cf8aa0886e46b021925fc639d",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/BetaNumbers.lean": {
+      "checksum": "7bb0445f4b3cddd8f84b07be75acab39040df34a9147162de6db9ddeca83698c",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Corner.lean": {
+      "checksum": "a488aee5bbe9e994996b05ad57c38c8e44c2230531c84c3c347fcf67bf721bca",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Diagram.lean": {
+      "checksum": "66400cb76d2bc02d0a2ae6baac8636c4f24ff9cb10e0d41c65425f0382df4e72",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Dominance.lean": {
+      "checksum": "7f93f4a437777be9fa0712b04e55193819cb1d012fe08e93d2ca6fd53a854924",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/HookLength/Basic.lean": {
+      "checksum": "8dccc877f2c4f0efdf4052b77eb2c150723954fd7dd9c6b950821148df86c953",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/HookLength/BetaNumbers.lean": {
+      "checksum": "70375eb1bce49ad9a11e11be27b566d7768687ed25cb33866fe43901167a6d39",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/HookLength/Formula.lean": {
+      "checksum": "7e08fa9433f59d482959b732358af4772ae930e069f0ee8e0134bb78487ef98d",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Interlacing.lean": {
+      "checksum": "d7a7fd7533c537ddfe350b6dcc351d64ee2e23562141db064111cd8be30e3a7b",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Kostka.lean": {
+      "checksum": "fed5f350a8ef68ccd34af7d65c3cb2d668bc96c6457ebef09facd80ec24beecf",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/LittlewoodRichardson/Basic.lean": {
+      "checksum": "c8ded6aeccd23293be44812ffcbbf90a4754f673d9d2f8435e17fb94abd1e3fe",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/LittlewoodRichardson/Yamanouchi.lean": {
+      "checksum": "156bb55d595b1f5b53f2628d844ebdf92476793ca5d47e5acc55215938e07ccd",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/OfRowLens.lean": {
+      "checksum": "449716fab705d624f27cdb6376c094a9e3109b1b0881f436577b123a8b49a1ad",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Partitions.lean": {
+      "checksum": "141332f14bd6e94ec4b72852dff51e97e199998594d6f99a994a4cd51dbf2c32",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/RimHook.lean": {
+      "checksum": "788f2fb0738b91caea79afa82739ab86f2e1a17641e00f4752c03c7571e886a7",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/RobinsonSchensted.lean": {
+      "checksum": "590d52dc662282e408d3484ebb07d657c296f17cb027aeb8d3f1783f4d31d385",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/RowInsertion.lean": {
+      "checksum": "53a7f6950ef8bd8a2299a4d54d654695e260da7dda215e6b431857b793252444",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Schensted/Basic.lean": {
+      "checksum": "b9921259d9ad30318549dfc3907a313cc713b2f56d30c6427ba77f37c1000455",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/SemistandardTableau.lean": {
+      "checksum": "0495e9d1cf56e7da50ffcd8e738052a4a219879bb737fff9eb563c3b330e2880",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/SkewTableau.lean": {
+      "checksum": "2310f70b3dd1a88a718ed4ad4ad155ee51af4d51ce0d531be670d1add25338fe",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Basic.lean": {
+      "checksum": "94de5bdc0978a21cba6a0c0b8ad58967c4f42d741561ec6ebed1f028eccd590b",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Corner.lean": {
+      "checksum": "f93568ad4a5cb480f189918050e393030e981c01ed9b2c8ec501f5ef646a4299",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/LatticeWord.lean": {
+      "checksum": "af63fe288c038850ba8bdc1fba3732d8d474d8d65a0bea2a0deccc871029e24d",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Order.lean": {
+      "checksum": "919a07e5c3f56a457c6d9f60e18cb863d2b9d1c307ea9354a31779aabfbb05c5",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/StandardTableau/Reading.lean": {
+      "checksum": "d0452dc75de51aa8465b32fae3f081a7b1fa143250d49de33376e1340ca67877",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Tableau.lean": {
+      "checksum": "7b97462e374e24e83eee7713c3e4db0c27132b0adc9e4aa836d2a25ae94ee283",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/VerticalStrip.lean": {
+      "checksum": "111a0a1a633c22711431b7db3005dd4e114dd15ea05db8c2664031526c9cced9",
+      "type": "TauCeti"
+    },
+    "TauCeti/Combinatorics/Young/Yamanouchi.lean": {
+      "checksum": "2aa10855a426737646e777830e9f00b168a98f0252f78035738790745dea47ba",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/Fin/Basic.lean": {
+      "checksum": "eaf682ac9a3f4010b44d116d1cac537652d30e8ae70b42116dd49a7d4ebd6075",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/Fin/StrictAnti.lean": {
+      "checksum": "45e119f1aad2c8c4e51672dc3f9b5bf54d59c22a999da51c888795667083abb5",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/Finsupp/Multiset.lean": {
+      "checksum": "7d8defc292ae6f62e475b1595101259f45236ba7b3c7a417edbe162b95769af7",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/Int/Cast/Basic.lean": {
+      "checksum": "eb4c1ec6ea087b9815fc8bbf99405882b1d265d0c8bbf594ddaf5e13777adb92",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/List/GetD.lean": {
+      "checksum": "748de4fd918347084a607c7b7d1dba7cd247fc273c62043b316e85bbb47635f3",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/List/Lex.lean": {
+      "checksum": "29c3241ab71eeb900c2d4d10610a1d6a13367ff6fa05f08bfcc5980690124c9d",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/List/Range.lean": {
+      "checksum": "df8113c8e8742588885b0edbd53e9bfef2c98c852044886c92e937b503ed9ceb",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/Setoid/Basic.lean": {
+      "checksum": "5dd20d1e7edb5125a7af92363300aba11dfaf865faf2a8d4f70d05355f2e12fa",
+      "type": "TauCeti"
+    },
+    "TauCeti/Data/Sym/Basic.lean": {
+      "checksum": "52ab625aa61de197c26a817131d7ef100287a5a0acb53f41019770c9aa44b8de",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/GroupAction/Closure.lean": {
+      "checksum": "0e1b3f5ad37f14a24fbc4d57b8bcf402a87a046eff893680f8e08c2801fe6b78",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/GroupAction/Free.lean": {
+      "checksum": "bb9e0df84aa89b251a23112aeb6d8ffe769eeac5532af3384bc253066d0c8ea6",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/GroupAction/PiTransport.lean": {
+      "checksum": "5486f02a47ab439723945ba2a00553a2c741aaa901dd828e246be9f8b3ea5aad",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/Basic.lean": {
+      "checksum": "96d0f0969e610a8dc4df4ae9c093498795799d2f63e85aaa73c72b31d2418863",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/FiberSubgroup.lean": {
+      "checksum": "7399a4c6d7e5d2f884062d89343d7596e875188ce7160ffcb9b2e45f2331689f",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean": {
+      "checksum": "cd63807c0c0e51b2843de5084e0f793eb6ba822ef773fb2b3530aeaa3a7828a2",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/Partition.lean": {
+      "checksum": "ff25cb4e5b0032cae39d42d3e623efe1d6a144023b1e42fe759294643e3be915",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/SignedDomination.lean": {
+      "checksum": "6032b2437140ebd53af51dc61bea2b386a32855b0848669a06a5f31ffa776a6b",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/SumCongr.lean": {
+      "checksum": "09f0864e68f8395331e5d7b9b1b5cdbe790379645494eaa1e5388cc0797acb37",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/Perm/SwapFactors.lean": {
+      "checksum": "2157edda8d20f4e78f6bcef9f45caef1ba1bd643656f0d5368f7d88fe5382731",
+      "type": "TauCeti"
+    },
+    "TauCeti/GroupTheory/QuotientGroup/Basic.lean": {
+      "checksum": "9db6cb9c07f41766e9f1be59b0f8fe82c99a007ca355880701e16c2e4d4185f3",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/BilinearForm/Basic.lean": {
+      "checksum": "f9dc30ce55f3c9ab30336e5596c4a4986aa787b3e47594fd0d7ccdb11ac2d554",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/BilinearForm/BasisToDual.lean": {
+      "checksum": "982ab79a1b6e971d93ce93b9428b0efc0b9406bdb7b7abc2f98d64248ff2914e",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean": {
+      "checksum": "731f6992bfcfb07787073f078c01e4ed76303e6071c891d1c0badb179592212e",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Determinant/Basic.lean": {
+      "checksum": "893c64601663ce332bf587a7703a5c01dd383560efba3bb8de0878a97cdc671e",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Determinant/Prod.lean": {
+      "checksum": "7776d91cc0a79b3446d6a5916c754b8227c77ddcabdc32ceb10f17863fefcf8c",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Dual/Divisibility.lean": {
+      "checksum": "29298ce6a4901602ff0ef4d4c25e4372d6c266dd34ada4ed49d1e3ac0a7c174d",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/End/Aeval.lean": {
+      "checksum": "de84eff138a18c41c05c2190b35a8da00f5a47186a42dd4aec31b85ea91a603d",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/End/Basic.lean": {
+      "checksum": "0d9e2cfce38c937c5ee73788f77ce334b00f463ec454dfcff5099f7e7b573570",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/End/Centralizer.lean": {
+      "checksum": "e0ec3dc93896874fbd402d2799636408816892ea430ceb0375c5b1e9071fb115",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/End/FiniteOrder.lean": {
+      "checksum": "f70a8e2a3d6595711ad534ce7ff28c5f9db6c5440db72f56b0bc99df09d5daed",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/LinearMap/Comp.lean": {
+      "checksum": "ebc728b29d8d2f5b64ffd88fa79d42524597b486344461eafd93f7f00200b3bf",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Block.lean": {
+      "checksum": "186e170595d37205b71951b38607a739637292f4033e47553f124f83647d7af3",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Charpoly/Resultant.lean": {
+      "checksum": "02184bf1d1f311e1f045cbebfbc2e7631dd5cf3da064ff1308221505ea5146fa",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Charpoly/Reverse.lean": {
+      "checksum": "8d2f2665fd9d295569651b94c87a511b92e09a7003d3c39d442d5850e81a2fc7",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Charpoly/Roots.lean": {
+      "checksum": "a2ac9093a8396e86487c1a43168e31d6489f2bd59ca00fe9e1ac315ada9758ef",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Cholesky/Unitriangular.lean": {
+      "checksum": "97af8e73197fa6cff71a7b0bd38cc669446a536ba36f5eef53bfc7e042a42246",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Determinant/Basic.lean": {
+      "checksum": "0e029b0a3c0910d6eb0dfa7842f86d053463b32f8e12355ae5c3eaac8c27d74f",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Diagonal.lean": {
+      "checksum": "ead0310b8492fce08dac8ac9f627a90178a44867160ca51c6dd32ee872328b15",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Matrix/Polynomial.lean": {
+      "checksum": "93208a06100be5390657ab9ff7f81eb7ec7c96fc5c537f97491be34d662042d3",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Multilinear/Span.lean": {
+      "checksum": "87d501e28adef09c3c9ffb8a27cbf2133b26d470726c4450342cf92a4447f645",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/QuadraticForm/Basic.lean": {
+      "checksum": "0bcccfe919ed8f058e341bd9ed1eee22ec66ca48c27d9cd6e66d7ae80e7b7586",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Basic.lean": {
+      "checksum": "6feb65d948edad336833b3571134288165f3a1f61e854147fdc1e25f569601e2",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Basis.lean": {
+      "checksum": "1377bf5a167973fb3602ef3cf0c3decb949f7124d44818142b912f61ec7e7c4b",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Hom.lean": {
+      "checksum": "c727d71c6caabf1ec74b256b29fe46bcabfc42c8580ce54b835ddaddf0560389",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Quotient.lean": {
+      "checksum": "9be35988d73f7367c84a6fa1794217accc95727dab3bc839525a2d4e4afae337",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Separation.lean": {
+      "checksum": "0b1841421fabd92347938c09eecdacd2bdbb216ba88cccadb31f2e5e8f7af3fa",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Submodule.lean": {
+      "checksum": "18617758306fe4a3edeaf1cc4fa9f4fa138353e423f2a4452be58d457298fc79",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/TensorProduct/Tower.lean": {
+      "checksum": "488f39c7755bfc8b683a5a9f7d654b5c7e23efab143a01ddd1288d4f3f67be46",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Trace/Basic.lean": {
+      "checksum": "a1fc17c5f980f6000941185bbf6c679867f8c92f79e3ef2a56d4923845e6b6cd",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Trace/Pi.lean": {
+      "checksum": "28bb68d67994bf36e10189cc80bba453ffcce01e465cda890dde56726f433372",
+      "type": "TauCeti"
+    },
+    "TauCeti/LinearAlgebra/Vandermonde.lean": {
+      "checksum": "008d0fd33970f334dab204d7bbb013dc2e2568b471c73c3cacec375c0c39e81f",
+      "type": "TauCeti"
+    },
+    "TauCeti/Logic/Function/Basic.lean": {
+      "checksum": "183fe0dd451bcbf005dca18154768cf9c9e04db36197ba228a5dc4a4e78bb68e",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/AsAlgebraHom.lean": {
+      "checksum": "d63f8b2e716c12f303b862f98df196f60cf085e62d4c83602403c5ec0b590332",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/AsModule.lean": {
+      "checksum": "b2c2849c4d0ed0c07a8958d97b1dc010a27138055aa9db280f7c49ce31752b37",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/BaseChange.lean": {
+      "checksum": "32ac1502fd0555a428f44f77ac918f2ced16f5ddbd84e3c0883525c7fc4194ea",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Character/Basic.lean": {
+      "checksum": "2562bdc7bb25f8552e7710cef2d27b8cb61970cc24585b16cbd61336c08a28e0",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/BlockRepresentation.lean": {
+      "checksum": "dd65aebc59844eff702471ed8a8d6afab1b2256e56a2a2b1fa7c9024683f66db",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/CentralCharacter.lean": {
+      "checksum": "bf820371802f22964e5f94b34947aac277b3169eade198e5058cc73866f8d17a",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassFunction.lean": {
+      "checksum": "e6af03f1fedd007ef5bb5dad17efc177c8bedbf0f15d83deed2c4246f053f779",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Basic.lean": {
+      "checksum": "15a7c10cd0fdc36c11914cb15ba1e1523a574f2b332c7624ab87011c078ad317",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Basis.lean": {
+      "checksum": "2dc424ce3825c1c46f7bf9e7f2d5426e3f55fa42ccdb9398e89e506153e94a96",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Eigenrow.lean": {
+      "checksum": "c959fbd982e0b6df7cbbe0a28e4e89be414a2e3de41cca5d961bfb4e2cc791eb",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Integral.lean": {
+      "checksum": "3b4a5a771273b30d01e65ad3b159cea9f4753531c6e46dfa6a198db451d1524e",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/MultiplicationMatrix.lean": {
+      "checksum": "2218a07c6649ca3a5028d64269214e11c8cbe23aeec893133017cfa255de5f3f",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/Representation.lean": {
+      "checksum": "91f97fb2e84d361f2a67c4a2de2eee90e45bcb37c3ca6d44d2c0bad7021eba90",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/ClassSum/StructureConstants.lean": {
+      "checksum": "73646385e2633936573fda791afb379fec09bf37da1640931704dbc5a146bda6",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Completeness.lean": {
+      "checksum": "061a618e9c5166212d2dc362cc9217bb5d00b1d862374455ddda0f112dc69919",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Degree.lean": {
+      "checksum": "ef25847e1333c77920f2339d44d2b1e4c79c561e14fe0f6a6a675c5af6a1f4c9",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Eigenrow.lean": {
+      "checksum": "2a2bcc2ed689ba6b1f32f38ac9856990df7f42fb0fc30a5fb580e6c52408a44f",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Independence.lean": {
+      "checksum": "ba1ce13e9decbf3d4c2307d46889a4a746aeda79ef9ff15fb946387bcae20a29",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Pairing.lean": {
+      "checksum": "6d66f1a83ce4e3be1c7a61cffdb39a095e178722ac667bd3fd950bd077ebc719",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/SimpleModuleCount.lean": {
+      "checksum": "d80d13404d8b39c5077c4b446d30c04891a868ed6bc6a7e1eeaeaeb43c864d93",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Specification.lean": {
+      "checksum": "0fe0329c2a3da1463e0855e23876eeb9fbc874ec34936c0625deaee6dca09756",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Table.lean": {
+      "checksum": "0b4bb00e2a9e51f0590117be977737a26a3d81d99286d5cbe751d4e9f0061c60",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Values.lean": {
+      "checksum": "489cd47b38bd8f09b44a5234127e8b0fd79f0374087ba307ed7eefa4f3433889",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/CharacterTable/Wedderburn.lean": {
+      "checksum": "1405220e4f8b0f5bba44383834007c10a7c6ebb17905cc71818394d8004140ce",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Coinduced.lean": {
+      "checksum": "d0e1b01254e5d911793ef3c5ebc9da600ba7d91cb75515a6eb4808eac844b907",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/FDRep/Basic.lean": {
+      "checksum": "af4c8719d9bb1f86c5443361f13731ff7453f00ae50f63758175dbc0d5ab96ce",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/FreeOfBasis.lean": {
+      "checksum": "83a9821eb18822075ae8889d14d7347b0e3a606d17ebc4dadb646672d2910c3b",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Induction/Permutation.lean": {
+      "checksum": "b4c75c1b102a0bc6f2687a84555de2afcc96cb799ced2b15f978df204efdc4ef",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Induction/Projection.lean": {
+      "checksum": "f3eb4a245e69dfb38a6f62d8b263aefd10821395aa7cad6f214cc2418667f352",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Induction/Restriction.lean": {
+      "checksum": "38a8ff9169945a4092f55b3b54ccc93ab991accd0c156eb7e0b69fdbebac4f66",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Induction/Transitivity.lean": {
+      "checksum": "a4b76f0ce1d071e0e0165b35346e70bc381b5868c69ff057e270c8246cf2c664",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Intertwining.lean": {
+      "checksum": "df507302512029f6437768c1df900e29bb5fd0a6e880fc0a550bce29b6767728",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Invariants.lean": {
+      "checksum": "37e28ce2766b3ecf9ff3854faebb35afe9f8724b4501ef92d6205741dd0d1fe9",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Irreducible.lean": {
+      "checksum": "3c75c1b8e7ec725955525c3f274827f127533101829a2d707c485320b24136a8",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/OfModule.lean": {
+      "checksum": "af809c7517add7ff49a970a56e332c953012fc76510a46f7a0d3c64cb55e0933",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/OfMulAction.lean": {
+      "checksum": "89a03021c9d258afa4bd9e3145e1ab9d0031bdaf7bf887266701b4b5df1884fa",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/PermutationForm.lean": {
+      "checksum": "f9f8086a06c298dc010bc0dc445040236ee3a215de21791f440fb35f424a85c0",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/PermutationModule.lean": {
+      "checksum": "62807dda3d50c98292c2ec49a480559fccbd9772b6d50385016853a28eda5d52",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/QuotSMulTop.lean": {
+      "checksum": "e7135c030381d32e603904b49d73e8cd4c8e2a4b88bb424f0507daa6036a43ac",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Quotient.lean": {
+      "checksum": "8565695090054fc18e948351fd0ec235d9c19cd46d33c83460e9a3d498ef3e0a",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Rep/ChangeOfGroup.lean": {
+      "checksum": "c49a10e0710bd1966e6010ad0f9a08107f4448d51f87e3706d51b30e5d6cb8aa",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Rep/OfMulAction.lean": {
+      "checksum": "c3e47bd58722c903538614056c24a2558806b0e796a12b67fafcf7f15fe37302",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Rep/Subrepresentation.lean": {
+      "checksum": "8b05e9e601ecae68272336d596118ea0dd4ad70fd7eae4703ea5b7a02787e4f5",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/RestrictScalars.lean": {
+      "checksum": "b63523ef279606ad35057ca84b13095cf28b1fcf5f6b2e9d7f8aca1b05f24f70",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Simple/Basic.lean": {
+      "checksum": "9937d221a1f4713222a2757ef1a4ee7b204c6db37461e22167bfa9be899d36de",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Simple/FDRepClasses.lean": {
+      "checksum": "1b5e3d656b83a4b4a996803dd02e12b084ef98a70e047669628babb339abb5b0",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/SubgroupCharSum.lean": {
+      "checksum": "65b69b7f239eb22f2ddf6857f12b6897f4e0039903737aefab2c75949ccee8ca",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Subrepresentation.lean": {
+      "checksum": "49b39488f4520bc506e8f8c234ba13e801d89af0b84f4c1ef3450cb5b5398fe6",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/ClassSize.lean": {
+      "checksum": "22c05486f2e2b959f5b24b21d89772f312bd75ac2fc89b4867a6aa5b8f8c2f92",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Dominance.lean": {
+      "checksum": "735b92ee237cdbbaac969e39e7abc900940c44d9136773dcb19a6c92e365158e",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Factorization.lean": {
+      "checksum": "7aa65535cf91098ef68f87712b173cf7acb69895371939218c457a38102ad648",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/FrobeniusCharacteristic.lean": {
+      "checksum": "c3b19435f32941ac5b39dfae305cae23485c666358e1600fbfeacc0a35ec7a10",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Partitions.lean": {
+      "checksum": "0b1436e13622bdea17148109f56d13192ab205408a3c3fed94d3329b97065dae",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/Basic.lean": {
+      "checksum": "5da9ca80c2d1c3b15439e22082df32bfb71359e9dcb386f1e13d90694e3428f0",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/Form.lean": {
+      "checksum": "daa040a690172942d4af1dbc2025b833f3621585831a0ea2fcd91f8c3c2d0e24",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/Multiplicity.lean": {
+      "checksum": "cafdb48a5a1197549cc6282db4aaef5c33c5a61d8b6eed7419f00da9d1ae36b8",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/PowerSum.lean": {
+      "checksum": "fa33845944b8ef14acd59ea081259ce53d2dc9ea40e5c0824217ac53d7ce19ef",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/PermutationModule/YoungRule.lean": {
+      "checksum": "f6b546d2677e071bab463dcf7c5683705f59e0d275321b59d20fe83e69ef915e",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Relabel.lean": {
+      "checksum": "1ff5098e77273623745a874c65becbf01c340f4c5e920bf9dd528dc3eafb3a56",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/RowColumnSubgroup.lean": {
+      "checksum": "bbc1101298b00b09a7d69253f9714ade9363079f9f95431915a0f2332cf41722",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/SignCharacter.lean": {
+      "checksum": "7dd59254970eaaa4ca7c8f77b9ed6203cd5d8fa02f5224bfde835656d0885385",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/AbsoluteIrreducibility.lean": {
+      "checksum": "dc3a01a0aba70068d95063854b54ea08f5afafb04d858e204c53eb0cae6bd958",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Basis.lean": {
+      "checksum": "10757ca3504cd3104ce526477df61f8d9f340b203bae9d108ce1e4a34c022e14",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean": {
+      "checksum": "d0918c0d9338768be60ad14ceaea4a5a35aedc69899873dff26c8c69c6f87198",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Completeness.lean": {
+      "checksum": "343e63eccb48553e063d57e496fab1a58ee60e43227daa200c5b7ec387032ff8",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean": {
+      "checksum": "bcab5ff53fb630df46da3565c3a78991be0fe30d2f97bb7c48a5141750a2e9bf",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Distinctness.lean": {
+      "checksum": "ac59091f7599defb0086cb4b2266133110e79a4b0073f7dbf084b115459d964c",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Dominance.lean": {
+      "checksum": "4ceb2c152319c5eab4a398f36af34a191e6b7e6b3bad49f601859f2ec73fe7e2",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Garnir.lean": {
+      "checksum": "f588210092e8c0156a3fa60c879bcc47c7c2b9935eefe586a2ec4d0b3f7c778c",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/HookLength.lean": {
+      "checksum": "6c91c24b4203e45cd1339c58d4eaf149dfe60152c5a56c9bd91268b8a619d1dd",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Ideal/Basic.lean": {
+      "checksum": "fdbc80e809c18c59bb156a9cb9f3b6692d530d40a26be7ae1c1243d80ef9f276",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Module.lean": {
+      "checksum": "1168fc3c235a685f91d7e2c2ad02ecf51a5bdd052e182b54bb615cb066b314fe",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/MurnaghanNakayama.lean": {
+      "checksum": "62e39c1898acbf3484ebc439fdd6b999c2633ef9111c9081d55005c8534b16ad",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Orthogonality.lean": {
+      "checksum": "23032cc61ab72a6def4a996bca77d4e1bc0e3c6f4d05641c711ac7edf4ae0657",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/StandardBasis.lean": {
+      "checksum": "8d5067de2d7f9751313adee7c8a308d8383358734e734ddfd8bf5cbd525194bb",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/Straightening.lean": {
+      "checksum": "ae260b0b9802988ba936c3399be040e8bf659a977663b5bd13ee5cdf94dc78fb",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Specht/SubmoduleTheorem.lean": {
+      "checksum": "930feb123edb29d17f3b465102668efb4413c3b22ff46260b8a2a9141948f802",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Symmetrizer.lean": {
+      "checksum": "129be9ee364702be1bd544e2647cd7af72557c7db166317cbbc4ace81ef94b65",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/TableauSubgroupConjugacy.lean": {
+      "checksum": "bcaa561b345d1bc9afd1d034a6cfba5a3d9dc90d538d97ed8fcfcb0cd246a0f2",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/Vanishing.lean": {
+      "checksum": "ac711dff6265c7e93dbafe4e9eee4b3ce84049e5e500a9353f4fc9e46aea47b6",
+      "type": "TauCeti"
+    },
+    "TauCeti/RepresentationTheory/Symmetric/YoungSubgroup.lean": {
+      "checksum": "4bb383c9b0b64323cdf69fbf6fe1b2703ddf134a75dbd1d751df3667b7cdcf4f",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/IntegralClosure/Rat.lean": {
+      "checksum": "d7a28e65f84d5dba365748955f39c92a0d4b0ebf91219850e10a1ddec63ab94d",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/KrullSchmidt/Indecomposable.lean": {
+      "checksum": "7d131e7daf1b8d6ad33d0d54720a303fd64e0e70b4108586a03adee9278e3024",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/LocalRing/Basic.lean": {
+      "checksum": "f435dc44d1b34e4c38a36590ecae616dd8864fb56f31cbcdc67a91a7275729c7",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Homogeneous.lean": {
+      "checksum": "203c3e628f1144c2469e32da2843fd256acf05b74a85c67485411337601b7f4d",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Initial/Weight.lean": {
+      "checksum": "ac9d3d196422c72fc1bc4cc5d6985f6732b3caab78602991865c559c17d53743",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Rescale.lean": {
+      "checksum": "85bea9b2f4f6e4c757d1c45ea7dcf08aaca912bdcf05dd70854d1669672cf420",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean": {
+      "checksum": "f6c86f429f751bdd1cb51c61d9025972db30f67690c5ca66a6b04b9958249885",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Complete/Basic.lean": {
+      "checksum": "dcaddad40c187ec2e3f1b66a0c4b27aa65fa2e679b41f57a416db3d467f25edd",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Homogeneous.lean": {
+      "checksum": "4e704faf495cc28fba49e670dae46848494cf7b49cee3f612d5f97645b14bbd2",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/PowerSum/Basic.lean": {
+      "checksum": "6107ec61006a2e1b6f9902539e776d62df6bb5dec27dd81fc8d6560b4ed3b027",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basic.lean": {
+      "checksum": "9380a4b4fe9958a8640f89a642234dd1293965519bff697bcdd326fc67dbbbdd",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basis.lean": {
+      "checksum": "28a86f361a6913a4988e1210f3adc073b667794b40f9734987646b1f9c484814",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean": {
+      "checksum": "c3f67047f1a0ba4154db1ea8fc59662da85900d5f685d41bc4d9cd02c57bdcd5",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Branching.lean": {
+      "checksum": "9278467f3e5b2ebfa51a817f301b9c7f4305b9174f64b0da8bb52414656d5a25",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/HallInner.lean": {
+      "checksum": "0624b523368ac37484558d9d558c1be84c206bfd90ac2036c0799159e42f33aa",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/HsymmPart.lean": {
+      "checksum": "e87c506f6f61124c230d35807c4ecece1c85fc3475034545fd52469b746ac866",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/LittlewoodRichardson.lean": {
+      "checksum": "f876fe7e04fb5d1cb027db8b0942581b4a593e1067281e780dc4c544872450d3",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Monomial.lean": {
+      "checksum": "e46908fb83e5554a653fb21b1de338226364e3e19ef74a91a7c8e1b60a0717c2",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/MurnaghanNakayama.lean": {
+      "checksum": "d0a00df9eb10ddbb1c3b6bf7ff013d3766175a67e86c702651e49eb647d395a7",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Pieri.lean": {
+      "checksum": "768b4803bde8db5fe7a376a91f893dc6d0ab1347370200aa91c17217d0adb802",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Skew.lean": {
+      "checksum": "8bd4f76afa0d10ec6e1ae902caf43813cbbf031bc1d12e408b4b668c0df8651c",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Symmetric.lean": {
+      "checksum": "f9844ee881f889469652312e352a695fb307287aac9faaf7bdb993795b99dd23",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/MvPolynomial/WeightedHomogeneous.lean": {
+      "checksum": "d1a11de99c6bedb7a7a6a76b70676ba4c4daf1d7a74f0da091126fd96b977f16",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Polynomial/Pochhammer.lean": {
+      "checksum": "7d5046560becd7937b700978b6e3898df28126461443464f3313556a75e20e6b",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Polynomial/Resultant/Basic.lean": {
+      "checksum": "6bf423181dd430e38b7845ee9139b85076dabadb3fc34785d98ac31ba56ac3da",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/PowerBasis.lean": {
+      "checksum": "20ee972e4fa3c400cab14807aa953682fbf41af4626151dec332f01fa150acef",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/RootsOfUnity/Adjoin.lean": {
+      "checksum": "8469da0c105dbafe4c986298d858f11df92b16761ae03e2ca1e5adbcdeb407f6",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/RootsOfUnity/Basic.lean": {
+      "checksum": "4bdadcd74a827b0f38bd0b5c05a18703f67e0b6adc6de9733e2b28d52833be64",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Semisimple/CenterDimension.lean": {
+      "checksum": "a2dc5ac8f907ba544baca98522371f52844bceff95af6e751bbc2f6fdb23b390",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Semisimple/CentralCharacter.lean": {
+      "checksum": "290fb1c30a9be75343027e359f188a6c70cdd1512378200b11eab31487b42983",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Semisimple/DoubleCentralizer.lean": {
+      "checksum": "0fd4ba1ede4917d2c2795ebd3bbbce6aeadd201e9997deec78cd0aba3006beec",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Semisimple/RegularIsotypicComponent.lean": {
+      "checksum": "daac95473e81831b296ab3c119e9d2bdff9021632d74932e61bfc5cd5d343f52",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/Semisimple/Schur.lean": {
+      "checksum": "d950e23a7ce0ce3db3f04ae48d2605055f8aeeb601d9d105a620dd55017d5845",
+      "type": "TauCeti"
+    },
+    "TauCeti/RingTheory/SimpleModule/Basic.lean": {
+      "checksum": "2b3c329bdca5df9eafd2ba342262533213b11700299cb59dfbcea9e959705283",
+      "type": "TauCeti"
+    },
+    "TauCeti/SetTheory/Cardinal/Finite.lean": {
+      "checksum": "084bb974c7be97eb837c19ab9b3353d779d1f89a8a404a5f31f27518fb44480f",
+      "type": "TauCeti"
+    }
+  },
+  "format": 1
+}
