@@ -1,0 +1,24 @@
+{
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "direct_dependency_git_blob": "d57087fab712823168bd03f253d6fa28e6ce38fc",
+  "full_degree_26": false,
+  "git_parent": "bc0dd82b501a5fd24ed684a9226547066be7c2fa",
+  "lean": "4.35.0",
+  "native_olean_sha256": "d9ea5cdfcb31bf504784d79ac7c039609a7dbdc8f844c6806146b2a30906295a",
+  "scope": "An arbitrary previously authenticated cache together with exact local Murnaghan\u2013Nakayama steps on extra entries computes all shape/cycle-list values, querying caches at each recursive state. No fixed degree or symmetric-group multiplicity is asserted by this module alone.",
+  "source_and_direct_imports": {
+    "imports": {
+      "KiwiLean.S0047.FiniteOracle26NativeChars": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe"
+    },
+    "source": "50162ad83421ce6cc9b79a2ec882b0ef07901501194e1289a2ceea8901b5c8f2"
+  },
+  "strict_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "theorem": "KiwiLean.S0047.FiniteAtlas26.NativeChars.RecursiveMemo.correct"
+}
