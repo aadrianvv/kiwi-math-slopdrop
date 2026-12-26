@@ -1,0 +1,32 @@
+{
+  "scope": "Prove original spherical iterates map full neighborhood filters to full neighborhoods, and transport genuine covering charts through a prescribed uniformization",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "OriginalRationalNeighborhoods": {
+      "source": "c84e4ae50b77ece679b8268067d067f3d4ec0c2b30a70ada5ce5063efdbed179",
+      "olean": "c60a7cb2138eaf5379c7905b37aa8e0414eb9d012ba654701d7d711f2e15ae5c",
+      "imports": {
+        "KiwiLean.R405.RationalSphereCharts": "overlay:3ab3b04b50742cfcf518c974befda4059bd7fe028ccc5adfbc9302a5dea0f25d",
+        "Mathlib.Analysis.Complex.OpenMapping": "external",
+        "Mathlib.Analysis.Normed.Field.Lemmas": "external",
+        "Mathlib.Topology.Algebra.Group.Neighborhood": "external"
+      }
+    },
+    "ProjectionModelTransport": {
+      "source": "106444381285e11a86423e5bcc9d997921f6b63053e245803167e8eec53500cf",
+      "olean": "4738383f6dbf6fd9db91fdfec18de3986e6020aa2438043218155f1294701e38",
+      "imports": {
+        "KiwiLean.R405.PrescribedCoverBiholomorph": "overlay:5da6010797d01138c7e23dde3543dba9c48f27172e95227ab531d640772384d6"
+      }
+    }
+  }
+}

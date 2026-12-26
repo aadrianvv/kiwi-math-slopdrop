@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-26",
+  "base": "7086b0ffd3579bd90345257abf9945b6107fccdd",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Compact-support weak maximum and comparison for actual C¹ coordinate solutions and continuous coercive flux; uniform regularized source defect for the moving chart Jacobian; genuine smooth physical Dirichlet-energy epigraph contained in the original L² space; smooth unit direction away from the pole. These do not assert regularity of all weak solutions, killed Brownian identification or the final cover-time law.",
+  "terminal_observations": {
+    "PhysicalWeakComparison": 3.4,
+    "GramMollifierDefect": 4.22,
+    "SmoothCoreMajorant": 5.84,
+    "StarDirectionCore": 3.52
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "PhysicalWeakComparison": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.Deriv.Slope": "external",
+        "Mathlib.Analysis.Calculus.MeanValue": "external",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition": "external",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.MeasureTheory.Measure.OpenPos": "external"
+      },
+      "source": "8643b9a44b9b756ed9182c7b38f3842d6dab2fcb31db9b9da489eaa636dc3fbe",
+      "git_blob": "19cbaaf596c19c9a93cbcbdf81a9b8e6cd9ffb35",
+      "object_sha256": "3ba4179743c5a3fd6961a54a5ea979f806302137eefdc3c0d7dbacfb40eb3bf7",
+      "audited": [
+        "physical_weak_comparison",
+        "physical_weak_maximum"
+      ]
+    },
+    "GramMollifierDefect": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "479805af880eff4dcb1640211bc9a015578b97c5d78533746b5049216ac03ad9",
+      "git_blob": "aaa0a3aebbedef913cb0b9972d1df60b9da477e8",
+      "object_sha256": "2db444cab1682882a9a9b790a53707741d39e25aacaa45b5c36dc7a27c16baaf",
+      "audited": [
+        "gram_ratio_error",
+        "true_source_metric_defect"
+      ]
+    },
+    "SmoothCoreMajorant": {
+      "imports": {
+        "KiwiLean.S0003.SobolevCoreClosure": "overlay:2a6096f290fbbb32501b76ed19c5d5aa7a864c2b0615072cf93e858bb11cc545",
+        "Mathlib.Geometry.Manifold.Algebra.LieGroup": "external",
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external",
+        "Mathlib.MeasureTheory.Function.L2Space": "external"
+      },
+      "source": "100583fa739197d0cd57e824f799fb76a66033179c91009682d47613e81e79f7",
+      "git_blob": "31b8bd4af3cb73705a2eddedaf77128cc454a653",
+      "object_sha256": "52c1fce7e2cdf7e7ca5aec69ac8f796c86f0e465556f54601ea28c95d1e90725",
+      "audited": [
+        "true_majorant_core"
+      ]
+    },
+    "StarDirectionCore": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.ContDiff.Operations": "external",
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "external"
+      },
+      "source": "b84c961a8213636bf964d0126856b2e991c0e6bc5026f6b7bdfb1913a2b2c8ba",
+      "git_blob": "c0c9722fca9735e52615ab2d684076b7d92797a9",
+      "object_sha256": "ed43d3afa5b260362ad30e40e08e493a2617ce05e75849eab60d9981ab9f08d7",
+      "audited": [
+        "star_direction_contDiffAt",
+        "star_direction_norm"
+      ]
+    }
+  }
+}
