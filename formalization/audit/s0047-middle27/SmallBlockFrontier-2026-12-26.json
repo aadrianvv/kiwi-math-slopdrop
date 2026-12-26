@@ -1,0 +1,174 @@
+{
+  "local_receipts": {
+    "failed": {},
+    "local_modules": 13,
+    "modules": {
+      "KiwiLean.S0047.FiniteBlockSkewLayers": {
+        "dependency_key": "canonical:5cefcad0f873cdc05ba2493c199f84af27e3fe3b10db7abf66ae158dd004eaca",
+        "imports": [
+          "KiwiLean.S0047.SparseMN"
+        ],
+        "object_sha256": "6906f66707a542fa6f809f4a8168f792768a0d02ea6305aa2501be1bf1651905",
+        "readback": "current",
+        "source_sha256": "5e16d49508acf0926259617e0466bf36785aaddf0ca31eb0c05e396da2dc95ef"
+      },
+      "KiwiLean.S0047.FiniteBlockSkewSupport": {
+        "dependency_key": "canonical:9fbdc289f7d3b9ff1defea7932f1157420885542b6ac786253a2d338f25a3239",
+        "imports": [
+          "KiwiLean.S0047.FiniteBlockSkewLayers"
+        ],
+        "object_sha256": "42b84b2379f180aff66dc3c6b7cc6336391a368f3f8f1bd44201f4499bb97e5b",
+        "readback": "current",
+        "source_sha256": "7ff6bc70eeaae17f7a44563dba5e4b3a12c3482705924f39ea058c885bd52312"
+      },
+      "KiwiLean.S0047.PartitionCodes": {
+        "dependency_key": "canonical:7bc0101a958a00a8f0da3ecb3cc61bca8f35023eec88733f47dbf0429b567045",
+        "imports": [
+          "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+          "Mathlib.Combinatorics.Young.YoungDiagram",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "62a185c3355d58ec5c531e27715ffbeab3269bc6c06704c4f52c3946b48101e0",
+        "readback": "current",
+        "source_sha256": "2ff9ca0d20c6a72f7fe19e2009c71779a8dcfa3c024dcfea39e4b079cd35595b"
+      },
+      "KiwiLean.S0047.RimGeometry": {
+        "dependency_key": "canonical:16bf145849cadc7e4e029d4b423a512b03326bf2e67a7df93cf107651bf1dcd6",
+        "imports": [
+          "KiwiLean.S0047.RimRows",
+          "TauCeti.Combinatorics.Young.RimHook"
+        ],
+        "object_sha256": "5284d4c7b317701f2868ee2aee9a862d644dfc79fc2e89ab323b0a5e501f57e2",
+        "readback": "current",
+        "source_sha256": "f91b9a1bcaa2e9aaca2de219be570dd2bdd63c55ac1d7e15ba14d09c29e97414"
+      },
+      "KiwiLean.S0047.RimRows": {
+        "dependency_key": "canonical:f935c5e62e71c9a022c8ad1a35572ac56ab07c705e47f8777a3bc4517e75c7b1",
+        "imports": [
+          "KiwiLean.S0047.PartitionCodes",
+          "Mathlib.Order.Interval.Finset.Nat"
+        ],
+        "object_sha256": "699feceb089a406e10ca8807fe2664555668fdd159810724a60abf03ffc06638",
+        "readback": "current",
+        "source_sha256": "2a8226a37626e213e103a3e852de7ba6c56efc773e17dce94e8fbd62376b8890"
+      },
+      "KiwiLean.S0047.SparseMN": {
+        "dependency_key": "canonical:85cab168dd466064a4987a6b53fa3196025e3945f9297eba11cf1bccdfa5f04d",
+        "imports": [
+          "KiwiLean.S0047.SparseRims"
+        ],
+        "object_sha256": "eb8650bf2a3f58cd6b2eb2d8da346484f6d7e329a6ddbe0b4be4fe592d5b3404",
+        "readback": "current",
+        "source_sha256": "de2df083bbaf63d64e71f6520acdcf776feac4b77a6792580eb692ca8a3fff64"
+      },
+      "KiwiLean.S0047.SparseRims": {
+        "dependency_key": "canonical:28222388cb8a9d7f33fd1bb49b8c67ab1bb3a95f37fa5344b90df8dbac2f3297",
+        "imports": [
+          "KiwiLean.S0047.RimGeometry"
+        ],
+        "object_sha256": "eaedea5ea8d58f19109f472f42d60ff8a920b7b6d7088f04773c1e0e38ce458c",
+        "readback": "current",
+        "source_sha256": "391a48f434f4990c954e5071aa8d015d04e9b21a046c815c94f2acb0bc6676a3"
+      },
+      "TauCeti.Combinatorics.Young.BetaNumbers": {
+        "dependency_key": "canonical:32c49776eb2c5f179c27c9f4894867877d6be05ad0e9a9cd620c7afd03067f27",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Intervals",
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Combinatorics.Young.YoungDiagram",
+          "TauCeti.Combinatorics.Young.Diagram",
+          "TauCeti.Combinatorics.Young.OfRowLens",
+          "TauCeti.Data.Fin.StrictAnti"
+        ],
+        "object_sha256": "7afb7b25c3cf5bb8c5e78538811779be7d2ef61628681d5526e631e994de9077",
+        "readback": "current",
+        "source_sha256": "7bb0445f4b3cddd8f84b07be75acab39040df34a9147162de6db9ddeca83698c"
+      },
+      "TauCeti.Combinatorics.Young.Corner": {
+        "dependency_key": "canonical:ecb67954664edbeafb45d8ecfbd83a9665035db7d10355e4751dc5a63c58a663",
+        "imports": [
+          "Mathlib.Data.Finset.Max",
+          "TauCeti.Combinatorics.Young.Diagram"
+        ],
+        "object_sha256": "9528eaa683f1f796713879364c5b03d1188011b29920d9a85756829ad3131b2d",
+        "readback": "current",
+        "source_sha256": "a488aee5bbe9e994996b05ad57c38c8e44c2230531c84c3c347fcf67bf721bca"
+      },
+      "TauCeti.Combinatorics.Young.Diagram": {
+        "dependency_key": "canonical:11aec6525d8df1a03f0afd78312a52f11eb2b4e2b8483bb73bcfe8c96f7b953b",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Combinatorics.Young.YoungDiagram",
+          "Mathlib.Data.Finset.Powerset",
+          "Mathlib.Data.List.GetD",
+          "Mathlib.Data.Multiset.Sort"
+        ],
+        "object_sha256": "27687ef5f38ed1bbd3848d75500eb66328f065851f39bcd255de0c7bfa44cfe7",
+        "readback": "current",
+        "source_sha256": "66400cb76d2bc02d0a2ae6baac8636c4f24ff9cb10e0d41c65425f0382df4e72"
+      },
+      "TauCeti.Combinatorics.Young.OfRowLens": {
+        "dependency_key": "canonical:df71f69db07633c8aa87c10d480cb6bf8bc8f76978887e29a1a3d32e9c57fd7b",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Fin",
+          "Mathlib.Data.List.OfFn",
+          "Mathlib.Data.List.Sort",
+          "TauCeti.Combinatorics.Young.Diagram"
+        ],
+        "object_sha256": "e4ba1074615f9e44560a76cf8e1bd1ff204fbb860d13cf44f67095393fa2758f",
+        "readback": "current",
+        "source_sha256": "449716fab705d624f27cdb6376c094a9e3109b1b0881f436577b123a8b49a1ad"
+      },
+      "TauCeti.Combinatorics.Young.RimHook": {
+        "dependency_key": "canonical:0f239bd2cc626cf202e92ac4871732baeb1d168112c97c54f6390d3fd6f6cdfc",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Intervals",
+          "Mathlib.GroupTheory.Perm.Fin",
+          "Mathlib.Order.Interval.Finset.Nat",
+          "TauCeti.Combinatorics.Young.BetaNumbers",
+          "TauCeti.Combinatorics.Young.Corner",
+          "TauCeti.Combinatorics.Young.OfRowLens"
+        ],
+        "object_sha256": "99db6ed8e199fdaafba24ea9e6c3249ac5334b92d8692fd02a3b8470ac5acb05",
+        "readback": "current",
+        "source_sha256": "788f2fb0738b91caea79afa82739ab86f2e1a17641e00f4752c03c7571e886a7"
+      },
+      "TauCeti.Data.Fin.StrictAnti": {
+        "dependency_key": "canonical:eea058460aedd04cfc885d3c7e9ff92d6ed14be88b2c407d1864841cc131bdda",
+        "imports": [
+          "Mathlib.Data.Fin.Tuple.Sort"
+        ],
+        "object_sha256": "04099bc18c55c0db7ab9e23043b81dfaaa6c11f47342953d3ebee79e5ca0d3b7",
+        "readback": "current",
+        "source_sha256": "45e119f1aad2c8c4e51672dc3f9b5bf54d59c22a999da51c888795667083abb5"
+      }
+    },
+    "targets": [
+      "KiwiLean.S0047.FiniteBlockSkewLayers",
+      "KiwiLean.S0047.FiniteBlockSkewSupport"
+    ]
+  },
+  "native": {
+    "KiwiLean.S0047.BlockSkew.mn_append": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "seconds": 3.6
+    },
+    "KiwiLean.S0047.BlockSkew.mn_append_frontier": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "seconds": 4.11
+    }
+  },
+  "scope": "Small-first exact Murnaghan\u2013Nakayama expansion on valid integer partition rows, including the reachable sparse frontier, for arbitrary small and large block degree. Not an ordinary physical representation nor the full associator proof; these native statements underlie both separate routes.",
+  "strict_flags": "-DwarningAsError=true --error=hasSorry",
+  "toolchain": "Lean 4.35.0"
+}
