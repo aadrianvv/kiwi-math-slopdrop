@@ -926,3 +926,7 @@ The [nineteen-module R229 development](R229-SCOPE.md) proves the complete ranked
 ## Wave 56.7: real-rooted `(n−4)`-stack-sortable descents (✅ full ranked closure)
 
 [`west_diagonal_verified`](WAVE56-7-SCOPE.md) proves `W_{4,0}=1` and, for every `n≥5`, that the actual West stack-sorting descent polynomial `W_{n,n−4}` is nonzero of degree `n−1` with exactly `n−1` distinct strictly negative real roots. The development derives the formerly external Zhang–Kitaev coefficient identity from the recursive sorting map by exact profile tallies and generating-function extraction, then combines finite root certificates with analytic interlacing. Run `./replays/check-wave56-7-cold.sh` for the strict 177-module cold replay and 175 allowed-axiom reports.
+
+## P2b: Speyer’s nominal penultimate coefficient (✅ full ranked closure)
+
+[`speyer_penultimate_nonnegative`](P2B-SCOPE.md) proves that every finite matroid with `nominalDegree M ≥ 2` has nonnegative actual `actualG` coefficient at `nominalDegree M−1`, where the nominal degree is `min(rank, corank)`. The top-coefficient input is proved locally from the actual exterior chart sign, and the no-packing, component/dual, signed sender/receiver, and Boolean cancellation arguments leave no external structural premise. Run `./replays/check-speyer-p2b-cold.sh` for the strict 565-module cold replay and 826 allowed-axiom reports.

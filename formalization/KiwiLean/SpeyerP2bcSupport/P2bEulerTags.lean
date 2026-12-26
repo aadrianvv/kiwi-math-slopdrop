@@ -26,7 +26,7 @@ theorem sum_powerset_subset_sign {U : Type*} (A B : Finset U) :
       = if Disjoint A B then 1 else 0 := by
   have K : (A.powerset.filter (fun S=>S⊆B))=(A∩B).powerset := by
     ext S
-    simp
+    simp [Finset.subset_inter_iff]
   have E : (∑ S∈A.powerset,(if S⊆B then (1:ℚ) else 0)*(-1:ℚ)^S.card) = ∑ S ∈ A.powerset.filter (fun S=>S⊆B),(-1:ℚ)^S.card := by
     rw [Finset.sum_filter]
     apply Finset.sum_congr rfl

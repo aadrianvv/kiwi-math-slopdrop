@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Combinatorics.Matroid.Minor.Delete
+public import Mathlib.Combinatorics.Matroid.Minor.Contract
 public import KiwiLean.SpeyerP2bcSupport.P2bFiniteSignSplitAssemble
 public import KiwiLean.SpeyerP2bcSupport.P2bFiniteSignColoop
 

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import Mathlib.Tactic
 
 @[expose] public section
 namespace KiwiLean.Speyer.Structure.Cells

@@ -1,6 +1,8 @@
 module
 
-public import Mathlib
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Banach
 
 @[expose] public section
 namespace KiwiLean.Speyer.Structure.Cells
