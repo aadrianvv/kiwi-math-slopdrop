@@ -385,6 +385,16 @@ and variance tending to π²/6 under the stated mesh tests and tail estimates.
 mean cell count by the determinant density term and lower powers. The
 geometric and Brownian estimates needed to finish the result remain open.
 
+## S0003 · Mesh tails and the density of representatives
+
+[WindowLeft](../../KiwiLean/S0003/WindowLeft.lean) transfers local pair
+budgets and far decorrelation to the lower tail. [WindowRight](../../KiwiLean/S0003/WindowRight.lean)
+uses a covering net and the singleton estimate for the upper tail.
+[LexIntensity](../../KiwiLean/S0003/LexIntensity.lean) identifies the limiting
+density of lexicographic representatives in a Poisson hyperplane model.
+[JointError](../../KiwiLean/S0003/JointError.lean) controls both truncation
+errors for separated tuples. The manifold estimates are still outstanding.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
