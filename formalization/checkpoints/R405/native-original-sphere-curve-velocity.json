@@ -1,0 +1,23 @@
+{
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/R405/ActualFlatRadialVelocity.lean",
+      "imports": {
+        "KiwiLean.R405.ActualChordalCoordinates": "overlay:f1663bd5e0ef38193a7103550de45960dccc8c1486f316fbe408706d8bb37ef5",
+        "KiwiLean.R405.ActualFlatOrbitAgreement": "overlay:e4f823f4e27fd0baf75242e2e78dac10cf4a927b070cbd3f83cd725a22f73b9f",
+        "KiwiLean.R405.FiniteOrbitExclusions": "overlay:341e45850f145b19b1fccbe98e613566add2b3ce69c5aa53ea20dbaecddbf3a6",
+        "KiwiLean.R405.FlatAffineRegularIterateSpeed": "overlay:60df14c6f959d9ca3c44584c2fa6dcd89e3bc7dd2d800005a031281d292a88e4",
+        "KiwiLean.R405.FlatLengthMultiplier": "overlay:c1f29f55257d5be42694e84d17ad68f1271a54ba814495fb463b45bcecdb645a",
+        "KiwiLean.R405.OriginalRationalNeighborhoods": "overlay:62e9f9b3e92a3788c0431936aecac27b6c88523f5920dadcfaf1f553840b0fef",
+        "Mathlib.Analysis.Calculus.Deriv.Inv": "external"
+      },
+      "source": "8344346b1a3db1da5bab385c4b8d020d4befc8bdee2cf307438823b420d3f55d"
+    }
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "strict native replay"
+}
