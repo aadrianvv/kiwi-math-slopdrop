@@ -254,6 +254,20 @@ spent in a time window. DriveDomain specializes the estimates to physical domain
 The Gaussian completion fills unused clock and is not a statement of convergence
 for the physical curve. The crossing identification remains open.
 
+## R406 scaling limits, Schottky estimates and R404 clock control
+
+For R406, ScalingTheorem derives the real and complex indicators used in
+FactorAlternatives from the folded factorization. SchottkySharp proves a disk
+estimate for a holomorphic map omitting zero and one. SchottkyCentral uses its
+sharp multiplicative factor to bound the logarithmic modulus on the negative
+axis at every exponent above the sector order. Global order and the full
+angle classification are separate steps.
+
+For R404, the next driver modules include joint finite-dimensional estimates,
+maximal bounds, a modulus in probability on compact clock intervals, and
+removal of auxiliary clock padding. These estimates concern the driver.
+Identifying the corresponding curve and joint crossings remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
