@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-26",
+  "base": "7fe9350d4b8607ff78be4ef13c8e720a7f4be100",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "True smooth test energy against the actual Riemannian volume on physical clusters, one genuine separated inner collar per cluster and explicit finite outer overlap charge. Also original offset-union test points in every direction, orthogonal radial-angular gradient bound without a false first-order loss, and true geodesic ball containment for upper trials. Not a complete finite-obstacle upper, killed semigroup, or Brownian endpoint.",
+  "terminal_observations": {
+    "GenuineManifoldClusterFloor": 4.63,
+    "FiniteOffsetUnitWitness": 5.2,
+    "StarTangent": 2.78,
+    "SharpStarGradient": 3.82,
+    "FiniteGeodesicObstacleRead": 3.88
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineManifoldClusterFloor": {
+      "imports": {
+        "KiwiLean.S0003.BallGeodesicChart": "overlay:a9ae277ea55d6855344f3019508bdea76aad185d1512380c95b7b7ea0aedfa77",
+        "KiwiLean.S0003.GenuinePhysicalChartRead": "overlay:8f5e4ca42303a9a088947a448b2b1b61af1d6cbc746fda840f177a603480832b",
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899"
+      },
+      "source": "5a176bab14b26eee67e153ba0bb78062b06f5fe8ad1ed7791e204781719b02bf",
+      "git_blob": "3a7deea4d9691681f0ff5428a0d7f8a1713480a0",
+      "object_sha256": "109e8ace5fa6437e0922934217967da275b0f294dbe1a16c38619a49653ead83",
+      "audited": [
+        "physical_cluster_chart_floor"
+      ]
+    },
+    "FiniteOffsetUnitWitness": {
+      "imports": {
+        "KiwiLean.S0003.BallFiniteOffsetFloor": "overlay:17b36119d77f2def7d62fb1303bccce5a8e45e0ee17f3ec561f290c9bbe58a63"
+      },
+      "source": "e2af7f467761fb72a5fa9421b70c0436258bd4933dfc09b29a176820e523e7c7",
+      "git_blob": "8e3b482da35239a83f6217eac04e7f1f195cbdd3",
+      "object_sha256": "3d7e4aa6cedfeef1fed93673db2fe62643fa46188651279c3b5777fc8dda9b48",
+      "audited": [
+        "finite_offset_true_witness"
+      ]
+    },
+    "StarTangent": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "external"
+      },
+      "source": "ef801d5d87c9e20fb916a45c3a4bd21376e6909ec163dd9de832cbf8947d2374",
+      "git_blob": "d829894e531e3cccfde8945796c3d5212930065f",
+      "object_sha256": "13d7b4053f5f330f38bbe51302bf5e9dc72191e3a4ab972fadd3ede7d7a9d46c",
+      "audited": [
+        "star_pythagoras"
+      ]
+    },
+    "SharpStarGradient": {
+      "imports": {
+        "KiwiLean.S0003.StarTangent": "overlay:392d09a42824fcdc8abebf8de79c0bf9c3f2944111f05a5640579e272b4c8378",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "3c526fcb016417a632904e3dd30ca9043a7231650d2483c97f2aacd447a83624",
+      "git_blob": "9c577a375b45ee4cd78ea46936f8efc32d790f06",
+      "object_sha256": "90cb59bd94b727e981872b064309f007a106f535c40cdd3aabff9091e94e2023",
+      "audited": [
+        "star_angular_charge",
+        "star_gradient_norm_sq"
+      ]
+    },
+    "FiniteGeodesicObstacleRead": {
+      "imports": {
+        "KiwiLean.S0003.RiemannianCoreLipschitz": "overlay:ee87c2d6a00d975ce3c459d5d1eb84ebe6dceddd942a0b232e24498fef0c0ef8",
+        "KiwiLean.S0003.SmoothTrialTransplant": "overlay:f76382befd9a08b8b295f01aab758240fc436282c460f87ea660d1a96e064cec"
+      },
+      "source": "7019bce689b7c04b27f9db0e445ac6dcefbf9e1d032e29fbe890e8d5856ec248",
+      "git_blob": "6af394e82fb817903ae52ca0610ef30a9804a861",
+      "object_sha256": "304932fa7e7088c9609e2600791e775467d48156d9fda3811fe463d6c265688d",
+      "audited": [
+        "finite_geodesic_obstacle_read"
+      ]
+    }
+  }
+}
