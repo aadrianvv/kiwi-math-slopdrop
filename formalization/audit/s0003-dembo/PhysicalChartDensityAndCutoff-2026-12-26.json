@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-26",
+  "base": "34c46c8cf10f4d1880d4576e7aba32c31d932ccc",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Lower chart Jacobian gives a literal measure domination for each physical subregion. Reads true Dirichlet and squared-value fields; local compact smooth cutoff preserves derivative exactly. Separate genuine radial obstacle flux lower bound for arbitrary star profiles; neither an actual Riemannian volume identification nor a Brownian closure.",
+  "terminal_observations": {
+    "BallChartDensityRead": 3.3,
+    "BallPhysicalChartInputs": 3.99,
+    "LocalChartCutoff": 3.29,
+    "BallPolarObstacle": 4.33
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallChartDensityRead": {
+      "imports": {
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic": "external",
+        "Mathlib.MeasureTheory.Measure.WithDensity": "external"
+      },
+      "source": "cf928503bf7450b2b9903f6582fa9d205c849e1ae6fa87b4283e7806047032d6",
+      "git_blob": "3eeb146dfc7645ed80ecfb9cb066b33e9ff4f630",
+      "object_sha256": "aa34adcaf29725a14592cb44d399fe6ef18bada3a32a64efcbb4bc45a8972097",
+      "audited": [
+        "chart_jacobian_push",
+        "chart_jacobian_restrict",
+        "chart_density_read"
+      ]
+    },
+    "BallPhysicalChartInputs": {
+      "imports": {
+        "KiwiLean.S0003.BallChartDensityRead": "overlay:6680c98c08657926507aecdcba0fe77111fc8ee65a1e47121d8b4a8ede326b47",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "24819575a964ac90c21856aa951b1962ea9d95ad2c1ae3d6c0406e009aa762e0",
+      "git_blob": "3f6068f89acc49983f9f79bb9739133e7a2d94ad",
+      "object_sha256": "3f2583f5fb8eb11ccccad0c3c982a62c46b32f38826976581aab241099f3224d",
+      "audited": [
+        "physical_chart_reads"
+      ]
+    },
+    "LocalChartCutoff": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.PartitionOfUnity": "external",
+        "Mathlib.Topology.Separation.Regular": "external"
+      },
+      "source": "1fac2c7bab3daee8813556dc1c62095ca34cca6613e15e353b76af91354e40ac",
+      "git_blob": "6859706a63793758b0b0bfdcbb824910de08f72e",
+      "object_sha256": "04da8b2d456cadafb2b24294d323928c584efe161de281eb1121e4e0c429a87f",
+      "audited": [
+        "local_chart_smooth_cutoff",
+        "local_chart_derivative_read"
+      ]
+    },
+    "BallPolarObstacle": {
+      "imports": {
+        "KiwiLean.S0003.BallSoftNear": "overlay:d9d63d7c4b1c74acac1e2e013c884e206b0c79e1528cd7b1b4e4d7ba3441f7d3"
+      },
+      "source": "e4587a6e594ad776d9be70080fcf185d7302817f80d04bdcadc277a6ee891eea",
+      "git_blob": "fb54698673cffe43d4772cd74d0381c4c9d52e2b",
+      "object_sha256": "c621ef5d4cadd9e97d95eb2e0374e76f1bd2e3d264b5ed9da3a84faee0158649",
+      "audited": [
+        "actual_star_collar_lower"
+      ]
+    }
+  }
+}
