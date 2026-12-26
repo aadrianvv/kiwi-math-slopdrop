@@ -1,4 +1,8 @@
-# Fixed degree 26: source character, norms and the missing prefix
+# Fixed degree 26: source-character checkpoints
+
+**Current:** [The complete source character on all 2,436 classes, with the downloadable table and replay receipt](FULL-SOURCE.md).
+
+## Earlier checkpoint: 484 nonzero entries
 
 This is progress on S0047, not a proof of the whole ranked statement or even all of degree 26.
 
