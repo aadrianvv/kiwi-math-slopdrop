@@ -212,6 +212,10 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 * **#23**. The [Pfaffian calculation](../../KiwiLean/R033/SechGridDet.lean) gives the finite determinant exactly. Separately, [the normalized logarithmic integral](../../KiwiLean/R033/JumpLogRate.lean) tends to 3/16. The [walk determinant expansion](../../KiwiLean/R033/JumpLogTrace.lean) and [interior differences](../../KiwiLean/R033/SignGridRows.lean) provide intermediate steps. Connecting these results requires the boundary correction, trace estimates and grid-to-continuum comparison.
 * **#7**. The [dilation criterion](../../KiwiLean/R404/QuadDilation.lean) and [slit patterns](../../KiwiLean/R404/QuadPhysical.lean) address the geometric conditions on the common lowest crossing. The unrestricted joint estimates remain open.
 
+## Two more split-square degrees
+
+* **#33**. [Radius optimality](../../KiwiLean/S0047/FiniteRadiusOptimal.lean) proves degrees 57 and 59 unconditionally. The [donor chain](../../KiwiLean/S0047/FiniteDonorChain.lean) and [reachability argument](../../KiwiLean/S0047/FiniteDonorReach.lean) permit repeated transfers instead of a single transposition.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
