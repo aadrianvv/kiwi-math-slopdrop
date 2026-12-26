@@ -1,0 +1,36 @@
+{
+  "scope": "Lift the literal analytic oval period and realize signed return and power iterates",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "ActualOvalPeriod": {
+      "source": "222b2ed30059067ee7c65c68c5fce53e1f38e2b2312df82c40b346c095b916d7",
+      "olean": "b12557684696f15228b835cfdcae150f905e836bd46f150df8e341e52b2f4feb",
+      "imports": {
+        "KiwiLean.R405.ActualPlaneReflection": "overlay:6612f4e50b2fa4f47d05177d1c5d893452248aba146a2ba9865c08b707a57ba3"
+      }
+    },
+    "ActualSignedOvalLift": {
+      "source": "834c181621f365c38415ae5d1941ae9b5fd0208246eeaae2c5526110b048572f",
+      "olean": "5db9f5886a3ac553f85ec9a58bbfb25b9f54469e1714689ce60cf80390109a5b",
+      "imports": {
+        "KiwiLean.R405.ActualOvalPeriod": "overlay:99b1ace8443383c16156b30bc9ccbe4e14c4b5cacacec8fe1edc39c9f48f09fe"
+      }
+    },
+    "RecurrentPhysicalPowers": {
+      "source": "63bcb04d4b7ab05dfc0adab519e26f61811fba05fc885ef30156e4ddfb6ca2af",
+      "olean": "96489e771e3a4acaba67b71a1e010aecc1d77b8f4941906de1f86758bbf6f904",
+      "imports": {
+        "KiwiLean.R405.ActualComponentBiholomorphism": "overlay:15a7f50da95af587a5ec600e309a26a76ffbe547ace0ce13cd4f3a7d187522a0",
+        "KiwiLean.R405.GenuineNonidentityLifts": "overlay:63f6fe29bade3b0af73977d76476fd0291043d04a425e974316e978af830ad09"
+      }
+    }
+  }
+}
