@@ -1,0 +1,33 @@
+{
+  "scope": "R405: put a whole real-boundary action in one coordinate and exclude compact nonidentity affine orbits",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "BoundaryAffineUniformization": {
+      "source": "219208bbb9794aa4050771f5af8bd8c2b69d9ca412bb5549c254dc2fccfe10fe",
+      "olean": "b6dfd45e337ee8b75e31b9f312f7a13cb0f96790959c2c4126d1add6eadf5019",
+      "imports": {
+        "Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction": "external",
+        "Mathlib.Tactic": "external"
+      }
+    },
+    "CompactUpperAffine": {
+      "source": "fa148df1a1b79cbf9e3f36d6ae19b2cad4357c01c5b2db20ad90d589bc1ba9f4",
+      "olean": "55b44329c8eecef337daa5c32005c737205275e3adfe3b1ebd85a8a0b4e5a50c",
+      "imports": {
+        "Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction": "external",
+        "Mathlib.Analysis.Complex.UpperHalfPlane.Topology": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Order.Compact": "external"
+      }
+    }
+  }
+}
