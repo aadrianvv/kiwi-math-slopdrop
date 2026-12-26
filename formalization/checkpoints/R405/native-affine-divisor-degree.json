@@ -1,0 +1,18 @@
+{
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/R405/FlatConeWordDegree.lean",
+      "imports": {
+        "KiwiLean.R405.FlatDivisorMultiplier": "overlay:8b65077105cc0cc1d1916fbf9d4d47382c00443652abf15eea1f5f36a30792c2",
+        "Mathlib.Algebra.Polynomial.BigOperators": "external"
+      },
+      "source": "2d73b3e0b161a0a03f073e708f23f12af58c790c6c6ace720afe7a0aeecd7aa2"
+    }
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "strict local replay"
+}
