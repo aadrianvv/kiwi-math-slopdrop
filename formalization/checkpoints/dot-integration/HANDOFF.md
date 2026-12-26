@@ -340,6 +340,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [FiniteThirtyOne](../../KiwiLean/S0047/FiniteThirtyOne.lean) uses degree 29 for the strip step and checks three lower-band patterns against the taller first column. This closes 36 of the 55 finite degrees.
 
+## Universality for a marked arc
+
+[DriveArcUniversal](../../KiwiLean/R404/DriveArcUniversal.lean) gives a common limit for the expected tests of the surviving component on expanding tile domains. The limit depends on the limiting angular width of a single painted boundary arc and the limiting test. General joint panel events still need work. [GoodKilled](../../KiwiLean/S0009/GoodKilled.lean) adds endpoint, duration and parity control to the lower witness.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
