@@ -1,0 +1,45 @@
+{
+  "failed": {},
+  "local_modules": 2,
+  "modules": {
+    "KiwiLean.S0047.SquareRootFibreBudget": {
+      "dependency_key": "canonical:e443f835de81cd1e33b7871c368274211bc453789fb05219d9d1aafc20059dd0",
+      "imports": [
+        "KiwiLean.S0047.TargetSquareFibers"
+      ],
+      "object_sha256": "a5cf0bb35162b954f65ab124d17a5f8116349d2d0e6e0f0bc4dbf7152efe2fe4",
+      "readback": "current",
+      "source_sha256": "1df139fc08a5066583b45a84fccd868aeb7387f4b01d46749620094bb319071e"
+    },
+    "KiwiLean.S0047.TargetSquareFibers": {
+      "dependency_key": "canonical:3e518625f11e4f9751993dce95fa394cfb27ad1db42fdfe37f247491686b1468",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "object_sha256": "0dc2e45ea213ba2bd50f0a1d2e2e23a280d61f3fa9c49e892c94f6b872e78316",
+      "readback": "current",
+      "source_sha256": "b76accdaea007dc758b93dab5118bd95e5964739ca7661efa3bcff2078872377"
+    }
+  },
+  "targets": [
+    "KiwiLean.S0047.SquareRootFibreBudget"
+  ],
+  "toolchain": "Lean 4.35.0",
+  "replay_seconds": 2.18,
+  "printed_axioms": {
+    "root_fibre_parseval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "root_twist_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "General finite-weight regrouping, pinned Parseval bound, twist Cauchy bound. Does not assert the group root-count product or degree closure."
+}

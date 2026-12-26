@@ -1,0 +1,88 @@
+{
+  "source": [
+    8,
+    6,
+    4,
+    3,
+    2,
+    2,
+    1,
+    1
+  ],
+  "n": 27,
+  "by_cutoff": [
+    {
+      "moved_at_most": 3,
+      "number_of_pinned_types": 2,
+      "max_unpinned_root_count": 6515687765248,
+      "remaining_source_energy": 10723773851294389138693440000,
+      "known_twisted_energy": 491929097256415059824329977837454848000000,
+      "twisted_energy_upper": 561801859336580336463584721437612421120000
+    },
+    {
+      "moved_at_most": 4,
+      "number_of_pinned_types": 3,
+      "max_unpinned_root_count": 618884638912,
+      "remaining_source_energy": 10642603936095354208265280000,
+      "known_twisted_energy": 492457975079783629399297726823663431680000,
+      "twisted_energy_upper": 499044519173857432611680724282370007040000
+    },
+    {
+      "moved_at_most": 5,
+      "number_of_pinned_types": 4,
+      "max_unpinned_root_count": 479810771584,
+      "remaining_source_energy": 10607312668617512934166080000,
+      "known_twisted_energy": 492479816303113400005179860233731502080000,
+      "twisted_energy_upper": 497569319179075506988697186874132172800000
+    },
+    {
+      "moved_at_most": 6,
+      "number_of_pinned_types": 5,
+      "max_unpinned_root_count": 57716417280,
+      "remaining_source_energy": 10606171940779845337427520000,
+      "known_twisted_energy": 492480363636617358642669903669256581120000,
+      "twisted_energy_upper": 493092513882094835644778732815332126720000
+    },
+    {
+      "moved_at_most": 7,
+      "number_of_pinned_types": 7,
+      "max_unpinned_root_count": 57716417280,
+      "remaining_source_energy": 10591604744442130335326400000,
+      "known_twisted_energy": 492480801748027324201451338631266652160000,
+      "twisted_energy_upper": 493092111227122373956697183458666844160000
+    },
+    {
+      "moved_at_most": 8,
+      "number_of_pinned_types": 10,
+      "max_unpinned_root_count": 9973138240,
+      "remaining_source_energy": 10505795020614082246913856000,
+      "known_twisted_energy": 492483458017220790294118651402867691520000,
+      "twisted_energy_upper": 492588233763282478186057853102127144960000
+    },
+    {
+      "moved_at_most": 9,
+      "number_of_pinned_types": 13,
+      "max_unpinned_root_count": 1694394496,
+      "remaining_source_energy": 10413508387429479005593920000,
+      "known_twisted_energy": 492483650216012563599588900044294148096000,
+      "twisted_energy_upper": 492501294807308273944404125935553212416000
+    },
+    {
+      "moved_at_most": 10,
+      "number_of_pinned_types": 16,
+      "max_unpinned_root_count": 1241944320,
+      "remaining_source_energy": 10404658312096416526686528000,
+      "known_twisted_energy": 492483662002994001809227463702549680128000,
+      "twisted_energy_upper": 492496584009286250741025136164419801088000
+    },
+    {
+      "moved_at_most": 12,
+      "number_of_pinned_types": 28,
+      "max_unpinned_root_count": 59969280,
+      "remaining_source_energy": 10239159124231483729675392000,
+      "known_twisted_energy": 492483684604759527957941827302485778432000,
+      "twisted_energy_upper": 492484298639760013550574427650377736192000
+    }
+  ],
+  "enumerated_true_energy": 492483688256482066553107452006629376000000
+}

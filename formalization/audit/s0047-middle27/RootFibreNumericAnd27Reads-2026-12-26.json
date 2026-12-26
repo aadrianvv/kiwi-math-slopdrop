@@ -1,0 +1,88 @@
+{
+  "failed": {},
+  "local_modules": 7,
+  "modules": {
+    "KiwiLean.S0047.FiniteMemoReplay": {
+      "dependency_key": "canonical:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+      "imports": [
+        "Mathlib.Data.List.Basic"
+      ],
+      "object_sha256": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d",
+      "readback": "current",
+      "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeChars": {
+      "dependency_key": "canonical:514317bd69bc012ac73fac7f037080e58189f9b2d72f15fd5025cfb2ad6e0826",
+      "imports": [
+        "KiwiLean.S0047.FiniteMemoReplay",
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.GroupTheory.Perm.Centralizer"
+      ],
+      "object_sha256": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba",
+      "readback": "current",
+      "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+    },
+    "KiwiLean.S0047.Middle27SingleArithmetic": {
+      "dependency_key": "canonical:d04a28e86233e1f75153f0f51e1faaca4a6cc5c327586f68463b036700743531",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List.Basic",
+        "Mathlib.Algebra.Group.Prod",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.Sqrt"
+      ],
+      "object_sha256": "7e6a764f82ef431fe07109009951832705d0b4844321a1dd2e836f4ae5f027f7",
+      "readback": "current",
+      "source_sha256": "1bd319dc06ed4f7eead60755d284f1e48fcf4c372b9bb5873779113faef0de35"
+    },
+    "KiwiLean.S0047.Middle27SparseCensus": {
+      "dependency_key": "canonical:c12c586616110d5e903ee1089d7df3cb8e612bb1b06905e4fa1191b2cef7c4e7",
+      "imports": [
+        "KiwiLean.S0047.Middle27SparseData"
+      ],
+      "object_sha256": "dc83395dd63c6dc892ed194097129926874a81cb39c0487bb477ef929ad09adc",
+      "readback": "current",
+      "source_sha256": "05a5414c35f8a31e144d0678a79a1c755fc740d01309cfee760d07632ad3b3dd"
+    },
+    "KiwiLean.S0047.Middle27SparseData": {
+      "dependency_key": "canonical:2d695293d0a1ac94a1a9c7ea472b5dc6b2b045b87f8ac34d63529a212e69dca8",
+      "imports": [
+        "KiwiLean.S0047.Middle27TrueArithmetic"
+      ],
+      "object_sha256": "dce0ed226f5d4fe4d9dbb559c5cde4220c45c7b75b26e6e49efa293f5c58d236",
+      "readback": "current",
+      "source_sha256": "80a0c4e9ff25a6e155f08531a3a83a4e8a5da26fcfb5214359b4b4b020cb7bb8"
+    },
+    "KiwiLean.S0047.Middle27SparseRun01": {
+      "dependency_key": "canonical:0b13a7184219fd0634d66c1f58da38a113bd1ef5aea1e44e417260e42e198062",
+      "imports": [
+        "KiwiLean.S0047.Middle27SparseData"
+      ],
+      "object_sha256": "7026169c71db00860164ea96a648448c64e71ffb7bbdaaf71e06cb3d95c0db73",
+      "readback": "current",
+      "source_sha256": "7ea30a031d5f6bfa0eb84717baf0d9357e96ef4c81fabb7df2cbe7c3f4e3cbf2"
+    },
+    "KiwiLean.S0047.Middle27TrueArithmetic": {
+      "dependency_key": "canonical:455912dd8686672446a2b9ccad37f2fb306516c3228765b00583cc47ff54eae8",
+      "imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars",
+        "KiwiLean.S0047.Middle27SingleArithmetic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "object_sha256": "975bd6f9c28922e5e87be21390b2d0559419a9b5e28b52f25e2dad018d1e7b3a",
+      "readback": "current",
+      "source_sha256": "b4b2417d091e8fffbaf2ea881e802544127a0a7a12dc3d30bb3a3628457bffad"
+    }
+  },
+  "targets": [
+    "KiwiLean.S0047.Middle27SparseRun01",
+    "KiwiLean.S0047.Middle27SparseCensus"
+  ],
+  "genuine_portable_cases": 19,
+  "retained_cases": 336,
+  "printed_leaf_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "note": "Separate from authentic signed-Specht linkage. The weighted-root product identities and max DP are math and exhaustive diagnostics, not a native degree result."
+}
