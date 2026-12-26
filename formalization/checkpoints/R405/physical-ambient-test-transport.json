@@ -1,0 +1,23 @@
+{
+  "scope": "Analytic tests descend through an arbitrary original ramified chart, including the open-chart nonconstancy on every original sheet",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "StageCoordinateTransport": {
+      "source": "13b614c34c68beaf81c3f8b8c97ead3f3ed7b7a8d87cc211b9d0675db9846fe4",
+      "olean": "739630488f1ab499b1acd9bcbfbe7df8f5d3386a9f44a588eadf62fdff719737",
+      "imports": {
+        "KiwiLean.R405.AnalyticSurfaceAtlas": "overlay:774f87fb217156d0c4d44a574bf43fc724d0cebcb2137fc54341a3a05ac2ab55",
+        "KiwiLean.R405.CommonSheetManifold": "overlay:58dc4de3b9ff281386830ebfc0028bde3f7417385272d0409ce11d1f196a9bb8"
+      }
+    }
+  }
+}
