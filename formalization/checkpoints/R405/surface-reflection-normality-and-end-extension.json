@@ -1,0 +1,52 @@
+{
+  "scope": "descend actual stage-wise real symmetry, transfer bounded disk lifts to normality, and algebraize meromorphic ends",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "SurfaceReflection": {
+      "source": "f233717a5991c0b1bf3cf715c375c44dfe63f133bc96de9afd8cdae7ee628245",
+      "olean": "36ff200232f952da8d8fa1d17351130014a3ea5e9e8fc92a8ee9ea15bfd18d29",
+      "imports": {
+        "KiwiLean.R405.ForwardStageDynamics": "overlay:199d744f6a0540dec5bc4b2fa6ea9280ca44e62c3539c0ead5a42deaacd21679"
+      }
+    },
+    "PinnedDiskMontel": {
+      "source": "929565e0d81968822fb37dd26bca2da7ff839ad64fc0b6329fe210a745271b36",
+      "olean": "f1527fd4e19255ba3a4dd3a1c05592e320b4069e6b7ecfd287bae721cb8b636f",
+      "imports": {
+        "Mathlib.Analysis.Complex.LocallyUniformLimit": "external",
+        "Mathlib.Analysis.Complex.Schwarz": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli": "external",
+        "Mathlib.Topology.MetricSpace.Sequences": "external",
+        "Mathlib.Topology.MetricSpace.UniformConvergence": "external"
+      }
+    },
+    "CommonFatouWindow": {
+      "source": "154ca5c3b33c9b4734a455c0191544a830ff1823afe7c794d91bc322d3d7dc87",
+      "olean": "625b7a58a33e286bb62a795862218011de0efe2e90aade08d9d25799131f6d99",
+      "imports": {
+        "KiwiLean.R405.PinnedDiskMontel": "overlay:cba4af46eb22b23419ae2385f5a650e68b2b826087e22846dd9ecb91b601afae"
+      }
+    },
+    "PolarPolynomial": {
+      "source": "5f70e726a49477919a6780be208af95d95782da4565e94aa2e2505167917c5e0",
+      "olean": "b578afa53eb5e09393dcfdc927024d074c07b21cb224e8141273f153bbbd4158",
+      "imports": {
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Complex.Liouville": "external",
+        "Mathlib.Analysis.Complex.Polynomial.Basic": "external",
+        "Mathlib.Analysis.Meromorphic.Basic": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
