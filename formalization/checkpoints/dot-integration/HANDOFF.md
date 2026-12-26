@@ -360,6 +360,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [FiniteThirtyFive](../../KiwiLean/S0047/FiniteThirtyFive.lean) proves optimality in degree 35. The proof combines cut inequalities, donor estimates and a signed support library with a finite scan. These 25 modules passed independent kernel replay. The checked endpoints on this branch now cover 38 of the 55 finite degrees.
 
+## Character tables for degrees 26 and 27
+
+[FiniteAtlas27Target](../../KiwiLean/S0047/FiniteAtlas27Target.lean) reduces the two-column exception to source data and energy identities using fifty conjugacy classes. The checkpoint also contains the two finite lookup trees, [one batch of degree-26 checks](../../KiwiLean/S0047/FiniteAtlas26Block6.lean) and [the recipe tree verifier](../../KiwiLean/S0047/FinitePieceTree.lean). Neither degree is counted as a complete endpoint.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
