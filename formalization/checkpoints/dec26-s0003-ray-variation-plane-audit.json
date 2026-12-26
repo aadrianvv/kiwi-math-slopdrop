@@ -1,0 +1,68 @@
+{
+  "scope": "Dembo Brownian continuum cover-time: exact finite union ray geometry, controlled quadratic variational energy error and exact product measure of hyperplanes excluding finitely many test points; not the complete Euclidean capacity derivative or stochastic limit.",
+  "base_commit": "0c99cba93df313397e0543fc375f171c2c7e239d",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/S0003/OffsetBallGeometry.lean",
+      "source_sha256": "f0d4954617c12019ce7ce8b32dd25b7daff8b98506886abfc419f088042ea17b",
+      "native_olean_sha256": "623a750591c8a1926a9199cf0d7ce7c5f457bc42027bbd76bba8a2dec8115206",
+      "receipt": {
+        "imports": {
+          "KiwiLean.S0003.OffsetBallRadial": "canonical:5a4d7741b2923a62d2665ddf8299a20af276869acfec0fd042ec2b22abcfc046",
+          "Mathlib.Analysis.InnerProductSpace.Basic": "external",
+          "Mathlib.Data.Finset.Lattice.Fold": "external"
+        },
+        "source": "f0d4954617c12019ce7ce8b32dd25b7daff8b98506886abfc419f088042ea17b"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/OffsetBallUnion.lean",
+      "source_sha256": "53fd1a2aac963ba214fa993d74492633300a914c6ad6cdf1ae95965cd5fc5bc9",
+      "native_olean_sha256": "2ea05cc1bc8cfffabc7a6e0a520ffd5f6c6ef2a074091d014d6d3ee17375bae2",
+      "receipt": {
+        "imports": {
+          "KiwiLean.S0003.OffsetBallGeometry": "canonical:f961660b40f8d2309f4b63f73176e63ad53dc82d03c480e6dd1d74b6c61d94e0"
+        },
+        "source": "53fd1a2aac963ba214fa993d74492633300a914c6ad6cdf1ae95965cd5fc5bc9"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/QuadraticVariation.lean",
+      "source_sha256": "78d615be774f9cad380f53fd35ba07f1c8dc5409e6f70d87ffd482d3de382850",
+      "native_olean_sha256": "9e2aa87b2df9958971677fbeaa8175cfba1da80a21a4fa8bff1445c1ce4d6280",
+      "receipt": {
+        "imports": {
+          "Mathlib.Analysis.Normed.Module.Basic": "external",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "78d615be774f9cad380f53fd35ba07f1c8dc5409e6f70d87ffd482d3de382850"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/HyperplaneExclusion.lean",
+      "source_sha256": "3969426e56849a68aff69c9149ff099d0fb4cd2829be266ab57b0f65e9bcacb0",
+      "native_olean_sha256": "90a5ecb80c3010c9f5c90cf7611e95b7401511536fa936af733888365440ec77",
+      "receipt": {
+        "imports": {
+          "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external",
+          "Mathlib.MeasureTheory.Measure.Prod": "external",
+          "Mathlib.MeasureTheory.Order.Lattice": "external"
+        },
+        "source": "3969426e56849a68aff69c9149ff099d0fb4cd2829be266ab57b0f65e9bcacb0"
+      }
+    }
+  ]
+}
