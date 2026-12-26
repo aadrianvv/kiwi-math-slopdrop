@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-26",
+  "base": "683b7152f7ebbfdbd33c2d840e53a3f9971b6f2f",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The true near-target chart price now allows arbitrary outer boundary data. The true two-scale radial trace compares all small-radius squared mass with genuine large-collar kinetic energy and large-collar squared mass; its radius coefficients simplify at physical distance exactly as stated. A finite-measure Bernoulli tangent for a real star radius supplies the lower first-order angular coefficient; no manifold or Brownian closing claim.",
+  "terminal_observations": {
+    "BallSoftNear": 5.18,
+    "BallTwoCollarRay": 3.79,
+    "BallTwoCollarConstants": 3.95,
+    "BallShellTangent": 2.8
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallSoftNear": {
+      "imports": {
+        "KiwiLean.S0003.BallNearEnergy": "overlay:89be50ba9689bdc0df397eb6c9fbaec25d2873bca249e82bccc9a82728fbc535",
+        "KiwiLean.S0003.BallRayTrace": "overlay:7fabb98b3fd2e69d82e1e81ce91a8ea69491b96d3fec58a756be65e678f7c32d"
+      },
+      "source": "8bc21e381fb4e13745cfa5606efddf5d12b7aa4d36fc058a05d989c5c2d8191d",
+      "git_blob": "32890b9de3e67fd1db571e9761c48d2f2f505afb",
+      "object_sha256": "2c668962b8748bb9f773a2737c81177412413bd2701034638761fcff8e067cde",
+      "audited": [
+        "actual_soft_near_energy"
+      ]
+    },
+    "BallTwoCollarRay": {
+      "imports": {
+        "KiwiLean.S0003.BallRayTrace": "overlay:7fabb98b3fd2e69d82e1e81ce91a8ea69491b96d3fec58a756be65e678f7c32d"
+      },
+      "source": "2148df1ade2610ec46414a78449ba1a5008e35623a4844769dee125abac2cbfd",
+      "git_blob": "121585610448db7c930977ca5cb52a7fc3d5ecfa",
+      "object_sha256": "710926ced2d3cc95230dc6e2b683718a3201ed6e211937cf832eee0e22d5ae7b",
+      "audited": [
+        "nested_trace",
+        "nested_ray_mass"
+      ]
+    },
+    "BallTwoCollarConstants": {
+      "imports": {
+        "Mathlib.Tactic": "external"
+      },
+      "source": "6b738d71b02aa4ffe4c631bfba39d9043daf59043e4d00003f35020e4c86c291",
+      "git_blob": "689b890a102401f2cdbecf5cbd7b3b380e600f1a",
+      "object_sha256": "c6b4942781f1ddc152ab16dbc597e5e3017af5fa8eb01abfdb8bff2403f2961f",
+      "audited": [
+        "two_collar_energy_coefficient",
+        "two_collar_mass_coefficient"
+      ]
+    },
+    "BallShellTangent": {
+      "imports": {
+        "KiwiLean.S0003.BallTestIntegral": "overlay:cc63ba8d0d3af41522a83a446677d5e85ab05c303b99ae90b6eeea9c7fddb693"
+      },
+      "source": "81a17a0c6fb3498059e9d8412197cde55f48ca41567897552a9c839968aa5c46",
+      "git_blob": "3fcf2cbf35c6a355b055d2f000446dfb5c673ad6",
+      "object_sha256": "5fb5abb84c56369ee5707c03dd75e9529f381b177a0fd9db2bdd255e1d30f820",
+      "audited": [
+        "integrated_shell_tangent"
+      ]
+    }
+  }
+}
