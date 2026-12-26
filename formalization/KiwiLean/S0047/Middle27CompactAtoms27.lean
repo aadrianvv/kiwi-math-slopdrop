@@ -1,0 +1,15 @@
+import KiwiLean.S0047.Middle27SlimPieces
+
+namespace KiwiLean.S0047.FiniteCore.Slim27.Pieces.TwentySeven
+noncomputable section
+open OAI.Saxl OAI.Saxl.Columns YoungDiagram Shape
+set_option maxHeartbeats 0
+set_option maxRecDepth 35000
+theorem part6311y65 : Both (rowsShape [6,3,1,1]) (columnShape [6,5]) :=
+  dual (n:=11) [6,3,1,1] [6,5] [2,2,2,2,2,1]
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by intro q; cases q <;> decide +kernel)
+
+
+#print axioms part6311y65
+end
+end KiwiLean.S0047.FiniteCore.Slim27.Pieces.TwentySeven

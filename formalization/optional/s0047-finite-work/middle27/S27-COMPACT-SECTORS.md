@@ -1,0 +1,7 @@
+# The 39 compact targets at degree 27
+
+For the prescribed source partition \((8,6,4,3,2,2,1,1)\), the theorem `FiniteCore.Slim27.TwentySeven.compact27_actual` gives both the symmetric-square and exterior-square occurrences for **every** column list in `closeColumns`. The accompanying `list_exact` checks that the list comprises 39 distinct targets of size 27. The theorem has no assumption that a smaller degree's universal assertion is true.
+
+Each ordinary compact target is built by signed vertical addition of genuine smaller Specht occurrences; conjugating a source in these joins does not silently conjugate the target. For the near rectangle with columns \((7,7,7,6)\), the needed \((3^7)\) donor in degree 21 comes from the actual original symmetric and exterior multiplicities 1,913 and 1,928. The native direct donor and the marked exception therefore require no conjectural table entries. The standalone original reduced-class proof of the two-column target \((2^{13},1)\) is separate; it is not counted among the 39.
+
+The large certification is divided into 30 elementary proof files and 10 short semigroup joins. The strict replay ledger `formalization/audit/s0047-middle27/All39Compact-2026-12-26.json.gz` records the native theorem outputs and the recursively source-bound object/import graph on the project's pinned toolchain. The API statement is quantified over the genuine Young-diagram Specht modules, not just 39 positive integers obtained from an unverified script. This is a finite subfamily of entry S0047, not the whole degree-27 or ranked theorem.
