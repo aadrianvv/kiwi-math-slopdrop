@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-26",
+  "base": "415db7f5b868c49350d90fe96a46927eeb73cc25",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Finite offset union two-collar original energy including both explicit penalties; transplanted smooth trial gradient and energy under Gram-volume in actual chart; positive-shifted L² variational minimizer is nonnegative under nonnegative forcing and genuine positive-part energy contraction; explicit normalized smooth 1-Lipschitz approximants to positive part. No new Brownian path identification or full placement.",
+  "terminal_observations": {
+    "FiniteObstacleTwoCollar": 4.42,
+    "RiemannianTrialEnergy": 6.07,
+    "PositiveShiftedWeakSolve": 3.87,
+    "SmoothMarkovShape": 4.83
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "FiniteObstacleTwoCollar": {
+      "imports": {
+        "KiwiLean.S0003.BallPolarFirstOrder": "overlay:db3c07dc53361b51bafb69b50922a31fb3b2f5181a05e3e721c9835dafc515c3",
+        "KiwiLean.S0003.BallTwoCollarRead": "overlay:847116d3aac22d79da8635b0bf72d57dff33f517525d65276041d946f9f1717e",
+        "KiwiLean.S0003.FiniteOffsetUnitWitness": "overlay:92f6c1f0bb2ed45ce94f14b9f4c3408ca05bf141ed6131fe6de2f4ec37e87e1b"
+      },
+      "source": "ce07b66a554e68442284303744614a494fef9415cf5647035ca16500f796a91c",
+      "git_blob": "2eb5e2d9184f7b94f4a4a350dfef295065123019",
+      "object_sha256": "4a6ac3c00060efba563506c8cdcb8e8c44a173ddb8f2010a2c28c103ab4f1d7f",
+      "audited": [
+        "actual_finite_offset_two_collar"
+      ]
+    },
+    "RiemannianTrialEnergy": {
+      "imports": {
+        "KiwiLean.S0003.GenuineGramIntegral": "overlay:b11ff7b46bd04ac4c66ddfdf1e6d329a1c58e5d88c7217329fbc7e6191f8ab3a",
+        "KiwiLean.S0003.SmoothTrialTransplant": "overlay:f76382befd9a08b8b295f01aab758240fc436282c460f87ea660d1a96e064cec",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external"
+      },
+      "source": "7957c19079fc0d3f5c92cffca7fa7cc356054c886f5718a32e2f9a80d423a75d",
+      "git_blob": "e028cfa1247fafc009ad452cf3efe295dd47e518",
+      "object_sha256": "aac545af489940ba2bacb5ee7f5eceff40c6082fa448e2397e3779b61e47d439",
+      "audited": [
+        "trial_chart_gradient",
+        "actual_transplant_majorant"
+      ]
+    },
+    "PositiveShiftedWeakSolve": {
+      "imports": {
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "f9d0c39f30b5ea4bf95079af8153ddd78cfd031e65ccc1a134a9e192b31eab42",
+      "git_blob": "f387ea92641052498e4088b1ffa3778f2a0d114b",
+      "object_sha256": "9aeb513c0901fb31c823fb52249aae53f8bab17db699c5acabe08d3142ebac2d",
+      "audited": [
+        "l2_positive_negative_split",
+        "l2_forcing_contraction",
+        "positive_shifted_weak_minimizer"
+      ]
+    },
+    "SmoothMarkovShape": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.Deriv.Pow": "external",
+        "Mathlib.Analysis.Calculus.MeanValue": "external",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "d5743007f588f963e234a96adb80b912d78d6500e50a4a735598a6509271e1cb",
+      "git_blob": "57fc6392a7f2225dde34e151631becea173c84bd",
+      "object_sha256": "3e4f2e82ac111a1d480c171e216f6275baf83be8e9904865ab105162f0d6b68f",
+      "audited": [
+        "markov_rise_smooth",
+        "markov_rise_lip",
+        "markov_rise_error"
+      ]
+    }
+  }
+}
