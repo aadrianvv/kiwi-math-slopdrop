@@ -1,0 +1,7 @@
+# All 298 degree-26 class records are authenticated
+
+The [complete record book](record-book-298.csv.gz) gives the conjugacy-class size and **twice** the symmetric-square and exterior-square **characters**, not their irreducible multiplicities. The prescribed complex Specht source has shape (7,6,4,4,2,2,1). The strict Lean theorem [`Physical.checked`](../../../KiwiLean/S0047/Finite26PhysicalOrder.lean) covers every record and verifies that the class representatives are distinct. Its values are tied to the genuine [complete source character](../source-trace/FULL-SOURCE.md), not a guessed integer table.
+
+The checked [`Physical.of_cell`](../../../KiwiLean/S0047/Finite26PhysicalTransfer.lean) converts an accepted target inequality into positive multiplicities in both sectors for that actual target tableau. It does **not** assert that a target's inequality passed. The [1,438 actual targets](../signed-even/EVEN-CLASSES.md) are the previously reported unconditional scope; this checkpoint adds no target count or whole-degree badge.
+
+The [native source/import/object ledger](record-book-native.json.gz) has 746 modules (481 KiwiLean, 217 TauCeti, 48 OpenAI). Compiler: Lean 4.35.0, single thread, warnings and `sorry` rejected. Both new endpoint declarations use only `propext`, `Classical.choice`, and `Quot.sound`. CSV SHA-256 after decompression: `203e09ffb25c805ab4b893a40db5748a5827333c799ae7d6c577ecc21cef3272`.
