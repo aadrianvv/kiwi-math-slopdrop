@@ -465,6 +465,15 @@ distant starts under deterministic-time heat-kernel and volume bounds.
 The eleven new modules passed strict compilation and kernel replay.
 The analytic identification with the killed process still has to be proved.
 
+## R404 — multiple arcs and collar estimates (691 modules)
+
+The 49 new modules include joint limits with a common upper terminal
+endpoint and varying lower endpoints, a uniform exceptional event for
+recolourings in a protected disk, and joint limits under the connected
+network condition at each threshold. All passed an independent strict
+rebuild and kernel replay. The remaining problem includes unrestricted
+mixed events on the same field.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
