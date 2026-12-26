@@ -348,6 +348,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [FiniteThirtyThree](../../KiwiLean/S0047/FiniteThirtyThree.lean) proves optimality in degree 33, taking the finite range to 37 of 55. Two independent staircase factors can now share the lower band with arbitrary padding. The finite scan invokes that construction on 196 targets and uses only 36 individually listed exceptions.
 
+## Favourite-site windows
+
+[WindowUpper](../../KiwiLean/S0009/WindowUpper.lean) and [WindowLower](../../KiwiLean/S0009/WindowLower.lean) transfer the stopped-path estimates to the original simple symmetric walk. [AtomLower](../../KiwiLean/S0009/AtomLower.lean) and [AtomUpper](../../KiwiLean/S0009/AtomUpper.lean) bound endpoint probabilities on the inverse square-root scale. This checkpoint includes 23 independently replayed modules.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
