@@ -1,0 +1,41 @@
+import KiwiLean.R404.Dec26RankedRoadActualFloor
+import KiwiLean.R404.Dec26OptionalOriginalRankedRingData
+
+/-! Nominal interface with the ranked repository's original unaltered
+route/condition types. Both directions are a literal field-for-field
+conversion: the four actual outside colors, injectivity, and the same
+non-pairing predicate are preserved. No domain charts are assumed. -/
+noncomputable section
+namespace KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms
+open Set Filter MeasureTheory Clock Rim
+open KiwiLean.R398.Arm (critical)
+open scoped Classical Topology
+
+theorem actual_routes_iff_ranked (u:Config)(R:ℝ)(s:ℕ):
+    Nonempty (ActualDiskRoutes R s u) ↔ u∈Rim.radial R s:=by
+  constructor
+  · rintro ⟨A⟩
+    exact ⟨⟨A.first,A.start,A.last,A.exit,A.trace,A.rim,A.path,A.off,A.sub,A.color,A.edge,A.far,A.lastColor,A.distinct,A.cyclic⟩⟩
+  rintro ⟨A⟩
+  exact ⟨⟨A.first,A.start,A.last,A.exit,A.trace,A.rim,A.path,A.off,A.sub,A.color,A.edge,A.far,A.lastColor,A.distinct,A.cyclic⟩⟩
+
+theorem actual_rings_eq_ranked (R:ℝ)(s:ℕ)(A:Finset Site):genuineDiskRings R s A=Rim.rings R s A:=by
+  ext u
+  change (∀i∈A,Nonempty (ActualDiskRoutes R s (shiftConfig i u))) ↔ ∀i∈A,shiftConfig i u∈Rim.radial R s
+  exact ⟨fun p i h=>(actual_routes_iff_ranked ..).mp (p i h),fun p i h=>(actual_routes_iff_ranked ..).mpr (p i h)⟩
+
+theorem original_ranked_rings_power {ρ η:ℝ}(ip:0<η)(thin:2*η<ρ):
+    ∃p:ℝ,0<p ∧ p≤1 ∧ ∀ᶠ R:ℝ in atTop,∀A:Finset Site,
+     (∀i∈A,∀j∈A,i≠j→2*⌊3*ρ*R⌋₊+1≤latticeDist i j)→p^A.card≤(siteLaw critical).real (Rim.rings (ρ*R) ⌊η*R⌋₊ A):=by
+  simpa only [actual_rings_eq_ranked] using separated_actual_rings_power ip thin
+
+theorem original_ranked_rings_floor {ρ η:ℝ}(ip:0<η)(thin:2*η<ρ)(k:ℕ):
+    ∃ c:ℝ,0<c ∧ ∀ᶠ R:ℝ in atTop,∀A:Finset Site,A.card≤k→
+     (∀i∈A,∀j∈A,i≠j→2*⌊3*ρ*R⌋₊+1≤latticeDist i j)→c≤(siteLaw critical).real (Rim.rings (ρ*R) ⌊η*R⌋₊ A):=by
+  simpa only [actual_rings_eq_ranked] using separated_actual_rings_floor ip thin k
+
+#print axioms actual_routes_iff_ranked
+#print axioms original_ranked_rings_power
+#print axioms original_ranked_rings_floor
+end KiwiLean.R404.Triangular.GPSPlane.Cutoff.Moment.Seam.Arms
+end

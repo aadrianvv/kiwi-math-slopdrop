@@ -1,0 +1,21 @@
+{
+  "source_base": "d779331b86c2df43cfb6f6e9eacc2e84eeca97c9",
+  "native_source_objects": 151,
+  "external_modules": 49,
+  "source_hashes_and_object_keys": "sources.tsv",
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "tested": [
+    "actual_routes_iff_ranked",
+    "original_ranked_rings_power",
+    "original_ranked_rings_floor"
+  ],
+  "new_native_replays_seconds": {
+    "Dec26OptionalOriginalRankedRingData": 3.08,
+    "Dec26VerifiedOriginalRankedRings": 3.22
+  },
+  "default_original_owner_chain_replayed": false
+}
