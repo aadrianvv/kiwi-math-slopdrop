@@ -1,0 +1,3 @@
+# Degree 43 complete numerical coverage checkpoint
+
+The literal theorem `KiwiLean.S0047.FiniteCore.FortyThree.covered` passed native Lean 4.35 with only propext, Classical.choice, Quot.sound. All eleven blocks and the exact 767-module numeric closure (including seven external/common inputs) passed. There are 760 exact source/object receipts in the archive. This is coverage of the original finite numeric predicate, not a proof of the representation-theoretic degree or the ranked placement. Source is a separate optional overlay; do not overwrite canonical sources or mark it green. The partial checkpoint is preserved for historical reproducibility.
