@@ -1,0 +1,31 @@
+{
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/R405/FlatAffineRegularIterateSpeed.lean",
+      "imports": {
+        "KiwiLean.R405.ChordalVelocity": "overlay:c4ace4e365b6bfab4ab8adaf8aa752352dd86a608be606b85b3468ceb45cbfba",
+        "KiwiLean.R405.FlatIterateScaleRegular": "overlay:64875e6deda22cb183db2b2ff2adcbef50c46b1a2c29b9977fa5c516fdeab407",
+        "Mathlib.Analysis.Calculus.Deriv.Comp": "external",
+        "Mathlib.Tactic.Linarith": "external"
+      },
+      "source": "b81206256a2687378dcb7114c13f04e5785c1d8b86f8dc71e070453527be9ab7"
+    },
+    {
+      "path": "formalization/KiwiLean/R405/FlatPolynomialChordBound.lean",
+      "imports": {
+        "Mathlib.Algebra.Polynomial.Eval.Degree": "external",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "b835751ab7527759b88b31af243b954e66bdf593410c841ea95ca2da24d26ca3"
+    }
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "strict native replay"
+}
