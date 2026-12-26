@@ -1,0 +1,15 @@
+{
+  "imports": {
+    "KiwiLean.S0047.TargetSquareFibers": "overlay:3e518625f11e4f9751993dce95fa394cfb27ad1db42fdfe37f247491686b1468"
+  },
+  "source": "0046931359b9913be33dc5bad0ab47aaf039cf37683ce2380053044417b77455",
+  "toolchain": "Lean 4.35.0",
+  "terminal": "KiwiLean.S0047.TargetSquareFibers.selective_both",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "object_sha256": "01b0778e65163caf56bb210de38047e68d7bbf1c31e9dea96bd87b9a14bc53c2",
+  "native_seconds": 1.85
+}
