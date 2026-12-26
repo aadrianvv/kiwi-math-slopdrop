@@ -395,6 +395,17 @@ density of lexicographic representatives in a Poisson hyperplane model.
 [JointError](../../KiwiLean/S0003/JointError.lean) controls both truncation
 errors for separated tuples. The manifold estimates are still outstanding.
 
+## S0003 · Separated tuples and atlas integration
+
+[SurveyCriterion](../../KiwiLean/S0003/SurveyCriterion.lean) proves the sparse
+survey conclusion from separated-tuple estimates, exponential gains for
+a single extra site, and bounds on the discarded labels. The
+[uniform truncation argument](../../KiwiLean/S0003/RepresentativeLimit.lean)
+uses summability in the omitted offsets. [AtlasIntegral](../../KiwiLean/S0003/AtlasIntegral.lean)
+identifies the limiting integrated density in a finite atlas.
+[WindowFinite](../../KiwiLean/S0003/WindowFinite.lean) derives almost-sure
+finiteness from a net and singleton decay. These are intermediate results.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
