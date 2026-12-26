@@ -1,0 +1,676 @@
+{
+  "checked_modules": [
+    {
+      "axioms_printed": [
+        [
+          "KiwiLean.S0047.Assoc.transposed_multiplicity_bound",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ],
+      "module": "KiwiLean.S0047.SplitAssociatorSigns",
+      "wall_seconds": 7.49
+    }
+  ],
+  "fresh_check": "Permanently retained exact Lean source and object SHA256 plus recursive-import signature. Each target was compiled with warnings and sorry rejected. Printed declarations below have only Lean standard axioms.",
+  "scope": "For every self-conjugate original Specht source, each of the two literal exchange multiplicities at the transposed target is at least half the absolute ordinary flip-trace difference minus half a cap for the target character on distinct odd classes. No claim that the 897 proposed finite instantiations have yet been bound in the kernel.",
+  "scope_boundary": "No full proof of all degree-27 targets is attributed to an arithmetic inventory or a conditional representation-theoretic interface.",
+  "signature_census": {
+    "failed": {},
+    "local_modules": 54,
+    "modules": {
+      "KiwiLean.S0047.EnlargedTwistedDetection": {
+        "dependency_key": "canonical:5a90f24f32e3ffba23d0bafe9d5a2bfa76b8bc746a8494608769637d7004815e",
+        "imports": [
+          "KiwiLean.S0047.SignTransfer"
+        ],
+        "object_sha256": "1b8ccbcb83492755590670621a7dff3aa5a2d4730b6ee73d6238a41a89784973",
+        "readback": "current",
+        "source_sha256": "9dfa7f92d1621fdac2d0a3caacbbb0fcc93ed7fe7560261a6c53fac42c218c2e"
+      },
+      "KiwiLean.S0047.FlipCharacter": {
+        "dependency_key": "canonical:34f921b907e07be9849e3b0f1af06aab6a3b248125640beb301d8c53379628bc",
+        "imports": [
+          "Mathlib.LinearAlgebra.Eigenspace.Basic",
+          "Mathlib.LinearAlgebra.TensorProduct.Matrix",
+          "Mathlib.RepresentationTheory.Character",
+          "Mathlib.RepresentationTheory.Subrepresentation",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "484b1a40f94f7e08b02e5a9a6c83f93cc001ef1e961547ef089fa7620eba34b0",
+        "readback": "current",
+        "source_sha256": "b100e3187b7aac7fa5915da5fecf1b05cb5d663958ceaee596289f45a181dbc7"
+      },
+      "KiwiLean.S0047.SignTransfer": {
+        "dependency_key": "canonical:7ddac615c17980ebf469dd39514574c417c88d851d239076a01bb9f595c4d012",
+        "imports": [
+          "KiwiLean.S0047.SignedSpecht",
+          "OAI.RepresentationTheory.Saxl.SignEquivalence",
+          "OAI.RepresentationTheory.Saxl.TableauTransport"
+        ],
+        "object_sha256": "01181c98bc85a6a15852d198bd067eb9649cd21a0958edc78565461cd90bc46c",
+        "readback": "current",
+        "source_sha256": "2ed8cc4c52ba97eecc1c99d4896c4e1af334f011736d365df282c69490afef0c"
+      },
+      "KiwiLean.S0047.SignedSpecht": {
+        "dependency_key": "canonical:568cd3ba4bf544333b6606b75ba6d59bbd30ea9ae670cfc5fc784850e640b386",
+        "imports": [
+          "KiwiLean.S0047.FlipCharacter",
+          "OAI.RepresentationTheory.Saxl.Basic"
+        ],
+        "object_sha256": "c4c5b110d6cd7b86b00dd7a0af3fe14ddd5c626617864bc86e59881aa6011e1a",
+        "readback": "current",
+        "source_sha256": "ca138b8df84ceb4279b55ea06c518e4e3af6181537fd2f066742ad1be83df2de"
+      },
+      "KiwiLean.S0047.SplitAssociator": {
+        "dependency_key": "canonical:59ed8ffcde1a1ee91fe12e5eb4cbb929b1df60920dee223a414494b9696f4ea7",
+        "imports": [
+          "KiwiLean.S0047.EnlargedTwistedDetection",
+          "Mathlib.Analysis.Complex.Polynomial.Basic",
+          "TauCeti.RepresentationTheory.Irreducible"
+        ],
+        "object_sha256": "a62cad1394a05eba835a1a0633bd4cccff11ae4a166d98b37cf370bfe78cb081",
+        "readback": "current",
+        "source_sha256": "8ff62ecda593dabca47b478ccee261bad5f60382d1f5e6fca99aaf076dda0310"
+      },
+      "KiwiLean.S0047.SplitAssociatorCharacter": {
+        "dependency_key": "canonical:a92e03950d086ef3a40317107e02626ddd430f6863d4cc4b815c149fa09b12e6",
+        "imports": [
+          "KiwiLean.S0047.FlipCharacter",
+          "TauCeti.RepresentationTheory.CharacterTable.Values"
+        ],
+        "object_sha256": "bc830587c1bfa71c1a7d13011c3efad316841ea4f4a6d116e2ac5c6d25410c59",
+        "readback": "current",
+        "source_sha256": "4d9419658750073547ccada381ce4d2be589f52c43259ec6e5eda200cd082924"
+      },
+      "KiwiLean.S0047.SplitAssociatorEnergy": {
+        "dependency_key": "canonical:54b13a206e0e2fddcb2a98b1de344fbf49ae84f10cb29e53563ca2b5fcf3359a",
+        "imports": [
+          "KiwiLean.S0047.SplitAssociatorCharacter",
+          "KiwiLean.S0047.SplitAssociatorSupport"
+        ],
+        "object_sha256": "6874e5d1b8b6c212010cb268d4b3dcc2bebc3d10ed0612ab6294df8649659ca2",
+        "readback": "current",
+        "source_sha256": "e1276cdbfa3b8dd0b265367653f653c8cfce0cf03af7774ebcd41912b40d4b03"
+      },
+      "KiwiLean.S0047.SplitAssociatorSectors": {
+        "dependency_key": "canonical:18f915a0ed6b14910de2279d68ad99eca5eb0381d9e4c2ff09c41e20203834de",
+        "imports": [
+          "KiwiLean.S0047.SplitAssociatorCharacter",
+          "KiwiLean.S0047.SplitAssociatorSupport"
+        ],
+        "object_sha256": "e06aa40a2cdcabed1064082e4ece31439210aefb62739ae0f578aa60ebe999a4",
+        "readback": "current",
+        "source_sha256": "269edcc63e3022e4a35cecf509fea365c97a783741e7fd14920c8f157cfeac43"
+      },
+      "KiwiLean.S0047.SplitAssociatorSigns": {
+        "dependency_key": "canonical:6186c5da8dc7079204bb80c2bb4f79134506390adb33b6e310f4314dd1ed258f",
+        "imports": [
+          "KiwiLean.S0047.SplitAssociatorEnergy",
+          "KiwiLean.S0047.SplitAssociatorSectors"
+        ],
+        "object_sha256": "84b0653f542cdc56766caa932d12b7abdf390a8c142d146cd995a02fa3e8c76d",
+        "readback": "current",
+        "source_sha256": "5faca5d6f7217274db32760c1ab4e29e7eca571411d47ce09bc50da93d21cf2b"
+      },
+      "KiwiLean.S0047.SplitAssociatorSupport": {
+        "dependency_key": "canonical:8c92672e471d426f634e461a35dda1a4afedce8e1dc5786f32df10948148a49b",
+        "imports": [
+          "KiwiLean.S0047.SplitAssociator",
+          "Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer"
+        ],
+        "object_sha256": "1f4a7e3ddf5e93d1f90e21251c60456626a81fad10dbb462cd5fee5f5505677f",
+        "readback": "current",
+        "source_sha256": "ce1c5171a3d62e2e6d377b70cfb244fa26aaebc2c7efb37b15ac7387a9eff7d8"
+      },
+      "OAI.RepresentationTheory.Saxl.Basic": {
+        "dependency_key": "canonical:26f027cd24f892d37af9139de711410b8bcf60f656049922ed084d9c8e944d5f",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.Model"
+        ],
+        "object_sha256": "e6d94f85430be83f5f3a39e2dcf8f9a27ba41a512cbca6ff09cd26f08c79e059",
+        "readback": "current",
+        "source_sha256": "2fe79e7fb88eb9ae2de602af57517d18bf1351c8797b16ba73b179b231a128d4"
+      },
+      "OAI.RepresentationTheory.Saxl.HighProjection": {
+        "dependency_key": "canonical:44a086cadfb1da7453bd543299629ed89daf293aa0938191009e79842c3300ac",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.StaircaseTensor"
+        ],
+        "object_sha256": "b39607be561420c07724113810a3e770ec2ebbb5ffc904b4e90dbc7832ede5a2",
+        "readback": "current",
+        "source_sha256": "00f27d4a83e32d23b8653c17dba958e5a778c21e1d9b00bc7074e58283fe5359"
+      },
+      "OAI.RepresentationTheory.Saxl.Model": {
+        "dependency_key": "canonical:5bae2505305fb1b4964f3ef6038f12a013adee6316af6779dc382df2a0cc7e69",
+        "imports": [
+          "Mathlib.Analysis.Complex.Basic",
+          "Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram",
+          "Mathlib.GroupTheory.Perm.Cycle.Type",
+          "Mathlib.GroupTheory.Perm.Sign",
+          "Mathlib.LinearAlgebra.TensorProduct.Matrix",
+          "Mathlib.LinearAlgebra.TensorProduct.Pi",
+          "Mathlib.LinearAlgebra.TensorProduct.Submodule",
+          "Mathlib.RepresentationTheory.Character",
+          "Mathlib.RepresentationTheory.FinGroupCharZero",
+          "Mathlib.RepresentationTheory.Subrepresentation",
+          "Mathlib.Tactic"
+        ],
+        "object_sha256": "548200c6aa9a7de11f35205d4acd8dee3c5762c9b16ab144cf26834408d7850e",
+        "readback": "current",
+        "source_sha256": "5f190d459f5f9079696202342cee23d5d6121013488ef34570293291c6b91e7d"
+      },
+      "OAI.RepresentationTheory.Saxl.Polytabloid": {
+        "dependency_key": "canonical:fa78acaf39b68e4173e3ca721fa66c8853ef25036bbea297e61587266825c781",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.Basic"
+        ],
+        "object_sha256": "8cb57be45cea3efdae6247926d5377da5c2675291cc461ebc5add1c04ad9e08d",
+        "readback": "current",
+        "source_sha256": "457cd6a6e3590714c2e749a817a476aa415f4d19bc3549e1d86866691df45f31"
+      },
+      "OAI.RepresentationTheory.Saxl.SignEquivalence": {
+        "dependency_key": "canonical:ab92f2da370db6fd3a97b6ec7136bc6f65d6fe1918458fa444d31538c5e2fa02",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.HighProjection"
+        ],
+        "object_sha256": "79888d844ca20cb6facf94ea20682f17ed3bd4a9ed4da8f390a04f50035869bd",
+        "readback": "current",
+        "source_sha256": "478c47dc684a8f4b8ab1e9602dba228b1a84663584d754e3c79064cc186b5210"
+      },
+      "OAI.RepresentationTheory.Saxl.SpechtDuality": {
+        "dependency_key": "canonical:6268d152f58634b6e5c802e243b8297a4864e3460566a0e508a1c7f44cc55bb7",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.SpechtSubmodule"
+        ],
+        "object_sha256": "c51f3b1e5f88878c5ab6a04b6652672a71e1239f6da0f8a253d7ca96178d1fc1",
+        "readback": "current",
+        "source_sha256": "531af97b26940da22e1e093125bce71050019f16a5ca7c6750088cb975c8c66f"
+      },
+      "OAI.RepresentationTheory.Saxl.SpechtSubmodule": {
+        "dependency_key": "canonical:27fa8252c737443f64cef9b26b9e12b81e74371b7bf5f54e8f779eaca3f2c17c",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.Polytabloid"
+        ],
+        "object_sha256": "5a0b3108f3e6561572ba674f7f84ce2aa007fd2823c9bce59f52c73a259503a2",
+        "readback": "current",
+        "source_sha256": "d6f137f4b1e63c172f43d97dc33a137513b664bd783fbfb1d2642d40eb57453b"
+      },
+      "OAI.RepresentationTheory.Saxl.StaircaseTensor": {
+        "dependency_key": "canonical:082e298785d01e440011599a4cad1d63683c8aae1c22450188e851a869f902c2",
+        "imports": [
+          "Mathlib.RingTheory.Flat.Basic",
+          "OAI.RepresentationTheory.Saxl.TableauTransport"
+        ],
+        "object_sha256": "1056a86444bbd53ff5b2e4010067c89f6ee82ef0c2eccf0134184b8e15c96d2f",
+        "readback": "current",
+        "source_sha256": "de67241b79875228e573e56b3b4a66271987438b3220834fe4787a2a10714bef"
+      },
+      "OAI.RepresentationTheory.Saxl.TableauTransport": {
+        "dependency_key": "canonical:f4683a73dffe10366e2b11853714271d7560477dddb3d8672956aef1efc2f389",
+        "imports": [
+          "OAI.RepresentationTheory.Saxl.SpechtDuality"
+        ],
+        "object_sha256": "6437a546173403d0133e5e5d76569fd57d52b2ff05022ba2e306fec2993ce63a",
+        "readback": "current",
+        "source_sha256": "440aa223aef8aaf593adf7e85354bddaf81222ecc1130759913d344397f9b906"
+      },
+      "TauCeti.Algebra.BigOperators.Finset.Range": {
+        "dependency_key": "canonical:27c00edc0311a0b4987b7dd9755feea4a2c392ce3fe5bbc6796dca479ce56b34",
+        "imports": [
+          "Mathlib.Algebra.Algebra.Basic",
+          "Mathlib.Algebra.Algebra.Defs",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+          "Mathlib.Algebra.BigOperators.Intervals",
+          "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Ring"
+        ],
+        "object_sha256": "67e334c3e98ef9c277920edd3f86d35c7689c1b5d57efd44cbd01deefc5c48bd",
+        "readback": "current",
+        "source_sha256": "0251949c9399c59bf81675b35d01612c5cab4320cb2d848f08a6911a4582b041"
+      },
+      "TauCeti.Algebra.Module.Equiv.Basic": {
+        "dependency_key": "canonical:690b0aee20ebc37c77414e6bd92a2c2437d4566ecb4ba2ed9b5f611c3da05e44",
+        "imports": [
+          "Mathlib.Algebra.Algebra.Basic",
+          "Mathlib.Algebra.Group.Action.End",
+          "Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+          "Mathlib.Algebra.Module.Submodule.Equiv",
+          "Mathlib.LinearAlgebra.BilinearMap"
+        ],
+        "object_sha256": "150cb3c861479c80863bac90bfbd36f808abfd861ba4ea0debe00ed01e7281a6",
+        "readback": "current",
+        "source_sha256": "68d9c7da276778cd7f2086186626fb7186fff1d0cf5fa0c3788a1780e8f942c3"
+      },
+      "TauCeti.Algebra.Polynomial.BigOperators": {
+        "dependency_key": "canonical:2377aa8656c780046c34eddbe043f0994f53a58b6d852e3e7bd05b28797c4434",
+        "imports": [
+          "Mathlib.Algebra.Polynomial.BigOperators",
+          "Mathlib.Algebra.Polynomial.Monic",
+          "Mathlib.Tactic.Abel"
+        ],
+        "object_sha256": "06b77acd98ac2cf6d4bcc55eed0ec79e4c68452f89d0aded414136e93d332066",
+        "readback": "current",
+        "source_sha256": "a75dc173b3a7fe71b7114ce17df4fd65c96ee2d1642df23ded5b61697a3f1cd6"
+      },
+      "TauCeti.Algebra.Polynomial.Degree.Operations": {
+        "dependency_key": "canonical:12bccc5ae9e728eede75ba2e3e7173f5dde123d03d6f6ffe51d2e38e91804f8b",
+        "imports": [
+          "Mathlib.Algebra.Polynomial.Degree.Domain",
+          "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+          "Mathlib.Algebra.Polynomial.Degree.Operations",
+          "Mathlib.Algebra.Polynomial.Degree.SmallDegree",
+          "Mathlib.Algebra.Polynomial.Eval.Defs"
+        ],
+        "object_sha256": "6b0bb10d9d1e4325c9fc13b42e72fe8eca62511f306ebef5dc1f6f4c8679e654",
+        "readback": "current",
+        "source_sha256": "4a7ecee86aff58202c2c7d3c510407fb8d2f12fffb1606bdf857bb4e0b1c8557"
+      },
+      "TauCeti.Algebra.Polynomial.Reverse": {
+        "dependency_key": "canonical:3beefaac2be38480539cf22f48ade75e2c749ba76db17789a3da39b39473631a",
+        "imports": [
+          "Mathlib.Algebra.Polynomial.BigOperators",
+          "Mathlib.Algebra.Polynomial.Reverse",
+          "Mathlib.Algebra.Polynomial.RingDivision",
+          "Mathlib.Algebra.Polynomial.Taylor",
+          "TauCeti.Algebra.Polynomial.Taylor"
+        ],
+        "object_sha256": "f523383729a0e6678385ec6d27a46ae7ebe058ad8053cbd574d35d7a1470a818",
+        "readback": "current",
+        "source_sha256": "4985909c404bec8334a84ccc29026e6a04a2003611270a466377952938e9f3b3"
+      },
+      "TauCeti.Algebra.Polynomial.Taylor": {
+        "dependency_key": "canonical:b15bad8eb063e997f682e25cde1f179cc95f35fd1abc3224dc4a0450811bf8a4",
+        "imports": [
+          "Mathlib.Algebra.Polynomial.Eval.SMul",
+          "Mathlib.Algebra.Polynomial.RingDivision",
+          "Mathlib.Algebra.Polynomial.Taylor",
+          "Mathlib.LinearAlgebra.Isomorphisms",
+          "Mathlib.RingTheory.Ideal.Quotient.Defs",
+          "Mathlib.RingTheory.Ideal.Span"
+        ],
+        "object_sha256": "dd319efa2aae6418426b7473a128fd2907f43aeba55ab8807018c0f779cc18cd",
+        "readback": "current",
+        "source_sha256": "9b6def02fcf5d8112ae0b87e60ad0edd4f6e1cc0827b23f7a612cd6e74dbf076"
+      },
+      "TauCeti.Analysis.RCLike.Sum": {
+        "dependency_key": "canonical:14f29f6b3bb555f7f1c976a80ecc0e4bbb4beffb0ae87d74d0b01dcdf80d9874",
+        "imports": [
+          "Mathlib.Analysis.Complex.Basic",
+          "Mathlib.Analysis.RCLike.Basic"
+        ],
+        "object_sha256": "c10938c7a8da1fa07ce40704aecbb60006a1efa8ccc90d29360865317d43aa6a",
+        "readback": "current",
+        "source_sha256": "d6e09e6256229582f78e2259b053a17d63502d985f3f5a95167aa03baa1cf6cd"
+      },
+      "TauCeti.LinearAlgebra.End.Aeval": {
+        "dependency_key": "canonical:a238520e664854a17227b66f9889a1833757bd059e54fd4db8b0d831c53d02f3",
+        "imports": [
+          "Mathlib.Algebra.Polynomial.AlgebraMap",
+          "Mathlib.FieldTheory.Minpoly.Basic"
+        ],
+        "object_sha256": "cb54824d5520253babc3f4d413b36ffdd4986808e691a2162df998edf0f996fb",
+        "readback": "current",
+        "source_sha256": "de84eff138a18c41c05c2190b35a8da00f5a47186a42dd4aec31b85ea91a603d"
+      },
+      "TauCeti.LinearAlgebra.End.Basic": {
+        "dependency_key": "canonical:9e96e9fb75e589acccee35ca637c2725543fa7b41e49357bd78aefd9aefe5f66",
+        "imports": [
+          "Mathlib.Algebra.Algebra.Equiv",
+          "Mathlib.Algebra.BigOperators.Group.List.Basic",
+          "Mathlib.Algebra.Module.LinearMap.End",
+          "Mathlib.Algebra.Module.Submodule.Invariant",
+          "Mathlib.Algebra.Module.Torsion.Free",
+          "Mathlib.Algebra.Ring.GeomSum",
+          "Mathlib.RingTheory.Nilpotent.Defs",
+          "Mathlib.SetTheory.Cardinal.NatCard"
+        ],
+        "object_sha256": "53a9e292c1925f0c3f7a12a86f4fd33ecc6ba23c74c8ab89e0346262af7fc9ab",
+        "readback": "current",
+        "source_sha256": "0d9e2cfce38c937c5ee73788f77ce334b00f463ec454dfcff5099f7e7b573570"
+      },
+      "TauCeti.LinearAlgebra.End.Centralizer": {
+        "dependency_key": "canonical:dce8e69bdad079deda3a1b829969bf3cb2e9a0fb372e1d7307b85c7d89cb3c8d",
+        "imports": [
+          "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "Mathlib.Algebra.Algebra.Tower"
+        ],
+        "object_sha256": "07f08f9aefde8c77b33d5ed756ab316580b6731f6378f0944f064fc0c7444973",
+        "readback": "current",
+        "source_sha256": "e0ec3dc93896874fbd402d2799636408816892ea430ceb0375c5b1e9071fb115"
+      },
+      "TauCeti.LinearAlgebra.End.FiniteOrder": {
+        "dependency_key": "canonical:63bd62338836d749face8cd42266f949864203c0fbfec864311b11aeaab48029",
+        "imports": [
+          "Mathlib.Algebra.DirectSum.LinearMap",
+          "Mathlib.Analysis.Complex.Polynomial.Basic",
+          "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+          "Mathlib.FieldTheory.IsAlgClosed.Spectrum",
+          "Mathlib.FieldTheory.Separable",
+          "Mathlib.LinearAlgebra.Eigenspace.Charpoly",
+          "Mathlib.LinearAlgebra.Eigenspace.Minpoly",
+          "Mathlib.LinearAlgebra.Eigenspace.Semisimple",
+          "Mathlib.LinearAlgebra.Trace",
+          "Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic",
+          "TauCeti.Analysis.RCLike.Sum",
+          "TauCeti.LinearAlgebra.Matrix.Charpoly.Roots",
+          "TauCeti.LinearAlgebra.Trace.Basic"
+        ],
+        "object_sha256": "a425060b1329286d11262741a5a6ac5dcd21f185836150e182912f1f4153df3e",
+        "readback": "current",
+        "source_sha256": "f70a8e2a3d6595711ad534ce7ff28c5f9db6c5440db72f56b0bc99df09d5daed"
+      },
+      "TauCeti.LinearAlgebra.Matrix.Block": {
+        "dependency_key": "canonical:0bb59591cde10a9edba542bd7c8daa1a86d2db66d85b2d7b3902d06b488f9d85",
+        "imports": [
+          "Mathlib.LinearAlgebra.Matrix.Block"
+        ],
+        "object_sha256": "f290c2f5993e6eb2b279836636481f860a14fd034d373855c68cee47b1bddab4",
+        "readback": "current",
+        "source_sha256": "186e170595d37205b71951b38607a739637292f4033e47553f124f83647d7af3"
+      },
+      "TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant": {
+        "dependency_key": "canonical:a0763e319d4de10372bbc16e5914a0b61df4b06f920c68c7a3896b6d00398638",
+        "imports": [
+          "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+          "Mathlib.RingTheory.Polynomial.Resultant.Basic",
+          "TauCeti.LinearAlgebra.Matrix.Polynomial",
+          "TauCeti.RingTheory.Polynomial.Resultant.Basic"
+        ],
+        "object_sha256": "29c4f9f14b9ec1cb258299fd61e678e95f5e23ba0af08202834861f6a8029a9d",
+        "readback": "current",
+        "source_sha256": "02184bf1d1f311e1f045cbebfbc2e7631dd5cf3da064ff1308221505ea5146fa"
+      },
+      "TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse": {
+        "dependency_key": "canonical:8262f2022a93b30aad4308c0d53809e644a4b1447d879ce640acc46418f684bf",
+        "imports": [
+          "Mathlib.LinearAlgebra.Charpoly.Basic",
+          "Mathlib.LinearAlgebra.Charpoly.ToMatrix",
+          "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+          "TauCeti.Algebra.BigOperators.Finset.Range",
+          "TauCeti.LinearAlgebra.Matrix.Block",
+          "TauCeti.LinearAlgebra.Matrix.Diagonal"
+        ],
+        "object_sha256": "f094086f59f72110a1cd905b30d7b22618152291f35c9a6f6f76832316b59b5c",
+        "readback": "current",
+        "source_sha256": "8d2f2665fd9d295569651b94c87a511b92e09a7003d3c39d442d5850e81a2fc7"
+      },
+      "TauCeti.LinearAlgebra.Matrix.Charpoly.Roots": {
+        "dependency_key": "canonical:63aef75d050221a907efe154968bd83766d3fbe620fff7ab02f3c8c0a6de9fa8",
+        "imports": [
+          "Mathlib.Data.Multiset.Fintype",
+          "Mathlib.FieldTheory.IsAlgClosed.Basic",
+          "Mathlib.FieldTheory.IsAlgClosed.Spectrum",
+          "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+          "Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs",
+          "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs",
+          "Mathlib.RingTheory.Polynomial.Vieta",
+          "TauCeti.Algebra.Polynomial.Reverse",
+          "TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant",
+          "TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse"
+        ],
+        "object_sha256": "7b3f82966c8007242ccb63d030d17826347ecaa2f3f0692be981064645862556",
+        "readback": "current",
+        "source_sha256": "a2ac9093a8396e86487c1a43168e31d6489f2bd59ca00fe9e1ac315ada9758ef"
+      },
+      "TauCeti.LinearAlgebra.Matrix.Diagonal": {
+        "dependency_key": "canonical:d47c3240e673677f41700e9c10fddddb352ba626081ee613d79719e26a521162",
+        "imports": [
+          "Mathlib.Algebra.Group.Pi.Units",
+          "Mathlib.Data.Matrix.Basis",
+          "Mathlib.LinearAlgebra.Matrix.IsDiag",
+          "Mathlib.LinearAlgebra.Matrix.ToLin"
+        ],
+        "object_sha256": "732befbfc54285e889c515d0624310e1c54f9c0974bf8b2f3d968f9314f1529e",
+        "readback": "current",
+        "source_sha256": "ead0310b8492fce08dac8ac9f627a90178a44867160ca51c6dd32ee872328b15"
+      },
+      "TauCeti.LinearAlgebra.Matrix.Polynomial": {
+        "dependency_key": "canonical:ebaf095650ca24ac87f79b86f8e78a33f1ecef5149ae50074b827a7802857ab8",
+        "imports": [
+          "Mathlib.Algebra.Polynomial.AlgebraMap",
+          "Mathlib.Algebra.Polynomial.Degree.Defs",
+          "Mathlib.Algebra.Polynomial.Laurent",
+          "Mathlib.Algebra.Polynomial.Reverse",
+          "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+          "Mathlib.LinearAlgebra.Matrix.ToLin",
+          "Mathlib.Tactic.ComputeDegree",
+          "TauCeti.Algebra.Polynomial.BigOperators",
+          "TauCeti.Algebra.Polynomial.Reverse",
+          "TauCeti.LinearAlgebra.End.Aeval"
+        ],
+        "object_sha256": "6f62a31d6fd41592fba08c962dc8a03f7e0114a4f10c4c6f442bfe7998b5088f",
+        "readback": "current",
+        "source_sha256": "93208a06100be5390657ab9ff7f81eb7ec7c96fc5c537f97491be34d662042d3"
+      },
+      "TauCeti.LinearAlgebra.TensorProduct.Basic": {
+        "dependency_key": "canonical:af15c54d63dacae3f7ab8db2db728fe2e2b727377581525008564a0c180e8ba3",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+          "Mathlib.LinearAlgebra.Contraction",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "Mathlib.LinearAlgebra.TensorProduct.Associator",
+          "Mathlib.LinearAlgebra.TensorProduct.Lift",
+          "Mathlib.RingTheory.TensorProduct.Basic"
+        ],
+        "object_sha256": "0d353456fca8da3d9b753d1258f5301f8cf58b57009e3994b58d3efad626fec1",
+        "readback": "current",
+        "source_sha256": "6feb65d948edad336833b3571134288165f3a1f61e854147fdc1e25f569601e2"
+      },
+      "TauCeti.LinearAlgebra.TensorProduct.Basis": {
+        "dependency_key": "canonical:40a3bcdbe582f62666d2c6669a183b33ea7021482016ead3668ee6d60a149fc5",
+        "imports": [
+          "Mathlib.LinearAlgebra.Matrix.Basis",
+          "Mathlib.LinearAlgebra.TensorProduct.Basis",
+          "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+          "TauCeti.LinearAlgebra.TensorProduct.Basic"
+        ],
+        "object_sha256": "bf20a3c2d4fa2f009bf63285dfa5ebce127b5acae4d72e2c8ee15fdf25a7915f",
+        "readback": "current",
+        "source_sha256": "1377bf5a167973fb3602ef3cf0c3decb949f7124d44818142b912f61ec7e7c4b"
+      },
+      "TauCeti.LinearAlgebra.TensorProduct.Separation": {
+        "dependency_key": "canonical:5060c213c25b7771231d4e867f97bbd47f4685020a24594a99e15638f5b95ced",
+        "imports": [
+          "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "TauCeti.LinearAlgebra.TensorProduct.Basis"
+        ],
+        "object_sha256": "c0601000bb36cc23c39096aeee19f6f79a868456d384283364705e763192a442",
+        "readback": "current",
+        "source_sha256": "0b1841421fabd92347938c09eecdacd2bdbb216ba88cccadb31f2e5e8f7af3fa"
+      },
+      "TauCeti.LinearAlgebra.Trace.Basic": {
+        "dependency_key": "canonical:2dbcc96984ebd601bf967ba39c5fff12aed7999b063c8e0541da46d583f3774e",
+        "imports": [
+          "Mathlib.LinearAlgebra.Dimension.Free",
+          "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+          "Mathlib.LinearAlgebra.Trace"
+        ],
+        "object_sha256": "7f6de9d5be0941f917c7ff440e73690bb187935c631624b1b6768ffdfd24c7f7",
+        "readback": "current",
+        "source_sha256": "a1fc17c5f980f6000941185bbf6c679867f8c92f79e3ef2a56d4923845e6b6cd"
+      },
+      "TauCeti.RepresentationTheory.Character.Basic": {
+        "dependency_key": "canonical:bfb4d3b88948a573cef1bb1231284566fdd2d9d15b9ac2ee7795c0ae41990690",
+        "imports": [
+          "Mathlib.RepresentationTheory.Character",
+          "TauCeti.LinearAlgebra.Trace.Basic"
+        ],
+        "object_sha256": "769b3fb7109abc5ddddc4e87929c3cc6403e06c89ff99741a65c8aed33049b88",
+        "readback": "current",
+        "source_sha256": "2562bdc7bb25f8552e7710cef2d27b8cb61970cc24585b16cbd61336c08a28e0"
+      },
+      "TauCeti.RepresentationTheory.CharacterTable.ClassFunction": {
+        "dependency_key": "canonical:0928d3e4404157b5a67def670345e04517e81f378b809083095d136a59e050f7",
+        "imports": [
+          "Mathlib.Algebra.Group.ConjFinite",
+          "Mathlib.LinearAlgebra.Dimension.Constructions",
+          "TauCeti.RepresentationTheory.Character.Basic"
+        ],
+        "object_sha256": "2956fec575571c922623ef194d6a6664d144f9a4ee4ad7bd0d9b98584416ddb3",
+        "readback": "current",
+        "source_sha256": "e6af03f1fedd007ef5bb5dad17efc177c8bedbf0f15d83deed2c4246f053f779"
+      },
+      "TauCeti.RepresentationTheory.CharacterTable.Values": {
+        "dependency_key": "canonical:368ad0c29a9a59abef942e2ff5bb6c4062ce4c792372a78479cab8e6250832bc",
+        "imports": [
+          "Mathlib.Algebra.GCDMonoid.IntegrallyClosed",
+          "Mathlib.RepresentationTheory.Character",
+          "TauCeti.LinearAlgebra.End.FiniteOrder",
+          "TauCeti.RepresentationTheory.CharacterTable.ClassFunction",
+          "TauCeti.RingTheory.RootsOfUnity.Adjoin"
+        ],
+        "object_sha256": "d8339072bd7b4c5c3d41e5b84e07e594ccb1895be11219ebe43c9cf4a3bf3df8",
+        "readback": "current",
+        "source_sha256": "489cd47b38bd8f09b44a5234127e8b0fd79f0374087ba307ed7eefa4f3433889"
+      },
+      "TauCeti.RepresentationTheory.Intertwining": {
+        "dependency_key": "canonical:9d53574dfabead990dd599f9553c6045a1471216a26f7bd8e043f798bccc2bad",
+        "imports": [
+          "Mathlib.LinearAlgebra.Basis.Defs",
+          "Mathlib.RepresentationTheory.Intertwining"
+        ],
+        "object_sha256": "b264db0b2b61f638a1b4c4f00f083c3448e79b205a73b4e205b8fe4888e50e4b",
+        "readback": "current",
+        "source_sha256": "df507302512029f6437768c1df900e29bb5fd0a6e880fc0a550bce29b6767728"
+      },
+      "TauCeti.RepresentationTheory.Irreducible": {
+        "dependency_key": "canonical:b75c5374f95b7f53c104fe35e65a08f59e09ba2366202f5c81227074bdc3a48c",
+        "imports": [
+          "Mathlib.RepresentationTheory.Irreducible",
+          "Mathlib.RepresentationTheory.Semisimple",
+          "Mathlib.RingTheory.SimpleModule.Rank",
+          "TauCeti.LinearAlgebra.TensorProduct.Separation",
+          "TauCeti.RepresentationTheory.Subrepresentation",
+          "TauCeti.RingTheory.KrullSchmidt.Indecomposable",
+          "TauCeti.RingTheory.Semisimple.DoubleCentralizer",
+          "TauCeti.RingTheory.Semisimple.Schur"
+        ],
+        "object_sha256": "3abc7625a8f41e63ac7cc83208bf743ce7f408e06a13a40d6bbe0d79d31915f9",
+        "readback": "current",
+        "source_sha256": "3c75c1b8e7ec725955525c3f274827f127533101829a2d707c485320b24136a8"
+      },
+      "TauCeti.RepresentationTheory.Subrepresentation": {
+        "dependency_key": "canonical:c5afffe68b48d81105a4be84b1fec2c86be09ae0789fa4a2fa04469c6345e5dc",
+        "imports": [
+          "Mathlib.RepresentationTheory.Irreducible",
+          "Mathlib.RingTheory.SimpleModule.Basic",
+          "TauCeti.RepresentationTheory.Intertwining"
+        ],
+        "object_sha256": "740a94104f074ca74ae086084bb80e14e792722d707cd19b4710522e5f618566",
+        "readback": "current",
+        "source_sha256": "49b39488f4520bc506e8f8c234ba13e801d89af0b84f4c1ef3450cb5b5398fe6"
+      },
+      "TauCeti.RingTheory.KrullSchmidt.Indecomposable": {
+        "dependency_key": "canonical:0c60ae36524df3f4102b438cf507cbec19a05acbf8ff9aba0885f743f0eccbb4",
+        "imports": [
+          "Mathlib.RingTheory.FiniteLength",
+          "Mathlib.RingTheory.Nilpotent.Basic",
+          "Mathlib.RingTheory.SimpleModule.Basic",
+          "TauCeti.LinearAlgebra.End.Basic",
+          "TauCeti.RingTheory.LocalRing.Basic"
+        ],
+        "object_sha256": "7725a2a137a8c79c8b0634f5a822c7ae33121fab602d0b712d082204cdff46a9",
+        "readback": "current",
+        "source_sha256": "7d131e7daf1b8d6ad33d0d54720a303fd64e0e70b4108586a03adee9278e3024"
+      },
+      "TauCeti.RingTheory.LocalRing.Basic": {
+        "dependency_key": "canonical:1e03d3d16987f062740b5ec3c4ac274621acacd5455643048a603ad61fd05256",
+        "imports": [
+          "Mathlib.Algebra.CharP.Two",
+          "Mathlib.Data.Int.GCD",
+          "Mathlib.RingTheory.Coprime.Basic",
+          "Mathlib.RingTheory.LocalRing.Basic",
+          "Mathlib.RingTheory.LocalRing.ResidueField.Basic"
+        ],
+        "object_sha256": "fd4daf2e3d007927f54c7aad5ced5586d7393a93a154a0a9c2f571a8374d8a61",
+        "readback": "current",
+        "source_sha256": "f435dc44d1b34e4c38a36590ecae616dd8864fb56f31cbcdc67a91a7275729c7"
+      },
+      "TauCeti.RingTheory.Polynomial.Resultant.Basic": {
+        "dependency_key": "canonical:cc517ecc85deae763305eb9572171e3ae490cc6355c0cec6bf34059c90883ba5",
+        "imports": [
+          "Mathlib.RingTheory.Henselian",
+          "Mathlib.RingTheory.Jacobson.Ideal",
+          "Mathlib.RingTheory.Polynomial.Resultant.Basic",
+          "TauCeti.Algebra.Polynomial.Degree.Operations"
+        ],
+        "object_sha256": "0acf2b3ebc28bc792b5713ddfa4e612ecfa817373efcc646ecefa25f4ca2b1d5",
+        "readback": "current",
+        "source_sha256": "6bf423181dd430e38b7845ee9139b85076dabadb3fc34785d98ac31ba56ac3da"
+      },
+      "TauCeti.RingTheory.PowerBasis": {
+        "dependency_key": "canonical:97d92077bc61a0c83e099524d648cc102f651e528725e2dee1ed7224a7046f8f",
+        "imports": [
+          "Mathlib.LinearAlgebra.Charpoly.ToMatrix",
+          "Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly",
+          "Mathlib.RingTheory.PowerBasis"
+        ],
+        "object_sha256": "868a52a4520fe32caa2502e34e50171b8344c1aa85dec9b3edcf4d0af0de1361",
+        "readback": "current",
+        "source_sha256": "20ee972e4fa3c400cab14807aa953682fbf41af4626151dec332f01fa150acef"
+      },
+      "TauCeti.RingTheory.RootsOfUnity.Adjoin": {
+        "dependency_key": "canonical:291a4da8991515bab7384a23555873d71ee739b4d64815bab59dc5a7ac643665",
+        "imports": [
+          "Mathlib.FieldTheory.Finite.Basic",
+          "Mathlib.FieldTheory.IntermediateField.Adjoin.Basic",
+          "Mathlib.RingTheory.RootsOfUnity.Minpoly",
+          "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+          "TauCeti.RingTheory.PowerBasis"
+        ],
+        "object_sha256": "df86b1d7bb6128ebae4d45890fcd3bda6ec117bd687e30fcad45f1724d720a26",
+        "readback": "current",
+        "source_sha256": "8469da0c105dbafe4c986298d858f11df92b16761ae03e2ca1e5adbcdeb407f6"
+      },
+      "TauCeti.RingTheory.Semisimple.DoubleCentralizer": {
+        "dependency_key": "canonical:3e3eccc8050e1ac329fdd14d43aa533e813fbd7ce682062a1f0dac88c7f237cc",
+        "imports": [
+          "Mathlib.LinearAlgebra.Basis.VectorSpace",
+          "Mathlib.RingTheory.SimpleRing.Basic",
+          "TauCeti.LinearAlgebra.End.Centralizer",
+          "TauCeti.RingTheory.SimpleModule.Basic"
+        ],
+        "object_sha256": "529abc4e2004ec8ce4c1af0857be34c850e58678f6a3c470b41ddd01c1129a2e",
+        "readback": "current",
+        "source_sha256": "0fd4ba1ede4917d2c2795ebd3bbbce6aeadd201e9997deec78cd0aba3006beec"
+      },
+      "TauCeti.RingTheory.Semisimple.Schur": {
+        "dependency_key": "canonical:fdd6c9ba7ac139051c57fdbcf31aea841e953db0a198cad3a5ebc461c1663b19",
+        "imports": [
+          "Mathlib.LinearAlgebra.Matrix.FiniteDimensional",
+          "Mathlib.RepresentationTheory.AlgebraRepresentation.Basic",
+          "TauCeti.Algebra.Module.Equiv.Basic"
+        ],
+        "object_sha256": "4c7e8caed8da051e1608e9b13815f7d1572e7847f1f994cd2a41e0920d1718e8",
+        "readback": "current",
+        "source_sha256": "d950e23a7ce0ce3db3f04ae48d2605055f8aeeb601d9d105a620dd55017d5845"
+      },
+      "TauCeti.RingTheory.SimpleModule.Basic": {
+        "dependency_key": "canonical:6be20ac9ec0dc32c5202478de05c101a0dba25093566677581282dfb270ab90d",
+        "imports": [
+          "Mathlib.Algebra.Module.Torsion.Basic",
+          "Mathlib.RingTheory.SimpleModule.Basic"
+        ],
+        "object_sha256": "ba99069df7f7cb6592ae52e350cf7451a984a34ddd4b39a60806e4c8735593cb",
+        "readback": "current",
+        "source_sha256": "2b3c329bdca5df9eafd2ba342262533213b11700299cb59dfbcea9e959705283"
+      }
+    },
+    "targets": [
+      "KiwiLean.S0047.SplitAssociatorSigns"
+    ]
+  },
+  "strict_flags": [
+    "-DwarningAsError=true",
+    "--error=hasSorry",
+    "-j1"
+  ],
+  "toolchain": "Lean 4.35.0"
+}
