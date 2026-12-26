@@ -1,0 +1,138 @@
+{
+  "core_commit": "ad686634f9a35312cb2ed54f5a8657b689a19a33",
+  "error_policy": "warningAsError and error=hasSorry",
+  "lean": "4.35.0",
+  "modules": {
+    "Finite26MomentPilot": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "94e61324f98b8c5f5046b47ba268d4175edb0abe9deee35de722efe97a95c51a",
+      "source_sha256": "66d31a28e6745f427906317edc464c2a0e8d9e90c151c67e3976f525e4c157e9"
+    },
+    "Finite26PrefixMoments": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeInputs": "overlay:784cbc40696fe339d145266d29045837c0faf932126a2e8e26cb10393bd3e7f4"
+      },
+      "olean_sha256": "edcbf1599b41d77d172ffde8138e004ed4f6a5946c3943dc67bae71ffaab4564",
+      "source_sha256": "7c4d91fc6d6646b244ee7f4004c4a86b3532875c604d1d9eff9e26100a846458"
+    },
+    "Finite26Shape4": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26Trace4Part0": "overlay:fc904a6c346dd4a64bc586391f876d3fcc35426e374d28bf8f624429dfa3e83d",
+        "KiwiLean.S0047.Finite26Trace4Part1": "overlay:e26a08874ae766b76683dba2d0999bb37ca5822bb87c08329e3c2f2ac6ea57da",
+        "KiwiLean.S0047.Finite26Trace4Part2": "overlay:289fc31d87e68775c3c0a35629a21241c635a77721aada655a7242b495d65f4d",
+        "KiwiLean.S0047.Finite26Trace4Part3": "overlay:becde8e28f1ef815854a2ff9aba0cfe2d2f65b3cf7fd9d83274327f4078162c0",
+        "KiwiLean.S0047.Finite26Trace4Part4": "overlay:dbb7f2c471c2fe1f9d7535c02ca9a0d1c855691ea71bfcc7c27d3695e7576887",
+        "KiwiLean.S0047.Finite26Trace4Part5": "overlay:baa787f4930c1d0dda515ca1ef13eba88aeef3a391e1d5d8e2ef36eae0e9b424",
+        "KiwiLean.S0047.Finite26Trace4Part6": "overlay:5f2f11c7740528baba4a12c8f5b92d1f716ffa642da8418667b6ac8473f8d77a",
+        "KiwiLean.S0047.Finite26Trace4Part7": "overlay:8c6af7c349a3f3c29d760e4cd7f7d79efe2fbbf53c416f3b9298c4ac6759c50e"
+      },
+      "olean_sha256": "164ad2a5568b6f1cddbb0da07280d7e470b5f33feef7071ffa1dfc74d061c98c",
+      "source_sha256": "23c8b3ce421585254cc2fee158ff817bd2c311c65489989d55feddd1cb635f37"
+    },
+    "Finite26Shape5": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26Trace5Part0": "overlay:e18f60ae86d0564b998bec49d546fad086d9183d3cea3dde625642f1b2df3cb8",
+        "KiwiLean.S0047.Finite26Trace5Part1": "overlay:472defa78e90f43593c85bc4c9080a8a0497b5af6565719dc1e343abdfd563a3",
+        "KiwiLean.S0047.Finite26Trace5Part2": "overlay:2b8ab33d98aa5a8d069be6a6b80197e90f021dcd74d167d63e2295596e15a278",
+        "KiwiLean.S0047.Finite26Trace5Part3": "overlay:f32d676287dfc09f98c136ba8c6a725bbd2e57c76e0255cfe12f2fb5bd9a094a",
+        "KiwiLean.S0047.Finite26Trace5Part4": "overlay:7e971c65165af5ef57c83d3856a8adf17990b4c620fff82d65bf86f4050a8910"
+      },
+      "olean_sha256": "7144317055b8249c814ef1c2b814dcafb647d9deaa4530588995e2ba929074d1",
+      "source_sha256": "58fb4e5270e095f6d6d5736e6c151018575ece3d7320f61f491f9e7e24310199"
+    },
+    "Finite26Trace4Part0": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "381aad190bd8e1d7dc7e346f5684bff823b2439300caf0163bc671118c7ea419",
+      "source_sha256": "e59162a421ed77d85a8f91e8e1ff63f9e6bedd8ddd9a2707a5f12995fe55d65f"
+    },
+    "Finite26Trace4Part1": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "51efffb76f65aef3741be09eda78163b8d1342711ed4d58136079f8c7782388a",
+      "source_sha256": "67234c9cb42e67175a5a54ed73dd482cf88671eaed04f7c03e5e4e6475faf3fb"
+    },
+    "Finite26Trace4Part2": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "addc17b63f3c37b02ec363525e6fbbaf8d397881c5f4b042dbe92b6c153d238a",
+      "source_sha256": "b684d096bc270e5679ebbade20a28abf174337d364360e8823024fde28458ca5"
+    },
+    "Finite26Trace4Part3": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "025c3f1c71b6d8b83aaac2832313a14d6af2a9bd373d3f46d2e8c9e482f4a6e2",
+      "source_sha256": "02ea7ce03eb9debeda25ce92a4053c1a05d755d772a6c5116dfe13ff328c2f13"
+    },
+    "Finite26Trace4Part4": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "a9010f11de09fd9cbbdaf5d12b9235fd4d2530c384cffd3194363d0c8ae06a41",
+      "source_sha256": "6a0ff4c2d61b3c97fb7afa648b9eb4ca4ee45c1e27f5541ca3a0704e9741ef7e"
+    },
+    "Finite26Trace4Part5": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "c962b3bd8e8d929f7e144302a87ad58198c24a066b9ea6c792e844869e9347c7",
+      "source_sha256": "52db60c623525cffa834812e6b72af2b678bc5627a2177054789dfd1e5c749f6"
+    },
+    "Finite26Trace4Part6": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "856cbbb47d0cdaeaf22d1435aae573c0fdbd68157ab404504ad6564dfc204d2a",
+      "source_sha256": "b1630e05039efec351177f39206dd439957ed81b722e603d1ea69f0fed799a36"
+    },
+    "Finite26Trace4Part7": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "624601eaaf08dfe868e3b4eafeb882ae321926ab35a05a36f2af5f99c6260465",
+      "source_sha256": "d0f33d3e6e6ef767abde4f03bc86fd23c2fd50c1d3886f5959567cb068c4cbe9"
+    },
+    "Finite26Trace5Part0": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "7f6c7f6f6b1a7ffb4901958ca249e9f4767998b5eb375eb1a0f2af3a9b455692",
+      "source_sha256": "17e9a0c8a890eff758faa45fcf0a7eb83efe0df2bce0320ea55fbe6d907fc23e"
+    },
+    "Finite26Trace5Part1": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "9bdbebbd6018e09e1f6509d1e6bdebcc9a932dfb94e585002258505d8028bf3c",
+      "source_sha256": "4b7b0621b0f1e7014262d4ec52056927dd3a82e398aa2895da07fda471e716c2"
+    },
+    "Finite26Trace5Part2": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "cc72fdf004acc35b174ef7f916ece9f311d148342226a3bd90d6009c59de7526",
+      "source_sha256": "c629b85a704cb4262eaf68d96f03175fd6b9fa55ad1485e241858770077518a8"
+    },
+    "Finite26Trace5Part3": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "32dc230977f86bfc68c9011229c911e04a34dafbb738c478027df2b0848c1a63",
+      "source_sha256": "33f6aa49126a1d85d23ab4090e65a8c51b3fd693f7592da5e37ebf07c8665406"
+    },
+    "Finite26Trace5Part4": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.Finite26PrefixMoments": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d"
+      },
+      "olean_sha256": "8af7867fe540a6c7d5b937fa90467b9efd91a91b66abbe4670e2b4b8b39a195b",
+      "source_sha256": "1244e02acfc4b3888e957ae1946d882723496b45be4d38384fff862c00446f7b"
+    }
+  },
+  "scope": "The recurrence and integer sign-test layer only. Both signs pass the finite-prefix bound for (2^4,1^18) on a 277-class prefix and (2^5,1^16) on a 171-class prefix. This is not an end-to-end certified Specht multiplicity, the entire degree, or the ranked statement."
+}

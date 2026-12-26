@@ -1,0 +1,58 @@
+import KiwiLean.S0047.FiniteOracle26NativeInputs
+
+/-! Additive certificate for actual signed prefix correlations. Each finite character is
+checked once on a short list. Replacing it by a certified integer vector thereafter
+preserves the two correlations and the three squared norms simultaneously. -/
+namespace KiwiLean.S0047.FiniteAtlas26.NativeTargets.Sliced
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 35000
+
+abbrev Moments := ℤ × ℤ × ℤ × ℤ × ℤ
+
+def tallyBy (L : List (Entry × ℤ)) : Moments :=
+  ((L.map fun ez => (ez.1.weight:ℤ)*ez.1.rank true*ez.2).sum,
+   (L.map fun ez => (ez.1.weight:ℤ)*ez.1.rank false*ez.2).sum,
+   (L.map fun ez => (ez.1.weight:ℤ)*(ez.1.rank true)^2).sum,
+   (L.map fun ez => (ez.1.weight:ℤ)*(ez.1.rank false)^2).sum,
+   (L.map fun ez => (ez.1.weight:ℤ)*ez.2^2).sum)
+
+def tally (F : NativeChars.RowEvaluator) (v : List ℕ) (L : List Entry) : Moments :=
+  tallyBy (L.map fun e => (e,e.value F v))
+
+def usingValues (L : List Entry) (Z : List ℤ) : Moments := tallyBy (L.zip Z)
+
+theorem tally_values (F : NativeChars.RowEvaluator) (v : List ℕ) (L : List Entry) :
+    tally F v L = usingValues L (L.map fun e => e.value F v) := by
+  apply congrArg tallyBy
+  induction L with
+  | nil => rfl
+  | cons e L ih => exact congrArg (List.cons (e,e.value F v)) ih
+
+theorem tally_append (F : NativeChars.RowEvaluator) (v : List ℕ) (A B : List Entry) :
+    tally F v (A++B) = tally F v A + tally F v B := by
+  simp only [tally,tallyBy,List.map_append,List.sum_append,Prod.mk_add_mk]
+
+def accepts (n : ℕ) (U : Bool → ℤ) (p : Bool) (m : Moments) : Bool :=
+  let r := if p then m.1 else m.2.1
+  let x := if p then m.2.2.1 else m.2.2.2.1
+  decide (0 < r ∧ (U p-x)*((n.factorial:ℤ)-m.2.2.2.2) < r^2)
+
+theorem listGood_tally (n : ℕ) (F : NativeChars.RowEvaluator) (U : Bool → ℤ)
+    (L : List Entry) (v : List ℕ) (p : Bool) :
+    listGood n F U L v p = accepts n U p (tally F v L) := by
+  cases p <;> simp [listGood,accepts,tally,tallyBy,Function.comp_def]
+
+theorem target_of_moments (v : List ℕ) (m : Moments)
+    (H : tally NativeChars.fitted v (entries.take (limit v)) = m)
+    (hs : accepts 26 NativeWeights.U true m = true)
+    (ha : accepts 26 NativeWeights.U false m = true) : targetCheck v = true := by
+  unfold targetCheck sixOffCheck
+  split
+  · rfl
+  · simp only [listCheck,listGood_tally,H,hs,ha,Bool.and_true,Bool.or_true]
+
+#print axioms tally_values
+#print axioms target_of_moments
+end
+end KiwiLean.S0047.FiniteAtlas26.NativeTargets.Sliced
