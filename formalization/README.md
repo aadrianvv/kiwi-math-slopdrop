@@ -4,6 +4,14 @@ This project tracks formal statements and proofs for selected results in the
 parent repository. It uses Lean 4.35.0 and pins mathlib and its dependencies in
 `lake-manifest.json`.
 
+## Graphical partitions and dominance (R007)
+
+[The full theorem](KiwiLean/R007/PartitionConstants.lean) gives positive
+leading constants for graphicality at even sizes and comparability of
+two independent uniform partitions. Conjugate dominance shares the
+graphicality constant. [Scope and replay](R007-SCOPE.md) give the
+normalizations and both ratio limits.
+
 ## Natural affine reconstruction (P26b / R420)
 
 [Both ranked theorems](KiwiLean/R420/NaturalAffineComplete.lean) are

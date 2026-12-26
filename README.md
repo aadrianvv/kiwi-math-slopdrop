@@ -67,7 +67,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">15</td><td align="right">0</td><td align="right">0</td><td align="right">36</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">14</td><td align="right">0</td><td align="right">0</td><td align="right">37</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -81,7 +81,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2250</td><td align="right">23</td><td align="right">5</td><td align="right">92</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2249</td><td align="right">23</td><td align="right">5</td><td align="right">93</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -118,7 +118,7 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 | **9.** | [Minimum volume product for real subspaces of Lᵖ, 1 < p < 2](results/discrete-geometry-and-tilings/r192-lp-subspaces-volume-product/PROOF.md) | R192 | ✅ | [✓](review/reports/r192.md#5-prior-work) |
 | **10.** | [Schäffer’s unrestricted girth conjecture](results/discrete-geometry-and-tilings/s0002-schaffer-girth/PROOF.md) | S0002 | ✅ | [✓](review/reports/s0002.md#5-prior-work) |
 | **11.** | [Exponential Riesz bases on convex domains](results/analysis-probability-and-optimization/r403-riesz-bases-convex-domains/PROOF.md) | R403 | ✅ | [✓](review/reports/r403.md#5-prior-work) |
-| **12.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](review/reports/r007.md#5-prior-work) |
+| **12.** | [Asymptotics for graphical partitions and dominance probabilities](results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ✅ | [✓](review/reports/r007.md#5-prior-work) |
 | **13.** | [Translinearity implies bounded merge-width](results/graphs-and-algorithms/r399-translinear-merge-width/PROOF.md) | R399 | ✅ | [✓](review/reports/r399.md#5-prior-work) |
 | **14.** | [Sharp order for discrete slicing in every codimension](results/discrete-geometry-and-tilings/r193-sharp-discrete-slicing/PROOF.md) | R193 | ✅ | [✓](review/reports/r193.md#5-prior-work) |
 | **15.** | [Dembo’s Brownian continuum cover-time law](results/analysis-probability-and-optimization/s0003-dembo-brownian-cover/PROOF.md) | S0003 | ⬜ | [✓](review/reports/s0003.md#5-prior-work) |

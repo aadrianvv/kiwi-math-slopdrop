@@ -8,7 +8,7 @@
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](../../review/reports/r007.md#5-prior-work) | 05A17 | 05C 60C | assigned |
+| **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ✅ | [✓](../../review/reports/r007.md#5-prior-work) | 05A17 | 05C 60C | assigned |
 | **107.** | [Prime linear forms in orbit algebras](../../projects/cameron-orbit-algebras/PRIME-FORMS.md) | P27a | ⬜ | [✓](../../review/reports/r435.md#5-prior-work) | 05E | 20B 13A | assigned |
 | **107.** | [Polynomiality for transitive orbit algebras](../../projects/cameron-orbit-algebras/TRANSITIVE.md) | P27b | ⬜ | [✓](../../review/reports/r436.md#5-prior-work) | 05E | 20B 13A | assigned |
 | **110.** | [Pouzet’s polynomial profile conjecture in every binary signature](../../results/enumerative-combinatorics/s0055-pouzet-binary-profile-quasipolynomial/PROOF.md) | S0055 | ⬜ | [✓](../../review/reports/s0055.md#5-prior-work) | 05A15 | 03C13 06A | assigned |

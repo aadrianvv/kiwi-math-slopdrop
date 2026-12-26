@@ -558,7 +558,7 @@ The following entries have a different primary field.
 
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
-| **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](../../review/reports/r007.md#5-prior-work) | 05A17 | 05C 60C | assigned |
+| **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ✅ | [✓](../../review/reports/r007.md#5-prior-work) | 05A17 | 05C 60C | assigned |
 | **31.** | [Breen et al. Kemeny question: eventual exact barbell maximizer](../../results/graphs-and-algorithms/s0007-kemeny-eventual-barbell/PROOF.md) | S0007 | ✅ | [✓](../../review/reports/s0007.md#5-prior-work) | 05C81 | 60J10 05C50 | assigned |
 | **38.** | [Joint Gaussian approximation for random hulls, including unbounded log-concave laws](../../projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md) | R551 | ⬜ | [✓](../../review/reports/r551.md#5-prior-work) | 60D | 52A22 60F | assigned |
 | **39.** | [Boundary-sampled polytope flags and fluctuations](../../results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](../../review/reports/s0008.md#5-prior-work) | 52A22 | 60D05 60F05 52B05 | assigned |

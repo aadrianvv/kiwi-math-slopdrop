@@ -9,7 +9,7 @@ A ✓ in **Rev.** opens the novelty assessment. **Status** shows proof method an
 | # | Result | ID | Status | Rev. |
 |---:|:---|:---:|:---:|:---:|
 | | **Tier 1. Signature results** (1) | | | |
-| **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ⚙️ | [✓](../../review/reports/r007.md#5-prior-work) |
+| **12.** | [Asymptotics for graphical partitions and dominance probabilities](../../results/enumerative-combinatorics/r007-graphical-partitions-and-dominance/PROOF.md) | R007 | ✅ | [✓](../../review/reports/r007.md#5-prior-work) |
 | | **Tier 2. Landmark results** (3) | | | |
 | **110.** | [Pouzet’s polynomial profile conjecture in every binary signature](../../results/enumerative-combinatorics/s0055-pouzet-binary-profile-quasipolynomial/PROOF.md) | S0055 | ⬜ | [✓](../../review/reports/s0055.md#5-prior-work) |
 | **120.** | [A sharp collision law for random two-dimensional orders](../../results/enumerative-combinatorics/r570-aldous-brightwell-coincidence/COLLISION.md) | R570 | ⬜ | [✓](../../review/reports/r570.md#5-prior-work) |

@@ -1,0 +1,27 @@
+import KiwiLean.R007.PinBoxes
+/-! Factor an exterior box from every finite-interval test event. -/
+set_option autoImplicit false
+noncomputable section
+namespace KiwiLean.R007.Gaussian
+open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4a KiwiLean.P4a.Isonormal
+open scoped ENNReal
+variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    {J : Gaussian.Driving →ₗᵢ[ℝ] (Lp ℝ 2 P)}
+theorem pin_factor (law : ∀ u, HasLaw ⇑(J u) (gaussianReal 0 (‖u‖₊^2)) P)
+    (T d a b : ℝ) : P.real (finiteGrid J T d ∩ whiteBox J T a b) =
+      P.real (finiteGrid J T d) * P.real (whiteBox J T a b) := by
+  let U := {y : ℝ → ℝ | ∀ i : ℚ, y (grid T i) ≤ d*boxWall T (grid T i)}
+  let W := {y : Bool → ℝ | ∀ i : Bool, y i ∈ Icc a b}
+  have Um : MeasurableSet U := by
+    simp only [U,ofPred_forall]
+    exact MeasurableSet.iInter fun i => measurableSet_le (measurable_pi_apply _) measurable_const
+  have Wm : MeasurableSet W := by
+    simp only [W,ofPred_forall]
+    exact MeasurableSet.iInter fun i => (measurable_pi_apply i) measurableSet_Icc
+  have H := congrArg ENNReal.toReal ((independent_endpoints law T).measure_inter_preimage_eq_mul U W Um Wm)
+  rw [ENNReal.toReal_mul] at H
+  change (P ((fun w s => J (interior T s) w) ⁻¹' U ∩ (fun w i=>J (exterior T i) w) ⁻¹' W)).toReal = _
+  exact H
+
+#print axioms pin_factor
+end KiwiLean.R007.Gaussian
