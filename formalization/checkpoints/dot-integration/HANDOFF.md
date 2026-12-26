@@ -364,6 +364,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [FiniteAtlas27Target](../../KiwiLean/S0047/FiniteAtlas27Target.lean) reduces the two-column exception to source data and energy identities using fifty conjugacy classes. The checkpoint also contains the two finite lookup trees, [one batch of degree-26 checks](../../KiwiLean/S0047/FiniteAtlas26Block6.lean) and [the recipe tree verifier](../../KiwiLean/S0047/FinitePieceTree.lean). Neither degree is counted as a complete endpoint.
 
+## Continuum cover times
+
+[CenterShift](../../KiwiLean/S0003/CenterShift.lean) gives the large centering root, its expansion and the change in intensity when the detection radius shrinks. [Fluctuation](../../KiwiLean/S0003/Fluctuation.lean) proves the Gumbel limit for the infimum of covering times in either ball convention given the finite mesh estimates. [CoverMoments](../../KiwiLean/S0003/CoverMoments.lean) gives the absolute moments from the window bounds. [SliceCount](../../KiwiLean/S0003/SliceCount.lean) counts chambers of finite hyperplane arrangements. The Brownian vacancy and tail estimates on the manifold remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
