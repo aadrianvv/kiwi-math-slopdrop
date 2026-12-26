@@ -1,0 +1,34 @@
+{
+  "scope": "R405: prove Hurwitz omission in actual spherical limit charts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "HurwitzOmission": {
+      "source": "6bd9803211b8cd13a9cc2ff6b240a70f9a3ad971bf4fcb15fb0744ac9ca2cfa2",
+      "olean": "ca2206a7aed3725326ac7bb266d33f1227a5fd6e186df7cad851bdd01619c55c",
+      "imports": {
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Complex.AbsMax": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.UniformSpace.LocallyUniformConvergence": "external"
+      }
+    },
+    "ChartedOmission": {
+      "source": "b44ede63770b1ae1494ce380d65bcca7c2c08a1df0eda133e3e0039683ce0cf1",
+      "olean": "fcfcb4a0f8d037474c8f234bd7b0dafae2f36d45427f432cd6bedf5986f8f05c",
+      "imports": {
+        "KiwiLean.R405.HurwitzOmission": "overlay:f6af376585650daacf7de68e7d6d2d264a749555a29a662d50770d80fd9c8d08",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit": "external",
+        "Mathlib.Topology.UniformSpace.HeineCantor": "external"
+      }
+    }
+  }
+}
