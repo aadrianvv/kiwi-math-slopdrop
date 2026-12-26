@@ -1,0 +1,263 @@
+{
+  "checked_modules": [
+    {
+      "axioms_printed": [
+        [
+          "KiwiLean.S0047.BlockSkew.Pieri.vertical_gate",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "KiwiLean.S0047.BlockSkew.Pieri.exact_pieri_inverse",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "KiwiLean.S0047.BlockSkew.Pieri.first_row_pieri_inverse",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ],
+      "module": "KiwiLean.S0047.FinitePieriVerticalInversion",
+      "wall_seconds": 2.79
+    },
+    {
+      "axioms_printed": [
+        [
+          "KiwiLean.S0047.BlockSkew.Pieri.true_interlacing_gate",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "KiwiLean.S0047.BlockSkew.Pieri.first_actual",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ],
+      "module": "KiwiLean.S0047.FinitePieriRowGate",
+      "wall_seconds": 2.66
+    },
+    {
+      "axioms_printed": [
+        [
+          "KiwiLean.S0047.BlockSkew.maximal_pieri_unique",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "KiwiLean.S0047.BlockSkew.off_diagonal_pieri",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ],
+      "module": "KiwiLean.S0047.FiniteBlockPieriDepth",
+      "wall_seconds": 2.14
+    }
+  ],
+  "fresh_check": "Permanently retained exact Lean source and object SHA256 plus recursive-import signature. Each target was compiled with warnings and sorry rejected. Printed declarations below have only Lean standard axioms.",
+  "scope": "Exact finite horizontal-Pieri inversion by vertical strips, evaluated on the genuine row lengths and interlacing predicate of Young diagrams; off-diagonal terms strictly lose first-row depth. This package does not assume or prove the full signed occurrence of the 897 near-column targets.",
+  "scope_boundary": "No full proof of all degree-27 targets is attributed to an arithmetic inventory or a conditional representation-theoretic interface.",
+  "signature_census": {
+    "failed": {},
+    "local_modules": 15,
+    "modules": {
+      "KiwiLean.S0047.FiniteBlockPieriDepth": {
+        "dependency_key": "canonical:22c956324ce1f5f74a572a78d34dc29bd910c8e6b9c3002b99d150d1f501729f",
+        "imports": [
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "TauCeti.Combinatorics.Young.Interlacing"
+        ],
+        "object_sha256": "ff6d1981526c6d8fe0a35ac05ba1841fe87a06015eb2c0de1fec3343ec37b77e",
+        "readback": "current",
+        "source_sha256": "2f7c2f55f24b8e87aa665321e8db43b199621424477d1e26ba3c6133b7260e35"
+      },
+      "KiwiLean.S0047.FinitePieriRowGate": {
+        "dependency_key": "canonical:ac55a5dad2947b5d7d4d463f526469f829676685407691306dd417b34663aa83",
+        "imports": [
+          "KiwiLean.S0047.FinitePieriVerticalInversion",
+          "TauCeti.Combinatorics.Young.Interlacing"
+        ],
+        "object_sha256": "724b03bcb9e1ee5f951c4bbd5693bb7c1488253cc9e86380e413b1c6784c879f",
+        "readback": "current",
+        "source_sha256": "68afa550f2b3e6d3daf01bf31e441ee547535e6dc78925307e102a0741e1cea5"
+      },
+      "KiwiLean.S0047.FinitePieriVerticalInversion": {
+        "dependency_key": "canonical:eff7ff523263b3baf272a246c99cb58fecde6560c07b33aec61c11f1d6d5511a",
+        "imports": [
+          "Lean.Elab.Tactic.Omega",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+          "Mathlib.Data.List.Basic"
+        ],
+        "object_sha256": "97b601564ece63e9f9bea088650b48f6a6de840329fff904a5a013132376ce26",
+        "readback": "current",
+        "source_sha256": "962b1516c0009c11937004edba84317716979b21090c5453db55e3b6cc2d607f"
+      },
+      "TauCeti.Combinatorics.Enumerative.Partition.Basic": {
+        "dependency_key": "canonical:2e2c320ccd3074ba2f12ce6c7e4c1cd77bd3dea253a3582fbc849109d9a11c69",
+        "imports": [
+          "Mathlib.Combinatorics.Enumerative.Partition.Basic"
+        ],
+        "object_sha256": "48bd92f5dc437bbde08d6a5aea6462e9dad8d9f7f21348c2c1ec5d825818e92b",
+        "readback": "current",
+        "source_sha256": "5682174af161536cd16631ea367e7e3577af43a8e0146f24af51b8751707f038"
+      },
+      "TauCeti.Combinatorics.Enumerative.Partition.Conjugate": {
+        "dependency_key": "canonical:55d2f6bf1172340d9421b5a8decc40e8c8761caaa300fb4f0c1fb38fa30f7777",
+        "imports": [
+          "TauCeti.Combinatorics.Enumerative.Partition.Dominance",
+          "TauCeti.Combinatorics.Young.Partitions"
+        ],
+        "object_sha256": "8941cd33dd799b3ef2a152d159ab4f31ec0b4e93a419f5b89dfc11d8c639b0c3",
+        "readback": "current",
+        "source_sha256": "386518c39fa46cc33006cfe852b7586cb220281542f406a45d372e80527e39a5"
+      },
+      "TauCeti.Combinatorics.Enumerative.Partition.Dominance": {
+        "dependency_key": "canonical:30d49b202c44b73408d9c2824371a8c8126afa935482908cc75a174d72706dce",
+        "imports": [
+          "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+          "TauCeti.Combinatorics.Enumerative.Partition.Basic",
+          "TauCeti.Data.List.Lex"
+        ],
+        "object_sha256": "3657152dfe91f5e345610bfa846c892e94e0e2cafb7c2c7fa1d722ab5c092a6b",
+        "readback": "current",
+        "source_sha256": "d8b622d0d527ae55f22f3b45bef8b0d614b1a08ebcc76360925d388f2bc033d0"
+      },
+      "TauCeti.Combinatorics.Young.BetaNumbers": {
+        "dependency_key": "canonical:32c49776eb2c5f179c27c9f4894867877d6be05ad0e9a9cd620c7afd03067f27",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Intervals",
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Combinatorics.Young.YoungDiagram",
+          "TauCeti.Combinatorics.Young.Diagram",
+          "TauCeti.Combinatorics.Young.OfRowLens",
+          "TauCeti.Data.Fin.StrictAnti"
+        ],
+        "object_sha256": "7afb7b25c3cf5bb8c5e78538811779be7d2ef61628681d5526e631e994de9077",
+        "readback": "current",
+        "source_sha256": "7bb0445f4b3cddd8f84b07be75acab39040df34a9147162de6db9ddeca83698c"
+      },
+      "TauCeti.Combinatorics.Young.Diagram": {
+        "dependency_key": "canonical:11aec6525d8df1a03f0afd78312a52f11eb2b4e2b8483bb73bcfe8c96f7b953b",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Combinatorics.Young.YoungDiagram",
+          "Mathlib.Data.Finset.Powerset",
+          "Mathlib.Data.List.GetD",
+          "Mathlib.Data.Multiset.Sort"
+        ],
+        "object_sha256": "27687ef5f38ed1bbd3848d75500eb66328f065851f39bcd255de0c7bfa44cfe7",
+        "readback": "current",
+        "source_sha256": "66400cb76d2bc02d0a2ae6baac8636c4f24ff9cb10e0d41c65425f0382df4e72"
+      },
+      "TauCeti.Combinatorics.Young.Interlacing": {
+        "dependency_key": "canonical:480a3a9bda95db6ac090093c451bbab3e1dc0ba7150d4f2c40dc448be73c95f2",
+        "imports": [
+          "TauCeti.Combinatorics.Young.BetaNumbers",
+          "TauCeti.Combinatorics.Young.Kostka",
+          "TauCeti.Combinatorics.Young.OfRowLens"
+        ],
+        "object_sha256": "086cf33e01a2ce43a79293668ae2393577f17ce798278501de9174e42221d560",
+        "readback": "current",
+        "source_sha256": "d7a7fd7533c537ddfe350b6dcc351d64ee2e23562141db064111cd8be30e3a7b"
+      },
+      "TauCeti.Combinatorics.Young.Kostka": {
+        "dependency_key": "canonical:b02767da3bfb26c3418d96a48bdd8e6e7f1c131d4ec25251ee91999d52fecccd",
+        "imports": [
+          "Mathlib.Combinatorics.Young.SemistandardTableau",
+          "Mathlib.Data.Finsupp.Multiset",
+          "Mathlib.SetTheory.Cardinal.Finite",
+          "TauCeti.Combinatorics.Enumerative.Partition.Conjugate",
+          "TauCeti.Combinatorics.Young.SemistandardTableau"
+        ],
+        "object_sha256": "e3bc2879c0e7f6fd41816190b1eead55a72d755a2957b88d0f6d1c045041e9ad",
+        "readback": "current",
+        "source_sha256": "fed5f350a8ef68ccd34af7d65c3cb2d668bc96c6457ebef09facd80ec24beecf"
+      },
+      "TauCeti.Combinatorics.Young.OfRowLens": {
+        "dependency_key": "canonical:df71f69db07633c8aa87c10d480cb6bf8bc8f76978887e29a1a3d32e9c57fd7b",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Fin",
+          "Mathlib.Data.List.OfFn",
+          "Mathlib.Data.List.Sort",
+          "TauCeti.Combinatorics.Young.Diagram"
+        ],
+        "object_sha256": "e4ba1074615f9e44560a76cf8e1bd1ff204fbb860d13cf44f67095393fa2758f",
+        "readback": "current",
+        "source_sha256": "449716fab705d624f27cdb6376c094a9e3109b1b0881f436577b123a8b49a1ad"
+      },
+      "TauCeti.Combinatorics.Young.Partitions": {
+        "dependency_key": "canonical:e5e29082a51056289f3fe6ef2bfae821df5d0d39ffab36e266eb91d3c95d991e",
+        "imports": [
+          "Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram",
+          "TauCeti.Combinatorics.Enumerative.Partition.Basic",
+          "TauCeti.Combinatorics.Young.Diagram"
+        ],
+        "object_sha256": "fa8e6ede9378f2fa5f9cd72260230a5ff3f103c795f0333146d1524fb7659d58",
+        "readback": "current",
+        "source_sha256": "141332f14bd6e94ec4b72852dff51e97e199998594d6f99a994a4cd51dbf2c32"
+      },
+      "TauCeti.Combinatorics.Young.SemistandardTableau": {
+        "dependency_key": "canonical:e851b0252f8f9fbe0374e641c1120dd5546a21b191a9ec0cee80157d9f3af313",
+        "imports": [
+          "Mathlib.Combinatorics.Young.SemistandardTableau",
+          "TauCeti.Combinatorics.Young.Diagram"
+        ],
+        "object_sha256": "3980662cfe1711853948b91d3801e2f6ffa6ec4eac8f16bed43f8590b8453652",
+        "readback": "current",
+        "source_sha256": "0495e9d1cf56e7da50ffcd8e738052a4a219879bb737fff9eb563c3b330e2880"
+      },
+      "TauCeti.Data.Fin.StrictAnti": {
+        "dependency_key": "canonical:eea058460aedd04cfc885d3c7e9ff92d6ed14be88b2c407d1864841cc131bdda",
+        "imports": [
+          "Mathlib.Data.Fin.Tuple.Sort"
+        ],
+        "object_sha256": "04099bc18c55c0db7ab9e23043b81dfaaa6c11f47342953d3ebee79e5ca0d3b7",
+        "readback": "current",
+        "source_sha256": "45e119f1aad2c8c4e51672dc3f9b5bf54d59c22a999da51c888795667083abb5"
+      },
+      "TauCeti.Data.List.Lex": {
+        "dependency_key": "canonical:4a2edcfb6fdc475e09fd83340338555b163a88b267a66f9f3007743157303b58",
+        "imports": [
+          "Mathlib.Data.List.Lex"
+        ],
+        "object_sha256": "61978fb2fa51f0333985c0733c429afbde7fc8579822481207c3e9add2bccab9",
+        "readback": "current",
+        "source_sha256": "29c3241ab71eeb900c2d4d10610a1d6a13367ff6fa05f08bfcc5980690124c9d"
+      }
+    },
+    "targets": [
+      "KiwiLean.S0047.FinitePieriVerticalInversion",
+      "KiwiLean.S0047.FinitePieriRowGate",
+      "KiwiLean.S0047.FiniteBlockPieriDepth"
+    ]
+  },
+  "strict_flags": [
+    "-DwarningAsError=true",
+    "--error=hasSorry",
+    "-j1"
+  ],
+  "toolchain": "Lean 4.35.0"
+}
