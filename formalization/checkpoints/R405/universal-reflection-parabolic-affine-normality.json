@@ -1,0 +1,37 @@
+{
+  "scope": "R405: classify lifted periods and prove whole-window projected affine normality",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "ParabolicSurfaceLifts": {
+      "source": "f4ff205df67cd9333f79567969a1ddff28f45f54842cd6620ef90406c6fd5892",
+      "olean": "80538a354faa32faeccba20e6572eafb81c9330b33216a2d183a9a1004f7954b",
+      "imports": {
+        "KiwiLean.R405.AffineNormality": "overlay:d609b44d8f9e22150efa0266df7d976e9324cc65940c42b4e2ceb23c20f2941b",
+        "KiwiLean.R405.AntiAffineJordan": "overlay:185c388f9b7672b4e5e1d1d99b06f0563be8661db0fc004a6d30705f2751bba7",
+        "KiwiLean.R405.CompactCoveringLifts": "overlay:f393466505c1e3736f90845bd04277c84a41b62050646bfcd096d612eeb1f66c",
+        "KiwiLean.R405.ForwardStageDynamics": "overlay:199d744f6a0540dec5bc4b2fa6ea9280ca44e62c3539c0ead5a42deaacd21679",
+        "Mathlib.Algebra.Group.Int.Units": "external",
+        "Mathlib.Algebra.Order.Floor.Ring": "external",
+        "Mathlib.Algebra.Ring.Periodic": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Shift": "external",
+        "Mathlib.Analysis.Calculus.MeanValue": "external",
+        "Mathlib.Analysis.Complex.Liouville": "external",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Covering.Deck": "external",
+        "Mathlib.Topology.Covering.FundamentalGroupCircle": "external",
+        "Mathlib.Topology.Homotopy.Lifting": "external",
+        "Mathlib.Topology.Order.IntermediateValue": "external"
+      }
+    }
+  }
+}
