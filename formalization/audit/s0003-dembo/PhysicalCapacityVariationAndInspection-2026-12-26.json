@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-26",
+  "base": "f2ca18c5e769c227f8a161b9c551ce01aaebe506",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The literal original finite union of Euclidean closed balls has a sharp first variation of its smooth Dirichlet capacity in all dimensions d≥3, with explicit support integral for arbitrary movements and common shrinkage, not a surrogate radial statistic. The actual path-law exponential penalty obeys expected last inspection; the inspection quadrant and scalar renewal uniqueness are verified. Explicit Gaussian polynomial and time-defect bounds help a frozen-source parametrix; this does not assert Brownian generator-core or cover-time closure. GreenBinomialUpper and GreenRealBinomialUpper are unchanged upstream inputs.",
+  "terminal_observations": {
+    "FiniteObstacleTangentUpper": 5.53,
+    "FiniteObstacleFirstVariation": 4.31,
+    "ExpectedLastInspection": 6.6,
+    "LastInspectionCone": 3.57,
+    "ScalarInspectionUniqueness": 2.37,
+    "FrozenGaussianPrice": 4.33
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "FiniteObstacleTangentUpper": {
+      "imports": {
+        "KiwiLean.S0003.FiniteObstacleTrial": "overlay:f0729bfebe1b78451f0717d3f4f68233ef3789155664ff87bf7689bee41b79ff",
+        "KiwiLean.S0003.FiniteOffsetUnitWitness": "overlay:92f6c1f0bb2ed45ce94f14b9f4c3408ca05bf141ed6131fe6de2f4ec37e87e1b",
+        "KiwiLean.S0003.GreenRealBinomialUpper": "overlay:4aa464d5e4b21e333dc0efc160ced4bcab7dfe499ede1665a834f2462d7b6ed4"
+      },
+      "source": "605770d2bf3f343713622177d31b5c5b7803cba4294caee6a5ed8ebb964735a3",
+      "git_blob": "a8ffada6edd774daefe1cc3241dc02e928c45b77",
+      "object_sha256": "2901d835fd1ccea749c83ec704cea83f9dcdf7844abfe2125f56d7506e79543f",
+      "audited": [
+        "actual_angular_majorant_tangent",
+        "actual_finite_obstacle_tangent_upper"
+      ]
+    },
+    "FiniteObstacleFirstVariation": {
+      "imports": {
+        "KiwiLean.S0003.FiniteObstacleTangentUpper": "overlay:64fda46014261e9e276783c27e89a64276bce9b710feb8b7ad2087d905338c5f"
+      },
+      "source": "cdb547d6b92d1b41d94abc6c1618f6f3413fc88ff4a62ae8a59b05b62433aa40",
+      "git_blob": "3e7a656834c0839a788db76edeb19c66cc34af5e",
+      "object_sha256": "8cd778ca7ee0c424c6e62a7e72e91504d2aa058cef8ead364b6836cd4e28edd4",
+      "audited": [
+        "actual_finite_obstacle_first_variation"
+      ]
+    },
+    "ExpectedLastInspection": {
+      "imports": {
+        "KiwiLean.S0003.MeasurableInspectionClock": "overlay:80eade68c95f35c9154f0510ca4d036df7a4fc2b911ad546fe9b115fe05e1fdb",
+        "KiwiLean.S0003.OccupationRenewal": "overlay:6cae28c9201dda5c7c9e44d44efcf7e0a9388f17fa9b7c7bef26879214b5dae8"
+      },
+      "source": "7f7dbeb33d7e2af3dd29f19a8399422b6f37fdef0eb92ea62be04086bbe132b7",
+      "git_blob": "0ac4c2d2a88cca83c7de47a963f26094497a32ec",
+      "object_sha256": "9224f099e399d2dccd8882fb1287cd5505a4012dca766fa5dedbc81af5c19c4d",
+      "audited": [
+        "expected_last_inspection"
+      ]
+    },
+    "LastInspectionCone": {
+      "imports": {
+        "Mathlib.MeasureTheory.Group.LIntegral": "external",
+        "Mathlib.MeasureTheory.Integral.Prod": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external"
+      },
+      "source": "6d2602e1c43519b9fee1edc994083e678fafe90ec782f988bb0d655b45287740",
+      "git_blob": "cfc831816116213573bcc4c06bbbdf1bca48253f",
+      "object_sha256": "ca13b0dc66fbdefb1fd58393b199aa809b9a88219653c5818cbf4c96966d78ca",
+      "audited": [
+        "last_inspection_quadrant"
+      ]
+    },
+    "FrozenGaussianPrice": {
+      "imports": {
+        "KiwiLean.S0003.FrozenTransposeGaussian": "overlay:dbe61bbd0dbab960de0e0164c47b94d5e9f083d1fe2852506ab8f22e59d6e08c",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic": "external",
+        "Mathlib.MeasureTheory.Group.Integral": "external",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace": "external"
+      },
+      "source": "d322dca09ecc83a3dfae08ddea12869cd2f7ac7811610e2ba2857d82f287c175",
+      "git_blob": "479c5b3208b94de2cacbf8495603c25789db639c",
+      "object_sha256": "77d136d80e586d53f70de371816e25aaa7f147b9901d3752b133604d1939ff3a",
+      "audited": [
+        "frozen_polynomial_budget",
+        "exact_frozen_source_change",
+        "exact_gaussian_defect_clock"
+      ]
+    },
+    "ScalarInspectionUniqueness": {
+      "imports": {
+        "Mathlib.Analysis.SpecificLimits.Basic": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "efc23f2066943c8869e2206243fdd398d3a014046cf5652e2ae1a085b3390a50",
+      "git_blob": "152c0f8259bd05a2d8dcd0fc6fdf83da4f32e024",
+      "object_sha256": "807fe3cfcf6762e224cb4b7dd70685ed23f8afe1c2ae7858bb63de31f383ef7e",
+      "audited": [
+        "inspection_scalar_row_unique"
+      ]
+    },
+    "GreenBinomialUpper": {
+      "imports": {
+        "Mathlib.Algebra.Order.Ring.Abs": "external",
+        "Mathlib.Algebra.Order.Ring.Pow": "external",
+        "Mathlib.Basic.Real.Basic": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.NormNum": "external",
+        "Mathlib.Tactic.Positivity": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "370835ddd6a96a6411ad9a7093849837bcffdf99a05e1ff4ee0feada5a95ab90",
+      "git_blob": "b700b4c37b5ac46d03a57db9658a6753529371b2",
+      "object_sha256": "b5fc3631cce5d7a125c2a64a44325e74598012c66e19a86500bbce20b72fdc95",
+      "audited": [
+        "finite_binomial_upper",
+        "soft_radius_binomial_upper"
+      ]
+    },
+    "GreenRealBinomialUpper": {
+      "imports": {
+        "KiwiLean.S0003.GreenBinomialUpper": "overlay:b18898b456a93efad86f85a90eae4423f704f597c842e8f7280a991922cd50af",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external"
+      },
+      "source": "9d04fc5612dcf625d8da965791960ad4e40b3844471849b804a70b421a6c8403",
+      "git_blob": "4ace09c1c66cd1829ec3fedd075f227bf054a56a",
+      "object_sha256": "091cb066059684a40d23dd9968a56e26dc4c706c695159adb01ed982707184b3",
+      "audited": [
+        "radius_real_power_le",
+        "soft_radius_real_binomial_upper"
+      ]
+    }
+  }
+}
