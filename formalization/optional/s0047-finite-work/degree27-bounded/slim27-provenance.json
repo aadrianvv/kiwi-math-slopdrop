@@ -1,0 +1,332 @@
+{
+  "broadWrapperSHA256": "530aa52f077e84920645baab05e5c2d1a005aae89b4ef39b924cc4a522f31e02",
+  "finalEndpointSHA256": "2e302282ac5055b8c4041eb1dbca1f073a45dbeea239be14fb833b49747ccb4b",
+  "generatedFrom": {
+    "Middle27AllCompact": [
+      "FiniteTwentySevenEdges",
+      "3434193d01fbec9dc69facf15de181efc3000fdd0b9275ece1ac10c17e332d4f",
+      "47cc47c4713834712f4dd6c6fab2b3b4d24f8a9378db88ae87626bac23965566"
+    ],
+    "Middle27CompactAtoms00": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "494c0e44fae53e303d8a6cec1925afc2c45665402dff1993869128376636bc36"
+    ],
+    "Middle27CompactAtoms01": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "3683605ad0de9c2040907b61fc6d3aa47bb4d5f51be9329bda64180f5f6ee75b"
+    ],
+    "Middle27CompactAtoms02": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "fbf471e3c68da29e2e852c0df255adca128da681c229a5f4064f5755dfba0e9a"
+    ],
+    "Middle27CompactAtoms03": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "7aab39cb5422a83f7d039c09897dcf069a5bcb9b7fee392490348c9b9be5e117"
+    ],
+    "Middle27CompactAtoms04": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "798e0291a68105e61f377a70514ea27eb4a5c666b3c13d2c78caf796eb58cf03"
+    ],
+    "Middle27CompactAtoms05": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "84fc47745f5279fd64947b307cf9868674447785cdda55b4dcd6635a29d5f5bf"
+    ],
+    "Middle27CompactAtoms06": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "373d7e621d2eefb3ae1c7ff928c24cbf288fa40c63e08d65c389381311c37710"
+    ],
+    "Middle27CompactAtoms07": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "613f0be7cbc83aad36710aa91b91207c98d7a6e129c22b54dd22311731f9d6e6"
+    ],
+    "Middle27CompactAtoms08": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "e27e359cead0e0b0529f65997ef6abb4b12db1c6f7033d04d2b71d2d9d64c229"
+    ],
+    "Middle27CompactAtoms09": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "437d650f6610bfeb15e9f77a6076288c65404ab6eb5a939252a029d7a5d4463d"
+    ],
+    "Middle27CompactAtoms10": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "bf1ec8513ac9fb2c9678e54381dc3c8c774790f0c658d09e741c584f06eea21b"
+    ],
+    "Middle27CompactAtoms11": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "2c0ce059d1f10dd2156dacdd38bcbbbc514587801c31cf68524522deb11b6a38"
+    ],
+    "Middle27CompactAtoms12": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "14f398b46be574a1e77d42ade848f1aeca16eab1d96ae03ef8e3d15cd7d3ea92"
+    ],
+    "Middle27CompactAtoms13": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "b15a0ad71b60ec0b240c2e35621e0f540ff5520ead60361b369d0552b9bd51f8"
+    ],
+    "Middle27CompactAtoms14": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "04363169e472bec0b5b621091920ec6d9f665623780b0017b4bbf95d5cec7c25"
+    ],
+    "Middle27CompactAtoms15": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "ec96b3a603b55b1ceeac0674bfd4e6af18f985569c65256b477e24a2ccdb78b0"
+    ],
+    "Middle27CompactAtoms16": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "9331f7e03cc04b930c5bebf83bb487ce6daada5e23e7fccbcd8fe95c576dc35b"
+    ],
+    "Middle27CompactAtoms17": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "d6d7cf31d044c3c1792a892a7c6d29a514691ddb1f76b25e5717174e6bf0f79b"
+    ],
+    "Middle27CompactAtoms18": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "f27d132177aeac3c99242d14d8695072df1ecb4799782224bb0093c784169ade"
+    ],
+    "Middle27CompactAtoms19": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "25ae96ee40755fa0cbeaa0feb49618199bdb3e1758fd98dd53168a10709f2c55"
+    ],
+    "Middle27CompactAtoms20": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "879d93c3b120101a3d277c4c9f53463bca7a219d6bd72dabcc5ba8dce10f64af"
+    ],
+    "Middle27CompactAtoms21": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "16a16e6e1152428406974b2e0004d6e8a23ccaa69c80af685d535a35b4e8315e"
+    ],
+    "Middle27CompactAtoms22": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "8482805e34b91a489f75bf82fb30426b90fac92a8c78398405075d5859a690f8"
+    ],
+    "Middle27CompactAtoms23": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "142ac29cc6b53157c1a313d4dc6fe07ac58bfc7a4e097ff7a51c2f9253d13964"
+    ],
+    "Middle27CompactAtoms24": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "b4bec4d8273904979786810531bcd7407342126c79f65f543ec6850dce8bc7b3"
+    ],
+    "Middle27CompactAtoms25": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "d78ba93a3a75bf4630c88cb7484cc3b2c3af9334a7aced2ac705b10d42173e00"
+    ],
+    "Middle27CompactAtoms26": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "b6e695d97e5958a02f20abe0f20d9e3dea7c7a83ee9dbc7f3b99ebd81a3ac170"
+    ],
+    "Middle27CompactAtoms27": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "da6d072f7bd4b6149a9de6e54a491355d8ebc1fad5255295d5e8e6372d3ca920"
+    ],
+    "Middle27CompactAtoms28": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "4bb92a7675a923b95eef45aee9962b20ea8429f5a9b5b1b55268ff498543bd45"
+    ],
+    "Middle27CompactAtoms29": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "33a7ce5e06399cc2225e2f0dddf590e3182ba330f818cf5e2eb87a10143df645"
+    ],
+    "Middle27SlimAtoms": [
+      "FiniteRouteAtoms27",
+      "42ee4f7ccceced2f21c1704d40dc79fc208e15d518ea8ba69269708f5ef998b7",
+      "98f90fca75960aadb4a1952cf0efd9818ea8e628cb92a3fdf0f55a7e4f14d8fc"
+    ],
+    "Middle27SlimBlock2": [
+      "FinitePiece27Block2",
+      "175ca937e57979ce83e03114e8c8034957c3e492e357ea0020f2f1bd74f8a048",
+      "7b5e1a97d434560855add3cab41b1d9f8fe915b14b4beb73f17aaf38a0819e65"
+    ],
+    "Middle27SlimBlock6": [
+      "FinitePiece27Block6",
+      "33cab8188b38470347f402e7680854d4b8768c4e7aaf857a35b781aa56925f48",
+      "a0e2bd6587ba6090ff2a83a61ca5fbef10c634987bc2e2f2feec743b1a5f3919"
+    ],
+    "Middle27SlimChain": [
+      "FiniteDonorChain",
+      "1d80d0131e428551f08cda3c0318b03159cde92668393e91922e3702f64877e5",
+      "343cfa44d47d1a450c61e72de09893ce4fc23086d58ebc307702a970bbcddbd9"
+    ],
+    "Middle27SlimColumns": [
+      "FinitePiece27Predicate",
+      "bb5f99d0a6b43846bef1aadcd4449c2d769ab388cb3d2e6bf7d94290deb0dffb",
+      "43295403f2175755c6e0bcec7e82d0aa93c828857092933b698f8765ab5652fb"
+    ],
+    "Middle27SlimCovered": [
+      "FinitePiece27Covered",
+      "34299757fb09b90478b0318289d3377d79a1ecf4b306ac7f49c0a67646b933ed",
+      "bcfcb511f396a71dd8bc4cde11cdb4f1520c3e12259715153f18246c6fb7e8b9"
+    ],
+    "Middle27SlimCut": [
+      "EnlargedTwistedIntermediateCutCheck",
+      "044578c62a0d7374efee6cec800809c2e0405f935afce254939437f9994a70f2",
+      "87a7362f94cd74f0463f243d58d8841b62ea38dd7c6ab857cc0b48c5513d7d12"
+    ],
+    "Middle27SlimDonor": [
+      "FiniteDonorShift",
+      "47a210e1e7881379bb06dc66c0c1c6810b1098819654a8c4d7224bacb482ef04",
+      "b1d421ae20a2f2e2de31c435745c6ce2acec4d1229d9ae56726bfd02bca43533"
+    ],
+    "Middle27SlimEdges": [
+      "FiniteTwentySevenEdges",
+      "3434193d01fbec9dc69facf15de181efc3000fdd0b9275ece1ac10c17e332d4f",
+      "88be375a8ff78ae6f442a8b3bc2c9ce75d0425535dba8861686dcf5b6ca30c7f"
+    ],
+    "Middle27SlimEnds": [
+      "FiniteTwistEnds",
+      "b6ea99b6ed74ecd23ae540aa80ee26f950bb62e083a9a74930398fab7ccf394e",
+      "f058465045d5419c61a1b091ebe68439a4148a6b1a1d9c45d45167a332ffafa5"
+    ],
+    "Middle27SlimFrame": [
+      "FiniteTwistFrame",
+      "48aaf195be85b5e2c633f54588fe2bbf623c1b87fff979d902d0f68c3633d81d",
+      "a0095bf9add4e821512c7857bacc087042858ccb8de8fb731649d75bf507245f"
+    ],
+    "Middle27SlimJoin": [
+      "FinitePiece27Join",
+      "be49eb8e6cb47b267cfe4604750c93faa24db1f38906c4ddf7a3e60732e1fd37",
+      "38f7f71186aa26010bdff1cfde1597a79cbc1e720a370a819a91be8828a2479f"
+    ],
+    "Middle27SlimLow": [
+      "FinitePiece27Low",
+      "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+      "0748f9e203c940f75881c2a18486637620a2b864ec8735dc68b0ed2830588370"
+    ],
+    "Middle27SlimPacket": [
+      "FiniteTwistPacket",
+      "9a1422c8256497f086d8e7204f69afaa9bfae90788139d31ef5b034334384dff",
+      "86fbd6c764348de4bcd03c11a5f2400e32bddf72ffa32efa88cac25e147670b6"
+    ],
+    "Middle27SlimPieces": [
+      "FiniteDirectPieces",
+      "9eaf5a9c3b2713015c2a9d7e65276350d2a3ca4d8b76c226355f187d4e947f5a",
+      "7a0af63c681475948ddeeb8ce7c2c5ed76e022f91a397e0f2ae341ba09aae7ea"
+    ],
+    "Middle27SlimPredicate": [
+      "FinitePiece27Predicate",
+      "bb5f99d0a6b43846bef1aadcd4449c2d769ab388cb3d2e6bf7d94290deb0dffb",
+      "058041b4358b52c04f9c259f65e21ebbfb2b7e0cf93bd33ea4f4c3e3af21f6fc"
+    ],
+    "Middle27SlimReach": [
+      "FiniteDonorReach",
+      "124173978a0f269ca96b215382f86d54156f7d34bd29e18133b59cdb1ee28257",
+      "e97f5b5b5c7ee324ccec73b6c34f324a5ebfa6593c0c5675d9136e2b7c92ce6c"
+    ],
+    "Middle27SlimReduction": [
+      "FinitePiece27Reduction",
+      "9f2eba82bd51e9837e15eee1d85981350ca317cbef973897112d41232e85622e",
+      "7a4c9d79e852e6c9994ef533ab93dbca33ada0e823025f9e1fa4f8ec4d489f1b"
+    ],
+    "Middle27SlimRouteData": [
+      "FiniteRoutes27",
+      "8a2849a61c3da5631c78ce7c81620688bc2a0732ac7af67f4d0eee01f38d19ad",
+      "e7f52b6a6e86d10179ff5b6f48ca9b0fdc85e91a4a0b39bd4e86168271ff9fbf"
+    ],
+    "Middle27SlimRoutes": [
+      "FiniteRoutes27",
+      "8a2849a61c3da5631c78ce7c81620688bc2a0732ac7af67f4d0eee01f38d19ad",
+      "91bf0949fe5784b669c970f60631eee1f9036d222224b8f2503cf762ef998478"
+    ],
+    "Middle27SlimScan": [
+      "FiniteSevenScan",
+      "aec2f8319a590876e015619256e83f797bb91b92eb91160b93ed3f0cbf391ea1",
+      "9afccc5fce37f2f8f2237d18ad5055abd467cb94a6aef59a0d1550fea62a0944"
+    ],
+    "Middle27SlimScheme": [
+      "FiniteTwistScheme",
+      "b034275ad8601f8c0154a2c08049f3e31f55ae07fe1e86c4b2d1cfd03eda1aad",
+      "29cdb5ffaee6f791f9488f5815b5f98e5a29556916b7e2152c1fa9ada102ecfb"
+    ],
+    "Middle27SlimSlots": [
+      "EnlargedTwistedSharpNarrow",
+      "122221a84972fc695b2813d8c6f078f80d62e66e2ebd2f562b0ac03ace2f2d5b",
+      "54ad04199ded151243e4a3152d1d06327876231ad59b3921e83064ee83f79b68"
+    ],
+    "Middle27SlimTable": [
+      "FiniteTwistTable26",
+      "0a512e3911515d21e693b3e2085b6a1301ff94faab693c59fbf0801d20915835",
+      "6a85797c61934e1bde68814e56d937d9e4502abe117652866956aed61ea27242"
+    ],
+    "Middle27SlimTableData": [
+      "FiniteTwistTable26",
+      "0a512e3911515d21e693b3e2085b6a1301ff94faab693c59fbf0801d20915835",
+      "ca3a485102bd1ea9a8f6096d7f031439b1290b9d5ba7269640727ef25388ce7c"
+    ],
+    "Middle27SlimTransfer": [
+      "FiniteTwistTransfer",
+      "8cebc46e98046aad1184c8a43d9db421acdbcfa188268ed2b0ddf5bdc30bdc4a",
+      "c3e4557ad1c843dbd6bd0ab5053b45c384d702cc6eec7ec2d090e7e05cf1dd71"
+    ],
+    "Middle27SlimTrueDonors": [
+      "FiniteAtlasSix",
+      "9058746b371bf62a77b9db1d794ffb7f8b4c7660978041ef8681827e3b445a74",
+      "1a85ed18d125ff6ddb00248fc1a74cd02811a820c3970e81c2ae99393ae464c0"
+    ],
+    "Middle27SlimTurn": [
+      "FiniteShortTurn",
+      "ecd72b6348e72d0fa387e7fe21554a670b5a5fc80d888978e770766bf8e6ee8c",
+      "a7cf53d29b6e0e3b48be14478a691ce2ae0dbaa112bdf5c4a519e41e12c31489"
+    ]
+  },
+  "originalModuleSHA256": {
+    "EnlargedTwistedIntermediateCutCheck": "044578c62a0d7374efee6cec800809c2e0405f935afce254939437f9994a70f2",
+    "EnlargedTwistedSharpNarrow": "122221a84972fc695b2813d8c6f078f80d62e66e2ebd2f562b0ac03ace2f2d5b",
+    "FiniteAtlasSix": "9058746b371bf62a77b9db1d794ffb7f8b4c7660978041ef8681827e3b445a74",
+    "FiniteDirectPieces": "9eaf5a9c3b2713015c2a9d7e65276350d2a3ca4d8b76c226355f187d4e947f5a",
+    "FiniteDonorChain": "1d80d0131e428551f08cda3c0318b03159cde92668393e91922e3702f64877e5",
+    "FiniteDonorReach": "124173978a0f269ca96b215382f86d54156f7d34bd29e18133b59cdb1ee28257",
+    "FiniteDonorShift": "47a210e1e7881379bb06dc66c0c1c6810b1098819654a8c4d7224bacb482ef04",
+    "FiniteEvenCoreGeometry": "53e605cb5dae850b7f1aecca7c5edfdfc7bed9d2c24d423999fb8e0233cede32",
+    "FinitePiece27Block2": "175ca937e57979ce83e03114e8c8034957c3e492e357ea0020f2f1bd74f8a048",
+    "FinitePiece27Block6": "33cab8188b38470347f402e7680854d4b8768c4e7aaf857a35b781aa56925f48",
+    "FinitePiece27Covered": "34299757fb09b90478b0318289d3377d79a1ecf4b306ac7f49c0a67646b933ed",
+    "FinitePiece27Join": "be49eb8e6cb47b267cfe4604750c93faa24db1f38906c4ddf7a3e60732e1fd37",
+    "FinitePiece27Low": "767df89ce0cbb84b8181b017eac664323f6850c2f77b47e8ffdff4f51a07142b",
+    "FinitePiece27Predicate": "bb5f99d0a6b43846bef1aadcd4449c2d769ab388cb3d2e6bf7d94290deb0dffb",
+    "FinitePiece27Reduction": "9f2eba82bd51e9837e15eee1d85981350ca317cbef973897112d41232e85622e",
+    "FiniteRouteAtoms27": "42ee4f7ccceced2f21c1704d40dc79fc208e15d518ea8ba69269708f5ef998b7",
+    "FiniteRoutes27": "8a2849a61c3da5631c78ce7c81620688bc2a0732ac7af67f4d0eee01f38d19ad",
+    "FiniteSevenPeak": "b8694fed999df589f29a818b05f2d7866a59f6da5c2555a789175307987fdebf",
+    "FiniteSevenPredicate": "d1c0e2a91244ccf094afbb0fcdeb3ba08d0a72c999c1231242968b88bf716721",
+    "FiniteSevenScan": "aec2f8319a590876e015619256e83f797bb91b92eb91160b93ed3f0cbf391ea1",
+    "FiniteShortTurn": "ecd72b6348e72d0fa387e7fe21554a670b5a5fc80d888978e770766bf8e6ee8c",
+    "FiniteTwentySevenEdges": "3434193d01fbec9dc69facf15de181efc3000fdd0b9275ece1ac10c17e332d4f",
+    "FiniteTwistEnds": "b6ea99b6ed74ecd23ae540aa80ee26f950bb62e083a9a74930398fab7ccf394e",
+    "FiniteTwistFrame": "48aaf195be85b5e2c633f54588fe2bbf623c1b87fff979d902d0f68c3633d81d",
+    "FiniteTwistPacket": "9a1422c8256497f086d8e7204f69afaa9bfae90788139d31ef5b034334384dff",
+    "FiniteTwistScheme": "b034275ad8601f8c0154a2c08049f3e31f55ae07fe1e86c4b2d1cfd03eda1aad",
+    "FiniteTwistTable26": "0a512e3911515d21e693b3e2085b6a1301ff94faab693c59fbf0801d20915835",
+    "FiniteTwistTransfer": "8cebc46e98046aad1184c8a43d9db421acdbcfa188268ed2b0ddf5bdc30bdc4a",
+    "FiniteUniversalPeel": "e8cff00c7768a0cfa129f95613a8eda553794fc0fcad4f9b6bf8ffaf96ef9b0a"
+  }
+}
