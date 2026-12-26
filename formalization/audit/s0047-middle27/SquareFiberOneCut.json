@@ -1,0 +1,16 @@
+{
+  "imports": {
+    "KiwiLean.S0047.TargetSquareFibers": "overlay:3e518625f11e4f9751993dce95fa394cfb27ad1db42fdfe37f247491686b1468",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset": "external"
+  },
+  "source": "dca0c70dc1ee00cf13baa8c0308d7228de31c7b057d8349c2a69484492344d76",
+  "object_sha256": "4db06ee8e34f714287e89d9f279208bd5331346eeea64d0bf4efcdc63dfc00c8",
+  "seconds": 2.37,
+  "terminal": "KiwiLean.S0047.TargetSquareFibers.one_fibre_both",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "strict native Lean 4.35.0; finite Specht target still requires arithmetic binding"
+}
