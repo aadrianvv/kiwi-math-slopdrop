@@ -147,6 +147,10 @@ R007 is on main at 3bf9da300. All 1,040 new modules passed the isolated strict b
 
 For R033, physical_terminal_mixing permits arbitrary measurable decisions on the first k blocks in both orientations. It proves asymptotic factorization for the four actual compact polynomial tests. InitialPrefixMark covers finite coefficient events with atoms. SignedTerminalFloor gives a lower bound for the signed limiting test. For R404, the rail induction now supplies access and leaf observations. All new modules in this checkpoint passed strict compilation and kernel replay.
 
+## Joint limit on one subsequence
+
+The R033 theorem polynomial_endpoint_cluster provides a single subsequence and a single initial law for every measurable pair of finite coefficient tests and every compact terminal interval. The terminal law is invariant and has no contact. This does not yet identify a unique initial law. PhysicalTerminalFloor and the first splicing bounds address positivity. For R404, the rail snapshot now reduces to joint leaf prices and a stable quadrant pattern. The new files passed strict checks and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
