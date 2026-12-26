@@ -240,6 +240,11 @@ For the exceptional-angle functional equation, [phase quantization](../../KiwiLe
 
 **#33**. [Degree 24](../../KiwiLean/S0047/FiniteOff24.lean) and [the range through 24](../../KiwiLean/S0047/FiniteOffPrefix.lean) extend the finite checks. The [six-row classifier](../../KiwiLean/S0047/FiniteSixClassifier.lean) and [path certificates through degree 40](../../KiwiLean/S0047/FiniteSixPaths40.lean) handle a separate part of the remaining shapes. Both batches passed kernel replay. The full finite interval remains open.
 
+## Vertical probes and folded factorization
+
+* **#7**. [The equivalence](../../KiwiLean/R404/RingRoughBarResult.lean) reduces averaged prices to connected panels with distinct walls and distinct terminal levels. All probes can be vertical with a common length and any prescribed fixed clearance ratio. It remains to prove the joint law in that setting.
+* **#36**. [Folding the two rays](../../KiwiLean/R406/FactorTwoRays.lean) preserves order and handles odd multiplicity at zero. [Sector exclusion](../../KiwiLean/R406/FactorAlternatives.lean) derives the angle and pentagonal equation from the order bound and the two indicator estimates. Those analytic hypotheses and the angle range outside the open gap remain to be addressed.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
