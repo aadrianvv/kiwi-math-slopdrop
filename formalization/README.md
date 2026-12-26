@@ -4,6 +4,13 @@ This project tracks formal statements and proofs for selected results in the
 parent repository. It uses Lean 4.35.0 and pins mathlib and its dependencies in
 `lake-manifest.json`.
 
+## Shi–Tóth favourite sites and Brownian favourite-location tail (S0009)
+
+[Both ranked theorems](KiwiLean/S0009/FavouriteSites.lean) cover the
+actual iid simple symmetric walk integral test, uniformly over favourite
+ties, and the sharp inverse-cubic Brownian tail given a continuous
+occupation density and maximizing selection. [Scope and replay](S0009-SCOPE.md).
+
 ## Graphical partitions and dominance (R007)
 
 [The full theorem](KiwiLean/R007/PartitionConstants.lean) gives positive
