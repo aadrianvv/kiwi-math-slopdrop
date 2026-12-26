@@ -1,0 +1,39 @@
+{
+  "scope": "Separate true singular branch neighborhoods at arbitrary centers and obtain Baire omission at finite-valent open ends; partial R405.",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "GeneralPointedGerms": {
+      "source": "b44045a71ab124358be673bfc1328fe1ecfdb4b47768d734ac78fb1b479d7b01",
+      "olean": "f9e0664f0b48e29e7bf3ca122d05bf62fad125cb13b0dbe2fe1f863df0b89b49",
+      "imports": {
+        "KiwiLean.R405.AnalyticGermFamily": "overlay:667e23321eadfb0f7c03d3c897ae99f1bd5ed6a068fc9594c848b5c87d3cdd8c",
+        "Mathlib.Topology.Algebra.Group.Neighborhood": "external"
+      }
+    },
+    "SingularGermSeparation": {
+      "source": "9298770d289084fecec827366404929daa334e8a55e456f177be4ae4de173b34",
+      "olean": "495d907c879d9a57bba8bf0f3066b52b60a34a5f0f62a82f3ee29dbc6eb749bb",
+      "imports": {
+        "KiwiLean.R405.GeneralPointedGerms": "overlay:81b0962f46d7afb5f27937a70a058e8f44473f058acff830628ce5834cc553af"
+      }
+    },
+    "FiniteEndOmission": {
+      "source": "87fd682b076b206d63c63c199d6b9ef2bbea7261277fb4e303a8e73a2a254a0a",
+      "olean": "b9020232786d977f8f9bae24aa60c598617088a8c7779db29f530a356fe84e2f",
+      "imports": {
+        "KiwiLean.R405.FiniteValence": "overlay:af995c6d61826d01e818f890f3c22383b92b84180d290a024a58a3800887d579",
+        "Mathlib.Data.Fintype.EquivFin": "external",
+        "Mathlib.Topology.Baire.Lemmas": "external"
+      }
+    }
+  }
+}
