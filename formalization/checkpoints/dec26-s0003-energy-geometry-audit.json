@@ -1,0 +1,66 @@
+{
+  "scope": "Dembo Brownian continuum cover-time: exact finite block energy, reciprocal perturbation, ground state normalization algebra and scalar microscopic ball-ray geometry only. No manifold heat-kernel theorem, capacity shape derivative or full cover-time limit is established.",
+  "base_commit": "6aabd7968fc3ce38a3cd57aeafc1f4aef59f2bcb",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/S0003/GreenEnergySplit.lean",
+      "source_sha256": "75fce5137c2061a07ffc756059814b77fde53813be4ca8d53326f6a706304d87",
+      "native_olean_sha256": "210cee71031399270762dab030cc2cb6527647a8120d686e2da8c4d65a45a418",
+      "receipt": {
+        "imports": {
+          "KiwiLean.S0003.CapacitySplit": "canonical:5a16ea1e879080e7f8a45b626534a01b2433f9c871a477b52d5e213ce1ff1875",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "75fce5137c2061a07ffc756059814b77fde53813be4ca8d53326f6a706304d87"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/CapacityReciprocal.lean",
+      "source_sha256": "e328a2300c99d3c6d985a6a0607b691e89352ec0220f0845fac051950d8248db",
+      "native_olean_sha256": "71226037a58217a998b4c9984caa8051c9a11f8194827ce24dceec6495b84fd9",
+      "receipt": {
+        "imports": {
+          "Mathlib.Tactic": "external"
+        },
+        "source": "e328a2300c99d3c6d985a6a0607b691e89352ec0220f0845fac051950d8248db"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/GroundPrefactor.lean",
+      "source_sha256": "2d217f504962cd8239b4b8f7e06956c1240d446c802a629a8ad20df46362228b",
+      "native_olean_sha256": "550c0b4dba20cd272b9ecd512b4c65a890dcb217af70a66c70f44542483aa0fa",
+      "receipt": {
+        "imports": {
+          "Mathlib.Analysis.SpecialFunctions.Exp": "external",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "2d217f504962cd8239b4b8f7e06956c1240d446c802a629a8ad20df46362228b"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/OffsetBallRadial.lean",
+      "source_sha256": "8e0016a1c924573b21936b47826dd4e3b826c8a8678a78afcf3a333fe24bdc70",
+      "native_olean_sha256": "a004c8b6bf1fc6363b5b56767edf9bbed35d809645168eae5a3056bf73581e3d",
+      "receipt": {
+        "imports": {
+          "Mathlib.Analysis.Real.Sqrt": "external",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "8e0016a1c924573b21936b47826dd4e3b826c8a8678a78afcf3a333fe24bdc70"
+      }
+    }
+  ]
+}
