@@ -159,6 +159,10 @@ R033 four_disk_approx replaces both actual small-disk polynomial tests at once b
 
 PhysicalInteriorBound covers the middle annulus at every exponent γ > 3. NegativeLimitInitial reduces convergence for the actual negative-degree event to one-order finite coefficient probabilities and the interior estimate. CenteredLowerInterior supplies the lower comparison using the uniform terminal floor. In R404, the elbow argument reduces the snapshot to a moving Cartesian box. All additions passed strict checks and kernel replay.
 
+## Centered lower exponent
+
+For arbitrary iid centered, variance-one coefficients with a logarithmic second moment of order γ > 3, iid_centered_lower proves a lower bound of n^(-(4β+ε)) along even degrees for every positive ε. Here β is the persistence rate of the stationary sech process. CenteredStationaryLower compares to the actual fourth power of stationary survival with no prefactor assumption. The value 3/16 is still open in Lean. In R404 the two angular reductions now use literal rectangular tests. All new targets passed strict checks and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
