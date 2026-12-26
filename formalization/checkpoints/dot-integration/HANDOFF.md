@@ -175,6 +175,12 @@ The [centered iid exponent](../../R033-CENTERED-EXPONENT.md) is now checked for 
 
 The degree 20 and 21 certificates and the three-row and four-row reductions passed strict compilation and kernel replay. The general construction covers degrees at least 65. The finite interval still needs further certificates, particularly for taller shapes. The replay script checks the additional finite reductions against the reconstructed external dependencies.
 
+## Prefix convergence and fixed-grid tests
+
+* **#23**. [InitialReduction](../../KiwiLean/R033/InitialReduction.lean) reduces convergence of all finite initial marks to an overlap bound and an approximation after replacing a prefix. [ForwardInitialOverlap](../../KiwiLean/R033/ForwardInitialOverlap.lean) supplies the overlap. [CenteredReferenceRatio](../../KiwiLean/R033/CenteredReferenceRatio.lean) shows how the mark limits yield a strictly positive relative prefactor.
+* **#7**. The [raster construction](../../KiwiLean/R404/RingRoughPaintMaster.lean) controls contacts for the moving shell tests.
+* **#33**. The [donor argument](../../KiwiLean/S0047/FiniteDonorShift.lean) restores ordinary packets on opposite sides using a smaller solved degree. The finite cases remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
