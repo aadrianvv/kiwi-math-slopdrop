@@ -1,0 +1,40 @@
+{
+  "37": {
+    "n": 37,
+    "root_class_reads": 12,
+    "ordinary_class_read_cap": 1000,
+    "source_row_bound": 2547879500320019785549997416524019875216895963285334419046400000,
+    "residual_superset": 4283,
+    "pass": 3972,
+    "unresolved": 311,
+    "cutoffs": {
+      "None": 311,
+      "500": 37,
+      "200": 215,
+      "100": 401,
+      "50": 1315,
+      "20": 1424,
+      "10": 580
+    },
+    "scope": "Numerical selective sufficient condition only. Unresolved are not counterexamples."
+  },
+  "39": {
+    "n": 39,
+    "root_class_reads": 12,
+    "ordinary_class_read_cap": 500,
+    "source_row_bound": 247231971475564421822782874466690104316835040918499371840962560000000,
+    "residual_superset": 8749,
+    "pass": 8307,
+    "unresolved": 442,
+    "cutoffs": {
+      "None": 442,
+      "500": 94,
+      "200": 442,
+      "100": 750,
+      "50": 2354,
+      "20": 3000,
+      "10": 1667
+    },
+    "scope": "Numerical selective sufficient condition only. Unresolved are not counterexamples."
+  }
+}
