@@ -308,6 +308,10 @@ S0047 now covers degrees 10 through 25 and 28, 30, 32, 34, 36, 38, 42, 45, 47, 5
 
 The finite proofs now cover 33 of the 55 degrees from 10 through 64. This checkpoint includes the certificates for 32 and 34 listed above, unconditional proofs for 40 and 49, the 21-cell seed and a general diagonal contraction for two marked columns. The remaining small degrees are still being checked.
 
+## R033 publication and R404 stopped paths
+
+[The iid Kac theorem](../../R033-SCOPE.md) has been published on main. R404 now proves convergence for bounded uniformly continuous tests of the joint terminal discount and stopped driver. [DriveDomainMean](../../KiwiLean/R404/DriveDomainMean.lean) transfers convergence to bounded kernel-continuous tests of the percolation component along controlled chart plans. The joint critical crossing problem remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
