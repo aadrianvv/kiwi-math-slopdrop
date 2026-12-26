@@ -438,6 +438,16 @@ The geometric identification of the form, the Green kernel and the killed
 process on the manifold remains open. All 18 additions passed strict Lean
 checking and kernel replay.
 
+## S0003 — spectral and local vacancy bounds (149 modules)
+
+The survival estimate now separates the ground state, its one-unit
+coefficient and the decaying remainder. Green comparison yields an
+explicit exponent error on the logarithmic separation scale. Local
+offset tails and the lower-window estimate are reduced to site and
+pair inequalities. The spectral and local hypotheses still need to
+be supplied for the Brownian process. All 23 additions passed strict
+Lean checking and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
