@@ -1,0 +1,42 @@
+{
+  "scope": "Check disk centering, omitted-ball geometry, and actual exceptional-point counts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "TrueDiskCenter": {
+      "source": "9117d817dcb8cb0aa6ad35c14b9fea9db0d1d1571f566527702126dd05a6ec3a",
+      "olean": "2ece00e2474708697c3ea96a11484581742e89e9096496da566239e37f2e7be1",
+      "imports": {
+        "KiwiLean.R405.BoundaryAffineUniformization": "overlay:8496e29e2d8a47af8010e336cdbb9750ec3d559cca1b42515b7cb44243224454",
+        "KiwiLean.R405.CompactUpperAffine": "overlay:a42d22740a9b855d4a1220f38701d95d7942cef50365dfdbdf3af987ab328ce4",
+        "KiwiLean.R405.DiskDeckCyclic": "overlay:86940b4b0cb8c6bda08615035b31f9e3a1c9ce24e060c4256671d38b77a58581"
+      }
+    },
+    "DenseOpenRestriction": {
+      "source": "2f30da806bf7b7c3424c167b8b51c21b5cd2a4bf933818e5987979d4cdabf135",
+      "olean": "0f0bd9544fcd934e9d03ec878c015eb8edce65369ee872da6f891b73ddb864d4",
+      "imports": {
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Compactification.OnePoint.Basic": "external",
+        "Mathlib.Topology.Separation.Hausdorff": "external"
+      }
+    },
+    "GenuineExceptionalPoints": {
+      "source": "5e0c5fa7bbe0133edbeb3a706f4210e58a285d2803a7f6e843339a0336caa6d5",
+      "olean": "533635816a346b7f7eb82b8fe8f06044a3b6f3ef631d4f3deb35ffb8014d2e4f",
+      "imports": {
+        "KiwiLean.R405.OrbifoldDefect": "overlay:19fce119caea8725ff01b8dc83f4a939eddc98a0363650913545d25183bc1173",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
