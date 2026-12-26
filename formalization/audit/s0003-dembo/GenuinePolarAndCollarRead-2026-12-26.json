@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-26",
+  "base": "e7441be538f32f66eb14f9301bfde0e0050614ac",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Genuine lower bound for the actual Euclidean smooth-obstacle capacity from the radius read in every direction (including its integrated first-order tangent); weighted radial mass and energy on true translated nested balls under arbitrary exterior values. No upper asymptotic or Brownian endpoint is asserted.",
+  "terminal_observations": {
+    "BallSoftFarIntegral": 6.92,
+    "BallTwoCollarRead": 5.55,
+    "BallPolarCapacity": 4.36
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallSoftFarIntegral": {
+      "imports": {
+        "KiwiLean.S0003.BallSoftFarRay": "overlay:d7780550aee8767a574ff8d5ba1e8da7584d37c543708cdea962e16e68a9c67b",
+        "KiwiLean.S0003.BallSoftNear": "overlay:d9d63d7c4b1c74acac1e2e013c884e206b0c79e1528cd7b1b4e4d7ba3441f7d3"
+      },
+      "source": "381c84b513a68bdd1bebbbb545fd46153f1eda3e6dce5840f22d2aba2f88f1ed",
+      "git_blob": "3e78ef67d5f3c8d5b2662a851c80a0878932025b",
+      "object_sha256": "e89f48c2041da54c5907c89fe6c159a55cc4676c8f3dc239e122b0f299c98f6e",
+      "audited": [
+        "actual_centered_mass",
+        "actual_far_soft_trace"
+      ]
+    },
+    "BallTwoCollarRead": {
+      "imports": {
+        "KiwiLean.S0003.BallSoftFarIntegral": "overlay:71c535819213bcadca4bb789777450f3085e239dd0d1e93d9422fee458a89ba4",
+        "KiwiLean.S0003.BallTwoCollarRay": "overlay:356ab9581158dc1c61d7d69c1c0c6921a20a839e0b90faa804b0292e37d9aaad"
+      },
+      "source": "05494dac0392abb85a76743d59103f7757f2f6ac0aad11e3cd9930b4e7e3c6f4",
+      "git_blob": "ceac0a92ab1182ca8b9dee607ef83df12beadac1",
+      "object_sha256": "21b18d3ea80660eeb696545694de6ae84965a88249f99ce024152ab72875f69e",
+      "audited": [
+        "actual_nested_ball_mass"
+      ]
+    },
+    "BallPolarCapacity": {
+      "imports": {
+        "KiwiLean.S0003.BallShellTangent": "overlay:8c52bd0f0dc3694ae2680a4ee7eb55b520741c49911838c3768e7cd10dd7c5a1",
+        "KiwiLean.S0003.BallTwoCap": "overlay:c2ce74346f17a54d0942166076e8ab33f83726526fc33ade90ce92e8da41f135"
+      },
+      "source": "ac74ca3a2e4f1d75c33fa047f54e10d262f799b969a279ad0e564839a5176b2f",
+      "git_blob": "ea9a24b6eecad9c851d7c07b4e5dc692f1b5dc76",
+      "object_sha256": "c2f7fff1ec846ec3c8a5182f522244cc468caf3095d23bf0008f12f3f9f23d40",
+      "audited": [
+        "actual_star_capacity_lower",
+        "actual_star_capacity_tangent"
+      ]
+    }
+  }
+}
