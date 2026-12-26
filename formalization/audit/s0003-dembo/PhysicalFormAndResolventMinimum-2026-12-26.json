@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-26",
+  "base": "540ae28bc870ae141b7b67444c8d4004ede011de",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The actual chart derivative operator is closable by smooth tests. The killed zero-trace domain and constant line give a unique affine form with the exact Rayleigh quotient. Under the proven compact original energy sublevel, the shifted variational problem attains its minimum, whose weak equation, uniqueness, contraction and energy bound are proved. The Brownian killed-flow identification is separate.",
+  "terminal_observations": {
+    "GenuineChartClosability": 4.39,
+    "KilledAffineForm": 4.31,
+    "ShiftedEnergySublevel": 3.73,
+    "ShiftedEnergyMinimum": 3.41,
+    "ShiftedWeakEquation": 5.34
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineChartClosability": {
+      "imports": {
+        "KiwiLean.S0003.GreenWeakDivergence": "overlay:0ee248e4848732f438f5ec027ac150babfb5c05f550f3bad928c98f19af3ee17",
+        "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff": "external",
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator": "external"
+      },
+      "source": "ede5a39d687435e1bf4bc7d3f0db0d782299e3927b4c2088549c153f6cf90ac0",
+      "git_blob": "f326793233f140b1169b47e532ab3ee0beaaab92",
+      "object_sha256": "62143cd507936c09e94dcb482aa166d8ff4f958d7aa39ac1be7d12d0e965bbe6",
+      "audited": [
+        "genuine_chart_derivative_closable"
+      ]
+    },
+    "KilledAffineForm": {
+      "imports": {
+        "KiwiLean.S0003.KilledAffineCoordinates": "overlay:8e175b266412977832cc5fe9e4e6fe23ec91710ecb5935649c612bb6b0226ae2",
+        "KiwiLean.S0003.RayleighForm": "overlay:b76b8a2435fbd3d9c70028cf62bd108cb106b4703c99a2f57efa64ed7418b81a",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap": "external",
+        "Mathlib.Analysis.InnerProductSpace.Subspace": "external"
+      },
+      "source": "914b3d6bd07f993976d00024aa074e52183f39a82e9165866270e8bc6baeaae1",
+      "git_blob": "73a348d12a5b6adf69c0bd7ac49fcf84d55638e4",
+      "object_sha256": "ab7b8e7071158772a761337f396ed9733e4aa34be36750db6bb5e567019a3edf",
+      "audited": [
+        "AffineKilledData.form",
+        "AffineKilledData.form_inner_mean",
+        "AffineKilledData.form_killed",
+        "AffineKilledData.genuine_affine_bottom"
+      ]
+    },
+    "ShiftedEnergySublevel": {
+      "imports": {
+        "KiwiLean.S0003.ClosedEpigraphMinimizer": "overlay:6929ec256cfaf8a5e17fbe0c986c55819e4efc4595cd4a2fd04364275733d203",
+        "Mathlib.Analysis.Normed.Group.Continuity": "external",
+        "Mathlib.Analysis.Real.Sqrt": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.MetricSpace.ProperSpace.Real": "external"
+      },
+      "source": "c3735a62de4df1830e7de3e05a6100ceb6543b38c2d0d64c30ef2c25175531a8",
+      "git_blob": "465548d79beab104ba1bef4d144377e110c06596",
+      "object_sha256": "7ddafaface3f55b160e1c697e5c5da3fead44905f93c48f02bc33453045d399a",
+      "audited": [
+        "shifted_subgraph_compact"
+      ]
+    },
+    "ShiftedEnergyMinimum": {
+      "imports": {
+        "KiwiLean.S0003.ShiftedEnergySublevel": "overlay:e7f4d0bb0f260f1a1f89cbe53e0a1a7a8cdac24a76d582463fb36811bee1eb94",
+        "Mathlib.Analysis.Normed.Group.Continuity": "external",
+        "Mathlib.Analysis.Real.Sqrt": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.MetricSpace.ProperSpace.Real": "external"
+      },
+      "source": "1c680a641696bb84ce7d84dedcab97abefe6cdfaf6c10f98c4531c03d698c279",
+      "git_blob": "d39f544f4a29693e38e5734a2f3e4ead6371d01b",
+      "object_sha256": "5859181d6bada1e0199477d47a19b832ccabeb76f9f603ff4f11c9caaac6fb11",
+      "audited": [
+        "true_shifted_subgraph_minimum"
+      ]
+    },
+    "ShiftedWeakEquation": {
+      "imports": {
+        "KiwiLean.S0003.GroundFromQuadraticMinimum": "overlay:ff2c79dca2c7a96dbfe4144f9dd88117562fd4379afc30dc3bea7e7795115b94",
+        "KiwiLean.S0003.PolarizationFromParallelogram": "overlay:ce85cd38f4c2f3b679120e9d7ee471a18fd4a18cc9065548b2428f84c17778b9"
+      },
+      "source": "15709a1fbcd1f4fcc51a7e9388fec179b7940321bf3f26207e0334620c91966b",
+      "git_blob": "02b1b67edd7dd96c35a59c69591e61b023a60a8e",
+      "object_sha256": "c4a6b0dda45bec947a5dedf2fad0f33e15f73f72dd9ad50c521fc258be5837f5",
+      "audited": [
+        "NonnegativeQuadraticEnergy.weak_of_minimum",
+        "NonnegativeQuadraticEnergy.weak_unique",
+        "NonnegativeQuadraticEnergy.weak_norm",
+        "NonnegativeQuadraticEnergy.weak_energy"
+      ]
+    }
+  }
+}
