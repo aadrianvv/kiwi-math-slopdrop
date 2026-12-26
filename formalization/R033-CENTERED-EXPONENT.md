@@ -1,4 +1,4 @@
-# R033 centered iid exponent
+# R033 centered iid exponent and relative asymptotic
 
 Theorem [centered_iid_exponent](KiwiLean/R033/CenteredIIDExponent.lean) gives one stationary Gaussian persistence rate $\beta\in[1/8,1/4]$ that works for every centered iid law of variance one satisfying
 $\mathbb E[X^2\log^\gamma(2+|X|)]<\infty$ for some $\gamma>3$.
@@ -18,8 +18,20 @@ The rate is for a continuous centered stationary Gaussian process with covarianc
 2. [Completing the frequency window](KiwiLean/R033/CompleteUpperEdge.lean) adds an independent Gaussian field. Its covariance restores the stationary kernel up to positive factors. [WindowGridUpper](KiwiLean/R033/WindowGridUpper.lean) pays for this field by tightening the original barrier, using a summable sequence of margins. [WindowStationaryComparison](KiwiLean/R033/WindowStationaryComparison.lean) passes to continuum tests.
 3. [The lower exponent](KiwiLean/R033/IIDCenteredLower.lean) follows directly. For the other direction, [the sign split](KiwiLean/R033/LeadingAvoidSplit.lean) and [reflection](KiwiLean/R033/ReflectedCentered.lean) cover both leading signs. [Geometric renewal](KiwiLean/R033/IIDAvoidVanish.lean) accounts for any number of leading zeros.
 
+## Relative asymptotic
+
+The stronger theorem [centered_iid_survival](KiwiLean/R033/IIDCenteredSurvival.lean) gives an equivalent for the same event. Write $S(T)$ for the probability that the continuous stationary Gaussian process above stays nonpositive on $[0,T]$. Under the same coefficient hypotheses there is a constant $c>0$ such that, along even degrees,
+
+$$
+\frac{\Pr(P_n\text{ has no real root})}{S(\log(\lfloor n/4\rfloor+1))^4}\longrightarrow c.
+$$
+
+[Initial mark convergence](KiwiLean/R033/InitialMarkConvergence.lean) uses independent resampling of the first blocks. A [uniform common component](KiwiLean/R033/ForwardInitialOverlap.lean) contracts the possible range of conditional expectations. A [finite test](KiwiLean/R033/InitialTestAgree.lean) captures the refresh decision up to an arbitrarily small error. This gives a [positive limit against a common Gaussian window](KiwiLean/R033/CenteredNegativeEquivalent.lean) for strict negativity with full degree.
+
+[Exterior completion](KiwiLean/R033/CenteredStationaryRatio.lean) identifies the window price up to a convergent positive factor. [Stationarity](KiwiLean/R033/SechLoss.lean) makes the probability lost by extending an interval by a fixed amount decrease with its initial length. This gives [consecutive ratios tending to one](KiwiLean/R033/StationaryPrice.lean), so [the renewal argument](KiwiLean/R033/IIDRenewalEquivalent.lean) handles atoms at zero.
+
 ## Scope and replay
 
-This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The numerical identification $\beta=3/16$, convergence to a positive prefactor, and the nonzero-mean assertion are outside this theorem.
+This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The remaining centered step is an absolute stationary asymptotic $S(T)\sim A e^{-3T/16}$ with $A>0$. The nonzero-mean assertion is also open.
 
 From the repository root, run `bash formalization/replays/check-dec25-progress.sh R033` for the campaign replay. The combined theorem prints its axiom dependencies. They are `propext`, `Classical.choice`, and `Quot.sound`.

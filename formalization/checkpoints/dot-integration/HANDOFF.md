@@ -181,6 +181,11 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 * **#7**. The [raster construction](../../KiwiLean/R404/RingRoughPaintMaster.lean) controls contacts for the moving shell tests.
 * **#33**. The [donor argument](../../KiwiLean/S0047/FiniteDonorShift.lean) restores ordinary packets on opposite sides using a smaller solved degree. The finite cases remain open.
 
+## Centered relative asymptotic and segment tests
+
+* **#23**. [The centered no-root probability](../../R033-CENTERED-EXPONENT.md) divided by the fourth power of stationary survival tends to a strictly positive constant. The proof covers arbitrary iid realizations, both signs and leading zeros. The absolute stationary equivalent and nonzero-mean case remain open.
+* **#7**. [The segment criterion](../../KiwiLean/R404/RingRoughExactResult.lean) reduces the snapshot and sharp disk prefactor to domain charts and joint probabilities of ordinary path tests along exact integer dilations. These convergence inputs remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
