@@ -1,0 +1,26 @@
+{
+  "scope": "recover genuine holomorphic maps from all original manifold chart observations",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "IntrinsicSurfaceReads": {
+      "source": "ff61f1d921ea8f160668b2779d702764865cb6f6f5ec093074e470f46085d3f2",
+      "olean": "fccda33494c9cb199de313b5b3391ea392fc8169c1efcf253bc7d9b87364b8cf",
+      "imports": {
+        "KiwiLean.R405.TrueFatouAutomorphism": "overlay:a8fb16ba05987b530cd5e9f58cc9a3644cab0d6991f2c1a1ad261c90fd3bd650",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas": "external",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
