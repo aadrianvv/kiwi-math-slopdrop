@@ -1,0 +1,70 @@
+{
+  "scope": "Strict square-fibre energy inequality and two endpoint arithmetic pilots, not the complete degree-27 or #33 theorem.",
+  "lean": "4.35.0",
+  "kernel": "native Lean executable; standalone inputs; -DwarningAsError=true --error=hasSorry; no native_decide",
+  "terminal_theorems": [
+    "KiwiLean.S0047.TargetSquareFibers.sparse_fibres_both",
+    "KiwiLean.S0047.Middle27True.part1",
+    "KiwiLean.S0047.Middle27True.part27"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "elapsed_seconds": {
+    "sparse_fibres_both": 2.9,
+    "part1": 1.93,
+    "part27": 2.06
+  },
+  "upstream_dependency_source": "ad686634f9a35312cb2ed54f5a8657b689a19a33",
+  "modules": [
+    {
+      "module": "KiwiLean.S0047.SquareSparseFibre",
+      "imports": {
+        "KiwiLean.S0047.TargetSquareFibers": "overlay:3e518625f11e4f9751993dce95fa394cfb27ad1db42fdfe37f247491686b1468",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset": "external"
+      },
+      "source": "2de3b2d971bbd96adcb7e0b417cffbd6f58a8aac4779532b1f4c94bec5032c66",
+      "object_sha256": "99178bd0a26628bc9d3da1465f473a093a33b81010fec09512e5f65088e42f01"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SingleArithmetic",
+      "imports": {
+        "Mathlib.Algebra.BigOperators.Group.List.Basic": "external",
+        "Mathlib.Algebra.Group.Prod": "external",
+        "Mathlib.Algebra.Order.Ring.Abs": "external",
+        "Mathlib.Data.Nat.Factorial.Basic": "external",
+        "Mathlib.Data.Nat.Sqrt": "external"
+      },
+      "source": "1bd319dc06ed4f7eead60755d284f1e48fcf4c372b9bb5873779113faef0de35",
+      "object_sha256": "7e6a764f82ef431fe07109009951832705d0b4844321a1dd2e836f4ae5f027f7"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27TrueArithmetic",
+      "imports": {
+        "KiwiLean.S0047.FiniteOracle26NativeChars": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe",
+        "KiwiLean.S0047.Middle27SingleArithmetic": "overlay:d04a28e86233e1f75153f0f51e1faaca4a6cc5c327586f68463b036700743531",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic": "external"
+      },
+      "source": "b4b2417d091e8fffbaf2ea881e802544127a0a7a12dc3d30bb3a3628457bffad",
+      "object_sha256": "975bd6f9c28922e5e87be21390b2d0559419a9b5e28b52f25e2dad018d1e7b3a"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27True01",
+      "imports": {
+        "KiwiLean.S0047.Middle27TrueArithmetic": "overlay:a758df0c673b4020592d091485e2c8ae2289f89f897e6768374dc747cf5fa356"
+      },
+      "source": "0b844f3042cc3c08b1591be097eeda75ef60b49c4bf2f8aabc83c597aa259a02",
+      "object_sha256": "bb3e113658e5bd434fb35dfdb36bd3f8ae86bcddfeec2dae96705251184f614d"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27True27",
+      "imports": {
+        "KiwiLean.S0047.Middle27TrueArithmetic": "overlay:a758df0c673b4020592d091485e2c8ae2289f89f897e6768374dc747cf5fa356"
+      },
+      "source": "1ec50f35d85e8b98b81538804b864c3c094d61c4cd5626d70e2f2c18992680bb",
+      "object_sha256": "83477f2333f7f040e97eb318dcc1ae90da8192a8a6bd42d65b8a514968e97c11"
+    }
+  ]
+}
