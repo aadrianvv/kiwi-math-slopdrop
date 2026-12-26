@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-26",
+  "base": "7e218d682498c46fd6c7a65250285a07385de75c",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For every continuous path, every open set and positive observation duration, exactly zero occupation is equivalent to avoidance at all times including both endpoints. Exponential penalties converge pathwise to that precise event. This does not identify a Brownian law or its semigroup.",
+  "terminal_observations": {
+    "OpenPathOccupation": 3.36
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "OpenPathOccupation": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Exponential": "external",
+        "Mathlib.Analysis.SpecificLimits.Basic": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external",
+        "Mathlib.MeasureTheory.Measure.OpenPos": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "6767fc5e1580e20d7f30dd27f1dfbc314d567b3e4f3ab33be4d0b9d16b731dbe",
+      "git_blob": "f2bc14e33d93ac7acc0462ffd91f4bc4d101a153",
+      "object_sha256": "68f70d19ed232070256a29a08f1123d35db4d5f1936de37832fa4a89d8a2cbad",
+      "audited": [
+        "open_zero_occupation_iff",
+        "soft_open_vacancy_limit"
+      ]
+    }
+  }
+}
