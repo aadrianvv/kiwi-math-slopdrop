@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-26",
+  "base": "5989e3ed85a98474f891405d8a54428e7223cf80",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Exact inner/outer Dirichlet energy of genuine optional translated obstacles, with nonzero exterior trace; two actual midpoint/Haar inequalities; patchwise gap assembled over a finite positive-overlap atlas; actual chart differential density normDet with dimension-sharp upper and inverse determinant bounds. This does not yet construct the global ranked killed Brownian law or close S0003.",
+  "terminal_observations": {
+    "BallTwoCollarLocal": 4.6,
+    "PoincareAtlasGap": 4.58,
+    "RiemannianCurveRead": 4.21,
+    "MetricChartJacobian": 2.82
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallChartPhysical": {
+      "imports": {
+        "KiwiLean.S0003.BallChartCost": "overlay:2b9d1cd40958b5047a1661f7833a72a1663da0acef53854dadc3f269be5b834a",
+        "KiwiLean.S0003.BallChartImage": "overlay:9d6c7949aaeca5bfc202b2ed14b9520f8257c620945a0b7e4039c75bc70ad636",
+        "KiwiLean.S0003.BallPhysicalCap": "overlay:5ee52507755ee6cb157c0006d71b9b15716d3558de8331146f6a433a7edbc527"
+      },
+      "source": "63179556d51e1209aadd3168ad5343ce8199455a49d9403487215aa83058a9a1",
+      "git_blob": "80a07bbd06ef43ad09a3cadbfead9b5ee0f63284",
+      "object_sha256": "f55153312eee5d481e464d4f6bb55021c5dc74901d58f0f535c8d5018dfb6b6b",
+      "audited": [
+        "actual_physical_chart_cost",
+        "actual_chart_poincare_floor"
+      ]
+    },
+    "BallTwoCollarChart": {
+      "imports": {
+        "KiwiLean.S0003.BallChartPhysical": "overlay:f93974bd85402e1e5108d3d1ab4fbee6822c5d80cf9574f1d2e7bd705d40a7b0",
+        "KiwiLean.S0003.BallTwoCollarRead": "overlay:847116d3aac22d79da8635b0bf72d57dff33f517525d65276041d946f9f1717e"
+      },
+      "source": "d3a30e5baf3f50a6e39c4673695092f7bfb62927ed6039b6b2ff2d730e7814d3",
+      "git_blob": "b6e500d49c522f8a0dc6769cff8861315329f23f",
+      "object_sha256": "47a15b9dcc33e81c52e743c408fed7b7f601f6c0f9ac1f4386335a48bc7b5594",
+      "audited": [
+        "actual_nested_chart_mass"
+      ]
+    },
+    "BallTwoCollarLocal": {
+      "imports": {
+        "KiwiLean.S0003.BallTwoCollarChart": "overlay:8c11e3246d1b3482eea0879ec90d92a0bcbe36f9c9aa4755163f1584f95c84f1",
+        "KiwiLean.S0003.BallTwoCollarConstants": "overlay:51621b291f709a5b38e0a57492fd0bcc8311d681eeacd46aae368cb756ca907e"
+      },
+      "source": "d82a063db596ed0198b2bf0a1065d3bc835c816b6e3fc26c79f7ea066eadd296",
+      "git_blob": "8dc4cbb8687a569976c662047c7cf569c1303b8b",
+      "object_sha256": "9613505e070dd60da57068ba7ae8e25efe72e8f2b9e01526b2bcef713c7eeff7",
+      "audited": [
+        "actual_two_collar_local_cost"
+      ]
+    },
+    "PoincareHalfSegment": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.Deriv.Mul": "external",
+        "Mathlib.Analysis.Calculus.FDeriv.Add": "external",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "6b6df7d77fea856d94c3d4c9adfff53be2a0c0a4b1c0b802e97d767c3073c8ef",
+      "git_blob": "e8f7b61a1255bdee40b9ad838b866ec88e6f01f8",
+      "object_sha256": "70fbd8afd2ef88fdef87187d6e894156ba30cbe305a9810f119211919ec537e4",
+      "audited": [
+        "half_segment_scalar",
+        "half_segment_energy"
+      ]
+    },
+    "PoincareHalfSlice": {
+      "imports": {
+        "KiwiLean.S0003.BallChartSimilarity": "overlay:3da1c5e2e5dd8861fe40809432bc91b229777ae1c4bdb2b2980f7f8bffa52f22",
+        "KiwiLean.S0003.PoincareHalfSegment": "overlay:831cf38b999d4af092eab6bab2474ade6d25092748f13cd089a0709e6c22261a",
+        "Mathlib.Analysis.Normed.Module.Convex": "external",
+        "Mathlib.MeasureTheory.Integral.Prod": "external"
+      },
+      "source": "dc02853de97d26d76cd85b846f30805593683485b0c96adb20362cdc69abdac1",
+      "git_blob": "5ba46d64f95d63af0281fbe746e08e62d717fd46",
+      "object_sha256": "98f1af59d6239bd8f30ad28e6e989a1e0305e48bd10f1a8c92ef36a65e742a6f",
+      "audited": [
+        "half_slice_energy"
+      ]
+    },
+    "PoincareChartOverlap": {
+      "imports": {
+        "KiwiLean.S0003.PoincareVarianceRead": "overlay:28c45e82193a8339dae4e2a773b9bf0f6f05d59cd09aeb40aee33d131c9be3a1",
+        "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external"
+      },
+      "source": "b4c7b1c7232a1879fc0bec16ed3b6ac361126993cb5fc2f695870708707d9bd6",
+      "git_blob": "48fcec19a948c8fb8ae3c56c66fa045d3c27c234",
+      "object_sha256": "5c02a5428c9c7d23aa81b240eb1e278945f74973be117c21a0dd1b959286590f",
+      "audited": [
+        "overlap_chart_shift",
+        "connected_chart_shift"
+      ]
+    },
+    "PoincareAtlasGap": {
+      "imports": {
+        "KiwiLean.S0003.PoincareChartOverlap": "overlay:71dbc6f69b0dacdca9fe608fb23a171efd14020b34d80940af6ed49795a9c13a",
+        "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": "external"
+      },
+      "source": "71a81b8bf2ae67362b1bc53f8f45eb0b823fcd2f67eb6934222e9d8836c6d3b3",
+      "git_blob": "482d29c2ebbd586136e3b502da15d16612951217",
+      "object_sha256": "073cf519cf9f332844884a8c9c9d001b7aa2e6eeada52aaa5d9fcbd2e314fb32",
+      "audited": [
+        "finite_chart_poincare"
+      ]
+    },
+    "RiemannianCurveRead": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external"
+      },
+      "source": "168f77d61b9841cdb197139f4744379ad495b7f5fe126e4815cc593cf9f41bba",
+      "git_blob": "71fc1642bcdd8708106ca840c1275a938e2dc6aa",
+      "object_sha256": "40735a8746da4e51da2d48a03c83cc6ec10a3dcf0d1a6fae90b5a47f04c19ba7",
+      "audited": [
+        "curve_reads_metric"
+      ]
+    },
+    "MetricChartJacobian": {
+      "imports": {
+        "KiwiLean.S0003.MetricChartVolume": "overlay:23762f61b5855f27f1380c81e171c58b9199450f5dd90d53e6f1be8cf71e92ce",
+        "Mathlib.Analysis.InnerProductSpace.NormDet": "external"
+      },
+      "source": "5609f2b47c6b02bf30f33f176b2c4dd7a42efc9c09283175cd3cc730a8ec1929",
+      "git_blob": "0d49bd8afe4d86b3cb6d54b3abfc7dd2629f9064",
+      "object_sha256": "c68087871fcdaefd268b60c431c8c207f6049cbe3fea50bb342c183b39c67c79",
+      "audited": [
+        "differential_jacobian_bounds"
+      ]
+    }
+  }
+}
