@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-26",
+  "base": "58c341d07c38c28f25042a78e939f57b46d741a3",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Original smooth compact competitor with exact flattened inner and outer plateaus, actual directional derivative of radial unit normalization, and true finite-cloud soft-radius containment plus gradient estimate. The full integrated variational upper and Brownian cover law do not follow from these modules alone.",
+  "terminal_observations": {
+    "StarTrialProfile": 3.75,
+    "StarDirectionRead": 3.79,
+    "StarFiniteRadius": 6.09
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "StarTrialProfile": {
+      "imports": {
+        "KiwiLean.S0003.StarDirectionCore": "overlay:dfd4f997c0253ebdfa53f8ac91ce439a7d82c232069c1e4db0d12c4daddb6dd7",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension": "external"
+      },
+      "source": "2660d89c88c0c69dc37503b86412c4a043fccc8636ab69c6f75de974ab230ec0",
+      "git_blob": "2648bddb6c39582af8c24e7d17c71580f88ac8e5",
+      "object_sha256": "425317185367d1432441b2f55f86a8ee508fb5b6495698011b85faffbb6c0053",
+      "audited": [
+        "starTrial_contDiff",
+        "starTrial_compact"
+      ]
+    },
+    "StarDirectionRead": {
+      "imports": {
+        "KiwiLean.S0003.StarDirectionCore": "overlay:dfd4f997c0253ebdfa53f8ac91ce439a7d82c232069c1e4db0d12c4daddb6dd7",
+        "KiwiLean.S0003.StarTangent": "overlay:392d09a42824fcdc8abebf8de79c0bf9c3f2944111f05a5640579e272b4c8378",
+        "Mathlib.Analysis.Calculus.Deriv.Add": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Inv": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Pow": "external"
+      },
+      "source": "0b77dd7b536a7831795d9f78d79b22027726cf3747847b32d381a3b98eb33c3d",
+      "git_blob": "ef8f156594162b0ede5d6bc706a89e4a607ad95b",
+      "object_sha256": "d19bc9c91c60c20e71a716dbf9842003c106a6d710cacce77c06fb458f417740",
+      "audited": [
+        "star_ray_norm_fderiv",
+        "star_ray_direction_read"
+      ]
+    },
+    "StarFiniteRadius": {
+      "imports": {
+        "KiwiLean.S0003.GreenSoftSupport": "overlay:dc8537822407247b7ef9191235123279871a0826936bd5e9cf4dcab07d760714",
+        "KiwiLean.S0003.StarDirectionCore": "overlay:dfd4f997c0253ebdfa53f8ac91ce439a7d82c232069c1e4db0d12c4daddb6dd7"
+      },
+      "source": "367f4829d19c1576537ad7e6402a557ed7c5d3950b18a203ae152923c30cbd42",
+      "git_blob": "9be4191708c5677a48fe773af7437ac1b730cdc1",
+      "object_sha256": "f2ce1c9c9fe7a98efb7d5d0315c3962173399197f1a71ef785f1e972f9c17c5b",
+      "audited": [
+        "softStarRadius_covers",
+        "softStarRadius_gradient"
+      ]
+    }
+  }
+}
