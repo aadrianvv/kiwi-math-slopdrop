@@ -76,3 +76,9 @@ No computation is used (the one finite fact is a hand check). VERIFICATION.md's 
 ## 8. Open gaps and coordinator requests
 
 None. The rank (61) is consistent: the result is a corollary package of P2a/P2b plus one genuinely new short cubic argument. Dependencies: an error in P2a identity (1) at $`i=3`$ or in P2b would propagate here.
+
+## Addendum (26 December 2026): strict cold closure with local circuit gates
+
+A fresh audit confirmed the exact two-clause statement: every actual coefficient is nonnegative for `nominalDegree M ≤ 5`, and the cubic is nonnegative for `nominalDegree M ≤ 6`. The final theorem supplies the verified P2b penultimate theorem and proves the required degree-zero, linear, quadratic, top, direct-sum, two-sum, and cubic-induction obligations locally.
+
+The literature circumference gates do not remain as premises: `rank_five_long_circuit` provides the sufficient elementary rank-five argument, and `rank_six_long_circuit_pure` discharges the rank-six gate through the formal structural reduction. The strict source-hashed 613-module cold replay passed from an empty local olean directory with warnings as errors and `--error=hasSorry`. All 880 axiom reports use only `propext`, `Classical.choice`, and `Quot.sound` (some computational reports use fewer), and the whole-closure scan found no `sorry`, `admit`, `native_decide`, or custom axioms. See `formalization/P2C-SCOPE.md` and `formalization/replays/check-speyer-p2c-cold.sh`.

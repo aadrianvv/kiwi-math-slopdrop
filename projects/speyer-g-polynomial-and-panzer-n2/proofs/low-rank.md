@@ -2,10 +2,8 @@
 
 > **Verification campaign (2026-12):** VERIFIED — [report](../../../review/reports/p2c.md)
 
-**Lean 4 (✅):** [`speyer_small_nominal_degree_nonnegative`](../../../formalization/KiwiLean/SpeyerP2cFull.lean)
-checks both clauses below, using the verified nominal penultimate theorem and a direct
-circuit-elimination proof of the rank-six bound. Only `propext`, `Classical.choice`, and
-`Quot.sound` are used. [Replay](../../../formalization/replays/check-speyer-p2c.sh).
+**Lean 4 (✅ full ranked closure):** [`speyer_small_nominal_degree_nonnegative`](../../../formalization/KiwiLean/SpeyerP2cFull.lean)
+checks both clauses below, using the verified nominal penultimate theorem, a direct circuit-elimination proof of the rank-six bound, and local rank-five/rank-six structural circuit arguments. The [strict 613-module cold replay](../../../formalization/P2C-SCOPE.md) passed with 880 reports using only `propext`, `Classical.choice`, and `Quot.sound`; no literature circumference theorem or external certificate remains as a Lean premise.
 
 ## Statement
 

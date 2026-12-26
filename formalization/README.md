@@ -930,3 +930,7 @@ The [nineteen-module R229 development](R229-SCOPE.md) proves the complete ranked
 ## P2b: Speyer’s nominal penultimate coefficient (✅ full ranked closure)
 
 [`speyer_penultimate_nonnegative`](P2B-SCOPE.md) proves that every finite matroid with `nominalDegree M ≥ 2` has nonnegative actual `actualG` coefficient at `nominalDegree M−1`, where the nominal degree is `min(rank, corank)`. The top-coefficient input is proved locally from the actual exterior chart sign, and the no-packing, component/dual, signed sender/receiver, and Boolean cancellation arguments leave no external structural premise. Run `./replays/check-speyer-p2b-cold.sh` for the strict 565-module cold replay and 826 allowed-axiom reports.
+
+## P2c: low nominal-degree Speyer coefficients (✅ full ranked closure)
+
+[`speyer_small_nominal_degree_nonnegative`](P2C-SCOPE.md) proves both ranked clauses for every finite matroid: all actual `actualG` coefficients are nonnegative when `nominalDegree M ≤ 5`, and the cubic coefficient is nonnegative when `nominalDegree M ≤ 6`. The development uses the verified quadratic and penultimate theorems, local two-sum/direct-sum and cubic-ray arguments, and locally proved rank-five/rank-six circuit gates rather than literature premises. Run `./replays/check-speyer-p2c-cold.sh` for the strict 613-module cold replay and 880 allowed-axiom reports. The rank-six quartic remains outside scope.
