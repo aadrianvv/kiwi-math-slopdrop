@@ -192,6 +192,11 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 * **#7**. The [average probability criterion](../../KiwiLean/R404/RingRoughMeanResult.lean) allows Cesàro averages in the joint segment tests. The proof still requires convergence of those averages and domain charts.
 * **#33**. [Degree 22](../../KiwiLean/S0047/FiniteAtlas22.lean) passed strict checks and kernel replay with its seven certificate blocks.
 
+## Domain charts and both mean cases for Kac polynomials
+
+* **#7**. The [interior map](../../KiwiLean/R404/TileInterior.lean) and [boundary charts](../../KiwiLean/R404/TileCharts.lean) discharge the geometric hypothesis. The [profile](../../KiwiLean/R404/TileProfile.lean) and [shape companion](../../KiwiLean/R404/TileShape.lean) now require only the averaged critical crossing estimates. These include joint events.
+* **#23**. [Nonzero mean survival](../../KiwiLean/R033/IIDNonzeroSurvival.lean) gives a positive limiting ratio against the square of stationary survival. The [combined theorem](../../KiwiLean/R033/IIDPrefactor.lean) gives the two ranked powers assuming the absolute stationary equivalent. [Doubling](../../KiwiLean/R033/SechDoubling.lean) reduces the prefactor at an existing rate to convergence of a positive joining ratio. That convergence and identification of the rate remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on

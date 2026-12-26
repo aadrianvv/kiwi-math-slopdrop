@@ -1,4 +1,4 @@
-# R033 centered iid exponent and relative asymptotic
+# R033 centered iid exponent and relative asymptotics for both means
 
 Theorem [centered_iid_exponent](KiwiLean/R033/CenteredIIDExponent.lean) gives one stationary Gaussian persistence rate $\beta\in[1/8,1/4]$ that works for every centered iid law of variance one satisfying
 $\mathbb E[X^2\log^\gamma(2+|X|)]<\infty$ for some $\gamma>3$.
@@ -30,8 +30,18 @@ $$
 
 [Exterior completion](KiwiLean/R033/CenteredStationaryRatio.lean) identifies the window price up to a convergent positive factor. [Stationarity](KiwiLean/R033/SechLoss.lean) makes the probability lost by extending an interval by a fixed amount decrease with its initial length. This gives [consecutive ratios tending to one](KiwiLean/R033/StationaryPrice.lean), so [the renewal argument](KiwiLean/R033/IIDRenewalEquivalent.lean) handles atoms at zero.
 
+## Nonzero mean
+
+[Nonzero mean survival](KiwiLean/R033/IIDNonzeroSurvival.lean) treats variance-one iid coefficients with the same logarithmic moment and any nonzero mean. Along even degrees the limit now has two survival factors. For some $c>0$,
+
+$$
+\frac{\Pr(P_n\text{ has no real root})}{S(\log(\lfloor n/4\rfloor+1))^2}\longrightarrow c.
+$$
+
+The [initial mark limits](KiwiLean/R033/SecondMarkLimits.lean) and [terminal mixing](KiwiLean/R033/SecondTerminalMixing.lean) use a [coupling of two independent copies](KiwiLean/R033/TwinLift.lean) to reuse the four-channel experiment. The [interior estimate](KiwiLean/R033/SecondInteriorBound.lean) excludes additional roots between these tests. The [splice lower bound](KiwiLean/R033/SecondSpliceLower.lean) ensures positivity in the [full-degree negative-mean equivalent](KiwiLean/R033/SecondNegativeEquivalent.lean). Sign reversal and renewal then cover either mean sign and atoms at zero.
+
 ## Scope and replay
 
-This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The remaining centered step is an absolute stationary asymptotic $S(T)\sim A e^{-3T/16}$ with $A>0$. The nonzero-mean assertion is also open.
+This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The [combined theorem](KiwiLean/R033/IIDPrefactor.lean) gives the ranked powers $3/4$ and $3/8$ with positive constants conditional on a single absolute stationary asymptotic $S(T)\sim A e^{-3T/16}$ with $A>0$. Proving this asymptotic in Lean, including identifying the rate as $3/16$, remains open.
 
 From the repository root, run `bash formalization/replays/check-dec25-progress.sh R033` for the campaign replay. The combined theorem prints its axiom dependencies. They are `propext`, `Classical.choice`, and `Quot.sound`.
