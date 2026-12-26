@@ -1,0 +1,1238 @@
+{
+  "module_count": 124,
+  "modules": [
+    {
+      "path": "KiwiLean/S0009/Adjacent.lean",
+      "git_blob": "67dc03d5f29bc414805f02697f9414ccbbd483dc",
+      "source_sha256": "511ab87076f14542ff99e905c9e22b7b294a5b4a24f2233deb1082c36a0607b4",
+      "olean_sha256": "6bc8782b44187c3a5d8bd4d9b13ce5e539ff7f19ae6509504e41d8fff47018fb",
+      "direct_receipt": {
+        "KiwiLean.S0009.Ballot": "canonical:51f2895ac6a715f7479290890e954aa5c9fa1efc394776e9ee4bda1127ed7c2f",
+        "KiwiLean.S0009.Bias": "canonical:76b3fd16d86ab15861621a9b0f418a1f7b73975bd3b557184a797189716a4df8"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/AtomLower.lean",
+      "git_blob": "ded7693e2f7514a5e19eb2f543bb39aeba93a994",
+      "source_sha256": "641f5e83c3c6c29e5835fb563f9a90061faafd5e2db8630ad7fbadb6e8df5b98",
+      "olean_sha256": "1266a5abb04a6bc32953fabdace514de0c4cd76721299ba889e80bdf23e8f413",
+      "direct_receipt": {
+        "KiwiLean.S0009.BiasTail": "canonical:863bb284e7df5c17416d7acb6881248d967ef46d1fd880e8ceb3dba5faa0b73b",
+        "KiwiLean.S0009.CentralComparison": "canonical:7f36cf7cc1cc8cd8e8dae28660db7be43b4efd2a82809416da3c1e6a350f6411",
+        "KiwiLean.S0009.Subdivide": "canonical:602d5a40636445b4b4570f64ffd64c77e1eff32d57a8ec982713cf8831828784"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/AtomUpper.lean",
+      "git_blob": "5cf364883fc84d71ba87dd3504ff683bfd5986f0",
+      "source_sha256": "1ce09e1f86657f7a0877ed7940ffd8f1a76868dcbe874f16e52d75e076a80248",
+      "olean_sha256": "bcb458032364d121bb03b169c69d385a82519acec65f9723fab48faba089ff57",
+      "direct_receipt": {
+        "KiwiLean.S0009.CentralComparison": "canonical:7f36cf7cc1cc8cd8e8dae28660db7be43b4efd2a82809416da3c1e6a350f6411"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Ballot.lean",
+      "git_blob": "762e1697c5df834d02acbc373df0fa733168d929",
+      "source_sha256": "87365adcda88c075ad5606ad50fad469022b0c25004d42eb33c31d846b162b8a",
+      "olean_sha256": "6aa4a190be24e7e903f7f5052392134bd9e3bc0f77b1d674c436b94dd2db808c",
+      "direct_receipt": {
+        "KiwiLean.S0009.PassPrice": "canonical:c965691af47a6428f74494c34df3032ff74a00ec69269878d6e85713c125f0bd"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Before.lean",
+      "git_blob": "219d539f18739864f09b09df96d0d1d98105a39c",
+      "source_sha256": "194402515e7d8bb938605c2473467e184d5836052024bd2b7b9188d030cba08d",
+      "olean_sha256": "0951e00e42ab541b6afda316f0131038cf9ecf74ecd88ba9e6476ec1afbf2a35",
+      "direct_receipt": {
+        "KiwiLean.S0009.DriftPeak": "canonical:e713676b49bc527255efe7e435b7099e64830dc4cbed099c4a9734d1b6714047"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Bias.lean",
+      "git_blob": "d71231ad8ac73cc77ef0e2fff0e19d53339499ab",
+      "source_sha256": "ca5698cce626c4bab015aef2cce23d78efb2e85079067d5cf3657f5e64a339a6",
+      "olean_sha256": "3d82f91d77e80f931c4825b097a13e16a5c7f460df4b0cf4fb04d4c27dacaf85",
+      "direct_receipt": {
+        "KiwiLean.S0009.PassPrice": "canonical:c965691af47a6428f74494c34df3032ff74a00ec69269878d6e85713c125f0bd",
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/BiasTail.lean",
+      "git_blob": "95489ff97633eda2797159af464b7b5952b27ccc",
+      "source_sha256": "946d9cd0f3b7331472fcf255ce0220fc6df9a5619ee6c4b1cd84a9dac202e194",
+      "olean_sha256": "aa6115e8013e440f3f69e28f0e88e108f474048c7d004883bbea7ec12f54dfa1",
+      "direct_receipt": {
+        "KiwiLean.S0009.Ballot": "canonical:51f2895ac6a715f7479290890e954aa5c9fa1efc394776e9ee4bda1127ed7c2f",
+        "KiwiLean.S0009.Bias": "canonical:76b3fd16d86ab15861621a9b0f418a1f7b73975bd3b557184a797189716a4df8"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/BlockHit.lean",
+      "git_blob": "5f9f3cf7de1f529263b5c3b049e3f8be6abdc408",
+      "source_sha256": "6dc91e3be2de046934fb228912db83473315a175a972297e516dfd3dee6d3c18",
+      "olean_sha256": "f12e3f0ec195dfa1b04c4d64318e29262a59e4373521841f58d503b4e47aabb0",
+      "direct_receipt": {
+        "KiwiLean.S0009.FarRestart": "canonical:c1dd424cc5e65953e95b4cc820ec870cdc8a9ea3e2731946dea4de96cb8536f8",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/BrownianTail.lean",
+      "git_blob": "1058e5832450132541773e979892c5f4b676babe",
+      "source_sha256": "ca8986e4bed01adb4d236227dcd14609d36c29864e7aa5963c1a2582474af8b1",
+      "olean_sha256": "5cb2ec23c585f1f406d1cec83e7065362919a8b338427ba07c02a5678ede2427",
+      "direct_receipt": {
+        "KiwiLean.S0009.LowerCost": "canonical:7bc0a5e02dd21e2f5b36ecfa324bdba96f5b17961dc4f47c2ddc052e91d93054",
+        "KiwiLean.S0009.MatchTransfer": "canonical:745f1d9fb858e7de6e9eb23267ba4f1ea9122604aa1e2f284eff620a64d3c650",
+        "KiwiLean.S0009.SimpleExists": "canonical:a95219b3580f5236676a687b9bdb19ab710b71042d78f43be6bdd6f05b961b26",
+        "KiwiLean.S0009.SoftCost": "canonical:91f82d94cca949edadd8f07c0c9399824acfaab76ce2c1569d1f1988052bb745"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Candidates.lean",
+      "git_blob": "ae3b91b8d71c518c7cb9fc6aa6ca4e4534465d57",
+      "source_sha256": "1a39f769b637887a41df0ed5997833692590e641b5588ae4ab9150ee8842e31d",
+      "olean_sha256": "1cb73e6bdbf521c074f39fc8fdaf6c6150af65e252870ad46341ae4ae10ae709",
+      "direct_receipt": {
+        "KiwiLean.S0009.Sampled": "canonical:c79138633423a3a40f6a3fe6dae3fdfdb4cc824163910cceacac912530b8d460"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Ceiling.lean",
+      "git_blob": "e0275abaa3a33078f045af416a261452bc4a56c1",
+      "source_sha256": "63f8b08fb56392c3c2567b802d3307054b07307d7a5f0eda5dd9b74e98571c97",
+      "olean_sha256": "e93fc8a5390b226ad1a9938dffca9bf8684217ffce21ecbf2f0c15ff82a5cd15",
+      "direct_receipt": {
+        "KiwiLean.S0009.Cell": "canonical:004f216098e2b1f87143d3947fbb5e20877af0cb00d7aa21a2ae1e3b5fb7d5b0",
+        "KiwiLean.S0009.Density": "canonical:6c445a88ba3a5f78ddb30c25555e0ca842548c4c1c4da1949f88d1c292366938"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Cell.lean",
+      "git_blob": "2adab988db8f0f0dec374d24ed5305f3c9120634",
+      "source_sha256": "0d00231b6116d8557f53e99902617d20f807b70fcaba1f463d7877360164f831",
+      "olean_sha256": "40d7d4974d9e03a0b1e02c87b09e6cfc4f60599cc68c29807b8d3fd756d6a925",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridTime": "canonical:c3f807ca8b6441482dfd5927cb1a23779c6b580842a71cdfab336567eab382f0",
+        "KiwiLean.S0009.Stable": "canonical:d9e21f3ffe58628be3dcd7e0fd7d0956754f80743c591bf9bae24ea2f15b9644",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/CentralComparison.lean",
+      "git_blob": "d7a6c75c6646ece2728e1b2582cabea253f06392",
+      "source_sha256": "5d62058b741c007bc40ec06b067c6ef60890b66a719267f604f47bd35edbae5f",
+      "olean_sha256": "8a6801a02779f79430e7630876c78782bb3a3a4b0020b296bec3552e403743a8",
+      "direct_receipt": {
+        "KiwiLean.S0009.Adjacent": "canonical:14d34c0d6ea7d0d5d41a12fc45a456628b3b22adb78c34658e62a359920e5a2b"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Coin.lean",
+      "git_blob": "5309137dc5467bde19da80fd481c20b446ee1c3c",
+      "source_sha256": "dafe185b5bf6635b1973cd16cecdd5d087d50ab885e0d0ecceb9ac51bf360086",
+      "olean_sha256": "93fc8e9e318bf48901d6c29bb10f4eaa0cb012086917bdd3064f48b4cd94a098",
+      "direct_receipt": {
+        "KiwiLean.S0009.Word": "canonical:f7db95711dd564340134da7ce6e4830da3bd81cb1253c86a2455ddd8739bc266",
+        "Mathlib.MeasureTheory.Measure.Dirac.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/CoinStop.lean",
+      "git_blob": "e758456ee5e488e260cd8676ff579e30d47b804e",
+      "source_sha256": "5c45bd7f583cc033aced5db166f2b1344f18bd1ae5e16c931e08b3efe21045c8",
+      "olean_sha256": "7a30e1e1b6b686ab19c853cc6023bf98e3e128d886aaffcd61438734a5316786",
+      "direct_receipt": {
+        "KiwiLean.S0009.Coin": "canonical:9cbcac98fcc14d5f1ba077b6d6456995ad05dc2762bf19f47fd2304fa3c6a5b8",
+        "Mathlib.MeasureTheory.Measure.Continuity": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Condensed.lean",
+      "git_blob": "0be398ba469a2dd7519fb8a26d41a60cac553de5",
+      "source_sha256": "dab5df360b6140022eacd07741d8674c516fafa93daede3220b299c7adbe426a",
+      "olean_sha256": "b561135dd95ab8045c07b0ea4c8d43e97aa7493d15175b51773cbb584a11402e",
+      "direct_receipt": {
+        "KiwiLean.S0009.Levels": "canonical:4797213bc8f39fc90b0f08b209b7279511a4c5391a41c5507c8b1bee3d18525d",
+        "Mathlib.Analysis.PSeries": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Contest.lean",
+      "git_blob": "cc7a6a34e3a0555c2f4e20c66b538232dfed5ab4",
+      "source_sha256": "8d6288336f0f4f543a1879cbd034b2e7077d4ba4b5402a83530c8a5b6387796e",
+      "olean_sha256": "49351c27608dba283ba4eddabc74e99987c045602f598bccaf238ab1737e6717",
+      "direct_receipt": {
+        "KiwiLean.S0009.PeakCharge": "canonical:beb9bc230d2e22f75f4635aa0a8257857ad85d886af0bb9a63bd05910aa0d29a",
+        "Mathlib.MeasureTheory.Measure.Prod": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Contrast.lean",
+      "git_blob": "9ec1f43c555ecac610aea8de89d101201d6862d4",
+      "source_sha256": "57bd71a2a58a12f75b10c8f2da9864dfdbb7b0829a937050469e4ab7bdeb7983",
+      "olean_sha256": "d881c30ca830b64b93dbf32fe53856e1b84353abb06f3695a582ea6fc53f9e56",
+      "direct_receipt": {
+        "KiwiLean.S0009.ExcursionPenalty": "canonical:26e999bcd469006a8cde0fe3232ff6c1d0f3819cb82b38c4689ddfc6914193af",
+        "KiwiLean.S0009.Reach": "canonical:a2cf0d658fe873d84683394b3678be7a4d20135654f832ee70f333f087158cb7"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Convergent.lean",
+      "git_blob": "67f1db0b0dc79068028258969dcf50263746cd31",
+      "source_sha256": "030756a5c1338a37ce7d39435e8c95522dc8c7ede800a5ceac49baa35a8fe8bb",
+      "olean_sha256": "f5f3c44ecc5172a977ec2214fcf4b6e2e5c64d9cb618c69deb90ee23e18fcb6b",
+      "direct_receipt": {
+        "KiwiLean.S0009.BlockHit": "canonical:5af466d331ba39a9081480baac32b8b3b51c8c6bb38c91ab4b235b81c159a0d8",
+        "KiwiLean.S0009.Divergent": "canonical:097d8c9adf5ed28695354fd0ba0a447a2f9575178e10269f528021389257fd66"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Correlation.lean",
+      "git_blob": "e549b086684a2f57a6c6eca4ceadbb13226fa49e",
+      "source_sha256": "42da35b578157b663381551b7601070c3abd61896f8a4c186b32825b5be060fb",
+      "olean_sha256": "8fdbc501d5f6ef605b5236c395d9075edced7e1860065ea94605889025551501",
+      "direct_receipt": {
+        "KiwiLean.S0009.SpatialCover": "canonical:4233005712fb8bf949c2acb1ccee77cebe0688700774200aff4713972a14454c"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Cylinder.lean",
+      "git_blob": "4ef5d481c59c386db9ff9fc0e9d463906f1a3fbe",
+      "source_sha256": "1477811f20aa3f57917655527ab635f4b704ec784aa18a623ff9513377c29b3a",
+      "olean_sha256": "8272071d67f96de020a00c3aa31f4279d37fa6822874f855907faa3a0beaa30f",
+      "direct_receipt": {
+        "KiwiLean.S0009.FairLaw": "canonical:f0d77dec7de416071349b4f809034063d83f4c750c269431bfb21e23090ce3f3",
+        "KiwiLean.S0009.Matches": "canonical:8410f3b211d9d83e5782e0cbb3d690e1cc3e95f710d2b6d5e56c0ef7bdbab8e3",
+        "KiwiLean.S0009.Simple": "canonical:199afccd3c0a7ee9a7b6569d83c8fb35a87043442c103fd43a9920fc28b4d209"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Density.lean",
+      "git_blob": "10c2cfb07693e22a65e61cd76904aa19e6c1e2c0",
+      "source_sha256": "e85eee2a1d193cbe2b3bf46a3fdac8525058e3648075ac934f501d84286e6c2a",
+      "olean_sha256": "35a10167a38930c8bec07c3da60bf38e5a7b0d9ccdd34a75d0498735639e1cd4",
+      "direct_receipt": {
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Divergent.lean",
+      "git_blob": "158ba8fc2a19a10cf4d3334fa366b018f48da41a",
+      "source_sha256": "e9dfbdee27320f1eac19e34d1d037ee5f4d73ab2b4feab217ffd41853c9b8685",
+      "olean_sha256": "8eeea4274aecac11b1b75d330673863bb6d7abbb5146127ca4c5b63852b0a96f",
+      "direct_receipt": {
+        "KiwiLean.S0009.Condensed": "canonical:7ef86fcf9c1ab523a055ede43f48e06d5d04e782df2c3587153577aaa082ac58",
+        "KiwiLean.S0009.WitnessTrials": "canonical:bc5dc8381cfb02dff9d73bb4a8b943374a8da1b7eabb73714a66149414908ac1",
+        "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/DriftPeak.lean",
+      "git_blob": "1ec830fea7b2df687bc27b00742e730cdc6ebfcd",
+      "source_sha256": "615b9980e19341c5590e9ca8307817c69c0d4b3d2f62a2b04b9b4509035f52b2",
+      "olean_sha256": "33f187e40e8f574e6bdb14be6f39da5dcc7abfde0c4c8d16f275a31ef91c203e",
+      "direct_receipt": {
+        "KiwiLean.S0009.KilledPeak": "canonical:e2294a029829702b26c8a3cfc1ba84ca66ba7764cac10fb0fafe7f932c6a4845"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Duration.lean",
+      "git_blob": "5ec4907864fa799166f8bd76504ada6b19df843b",
+      "source_sha256": "cbc57dd31301cdde2c6340d44bbd44b98819f974e2663061063e753c037e312f",
+      "olean_sha256": "5b72a5ca615b357d73ce624666f81f7138737dd7e43d729417f19eb040daef07",
+      "direct_receipt": {
+        "KiwiLean.S0009.CoinStop": "canonical:f5d9ebf368968e4445ec3d029783b0d436b36d21974a5bc973e87d2088d5751d",
+        "Mathlib.Analysis.SpecificLimits.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/ExcursionPenalty.lean",
+      "git_blob": "7f754140ea32f9eb4202dd44f649b57435a3c605",
+      "source_sha256": "3a54ffad021e318f7a00f898fcba1fc63d4c4b4cc25dfa6669e50ccec982d741",
+      "olean_sha256": "4961660b9cb379d47c94fc5212396a8c8db05e46ef6f329293060e1168622503",
+      "direct_receipt": {
+        "KiwiLean.S0009.MarkedReturn": "canonical:a39c81acff754b63aa292c30fbc34781f24ec0c3f21ea1485e334f1a139f9b17",
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/FairLaw.lean",
+      "git_blob": "66e8ee9467af98e037f9a1d8621593f55e3ce538",
+      "source_sha256": "af9e11c88bba613357a2e9f75916e82c6ccbef4665c0b392a90770b38dfc12bc",
+      "olean_sha256": "0b457acc58868691758f6f1a353a267800582ee046bdaf315fcbee5336704325",
+      "direct_receipt": {
+        "KiwiLean.S0009.TraceLaw": "canonical:afbfee7705d47f954ecc037e24885f2d404638bf7697f92f3f47d473dec8bc58",
+        "Mathlib.MeasureTheory.Measure.WithDensity": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/FarRestart.lean",
+      "git_blob": "4c7bec1a80377ef1b1893f10ba80509aa10587fb",
+      "source_sha256": "588a9466c65b14391d35e973273c1f4762e5f8b51a57f309d9e84c67e8eda8e6",
+      "olean_sha256": "15ac75ce70bcd0b9dabb52258638db98f87de37b971319f3590413fd6f8e1b9c",
+      "direct_receipt": {
+        "KiwiLean.S0009.TrialKernel": "canonical:0742360d26117aab1a9bc91da9e05dd36b22d67a83b6dffbd5fc76846a0c11a6",
+        "KiwiLean.S0009.Witness": "canonical:5140ea52cb668cfe7f3d770cc1ad07649c58b1bc6cb72cd3e184bad8e91ac373"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/FavouriteSites.lean",
+      "git_blob": "28bd780ecb34fb0f240d0e3b8a5ae01f9743b097",
+      "source_sha256": "a6e4d8270908f9c43d5b1a368b2efe7955efac487eb36a35a4fcc4cf5fdea61e",
+      "olean_sha256": "4365f275f1dd848090f59d5479527b8d7eb28b45253dca4b78c03af9edb4e9cc",
+      "direct_receipt": {
+        "KiwiLean.S0009.BrownianTail": "canonical:6cf4e08702378a2ddfa495f896788f95f0e1d31c9ffb177ba746487b7252eb29",
+        "KiwiLean.S0009.IIDWalk": "canonical:f12631fbb6de97281d64464425938d0bcd0a23be1c94ca4b2640921ff1416cba"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/FeeBounds.lean",
+      "git_blob": "e99f6dffc99973ad021b6548c036dc8dae1c9800",
+      "source_sha256": "015a5c0c6c23e93221f8fee4e23804ed8b9c48a53a89946f39c4f96068a45751",
+      "olean_sha256": "96279bef241ae88c0e0f501540e6a47c6e5d3b46a7cd62f1e39c8880a6d57f07",
+      "direct_receipt": {
+        "KiwiLean.S0009.Correlation": "canonical:cde7d97d2f5a48294f0be86cf546e3068215a29661d245811c51ad8f1d49bb9d",
+        "KiwiLean.S0009.FairLaw": "canonical:f0d77dec7de416071349b4f809034063d83f4c750c269431bfb21e23090ce3f3",
+        "KiwiLean.S0009.KilledLength": "canonical:22cdb5e86b69e2fdf9eefa2647032931d9fd349c5e84144027e7fd9dbf9510ba",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/FrequentPositive.lean",
+      "git_blob": "4e641d240588f61e2ebb703c67c7e5a76349a399",
+      "source_sha256": "5e099a61d47785668e9b7aaa9466fdf84ebe773923a42d4d197c6a515325a9bf",
+      "olean_sha256": "cedd5c22ff0495e4fd0b000d7bf4d7bc5c344b31934f6dfd9e6c0a4404b0dc5f",
+      "direct_receipt": {
+        "KiwiLean.S0009.PairSquare": "canonical:b39527de8d63ba5469a76270f531dcde06f9c482af7261291cbd96f2774adc72",
+        "KiwiLean.S0009.WeightedEvents": "canonical:74a5d78bc041ebee531875aaa480748f30ef4901514437afff792029d28227c8"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GaussianAtom.lean",
+      "git_blob": "7b9f26b09c0989da87f0779520cdaa39a3a3a339",
+      "source_sha256": "fcfc6924b5d83099de7512ea9f0b3840079a8a1ac42e9711dc6f921c6fd4e4e9",
+      "olean_sha256": "0525972a48cf681c2eb223515070ce86216aa3225e6eac25566d75eab53fb998",
+      "direct_receipt": {
+        "KiwiLean.S0009.AtomUpper": "canonical:830c276b804477c737e70578ad6f26ff98fc31081fd56fcc359f999b56620d1b",
+        "KiwiLean.S0009.BiasTail": "canonical:863bb284e7df5c17416d7acb6881248d967ef46d1fd880e8ceb3dba5faa0b73b"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GoodKilled.lean",
+      "git_blob": "8830a2d68000bd3008b4bc0ac7025f7e4b161926",
+      "source_sha256": "109c71dcb284d29f0f38e28ae1d2b863f6739355941f094a046073acc8a5e76a",
+      "olean_sha256": "7cc8ca615c8a52f17a117fc14410a445a2d279208d9a4f6ce8607ea6af9340a5",
+      "direct_receipt": {
+        "KiwiLean.S0009.KilledBand": "canonical:59cbe1cf0a13b61ab9d87bc11a6f24ecc81c608d85cd5a8cb767c2138c7fcf00",
+        "KiwiLean.S0009.KilledLength": "canonical:22cdb5e86b69e2fdf9eefa2647032931d9fd349c5e84144027e7fd9dbf9510ba",
+        "KiwiLean.S0009.LowThreat": "canonical:68946c934ee30e9901e877a86178dbf106f544778fd8dc37fbddbbd7b84215db"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridBlocks.lean",
+      "git_blob": "a2d7eca599d90f590917ee575f6b8a579ae2b072",
+      "source_sha256": "03f443dcd09fa51726de45baa0ae839143a8693f2630ad294923112f79083d1c",
+      "olean_sha256": "87c881360ac857a4efe1a4482733cefa1a715bed698d5ded3b987df25f8f0a15",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridCoins": "canonical:1f2b7f473e03df02b3d0ddb7b031cfe0b0898140b6103ef34e14e52f642efe79"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridBrownian.lean",
+      "git_blob": "0ec764f07d239badcab82478e394b5101ca6b6db",
+      "source_sha256": "7637c9491b129fb0189479cdf5edaefbeedccabbbac4e7d384ce0bf7fee21625",
+      "olean_sha256": "686ee7e0ef80136f974fc54cee9e33c17154c4f6aa2373318730d2d6d6973240",
+      "direct_receipt": {
+        "Mathlib.Probability.BrownianMotion.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridCLT.lean",
+      "git_blob": "1b58b5ca979991ec7e06e8540e86b6b466b72ef3",
+      "source_sha256": "2314d9500c14f24d14759da195f1d5c7a8d093e9a4836d286e4894dff064edaa",
+      "olean_sha256": "8aee51698717989b823856fe8c9038e101673af3d0ca58178c0f0325e5813b39",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridPrefix": "canonical:b69f297f50b5a058436bc644da9f36927b60186915fb6cc3aa5b4ffde4f60e77",
+        "KiwiLean.S0009.GridProduct": "canonical:631983ac247e3f933becfa17ff281fa9ec28660289e98f75fe93d0d425226c23"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridCoins.lean",
+      "git_blob": "58b15463515b31bceb937919906d6af7e545373d",
+      "source_sha256": "a2d8405342774261318b41008943635b60d2ecbbc6948f34863f4d7c4d5670b8",
+      "olean_sha256": "aabce5163a80eb1d3f395fe595a27be5e7600cee31ff528d68a82c2ca5b4260a",
+      "direct_receipt": {
+        "KiwiLean.S0009.Simple": "canonical:199afccd3c0a7ee9a7b6569d83c8fb35a87043442c103fd43a9920fc28b4d209",
+        "Mathlib.Probability.CentralLimitTheorem": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridMatch.lean",
+      "git_blob": "33c3b16a9ef1e00851e9316e2397937f52866645",
+      "source_sha256": "f7bd8d6e619b2e9ce85054e61c3c8c7bebd2f431b11808ea27a8527be38e47ff",
+      "olean_sha256": "4fb3dd51c1b89332c840fc238d895f7892514faa51b1ceaad38b253da44a6107",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridCLT": "canonical:2efc3a039d7991247dcd99a1393fd9fc80c966a7262ef4131f186ffbcdcab306",
+        "KiwiLean.S0009.GridTime": "canonical:c3f807ca8b6441482dfd5927cb1a23779c6b580842a71cdfab336567eab382f0"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridPrefix.lean",
+      "git_blob": "34c29872ea562c95e0782df7123f83fcc6cda54f",
+      "source_sha256": "999772c46a5ff5dbe50f213949fe28e45ce4c31b3e67be40cef83b1425060225",
+      "olean_sha256": "44f967ec8bf25e801f44facfd689bd33bffc8305dcf68c1117c234895d652b7b",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridBlocks": "canonical:1899de42d17dc7ec724f82975749c3380d7b5d15a6abb0203e176334ec896a48",
+        "KiwiLean.S0009.GridBrownian": "canonical:3f211f37c3fd987bc0c3ccea2b675987cad58875c7d6fc5bc19a547cce89f4fd"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridProduct.lean",
+      "git_blob": "b43b376028da19c84dd8e33a3046c91c6c1e34fb",
+      "source_sha256": "e3b9a6d9a22c57f63f8c6ffcc8ccc619b91e74a81cfba28dc9dcdb685b44dafa",
+      "olean_sha256": "07fe2411df7d7df58f7f8ea929db49845a0e9ca1d06adc263cfdc58be54df869",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridBlocks": "canonical:1899de42d17dc7ec724f82975749c3380d7b5d15a6abb0203e176334ec896a48",
+        "KiwiLean.S0009.GridBrownian": "canonical:3f211f37c3fd987bc0c3ccea2b675987cad58875c7d6fc5bc19a547cce89f4fd",
+        "Mathlib.MeasureTheory.Measure.FiniteMeasurePi": "external",
+        "Mathlib.MeasureTheory.Measure.Portmanteau": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/GridTime.lean",
+      "git_blob": "e57905821ca8dd790bc270eda9339531b4af1f31",
+      "source_sha256": "8b42fcbbfdde3d27da2139be0dc9dd8ebbacecc9eb27090153ea46d3d6dc902b",
+      "olean_sha256": "47b7c8ce27f75a6938dc40be8f567fa3618bfc511c935ecb6efbd3d1725051bb",
+      "direct_receipt": {
+        "KiwiLean.S0009.RealFilter": "canonical:f8e2acf62cd51be943a9d32b397dd1741d91fbe6400406d7d5fada1ffd2353d6",
+        "KiwiLean.S0009.Swing": "canonical:7272a074a5cd2bfc471b382175f7899d44bce1eb19722e593910fe433505b015"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Horizon.lean",
+      "git_blob": "eadfcd87fd42aba38be383b79f61b0ae57f9b854",
+      "source_sha256": "ce2009f4191a540ceb4f4e1f31170a365bf3d42be8dc7a88f8b3adb2c27d62c3",
+      "olean_sha256": "72f867ddb4fa92c96246c31c72456602e9f1019fa936a7280de4e11437456ce2",
+      "direct_receipt": {
+        "KiwiLean.S0009.Cylinder": "canonical:d380adbaa29430eef4a3b0f9031a83fd45a77d5775bf5ff072ea0e27b9572972",
+        "KiwiLean.S0009.Moderate": "canonical:74df4bca095800cb467daa32b6124c3a92bc74d12827c3677e1b2337c2c5bd9f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/IIDWalk.lean",
+      "git_blob": "55c0a681aeb48d4f6b67e83665ff77759bcb2025",
+      "source_sha256": "e94d0a4e6a7e397d64e67f8e6e87d0ff5fb411945df0ba7fc445e040e162edd1",
+      "olean_sha256": "013725858031b97f24699178e06b5ad8e59927202bfd9a4fac4ca1ff10e4bb83",
+      "direct_receipt": {
+        "KiwiLean.S0009.IntegralTest": "canonical:ba29a09e410238e1180754bc2b54f571d5046508967a3f26af670bd0b875140c"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/IndependentTail.lean",
+      "git_blob": "e10441deda41423d207d3a81d2d7cf75f71df8ce",
+      "source_sha256": "606e74756478a271cb12704a1a8013ffeab1a744eec38a5e99fb6834edcd726d",
+      "olean_sha256": "d566fc02ba7d8c01ce5eef8a1e281ca4e0a133c29cb96d1a4106114e3dd3a78b",
+      "direct_receipt": {
+        "Mathlib.Probability.Independence.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/IntegralTest.lean",
+      "git_blob": "46912ebfda35933c4e7fccfd1200f770d93413f8",
+      "source_sha256": "e265ced1309a481a5174c6d9710cf9899e73f6dd99da106d8d8939c407dc2110",
+      "olean_sha256": "d4a187e8b4b0bb49e2e19d7fe5baa1951be12f4b0497611573ac67ce183df3b6",
+      "direct_receipt": {
+        "KiwiLean.S0009.SimpleExists": "canonical:a95219b3580f5236676a687b9bdb19ab710b71042d78f43be6bdd6f05b961b26",
+        "KiwiLean.S0009.WalkTest": "canonical:76c4421b8b269e3a2bc9ca46de40fcfacd3435873b095bac9791717a96972379"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/KilledBand.lean",
+      "git_blob": "59552bacdf41652c3d11a1745f544ef62b225ecb",
+      "source_sha256": "b0bd745e477e8794dba4536eba24d42141acfdb455a427bf3112730be2e49f2d",
+      "olean_sha256": "c53b4b93463eb038440860f325d28a6cd41bf55a780488a6872410e4ded9d04e",
+      "direct_receipt": {
+        "KiwiLean.S0009.KilledResidual": "canonical:011e4a5954248757d73dcd435073b0c60bc49c702c1afcf0a0933388d52c9097",
+        "KiwiLean.S0009.PeakLower": "canonical:e5e04988560559f603bda2a424bd773ade38a10fdf463c9f359f7499eab0c42f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/KilledLength.lean",
+      "git_blob": "53066190b21bed748fca98a6207078d5853ff5fb",
+      "source_sha256": "91ab95340a879c89776d607bca77baec38214ab118e4c242d2462ad42f32d876",
+      "olean_sha256": "7e7830416e000d8613f1bef07afefbbd9de38fb132c3fa41441b3963fdffa454",
+      "direct_receipt": {
+        "KiwiLean.S0009.Reach": "canonical:a2cf0d658fe873d84683394b3678be7a4d20135654f832ee70f333f087158cb7",
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/KilledPeak.lean",
+      "git_blob": "3c5b1cf3eb9fda86e4f1e796e4441c11bfc59aeb",
+      "source_sha256": "62fa8d6150984ec18b7b82d4b86c541b8744ee857e759a8a7f407842bde01cd6",
+      "olean_sha256": "37d241ba5e46b620562c844fa1bbc220d19885bbe631fe07a4258c4e058afdd8",
+      "direct_receipt": {
+        "KiwiLean.S0009.SpatialBlock": "canonical:7ce4e2c7e6e80922877ffeaba030ae2f324cbc6f22a7e2028a411579f2cb2f5f",
+        "KiwiLean.S0009.SpatialCover": "canonical:4233005712fb8bf949c2acb1ccee77cebe0688700774200aff4713972a14454c"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/KilledResidual.lean",
+      "git_blob": "cbee2a353f648ae3c061d754abf6734007484005",
+      "source_sha256": "f8c8febfaa6933df56b536bfa747c1825c92044f1bca920e64a3a330083affd7",
+      "olean_sha256": "38612bdefd79fa1eb457ed6f6f948bd61c0cca51dabb184de5fd4f2e532dd827",
+      "direct_receipt": {
+        "KiwiLean.S0009.Correlation": "canonical:cde7d97d2f5a48294f0be86cf546e3068215a29661d245811c51ad8f1d49bb9d",
+        "KiwiLean.S0009.Reach": "canonical:a2cf0d658fe873d84683394b3678be7a4d20135654f832ee70f333f087158cb7"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/LevelScale.lean",
+      "git_blob": "05d1d0288ae4c0ed83e616cde583b5a8310edd56",
+      "source_sha256": "c46b72386c789ecd850d078e034dd1f7bd111a8687d8ffa3c7535536e2c187fc",
+      "olean_sha256": "9eb17a53803879dfb630e2b647696e4e592ad03b5571a384c6fe2cfc6c0ed286",
+      "direct_receipt": {
+        "KiwiLean.S0009.Levels": "canonical:4797213bc8f39fc90b0f08b209b7279511a4c5391a41c5507c8b1bee3d18525d",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Levels.lean",
+      "git_blob": "77d48157302694f6183363c8866d446fbbb8c852",
+      "source_sha256": "84c93f6bfb2211bca758534d7c4950b5a884c8479f13841f26413f60329c2d52",
+      "olean_sha256": "245aa31f6e245f0433d05804151a0d740c7ef9f56ef5467c7f8ae3163795d280",
+      "direct_receipt": {
+        "KiwiLean.S0009.TrialKernel": "canonical:0742360d26117aab1a9bc91da9e05dd36b22d67a83b6dffbd5fc76846a0c11a6",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/LowThreat.lean",
+      "git_blob": "a47559243f2c079116f3435e13ab184265fb86c5",
+      "source_sha256": "bbf1030e89ad85ddd87843c48ed3aa8cffb3fe80184f8fa72ec4a7daced95a82",
+      "olean_sha256": "b596cb6f488c582c06b375f10525efb2305d41f2951da626fa83ba55021641b3",
+      "direct_receipt": {
+        "KiwiLean.S0009.KilledResidual": "canonical:011e4a5954248757d73dcd435073b0c60bc49c702c1afcf0a0933388d52c9097",
+        "KiwiLean.S0009.PairSpacing": "canonical:e8469cdc836e83eaa551f102323882974520ecb55de3b298709161dc35342fea"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/LowerCost.lean",
+      "git_blob": "f340a2c60165fc9b31df4d2a9bde2382acb891f2",
+      "source_sha256": "19a70e8f2743d624afc2661d18e26b991d27e63a684a0fc680414e4ff6529959",
+      "olean_sha256": "dbba121d614261531b552fa1d2bd4ace36166706c44a0e8b1f74e2dde31aee7c",
+      "direct_receipt": {
+        "KiwiLean.S0009.Moderate": "canonical:74df4bca095800cb467daa32b6124c3a92bc74d12827c3677e1b2337c2c5bd9f",
+        "KiwiLean.S0009.PeakChoice": "canonical:de1d9b61306f1fecdbdae4e5a4c5c11399bf7fc100d99728115573fda6ac7dd6"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Mark.lean",
+      "git_blob": "b9cdb3f81fd87c2d2b5f221e3798605b35ef4b97",
+      "source_sha256": "08e581bc03fff8f3d6bcd819d81f9cc4bbaa14ee5008525a91a490c21ed60f72",
+      "olean_sha256": "b196970344a0081917155aaae4081e7f5ad8e23d2d333a7219313cbeda5f440f",
+      "direct_receipt": {
+        "KiwiLean.S0009.CoinStop": "canonical:f5d9ebf368968e4445ec3d029783b0d436b36d21974a5bc973e87d2088d5751d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/MarkedReturn.lean",
+      "git_blob": "066f13012ee79d70f0fbaf8b78cdb72700d1a5e4",
+      "source_sha256": "609b827a34f0b4b11402e3991f4648dd7f3c8d238dd722797459210bcc03ecc5",
+      "olean_sha256": "c6f885f466ad765ed0acf99776316527a4f9d0e4cc6d43398058f5dfa73705ed",
+      "direct_receipt": {
+        "KiwiLean.S0009.Mark": "canonical:a5097d5b065678b7e1a15001e0df01937980601e064e7433e96263de84e49ffb",
+        "KiwiLean.S0009.TwinPrice": "canonical:8c0a5a39c7204822e40348d79c13a75ae064b0926063d347149ef599560f87e1"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/MatchTransfer.lean",
+      "git_blob": "9700fd6f12f6ebd477257e334f46a51202c220c1",
+      "source_sha256": "c5d992804d67e055e631626234b45962ff313c1a8fe88b6abd34d26de04453f6",
+      "olean_sha256": "bcee09f2e689c1262437e8a92bf5f6de50a087326c9e81d7e7232d5694e4662d",
+      "direct_receipt": {
+        "KiwiLean.S0009.GridMatch": "canonical:8415c818ec27a46575d1f2ac6830180bed7b319b1ab0e7be24ea9621bda0417f",
+        "KiwiLean.S0009.Transfer": "canonical:ce82bd6ac0a83bf42d9dade4a3d49b115f5cf3d81a09bde55b75a473c43026a5",
+        "KiwiLean.S0009.Width": "canonical:e7fc782e71aff63b490deeda0cbe171119e65ad66e17c353b255a693054e50d4"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Matches.lean",
+      "git_blob": "68e70403ed388dfe397d201006927ece339d39fa",
+      "source_sha256": "9753a1993d3d0d09e87f80688c0270e39708f3fc20082ff183b73e82ce5bcc93",
+      "olean_sha256": "6e16297c967bb7df65f1065ededebc8411927a377cdf3df7708b39a2bb890206",
+      "direct_receipt": {
+        "KiwiLean.S0009.Walk": "canonical:5847d1f106732d67d91ef0d2c6aa71eab243095fe05f955611e129598b69e941",
+        "KiwiLean.S0009.Word": "canonical:f7db95711dd564340134da7ce6e4830da3bd81cb1253c86a2455ddd8739bc266"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Moderate.lean",
+      "git_blob": "23d1871b862d857f22a99ed190fd1d931bd9304b",
+      "source_sha256": "f064afac71dabd9b60d2358975130835cecd0b32a201fc6cd9500128a3044e36",
+      "olean_sha256": "61e12a6b1b743ff0d7d2c437ca189d3b8ab6ea0892523651a4fed2f27bd53f7f",
+      "direct_receipt": {
+        "KiwiLean.S0009.FeeBounds": "canonical:793a7dd37dcdba70de034f93077aabe573efa6ea6c2c61a7314b6ac6308c38d7",
+        "KiwiLean.S0009.PeakCharge": "canonical:beb9bc230d2e22f75f4635aa0a8257857ad85d886af0bb9a63bd05910aa0d29a"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/NearDrift.lean",
+      "git_blob": "38650694770949073d70af0226a6f83f4634077f",
+      "source_sha256": "be8a101412acff7796f4b09c60a253f72b3b481cb54d8704d1c7921df85ff7d5",
+      "olean_sha256": "c506cb73bb9b9b2313523deaad904abc66eb0a7b29aabc621244bec72a488ab1",
+      "direct_receipt": {
+        "KiwiLean.S0009.TrialKernel": "canonical:0742360d26117aab1a9bc91da9e05dd36b22d67a83b6dffbd5fc76846a0c11a6"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/NearMax.lean",
+      "git_blob": "7f6de79196eedcbd44ff0d01308562af19acafe2",
+      "source_sha256": "2168c02f4cf67996721807d06377fa4bf56d2acba8ec4588f699b70e16aded9d",
+      "olean_sha256": "21751d364a52115a54bcb7d93ccd6c1f62c2e820ed7477f80b04a6363e8d580d",
+      "direct_receipt": {
+        "KiwiLean.S0009.Cell": "canonical:004f216098e2b1f87143d3947fbb5e20877af0cb00d7aa21a2ae1e3b5fb7d5b0",
+        "KiwiLean.S0009.Density": "canonical:6c445a88ba3a5f78ddb30c25555e0ca842548c4c1c4da1949f88d1c292366938"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/NearSites.lean",
+      "git_blob": "d18cf744cd98194f01eef0ef33217fce7ccbeb17",
+      "source_sha256": "7e0bca4737cc3574d15bf9a2e418347b584ec5ec414586f469ab05cdfe4351da",
+      "olean_sha256": "aadecebc83b0bff923c1cc0472e557318be606a3b4af1552d485f1caaf70f128",
+      "direct_receipt": {
+        "KiwiLean.S0009.Contrast": "canonical:ff7345420a92b541f0d42c97eca29bba6a08ca833e5cd48be7f4ee8f620e778c"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/NearWitness.lean",
+      "git_blob": "73ab493f31369223503f501ba1adc27210d4a028",
+      "source_sha256": "f7bbd907fe7acb367333f3194ccc353ff0c57f4acaee25bebacb914aae8abfbb",
+      "olean_sha256": "3cea40bbb85c3143494fb0d2af374e3db2872038fed27678dc268a2396ff024d",
+      "direct_receipt": {
+        "KiwiLean.S0009.NearDrift": "canonical:d677b895cdcfc02ccb318cc7424d351f2cf6ab33913fd627984227e9888bd65a",
+        "KiwiLean.S0009.WalkCut": "canonical:31ac76cfca28be69066b7dd88f191881989dfd6f5908e28d06aa97f0807f622b",
+        "Mathlib.MeasureTheory.Measure.Real": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PairLaw.lean",
+      "git_blob": "f823f01b64e801e1257aabbb474c1ec676196fcb",
+      "source_sha256": "779aa06366675fcfc28ae592bf4eb3fa4b1f5c8261f9f38a4254924a8d854b4f",
+      "olean_sha256": "a4d862826ed96acbf4f22a8d672ce321097d483dc5639b782d9a668fe7fa8bd4",
+      "direct_receipt": {
+        "KiwiLean.S0009.TwinPrice": "canonical:8c0a5a39c7204822e40348d79c13a75ae064b0926063d347149ef599560f87e1"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PairSample.lean",
+      "git_blob": "4aef9d3faeac9f10ef448d3458cd8167f745e771",
+      "source_sha256": "13e25ca60a5d598e0eef84dca79a2b4823fe9c5df3cab97db90d26456214fbee",
+      "olean_sha256": "5d048bcc55c714b17acaaf391891a1c373033bd016f0fe73d777d57d4b7fbda8",
+      "direct_receipt": {
+        "KiwiLean.S0009.DriftPeak": "canonical:e713676b49bc527255efe7e435b7099e64830dc4cbed099c4a9734d1b6714047",
+        "KiwiLean.S0009.PairLaw": "canonical:d11a8842217471de3f5eccd56400990ec0bb31996289c245d5764518cb49b575"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PairSpacing.lean",
+      "git_blob": "23a5a6da4384f07a4f61bbe3f0fcc1edd2f9b3b0",
+      "source_sha256": "435304a1ad4fc2922b927779826e6acddaede0f77d7232c858973c293a9172ff",
+      "olean_sha256": "0f24c7545f1f9dc8f57ade7c4fafe3da4152ad62d2f4c6d57d5d8a12d34ecadc",
+      "direct_receipt": {
+        "KiwiLean.S0009.Correlation": "canonical:cde7d97d2f5a48294f0be86cf546e3068215a29661d245811c51ad8f1d49bb9d",
+        "KiwiLean.S0009.PairSample": "canonical:77751f1b388fbc85b1f40774a6cc0496e96bab51c26a4ca4b13e9efc82336ddf"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PairSquare.lean",
+      "git_blob": "c2c286c2fb71dde39a5adedbf7ccc168c0a23427",
+      "source_sha256": "f4be3e9ebaedac12fdf32a219ce738261ba65266adab46460f36baa622c46b4d",
+      "olean_sha256": "d7483a8056ee406f6d04abfd613543fb7b26e00db41e8a15fa5aba0f60f1aa27",
+      "direct_receipt": {
+        "Mathlib.Analysis.PSeries": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Pass.lean",
+      "git_blob": "1c86f7216f96da9800deddef9e7d1416a3f032ab",
+      "source_sha256": "a4701ef2d81fa1b6f89d737f409c5b9e8de1b795cb03e41ee3a4d10bb3b2964f",
+      "olean_sha256": "d48e9e3dfbdbd4f3e11f6e560ca100f1aa65cea4b79aa1d0612bde04698704d9",
+      "direct_receipt": {
+        "KiwiLean.S0009.CoinStop": "canonical:f5d9ebf368968e4445ec3d029783b0d436b36d21974a5bc973e87d2088d5751d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PassPrice.lean",
+      "git_blob": "910abb8e965f66fafc5a22238eca39bb848c2757",
+      "source_sha256": "96f042f6aae4322485d52850dbcf06437522ebe0f873dd84f604771926cb0807",
+      "olean_sha256": "5f65f2f1bfe44d06fa9b840fd166721b94738a7888aa5df312ccc6fc2f51e71f",
+      "direct_receipt": {
+        "KiwiLean.S0009.Duration": "canonical:7ce92dcfc40a076763d98be3d0aae7708e814ac88378bf68c49c455e5ef4bb8c",
+        "KiwiLean.S0009.Pass": "canonical:52eefa694f78b4731241d932824fae202e20858b45711e3467389b8e6569654d",
+        "KiwiLean.S0009.Tilt": "canonical:5d563e0d631e6377e6041462d7bab562a7fb40f4cbe665369833aee07304861d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PastCeiling.lean",
+      "git_blob": "61de2e8a41bd5b14f84513adf52186aaed18152c",
+      "source_sha256": "ae463501ab8eaca155bc8a32b76a6f945b4e07bc2d4c127f5914d4c61088912f",
+      "olean_sha256": "4f8f1cde24a895378aab94a6b71c6213d413df0cc0e626430b311a1c611d626e",
+      "direct_receipt": {
+        "KiwiLean.S0009.PastHeight": "canonical:e693bb5fbf6e6f906f041ff9545d7b05ec608381b80777afd78224ee7f526887",
+        "KiwiLean.S0009.Witness": "canonical:5140ea52cb668cfe7f3d770cc1ad07649c58b1bc6cb72cd3e184bad8e91ac373"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PastHeight.lean",
+      "git_blob": "55d34e1e46268a2d9e21207101c199edca14984f",
+      "source_sha256": "efd140a70619f0dc88363113f06c9599f94af5653aadd501bc8030f3074ca9dd",
+      "olean_sha256": "3fc58ee5b5924930c6d457dc2a64b5cbb9c248841e2d8045c51f241ca48ed41a",
+      "direct_receipt": {
+        "KiwiLean.S0009.GoodKilled": "canonical:c6fbe9e6ec818f153855edee79960e58bc051a3a5f6d82bc450d903d0e3d63fe",
+        "KiwiLean.S0009.Matches": "canonical:8410f3b211d9d83e5782e0cbb3d690e1cc3e95f710d2b6d5e56c0ef7bdbab8e3",
+        "KiwiLean.S0009.PastSplit": "canonical:087b14568872259da47f115cc1232de53d5b9ed1567d7f1331737fab3610d14f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PastPrice.lean",
+      "git_blob": "8c179bd737ec812024a535c6992b788dba2212cb",
+      "source_sha256": "32909b7abd62517b349ccf3df57b557d4b56d4de88edcad1bf1f74671e5d882e",
+      "olean_sha256": "47a24b2725f41a6d03739ab0bfbe0a859b8ae1303c25c7ae13aed1f7d3c01a7d",
+      "direct_receipt": {
+        "KiwiLean.S0009.PastSplit": "canonical:087b14568872259da47f115cc1232de53d5b9ed1567d7f1331737fab3610d14f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PastSplit.lean",
+      "git_blob": "b7007b82d6d7a246f8ccad622044c72f291495e7",
+      "source_sha256": "338d1e34a6865a7c4d1f36c93c5a195e99e5be57b88ea8bbe857be8e5ea2b056",
+      "olean_sha256": "1e62d63fb3c893ed6a6f4391119606c03438daa866e2edad74c63d225d72a2e8",
+      "direct_receipt": {
+        "KiwiLean.S0009.DriftPeak": "canonical:e713676b49bc527255efe7e435b7099e64830dc4cbed099c4a9734d1b6714047",
+        "KiwiLean.S0009.SmoothEither": "canonical:df6aa6e6d8fac01aee4009f93898e68369e6def0d1900147a527f7b029e112f2"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PeakAvoid.lean",
+      "git_blob": "59007d65218f3b5041d6236a2a4064f90b96e038",
+      "source_sha256": "c99f4ef83f6259a45c30c674baf3d7800b437a1ed1a3a9a345ecd0ac171eb10c",
+      "olean_sha256": "ade34b30fe0dd09b8c38fef52919278a7d5181a5880157d066fbd1aa1967ae19",
+      "direct_receipt": {
+        "KiwiLean.S0009.PeakLower": "canonical:e5e04988560559f603bda2a424bd773ade38a10fdf463c9f359f7499eab0c42f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PeakCharge.lean",
+      "git_blob": "7652dc14d41a2f9e6839a1a104efb3ee2218f84d",
+      "source_sha256": "44fda33f65feba8c738db8cb1b12e589c42a74e06ae0e6481050ea0e0e8123c3",
+      "olean_sha256": "83e88dec7ea578115f070f4a34e859f87991e16a7dd696b6376be4032c4efb5c",
+      "direct_receipt": {
+        "KiwiLean.S0009.PeakAvoid": "canonical:992b243b4cf48b263da4a4c0a10787da9c75e0e1751e6fdb7aa9d347ef92a725"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PeakChoice.lean",
+      "git_blob": "aca502a88b8227f9459a0c66d329959192f84e4f",
+      "source_sha256": "9c24956bbaa793f7dd3882a29baf40c5bf3dd8b4e7acb87d935662959978596c",
+      "olean_sha256": "2c8e00bcbaee0dd186e3b34073a3862546bc4eafde754a0525e1011746199ee6",
+      "direct_receipt": {
+        "KiwiLean.S0009.Solid": "canonical:8ff6fa111d75071e8f9a599565b5169021ff7f71548627c692e334e1d3558b27"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/PeakLower.lean",
+      "git_blob": "da0d411a3033d2f5d9e876263b3263478ee14348",
+      "source_sha256": "401eac579027e8bc48dc5ccc5141cb1da8c9e0402f9a15f3242e0d0b2aa70e49",
+      "olean_sha256": "7bd5cd8489190e13f06ddcb72f0a9def138ad3e42e72745b0ffbd910dd3faba0",
+      "direct_receipt": {
+        "KiwiLean.S0009.Candidates": "canonical:462da09fae9b5d71fd2d19ae56f08fcd390cd33379d26da091d6f5a9013c5560"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Reach.lean",
+      "git_blob": "ccc4c22effe7fc85e63cc2719b6b5a33682ea882",
+      "source_sha256": "bdfb9506d0be1af0145c461ae30791887d7b07f2292709e284ab1b70b160e4eb",
+      "olean_sha256": "91f17788e18cd652f43ca129bd8a114f432285f6b31d855ccd291e2f5ec37009",
+      "direct_receipt": {
+        "KiwiLean.S0009.TwinPrice": "canonical:8c0a5a39c7204822e40348d79c13a75ae064b0926063d347149ef599560f87e1",
+        "Mathlib.MeasureTheory.Measure.Restrict": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Ready.lean",
+      "git_blob": "18b8c8611cdb4bb78b1088c39313e4c5d5a082eb",
+      "source_sha256": "31935f86c55f8c69b4b4db624b2e8361cbd4afcd534575b4c9b99a4ce6729b5f",
+      "olean_sha256": "7e1050ed81290f17741a649afb9e1e6627087d6752cebd16c3017bda97f84d74",
+      "direct_receipt": {
+        "KiwiLean.S0009.Density": "canonical:6c445a88ba3a5f78ddb30c25555e0ca842548c4c1c4da1949f88d1c292366938",
+        "KiwiLean.S0009.RealFilter": "canonical:f8e2acf62cd51be943a9d32b397dd1741d91fbe6400406d7d5fada1ffd2353d6"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/RealFilter.lean",
+      "git_blob": "4891b2539963541863ee786771a969bdc7ae0740",
+      "source_sha256": "d25e66d33e09a3dbbcd7d240371bf7d166a7616c2db6512225b096f9e1b3ece2",
+      "olean_sha256": "6068608a87cb97a768398356a1934450061fbc7466dac367579fdd1be018072d",
+      "direct_receipt": {
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": "external",
+        "Mathlib.MeasureTheory.Measure.Continuity": "external",
+        "Mathlib.MeasureTheory.Measure.Real": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Retention.lean",
+      "git_blob": "b0070e2add8f6588f82b19738056a3722abcfc3b",
+      "source_sha256": "fd6498808e72eac47c6166cfaa52893a9222ff64e1e5e8883a9c3f0988e6361c",
+      "olean_sha256": "6f30cb6bdeb02a56a3c270d13863bbe3403b5eff5b81ed665dbddc292e23e943",
+      "direct_receipt": {
+        "KiwiLean.S0009.Before": "canonical:1b71f7877e28bcff9202ce1b74e8b5faf17759b70ebbff7782882b0ad35c3df4"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Sampled.lean",
+      "git_blob": "80e5b520e91072e6fa32bc92040baceebd660126",
+      "source_sha256": "ec62749c60735a3d32a0b2f6c39a7ec450c1b15ba24b59b8f295405248955b5c",
+      "olean_sha256": "641a9216ea2ed2e7e3e479c2a82821cc5306d4e9f2c1799c73c300d75b78643f",
+      "direct_receipt": {
+        "KiwiLean.S0009.PairSpacing": "canonical:e8469cdc836e83eaa551f102323882974520ecb55de3b298709161dc35342fea",
+        "KiwiLean.S0009.Retention": "canonical:36862c2eb81d8859574946b7adb1897ff223f61ebdc69dce775b4ad1bf45a151",
+        "KiwiLean.S0009.SiteSquare": "canonical:300b9715ae4ec683de4816749e4e3a3426f04d4d77e8b69616b18dd8894c0f6e"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Simple.lean",
+      "git_blob": "a268dce7c5b4d7aca340f301ed5dbdcc7fb136ba",
+      "source_sha256": "b729a393c783a1fe7e1ad7bd66244a3735d1b3e9474a688eee27e0ca48ca1630",
+      "olean_sha256": "1a9705fbc4278c3a1830b68415f95612c01e037aa4e7c6eb77f4daf4ed501ac9",
+      "direct_receipt": {
+        "KiwiLean.S0009.NearWitness": "canonical:d874259c18097bc9cc11d92c852ed63aa7bedeb6dce4f07daa7113bda1dd5310",
+        "Mathlib.Probability.Moments.SubGaussian": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SimpleExists.lean",
+      "git_blob": "6858949b51866f3af8ddc12cfa21f6a11fe4d3a2",
+      "source_sha256": "3fcab429b3ab2938820ba4911592dd345a9853ad9cf4379d9ecbd17453bfed41",
+      "olean_sha256": "08d189d75535dc636b1cd52b12dd3bf43d466e184a458c95d72e98a1c056e827",
+      "direct_receipt": {
+        "KiwiLean.S0009.Simple": "canonical:199afccd3c0a7ee9a7b6569d83c8fb35a87043442c103fd43a9920fc28b4d209",
+        "Mathlib.Probability.Distributions.Bernoulli": "external",
+        "Mathlib.Probability.Independence.InfinitePi": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SiteSquare.lean",
+      "git_blob": "5e47f5c8e4553c8750f6e11e0e338304d7dfe638",
+      "source_sha256": "7590d50a717ca254b200e2742751da66791fe53fe01d5006efd1cc6d9776b4e3",
+      "olean_sha256": "65b431bacfe12f0f10c1aa90ec1a5026b3912ce0e5fcfb34416989d9496a2250",
+      "direct_receipt": {
+        "KiwiLean.S0009.CoinStop": "canonical:f5d9ebf368968e4445ec3d029783b0d436b36d21974a5bc973e87d2088d5751d",
+        "KiwiLean.S0009.PairSquare": "canonical:b39527de8d63ba5469a76270f531dcde06f9c482af7261291cbd96f2774adc72",
+        "KiwiLean.S0009.WeightedEvents": "canonical:74a5d78bc041ebee531875aaa480748f30ef4901514437afff792029d28227c8",
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Smooth.lean",
+      "git_blob": "4ea13cd0eb8a74a618576e9eec1f08e85392c3d7",
+      "source_sha256": "e8b3952d97096b81855c8e727609d1880d94675eb720eb22154963c2f809b9af",
+      "olean_sha256": "eb2048f37be4e368eb70abb0ed68edae2a38c8c890b714d9ce44ea935c21ae84",
+      "direct_receipt": {
+        "KiwiLean.S0009.GaussianAtom": "canonical:3f84dbfba1f9fcec1931d6c8efd7f65ed79d614736f8534e871fe7c69dcb76e3",
+        "KiwiLean.S0009.TraceEstimate": "canonical:c3786222628f62328994a3a555a4c368bbd2d98ac95d5ebe57c332848d6464ae"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SmoothEither.lean",
+      "git_blob": "b2b6bf9f5b3798b35e928d2fc69b6b001ab43ef9",
+      "source_sha256": "d9ffbced738b5eddcb805ac3b14b4036b3a79ea688b594626888c8a8301e6eac",
+      "olean_sha256": "980569e29fe9ad5f7895f378c223522d53fcf18fbbd0b88714f15f0ec5a29906",
+      "direct_receipt": {
+        "KiwiLean.S0009.Correlation": "canonical:cde7d97d2f5a48294f0be86cf546e3068215a29661d245811c51ad8f1d49bb9d",
+        "KiwiLean.S0009.TraceEstimate": "canonical:c3786222628f62328994a3a555a4c368bbd2d98ac95d5ebe57c332848d6464ae"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SoftCost.lean",
+      "git_blob": "4f32c56bae0bb535f50567de46e666cb48e9d3a3",
+      "source_sha256": "c39130ec414184d9692b44079d19164f4c99e89033104f26d2f459d2e76bcbac",
+      "olean_sha256": "5572540433094e2e4dc988321b32a55fc550b45c6c6ed8fb24399aea82f4050d",
+      "direct_receipt": {
+        "KiwiLean.S0009.SoftHit": "canonical:802306b59ae8890a78f4e1e9532ced82f12fa6e244610f9f646f3800b6d7a25f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SoftHit.lean",
+      "git_blob": "0040a6469c6b966caabe3d35650583bdf27f1937",
+      "source_sha256": "40c1e5e094b74f26595170940d99fbd9a32e3a01f440f0809c703195d28f6d2d",
+      "olean_sha256": "08f5b31940fbc428718355230ff96c6fa442b001501da5503217842ccf91327a",
+      "direct_receipt": {
+        "KiwiLean.S0009.UpperCost": "canonical:0aeedb1fffd7958b231d55b39358dc854a839815742239d51253131e76917ac7"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Solid.lean",
+      "git_blob": "496825c5ffd0cd326e607fa5743c7cc63d402d0b",
+      "source_sha256": "c84f90af153a74ebc6cd396f801c41d973f89f5f1e407789af364c0aeb64868d",
+      "olean_sha256": "24c1b172a3d10c78975be773d1fe82dd350f6a94c5ebe508e492f72d3916d662",
+      "direct_receipt": {
+        "KiwiLean.S0009.AtomLower": "canonical:60f0d81f1620bab2a70aaffe94bd6f9cf6b629d1c589a38480812d0d4b6830cc",
+        "KiwiLean.S0009.Smooth": "canonical:e5453fecb3925b0610f0e869dfdbf60e166112cec4b05e49fcb970051c740e2a",
+        "KiwiLean.S0009.WindowLower": "canonical:7d9564489df9773c216488788402c4c4317da7457588458a87147e7cd0416d8d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SpatialBlock.lean",
+      "git_blob": "ec50304063cc00c1d2569a24857ec5acda18acfe",
+      "source_sha256": "30dadbb3e80479706b12724fa1a5326ce9da87056dea1d177c58f66d967ab469",
+      "olean_sha256": "9b0547aea0ba3056cc8c0c0a97f6db92314da8d57cb8db0ef2c66c84c385732f",
+      "direct_receipt": {
+        "KiwiLean.S0009.SpatialChain": "canonical:e51e660c55fe5f7c44a1d2ff2af569c7bdc63e25e33c052ea633187bc4246631"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SpatialChain.lean",
+      "git_blob": "34cfafd850d24bcd9f7457e6e484c52462bbc53b",
+      "source_sha256": "df039c06d782c4cd5e0f70013d0d0ef131b9a7c4009cd5587726d3c2c6d2968d",
+      "olean_sha256": "914c6070547e082205f74bcc69cf74525bcb01cca0cf985745879a48e4cc5e02",
+      "direct_receipt": {
+        "KiwiLean.S0009.NearSites": "canonical:b79462bc2fe0ef55fe2e3f09c814aa5cc691dcaa753f23367f8ba2de70755cd2",
+        "KiwiLean.S0009.SpatialScale": "canonical:d62b43cd44e1cd4dd19f5041de5a2e49a37f7b0299ceec93b85164b02aaab0b1",
+        "KiwiLean.S0009.Subdivide": "canonical:602d5a40636445b4b4570f64ffd64c77e1eff32d57a8ec982713cf8831828784"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SpatialCover.lean",
+      "git_blob": "2c0c9145cae70a3a138e1eb24ba11ebb4d480625",
+      "source_sha256": "06e0c00fa0e1880b60ae13b372288e1843ee855f99904e1091adb6018b49188b",
+      "olean_sha256": "e42bb06a2146ce5247507f59d669456dbae2636c96657fb01311dbd1ba2fa518",
+      "direct_receipt": {
+        "KiwiLean.S0009.Subdivide": "canonical:602d5a40636445b4b4570f64ffd64c77e1eff32d57a8ec982713cf8831828784",
+        "KiwiLean.S0009.TwinPrice": "canonical:8c0a5a39c7204822e40348d79c13a75ae064b0926063d347149ef599560f87e1",
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/SpatialScale.lean",
+      "git_blob": "1663e520f53ee5c4164bb061b900b99398c47e77",
+      "source_sha256": "d2d319371be5a64709204f0f8f1bf885b4441fd66662f5bcff232653780e5d5e",
+      "olean_sha256": "b4722bbe6c21da7a6f388766d07eba67991007ae35727be648865a7f2561a17e",
+      "direct_receipt": {
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Stable.lean",
+      "git_blob": "2ed3e7fbb4e3eaf6912999d17a519d2a1ae4b9db",
+      "source_sha256": "52a047cb7e8dbcc7336e3d02572d655bbe8e2bc4acccc6929bb40902fb368d71",
+      "olean_sha256": "1e0dccb368131c88084731412950d489ed1948ed9ca58bfc4dab4620cea8b619",
+      "direct_receipt": {
+        "KiwiLean.S0009.Horizon": "canonical:3357ebb206b59f03e6ddb6d3f927a349f6c575302c1a5494f7612a7b6dbea137",
+        "KiwiLean.S0009.Trough": "canonical:ba964000d773ae7ccc7063af2d7edb649640356eb7c44b6efd03556872ea5451"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/StoppedSmoothing.lean",
+      "git_blob": "bd033363ea7ec9211285192aa828280c9792234e",
+      "source_sha256": "16194a6726fdaac5cb757eb886a255ccaab3dc2c23aa0e0a34a2e08ba35e9ded",
+      "olean_sha256": "e4aadd03b58f143600fd528933551210bdaf81ca38fa96310650d35c13d2854b",
+      "direct_receipt": {
+        "KiwiLean.S0009.Contest": "canonical:b3c816016d26a9c5011361dbb983765cefd1386327061c9d1b57e72dc2151054",
+        "KiwiLean.S0009.FairLaw": "canonical:f0d77dec7de416071349b4f809034063d83f4c750c269431bfb21e23090ce3f3",
+        "KiwiLean.S0009.TraceEstimate": "canonical:c3786222628f62328994a3a555a4c368bbd2d98ac95d5ebe57c332848d6464ae"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Subdivide.lean",
+      "git_blob": "2b446c4fb6f2c9d8138d4e0a73f006c7c36a8d61",
+      "source_sha256": "41fadd97df00d3d54198f9195f9167c193a8be2b5064e862738182a79803f701",
+      "olean_sha256": "c8f302364e654264406e92bfda7c8872cd67316f1b9d9e0d1bfed287602423a3",
+      "direct_receipt": {
+        "KiwiLean.S0009.CoinStop": "canonical:f5d9ebf368968e4445ec3d029783b0d436b36d21974a5bc973e87d2088d5751d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Swing.lean",
+      "git_blob": "b8938d7801923585ddcbe776f9e5571005eebb05",
+      "source_sha256": "ff691e09285fb934a5aff453629aa3ea95efba6cd849f2e651bebb6d28472c50",
+      "olean_sha256": "5d420fe65e567399e86a317dc95c513a91d7ccf4b637d486851b69ab9684ef5e",
+      "direct_receipt": {
+        "KiwiLean.S0009.Horizon": "canonical:3357ebb206b59f03e6ddb6d3f927a349f6c575302c1a5494f7612a7b6dbea137",
+        "KiwiLean.S0009.KilledResidual": "canonical:011e4a5954248757d73dcd435073b0c60bc49c702c1afcf0a0933388d52c9097"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Tick.lean",
+      "git_blob": "7624b70d98971667b11c9f2de125ef99d0a95e59",
+      "source_sha256": "119db2f6c54664657a006c3f7431890b77c69db5ad5235bdc24124976f44b5d4",
+      "olean_sha256": "db2d0ccb8c01afc10fcc25ae23edc78980d2cc82f44ccb97e01d272464b533b4",
+      "direct_receipt": {
+        "KiwiLean.S0009.Duration": "canonical:7ce92dcfc40a076763d98be3d0aae7708e814ac88378bf68c49c455e5ef4bb8c",
+        "KiwiLean.S0009.Pass": "canonical:52eefa694f78b4731241d932824fae202e20858b45711e3467389b8e6569654d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Tilt.lean",
+      "git_blob": "d7a7b1f259c897958aa9ed804f33270f82b08d9b",
+      "source_sha256": "602f898d4b6dbb2f2ec830959a12ffc3bf00a4153f6cf7b12cba31f06f30c0d9",
+      "olean_sha256": "b9e85b55e1987522f325f0ad22d61e581463dc6890946e2b3c28e2dd038461f2",
+      "direct_receipt": {
+        "KiwiLean.S0009.CoinStop": "canonical:f5d9ebf368968e4445ec3d029783b0d436b36d21974a5bc973e87d2088d5751d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TraceEstimate.lean",
+      "git_blob": "cd3492139054e0b83bcfa42e86e4a69e08c2d77f",
+      "source_sha256": "739df8a084be2fae23bd9cc2fdf9bde3e0cbbce7083b7e7b4dec709c99b47eef",
+      "olean_sha256": "9962fd67bacd8dbde99d11201ed0d264d0941f36af93b492625e0f204bd31aa4",
+      "direct_receipt": {
+        "KiwiLean.S0009.TraceLaw": "canonical:afbfee7705d47f954ecc037e24885f2d404638bf7697f92f3f47d473dec8bc58"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TraceLaw.lean",
+      "git_blob": "c00e8b992ef6e816056b3a6e31040d4f80e9b616",
+      "source_sha256": "f9558e375fd9282bfe6c4a38926d49a37d1b560490cbdf8d2ae47f2263b69385",
+      "olean_sha256": "6727b3115fed2c93617ad0c42f004f5098bd4dc7c5e1c61c7f1f5ceeb5336780",
+      "direct_receipt": {
+        "KiwiLean.S0009.DriftPeak": "canonical:e713676b49bc527255efe7e435b7099e64830dc4cbed099c4a9734d1b6714047",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Countable": "external",
+        "Mathlib.MeasureTheory.Measure.Prod": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Transfer.lean",
+      "git_blob": "40b38ff74cb3740479a13f84915691e736b2a007",
+      "source_sha256": "d40729f1689dfbbe13d7c87b42fc642fc42a20f9087a95e916d463384dc6366a",
+      "olean_sha256": "53120ff7dd6bf5dbdec5335730e692eced3d61d6c4239bcede099ee8de22b297",
+      "direct_receipt": {
+        "KiwiLean.S0009.Ceiling": "canonical:704f47b62a1cec0fbf27913926e3b54e3453c43264b8caa67137e1889e9472dd",
+        "KiwiLean.S0009.NearMax": "canonical:8aeaa52f452a28ccd54a75b8ffbbbfea0feddd56b320627673f31b3a3de1c125",
+        "KiwiLean.S0009.Ready": "canonical:6c8132fc289a88455a9f0bdf96e4bab113227126753534c24bd3e84e0f7ba90d",
+        "KiwiLean.S0009.SoftHit": "canonical:802306b59ae8890a78f4e1e9532ced82f12fa6e244610f9f646f3800b6d7a25f"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TrialBudget.lean",
+      "git_blob": "4e8b9c5098cf238d5f5e9f1ffa18324c9af24506",
+      "source_sha256": "d4b4c5b7a75a33946fd93deca608cbb911ee06a0a0a4302eb88d29fac07210dd",
+      "olean_sha256": "1b8ba61b9a3f25e3b407e538d6a04b2e72b85ebe6f60afeecf7f0c9dbdc74c30",
+      "direct_receipt": {
+        "KiwiLean.S0009.TrialLong": "canonical:3b378415c4a45dec96a09d7501bf274f928ee943c6934b754d7715b14e9324d2"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TrialKernel.lean",
+      "git_blob": "dbce7a501d2f0d6caf8a47ddea92e24d082e081d",
+      "source_sha256": "cc208b9312d513b0c2d342eadc30b8331d082efd7c2c2d3ff1036019c4d71044",
+      "olean_sha256": "890a8f628daf375425fa0112808c5356e675a74d18c4ba00440fac65420276b8",
+      "direct_receipt": {
+        "Mathlib.Analysis.PSeries": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TrialLong.lean",
+      "git_blob": "6df8f2e6c332e97b9a9a290881f4075e870bda2b",
+      "source_sha256": "1cfdb707a7ef63ba82966ea3307859d5076f3ce482880a885455255c8a7e1355",
+      "olean_sha256": "aed76e260044749fcb97dd2d015d49b79f05472675ba8419c06be9b1517b86c7",
+      "direct_receipt": {
+        "KiwiLean.S0009.TrialKernel": "canonical:0742360d26117aab1a9bc91da9e05dd36b22d67a83b6dffbd5fc76846a0c11a6"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TrialReserve.lean",
+      "git_blob": "2c484940cf2f2c2c916d74de123b8019965b29b0",
+      "source_sha256": "d82400f8cd114924e5d9198c7cd4ce0dfa4615d87b70cd9029cdbfd2289fa644",
+      "olean_sha256": "b360e3d1d37af80c958ed72a44c625dab46beb69bee8a861494ea67e8452351b",
+      "direct_receipt": {
+        "KiwiLean.S0009.TrialBudget": "canonical:1796a7a679231fb33d9059ff25df2e28c1837f3ebdc3ba146c1c8bd1346accd9"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Trials.lean",
+      "git_blob": "b990220209fea0516fdeacf2b76ad13b5b609928",
+      "source_sha256": "42d48e50b3f451c1cda10f9a3eeefb1ca3f986c967bc74aec86c65900590124e",
+      "olean_sha256": "5ddf9f1b0a59a1615aacdd02074187e21cc123a59cffbfae56fff9b013726587",
+      "direct_receipt": {
+        "KiwiLean.S0009.FrequentPositive": "canonical:f2ad60a1592b332dcac6f46cf848933c505209bae86d7707971fbbb790f9c382",
+        "KiwiLean.S0009.TrialReserve": "canonical:5a94eb2fc46ab03ebf58699895cee1cdc3b368aa3b4605106edeee0d9322ee87"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Trough.lean",
+      "git_blob": "eb76f4730243205c7abe320769dd39bb635cfaae",
+      "source_sha256": "db0d9cd00526098dfb09a2216c50bcda1c4adbe6350a234c04ee6e53bbe9aaf1",
+      "olean_sha256": "3e509d9ffb7931eeb8022635c2b16da6e3d1a32e61c643fe74e0077ef9628914",
+      "direct_receipt": {
+        "KiwiLean.S0009.SpatialChain": "canonical:e51e660c55fe5f7c44a1d2ff2af569c7bdc63e25e33c052ea633187bc4246631"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Twin.lean",
+      "git_blob": "fed47702395deaee108a2888ba5e65e2cc68a1cd",
+      "source_sha256": "7a29ef068221ad3bd823c51e687d348681bff511bbcf2a1d9c6f06c73f64850f",
+      "olean_sha256": "d69c9094d375e91693286e1f4db700d8d4d676291442a2f69fbcc000c1974d3c",
+      "direct_receipt": {
+        "KiwiLean.S0009.Tick": "canonical:a618e40f5c9d0076e8d9e09f773da093be0ebe6ab200ec7acea05a6e7648752a"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/TwinPrice.lean",
+      "git_blob": "64cc8a926992eeefc7e85e1a993a8d4321f3b435",
+      "source_sha256": "24658b014146505c3d8b5276d4ded7dca92bd1c25fcc8e115837730392494954",
+      "olean_sha256": "98d755afe529c9a1d03b9daeeafe68758a4ab327171599ebb2aed313fd210dbb",
+      "direct_receipt": {
+        "KiwiLean.S0009.PassPrice": "canonical:c965691af47a6428f74494c34df3032ff74a00ec69269878d6e85713c125f0bd",
+        "KiwiLean.S0009.Twin": "canonical:9d7446dfff25bb1a134302afabea16f716c3a589733b687ef09aadc26a4c7b93"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/UpperCost.lean",
+      "git_blob": "2a82c57659ce9b697fb8249924e97a3a5e6462b2",
+      "source_sha256": "1d75a5be76ba8e8388ac10c08271e90759ec9f6660c483cae68ab9ef867d6647",
+      "olean_sha256": "81c55216ee1874e5df624143ff1aa1d03aec9c8f76ba75710022540f191e36ce",
+      "direct_receipt": {
+        "KiwiLean.S0009.Moderate": "canonical:74df4bca095800cb467daa32b6124c3a92bc74d12827c3677e1b2337c2c5bd9f",
+        "KiwiLean.S0009.Smooth": "canonical:e5453fecb3925b0610f0e869dfdbf60e166112cec4b05e49fcb970051c740e2a",
+        "KiwiLean.S0009.WindowUpper": "canonical:1adcde41b6728276a670dcc56fa17a77488367471ae4532ef59e9654d01c0865"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Walk.lean",
+      "git_blob": "8a9d77feaf87040f1b6783d157b4b39bfdf3d5bb",
+      "source_sha256": "f29226366e3591699ff4012fd2fac516f47b586988a4491ddad067bf631345d7",
+      "olean_sha256": "2a3e8a40873d402811ade1c3ffda7b32a92986e5347a37a2e348ea167e704305",
+      "direct_receipt": {
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "Mathlib.Probability.Independence.Basic": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WalkCosts.lean",
+      "git_blob": "b8e09ed0b59acb0e39e5f32302d0ee25a3f051e0",
+      "source_sha256": "f98a6aaf2c1b81c31c40fd079c6fe9fb332030c60ff1df1d39e47ee0a5c5153a",
+      "olean_sha256": "920da418034026eedbad700ee010ebc17a9237c0f3da1b82640fe6727fa61f0f",
+      "direct_receipt": {
+        "KiwiLean.S0009.FarRestart": "canonical:c1dd424cc5e65953e95b4cc820ec870cdc8a9ea3e2731946dea4de96cb8536f8",
+        "KiwiLean.S0009.NearWitness": "canonical:d874259c18097bc9cc11d92c852ed63aa7bedeb6dce4f07daa7113bda1dd5310"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WalkCut.lean",
+      "git_blob": "206e33a234977370becb79185e16ce5077a764ed",
+      "source_sha256": "86a33166e2b6cddb4c71ea606166bbb6c26913ad8d91905a283cdea1f3d1dd9a",
+      "olean_sha256": "d3ed86e6ffef57f20a363a34dc948eebe40d33344dc9e4e82de1fc8a3235fa65",
+      "direct_receipt": {
+        "KiwiLean.S0009.IndependentTail": "canonical:0a8a6a8ce26a0d66b4635189d82565b28c92543d53099066beefe3b397184d44",
+        "KiwiLean.S0009.Witness": "canonical:5140ea52cb668cfe7f3d770cc1ad07649c58b1bc6cb72cd3e184bad8e91ac373"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WalkRobust.lean",
+      "git_blob": "4b950cf2595d2673416831fe44088da08d5c5a85",
+      "source_sha256": "ff3450788cc6960f0c229add92987f5725736138fe4772b9abdc1b9edffd856e",
+      "olean_sha256": "766ffe5daec737a2efd6cf45c200019315ec7cccca024cfd7d936791a2070ab1",
+      "direct_receipt": {
+        "KiwiLean.S0009.Walk": "canonical:5847d1f106732d67d91ef0d2c6aa71eab243095fe05f955611e129598b69e941"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WalkTest.lean",
+      "git_blob": "373b2cc3a7f992c04723720920b2194af011f16b",
+      "source_sha256": "2224bae5e2aa4f60a77f70543f8e934a3dd64d8eaa9c67bdab3dcbb04087a186",
+      "olean_sha256": "1d59497947e75ab4b639f2582d85314b809baae720dcae6b98d56424e37f7308",
+      "direct_receipt": {
+        "KiwiLean.S0009.Convergent": "canonical:27dd6aed33d332857cda33a08ed439e0a0a62867764788f1f67baeecc1ffc142",
+        "KiwiLean.S0009.LowerCost": "canonical:7bc0a5e02dd21e2f5b36ecfa324bdba96f5b17961dc4f47c2ddc052e91d93054",
+        "KiwiLean.S0009.UpperCost": "canonical:0aeedb1fffd7958b231d55b39358dc854a839815742239d51253131e76917ac7"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WeightedEvents.lean",
+      "git_blob": "cfc61089d869fbfe6fc85a05c5a5a3aa4eb7bf35",
+      "source_sha256": "6a0b7d6271c4990eafb2ee8a3535e375aa018bbb7ccc5759f5ac66d17ad161e6",
+      "olean_sha256": "2d978f39b26143e9c5a78995ac762c8357a00a3366fcb3aea84d2f5f338ffda0",
+      "direct_receipt": {
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Width.lean",
+      "git_blob": "5566612af8d8898375a66b9501c5510fbf91c1ce",
+      "source_sha256": "a8a1575e2b94752c37cd4a3444a8702245f9ea97ee6baa55351cc6e474111fee",
+      "olean_sha256": "b9975ebabf2e6efac4b2ab9fbabd5e107443c5c28ecf87cf65dc6abd531c3542",
+      "direct_receipt": {
+        "KiwiLean.S0009.Stable": "canonical:d9e21f3ffe58628be3dcd7e0fd7d0956754f80743c591bf9bae24ea2f15b9644"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WindowEvents.lean",
+      "git_blob": "1405c3888fa51c9b6185fdea77f323ac1b0c4457",
+      "source_sha256": "130dc98d270e83f51647619a81d6c6ab8fe3fc96ad9cf67bacd9c3770b2b3bc3",
+      "olean_sha256": "9f5226c21105dad78c722bba52eaa448fa913e06d1b292cb1381b447a5bd61b7",
+      "direct_receipt": {
+        "KiwiLean.S0009.Cylinder": "canonical:d380adbaa29430eef4a3b0f9031a83fd45a77d5775bf5ff072ea0e27b9572972"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WindowLower.lean",
+      "git_blob": "34b53acdfeffdbbddda64df907d429a19e66108d",
+      "source_sha256": "4a22083a47281b9c7c87962a36cdf22ed81ec37df313335488a49bb358c7033a",
+      "olean_sha256": "fd73ca491bd47ecd91d825ec850c72c5cb183c4f9363ca34fbe04d8ec8d5801d",
+      "direct_receipt": {
+        "KiwiLean.S0009.PastCeiling": "canonical:9118b5c0783a04ea0481c73405f4a2f922645fce4632ae5871cf8b932e9b10c7",
+        "KiwiLean.S0009.PastPrice": "canonical:0e2eeda339e7e67d349920452122de71ef9a68d916f21e8e99e2c6fff5cdb74e",
+        "KiwiLean.S0009.StoppedSmoothing": "canonical:a1806b9b33869373736a4fa0df53c52c02313af6795ecd7981e904b2ae6c492c",
+        "KiwiLean.S0009.WindowEvents": "canonical:755332f818d6ce61217db19312599db82b20f9c0c57220f4f533afbf14621b6d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WindowUpper.lean",
+      "git_blob": "3ff6ae37cf1cf73b4479979df48ea8f352bf84d1",
+      "source_sha256": "5e591ddab0087c5b7d35ea52b218ddcd1c406e7205a5578c96ba05191d6dc187",
+      "olean_sha256": "45e01b9aa87540ebb39e7ab95ddc8d2d72ce3bfee2163ef9c9a8eb25647703fc",
+      "direct_receipt": {
+        "KiwiLean.S0009.StoppedSmoothing": "canonical:a1806b9b33869373736a4fa0df53c52c02313af6795ecd7981e904b2ae6c492c",
+        "KiwiLean.S0009.WindowEvents": "canonical:755332f818d6ce61217db19312599db82b20f9c0c57220f4f533afbf14621b6d"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Witness.lean",
+      "git_blob": "fca4f5a93f527ba5f197c6f46c03710e5df36089",
+      "source_sha256": "3a6b9233842818e61d64ef10e758d3d627346bf24640067c9b2da9766aae3a13",
+      "olean_sha256": "6d6b1297e2dd642c5ddd40e724ee012af6f999c626beabefe2089c5c90210b81",
+      "direct_receipt": {
+        "KiwiLean.S0009.WalkRobust": "canonical:f83f2803a28ef60dfc22d1e78b3aacb76a44346680458aaf60258e2b96143083"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/WitnessTrials.lean",
+      "git_blob": "b3b805aa3644a07d0ac0d412e4927c13cd938eda",
+      "source_sha256": "ef89d6a53dd63c15d9c8da5d58eb918885c61ddc5ff3d73df85728b4b00e716b",
+      "olean_sha256": "9998f9e11d36cfc3072e35a9ffd31b070440928a417883ed790f32396fb6564a",
+      "direct_receipt": {
+        "KiwiLean.S0009.LevelScale": "canonical:f870e7edf01f130859f9de71aec494e7158da9cbb3cacf7c2fe68352e96ef1a9",
+        "KiwiLean.S0009.Trials": "canonical:16b7e5430e6011c831f1d97cbaa41812faaf0858c94a7a0f2790cc748f6de72f",
+        "KiwiLean.S0009.WalkCosts": "canonical:6deafb310decef25c5ae632ebed25556c3cde1d2d66bd46dc64e7d4d12b2aa34"
+      }
+    },
+    {
+      "path": "KiwiLean/S0009/Word.lean",
+      "git_blob": "5ab268b5589a8ea45c50e7bf009aef3eb190bdd2",
+      "source_sha256": "bcdf69df7ee57bc7e6cad361f880b508163e2f0aa3a4cfedd8af89175cfa668a",
+      "olean_sha256": "9e726114061f1387b71dc9892faab31949a648a2818064d536df64bd3bf8e4df",
+      "direct_receipt": {
+        "Mathlib.MeasureTheory.Measure.Real": "external"
+      }
+    }
+  ],
+  "scope": "All 124 immutable work-lean source blobs replayed with Lean 4.35; final kernel replay separate."
+}

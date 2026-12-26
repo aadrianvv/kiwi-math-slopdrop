@@ -68,5 +68,4 @@ bash replays/check-s0009.sh
 ```
 
 The [module list](replays/s0009-modules.txt) is in dependency order.
-The endpoint prints its axiom dependencies. The release includes a fresh
-kernel replay of the full import closure.
+The endpoint prints its axiom dependencies. All 124 S0009 source modules were independently re-elaborated from authenticated immutable sources on pinned Lean 4.35, with warnings treated as errors and `hasSorry` rejected; the three endpoint checks report only `propext`, `Classical.choice`, and `Quot.sound`. The [source/object receipt audit](audit/s0009-independent-replay-2026-12-26.json) records the exact source and object hashes. The additional standalone `leanchecker --fresh` replay is a separate check, not a premise of the native compilation.
