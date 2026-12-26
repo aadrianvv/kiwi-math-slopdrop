@@ -1,0 +1,38 @@
+{
+  "scope": "R405: build the true invariant Schwarz collar and full rational sphere reads",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "RegularArcSchwarz": {
+      "source": "414113d5eed31bdd97daddb6c7ec2a7069dd79f0cec62a7cd8dcb95c2fe6503d",
+      "olean": "80c5dc04a6ea47de57b84b76e9a5a4f5900dad1aa14e6c1ee69b985fa7804462",
+      "imports": {
+        "KiwiLean.R405.SchwarzAnalyticTrace": "overlay:8c5ee77680750ea0343abf0bb646643d6d2e1e8fee82bfb63818167ce08c2a6c",
+        "KiwiLean.R405.SurfaceReflection": "overlay:fd017cc0ed3aa4363ce7ae30526d1836c5c0bbf27fd4b945d3337ca5c0e031b0",
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Tactic": "external"
+      }
+    },
+    "RationalSphereCharts": {
+      "source": "df86f53d5fbe784bc9ffddcce9ae5021b6332c10c9fe7e195928e243cdbd90b4",
+      "olean": "cd4255d7b6c6cb1c3ce27c5aa5b9fd50d4fdfa7c480288ac7e22c008e96f9bd7",
+      "imports": {
+        "Mathlib.Algebra.Polynomial.Eval.Coeff": "external",
+        "Mathlib.Algebra.Polynomial.Reverse": "external",
+        "Mathlib.Algebra.Polynomial.Roots": "external",
+        "Mathlib.Analysis.Analytic.Polynomial": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Compactification.OnePoint.Basic": "external"
+      }
+    }
+  }
+}
