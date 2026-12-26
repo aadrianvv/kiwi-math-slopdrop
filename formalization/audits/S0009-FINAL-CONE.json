@@ -1,0 +1,1574 @@
+{
+  "entrypoints": [
+    "KiwiLean.S0009.FavouriteSites"
+  ],
+  "modules": [
+    {
+      "module": "KiwiLean.S0009.SpatialScale",
+      "path": "formalization/KiwiLean/S0009/SpatialScale.lean",
+      "source_sha256": "d2d319371be5a64709204f0f8f1bf885b4441fd66662f5bcff232653780e5d5e",
+      "source_blob_sha1": "1663e520f53ee5c4164bb061b900b99398c47e77",
+      "dependencies": [],
+      "object_sha256": "b4722bbe6c21da7a6f388766d07eba67991007ae35727be648865a7f2561a17e",
+      "extras": {},
+      "strict_rebuild_sha256": "b4722bbe6c21da7a6f388766d07eba67991007ae35727be648865a7f2561a17e"
+    },
+    {
+      "module": "KiwiLean.S0009.Word",
+      "path": "formalization/KiwiLean/S0009/Word.lean",
+      "source_sha256": "bcdf69df7ee57bc7e6cad361f880b508163e2f0aa3a4cfedd8af89175cfa668a",
+      "source_blob_sha1": "5ab268b5589a8ea45c50e7bf009aef3eb190bdd2",
+      "dependencies": [],
+      "object_sha256": "9e726114061f1387b71dc9892faab31949a648a2818064d536df64bd3bf8e4df",
+      "extras": {},
+      "strict_rebuild_sha256": "9e726114061f1387b71dc9892faab31949a648a2818064d536df64bd3bf8e4df"
+    },
+    {
+      "module": "KiwiLean.S0009.Coin",
+      "path": "formalization/KiwiLean/S0009/Coin.lean",
+      "source_sha256": "dafe185b5bf6635b1973cd16cecdd5d087d50ab885e0d0ecceb9ac51bf360086",
+      "source_blob_sha1": "5309137dc5467bde19da80fd481c20b446ee1c3c",
+      "dependencies": [
+        "KiwiLean.S0009.Word"
+      ],
+      "object_sha256": "93fc8e9e318bf48901d6c29bb10f4eaa0cb012086917bdd3064f48b4cd94a098",
+      "extras": {},
+      "strict_rebuild_sha256": "93fc8e9e318bf48901d6c29bb10f4eaa0cb012086917bdd3064f48b4cd94a098"
+    },
+    {
+      "module": "KiwiLean.S0009.CoinStop",
+      "path": "formalization/KiwiLean/S0009/CoinStop.lean",
+      "source_sha256": "5c45bd7f583cc033aced5db166f2b1344f18bd1ae5e16c931e08b3efe21045c8",
+      "source_blob_sha1": "e758456ee5e488e260cd8676ff579e30d47b804e",
+      "dependencies": [
+        "KiwiLean.S0009.Coin"
+      ],
+      "object_sha256": "7a30e1e1b6b686ab19c853cc6023bf98e3e128d886aaffcd61438734a5316786",
+      "extras": {},
+      "strict_rebuild_sha256": "7a30e1e1b6b686ab19c853cc6023bf98e3e128d886aaffcd61438734a5316786"
+    },
+    {
+      "module": "KiwiLean.S0009.Subdivide",
+      "path": "formalization/KiwiLean/S0009/Subdivide.lean",
+      "source_sha256": "41fadd97df00d3d54198f9195f9167c193a8be2b5064e862738182a79803f701",
+      "source_blob_sha1": "2b446c4fb6f2c9d8138d4e0a73f006c7c36a8d61",
+      "dependencies": [
+        "KiwiLean.S0009.CoinStop"
+      ],
+      "object_sha256": "c8f302364e654264406e92bfda7c8872cd67316f1b9d9e0d1bfed287602423a3",
+      "extras": {},
+      "strict_rebuild_sha256": "c8f302364e654264406e92bfda7c8872cd67316f1b9d9e0d1bfed287602423a3"
+    },
+    {
+      "module": "KiwiLean.S0009.Mark",
+      "path": "formalization/KiwiLean/S0009/Mark.lean",
+      "source_sha256": "08e581bc03fff8f3d6bcd819d81f9cc4bbaa14ee5008525a91a490c21ed60f72",
+      "source_blob_sha1": "b9cdb3f81fd87c2d2b5f221e3798605b35ef4b97",
+      "dependencies": [
+        "KiwiLean.S0009.CoinStop"
+      ],
+      "object_sha256": "b196970344a0081917155aaae4081e7f5ad8e23d2d333a7219313cbeda5f440f",
+      "extras": {},
+      "strict_rebuild_sha256": "b196970344a0081917155aaae4081e7f5ad8e23d2d333a7219313cbeda5f440f"
+    },
+    {
+      "module": "KiwiLean.S0009.Pass",
+      "path": "formalization/KiwiLean/S0009/Pass.lean",
+      "source_sha256": "a4701ef2d81fa1b6f89d737f409c5b9e8de1b795cb03e41ee3a4d10bb3b2964f",
+      "source_blob_sha1": "1c86f7216f96da9800deddef9e7d1416a3f032ab",
+      "dependencies": [
+        "KiwiLean.S0009.CoinStop"
+      ],
+      "object_sha256": "d48e9e3dfbdbd4f3e11f6e560ca100f1aa65cea4b79aa1d0612bde04698704d9",
+      "extras": {},
+      "strict_rebuild_sha256": "d48e9e3dfbdbd4f3e11f6e560ca100f1aa65cea4b79aa1d0612bde04698704d9"
+    },
+    {
+      "module": "KiwiLean.S0009.Duration",
+      "path": "formalization/KiwiLean/S0009/Duration.lean",
+      "source_sha256": "cbc57dd31301cdde2c6340d44bbd44b98819f974e2663061063e753c037e312f",
+      "source_blob_sha1": "5ec4907864fa799166f8bd76504ada6b19df843b",
+      "dependencies": [
+        "KiwiLean.S0009.CoinStop"
+      ],
+      "object_sha256": "5b72a5ca615b357d73ce624666f81f7138737dd7e43d729417f19eb040daef07",
+      "extras": {},
+      "strict_rebuild_sha256": "5b72a5ca615b357d73ce624666f81f7138737dd7e43d729417f19eb040daef07"
+    },
+    {
+      "module": "KiwiLean.S0009.Tick",
+      "path": "formalization/KiwiLean/S0009/Tick.lean",
+      "source_sha256": "119db2f6c54664657a006c3f7431890b77c69db5ad5235bdc24124976f44b5d4",
+      "source_blob_sha1": "7624b70d98971667b11c9f2de125ef99d0a95e59",
+      "dependencies": [
+        "KiwiLean.S0009.Pass",
+        "KiwiLean.S0009.Duration"
+      ],
+      "object_sha256": "db2d0ccb8c01afc10fcc25ae23edc78980d2cc82f44ccb97e01d272464b533b4",
+      "extras": {},
+      "strict_rebuild_sha256": "db2d0ccb8c01afc10fcc25ae23edc78980d2cc82f44ccb97e01d272464b533b4"
+    },
+    {
+      "module": "KiwiLean.S0009.Twin",
+      "path": "formalization/KiwiLean/S0009/Twin.lean",
+      "source_sha256": "7a29ef068221ad3bd823c51e687d348681bff511bbcf2a1d9c6f06c73f64850f",
+      "source_blob_sha1": "fed47702395deaee108a2888ba5e65e2cc68a1cd",
+      "dependencies": [
+        "KiwiLean.S0009.Tick"
+      ],
+      "object_sha256": "d69c9094d375e91693286e1f4db700d8d4d676291442a2f69fbcc000c1974d3c",
+      "extras": {},
+      "strict_rebuild_sha256": "d69c9094d375e91693286e1f4db700d8d4d676291442a2f69fbcc000c1974d3c"
+    },
+    {
+      "module": "KiwiLean.S0009.Tilt",
+      "path": "formalization/KiwiLean/S0009/Tilt.lean",
+      "source_sha256": "602f898d4b6dbb2f2ec830959a12ffc3bf00a4153f6cf7b12cba31f06f30c0d9",
+      "source_blob_sha1": "d7a7b1f259c897958aa9ed804f33270f82b08d9b",
+      "dependencies": [
+        "KiwiLean.S0009.CoinStop"
+      ],
+      "object_sha256": "b9e85b55e1987522f325f0ad22d61e581463dc6890946e2b3c28e2dd038461f2",
+      "extras": {},
+      "strict_rebuild_sha256": "b9e85b55e1987522f325f0ad22d61e581463dc6890946e2b3c28e2dd038461f2"
+    },
+    {
+      "module": "KiwiLean.S0009.PassPrice",
+      "path": "formalization/KiwiLean/S0009/PassPrice.lean",
+      "source_sha256": "96f042f6aae4322485d52850dbcf06437522ebe0f873dd84f604771926cb0807",
+      "source_blob_sha1": "910abb8e965f66fafc5a22238eca39bb848c2757",
+      "dependencies": [
+        "KiwiLean.S0009.Tilt",
+        "KiwiLean.S0009.Pass",
+        "KiwiLean.S0009.Duration"
+      ],
+      "object_sha256": "5f65f2f1bfe44d06fa9b840fd166721b94738a7888aa5df312ccc6fc2f51e71f",
+      "extras": {},
+      "strict_rebuild_sha256": "5f65f2f1bfe44d06fa9b840fd166721b94738a7888aa5df312ccc6fc2f51e71f"
+    },
+    {
+      "module": "KiwiLean.S0009.TwinPrice",
+      "path": "formalization/KiwiLean/S0009/TwinPrice.lean",
+      "source_sha256": "24658b014146505c3d8b5276d4ded7dca92bd1c25fcc8e115837730392494954",
+      "source_blob_sha1": "64cc8a926992eeefc7e85e1a993a8d4321f3b435",
+      "dependencies": [
+        "KiwiLean.S0009.Twin",
+        "KiwiLean.S0009.PassPrice"
+      ],
+      "object_sha256": "98d755afe529c9a1d03b9daeeafe68758a4ab327171599ebb2aed313fd210dbb",
+      "extras": {},
+      "strict_rebuild_sha256": "98d755afe529c9a1d03b9daeeafe68758a4ab327171599ebb2aed313fd210dbb"
+    },
+    {
+      "module": "KiwiLean.S0009.MarkedReturn",
+      "path": "formalization/KiwiLean/S0009/MarkedReturn.lean",
+      "source_sha256": "609b827a34f0b4b11402e3991f4648dd7f3c8d238dd722797459210bcc03ecc5",
+      "source_blob_sha1": "066f13012ee79d70f0fbaf8b78cdb72700d1a5e4",
+      "dependencies": [
+        "KiwiLean.S0009.Mark",
+        "KiwiLean.S0009.TwinPrice"
+      ],
+      "object_sha256": "c6f885f466ad765ed0acf99776316527a4f9d0e4cc6d43398058f5dfa73705ed",
+      "extras": {},
+      "strict_rebuild_sha256": "c6f885f466ad765ed0acf99776316527a4f9d0e4cc6d43398058f5dfa73705ed"
+    },
+    {
+      "module": "KiwiLean.S0009.ExcursionPenalty",
+      "path": "formalization/KiwiLean/S0009/ExcursionPenalty.lean",
+      "source_sha256": "3a54ffad021e318f7a00f898fcba1fc63d4c4b4cc25dfa6669e50ccec982d741",
+      "source_blob_sha1": "7f754140ea32f9eb4202dd44f649b57435a3c605",
+      "dependencies": [
+        "KiwiLean.S0009.MarkedReturn"
+      ],
+      "object_sha256": "4961660b9cb379d47c94fc5212396a8c8db05e46ef6f329293060e1168622503",
+      "extras": {},
+      "strict_rebuild_sha256": "4961660b9cb379d47c94fc5212396a8c8db05e46ef6f329293060e1168622503"
+    },
+    {
+      "module": "KiwiLean.S0009.Reach",
+      "path": "formalization/KiwiLean/S0009/Reach.lean",
+      "source_sha256": "bdfb9506d0be1af0145c461ae30791887d7b07f2292709e284ab1b70b160e4eb",
+      "source_blob_sha1": "ccc4c22effe7fc85e63cc2719b6b5a33682ea882",
+      "dependencies": [
+        "KiwiLean.S0009.TwinPrice"
+      ],
+      "object_sha256": "91f17788e18cd652f43ca129bd8a114f432285f6b31d855ccd291e2f5ec37009",
+      "extras": {},
+      "strict_rebuild_sha256": "91f17788e18cd652f43ca129bd8a114f432285f6b31d855ccd291e2f5ec37009"
+    },
+    {
+      "module": "KiwiLean.S0009.Contrast",
+      "path": "formalization/KiwiLean/S0009/Contrast.lean",
+      "source_sha256": "57bd71a2a58a12f75b10c8f2da9864dfdbb7b0829a937050469e4ab7bdeb7983",
+      "source_blob_sha1": "9ec1f43c555ecac610aea8de89d101201d6862d4",
+      "dependencies": [
+        "KiwiLean.S0009.ExcursionPenalty",
+        "KiwiLean.S0009.Reach"
+      ],
+      "object_sha256": "d881c30ca830b64b93dbf32fe53856e1b84353abb06f3695a582ea6fc53f9e56",
+      "extras": {},
+      "strict_rebuild_sha256": "d881c30ca830b64b93dbf32fe53856e1b84353abb06f3695a582ea6fc53f9e56"
+    },
+    {
+      "module": "KiwiLean.S0009.NearSites",
+      "path": "formalization/KiwiLean/S0009/NearSites.lean",
+      "source_sha256": "7e0bca4737cc3574d15bf9a2e418347b584ec5ec414586f469ab05cdfe4351da",
+      "source_blob_sha1": "d18cf744cd98194f01eef0ef33217fce7ccbeb17",
+      "dependencies": [
+        "KiwiLean.S0009.Contrast"
+      ],
+      "object_sha256": "aadecebc83b0bff923c1cc0472e557318be606a3b4af1552d485f1caaf70f128",
+      "extras": {},
+      "strict_rebuild_sha256": "aadecebc83b0bff923c1cc0472e557318be606a3b4af1552d485f1caaf70f128"
+    },
+    {
+      "module": "KiwiLean.S0009.SpatialChain",
+      "path": "formalization/KiwiLean/S0009/SpatialChain.lean",
+      "source_sha256": "df039c06d782c4cd5e0f70013d0d0ef131b9a7c4009cd5587726d3c2c6d2968d",
+      "source_blob_sha1": "34cfafd850d24bcd9f7457e6e484c52462bbc53b",
+      "dependencies": [
+        "KiwiLean.S0009.SpatialScale",
+        "KiwiLean.S0009.Subdivide",
+        "KiwiLean.S0009.NearSites"
+      ],
+      "object_sha256": "914c6070547e082205f74bcc69cf74525bcb01cca0cf985745879a48e4cc5e02",
+      "extras": {},
+      "strict_rebuild_sha256": "914c6070547e082205f74bcc69cf74525bcb01cca0cf985745879a48e4cc5e02"
+    },
+    {
+      "module": "KiwiLean.S0009.SpatialBlock",
+      "path": "formalization/KiwiLean/S0009/SpatialBlock.lean",
+      "source_sha256": "30dadbb3e80479706b12724fa1a5326ce9da87056dea1d177c58f66d967ab469",
+      "source_blob_sha1": "ec50304063cc00c1d2569a24857ec5acda18acfe",
+      "dependencies": [
+        "KiwiLean.S0009.SpatialChain"
+      ],
+      "object_sha256": "9b0547aea0ba3056cc8c0c0a97f6db92314da8d57cb8db0ef2c66c84c385732f",
+      "extras": {},
+      "strict_rebuild_sha256": "9b0547aea0ba3056cc8c0c0a97f6db92314da8d57cb8db0ef2c66c84c385732f"
+    },
+    {
+      "module": "KiwiLean.S0009.SpatialCover",
+      "path": "formalization/KiwiLean/S0009/SpatialCover.lean",
+      "source_sha256": "06e0c00fa0e1880b60ae13b372288e1843ee855f99904e1091adb6018b49188b",
+      "source_blob_sha1": "2c0c9145cae70a3a138e1eb24ba11ebb4d480625",
+      "dependencies": [
+        "KiwiLean.S0009.Subdivide",
+        "KiwiLean.S0009.TwinPrice"
+      ],
+      "object_sha256": "e42bb06a2146ce5247507f59d669456dbae2636c96657fb01311dbd1ba2fa518",
+      "extras": {},
+      "strict_rebuild_sha256": "e42bb06a2146ce5247507f59d669456dbae2636c96657fb01311dbd1ba2fa518"
+    },
+    {
+      "module": "KiwiLean.S0009.KilledPeak",
+      "path": "formalization/KiwiLean/S0009/KilledPeak.lean",
+      "source_sha256": "62fa8d6150984ec18b7b82d4b86c541b8744ee857e759a8a7f407842bde01cd6",
+      "source_blob_sha1": "3c5b1cf3eb9fda86e4f1e796e4441c11bfc59aeb",
+      "dependencies": [
+        "KiwiLean.S0009.SpatialBlock",
+        "KiwiLean.S0009.SpatialCover"
+      ],
+      "object_sha256": "37d241ba5e46b620562c844fa1bbc220d19885bbe631fe07a4258c4e058afdd8",
+      "extras": {},
+      "strict_rebuild_sha256": "37d241ba5e46b620562c844fa1bbc220d19885bbe631fe07a4258c4e058afdd8"
+    },
+    {
+      "module": "KiwiLean.S0009.DriftPeak",
+      "path": "formalization/KiwiLean/S0009/DriftPeak.lean",
+      "source_sha256": "615b9980e19341c5590e9ca8307817c69c0d4b3d2f62a2b04b9b4509035f52b2",
+      "source_blob_sha1": "1ec830fea7b2df687bc27b00742e730cdc6ebfcd",
+      "dependencies": [
+        "KiwiLean.S0009.KilledPeak"
+      ],
+      "object_sha256": "33f187e40e8f574e6bdb14be6f39da5dcc7abfde0c4c8d16f275a31ef91c203e",
+      "extras": {},
+      "strict_rebuild_sha256": "33f187e40e8f574e6bdb14be6f39da5dcc7abfde0c4c8d16f275a31ef91c203e"
+    },
+    {
+      "module": "KiwiLean.S0009.TraceLaw",
+      "path": "formalization/KiwiLean/S0009/TraceLaw.lean",
+      "source_sha256": "f9558e375fd9282bfe6c4a38926d49a37d1b560490cbdf8d2ae47f2263b69385",
+      "source_blob_sha1": "c00e8b992ef6e816056b3a6e31040d4f80e9b616",
+      "dependencies": [
+        "KiwiLean.S0009.DriftPeak"
+      ],
+      "object_sha256": "6727b3115fed2c93617ad0c42f004f5098bd4dc7c5e1c61c7f1f5ceeb5336780",
+      "extras": {},
+      "strict_rebuild_sha256": "6727b3115fed2c93617ad0c42f004f5098bd4dc7c5e1c61c7f1f5ceeb5336780"
+    },
+    {
+      "module": "KiwiLean.S0009.FairLaw",
+      "path": "formalization/KiwiLean/S0009/FairLaw.lean",
+      "source_sha256": "af9e11c88bba613357a2e9f75916e82c6ccbef4665c0b392a90770b38dfc12bc",
+      "source_blob_sha1": "66e8ee9467af98e037f9a1d8621593f55e3ce538",
+      "dependencies": [
+        "KiwiLean.S0009.TraceLaw"
+      ],
+      "object_sha256": "0b457acc58868691758f6f1a353a267800582ee046bdaf315fcbee5336704325",
+      "extras": {},
+      "strict_rebuild_sha256": "0b457acc58868691758f6f1a353a267800582ee046bdaf315fcbee5336704325"
+    },
+    {
+      "module": "KiwiLean.S0009.KilledLength",
+      "path": "formalization/KiwiLean/S0009/KilledLength.lean",
+      "source_sha256": "91ab95340a879c89776d607bca77baec38214ab118e4c242d2462ad42f32d876",
+      "source_blob_sha1": "53066190b21bed748fca98a6207078d5853ff5fb",
+      "dependencies": [
+        "KiwiLean.S0009.Reach"
+      ],
+      "object_sha256": "7e7830416e000d8613f1bef07afefbbd9de38fb132c3fa41441b3963fdffa454",
+      "extras": {},
+      "strict_rebuild_sha256": "7e7830416e000d8613f1bef07afefbbd9de38fb132c3fa41441b3963fdffa454"
+    },
+    {
+      "module": "KiwiLean.S0009.Correlation",
+      "path": "formalization/KiwiLean/S0009/Correlation.lean",
+      "source_sha256": "42da35b578157b663381551b7601070c3abd61896f8a4c186b32825b5be060fb",
+      "source_blob_sha1": "e549b086684a2f57a6c6eca4ceadbb13226fa49e",
+      "dependencies": [
+        "KiwiLean.S0009.SpatialCover"
+      ],
+      "object_sha256": "8fdbc501d5f6ef605b5236c395d9075edced7e1860065ea94605889025551501",
+      "extras": {},
+      "strict_rebuild_sha256": "8fdbc501d5f6ef605b5236c395d9075edced7e1860065ea94605889025551501"
+    },
+    {
+      "module": "KiwiLean.S0009.FeeBounds",
+      "path": "formalization/KiwiLean/S0009/FeeBounds.lean",
+      "source_sha256": "015a5c0c6c23e93221f8fee4e23804ed8b9c48a53a89946f39c4f96068a45751",
+      "source_blob_sha1": "e99f6dffc99973ad021b6548c036dc8dae1c9800",
+      "dependencies": [
+        "KiwiLean.S0009.FairLaw",
+        "KiwiLean.S0009.KilledLength",
+        "KiwiLean.S0009.Correlation"
+      ],
+      "object_sha256": "96279bef241ae88c0e0f501540e6a47c6e5d3b46a7cd62f1e39c8880a6d57f07",
+      "extras": {},
+      "strict_rebuild_sha256": "96279bef241ae88c0e0f501540e6a47c6e5d3b46a7cd62f1e39c8880a6d57f07"
+    },
+    {
+      "module": "KiwiLean.S0009.PairLaw",
+      "path": "formalization/KiwiLean/S0009/PairLaw.lean",
+      "source_sha256": "779aa06366675fcfc28ae592bf4eb3fa4b1f5c8261f9f38a4254924a8d854b4f",
+      "source_blob_sha1": "f823f01b64e801e1257aabbb474c1ec676196fcb",
+      "dependencies": [
+        "KiwiLean.S0009.TwinPrice"
+      ],
+      "object_sha256": "a4d862826ed96acbf4f22a8d672ce321097d483dc5639b782d9a668fe7fa8bd4",
+      "extras": {},
+      "strict_rebuild_sha256": "a4d862826ed96acbf4f22a8d672ce321097d483dc5639b782d9a668fe7fa8bd4"
+    },
+    {
+      "module": "KiwiLean.S0009.PairSample",
+      "path": "formalization/KiwiLean/S0009/PairSample.lean",
+      "source_sha256": "13e25ca60a5d598e0eef84dca79a2b4823fe9c5df3cab97db90d26456214fbee",
+      "source_blob_sha1": "4aef9d3faeac9f10ef448d3458cd8167f745e771",
+      "dependencies": [
+        "KiwiLean.S0009.PairLaw",
+        "KiwiLean.S0009.DriftPeak"
+      ],
+      "object_sha256": "5d048bcc55c714b17acaaf391891a1c373033bd016f0fe73d777d57d4b7fbda8",
+      "extras": {},
+      "strict_rebuild_sha256": "5d048bcc55c714b17acaaf391891a1c373033bd016f0fe73d777d57d4b7fbda8"
+    },
+    {
+      "module": "KiwiLean.S0009.PairSpacing",
+      "path": "formalization/KiwiLean/S0009/PairSpacing.lean",
+      "source_sha256": "435304a1ad4fc2922b927779826e6acddaede0f77d7232c858973c293a9172ff",
+      "source_blob_sha1": "23a5a6da4384f07a4f61bbe3f0fcc1edd2f9b3b0",
+      "dependencies": [
+        "KiwiLean.S0009.Correlation",
+        "KiwiLean.S0009.PairSample"
+      ],
+      "object_sha256": "0f24c7545f1f9dc8f57ade7c4fafe3da4152ad62d2f4c6d57d5d8a12d34ecadc",
+      "extras": {},
+      "strict_rebuild_sha256": "0f24c7545f1f9dc8f57ade7c4fafe3da4152ad62d2f4c6d57d5d8a12d34ecadc"
+    },
+    {
+      "module": "KiwiLean.S0009.WeightedEvents",
+      "path": "formalization/KiwiLean/S0009/WeightedEvents.lean",
+      "source_sha256": "6a0b7d6271c4990eafb2ee8a3535e375aa018bbb7ccc5759f5ac66d17ad161e6",
+      "source_blob_sha1": "cfc61089d869fbfe6fc85a05c5a5a3aa4eb7bf35",
+      "dependencies": [],
+      "object_sha256": "2d978f39b26143e9c5a78995ac762c8357a00a3366fcb3aea84d2f5f338ffda0",
+      "extras": {},
+      "strict_rebuild_sha256": "2d978f39b26143e9c5a78995ac762c8357a00a3366fcb3aea84d2f5f338ffda0"
+    },
+    {
+      "module": "KiwiLean.S0009.PairSquare",
+      "path": "formalization/KiwiLean/S0009/PairSquare.lean",
+      "source_sha256": "f4be3e9ebaedac12fdf32a219ce738261ba65266adab46460f36baa622c46b4d",
+      "source_blob_sha1": "c2c286c2fb71dde39a5adedbf7ccc168c0a23427",
+      "dependencies": [],
+      "object_sha256": "d7483a8056ee406f6d04abfd613543fb7b26e00db41e8a15fa5aba0f60f1aa27",
+      "extras": {},
+      "strict_rebuild_sha256": "d7483a8056ee406f6d04abfd613543fb7b26e00db41e8a15fa5aba0f60f1aa27"
+    },
+    {
+      "module": "KiwiLean.S0009.SiteSquare",
+      "path": "formalization/KiwiLean/S0009/SiteSquare.lean",
+      "source_sha256": "7590d50a717ca254b200e2742751da66791fe53fe01d5006efd1cc6d9776b4e3",
+      "source_blob_sha1": "5e47f5c8e4553c8750f6e11e0e338304d7dfe638",
+      "dependencies": [
+        "KiwiLean.S0009.WeightedEvents",
+        "KiwiLean.S0009.PairSquare",
+        "KiwiLean.S0009.CoinStop"
+      ],
+      "object_sha256": "65b431bacfe12f0f10c1aa90ec1a5026b3912ce0e5fcfb34416989d9496a2250",
+      "extras": {},
+      "strict_rebuild_sha256": "65b431bacfe12f0f10c1aa90ec1a5026b3912ce0e5fcfb34416989d9496a2250"
+    },
+    {
+      "module": "KiwiLean.S0009.Before",
+      "path": "formalization/KiwiLean/S0009/Before.lean",
+      "source_sha256": "194402515e7d8bb938605c2473467e184d5836052024bd2b7b9188d030cba08d",
+      "source_blob_sha1": "219d539f18739864f09b09df96d0d1d98105a39c",
+      "dependencies": [
+        "KiwiLean.S0009.DriftPeak"
+      ],
+      "object_sha256": "0951e00e42ab541b6afda316f0131038cf9ecf74ecd88ba9e6476ec1afbf2a35",
+      "extras": {},
+      "strict_rebuild_sha256": "0951e00e42ab541b6afda316f0131038cf9ecf74ecd88ba9e6476ec1afbf2a35"
+    },
+    {
+      "module": "KiwiLean.S0009.Retention",
+      "path": "formalization/KiwiLean/S0009/Retention.lean",
+      "source_sha256": "fd6498808e72eac47c6166cfaa52893a9222ff64e1e5e8883a9c3f0988e6361c",
+      "source_blob_sha1": "b0070e2add8f6588f82b19738056a3722abcfc3b",
+      "dependencies": [
+        "KiwiLean.S0009.Before"
+      ],
+      "object_sha256": "6f30cb6bdeb02a56a3c270d13863bbe3403b5eff5b81ed665dbddc292e23e943",
+      "extras": {},
+      "strict_rebuild_sha256": "6f30cb6bdeb02a56a3c270d13863bbe3403b5eff5b81ed665dbddc292e23e943"
+    },
+    {
+      "module": "KiwiLean.S0009.Sampled",
+      "path": "formalization/KiwiLean/S0009/Sampled.lean",
+      "source_sha256": "ec62749c60735a3d32a0b2f6c39a7ec450c1b15ba24b59b8f295405248955b5c",
+      "source_blob_sha1": "80e5b520e91072e6fa32bc92040baceebd660126",
+      "dependencies": [
+        "KiwiLean.S0009.PairSpacing",
+        "KiwiLean.S0009.SiteSquare",
+        "KiwiLean.S0009.Retention"
+      ],
+      "object_sha256": "641a9216ea2ed2e7e3e479c2a82821cc5306d4e9f2c1799c73c300d75b78643f",
+      "extras": {},
+      "strict_rebuild_sha256": "641a9216ea2ed2e7e3e479c2a82821cc5306d4e9f2c1799c73c300d75b78643f"
+    },
+    {
+      "module": "KiwiLean.S0009.Candidates",
+      "path": "formalization/KiwiLean/S0009/Candidates.lean",
+      "source_sha256": "1a39f769b637887a41df0ed5997833692590e641b5588ae4ab9150ee8842e31d",
+      "source_blob_sha1": "ae3b91b8d71c518c7cb9fc6aa6ca4e4534465d57",
+      "dependencies": [
+        "KiwiLean.S0009.Sampled"
+      ],
+      "object_sha256": "1cb73e6bdbf521c074f39fc8fdaf6c6150af65e252870ad46341ae4ae10ae709",
+      "extras": {},
+      "strict_rebuild_sha256": "1cb73e6bdbf521c074f39fc8fdaf6c6150af65e252870ad46341ae4ae10ae709"
+    },
+    {
+      "module": "KiwiLean.S0009.PeakLower",
+      "path": "formalization/KiwiLean/S0009/PeakLower.lean",
+      "source_sha256": "401eac579027e8bc48dc5ccc5141cb1da8c9e0402f9a15f3242e0d0b2aa70e49",
+      "source_blob_sha1": "da0d411a3033d2f5d9e876263b3263478ee14348",
+      "dependencies": [
+        "KiwiLean.S0009.Candidates"
+      ],
+      "object_sha256": "7bd5cd8489190e13f06ddcb72f0a9def138ad3e42e72745b0ffbd910dd3faba0",
+      "extras": {},
+      "strict_rebuild_sha256": "7bd5cd8489190e13f06ddcb72f0a9def138ad3e42e72745b0ffbd910dd3faba0"
+    },
+    {
+      "module": "KiwiLean.S0009.PeakAvoid",
+      "path": "formalization/KiwiLean/S0009/PeakAvoid.lean",
+      "source_sha256": "c99f4ef83f6259a45c30c674baf3d7800b437a1ed1a3a9a345ecd0ac171eb10c",
+      "source_blob_sha1": "59007d65218f3b5041d6236a2a4064f90b96e038",
+      "dependencies": [
+        "KiwiLean.S0009.PeakLower"
+      ],
+      "object_sha256": "ade34b30fe0dd09b8c38fef52919278a7d5181a5880157d066fbd1aa1967ae19",
+      "extras": {},
+      "strict_rebuild_sha256": "ade34b30fe0dd09b8c38fef52919278a7d5181a5880157d066fbd1aa1967ae19"
+    },
+    {
+      "module": "KiwiLean.S0009.PeakCharge",
+      "path": "formalization/KiwiLean/S0009/PeakCharge.lean",
+      "source_sha256": "44fda33f65feba8c738db8cb1b12e589c42a74e06ae0e6481050ea0e0e8123c3",
+      "source_blob_sha1": "7652dc14d41a2f9e6839a1a104efb3ee2218f84d",
+      "dependencies": [
+        "KiwiLean.S0009.PeakAvoid"
+      ],
+      "object_sha256": "83e88dec7ea578115f070f4a34e859f87991e16a7dd696b6376be4032c4efb5c",
+      "extras": {},
+      "strict_rebuild_sha256": "83e88dec7ea578115f070f4a34e859f87991e16a7dd696b6376be4032c4efb5c"
+    },
+    {
+      "module": "KiwiLean.S0009.Moderate",
+      "path": "formalization/KiwiLean/S0009/Moderate.lean",
+      "source_sha256": "f064afac71dabd9b60d2358975130835cecd0b32a201fc6cd9500128a3044e36",
+      "source_blob_sha1": "23d1871b862d857f22a99ed190fd1d931bd9304b",
+      "dependencies": [
+        "KiwiLean.S0009.FeeBounds",
+        "KiwiLean.S0009.PeakCharge"
+      ],
+      "object_sha256": "61e12a6b1b743ff0d7d2c437ca189d3b8ab6ea0892523651a4fed2f27bd53f7f",
+      "extras": {},
+      "strict_rebuild_sha256": "61e12a6b1b743ff0d7d2c437ca189d3b8ab6ea0892523651a4fed2f27bd53f7f"
+    },
+    {
+      "module": "KiwiLean.S0009.Ballot",
+      "path": "formalization/KiwiLean/S0009/Ballot.lean",
+      "source_sha256": "87365adcda88c075ad5606ad50fad469022b0c25004d42eb33c31d846b162b8a",
+      "source_blob_sha1": "762e1697c5df834d02acbc373df0fa733168d929",
+      "dependencies": [
+        "KiwiLean.S0009.PassPrice"
+      ],
+      "object_sha256": "6aa4a190be24e7e903f7f5052392134bd9e3bc0f77b1d674c436b94dd2db808c",
+      "extras": {},
+      "strict_rebuild_sha256": "6aa4a190be24e7e903f7f5052392134bd9e3bc0f77b1d674c436b94dd2db808c"
+    },
+    {
+      "module": "KiwiLean.S0009.Bias",
+      "path": "formalization/KiwiLean/S0009/Bias.lean",
+      "source_sha256": "ca5698cce626c4bab015aef2cce23d78efb2e85079067d5cf3657f5e64a339a6",
+      "source_blob_sha1": "d71231ad8ac73cc77ef0e2fff0e19d53339499ab",
+      "dependencies": [
+        "KiwiLean.S0009.PassPrice"
+      ],
+      "object_sha256": "3d82f91d77e80f931c4825b097a13e16a5c7f460df4b0cf4fb04d4c27dacaf85",
+      "extras": {},
+      "strict_rebuild_sha256": "3d82f91d77e80f931c4825b097a13e16a5c7f460df4b0cf4fb04d4c27dacaf85"
+    },
+    {
+      "module": "KiwiLean.S0009.BiasTail",
+      "path": "formalization/KiwiLean/S0009/BiasTail.lean",
+      "source_sha256": "946d9cd0f3b7331472fcf255ce0220fc6df9a5619ee6c4b1cd84a9dac202e194",
+      "source_blob_sha1": "95489ff97633eda2797159af464b7b5952b27ccc",
+      "dependencies": [
+        "KiwiLean.S0009.Ballot",
+        "KiwiLean.S0009.Bias"
+      ],
+      "object_sha256": "aa6115e8013e440f3f69e28f0e88e108f474048c7d004883bbea7ec12f54dfa1",
+      "extras": {},
+      "strict_rebuild_sha256": "aa6115e8013e440f3f69e28f0e88e108f474048c7d004883bbea7ec12f54dfa1"
+    },
+    {
+      "module": "KiwiLean.S0009.Adjacent",
+      "path": "formalization/KiwiLean/S0009/Adjacent.lean",
+      "source_sha256": "511ab87076f14542ff99e905c9e22b7b294a5b4a24f2233deb1082c36a0607b4",
+      "source_blob_sha1": "67dc03d5f29bc414805f02697f9414ccbbd483dc",
+      "dependencies": [
+        "KiwiLean.S0009.Ballot",
+        "KiwiLean.S0009.Bias"
+      ],
+      "object_sha256": "6bc8782b44187c3a5d8bd4d9b13ce5e539ff7f19ae6509504e41d8fff47018fb",
+      "extras": {},
+      "strict_rebuild_sha256": "6bc8782b44187c3a5d8bd4d9b13ce5e539ff7f19ae6509504e41d8fff47018fb"
+    },
+    {
+      "module": "KiwiLean.S0009.CentralComparison",
+      "path": "formalization/KiwiLean/S0009/CentralComparison.lean",
+      "source_sha256": "5d62058b741c007bc40ec06b067c6ef60890b66a719267f604f47bd35edbae5f",
+      "source_blob_sha1": "d7a6c75c6646ece2728e1b2582cabea253f06392",
+      "dependencies": [
+        "KiwiLean.S0009.Adjacent"
+      ],
+      "object_sha256": "8a6801a02779f79430e7630876c78782bb3a3a4b0020b296bec3552e403743a8",
+      "extras": {},
+      "strict_rebuild_sha256": "8a6801a02779f79430e7630876c78782bb3a3a4b0020b296bec3552e403743a8"
+    },
+    {
+      "module": "KiwiLean.S0009.AtomUpper",
+      "path": "formalization/KiwiLean/S0009/AtomUpper.lean",
+      "source_sha256": "1ce09e1f86657f7a0877ed7940ffd8f1a76868dcbe874f16e52d75e076a80248",
+      "source_blob_sha1": "5cf364883fc84d71ba87dd3504ff683bfd5986f0",
+      "dependencies": [
+        "KiwiLean.S0009.CentralComparison"
+      ],
+      "object_sha256": "bcb458032364d121bb03b169c69d385a82519acec65f9723fab48faba089ff57",
+      "extras": {},
+      "strict_rebuild_sha256": "bcb458032364d121bb03b169c69d385a82519acec65f9723fab48faba089ff57"
+    },
+    {
+      "module": "KiwiLean.S0009.GaussianAtom",
+      "path": "formalization/KiwiLean/S0009/GaussianAtom.lean",
+      "source_sha256": "fcfc6924b5d83099de7512ea9f0b3840079a8a1ac42e9711dc6f921c6fd4e4e9",
+      "source_blob_sha1": "7b9f26b09c0989da87f0779520cdaa39a3a3a339",
+      "dependencies": [
+        "KiwiLean.S0009.BiasTail",
+        "KiwiLean.S0009.AtomUpper"
+      ],
+      "object_sha256": "0525972a48cf681c2eb223515070ce86216aa3225e6eac25566d75eab53fb998",
+      "extras": {},
+      "strict_rebuild_sha256": "0525972a48cf681c2eb223515070ce86216aa3225e6eac25566d75eab53fb998"
+    },
+    {
+      "module": "KiwiLean.S0009.TraceEstimate",
+      "path": "formalization/KiwiLean/S0009/TraceEstimate.lean",
+      "source_sha256": "739df8a084be2fae23bd9cc2fdf9bde3e0cbbce7083b7e7b4dec709c99b47eef",
+      "source_blob_sha1": "cd3492139054e0b83bcfa42e86e4a69e08c2d77f",
+      "dependencies": [
+        "KiwiLean.S0009.TraceLaw"
+      ],
+      "object_sha256": "9962fd67bacd8dbde99d11201ed0d264d0941f36af93b492625e0f204bd31aa4",
+      "extras": {},
+      "strict_rebuild_sha256": "9962fd67bacd8dbde99d11201ed0d264d0941f36af93b492625e0f204bd31aa4"
+    },
+    {
+      "module": "KiwiLean.S0009.Smooth",
+      "path": "formalization/KiwiLean/S0009/Smooth.lean",
+      "source_sha256": "e8b3952d97096b81855c8e727609d1880d94675eb720eb22154963c2f809b9af",
+      "source_blob_sha1": "4ea13cd0eb8a74a618576e9eec1f08e85392c3d7",
+      "dependencies": [
+        "KiwiLean.S0009.GaussianAtom",
+        "KiwiLean.S0009.TraceEstimate"
+      ],
+      "object_sha256": "eb2048f37be4e368eb70abb0ed68edae2a38c8c890b714d9ce44ea935c21ae84",
+      "extras": {},
+      "strict_rebuild_sha256": "eb2048f37be4e368eb70abb0ed68edae2a38c8c890b714d9ce44ea935c21ae84"
+    },
+    {
+      "module": "KiwiLean.S0009.AtomLower",
+      "path": "formalization/KiwiLean/S0009/AtomLower.lean",
+      "source_sha256": "641f5e83c3c6c29e5835fb563f9a90061faafd5e2db8630ad7fbadb6e8df5b98",
+      "source_blob_sha1": "ded7693e2f7514a5e19eb2f543bb39aeba93a994",
+      "dependencies": [
+        "KiwiLean.S0009.BiasTail",
+        "KiwiLean.S0009.CentralComparison",
+        "KiwiLean.S0009.Subdivide"
+      ],
+      "object_sha256": "1266a5abb04a6bc32953fabdace514de0c4cd76721299ba889e80bdf23e8f413",
+      "extras": {},
+      "strict_rebuild_sha256": "1266a5abb04a6bc32953fabdace514de0c4cd76721299ba889e80bdf23e8f413"
+    },
+    {
+      "module": "KiwiLean.S0009.Walk",
+      "path": "formalization/KiwiLean/S0009/Walk.lean",
+      "source_sha256": "f29226366e3591699ff4012fd2fac516f47b586988a4491ddad067bf631345d7",
+      "source_blob_sha1": "8a9d77feaf87040f1b6783d157b4b39bfdf3d5bb",
+      "dependencies": [],
+      "object_sha256": "2a3e8a40873d402811ade1c3ffda7b32a92986e5347a37a2e348ea167e704305",
+      "extras": {},
+      "strict_rebuild_sha256": "2a3e8a40873d402811ade1c3ffda7b32a92986e5347a37a2e348ea167e704305"
+    },
+    {
+      "module": "KiwiLean.S0009.Matches",
+      "path": "formalization/KiwiLean/S0009/Matches.lean",
+      "source_sha256": "9753a1993d3d0d09e87f80688c0270e39708f3fc20082ff183b73e82ce5bcc93",
+      "source_blob_sha1": "68e70403ed388dfe397d201006927ece339d39fa",
+      "dependencies": [
+        "KiwiLean.S0009.Walk",
+        "KiwiLean.S0009.Word"
+      ],
+      "object_sha256": "6e16297c967bb7df65f1065ededebc8411927a377cdf3df7708b39a2bb890206",
+      "extras": {},
+      "strict_rebuild_sha256": "6e16297c967bb7df65f1065ededebc8411927a377cdf3df7708b39a2bb890206"
+    },
+    {
+      "module": "KiwiLean.S0009.WalkRobust",
+      "path": "formalization/KiwiLean/S0009/WalkRobust.lean",
+      "source_sha256": "ff3450788cc6960f0c229add92987f5725736138fe4772b9abdc1b9edffd856e",
+      "source_blob_sha1": "4b950cf2595d2673416831fe44088da08d5c5a85",
+      "dependencies": [
+        "KiwiLean.S0009.Walk"
+      ],
+      "object_sha256": "766ffe5daec737a2efd6cf45c200019315ec7cccca024cfd7d936791a2070ab1",
+      "extras": {},
+      "strict_rebuild_sha256": "766ffe5daec737a2efd6cf45c200019315ec7cccca024cfd7d936791a2070ab1"
+    },
+    {
+      "module": "KiwiLean.S0009.Witness",
+      "path": "formalization/KiwiLean/S0009/Witness.lean",
+      "source_sha256": "3a6b9233842818e61d64ef10e758d3d627346bf24640067c9b2da9766aae3a13",
+      "source_blob_sha1": "fca4f5a93f527ba5f197c6f46c03710e5df36089",
+      "dependencies": [
+        "KiwiLean.S0009.WalkRobust"
+      ],
+      "object_sha256": "6d6b1297e2dd642c5ddd40e724ee012af6f999c626beabefe2089c5c90210b81",
+      "extras": {},
+      "strict_rebuild_sha256": "6d6b1297e2dd642c5ddd40e724ee012af6f999c626beabefe2089c5c90210b81"
+    },
+    {
+      "module": "KiwiLean.S0009.IndependentTail",
+      "path": "formalization/KiwiLean/S0009/IndependentTail.lean",
+      "source_sha256": "606e74756478a271cb12704a1a8013ffeab1a744eec38a5e99fb6834edcd726d",
+      "source_blob_sha1": "e10441deda41423d207d3a81d2d7cf75f71df8ce",
+      "dependencies": [],
+      "object_sha256": "d566fc02ba7d8c01ce5eef8a1e281ca4e0a133c29cb96d1a4106114e3dd3a78b",
+      "extras": {},
+      "strict_rebuild_sha256": "d566fc02ba7d8c01ce5eef8a1e281ca4e0a133c29cb96d1a4106114e3dd3a78b"
+    },
+    {
+      "module": "KiwiLean.S0009.WalkCut",
+      "path": "formalization/KiwiLean/S0009/WalkCut.lean",
+      "source_sha256": "86a33166e2b6cddb4c71ea606166bbb6c26913ad8d91905a283cdea1f3d1dd9a",
+      "source_blob_sha1": "206e33a234977370becb79185e16ce5077a764ed",
+      "dependencies": [
+        "KiwiLean.S0009.Witness",
+        "KiwiLean.S0009.IndependentTail"
+      ],
+      "object_sha256": "d3ed86e6ffef57f20a363a34dc948eebe40d33344dc9e4e82de1fc8a3235fa65",
+      "extras": {},
+      "strict_rebuild_sha256": "d3ed86e6ffef57f20a363a34dc948eebe40d33344dc9e4e82de1fc8a3235fa65"
+    },
+    {
+      "module": "KiwiLean.S0009.TrialKernel",
+      "path": "formalization/KiwiLean/S0009/TrialKernel.lean",
+      "source_sha256": "cc208b9312d513b0c2d342eadc30b8331d082efd7c2c2d3ff1036019c4d71044",
+      "source_blob_sha1": "dbce7a501d2f0d6caf8a47ddea92e24d082e081d",
+      "dependencies": [],
+      "object_sha256": "890a8f628daf375425fa0112808c5356e675a74d18c4ba00440fac65420276b8",
+      "extras": {},
+      "strict_rebuild_sha256": "890a8f628daf375425fa0112808c5356e675a74d18c4ba00440fac65420276b8"
+    },
+    {
+      "module": "KiwiLean.S0009.NearDrift",
+      "path": "formalization/KiwiLean/S0009/NearDrift.lean",
+      "source_sha256": "be8a101412acff7796f4b09c60a253f72b3b481cb54d8704d1c7921df85ff7d5",
+      "source_blob_sha1": "38650694770949073d70af0226a6f83f4634077f",
+      "dependencies": [
+        "KiwiLean.S0009.TrialKernel"
+      ],
+      "object_sha256": "c506cb73bb9b9b2313523deaad904abc66eb0a7b29aabc621244bec72a488ab1",
+      "extras": {},
+      "strict_rebuild_sha256": "c506cb73bb9b9b2313523deaad904abc66eb0a7b29aabc621244bec72a488ab1"
+    },
+    {
+      "module": "KiwiLean.S0009.NearWitness",
+      "path": "formalization/KiwiLean/S0009/NearWitness.lean",
+      "source_sha256": "f7bbd907fe7acb367333f3194ccc353ff0c57f4acaee25bebacb914aae8abfbb",
+      "source_blob_sha1": "73ab493f31369223503f501ba1adc27210d4a028",
+      "dependencies": [
+        "KiwiLean.S0009.WalkCut",
+        "KiwiLean.S0009.NearDrift"
+      ],
+      "object_sha256": "3cea40bbb85c3143494fb0d2af374e3db2872038fed27678dc268a2396ff024d",
+      "extras": {},
+      "strict_rebuild_sha256": "3cea40bbb85c3143494fb0d2af374e3db2872038fed27678dc268a2396ff024d"
+    },
+    {
+      "module": "KiwiLean.S0009.Simple",
+      "path": "formalization/KiwiLean/S0009/Simple.lean",
+      "source_sha256": "b729a393c783a1fe7e1ad7bd66244a3735d1b3e9474a688eee27e0ca48ca1630",
+      "source_blob_sha1": "a268dce7c5b4d7aca340f301ed5dbdcc7fb136ba",
+      "dependencies": [
+        "KiwiLean.S0009.NearWitness"
+      ],
+      "object_sha256": "1a9705fbc4278c3a1830b68415f95612c01e037aa4e7c6eb77f4daf4ed501ac9",
+      "extras": {},
+      "strict_rebuild_sha256": "1a9705fbc4278c3a1830b68415f95612c01e037aa4e7c6eb77f4daf4ed501ac9"
+    },
+    {
+      "module": "KiwiLean.S0009.Cylinder",
+      "path": "formalization/KiwiLean/S0009/Cylinder.lean",
+      "source_sha256": "1477811f20aa3f57917655527ab635f4b704ec784aa18a623ff9513377c29b3a",
+      "source_blob_sha1": "4ef5d481c59c386db9ff9fc0e9d463906f1a3fbe",
+      "dependencies": [
+        "KiwiLean.S0009.Matches",
+        "KiwiLean.S0009.Simple",
+        "KiwiLean.S0009.FairLaw"
+      ],
+      "object_sha256": "8272071d67f96de020a00c3aa31f4279d37fa6822874f855907faa3a0beaa30f",
+      "extras": {},
+      "strict_rebuild_sha256": "8272071d67f96de020a00c3aa31f4279d37fa6822874f855907faa3a0beaa30f"
+    },
+    {
+      "module": "KiwiLean.S0009.WindowEvents",
+      "path": "formalization/KiwiLean/S0009/WindowEvents.lean",
+      "source_sha256": "130dc98d270e83f51647619a81d6c6ab8fe3fc96ad9cf67bacd9c3770b2b3bc3",
+      "source_blob_sha1": "1405c3888fa51c9b6185fdea77f323ac1b0c4457",
+      "dependencies": [
+        "KiwiLean.S0009.Cylinder"
+      ],
+      "object_sha256": "9f5226c21105dad78c722bba52eaa448fa913e06d1b292cb1381b447a5bd61b7",
+      "extras": {},
+      "strict_rebuild_sha256": "9f5226c21105dad78c722bba52eaa448fa913e06d1b292cb1381b447a5bd61b7"
+    },
+    {
+      "module": "KiwiLean.S0009.SmoothEither",
+      "path": "formalization/KiwiLean/S0009/SmoothEither.lean",
+      "source_sha256": "d9ffbced738b5eddcb805ac3b14b4036b3a79ea688b594626888c8a8301e6eac",
+      "source_blob_sha1": "b2b6bf9f5b3798b35e928d2fc69b6b001ab43ef9",
+      "dependencies": [
+        "KiwiLean.S0009.TraceEstimate",
+        "KiwiLean.S0009.Correlation"
+      ],
+      "object_sha256": "980569e29fe9ad5f7895f378c223522d53fcf18fbbd0b88714f15f0ec5a29906",
+      "extras": {},
+      "strict_rebuild_sha256": "980569e29fe9ad5f7895f378c223522d53fcf18fbbd0b88714f15f0ec5a29906"
+    },
+    {
+      "module": "KiwiLean.S0009.PastSplit",
+      "path": "formalization/KiwiLean/S0009/PastSplit.lean",
+      "source_sha256": "338d1e34a6865a7c4d1f36c93c5a195e99e5be57b88ea8bbe857be8e5ea2b056",
+      "source_blob_sha1": "b7007b82d6d7a246f8ccad622044c72f291495e7",
+      "dependencies": [
+        "KiwiLean.S0009.SmoothEither",
+        "KiwiLean.S0009.DriftPeak"
+      ],
+      "object_sha256": "1e62d63fb3c893ed6a6f4391119606c03438daa866e2edad74c63d225d72a2e8",
+      "extras": {},
+      "strict_rebuild_sha256": "1e62d63fb3c893ed6a6f4391119606c03438daa866e2edad74c63d225d72a2e8"
+    },
+    {
+      "module": "KiwiLean.S0009.KilledResidual",
+      "path": "formalization/KiwiLean/S0009/KilledResidual.lean",
+      "source_sha256": "f8c8febfaa6933df56b536bfa747c1825c92044f1bca920e64a3a330083affd7",
+      "source_blob_sha1": "cbee2a353f648ae3c061d754abf6734007484005",
+      "dependencies": [
+        "KiwiLean.S0009.Correlation",
+        "KiwiLean.S0009.Reach"
+      ],
+      "object_sha256": "38612bdefd79fa1eb457ed6f6f948bd61c0cca51dabb184de5fd4f2e532dd827",
+      "extras": {},
+      "strict_rebuild_sha256": "38612bdefd79fa1eb457ed6f6f948bd61c0cca51dabb184de5fd4f2e532dd827"
+    },
+    {
+      "module": "KiwiLean.S0009.LowThreat",
+      "path": "formalization/KiwiLean/S0009/LowThreat.lean",
+      "source_sha256": "bbf1030e89ad85ddd87843c48ed3aa8cffb3fe80184f8fa72ec4a7daced95a82",
+      "source_blob_sha1": "a47559243f2c079116f3435e13ab184265fb86c5",
+      "dependencies": [
+        "KiwiLean.S0009.PairSpacing",
+        "KiwiLean.S0009.KilledResidual"
+      ],
+      "object_sha256": "b596cb6f488c582c06b375f10525efb2305d41f2951da626fa83ba55021641b3",
+      "extras": {},
+      "strict_rebuild_sha256": "b596cb6f488c582c06b375f10525efb2305d41f2951da626fa83ba55021641b3"
+    },
+    {
+      "module": "KiwiLean.S0009.KilledBand",
+      "path": "formalization/KiwiLean/S0009/KilledBand.lean",
+      "source_sha256": "b0bd745e477e8794dba4536eba24d42141acfdb455a427bf3112730be2e49f2d",
+      "source_blob_sha1": "59552bacdf41652c3d11a1745f544ef62b225ecb",
+      "dependencies": [
+        "KiwiLean.S0009.PeakLower",
+        "KiwiLean.S0009.KilledResidual"
+      ],
+      "object_sha256": "c53b4b93463eb038440860f325d28a6cd41bf55a780488a6872410e4ded9d04e",
+      "extras": {},
+      "strict_rebuild_sha256": "c53b4b93463eb038440860f325d28a6cd41bf55a780488a6872410e4ded9d04e"
+    },
+    {
+      "module": "KiwiLean.S0009.GoodKilled",
+      "path": "formalization/KiwiLean/S0009/GoodKilled.lean",
+      "source_sha256": "109c71dcb284d29f0f38e28ae1d2b863f6739355941f094a046073acc8a5e76a",
+      "source_blob_sha1": "8830a2d68000bd3008b4bc0ac7025f7e4b161926",
+      "dependencies": [
+        "KiwiLean.S0009.LowThreat",
+        "KiwiLean.S0009.KilledLength",
+        "KiwiLean.S0009.KilledBand"
+      ],
+      "object_sha256": "7cc8ca615c8a52f17a117fc14410a445a2d279208d9a4f6ce8607ea6af9340a5",
+      "extras": {},
+      "strict_rebuild_sha256": "7cc8ca615c8a52f17a117fc14410a445a2d279208d9a4f6ce8607ea6af9340a5"
+    },
+    {
+      "module": "KiwiLean.S0009.PastHeight",
+      "path": "formalization/KiwiLean/S0009/PastHeight.lean",
+      "source_sha256": "efd140a70619f0dc88363113f06c9599f94af5653aadd501bc8030f3074ca9dd",
+      "source_blob_sha1": "55d34e1e46268a2d9e21207101c199edca14984f",
+      "dependencies": [
+        "KiwiLean.S0009.Matches",
+        "KiwiLean.S0009.PastSplit",
+        "KiwiLean.S0009.GoodKilled"
+      ],
+      "object_sha256": "3fc58ee5b5924930c6d457dc2a64b5cbb9c248841e2d8045c51f241ca48ed41a",
+      "extras": {},
+      "strict_rebuild_sha256": "3fc58ee5b5924930c6d457dc2a64b5cbb9c248841e2d8045c51f241ca48ed41a"
+    },
+    {
+      "module": "KiwiLean.S0009.PastCeiling",
+      "path": "formalization/KiwiLean/S0009/PastCeiling.lean",
+      "source_sha256": "ae463501ab8eaca155bc8a32b76a6f945b4e07bc2d4c127f5914d4c61088912f",
+      "source_blob_sha1": "61de2e8a41bd5b14f84513adf52186aaed18152c",
+      "dependencies": [
+        "KiwiLean.S0009.PastHeight",
+        "KiwiLean.S0009.Witness"
+      ],
+      "object_sha256": "4f8f1cde24a895378aab94a6b71c6213d413df0cc0e626430b311a1c611d626e",
+      "extras": {},
+      "strict_rebuild_sha256": "4f8f1cde24a895378aab94a6b71c6213d413df0cc0e626430b311a1c611d626e"
+    },
+    {
+      "module": "KiwiLean.S0009.PastPrice",
+      "path": "formalization/KiwiLean/S0009/PastPrice.lean",
+      "source_sha256": "32909b7abd62517b349ccf3df57b557d4b56d4de88edcad1bf1f74671e5d882e",
+      "source_blob_sha1": "8c179bd737ec812024a535c6992b788dba2212cb",
+      "dependencies": [
+        "KiwiLean.S0009.PastSplit"
+      ],
+      "object_sha256": "47a24b2725f41a6d03739ab0bfbe0a859b8ae1303c25c7ae13aed1f7d3c01a7d",
+      "extras": {},
+      "strict_rebuild_sha256": "47a24b2725f41a6d03739ab0bfbe0a859b8ae1303c25c7ae13aed1f7d3c01a7d"
+    },
+    {
+      "module": "KiwiLean.S0009.Contest",
+      "path": "formalization/KiwiLean/S0009/Contest.lean",
+      "source_sha256": "8d6288336f0f4f543a1879cbd034b2e7077d4ba4b5402a83530c8a5b6387796e",
+      "source_blob_sha1": "cc7a6a34e3a0555c2f4e20c66b538232dfed5ab4",
+      "dependencies": [
+        "KiwiLean.S0009.PeakCharge"
+      ],
+      "object_sha256": "49351c27608dba283ba4eddabc74e99987c045602f598bccaf238ab1737e6717",
+      "extras": {},
+      "strict_rebuild_sha256": "49351c27608dba283ba4eddabc74e99987c045602f598bccaf238ab1737e6717"
+    },
+    {
+      "module": "KiwiLean.S0009.StoppedSmoothing",
+      "path": "formalization/KiwiLean/S0009/StoppedSmoothing.lean",
+      "source_sha256": "16194a6726fdaac5cb757eb886a255ccaab3dc2c23aa0e0a34a2e08ba35e9ded",
+      "source_blob_sha1": "bd033363ea7ec9211285192aa828280c9792234e",
+      "dependencies": [
+        "KiwiLean.S0009.FairLaw",
+        "KiwiLean.S0009.TraceEstimate",
+        "KiwiLean.S0009.Contest"
+      ],
+      "object_sha256": "e4aadd03b58f143600fd528933551210bdaf81ca38fa96310650d35c13d2854b",
+      "extras": {},
+      "strict_rebuild_sha256": "e4aadd03b58f143600fd528933551210bdaf81ca38fa96310650d35c13d2854b"
+    },
+    {
+      "module": "KiwiLean.S0009.WindowLower",
+      "path": "formalization/KiwiLean/S0009/WindowLower.lean",
+      "source_sha256": "4a22083a47281b9c7c87962a36cdf22ed81ec37df313335488a49bb358c7033a",
+      "source_blob_sha1": "34b53acdfeffdbbddda64df907d429a19e66108d",
+      "dependencies": [
+        "KiwiLean.S0009.WindowEvents",
+        "KiwiLean.S0009.PastCeiling",
+        "KiwiLean.S0009.PastPrice",
+        "KiwiLean.S0009.StoppedSmoothing"
+      ],
+      "object_sha256": "fd73ca491bd47ecd91d825ec850c72c5cb183c4f9363ca34fbe04d8ec8d5801d",
+      "extras": {},
+      "strict_rebuild_sha256": "fd73ca491bd47ecd91d825ec850c72c5cb183c4f9363ca34fbe04d8ec8d5801d"
+    },
+    {
+      "module": "KiwiLean.S0009.Solid",
+      "path": "formalization/KiwiLean/S0009/Solid.lean",
+      "source_sha256": "c84f90af153a74ebc6cd396f801c41d973f89f5f1e407789af364c0aeb64868d",
+      "source_blob_sha1": "496825c5ffd0cd326e607fa5743c7cc63d402d0b",
+      "dependencies": [
+        "KiwiLean.S0009.Smooth",
+        "KiwiLean.S0009.AtomLower",
+        "KiwiLean.S0009.WindowLower"
+      ],
+      "object_sha256": "24c1b172a3d10c78975be773d1fe82dd350f6a94c5ebe508e492f72d3916d662",
+      "extras": {},
+      "strict_rebuild_sha256": "24c1b172a3d10c78975be773d1fe82dd350f6a94c5ebe508e492f72d3916d662"
+    },
+    {
+      "module": "KiwiLean.S0009.PeakChoice",
+      "path": "formalization/KiwiLean/S0009/PeakChoice.lean",
+      "source_sha256": "9c24956bbaa793f7dd3882a29baf40c5bf3dd8b4e7acb87d935662959978596c",
+      "source_blob_sha1": "aca502a88b8227f9459a0c66d329959192f84e4f",
+      "dependencies": [
+        "KiwiLean.S0009.Solid"
+      ],
+      "object_sha256": "2c8e00bcbaee0dd186e3b34073a3862546bc4eafde754a0525e1011746199ee6",
+      "extras": {},
+      "strict_rebuild_sha256": "2c8e00bcbaee0dd186e3b34073a3862546bc4eafde754a0525e1011746199ee6"
+    },
+    {
+      "module": "KiwiLean.S0009.LowerCost",
+      "path": "formalization/KiwiLean/S0009/LowerCost.lean",
+      "source_sha256": "19a70e8f2743d624afc2661d18e26b991d27e63a684a0fc680414e4ff6529959",
+      "source_blob_sha1": "f340a2c60165fc9b31df4d2a9bde2382acb891f2",
+      "dependencies": [
+        "KiwiLean.S0009.Moderate",
+        "KiwiLean.S0009.PeakChoice"
+      ],
+      "object_sha256": "dbba121d614261531b552fa1d2bd4ace36166706c44a0e8b1f74e2dde31aee7c",
+      "extras": {},
+      "strict_rebuild_sha256": "dbba121d614261531b552fa1d2bd4ace36166706c44a0e8b1f74e2dde31aee7c"
+    },
+    {
+      "module": "KiwiLean.S0009.WindowUpper",
+      "path": "formalization/KiwiLean/S0009/WindowUpper.lean",
+      "source_sha256": "5e591ddab0087c5b7d35ea52b218ddcd1c406e7205a5578c96ba05191d6dc187",
+      "source_blob_sha1": "3ff6ae37cf1cf73b4479979df48ea8f352bf84d1",
+      "dependencies": [
+        "KiwiLean.S0009.WindowEvents",
+        "KiwiLean.S0009.StoppedSmoothing"
+      ],
+      "object_sha256": "45e01b9aa87540ebb39e7ab95ddc8d2d72ce3bfee2163ef9c9a8eb25647703fc",
+      "extras": {},
+      "strict_rebuild_sha256": "45e01b9aa87540ebb39e7ab95ddc8d2d72ce3bfee2163ef9c9a8eb25647703fc"
+    },
+    {
+      "module": "KiwiLean.S0009.UpperCost",
+      "path": "formalization/KiwiLean/S0009/UpperCost.lean",
+      "source_sha256": "1d75a5be76ba8e8388ac10c08271e90759ec9f6660c483cae68ab9ef867d6647",
+      "source_blob_sha1": "2a82c57659ce9b697fb8249924e97a3a5e6462b2",
+      "dependencies": [
+        "KiwiLean.S0009.Moderate",
+        "KiwiLean.S0009.Smooth",
+        "KiwiLean.S0009.WindowUpper"
+      ],
+      "object_sha256": "81c55216ee1874e5df624143ff1aa1d03aec9c8f76ba75710022540f191e36ce",
+      "extras": {},
+      "strict_rebuild_sha256": "81c55216ee1874e5df624143ff1aa1d03aec9c8f76ba75710022540f191e36ce"
+    },
+    {
+      "module": "KiwiLean.S0009.FarRestart",
+      "path": "formalization/KiwiLean/S0009/FarRestart.lean",
+      "source_sha256": "588a9466c65b14391d35e973273c1f4762e5f8b51a57f309d9e84c67e8eda8e6",
+      "source_blob_sha1": "4c7bec1a80377ef1b1893f10ba80509aa10587fb",
+      "dependencies": [
+        "KiwiLean.S0009.TrialKernel",
+        "KiwiLean.S0009.Witness"
+      ],
+      "object_sha256": "15ac75ce70bcd0b9dabb52258638db98f87de37b971319f3590413fd6f8e1b9c",
+      "extras": {},
+      "strict_rebuild_sha256": "15ac75ce70bcd0b9dabb52258638db98f87de37b971319f3590413fd6f8e1b9c"
+    },
+    {
+      "module": "KiwiLean.S0009.WalkCosts",
+      "path": "formalization/KiwiLean/S0009/WalkCosts.lean",
+      "source_sha256": "f98a6aaf2c1b81c31c40fd079c6fe9fb332030c60ff1df1d39e47ee0a5c5153a",
+      "source_blob_sha1": "b8e09ed0b59acb0e39e5f32302d0ee25a3f051e0",
+      "dependencies": [
+        "KiwiLean.S0009.NearWitness",
+        "KiwiLean.S0009.FarRestart"
+      ],
+      "object_sha256": "920da418034026eedbad700ee010ebc17a9237c0f3da1b82640fe6727fa61f0f",
+      "extras": {},
+      "strict_rebuild_sha256": "920da418034026eedbad700ee010ebc17a9237c0f3da1b82640fe6727fa61f0f"
+    },
+    {
+      "module": "KiwiLean.S0009.FrequentPositive",
+      "path": "formalization/KiwiLean/S0009/FrequentPositive.lean",
+      "source_sha256": "5e099a61d47785668e9b7aaa9466fdf84ebe773923a42d4d197c6a515325a9bf",
+      "source_blob_sha1": "4e641d240588f61e2ebb703c67c7e5a76349a399",
+      "dependencies": [
+        "KiwiLean.S0009.WeightedEvents",
+        "KiwiLean.S0009.PairSquare"
+      ],
+      "object_sha256": "cedd5c22ff0495e4fd0b000d7bf4d7bc5c344b31934f6dfd9e6c0a4404b0dc5f",
+      "extras": {},
+      "strict_rebuild_sha256": "cedd5c22ff0495e4fd0b000d7bf4d7bc5c344b31934f6dfd9e6c0a4404b0dc5f"
+    },
+    {
+      "module": "KiwiLean.S0009.TrialLong",
+      "path": "formalization/KiwiLean/S0009/TrialLong.lean",
+      "source_sha256": "1cfdb707a7ef63ba82966ea3307859d5076f3ce482880a885455255c8a7e1355",
+      "source_blob_sha1": "6df8f2e6c332e97b9a9a290881f4075e870bda2b",
+      "dependencies": [
+        "KiwiLean.S0009.TrialKernel"
+      ],
+      "object_sha256": "aed76e260044749fcb97dd2d015d49b79f05472675ba8419c06be9b1517b86c7",
+      "extras": {},
+      "strict_rebuild_sha256": "aed76e260044749fcb97dd2d015d49b79f05472675ba8419c06be9b1517b86c7"
+    },
+    {
+      "module": "KiwiLean.S0009.TrialBudget",
+      "path": "formalization/KiwiLean/S0009/TrialBudget.lean",
+      "source_sha256": "d4b4c5b7a75a33946fd93deca608cbb911ee06a0a0a4302eb88d29fac07210dd",
+      "source_blob_sha1": "4e8b9c5098cf238d5f5e9f1ffa18324c9af24506",
+      "dependencies": [
+        "KiwiLean.S0009.TrialLong"
+      ],
+      "object_sha256": "1b8ba61b9a3f25e3b407e538d6a04b2e72b85ebe6f60afeecf7f0c9dbdc74c30",
+      "extras": {},
+      "strict_rebuild_sha256": "1b8ba61b9a3f25e3b407e538d6a04b2e72b85ebe6f60afeecf7f0c9dbdc74c30"
+    },
+    {
+      "module": "KiwiLean.S0009.TrialReserve",
+      "path": "formalization/KiwiLean/S0009/TrialReserve.lean",
+      "source_sha256": "d82400f8cd114924e5d9198c7cd4ce0dfa4615d87b70cd9029cdbfd2289fa644",
+      "source_blob_sha1": "2c484940cf2f2c2c916d74de123b8019965b29b0",
+      "dependencies": [
+        "KiwiLean.S0009.TrialBudget"
+      ],
+      "object_sha256": "b360e3d1d37af80c958ed72a44c625dab46beb69bee8a861494ea67e8452351b",
+      "extras": {},
+      "strict_rebuild_sha256": "b360e3d1d37af80c958ed72a44c625dab46beb69bee8a861494ea67e8452351b"
+    },
+    {
+      "module": "KiwiLean.S0009.Trials",
+      "path": "formalization/KiwiLean/S0009/Trials.lean",
+      "source_sha256": "42d48e50b3f451c1cda10f9a3eeefb1ca3f986c967bc74aec86c65900590124e",
+      "source_blob_sha1": "b990220209fea0516fdeacf2b76ad13b5b609928",
+      "dependencies": [
+        "KiwiLean.S0009.FrequentPositive",
+        "KiwiLean.S0009.TrialReserve"
+      ],
+      "object_sha256": "5ddf9f1b0a59a1615aacdd02074187e21cc123a59cffbfae56fff9b013726587",
+      "extras": {},
+      "strict_rebuild_sha256": "5ddf9f1b0a59a1615aacdd02074187e21cc123a59cffbfae56fff9b013726587"
+    },
+    {
+      "module": "KiwiLean.S0009.Levels",
+      "path": "formalization/KiwiLean/S0009/Levels.lean",
+      "source_sha256": "84c93f6bfb2211bca758534d7c4950b5a884c8479f13841f26413f60329c2d52",
+      "source_blob_sha1": "77d48157302694f6183363c8866d446fbbb8c852",
+      "dependencies": [
+        "KiwiLean.S0009.TrialKernel"
+      ],
+      "object_sha256": "245aa31f6e245f0433d05804151a0d740c7ef9f56ef5467c7f8ae3163795d280",
+      "extras": {},
+      "strict_rebuild_sha256": "245aa31f6e245f0433d05804151a0d740c7ef9f56ef5467c7f8ae3163795d280"
+    },
+    {
+      "module": "KiwiLean.S0009.LevelScale",
+      "path": "formalization/KiwiLean/S0009/LevelScale.lean",
+      "source_sha256": "c46b72386c789ecd850d078e034dd1f7bd111a8687d8ffa3c7535536e2c187fc",
+      "source_blob_sha1": "05d1d0288ae4c0ed83e616cde583b5a8310edd56",
+      "dependencies": [
+        "KiwiLean.S0009.Levels"
+      ],
+      "object_sha256": "9eb17a53803879dfb630e2b647696e4e592ad03b5571a384c6fe2cfc6c0ed286",
+      "extras": {},
+      "strict_rebuild_sha256": "9eb17a53803879dfb630e2b647696e4e592ad03b5571a384c6fe2cfc6c0ed286"
+    },
+    {
+      "module": "KiwiLean.S0009.WitnessTrials",
+      "path": "formalization/KiwiLean/S0009/WitnessTrials.lean",
+      "source_sha256": "ef89d6a53dd63c15d9c8da5d58eb918885c61ddc5ff3d73df85728b4b00e716b",
+      "source_blob_sha1": "b3b805aa3644a07d0ac0d412e4927c13cd938eda",
+      "dependencies": [
+        "KiwiLean.S0009.WalkCosts",
+        "KiwiLean.S0009.Trials",
+        "KiwiLean.S0009.LevelScale"
+      ],
+      "object_sha256": "9998f9e11d36cfc3072e35a9ffd31b070440928a417883ed790f32396fb6564a",
+      "extras": {},
+      "strict_rebuild_sha256": "9998f9e11d36cfc3072e35a9ffd31b070440928a417883ed790f32396fb6564a"
+    },
+    {
+      "module": "KiwiLean.S0009.Condensed",
+      "path": "formalization/KiwiLean/S0009/Condensed.lean",
+      "source_sha256": "dab5df360b6140022eacd07741d8674c516fafa93daede3220b299c7adbe426a",
+      "source_blob_sha1": "0be398ba469a2dd7519fb8a26d41a60cac553de5",
+      "dependencies": [
+        "KiwiLean.S0009.Levels"
+      ],
+      "object_sha256": "b561135dd95ab8045c07b0ea4c8d43e97aa7493d15175b51773cbb584a11402e",
+      "extras": {},
+      "strict_rebuild_sha256": "b561135dd95ab8045c07b0ea4c8d43e97aa7493d15175b51773cbb584a11402e"
+    },
+    {
+      "module": "KiwiLean.S0009.Divergent",
+      "path": "formalization/KiwiLean/S0009/Divergent.lean",
+      "source_sha256": "e9dfbdee27320f1eac19e34d1d037ee5f4d73ab2b4feab217ffd41853c9b8685",
+      "source_blob_sha1": "158ba8fc2a19a10cf4d3334fa366b018f48da41a",
+      "dependencies": [
+        "KiwiLean.S0009.WitnessTrials",
+        "KiwiLean.S0009.Condensed"
+      ],
+      "object_sha256": "8eeea4274aecac11b1b75d330673863bb6d7abbb5146127ca4c5b63852b0a96f",
+      "extras": {},
+      "strict_rebuild_sha256": "8eeea4274aecac11b1b75d330673863bb6d7abbb5146127ca4c5b63852b0a96f"
+    },
+    {
+      "module": "KiwiLean.S0009.BlockHit",
+      "path": "formalization/KiwiLean/S0009/BlockHit.lean",
+      "source_sha256": "6dc91e3be2de046934fb228912db83473315a175a972297e516dfd3dee6d3c18",
+      "source_blob_sha1": "5f9f3cf7de1f529263b5c3b049e3f8be6abdc408",
+      "dependencies": [
+        "KiwiLean.S0009.FarRestart"
+      ],
+      "object_sha256": "f12e3f0ec195dfa1b04c4d64318e29262a59e4373521841f58d503b4e47aabb0",
+      "extras": {},
+      "strict_rebuild_sha256": "f12e3f0ec195dfa1b04c4d64318e29262a59e4373521841f58d503b4e47aabb0"
+    },
+    {
+      "module": "KiwiLean.S0009.Convergent",
+      "path": "formalization/KiwiLean/S0009/Convergent.lean",
+      "source_sha256": "030756a5c1338a37ce7d39435e8c95522dc8c7ede800a5ceac49baa35a8fe8bb",
+      "source_blob_sha1": "67f1db0b0dc79068028258969dcf50263746cd31",
+      "dependencies": [
+        "KiwiLean.S0009.Divergent",
+        "KiwiLean.S0009.BlockHit"
+      ],
+      "object_sha256": "f5f3c44ecc5172a977ec2214fcf4b6e2e5c64d9cb618c69deb90ee23e18fcb6b",
+      "extras": {},
+      "strict_rebuild_sha256": "f5f3c44ecc5172a977ec2214fcf4b6e2e5c64d9cb618c69deb90ee23e18fcb6b"
+    },
+    {
+      "module": "KiwiLean.S0009.WalkTest",
+      "path": "formalization/KiwiLean/S0009/WalkTest.lean",
+      "source_sha256": "2224bae5e2aa4f60a77f70543f8e934a3dd64d8eaa9c67bdab3dcbb04087a186",
+      "source_blob_sha1": "373b2cc3a7f992c04723720920b2194af011f16b",
+      "dependencies": [
+        "KiwiLean.S0009.LowerCost",
+        "KiwiLean.S0009.UpperCost",
+        "KiwiLean.S0009.Convergent"
+      ],
+      "object_sha256": "1d59497947e75ab4b639f2582d85314b809baae720dcae6b98d56424e37f7308",
+      "extras": {},
+      "strict_rebuild_sha256": "1d59497947e75ab4b639f2582d85314b809baae720dcae6b98d56424e37f7308"
+    },
+    {
+      "module": "KiwiLean.S0009.SimpleExists",
+      "path": "formalization/KiwiLean/S0009/SimpleExists.lean",
+      "source_sha256": "3fcab429b3ab2938820ba4911592dd345a9853ad9cf4379d9ecbd17453bfed41",
+      "source_blob_sha1": "6858949b51866f3af8ddc12cfa21f6a11fe4d3a2",
+      "dependencies": [
+        "KiwiLean.S0009.Simple"
+      ],
+      "object_sha256": "08d189d75535dc636b1cd52b12dd3bf43d466e184a458c95d72e98a1c056e827",
+      "extras": {},
+      "strict_rebuild_sha256": "08d189d75535dc636b1cd52b12dd3bf43d466e184a458c95d72e98a1c056e827"
+    },
+    {
+      "module": "KiwiLean.S0009.IntegralTest",
+      "path": "formalization/KiwiLean/S0009/IntegralTest.lean",
+      "source_sha256": "e265ced1309a481a5174c6d9710cf9899e73f6dd99da106d8d8939c407dc2110",
+      "source_blob_sha1": "46912ebfda35933c4e7fccfd1200f770d93413f8",
+      "dependencies": [
+        "KiwiLean.S0009.WalkTest",
+        "KiwiLean.S0009.SimpleExists"
+      ],
+      "object_sha256": "d4a187e8b4b0bb49e2e19d7fe5baa1951be12f4b0497611573ac67ce183df3b6",
+      "extras": {},
+      "strict_rebuild_sha256": "d4a187e8b4b0bb49e2e19d7fe5baa1951be12f4b0497611573ac67ce183df3b6"
+    },
+    {
+      "module": "KiwiLean.S0009.IIDWalk",
+      "path": "formalization/KiwiLean/S0009/IIDWalk.lean",
+      "source_sha256": "e94d0a4e6a7e397d64e67f8e6e87d0ff5fb411945df0ba7fc445e040e162edd1",
+      "source_blob_sha1": "55c0a681aeb48d4f6b67e83665ff77759bcb2025",
+      "dependencies": [
+        "KiwiLean.S0009.IntegralTest"
+      ],
+      "object_sha256": "013725858031b97f24699178e06b5ad8e59927202bfd9a4fac4ca1ff10e4bb83",
+      "extras": {},
+      "strict_rebuild_sha256": "013725858031b97f24699178e06b5ad8e59927202bfd9a4fac4ca1ff10e4bb83"
+    },
+    {
+      "module": "KiwiLean.S0009.Horizon",
+      "path": "formalization/KiwiLean/S0009/Horizon.lean",
+      "source_sha256": "ce2009f4191a540ceb4f4e1f31170a365bf3d42be8dc7a88f8b3adb2c27d62c3",
+      "source_blob_sha1": "eadfcd87fd42aba38be383b79f61b0ae57f9b854",
+      "dependencies": [
+        "KiwiLean.S0009.Moderate",
+        "KiwiLean.S0009.Cylinder"
+      ],
+      "object_sha256": "72f867ddb4fa92c96246c31c72456602e9f1019fa936a7280de4e11437456ce2",
+      "extras": {},
+      "strict_rebuild_sha256": "72f867ddb4fa92c96246c31c72456602e9f1019fa936a7280de4e11437456ce2"
+    },
+    {
+      "module": "KiwiLean.S0009.Swing",
+      "path": "formalization/KiwiLean/S0009/Swing.lean",
+      "source_sha256": "ff691e09285fb934a5aff453629aa3ea95efba6cd849f2e651bebb6d28472c50",
+      "source_blob_sha1": "b8938d7801923585ddcbe776f9e5571005eebb05",
+      "dependencies": [
+        "KiwiLean.S0009.Horizon",
+        "KiwiLean.S0009.KilledResidual"
+      ],
+      "object_sha256": "5d420fe65e567399e86a317dc95c513a91d7ccf4b637d486851b69ab9684ef5e",
+      "extras": {},
+      "strict_rebuild_sha256": "5d420fe65e567399e86a317dc95c513a91d7ccf4b637d486851b69ab9684ef5e"
+    },
+    {
+      "module": "KiwiLean.S0009.RealFilter",
+      "path": "formalization/KiwiLean/S0009/RealFilter.lean",
+      "source_sha256": "d25e66d33e09a3dbbcd7d240371bf7d166a7616c2db6512225b096f9e1b3ece2",
+      "source_blob_sha1": "4891b2539963541863ee786771a969bdc7ae0740",
+      "dependencies": [],
+      "object_sha256": "6068608a87cb97a768398356a1934450061fbc7466dac367579fdd1be018072d",
+      "extras": {},
+      "strict_rebuild_sha256": "6068608a87cb97a768398356a1934450061fbc7466dac367579fdd1be018072d"
+    },
+    {
+      "module": "KiwiLean.S0009.GridTime",
+      "path": "formalization/KiwiLean/S0009/GridTime.lean",
+      "source_sha256": "8b42fcbbfdde3d27da2139be0dc9dd8ebbacecc9eb27090153ea46d3d6dc902b",
+      "source_blob_sha1": "e57905821ca8dd790bc270eda9339531b4af1f31",
+      "dependencies": [
+        "KiwiLean.S0009.Swing",
+        "KiwiLean.S0009.RealFilter"
+      ],
+      "object_sha256": "47b7c8ce27f75a6938dc40be8f567fa3618bfc511c935ecb6efbd3d1725051bb",
+      "extras": {},
+      "strict_rebuild_sha256": "47b7c8ce27f75a6938dc40be8f567fa3618bfc511c935ecb6efbd3d1725051bb"
+    },
+    {
+      "module": "KiwiLean.S0009.Trough",
+      "path": "formalization/KiwiLean/S0009/Trough.lean",
+      "source_sha256": "db0d9cd00526098dfb09a2216c50bcda1c4adbe6350a234c04ee6e53bbe9aaf1",
+      "source_blob_sha1": "eb76f4730243205c7abe320769dd39bb635cfaae",
+      "dependencies": [
+        "KiwiLean.S0009.SpatialChain"
+      ],
+      "object_sha256": "3e509d9ffb7931eeb8022635c2b16da6e3d1a32e61c643fe74e0077ef9628914",
+      "extras": {},
+      "strict_rebuild_sha256": "3e509d9ffb7931eeb8022635c2b16da6e3d1a32e61c643fe74e0077ef9628914"
+    },
+    {
+      "module": "KiwiLean.S0009.Stable",
+      "path": "formalization/KiwiLean/S0009/Stable.lean",
+      "source_sha256": "52a047cb7e8dbcc7336e3d02572d655bbe8e2bc4acccc6929bb40902fb368d71",
+      "source_blob_sha1": "2ed3e7fbb4e3eaf6912999d17a519d2a1ae4b9db",
+      "dependencies": [
+        "KiwiLean.S0009.Horizon",
+        "KiwiLean.S0009.Trough"
+      ],
+      "object_sha256": "1e0dccb368131c88084731412950d489ed1948ed9ca58bfc4dab4620cea8b619",
+      "extras": {},
+      "strict_rebuild_sha256": "1e0dccb368131c88084731412950d489ed1948ed9ca58bfc4dab4620cea8b619"
+    },
+    {
+      "module": "KiwiLean.S0009.Cell",
+      "path": "formalization/KiwiLean/S0009/Cell.lean",
+      "source_sha256": "0d00231b6116d8557f53e99902617d20f807b70fcaba1f463d7877360164f831",
+      "source_blob_sha1": "2adab988db8f0f0dec374d24ed5305f3c9120634",
+      "dependencies": [
+        "KiwiLean.S0009.GridTime",
+        "KiwiLean.S0009.Stable"
+      ],
+      "object_sha256": "40d7d4974d9e03a0b1e02c87b09e6cfc4f60599cc68c29807b8d3fd756d6a925",
+      "extras": {},
+      "strict_rebuild_sha256": "40d7d4974d9e03a0b1e02c87b09e6cfc4f60599cc68c29807b8d3fd756d6a925"
+    },
+    {
+      "module": "KiwiLean.S0009.Density",
+      "path": "formalization/KiwiLean/S0009/Density.lean",
+      "source_sha256": "e85eee2a1d193cbe2b3bf46a3fdac8525058e3648075ac934f501d84286e6c2a",
+      "source_blob_sha1": "10c2cfb07693e22a65e61cd76904aa19e6c1e2c0",
+      "dependencies": [],
+      "object_sha256": "35a10167a38930c8bec07c3da60bf38e5a7b0d9ccdd34a75d0498735639e1cd4",
+      "extras": {},
+      "strict_rebuild_sha256": "35a10167a38930c8bec07c3da60bf38e5a7b0d9ccdd34a75d0498735639e1cd4"
+    },
+    {
+      "module": "KiwiLean.S0009.Ceiling",
+      "path": "formalization/KiwiLean/S0009/Ceiling.lean",
+      "source_sha256": "63f8b08fb56392c3c2567b802d3307054b07307d7a5f0eda5dd9b74e98571c97",
+      "source_blob_sha1": "e0275abaa3a33078f045af416a261452bc4a56c1",
+      "dependencies": [
+        "KiwiLean.S0009.Cell",
+        "KiwiLean.S0009.Density"
+      ],
+      "object_sha256": "e93fc8a5390b226ad1a9938dffca9bf8684217ffce21ecbf2f0c15ff82a5cd15",
+      "extras": {},
+      "strict_rebuild_sha256": "e93fc8a5390b226ad1a9938dffca9bf8684217ffce21ecbf2f0c15ff82a5cd15"
+    },
+    {
+      "module": "KiwiLean.S0009.NearMax",
+      "path": "formalization/KiwiLean/S0009/NearMax.lean",
+      "source_sha256": "2168c02f4cf67996721807d06377fa4bf56d2acba8ec4588f699b70e16aded9d",
+      "source_blob_sha1": "7f6de79196eedcbd44ff0d01308562af19acafe2",
+      "dependencies": [
+        "KiwiLean.S0009.Cell",
+        "KiwiLean.S0009.Density"
+      ],
+      "object_sha256": "21751d364a52115a54bcb7d93ccd6c1f62c2e820ed7477f80b04a6363e8d580d",
+      "extras": {},
+      "strict_rebuild_sha256": "21751d364a52115a54bcb7d93ccd6c1f62c2e820ed7477f80b04a6363e8d580d"
+    },
+    {
+      "module": "KiwiLean.S0009.Ready",
+      "path": "formalization/KiwiLean/S0009/Ready.lean",
+      "source_sha256": "31935f86c55f8c69b4b4db624b2e8361cbd4afcd534575b4c9b99a4ce6729b5f",
+      "source_blob_sha1": "18b8c8611cdb4bb78b1088c39313e4c5d5a082eb",
+      "dependencies": [
+        "KiwiLean.S0009.Density",
+        "KiwiLean.S0009.RealFilter"
+      ],
+      "object_sha256": "7e1050ed81290f17741a649afb9e1e6627087d6752cebd16c3017bda97f84d74",
+      "extras": {},
+      "strict_rebuild_sha256": "7e1050ed81290f17741a649afb9e1e6627087d6752cebd16c3017bda97f84d74"
+    },
+    {
+      "module": "KiwiLean.S0009.SoftHit",
+      "path": "formalization/KiwiLean/S0009/SoftHit.lean",
+      "source_sha256": "40c1e5e094b74f26595170940d99fbd9a32e3a01f440f0809c703195d28f6d2d",
+      "source_blob_sha1": "0040a6469c6b966caabe3d35650583bdf27f1937",
+      "dependencies": [
+        "KiwiLean.S0009.UpperCost"
+      ],
+      "object_sha256": "08f5b31940fbc428718355230ff96c6fa442b001501da5503217842ccf91327a",
+      "extras": {},
+      "strict_rebuild_sha256": "08f5b31940fbc428718355230ff96c6fa442b001501da5503217842ccf91327a"
+    },
+    {
+      "module": "KiwiLean.S0009.Transfer",
+      "path": "formalization/KiwiLean/S0009/Transfer.lean",
+      "source_sha256": "d40729f1689dfbbe13d7c87b42fc642fc42a20f9087a95e916d463384dc6366a",
+      "source_blob_sha1": "40b38ff74cb3740479a13f84915691e736b2a007",
+      "dependencies": [
+        "KiwiLean.S0009.Ceiling",
+        "KiwiLean.S0009.NearMax",
+        "KiwiLean.S0009.Ready",
+        "KiwiLean.S0009.SoftHit"
+      ],
+      "object_sha256": "53120ff7dd6bf5dbdec5335730e692eced3d61d6c4239bcede099ee8de22b297",
+      "extras": {},
+      "strict_rebuild_sha256": "53120ff7dd6bf5dbdec5335730e692eced3d61d6c4239bcede099ee8de22b297"
+    },
+    {
+      "module": "KiwiLean.S0009.GridBrownian",
+      "path": "formalization/KiwiLean/S0009/GridBrownian.lean",
+      "source_sha256": "7637c9491b129fb0189479cdf5edaefbeedccabbbac4e7d384ce0bf7fee21625",
+      "source_blob_sha1": "0ec764f07d239badcab82478e394b5101ca6b6db",
+      "dependencies": [],
+      "object_sha256": "686ee7e0ef80136f974fc54cee9e33c17154c4f6aa2373318730d2d6d6973240",
+      "extras": {},
+      "strict_rebuild_sha256": "686ee7e0ef80136f974fc54cee9e33c17154c4f6aa2373318730d2d6d6973240"
+    },
+    {
+      "module": "KiwiLean.S0009.GridCoins",
+      "path": "formalization/KiwiLean/S0009/GridCoins.lean",
+      "source_sha256": "a2d8405342774261318b41008943635b60d2ecbbc6948f34863f4d7c4d5670b8",
+      "source_blob_sha1": "58b15463515b31bceb937919906d6af7e545373d",
+      "dependencies": [
+        "KiwiLean.S0009.Simple"
+      ],
+      "object_sha256": "aabce5163a80eb1d3f395fe595a27be5e7600cee31ff528d68a82c2ca5b4260a",
+      "extras": {},
+      "strict_rebuild_sha256": "aabce5163a80eb1d3f395fe595a27be5e7600cee31ff528d68a82c2ca5b4260a"
+    },
+    {
+      "module": "KiwiLean.S0009.GridBlocks",
+      "path": "formalization/KiwiLean/S0009/GridBlocks.lean",
+      "source_sha256": "03f443dcd09fa51726de45baa0ae839143a8693f2630ad294923112f79083d1c",
+      "source_blob_sha1": "a2d7eca599d90f590917ee575f6b8a579ae2b072",
+      "dependencies": [
+        "KiwiLean.S0009.GridCoins"
+      ],
+      "object_sha256": "87c881360ac857a4efe1a4482733cefa1a715bed698d5ded3b987df25f8f0a15",
+      "extras": {},
+      "strict_rebuild_sha256": "87c881360ac857a4efe1a4482733cefa1a715bed698d5ded3b987df25f8f0a15"
+    },
+    {
+      "module": "KiwiLean.S0009.GridProduct",
+      "path": "formalization/KiwiLean/S0009/GridProduct.lean",
+      "source_sha256": "e3b9a6d9a22c57f63f8c6ffcc8ccc619b91e74a81cfba28dc9dcdb685b44dafa",
+      "source_blob_sha1": "b43b376028da19c84dd8e33a3046c91c6c1e34fb",
+      "dependencies": [
+        "KiwiLean.S0009.GridBrownian",
+        "KiwiLean.S0009.GridBlocks"
+      ],
+      "object_sha256": "07fe2411df7d7df58f7f8ea929db49845a0e9ca1d06adc263cfdc58be54df869",
+      "extras": {},
+      "strict_rebuild_sha256": "07fe2411df7d7df58f7f8ea929db49845a0e9ca1d06adc263cfdc58be54df869"
+    },
+    {
+      "module": "KiwiLean.S0009.GridPrefix",
+      "path": "formalization/KiwiLean/S0009/GridPrefix.lean",
+      "source_sha256": "999772c46a5ff5dbe50f213949fe28e45ce4c31b3e67be40cef83b1425060225",
+      "source_blob_sha1": "34c29872ea562c95e0782df7123f83fcc6cda54f",
+      "dependencies": [
+        "KiwiLean.S0009.GridBrownian",
+        "KiwiLean.S0009.GridBlocks"
+      ],
+      "object_sha256": "44f967ec8bf25e801f44facfd689bd33bffc8305dcf68c1117c234895d652b7b",
+      "extras": {},
+      "strict_rebuild_sha256": "44f967ec8bf25e801f44facfd689bd33bffc8305dcf68c1117c234895d652b7b"
+    },
+    {
+      "module": "KiwiLean.S0009.GridCLT",
+      "path": "formalization/KiwiLean/S0009/GridCLT.lean",
+      "source_sha256": "2314d9500c14f24d14759da195f1d5c7a8d093e9a4836d286e4894dff064edaa",
+      "source_blob_sha1": "1b58b5ca979991ec7e06e8540e86b6b466b72ef3",
+      "dependencies": [
+        "KiwiLean.S0009.GridProduct",
+        "KiwiLean.S0009.GridPrefix"
+      ],
+      "object_sha256": "8aee51698717989b823856fe8c9038e101673af3d0ca58178c0f0325e5813b39",
+      "extras": {},
+      "strict_rebuild_sha256": "8aee51698717989b823856fe8c9038e101673af3d0ca58178c0f0325e5813b39"
+    },
+    {
+      "module": "KiwiLean.S0009.GridMatch",
+      "path": "formalization/KiwiLean/S0009/GridMatch.lean",
+      "source_sha256": "f7bd8d6e619b2e9ce85054e61c3c8c7bebd2f431b11808ea27a8527be38e47ff",
+      "source_blob_sha1": "33c3b16a9ef1e00851e9316e2397937f52866645",
+      "dependencies": [
+        "KiwiLean.S0009.GridCLT",
+        "KiwiLean.S0009.GridTime"
+      ],
+      "object_sha256": "4fb3dd51c1b89332c840fc238d895f7892514faa51b1ceaad38b253da44a6107",
+      "extras": {},
+      "strict_rebuild_sha256": "4fb3dd51c1b89332c840fc238d895f7892514faa51b1ceaad38b253da44a6107"
+    },
+    {
+      "module": "KiwiLean.S0009.Width",
+      "path": "formalization/KiwiLean/S0009/Width.lean",
+      "source_sha256": "a8a1575e2b94752c37cd4a3444a8702245f9ea97ee6baa55351cc6e474111fee",
+      "source_blob_sha1": "5566612af8d8898375a66b9501c5510fbf91c1ce",
+      "dependencies": [
+        "KiwiLean.S0009.Stable"
+      ],
+      "object_sha256": "b9975ebabf2e6efac4b2ab9fbabd5e107443c5c28ecf87cf65dc6abd531c3542",
+      "extras": {},
+      "strict_rebuild_sha256": "b9975ebabf2e6efac4b2ab9fbabd5e107443c5c28ecf87cf65dc6abd531c3542"
+    },
+    {
+      "module": "KiwiLean.S0009.MatchTransfer",
+      "path": "formalization/KiwiLean/S0009/MatchTransfer.lean",
+      "source_sha256": "c5d992804d67e055e631626234b45962ff313c1a8fe88b6abd34d26de04453f6",
+      "source_blob_sha1": "9700fd6f12f6ebd477257e334f46a51202c220c1",
+      "dependencies": [
+        "KiwiLean.S0009.Transfer",
+        "KiwiLean.S0009.GridMatch",
+        "KiwiLean.S0009.Width"
+      ],
+      "object_sha256": "bcee09f2e689c1262437e8a92bf5f6de50a087326c9e81d7e7232d5694e4662d",
+      "extras": {},
+      "strict_rebuild_sha256": "bcee09f2e689c1262437e8a92bf5f6de50a087326c9e81d7e7232d5694e4662d"
+    },
+    {
+      "module": "KiwiLean.S0009.SoftCost",
+      "path": "formalization/KiwiLean/S0009/SoftCost.lean",
+      "source_sha256": "c39130ec414184d9692b44079d19164f4c99e89033104f26d2f459d2e76bcbac",
+      "source_blob_sha1": "4f32c56bae0bb535f50567de46e666cb48e9d3a3",
+      "dependencies": [
+        "KiwiLean.S0009.SoftHit"
+      ],
+      "object_sha256": "5572540433094e2e4dc988321b32a55fc550b45c6c6ed8fb24399aea82f4050d",
+      "extras": {},
+      "strict_rebuild_sha256": "5572540433094e2e4dc988321b32a55fc550b45c6c6ed8fb24399aea82f4050d"
+    },
+    {
+      "module": "KiwiLean.S0009.BrownianTail",
+      "path": "formalization/KiwiLean/S0009/BrownianTail.lean",
+      "source_sha256": "ca8986e4bed01adb4d236227dcd14609d36c29864e7aa5963c1a2582474af8b1",
+      "source_blob_sha1": "1058e5832450132541773e979892c5f4b676babe",
+      "dependencies": [
+        "KiwiLean.S0009.MatchTransfer",
+        "KiwiLean.S0009.SimpleExists",
+        "KiwiLean.S0009.LowerCost",
+        "KiwiLean.S0009.SoftCost"
+      ],
+      "object_sha256": "5cb2ec23c585f1f406d1cec83e7065362919a8b338427ba07c02a5678ede2427",
+      "extras": {},
+      "strict_rebuild_sha256": "5cb2ec23c585f1f406d1cec83e7065362919a8b338427ba07c02a5678ede2427"
+    },
+    {
+      "module": "KiwiLean.S0009.FavouriteSites",
+      "path": "formalization/KiwiLean/S0009/FavouriteSites.lean",
+      "source_sha256": "a6e4d8270908f9c43d5b1a368b2efe7955efac487eb36a35a4fcc4cf5fdea61e",
+      "source_blob_sha1": "28bd780ecb34fb0f240d0e3b8a5ae01f9743b097",
+      "dependencies": [
+        "KiwiLean.S0009.IIDWalk",
+        "KiwiLean.S0009.BrownianTail"
+      ],
+      "object_sha256": "4365f275f1dd848090f59d5479527b8d7eb28b45253dca4b78c03af9edb4e9cc",
+      "extras": {},
+      "strict_rebuild_sha256": "4365f275f1dd848090f59d5479527b8d7eb28b45253dca4b78c03af9edb4e9cc"
+    }
+  ],
+  "module_count": 124,
+  "strict_rebuild_count": 124,
+  "lean": "4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_commit": "5b48474608f90cdcacc73cd3c8ca74150e56d6aa",
+  "base_commit": "8d74e6d6aaee332f6592c645400281105c21275b",
+  "endpoint_native_exit": 0,
+  "endpoint_kernel_replay_exit": 0,
+  "kernel_replay": "leanchecker --fresh --verbose KiwiLean.S0009.FavouriteSites",
+  "object_sha256_scope": "Objects used for the fresh kernel replay.",
+  "strict_rebuild_sha256_scope": "Separate strict build of all new project modules with -j1 -DwarningAsError=true --error=hasSorry.",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

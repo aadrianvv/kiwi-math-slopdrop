@@ -68,4 +68,9 @@ bash replays/check-s0009.sh
 ```
 
 The [module list](replays/s0009-modules.txt) is in dependency order.
-The endpoint prints its axiom dependencies. All 124 S0009 source modules were independently re-elaborated from authenticated immutable sources on pinned Lean 4.35, with warnings treated as errors and `hasSorry` rejected; the three endpoint checks report only `propext`, `Classical.choice`, and `Quot.sound`. The [source/object receipt audit](audit/s0009-independent-replay-2026-12-26.json) records the exact source and object hashes. The additional standalone `leanchecker --fresh` replay is a separate check, not a premise of the native compilation.
+The [independent native replay](audit/s0009-independent-replay-2026-12-26.json)
+checked all 124 modules with Lean 4.35.0, warnings as errors and
+`--error=hasSorry`. The three endpoints use only `propext`, `Classical.choice`
+and `Quot.sound`. The [fresh kernel replay](audits/S0009-FINAL-CONE.json)
+also passed for the full import closure of `KiwiLean.S0009.FavouriteSites`.
+Both checks used identical Lean sources.
