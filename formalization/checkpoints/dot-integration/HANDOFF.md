@@ -245,6 +245,15 @@ For the exceptional-angle functional equation, [phase quantization](../../KiwiLe
 * **#7**. [The equivalence](../../KiwiLean/R404/RingRoughBarResult.lean) reduces averaged prices to connected panels with distinct walls and distinct terminal levels. All probes can be vertical with a common length and any prescribed fixed clearance ratio. It remains to prove the joint law in that setting.
 * **#36**. [Folding the two rays](../../KiwiLean/R406/FactorTwoRays.lean) preserves order and handles odd multiplicity at zero. [Sector exclusion](../../KiwiLean/R406/FactorAlternatives.lean) derives the angle and pentagonal equation from the order bound and the two indicator estimates. Those analytic hypotheses and the angle range outside the open gap remain to be addressed.
 
+## R404 driver increments on physical domains
+
+The DriveLocal through DriveWindow modules prove the compensated characteristic
+function estimate for bounded predictable frequencies, the independent Gaussian
+completion and joint convergence criterion, and a deterministic bound for clock
+spent in a time window. DriveDomain specializes the estimates to physical domains.
+The Gaussian completion fills unused clock and is not a statement of convergence
+for the physical curve. The crossing identification remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
