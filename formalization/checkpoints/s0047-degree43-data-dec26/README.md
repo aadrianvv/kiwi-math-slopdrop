@@ -1,0 +1,3 @@
+# Degree 43 numerical checkpoint (partial)
+
+385 exact-source/object/dependency receipts were retained. Numerical blocks 2, 5, 6, 10, 11, 12, 13, 15 and the specified 7/10/11/12/13 slices replayed strictly. Blocks 8 and 9 and the complete representation-theoretic degree theorem remain open; this is not a full ranked formalization. Unverified source is included solely to resume the computation. Restore this optional source overlay on the pinned Kiwi dot-lean tree; do not overwrite canonical sources or mark any placement green. Receipts hash source and native objects, and objects should be rebuilt after a reset.
