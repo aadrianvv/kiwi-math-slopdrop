@@ -1,0 +1,26 @@
+{
+  "engine": "Lean 4.35.0",
+  "checks": "-DwarningAsError=true --error=hasSorry",
+  "scope": "Shared numerical evaluator and norm/energy definitions. NativeChars.EndpointOracle.table_eq uses only propext and Quot.sound. These providers are checked, but do not by themselves establish the link to the representation-theoretic character or settle degree 26.",
+  "artifacts": [
+    {
+      "module": "KiwiLean.S0047.FiniteOracle26NativeChars",
+      "logical_source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317",
+      "strict_olean_sha256": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba",
+      "imports": {
+        "KiwiLean.S0047.FiniteMemoReplay": "overlay:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+        "Mathlib.Data.Nat.Pairing": "external",
+        "Mathlib.GroupTheory.Perm.Centralizer": "external"
+      }
+    },
+    {
+      "module": "KiwiLean.S0047.FiniteOracle26NativeWeights",
+      "logical_source_sha256": "6bc77a46afdeb07ef9a70ca68d57cf0e56a3dc19548d962f75ad491c7aa38889",
+      "strict_olean_sha256": "e4e8d7527d66bf6cdddea195dbe5ee82ed41a77418b75d0cdf9a0ad69b5adf3b",
+      "imports": {
+        "Mathlib.Data.List.Sort": "external",
+        "Mathlib.GroupTheory.Perm.Centralizer": "external"
+      }
+    }
+  ]
+}
