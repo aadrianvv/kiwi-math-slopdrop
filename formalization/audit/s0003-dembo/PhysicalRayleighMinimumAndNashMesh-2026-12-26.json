@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-26",
+  "base": "1dc6f54742968783e494c4e0d31778bdffc9ca45",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Original Riemannian smooth-avoiding L² Rayleigh minimum attained for each proper closed obstacle, with genuine nonzero C∞ witness, relative compactness and no postulated ground/eigenbasis. Original Riemannian Nash mesh has finite uniform overlap, volume cτ^d, true local gradient gap, and true finite-cell L1/L2 assembly. Eight supporting files are unchanged canonical dot-lean source blobs reproduced byte-for-byte just to give this standalone research checkpoint its exact imports; no new mathematical or module-count claim for them. This is not yet a Brownian path identity or the ranked cover-time theorem.",
+  "terminal_observations": {
+    "BoundedPhysicalEpigraph": 2.05,
+    "GenuineKilledRayleighGround": 4.35,
+    "GenuineProperKilledGround": 3.97,
+    "GenuineNashChartMesh": 4.56,
+    "FiniteNashCells": 4.67
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "ClosedEpigraphMinimizer": {
+      "imports": {
+        "Mathlib.Topology.Instances.Real.Lemmas": "external",
+        "Mathlib.Topology.Order.Compact": "external",
+        "Mathlib.Topology.Order.Monotone": "external"
+      },
+      "source": "3c5e51ad428d06da9956e9d7f241fac23be13fb7f0f972ba64768bc16bdb83d1",
+      "git_blob": "4e7dab75abffbcc852a74b9ea4bcdb930d3319d6",
+      "object_sha256": "9b5ef8c9113d899fba8e46448390c140dae8c3233d60e6c47a77d2f41602c3a6",
+      "audited": [
+        "closedEnergy_mem",
+        "closed_epigraph_minimum",
+        "closed_energy_rayleigh_minimum"
+      ]
+    },
+    "GreenSoftSupport": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "external",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv": "external",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "4276c37e52a32ae21c65f072050bb5c5866c6f3844b6d56e9e1cb5fa37c16e4b",
+      "git_blob": "71159261cfb087261df7361033546c656e6abbec",
+      "object_sha256": "237e345853f4b38288aa9b86ac4c1b91af1e4205d2a3475964d2265497d47f83",
+      "audited": [
+        "softSupport_lower",
+        "softSupport_upper",
+        "softVectorSupport_lipschitz",
+        "softVectorSupport_gradient_bound"
+      ]
+    },
+    "GroundFromQuadraticMinimum": {
+      "imports": {
+        "KiwiLean.S0003.GroundGap": "overlay:183d52d724ef62790e7923a8feb718e8b043a4cdfdbd6fba481dcf3be42b80ce",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "92154f292a388565f5afa4647f97c7cc057e4079be6d8e1e66d168b23aac0764",
+      "git_blob": "8e6ee32b7906bc2310fc8a7bc21c83f2b9fafb29",
+      "object_sha256": "c6083a10f98e6ab5564f51a1463aabc3995816a7afb99049d27c71ba4fd3238b",
+      "audited": [
+        "linear_term_zero_of_nonnegative_quadratic",
+        "ground_of_quadratic_minimum"
+      ]
+    },
+    "GroundFromParallelogram": {
+      "imports": {
+        "KiwiLean.S0003.GroundFromQuadraticMinimum": "overlay:ff2c79dca2c7a96dbfe4144f9dd88117562fd4379afc30dc3bea7e7795115b94",
+        "KiwiLean.S0003.PolarizationFromParallelogram": "overlay:ce85cd38f4c2f3b679120e9d7ee471a18fd4a18cc9065548b2428f84c17778b9"
+      },
+      "source": "9a9b9ac30f4408789572c5d9899ef1b7fb7c207e2e9efa47f2c930443995844a",
+      "git_blob": "7e7377f108f6ce75291b9651a2e762db22a52864",
+      "object_sha256": "800171a2c05269a3443f1d303a22f8a063b3cae70d43d947c96fb41dbb915d13",
+      "audited": [
+        "ground_of_parallelogram_minimum"
+      ]
+    },
+    "GroundGap": {
+      "imports": {
+        "KiwiLean.S0003.RayleighForm": "overlay:b76b8a2435fbd3d9c70028cf62bd108cb106b4703c99a2f57efa64ed7418b81a"
+      },
+      "source": "74fa452c7051c1577e0431e34a6c006ccc156c0173b61917ce7f32d7bdbac4ae",
+      "git_blob": "a726c620dffcd4790be2b0476a35cc65d92501b5",
+      "object_sha256": "554ccd84a33134be4f6ef5ea788267d145cf892a65dbf4c5dd6fff75044d46be",
+      "audited": []
+    },
+    "PolarizationFromParallelogram": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Group.Bounded": "external",
+        "Mathlib.Analysis.Normed.Module.Basic": "external",
+        "Mathlib.Tactic.Abel": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.NormNum": "external",
+        "Mathlib.Tactic.Positivity": "external",
+        "Mathlib.Tactic.Ring": "external",
+        "Mathlib.Topology.Instances.RealVectorSpace": "external"
+      },
+      "source": "08b79f8466751001d249e5e63113f92e4501f74615ba0880c8f2cd9bc503ad68",
+      "git_blob": "b65214e915fa19163b30b5b9efbf24782abc971b",
+      "object_sha256": "ea819c6eca531377f485f4bd400d63001925ce00ea911eedb47c0cb4093a8bd3",
+      "audited": [
+        "energy_quadratic_expansion"
+      ]
+    },
+    "RellichFiniteApproximation": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Group.Bounded": "external",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension": "external"
+      },
+      "source": "614d82d7b7c3ed527aae706c69e03bdd897d316e9458272abb22d194b390d91e",
+      "git_blob": "6450433f42fe62ff44eac354f7d20c072a8b09f3",
+      "object_sha256": "db2f722058f7734d6fee09e8648d3714a1c48447995aaf8dc560824316cba85a",
+      "audited": [
+        "totallyBounded_of_uniform_approximation",
+        "compact_of_finite_dimensional_approximation"
+      ]
+    },
+    "StarRayEnergy": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "e5608d957150dee4a857433bd0aa926ea25764c7b27cef89a816fe3dbc8e603c",
+      "git_blob": "f109447af19850ec967d594166ca8c5e33215326",
+      "object_sha256": "44a80ef2051c7950f737ba79dce5ed3c7a52ea0bfa0a19b9c53a8bf01d949439",
+      "audited": [
+        "starRayEnergy_exact"
+      ]
+    },
+    "BoundedPhysicalEpigraph": {
+      "imports": {
+        "KiwiLean.S0003.ClosedEpigraphMinimizer": "overlay:6929ec256cfaf8a5e17fbe0c986c55819e4efc4595cd4a2fd04364275733d203",
+        "Mathlib.Analysis.Normed.Group.Continuity": "external",
+        "Mathlib.Topology.MetricSpace.ProperSpace.Real": "external"
+      },
+      "source": "527c7703075b01a45ffff506908f9403f2edcf6d2374523c0454c6ce75f34b7f",
+      "git_blob": "4b6a1e930572773180653e86e73eca774f1be703",
+      "object_sha256": "6b843d803777296a508ffe368e303637e7aa00d69195f6febd62f77fb0fb598c",
+      "audited": [
+        "normalized_subgraph_minimizer"
+      ]
+    },
+    "FiniteNashCells": {
+      "imports": {
+        "KiwiLean.S0003.PoincareVarianceRead": "overlay:28c45e82193a8339dae4e2a773b9bf0f6f05d59cd09aeb40aee33d131c9be3a1",
+        "KiwiLean.S0003.RellichOverlapEnergy": "overlay:61661716a79cb519d325419162689354cad4d3d53e847e2b6adf7765257c7779",
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "6b68b57b19bf57f79e9fd6a75bef3b8ba15be12da5366c662a0bd0cd21c69d02",
+      "git_blob": "0af7e3a207fd50410fa45aa12e7d9e83269260df",
+      "object_sha256": "b4002ef0fcc683f3f68a9cd7c9e0563f1c86cd7d50e0ecda4979414a65e45471",
+      "audited": [
+        "unnormalized_cell_nash",
+        "finite_cells_nash"
+      ]
+    },
+    "GenuineKilledRayleighGround": {
+      "imports": {
+        "KiwiLean.S0003.BoundedPhysicalEpigraph": "overlay:800087b3d875604a3bcf71ddef66897309b3271906e06ae20e3ca142847b1cd1",
+        "KiwiLean.S0003.RellichGenuineSublevel": "overlay:80e7c987b49d4dd8e0250e004f072ba7748bf74f78980d2de9cbf5a000e7cea3",
+        "KiwiLean.S0003.SmoothAvoidingCore": "overlay:fdb48acbd793630377c323aee2e6f99f8ab4804cab4796d7735a2295900040c5"
+      },
+      "source": "bcce6d3f0a94e52ab3af049763a6f2d7044fb986a050036ec00682c846229779",
+      "git_blob": "d251b12098e5be47e773a509dc4b7e870ec21b5a",
+      "object_sha256": "4322168b9f951d1c0b8ee026a645398ea3bf9edb951d44bf6f16e2430230a573",
+      "audited": [
+        "true_killed_rayleigh_minimizer"
+      ]
+    },
+    "GenuineNashChartMesh": {
+      "imports": {
+        "KiwiLean.S0003.GenuineNashCellMass": "overlay:00829b48a739f4a52ddbd1ab7f23cb577c8c7cea8e2bdf96db63b22e4c48bd5d",
+        "KiwiLean.S0003.RellichChartNet": "overlay:e20711815c9526a56afabbf369c50572f7e8bd1b408a13dbe34fb959631b9dc9",
+        "KiwiLean.S0003.RellichGenuineCell": "overlay:23fb50467c066cd962e08223d90a0ce11a9a8cf38e6406fbb9ff5b38c35d2896"
+      },
+      "source": "e7f588194760e14b512a368eccfbefaba6e6b2898cff61e740cf89f44b12a86f",
+      "git_blob": "4cc78841f68c0aa47fd97d433b38ff9d0aa57542",
+      "object_sha256": "c1605fb4d8c8e9e0976c1ad7e5ea13ad1092e03a29437835b6847c45b6cedb0d",
+      "audited": [
+        "true_nash_chart_mesh"
+      ]
+    },
+    "GenuineProperKilledGround": {
+      "imports": {
+        "KiwiLean.S0003.GenuineAvoidingBump": "overlay:10297774eea7658af28f383de5d7c84136a6832fbfa8049a1516e9b46b55b5ad",
+        "KiwiLean.S0003.GenuineKilledQuadratic": "overlay:72b93803c6335ab85b0c8db25c2870a9386956637bd183c2dae0aa5205de19ed",
+        "KiwiLean.S0003.GenuineKilledRayleighGround": "overlay:307b67e5b304625c24133a42e8ab8d39a5132b375c0fe0bfab3fc96c7550c769",
+        "KiwiLean.S0003.GenuineVolumeSupport": "overlay:719f10dbb4400ef1353c683b14030546045795d3783fa9622dd7785468105d05"
+      },
+      "source": "9f92729cae25a950775ca4cd203217521395b5ff19916301d5b4c4a9bb29a68f",
+      "git_blob": "4eb36348de26e809b5c629a1feb2855e950d0bbf",
+      "object_sha256": "d6173422ea170caacedcdde205a2e34fcd3ee29efe1b21976a4d7f5ca2b7af86",
+      "audited": [
+        "true_proper_killed_ground"
+      ]
+    }
+  }
+}
