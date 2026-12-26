@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-26",
+  "base": "ae7a3b4c809be520b3e3ed38870627f02962aa53",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Original compact Riemannian volume and actual C¹ covector-energy majorants: finite chart mesh, finite-dimensional indicator approximation with O(mesh²) squared L² error, and genuine relative compact energy sublevels for a bounded L² norm. This is the intrinsic Rellich input; no heat-kernel/vacancy or final cover-time law is claimed.",
+  "terminal_observations": {
+    "RellichOverlapEnergy": 3.39,
+    "RellichCellAssembly": 4.78,
+    "RellichGenuineFiniteFrame": 3.84,
+    "RellichGenuineSublevel": 6.26
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "RellichOverlapEnergy": {
+      "imports": {
+        "Mathlib.Algebra.BigOperators.Ring.Finset": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "ac734716e649eb6c8540a8ba27aafa8c3f7b55b5682d156e6c5999131a3263f8",
+      "git_blob": "a5ac6de3702e4a2fbf03edff75a2cd1cd328be47",
+      "object_sha256": "a32891b56d773f8c88c30cb6f9471936b1740c15ce5a0e5ed78ac7f94081a817",
+      "audited": [
+        "finite_overlap_energy"
+      ]
+    },
+    "RellichCellAssembly": {
+      "imports": {
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic": "external",
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "c156f4aa0d66725b7ef02e5c32d15a915c8d120ca317ce4142d15b83ebdd0be9",
+      "git_blob": "06adb11e69f67e472906a1758e1c1973b344e951",
+      "object_sha256": "958a4ba452bf65f50253c1dbb62906ccd5168db2db8c2d4963287832f2a96bbc",
+      "audited": [
+        "finite_cells_frame"
+      ]
+    },
+    "RellichGenuineFiniteFrame": {
+      "imports": {
+        "KiwiLean.S0003.RellichCellAssembly": "overlay:c519be71d35ebdaa52162604fa8f23ced83d908831862551e796b3253f0e9bfa",
+        "KiwiLean.S0003.RellichGenuineChartNet": "overlay:3c0b9e92304e1835b2c50209ae083f30099e9204306e448350443f8964613fcd",
+        "KiwiLean.S0003.RellichOverlapEnergy": "overlay:61661716a79cb519d325419162689354cad4d3d53e847e2b6adf7765257c7779"
+      },
+      "source": "0dd5e4e300c4afd1b175cbdddfb5222ba6b3af85ceda71df0dc01012cc2fb152",
+      "git_blob": "5d4f38328f658f3fa2990b6f4eddd6e188fd1845",
+      "object_sha256": "e8e5e2386b51ea68ad7063f90da4ba65c8400f2ab547bd076a3245b7cd97f64e",
+      "audited": [
+        "true_smooth_finite_rank"
+      ]
+    },
+    "RellichGenuineSublevel": {
+      "imports": {
+        "KiwiLean.S0003.RellichFiniteApproximation": "overlay:bfa855f090f87b4b50e92c07cec22002c85488c1ef9e7a9ddd8e902ddeb6d7f0",
+        "KiwiLean.S0003.RellichGenuineFiniteFrame": "overlay:3ad48a64784f06eafc7210116f5e0d3df3db4aaa05c90aa3adf507895da1174a",
+        "KiwiLean.S0003.SmoothCoreMajorant": "overlay:a3c3d19b540d89bb5737ec90280c46b8ae7cd8115d2e96091f58d0bcc3bb3700"
+      },
+      "source": "f3ea76db709f257a8a763625038c60f63a7823e170e3d5bff09c046d9b339aef",
+      "git_blob": "63db9fdbea818569ddd605af1a6c970c0c81b6ea",
+      "object_sha256": "a215df5586af92bc1626dfaa5ea958895a4a29c735214ca85b483c0ea071eea1",
+      "audited": [
+        "true_compact_energy_sublevels"
+      ]
+    }
+  }
+}
