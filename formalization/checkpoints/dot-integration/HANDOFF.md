@@ -376,6 +376,15 @@ and the two-sided Brownian tail with the sharp inverse cubic power under the
 continuous occupation density assumptions. The independent strict build
 covered all 124 modules. See [the scope and replay instructions](../../S0009-SCOPE.md).
 
+## S0003 · Limiting constants and cells in a finite window
+
+[CoverLimits](../../KiwiLean/S0003/CoverLimits.lean) gives convergence in
+distribution and of all absolute moments, mean tending to Euler’s constant
+and variance tending to π²/6 under the stated mesh tests and tail estimates.
+[WindowIntensity](../../KiwiLean/S0003/WindowIntensity.lean) bounds the
+mean cell count by the determinant density term and lower powers. The
+geometric and Brownian estimates needed to finish the result remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on

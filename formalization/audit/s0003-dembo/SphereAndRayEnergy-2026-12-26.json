@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-26",
+  "base": "ef04905c9238a2d36da42b25419481fb3c6a33e6",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual Haar angular deficit of the translated single-ball Newtonian profile, uniform in every separation and direction, plus the sharp radial ray Dirichlet energy lower from FTC. No Brownian/capacity identification asserted here.",
+  "terminal_observations": {
+    "BallShellGap": 2.68,
+    "BallShellAverage": 3.39,
+    "RadialRayPrice": 4.05
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallShellGap": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Basic": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.Positivity": "external"
+      },
+      "source": "cacd514567e6c54a98df214cafb675a5df0050bce0dd7b317b7789a3f37f7dc1",
+      "git_blob": "92f7d0583455e22876dadffa6b49401fbee235ea",
+      "object_sha256": "eac6bd7fc37525eaac64a1c618f6104076a7604ea4a7e606f9cf681c6113b458",
+      "audited": [
+        "sphere_cap_loss"
+      ]
+    },
+    "BallShellAverage": {
+      "imports": {
+        "KiwiLean.S0003.BallShellGap": "overlay:76fc0e1dc600de19631135cf299e1b53ec5489efe5f1e9a138f35c5af834f0d4",
+        "Mathlib.MeasureTheory.Constructions.HaarToSphere": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.Tactic.FunProp": "external"
+      },
+      "source": "fe01ef110f035c9029732b43b687a917a13c268d216d98457d696e594384702a",
+      "git_blob": "6ca88bcca451701c7985087ad006f7aa0fd6f953",
+      "object_sha256": "c2976cc57959335efc542d545e00e790bee0738a6cc634108ccddcab27979e82",
+      "audited": [
+        "actual_shell_cross_gap"
+      ]
+    },
+    "RadialRayPrice": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "bc756506d2f78e8cf0aef35dc2826e1584602ab790f614e33c09ec59646e24c8",
+      "git_blob": "909eda609bbf7608686bd9f197ce0f42b0e8a127",
+      "object_sha256": "dbb8b04cf8f8578ad8f9143e763d3253c603a005adabab11e64d81f170d9a3e9",
+      "audited": [
+        "radial_resistance",
+        "radial_ray_energy"
+      ]
+    }
+  }
+}
