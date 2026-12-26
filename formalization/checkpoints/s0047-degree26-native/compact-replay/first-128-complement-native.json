@@ -1,0 +1,237 @@
+{
+  "canonical_pin": "901802aa44bd2666f1bb168f94a367f88b36299f",
+  "dependency_bound_objects": 18,
+  "external_imports": [
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.GroupTheory.Perm.Centralizer"
+  ],
+  "format": 1,
+  "module_receipts": {
+    "KiwiLean.S0047.Finite26SuffixBlock0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:a26a0e1a01d0834b86c535a498281c69cf2afe8e95bc3ca13e3bbcedbbf179cf",
+      "object_sha256": {
+        ".olean": "722ea125175464868bf39c6f69fa3a55e02da2164f193aa14b8e54c49c4c9538"
+      },
+      "source_sha256": "a5bddfc449e1276bc816b20395fd2648f80bf7bd8a468f54dd43e900e05e6984"
+    },
+    "KiwiLean.S0047.Finite26SuffixBlock1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:339682cdf73e7819182d8722301d1b1a0fd821000937a1fffa26ffa6cadbeef2",
+      "object_sha256": {
+        ".olean": "fd4f10e171d47aaddeffdfe83164687642a251e29746ac676fca3615165a25da"
+      },
+      "source_sha256": "75a2fdc5041862ba37b06d4b382f45c97c1968b66895e2853e97524738a64c60"
+    },
+    "KiwiLean.S0047.Finite26SuffixBlock2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:772f3723c2d05d61d2f84c375fdf78d6604f48b9e7eeb82a4d2bc95e8852a255",
+      "object_sha256": {
+        ".olean": "7cde5135a085b185da47649810d5d4cbbaa4701502736aa9245972a95244c9cc"
+      },
+      "source_sha256": "63650d5a91f3fd9720191b935abbdf1a6827f5eae3d2320d1ef9510c81811d4b"
+    },
+    "KiwiLean.S0047.Finite26SuffixBlock3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:66bd06738178a45771e94171781fa9e02e6b3a76d2890f0daa88559ea3d71353",
+      "object_sha256": {
+        ".olean": "7994a47a73ba8fb4e84d8b89a7650c373a38a28100ee5a94df62823f57c6e9b1"
+      },
+      "source_sha256": "e7c92653eef65a6033f61c2abd9f3786b682dc997823535079080955ec0eed6d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:5190a6709798250da241789e71dd92415b60cc91eef9acb081f8a93ad90ad1c1",
+      "object_sha256": {
+        ".olean": "3874b36572f90ed78b89d72cfcab962fd6702b0e10d26b0826cfcd30ea8df5f9"
+      },
+      "source_sha256": "8f2e8a66cc87c43ff0399c8123867168397af83787c50f2b9bfd756d63583351"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:24bc6fb76d29432d451be4f575f629012130dde9bf7b0498931aa41c14179e43",
+      "object_sha256": {
+        ".olean": "c8a23bf9b462a3325b6b1ce323a3f0dd899397360e0895581ce1bc301da36bce"
+      },
+      "source_sha256": "a12bc723557af35c4a74df91816539160382da6764f84a5b0c20e15ab755c209"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f6eb9972e7fcfadd1fb749b5ee0ba750157cabd4391b2acf2f915d2bb17612fa",
+      "object_sha256": {
+        ".olean": "bf87eef3aad31dcf472aae18d8cfa9d95e22a741d46abca73bc82b784908cea0"
+      },
+      "source_sha256": "d1c84061de73731f62b34ab8205a7c4432960ab9524246547c355e2789f62ae5"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:17503018cc277148cb6d47c3b4d5bd14182878b111b6d3059c41c38994a72d95",
+      "object_sha256": {
+        ".olean": "e61fe5381d24438425c01c3f439a91bb33494a402173faac929dfcb8ad3342a9"
+      },
+      "source_sha256": "635091e9e61774f1826a93b4c17357f156af095954eec4d33239e28a9d955229"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:2b05470e56e5494b5212e96f79782bebe63cc757de99c9a3f19ac441a6776d44",
+      "object_sha256": {
+        ".olean": "fc9f1321e7293da36e67e1170b6a0ca2738d9f3b7c6e779445d6d5c456f06b62"
+      },
+      "source_sha256": "2731ea865bb364120e49f13c333dcc1ec1d9444ca5333c1f074bb4958a5313a0"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:4f3f3a9896a91e091b584da9bda342337d931d47890f5f7498a97888380587b6",
+      "object_sha256": {
+        ".olean": "338c14fcef37365155601ac6a9dbd9ba4a924ede946a242047da698943040516"
+      },
+      "source_sha256": "52488dd4eb7f1a71381e22851fb6f078cc0cca99229c3b95797962c8086bd8b0"
+    },
+    "KiwiLean.S0047.Finite26SuffixInputs": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle",
+        "KiwiLean.S0047.FiniteOracle26NativeWeights"
+      ],
+      "key": "overlay:6a6c1fe86fb43c7c2981038e16569872578bb038f6fd340f397d414de8457f41",
+      "object_sha256": {
+        ".olean": "42007b4161f846dc61b10f6a62fa4d3bd19fc4c2482f2bff12d321c45e390ad1"
+      },
+      "source_sha256": "e79adc3fc99632d9d69afaab1e000307fdef7fb808d2eba12f04732c644eecf4"
+    },
+    "KiwiLean.S0047.Finite26SuffixOracle": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixRows0",
+        "KiwiLean.S0047.Finite26SuffixRows1"
+      ],
+      "key": "overlay:8812deaf2cf4cacfc0cd1b51721fe7235ae491e8e707981c845c8c34672250c7",
+      "object_sha256": {
+        ".olean": "d6cff7abdc515cafde9958ac8d341bedaee64e4a6f3ce9827eae8f3b71b471dc"
+      },
+      "source_sha256": "94a6ca0247c616d3dff0c1d7cfe39e102abcf7f3c515500558e816ceaa58ed94"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows0": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:1705cae8e855808dfeeb01f247bece622a81efa6c06948b83a8a607c5968190a",
+      "object_sha256": {
+        ".olean": "66f14d5e116fa2c8d0ace501a49b484f6c7a8d4bcbcf19c624a8c77cc7f93a60"
+      },
+      "source_sha256": "8d4b26a40377467ecc5d85c2bd3120c65c8d2b35624d5349a24fcb9653358b43"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows1": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:58de2718e00c1a11d7363f8c940e6b4edfb6bc506f515376abd3b0be44c4e247",
+      "object_sha256": {
+        ".olean": "b60df74dff59e2658106e9c3db016c5b0aa4a03bd58460162d88d5d481a24e1c"
+      },
+      "source_sha256": "41afa156e05687734e767ea182e0c2aedba16d0be966a5830edc1778ae3d4eb1"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks0P0",
+        "KiwiLean.S0047.Finite26SuffixChecks0P1",
+        "KiwiLean.S0047.Finite26SuffixChecks0P2",
+        "KiwiLean.S0047.Finite26SuffixChecks0P3",
+        "KiwiLean.S0047.Finite26SuffixChecks0P4",
+        "KiwiLean.S0047.Finite26SuffixChecks0P5"
+      ],
+      "key": "overlay:2f20039dd39bd24853c7307a7dc6db5bf8399cd2e384983b5ea7e42ff66e589d",
+      "object_sha256": {
+        ".olean": "629fdba4b7959c07d3eeaf0ceeb6c78bdf5fba79d3ced807218cee1654f6cbe7"
+      },
+      "source_sha256": "75e1beefa2981bf22874049a6874e60dd319e9fa764ddf9a016be83bfa7df459"
+    },
+    "KiwiLean.S0047.FiniteMemoReplay": {
+      ".imports": [
+        "Mathlib.Data.List.Basic"
+      ],
+      "key": "overlay:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+      "object_sha256": {
+        ".olean": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d"
+      },
+      "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeChars": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteMemoReplay",
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.GroupTheory.Perm.Centralizer"
+      ],
+      "key": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe",
+      "object_sha256": {
+        ".olean": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba"
+      },
+      "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeWeights": {
+      ".imports": [
+        "Mathlib.GroupTheory.Perm.Centralizer",
+        "Mathlib.Data.List.Sort"
+      ],
+      "key": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b",
+      "object_sha256": {
+        ".olean": "e4e8d7527d66bf6cdddea195dbe5ee82ed41a77418b75d0cdf9a0ad69b5adf3b"
+      },
+      "source_sha256": "6bc77a46afdeb07ef9a70ca68d57cf0e56a3dc19548d962f75ad491c7aa38889"
+    }
+  },
+  "roots": [
+    "KiwiLean.S0047.Finite26SuffixBlock0",
+    "KiwiLean.S0047.Finite26SuffixBlock1",
+    "KiwiLean.S0047.Finite26SuffixBlock2",
+    "KiwiLean.S0047.Finite26SuffixBlock3",
+    "KiwiLean.S0047.Finite26SuffixValidated0"
+  ],
+  "scope": {
+    "checked_recurrence_equations": 140,
+    "full_native_recurrence_buckets": [
+      0
+    ],
+    "nontrivial_target_bounds": 127,
+    "nonzero_source_reads": 52,
+    "source_and_both_target_predicates": 128,
+    "specific_checked_sparse_cache_segments": [],
+    "suffix_atlas_blocks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "target_class_reads": 300,
+    "total_sparse_recurrence_equations": 2309,
+    "whole_degree_checked": false,
+    "whole_suffix_checked": false
+  },
+  "source_layout": "thin compatible S0047 prefix as described in README-SUFFIX.md",
+  "standard_native_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ]
+}

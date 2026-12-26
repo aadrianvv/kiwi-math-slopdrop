@@ -123,7 +123,7 @@ nsb=len(blocks)
 cover='(NativeWeights.quickPartitionRows 26 26).drop 287'
 body=f'theorem cover : {cover} = '+' ++ '.join('slab'+str(k) for k in range(nsb))+' := by decide +kernel\n\n'
 for pred,pf in [('sourceFor','src'),('targetFor','tr')]:
- body+=f'theorem all_{pf} : {cover}.all ({pred} NativeChars.directEndpoint) = true := by\n  rw [←fitted_eq,cover]\n  simp only [List.all_append,'+join(f'slab_{pf}{k}' for k in range(nsb))+',Bool.and_true]\n\n'
+ body+=f'theorem all_{pf} : ({cover}).all ({pred} NativeChars.directEndpoint) = true := by\n  rw [←fitted_eq,cover]\n  simp only [List.all_append,'+join(f'slab_{pf}{k}' for k in range(nsb))+',Bool.and_true]\n\n'
 body+='#print axioms all_src\n#print axioms all_tr\n'
 emit('Complete',[N+'Correct',*blocks],body)
 # Import the seven actual original prefix proofs only at the final join.
