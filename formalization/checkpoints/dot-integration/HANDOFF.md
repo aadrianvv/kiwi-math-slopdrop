@@ -312,6 +312,10 @@ The finite proofs now cover 33 of the 55 degrees from 10 through 64. This checkp
 
 [The iid Kac theorem](../../R033-SCOPE.md) has been published on main. R404 now proves convergence for bounded uniformly continuous tests of the joint terminal discount and stopped driver. [DriveDomainMean](../../KiwiLean/R404/DriveDomainMean.lean) transfers convergence to bounded kernel-continuous tests of the percolation component along controlled chart plans. The joint critical crossing problem remains open.
 
+## Universal percolation component tests and Shi–Tóth trials
+
+R404 now proves uniform convergence for bounded kernel-continuous tests across normalized Riemann maps, physical domains and rotations in [DriveCoreUniversal](../../KiwiLean/R404/DriveCoreUniversal.lean). S0009 adds a weighted second moment argument, stability under finite changes and [the divergent test under one-window probability estimates](../../KiwiLean/S0009/WitnessTrials.lean). The probability estimates are still hypotheses at this checkpoint.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
