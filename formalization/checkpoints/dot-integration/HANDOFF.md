@@ -1,4 +1,14 @@
 # Top-50 continuation on work-lean
+## 26 December pause for Dot
+
+The last replayed checkpoint is `532b4fb5b`. [Pending modules](dec26-pending.txt) lists 371 additional files in dependency order with local build objects. Rerun strict checks and kernel replay before counting them. The replay script still covers the earlier checkpoint. The [draft patch](dec26-drafts.patch) contains 19 interrupted sources without current build objects. Apply it from the repository root in a clean checkout with `git apply formalization/checkpoints/dot-integration/dec26-drafts.patch`. Skip that step if the untracked originals are present.
+
+* **#7 R404** has 128 pending modules. See `DriveBlockAtlas`, `DriveInsetResult`, `DriveExchangeAdaptive` and `DriveOutsideArms`. The open steps include unrestricted mixed one-cell reads and four-arm bounds under adversarial recoloring. Three Drive drafts are in the patch.
+* **#15 S0003** has 37 pending modules. The Newtonian ball formula and two-ball increment passed replay. The 12 Newton drafts target `Newton.offset_capacity` for `Newton.FirstOrder`. The geometric killed-process representation and tail window integration remain open. Dot’s separate work through `0ac7f8e30` is unmerged. In a test copy only, the finite-set `covered` in Representatives and GridGumbel was renamed to `sampleCovered` to avoid a collision with Coverage.
+* **#33 S0047** has 206 pending modules. FiniteVerifiedRanges covers 43 of 55 finite degrees. The remaining degrees are 26, 27 and the even numbers from 46 through 64. The patch contains four interrupted checks for 27, 46, 50 and 52.
+* **#42 S0009** passed fresh replay of all 124 files. The audit is on main at `69279361e`.
+
+## Earlier handoff
 
 The 25 December integration includes Dot’s `3314bc867` and the natural-coordinate proof published on main at `738c7e7c3`. Both entries tied at #34 are complete. Prioritize #7, #12, #23 and #33. The record below describes their earlier state.
 

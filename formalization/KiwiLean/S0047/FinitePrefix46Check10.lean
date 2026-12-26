@@ -1,0 +1,86 @@
+import KiwiLean.S0047.FinitePrefix46Book
+
+namespace KiwiLean.S0047.FiniteCore.Prefix.FortySix
+noncomputable section
+open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape Twist Pieces
+set_option maxHeartbeats 0
+set_option maxRecDepth 35000
+
+def plan9x6 : Plan :=
+  .fork [.fork [.fork [.fork [.fork [.fork [.route 64],.fork [.route 23,
+  .fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 6 (.leaf 179) (.leaf 178)) (.link 5 (.leaf 9) (.leaf 59))) (.leaf 0)) (.leaf 0)) (.leaf 0))]],
+  .fork [.route 23,.fork [.route 64],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 10 (.link 5 (.leaf 176) (.leaf 92)) (.link 4 (.leaf 9) (.link 0 (.leaf 9) (.leaf 16)))) (.leaf 0)) (.leaf 0)) (.leaf 0))]]],
+  .fork [.fork [.route 23],
+  .fork [.unit (.link 0 (.link 0 (.link 9 (.link 0 (.link 6 (.leaf 191) (.link 3 (.leaf 9) (.leaf 47))) (.link 4 (.leaf 9) (.leaf 16))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .route 64],
+  .fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 7 (.link 8 (.link 4 (.leaf 31) (.leaf 276)) (.leaf 9)) (.link 3 (.leaf 9) (.leaf 223))) (.leaf 9)) (.leaf 0))]]]],
+  .fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 0 (.link 6 (.leaf 191) (.link 3 (.leaf 9) (.leaf 9))) (.link 4 (.leaf 9) (.leaf 92))) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 7 (.link 8 (.link 4 (.leaf 225) (.leaf 276)) (.leaf 9)) (.link 3 (.leaf 9) (.leaf 27))) (.leaf 9)) (.leaf 0))]]],
+  .fork [.fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 0 (.link 4 (.leaf 145) (.leaf 9)) (.link 4 (.leaf 9) (.link 0 (.leaf 16) (.leaf 322)))) (.leaf 0)) (.leaf 0)) (.leaf 0))]]]]],
+  .fork [.fork [.fork [.fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.leaf 310) (.link 6 (.leaf 361) (.link 4 (.leaf 9) (.leaf 147)))) (.leaf 0)) (.leaf 0)) (.leaf 0))]]]]]]],
+  .fork [.fork [.route 23,.fork [.route 64],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 8 (.link 5 (.leaf 176) (.leaf 92)) (.leaf 185)) (.leaf 6)) (.leaf 0)) (.leaf 0)) (.leaf 0))]]],
+  .fork [.route 23,.fork [.route 23],
+  .fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 6 (.leaf 180) (.leaf 178)) (.link 5 (.leaf 9) (.leaf 59))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .route 64],
+  .fork [.fork [.fork [.unit (.link 0 (.link 8 (.link 0 (.link 4 (.leaf 234) (.leaf 276)) (.link 4 (.leaf 16) (.leaf 223))) (.leaf 9)) (.leaf 6))]]]],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 8 (.link 5 (.leaf 177) (.leaf 32)) (.link 3 (.leaf 9) (.leaf 47))) (.leaf 9)) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 10 (.link 5 (.leaf 177) (.leaf 92)) (.link 4 (.leaf 9) (.link 0 (.leaf 9) (.leaf 16)))) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .route 64],.rank],
+  .fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 8 (.link 5 (.leaf 151) (.link 4 (.leaf 0) (.leaf 92))) (.link 4 (.leaf 9) (.leaf 92))) (.leaf 6)) (.leaf 0)) (.leaf 0)),
+  .rank],.rank],.rank],.rank],.fork [.fork [.fork [.route 23],.fork [.route 64,.route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 8 (.link 5 (.leaf 177) (.leaf 92)) (.leaf 185)) (.leaf 6)) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .route 64],.rank],.fork [.fork [.route 114,
+  .fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 8 (.link 5 (.leaf 177) (.leaf 92)) (.link 3 (.leaf 9) (.leaf 27))) (.leaf 6)) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 8 (.link 4 (.leaf 31) (.leaf 92)) (.leaf 92)) (.link 3 (.leaf 6) (.link 0 (.leaf 6) (.leaf 9)))) (.leaf 0)) (.leaf 0)),
+  .rank],.route 64],.rank],.rank,.rank],.fork [.fork [.fork [.fork [.route 114],
+  .fork [.unit (.link 0 (.link 0 (.link 9 (.link 0 (.link 6 (.leaf 170) (.leaf 109)) (.link 4 (.leaf 92) (.leaf 69))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .rank],.route 23],.rank,.rank],.rank,.rank],.rank,.rank],.fork [.fork [.fork [.route 23,.fork [.route 23],
+  .fork [.unit (.link 0 (.link 0 (.link 0 (.link 6 (.leaf 198) (.link 6 (.leaf 4) (.leaf 184))) (.leaf 223)) (.leaf 0)) (.leaf 0)),
+  .route 64],
+  .fork [.fork [.fork [.unit (.link 0 (.link 7 (.leaf 31) (.link 7 (.leaf 243) (.link 4 (.leaf 282) (.leaf 276)))) (.leaf 16))]]]],
+  .fork [.fork [.route 23],.fork [.route 64,.route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 0 (.leaf 119) (.link 5 (.leaf 47) (.link 0 (.leaf 109) (.leaf 178)))) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .route 64],.rank],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 6 (.leaf 119) (.leaf 198)) (.link 5 (.leaf 9) (.leaf 59))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 5 (.leaf 191) (.leaf 4)) (.link 6 (.leaf 109) (.link 3 (.leaf 9) (.leaf 27)))) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 0 (.link 4 (.link 0 (.leaf 172) (.leaf 9)) (.leaf 9)) (.link 4 (.leaf 16) (.leaf 92))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .rank],.route 64],.rank],.rank,.rank],.fork [.fork [.fork [.route 20,.route 20],.route 54,.route 54,.route 54],
+  .route 11,.route 11,.route 11],.route 38,.route 38,.route 38],.fork [.fork [.fork [.fork [.route 60,.route 23,
+  .route 23],.route 81,.route 81,.route 81],.route 43,.route 43,.route 43],.route 72,.route 14,.route 14],.rank,
+  .route 4,.route 4],.fork [.fork [.fork [.fork [.route 23,.fork [.route 23],.fork [.route 64,.route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 0 (.leaf 120) (.link 5 (.leaf 47) (.link 0 (.leaf 109) (.leaf 178)))) (.leaf 0)) (.leaf 0)) (.leaf 0))],
+  .route 64],.rank],.fork [.fork [.route 21,.route 21],.route 56,.route 56,.route 56],.route 13,.route 13,
+  .route 13],.fork [.fork [.fork [.route 62,.route 23,.route 23],.route 83,.route 83,.route 83],.route 45,
+  .route 13,.route 13],.route 74,.route 74,.route 74],
+  .fork [.fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 8 (.link 6 (.leaf 198) (.leaf 47)) (.link 3 (.leaf 1) (.leaf 47))) (.leaf 204)) (.leaf 0)) (.leaf 0)),
+  .route 87,.route 23,.route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 6 (.leaf 82) (.link 4 (.leaf 4) (.leaf 92))) (.link 5 (.leaf 47) (.leaf 109))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .rank],.route 64,.route 23],.rank,.rank],.route 76,.route 13,.route 13],.rank,.route 38,.route 38],.route 69,
+  .route 69,.route 4],.route 2,.route 2,.route 2,.route 2],.fork [.fork [.fork [.fork [.fork [.fork [.route 23],
+  .fork [.route 22,.route 22],.route 57,.route 57,.route 57],.fork [.fork [.route 63,.route 23,.route 23],
+  .route 84,.route 57,.route 57],.route 46,.route 46,.route 46],
+  .fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 8 (.link 6 (.leaf 198) (.leaf 47)) (.link 3 (.leaf 201) (.leaf 47))) (.leaf 6)) (.leaf 0)) (.leaf 0)),
+  .route 88,.route 23,.route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 0 (.link 4 (.leaf 143) (.leaf 47)) (.link 4 (.leaf 16) (.leaf 92))) (.leaf 6)) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .rank],.route 22,.route 22],.route 57,.route 57],.route 77,.route 46,.route 46],.rank,.rank,.rank],
+  .fork [.fork [.fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 7 (.leaf 141) (.link 6 (.leaf 92) (.link 3 (.leaf 47) (.leaf 47)))) (.leaf 206)) (.leaf 0)) (.leaf 0))],
+  .fork [.unit (.link 0 (.link 0 (.link 0 (.link 8 (.link 6 (.link 4 (.leaf 135) (.leaf 4)) (.leaf 92)) (.link 5 (.leaf 27) (.leaf 109))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .rank],.route 23,.route 23],
+  .fork [.fork [.unit (.link 0 (.link 0 (.link 0 (.link 5 (.link 0 (.leaf 153) (.leaf 92)) (.leaf 204)) (.link 4 (.leaf 16) (.leaf 92))) (.leaf 0)) (.leaf 0)),
+  .rank,.rank],.route 22,.route 22],.route 57,.route 57],.rank,.route 46,.route 46],.rank,.route 7,.route 7],
+  .rank,.rank,.route 4],.route 25,.route 2,.route 2,.route 2],
+  .fork [.fork [.fork [.fork [.fork [.fork [.fork [.unit (.link 0 (.link 0 (.link 9 (.link 0 (.link 5 (.leaf 134) (.leaf 153)) (.link 5 (.leaf 109) (.leaf 92))) (.leaf 0)) (.leaf 0)) (.leaf 0)),
+  .rank,.rank],.rank,.route 23,.route 23],.rank,.route 19,.route 19],.rank,.route 12,.route 12],.rank,.route 73,
+  .route 73],.rank,.route 68,.route 31],.route 1,.route 1,.route 1],.route 24,.route 0,
+  .route 0]
+
+theorem pass9x6 : start book 9 6 plan9x6 = true := by decide +kernel
+
+#print axioms pass9x6
+end
+end KiwiLean.S0047.FiniteCore.Prefix.FortySix
