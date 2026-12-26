@@ -1,0 +1,18 @@
+{
+  "compatibleOriginal": "f112633d198c54f01a9a91224968aa428c7f37b6028fbad3c503c25035438b0e",
+  "isolated": {
+    "Middle27StripAll": "39bac9e025749e0e0d384d35d2f2e36403adea269c3ed8be309f6b7050449c2a",
+    "Middle27StripData": "c34b8fa13cabfd99a28f2af518abe09b3626d7801d0d9347c85ad4cbafc687b2",
+    "Middle27StripRows00": "06a0d09df7e9c6f9fcacf9677feb27cde77bf09690465e51be77e83c5114b11f",
+    "Middle27StripRows01": "97dbfbf2adc430cd5b41efa2cad9131725fa4849b97c0be3e1c64aadf71e4579",
+    "Middle27StripRows02": "56870fcab21602d19f025a0d7eeb10038fe4063977b4f64cc934260233a0e071",
+    "Middle27StripRows03": "1d8ae4be2480b4bbe9153b1f9f3e2318b38b6a9bb2476d919a2289e5fab91366",
+    "Middle27StripRows04": "e1edd179ac4994c8fa1584d2a1fcb1f46103530e62a0d2c14f7efb4bf4d160a7",
+    "Middle27StripRows05": "9e236a694cad7bb6e6b4e7a0420cb250f51b11c0cf9e36fa5ac0b35cc13ebb02",
+    "Middle27StripRows06": "e9d615e877aa7874638aad046d08e7eecc8a99c279ad734322475ee8842af2ef",
+    "Middle27StripRows07": "ee5b548fbd9ac6020d9632ecb677ae386282496caa7ec69fde1e68c43ee028fe",
+    "Middle27StripRows08": "af8514b1d62f7d0312d6d4affcabbf569ec80f89a5c70ff61d51b2255ec6d872"
+  },
+  "original": "34977ccc7db97db4e85f05bde92fea7464e34f6e6e5fad1e04b038c6d2a65da2",
+  "sourceTable": "1d3044363fd5290155fd1bab10a76c2fd8c18a1b3d0351bfa617be08d9deb10a"
+}
