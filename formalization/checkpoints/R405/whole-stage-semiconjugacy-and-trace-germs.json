@@ -1,0 +1,47 @@
+{
+  "scope": "R405: descend the whole forward system, identify actual pointed singular germs, and prove punctured-plane normality",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "PointedTraceGerms": {
+      "source": "fb3ad2a2c22b1e13a7e43fd951fa7d79c1c697114ab03cf262150a1f4c7f994e",
+      "olean": "f2a0a35823116ad04196da7dc1de4aade5990f5238546203f4e30642df85e69a",
+      "imports": {
+        "KiwiLean.R405.AnalyticPairNormalization": "overlay:d3cf09377984b7e451041b7cc8f9de7474b43a722cc0941f977f4fa133a94dd4",
+        "KiwiLean.R405.PrimitiveTransitions": "overlay:f789da89c00c784a1119c19acbfef0e0a07fb68cf6411962d40b154a31445075"
+      }
+    },
+    "AnalyticGermFamily": {
+      "source": "d4a99ff7ed167a1d8b1cbd312859e68d16e1a95f5d89be35572be8e09fe5d3fb",
+      "olean": "31f0632a7ba5499017dea649b77d1badfcfb467d8b1423ca35fb3444cfb36b07",
+      "imports": {
+        "KiwiLean.R405.PointedTraceGerms": "overlay:c9d89e2d554bbd70e56fdf5f542d433e5636b6500d97f2db0e53b7cd65dd94b9"
+      }
+    },
+    "ForwardStageDynamics": {
+      "source": "e8d95287bee2810506861310a0c31b49d3a283e9e0bfbacc169031591caafa58",
+      "olean": "542462087f76c7ba56e47952ec3418d67ee6b94fd5d013237fa440f3188fc938",
+      "imports": {
+        "Mathlib.Dynamics.FixedPoints.Basic": "external",
+        "Mathlib.Topology.Constructions": "external",
+        "Mathlib.Topology.Separation.Hausdorff": "external"
+      }
+    },
+    "PuncturedPlaneNormality": {
+      "source": "8a7a16b1c5dc98c349a6392fcdf552a5668bc44774caecfe4f01744dce7bb70e",
+      "olean": "96b1bc624fa4c44487475bd2126a9326dbf7220ab97df04aff4eac3186a0b61e",
+      "imports": {
+        "KiwiLean.R405.AffineNormality": "overlay:d609b44d8f9e22150efa0266df7d976e9324cc65940c42b4e2ceb23c20f2941b",
+        "Mathlib.Algebra.Ring.Parity": "external"
+      }
+    }
+  }
+}
