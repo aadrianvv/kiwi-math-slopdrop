@@ -1,0 +1,134 @@
+{
+  "core_commit": "ad686634f9a35312cb2ed54f5a8657b689a19a33",
+  "error_policy": "warningAsError and error=hasSorry",
+  "lean": "4.35.0",
+  "modules": {
+    "FiniteOracle26WeightBatch0": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "5c201376e1015205501c7f875977e176ac8a4164fe40deb465da060b72f4620c",
+      "source_sha256": "12bb31130f5a16d89b16978db6f4d009b48bdd9a8902d5392f53621ba703bc4c"
+    },
+    "FiniteOracle26WeightBatch1": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "ae0f0d25dca16905b112586b3d7189fc5e6a4667b517c3b664b2423b659fa9b7",
+      "source_sha256": "94eb2bca0bf251a9e2f15c3a91d453dc341218c0de14a02a73552b47884f0e15"
+    },
+    "FiniteOracle26WeightBatch10": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "5a1c593bcbe9eb3667a7a80e63838c70c525e564fcb89877ef8ae53f2ee593df",
+      "source_sha256": "46e6c0eeef3b21d0875056b4b5afe91963babc1aa98f4ca027f9910199754a65"
+    },
+    "FiniteOracle26WeightBatch11": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "a3b6e1650251d65b41712110902897a2f561dcf14421104853c10aa8ccb27d10",
+      "source_sha256": "1d0d01bfcd43a2bfe7115295b17a95f7c78d1c3c70b4ee669221e999555de545"
+    },
+    "FiniteOracle26WeightBatch12": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "75bc6665022e7781f5e531d9fd3badb6d765528292e1ed2a58fb0ebbe2615620",
+      "source_sha256": "cb990d624e863680cd267997399ed29520badebc76cf5b1dfab6f8f91bd0dd8b"
+    },
+    "FiniteOracle26WeightBatch13": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "e3fdbf2903ec89e1268b23d1378e6fb0450aa2cddb4ff7663f1da30311a8e232",
+      "source_sha256": "f2b63852755f3e3dbf25ba253b5a1daeb5b577a7799a1e87c1428c2a1c73259c"
+    },
+    "FiniteOracle26WeightBatch14": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "6fc4bd2e02771baa3e6f94d26c296a5767054cf2af42a5027b8076edae9e761e",
+      "source_sha256": "c2b0871315a11043b4d3a16a6aa0760f064af02e5a394009c42065090e5bc848"
+    },
+    "FiniteOracle26WeightBatch15": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "3c3405a1dde91d71717fd391b228a7738322f60adcbf1fd07595858a43fcd726",
+      "source_sha256": "251154ac3e49f3e6263469d994592dbf2a69769875c429aceadfee16b5b00f79"
+    },
+    "FiniteOracle26WeightBatch16": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "830e711c3034fae7900f79f1711f31fa69e1c821fd9a386458233f41fba0fa8d",
+      "source_sha256": "f55813d0ab488d54d60f7060f4259e12361c87c0678452027291b2816a95c284"
+    },
+    "FiniteOracle26WeightBatch17": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "bc20160a563a88aff2a2dcf254b9ae68b18513d98009c8e0494ad9cba59fb8af",
+      "source_sha256": "259d197472871ba39fa86c2c8affc96625c8bf6733fb91f9da39cd6c03f60689"
+    },
+    "FiniteOracle26WeightBatch2": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "7fae0b5cfee09557d227c7b31016c09c7d6633123dc987bce0c64cc44db331cd",
+      "source_sha256": "e3bcd245c5ae1127f83b767d52cab3b0ce66880b669a97cfe682a3edc4f0d9be"
+    },
+    "FiniteOracle26WeightBatch3": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "0cef79316aa7992ac4643a1006b273b5b6cda1240b6cc2b89522590caffc98e7",
+      "source_sha256": "ff9ef2f528d6cfaaf2f8829f6cd0cbdf987b0530a10d076a63fab70ce3b19d9a"
+    },
+    "FiniteOracle26WeightBatch4": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "8090eb0ced327e94ac0919c06bd8f77c2a20c868e66e49ab7de7ac23ffabf161",
+      "source_sha256": "730e28c2d8702c5ffdafe4b27bdb3cc76d4d4d7f9d70b86baaf283e9c97a04b2"
+    },
+    "FiniteOracle26WeightBatch5": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "9cac6842e4ed9cca46a0f3d724e39a0f974d0e71875d55ad1cf5229727d496b0",
+      "source_sha256": "3e94904d8de8136d0c2c8bb0132844acb930a2f505400f3b1eb4109d4e466e22"
+    },
+    "FiniteOracle26WeightBatch6": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "9ea76b439dda50734d52d91855a88271961c4b8256a1b5ef2d22c05321dacc4f",
+      "source_sha256": "17398a0eb7e3dda5b620a2624cbdfcb299705a2c196894c13e7f51c6d6b50c93"
+    },
+    "FiniteOracle26WeightBatch7": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "5d4543928ae5992de9d2229ecb4d8fd9ec08a587e56a0ebfcce46a21a70642c4",
+      "source_sha256": "927a1ac4a5f2b93df2bf2c9bb2cf36559ed9c11f9ea10b0579b7d1d80be63699"
+    },
+    "FiniteOracle26WeightBatch8": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "21ce7f7cb8e1efa9bafad3189c438aa9bc16b3226365dff665a6e2a92ae4fa24",
+      "source_sha256": "8249e38f7bb39c498cbe03e39a64d6ef097c229bb156c93a41dfd0e80fe65f36"
+    },
+    "FiniteOracle26WeightBatch9": {
+      "direct_import_receipts": {
+        "KiwiLean.S0047.FiniteOracle26NativeWeights": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b"
+      },
+      "olean_sha256": "c6c0dfdc0bca287d68e47fc6a3fc3589b2bda233a7532784aadf87143d3ac604",
+      "source_sha256": "1f4145556971114ebb30b9c7c73efd73c1ea2952b35b48efaafec64bed48d2be"
+    }
+  },
+  "scope": "First 1440 actual degree-26 partition rows, divided into 180 consecutive groups of eight. Each group checks its exact prescribed-source weighted square and both signed energies (540 native equalities). Not the full norm/energies, not a proof of degree 26."
+}
