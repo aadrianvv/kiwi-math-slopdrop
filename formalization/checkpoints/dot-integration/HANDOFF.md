@@ -417,6 +417,16 @@ estimates in [AtlasSample](../../KiwiLean/S0003/AtlasSample.lean) and
 quadratic remainder in the polar variational model. Identifying that model
 with the local Green capacity and establishing the manifold inputs remain open.
 
+## R404 · Joint tests with a shared boundary segment
+
+[DriveArcOpen](../../KiwiLean/R404/DriveArcOpen.lean) treats joint open-path
+tests from a nondegenerate western boundary segment to interior segments
+sharing a lattice site. [DriveArcApprox](../../KiwiLean/R404/DriveArcApprox.lean)
+allows products of observables on common driving grids. The generalized
+arc lemmas and affected descendants were rebuilt independently. All 57
+modules in this replay passed the kernel check. The full near-critical
+profile remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on

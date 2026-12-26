@@ -1,7 +1,7 @@
 import KiwiLean.R404.DriveArcBinding
 
-/-! Keep both certificates along each path of a binary decision
-tree. The auxiliary body is compared only on configurations that
+/-! Keep all transport certificates along each path of a binary decision
+tree. Each auxiliary body is compared only on configurations that
 agree with all past decisions on that path. -/
 namespace KiwiLean.R404.Triangular.Drive
 open KiwiLean.R398.Arm KiwiLean.R398.Arm.Transform.Stop
@@ -12,13 +12,13 @@ noncomputable section
 open Metric
 namespace Shadow
 
-variable {U : Set Site} {ε C p : ℝ} (B : Arena U ε C p)
-    (M : ∀ i, Pointed (B.view i).sites) (N : ∀ i, Mark (M i))
+variable {ι : Type} {U : Set Site} {ε C p : ℝ} (B : Arena U ε C p)
+    (M : ∀ i, Pointed (B.view i).sites) (N : ∀ i, ι → Mark (M i))
 
 def Traced (a : B.pos) (past : Config → Prop) {V W : Set Site} {q r : Quad}
     (T : Tree B.view V W q r) : Prop :=
   ∀ ω, Route B.view M (mesh ε) a (T.result ω).1 (T.result ω).2 ∧
-    (past ω → Carries (N a) (N (T.result ω).1) ω (mesh ε) (T.result ω).2
+    (past ω → ∀ j, Carries (N a j) (N (T.result ω).1 j) ω (mesh ε) (T.result ω).2
       (dt (B.view a).state (B.view (T.result ω).1).state))
 
 theorem build (link : Mapped B M N) (fine : Peel.Fine ε C) {a : B.pos} {Q R : Quad}
@@ -27,7 +27,7 @@ theorem build (link : Mapped B M N) (fine : Peel.Fine ε C) {a : B.pos} {Q R : Q
     (track : Track (B.view a).state Q R (B.view i).state q r (mesh ε) w)
     (route : Route B.view M (mesh ε) a i w)
     (past : Config → Prop)
-    (carried : ∀ ω, past ω → Carries (N a) (N i) ω (mesh ε) w
+    (carried : ∀ ω, past ω → ∀ j, Carries (N a j) (N i j) ω (mesh ε) w
       (dt (B.view a).state (B.view i).state))
     (le : (B.view i).sites.ncard ≤ fuel) :
     ∃ T : Tree B.view (B.view i).sites (B.view i).white q r,
@@ -57,8 +57,8 @@ theorem build (link : Mapped B M N) (fine : Peel.Fine ε C) {a : B.pos} {Q R : Q
         exact .move route (not_reached hit).1 (Classical.choice (joined c).1)
       obtain ⟨T,_,complete⟩ := ih (s.valid c) (track.next hit fine.tiny s c) step
         (fun ω => past ω ∧ ω s.site = c) (by
-          intro ω h
-          have carry := (carried ω h.1).next ((joined c).2.2 ω h.2) (mesh_pos fine.pos)
+          intro ω h j
+          have carry := (carried ω h.1 j).next ((joined c).2.2 ω h.2 j) (mesh_pos fine.pos)
             fine.tiny (not_reached hit).1 (not_reached hit).2
           rw [show dt (B.view a).state (B.view i).state +
               dt (B.view i).state (B.view (s.next c)).state =
