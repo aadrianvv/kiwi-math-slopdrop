@@ -324,6 +324,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [FiniteFiftyThree](../../KiwiLean/S0047/FiniteFiftyThree.lean) closes degree 53, taking the finite range to 34 of 55. [DriveProbeRegular](../../KiwiLean/R404/DriveProbeRegular.lean) continues the passage to probe events. S0009 now has the exact two-site return probabilities and convergence and divergence reductions. The sharp single-window bounds are still required.
 
+## Network patterns and spatial blocks
+
+[DrivePanelPatterns](../../KiwiLean/R404/DrivePanelPatterns.lean) gives joint hit and avoidance limits for overlapping connected networks of interior horizontal and vertical segments through zero, paired with the four walls of a rhombus. General boundary panels remain open. [SpatialBlock](../../KiwiLean/S0009/SpatialBlock.lean) proves the spatial chaining bound for one block using the tilted return probabilities.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
