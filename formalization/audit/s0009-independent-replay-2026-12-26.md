@@ -4,4 +4,4 @@ Imported proof source from the work-lean handoff (5b48474608f90cdcacc73cd3c8ca74
 
 The Brownian statement is the sharp order with exponent 3, not an exact multiplicative asymptotic constant. The random-walk integral test holds across all maximizing selections.
 
-An additional standalone `leanchecker --fresh` replay was queued independently; its result is not claimed in this audit. The badge is based on the completed strict source-level kernel replay of every proof module and both exact endpoints.
+An additional standalone `leanchecker --fresh` replay was queued independently, then deliberately deferred after approximately eight minutes without an output to avoid blocking all ongoing formalization lanes. No result from that supplemental check is claimed in this audit; the complete strict native Lean source replay had already succeeded. The badge is based on the completed strict source-level kernel replay of every proof module and both exact endpoints.
