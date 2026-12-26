@@ -1,0 +1,6 @@
+# Genuine re-basing of a marked percolation room
+
+For independently normalized maps of the original finite tile room and the exact room translated to a new interior lattice observer, `chart_at_observer` proves that their full closed-domain projections differ by the explicit disk automorphism and one constant unit rotation. `relative_at_observer` cancels that rotation identically, even when either point is a true physical boundary tip. The order lemma preserves the entire unwrapped boundary interval, not merely its endpoints modulo a turn. Proof uses the Schwarz rigidity equality case in the disk and differentiability of the genuine original charts. No sample independence, equality of chart frames, limiting continuum chart, or new probability input. `M_inverse`, `rotation_of_leftInverse`, `width_strict`, `chart_at_observer`, `relative_at_observer` all replayed with only propext, Classical.choice, Quot.sound. This does not yet show convergence of arbitrary jointly conditioned ring tests.
+* `Dec26MobiusOrder.lean`: `74cb13e3419af5f35eec9ecc9fa1b11719d94c611797334b33e841d0a644aae2`.
+* `Dec26MobiusDisk.lean`: `ab55473f152129a9409a2f351bfcb8822d37abec7444461d230f31901f20a7e0`.
+* `Dec26MovedCharts.lean`: `47e2ffcbc0ef6aa0134441dbda64db44741b157e0961600fc469b9c47ee8fc63`.
