@@ -1,0 +1,54 @@
+{
+  "scope": "R405: formalize local Schwarz reflection, ramified analyticity and compactly pinned lifts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "SchwarzAnalyticTrace": {
+      "source": "a4901c26d6bfe13cc0c82822ee0aed9fc637a0837a506544f4ecbd3e289721ea",
+      "olean": "2117fd012e3664e9ac566e828ace6c5cc946148c2769c501bee57e33c9e4f9ce",
+      "imports": {
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Star": "external",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic": "external",
+        "Mathlib.Analysis.Complex.CauchyIntegral": "external",
+        "Mathlib.Analysis.Complex.OpenMapping": "external"
+      }
+    },
+    "RamifiedHolomorphicDescent": {
+      "source": "b9efea06e7dca2f2bc9c0d29036ed120551bb0278ae091283b19df150fec6558",
+      "olean": "f3d7bb7859d87a889557f28bee4a6b68d57171a0964dd761d237cd1626f2b226",
+      "imports": {
+        "KiwiLean.R405.AnalyticGermFamily": "overlay:667e23321eadfb0f7c03d3c897ae99f1bd5ed6a068fc9594c848b5c87d3cdd8c",
+        "Mathlib.Analysis.Calculus.Deriv.Star": "external",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic": "external",
+        "Mathlib.Analysis.Complex.RemovableSingularity": "external"
+      }
+    },
+    "AntiAffineJordan": {
+      "source": "b62946fbbdc07f93cff14b889f1be0bb0691c0b688b1bc99a97298fe847138eb",
+      "olean": "71030af75bd3667df64908eeb2e9187573222caa0aa2576c3ce54c3173249bd3",
+      "imports": {
+        "KiwiLean.R405.RotationJordan": "overlay:d1e009f9d1fedc8b1c7384e1df6b4c2570ec23c4573b7f8c8253aa0aed72afab",
+        "Mathlib.Analysis.Complex.Basic": "external"
+      }
+    },
+    "CompactCoveringLifts": {
+      "source": "eb0c2169988be0f94049040929d38e49d09a36b928e2cf51768a1ce57044ed10",
+      "olean": "6837bb898acfdbdd960bfb35372fcb8f18eada491062849895b465269eeba32f",
+      "imports": {
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Topology.Compactness.LocallyCompact": "external",
+        "Mathlib.Topology.Homotopy.Lifting": "external",
+        "Mathlib.Topology.Order.Compact": "external"
+      }
+    }
+  }
+}
