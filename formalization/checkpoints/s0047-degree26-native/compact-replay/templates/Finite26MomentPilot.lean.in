@@ -1,0 +1,15 @@
+import KiwiLean.S0047.Finite26PrefixMoments
+namespace KiwiLean.S0047.FiniteAtlas26.NativeTargets.Sliced
+noncomputable section
+set_option maxRecDepth 35000
+set_option maxHeartbeats 0
+def pilotShape : List ℕ := [2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+def pilotValues : List ℤ := [12350,7106,4655,6194,3743,3876,2907,-74]
+theorem pilot_reads : ((entries.take 8).map (fun e => e.value NativeChars.fitted pilotShape)) = pilotValues := by decide +kernel
+theorem pilot_moments : tally NativeChars.fitted pilotShape (entries.take 8) = (33841279333897203583134720000,78264426891315732412625280000,4548152240155069082625113997645743660360952000000,4548152240142392476025859339842745492575352000000,1130082680931855300) := by
+  rw [tally_values,pilot_reads]
+  decide +kernel
+
+#print axioms pilot_moments
+end
+end KiwiLean.S0047.FiniteAtlas26.NativeTargets.Sliced
