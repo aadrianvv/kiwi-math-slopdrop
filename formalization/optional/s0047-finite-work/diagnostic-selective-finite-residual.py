@@ -1,6 +1,6 @@
 """Numerical (not kernel) finite split-square residual audit.
 
-Verified runs: degrees 37, 39 and 41 (uses their checked route catalogues).
+Verified runs: degrees 37, 39, 41 and 43 (uses their checked route catalogues).
 Usage from repository root:
   python formalization/optional/s0047-finite-work/diagnostic-selective-finite-residual.py 39 formalization
 Optional fourth argument: full per-target result JSON path.
@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 import math, json, re, sys, hashlib
 
-n=int(sys.argv[1]);assert n in (37,39,41), "tested degrees: 37,39,41";root=Path(sys.argv[2]) if len(sys.argv)>2 else Path('formalization')
+n=int(sys.argv[1]);assert n in (37,39,41,43), "tested degrees: 37,39,41,43";root=Path(sys.argv[2]) if len(sys.argv)>2 else Path('formalization')
 S=root/'KiwiLean/S0047'
 N=math.factorial(n)
 
