@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-26",
+  "base": "99d9e5b31523f45c2030980f2a8f1a511a56b76d",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Sharp Euclidean C-infinity-compact variational capacity upper from original smooth competitors with actual angular gradient cost in every dimension d=beta+2>=3. Exact deterministic pathwise last-inspection renewal for the original occupation weight. Actual L2 error localization on a collar. No identification of Brownian semigroup, no claimed cover-time closure.",
+  "terminal_observations": {
+    "SharpTrialCapacity": 6.93,
+    "OccupationRenewal": 5.1,
+    "NestedObstacleL2": 6.58
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "SharpTrialCapacity": {
+      "imports": {
+        "KiwiLean.S0003.BallTwoCap": "overlay:c2ce74346f17a54d0942166076e8ab33f83726526fc33ade90ce92e8da41f135",
+        "KiwiLean.S0003.SharpSmoothPlateau": "overlay:26e0433133f75d16a20535cca2ade7f15d583c1b0f4a538ae1e64852255271c4",
+        "KiwiLean.S0003.StarTrialAngular": "overlay:9efe639238285e3a5ae3c55824058f36c722f381feaa8903290dec6a78cf5b08"
+      },
+      "source": "4e3f4fb581a469a18c5e40277f535cf8037288fa84136c888161dada3e9b9673",
+      "git_blob": "e4d94b46f3d786e80541653ed68a18d2a88a4bdc",
+      "object_sha256": "df732242f2fc707409e638dc40fb0a2cfdab25c9704134f58b05c30df52218ac",
+      "audited": [
+        "actual_star_smooth_majorant",
+        "actual_star_capacity_upper"
+      ]
+    },
+    "OccupationRenewal": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.ContDiff.RCLike": "external",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv": "external",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "3cfd21937601915e2df6a67387a4f5a59f983ac41abc736cc38155aee7fe389e",
+      "git_blob": "1dd5f1b8f6c9abdb9ccc75b4fcc0904c13b88673",
+      "object_sha256": "d22ef405602a602a8c4b5759a87ffc0e3f2287697a4e5734af6e1942cf456f06",
+      "audited": [
+        "integral_exponential_primitive",
+        "pathwise_last_inspection"
+      ]
+    },
+    "NestedObstacleL2": {
+      "imports": {
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "87289397de2e5cc96fa423c9542b963d357905ec7d667284600c84f49e4d2e70",
+      "git_blob": "3f8c203f209db82097e57f7dfdd1f0530725e9d7",
+      "object_sha256": "f075d1e66d446f6128546ca4e1adb924f315d03eea78841e7a79d428d1b4821a",
+      "audited": [
+        "nested_obstacle_l2"
+      ]
+    }
+  }
+}
