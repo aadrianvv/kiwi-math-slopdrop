@@ -1,0 +1,15 @@
+{
+  "imports": {
+    "KiwiLean.S0047.TargetSquareSelective": "overlay:59898b4672011b372e3078cbbbaf9d1d99dc17329bb575b19a3d6c73a00ea209"
+  },
+  "source": "2e454f74b7f571de0337f860b1457f27475d7ff74231087bdb00d6dccee399b8",
+  "object_sha256": "65eb59ac3f7e3892e312d97776cb20112242273e674e8f4d54ee60c35e0814c6",
+  "seconds": 2.88,
+  "terminal": "KiwiLean.S0047.TargetSquareFibers.kept_energy_both",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "strict native Lean 4.35.0; no individual finite degree claimed"
+}
