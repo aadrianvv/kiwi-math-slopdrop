@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-26",
+  "base": "2c82df57b28a24bf07c5d3ab1e8cc731b04856e6",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "True Haar Newtonian point charge on a finite Euclidean ball against C1 test functions of zero outer trace, weighted change of variables under chart overlap, determinant factors and a scalar logarithmic-to-Holder estimate. This does not identify a manifold Green kernel or a Brownian path law.",
+  "terminal_observations": {
+    "NewtonWeakPolarCharge": 6.22,
+    "GreenCriticalHolder": 4.03,
+    "VolumeChartTransitionRead": 3.26
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "NewtonWeakPolarCharge": {
+      "imports": {
+        "KiwiLean.S0003.BallAngularRead": "overlay:ec490c53e933fc321240ce83eb44310f9fe440389f0ab356663557beff21a642",
+        "Mathlib.Analysis.Calculus.Deriv.Mul": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Integral": "external",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "external"
+      },
+      "source": "aca93770240bdd3678802458208dbd62bb7f5b4c2ddd68712b16109cfbcac42c",
+      "git_blob": "d42d597a44fbebc45f69cb6b0ff82f9d5e20a0fa",
+      "object_sha256": "8e32e0067f0e3c0a6235255e5bae25c53bc04a9443ac6f13e36f5a961517081b",
+      "audited": [
+        "newton_flux_integrable",
+        "weak_unit_newton_charge"
+      ]
+    },
+    "GreenCriticalHolder": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "3a84bb789eb97e8afecc4d926f307f821f1eff87005c450a661a25ffdf44dd81",
+      "git_blob": "3d601f87ce32fd988daa90e89aabd23ca8d32f3e",
+      "object_sha256": "bd7f904703a4fb08e3963c0641001c58cd14dbfd977607a185930788b44f8b39",
+      "audited": [
+        "critical_log_holder"
+      ]
+    },
+    "VolumeChartTransitionRead": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.NormDet": "external",
+        "Mathlib.MeasureTheory.Function.Jacobian": "external"
+      },
+      "source": "35c0129ca1e6a722bb84b3ea0b4f620e9f7522f5b49d8ac0e9a5618741fd91cd",
+      "git_blob": "822e02621924f56ac0519de715769c6d2d562837",
+      "object_sha256": "d1985a0bb681396103882487535bdd3a422aa828a465c6c2f6453d19d0c4ae4a",
+      "audited": [
+        "gram_transition_factor",
+        "weighted_overlap_read"
+      ]
+    }
+  }
+}
