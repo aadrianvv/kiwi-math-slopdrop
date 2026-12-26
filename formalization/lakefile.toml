@@ -43,3 +43,10 @@ name = "Schoenflies"
 srcDir = ".lake/schoenflies"
 globs = ["Schoenflies.+"]
 moreLeanArgs = ["--error=hasSorry", "-j1"]
+
+# Optional, source-pinned sphere atlas for R405; not a default target.
+[[lean_lib]]
+name = "R405SphereAtlas"
+srcDir = "vendor/riemann-sphere-atlas"
+roots = ["RiemannDynamics.Uniformization.SphereManifold"]
+globs = ["RiemannDynamics.Sphere.+", "RiemannDynamics.NormalFamilies.+", "RiemannDynamics.Uniformization.SphereManifold"]

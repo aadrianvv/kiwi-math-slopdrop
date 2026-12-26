@@ -1,0 +1,81 @@
+{
+  "scope": "R405: identify finite and reciprocal rational germs with the intrinsic sphere atlas (Li, pinned Apache-2.0)",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "native_modules": {
+    "RiemannDynamics.NormalFamilies.Basic": {
+      "source": "fd9d7c9364a3e48f5f67b6a1b168e757af94fe9916d009e321ad3addac382e99",
+      "olean": "ac9c0682a39b5e48c9686e214ec8bdba4ff44956645ebc955565c90c0475180f",
+      "imports": {
+        "Mathlib.Analysis.Calculus.FDeriv.Basic": "external",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Topology.Defs.Sequences": "external",
+        "Mathlib.Topology.UniformSpace.UniformConvergenceTopology": "external"
+      }
+    },
+    "RiemannDynamics.NormalFamilies.Spherical": {
+      "source": "a2996b6da461b2504a8d8e843f9ea40a22812f71bb80cc812acdc97b3c1eab79",
+      "olean": "cf4844c34c7ea6638686eb5a661f0453ba31ff36b04e13f3cc6e28d299d3eb4e",
+      "imports": {
+        "RiemannDynamics.NormalFamilies.Basic": "overlay:1be1db86a2f49a1a92288241c88cd4d1aa56b9b0c048216a16ac0a4b5409a8a9",
+        "RiemannDynamics.Sphere.SphericalMetric": "overlay:34705640e072ce9c9df53b52ea4c9d95900c1ba25332bac6f56ea4d8d7e2b0ba"
+      }
+    },
+    "RiemannDynamics.Sphere.Basic": {
+      "source": "2ac40c4250277c88c104652f7917384ec31b13066193310e9b6da231bc5229ee",
+      "olean": "53ae15c0fd1df35985db49ed0e0fd922dc0bb522acd0e1d9626b84c09e855780",
+      "imports": {
+        "Mathlib.Analysis.Calculus.FDeriv.Basic": "external",
+        "Mathlib.Analysis.Calculus.FDeriv.Mul": "external",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Topology.Compactification.OnePoint.Basic": "external",
+        "Mathlib.Topology.OpenPartialHomeomorph.Defs": "external"
+      }
+    },
+    "RiemannDynamics.Sphere.MobiusAction": {
+      "source": "779e183cc0245128000d38df4b453a1e4155fa9b4f91cc02cf9332f7805df94a",
+      "olean": "b1ad08b43c1c782843672a2a23f2675428cef32059328a036df35c8ed9abe901",
+      "imports": {
+        "Mathlib.LinearAlgebra.Matrix.Notation": "external",
+        "Mathlib.Topology.Compactification.OnePoint.ProjectiveLine": "external",
+        "RiemannDynamics.Sphere.Basic": "overlay:c6bbdc959e33beac6066d38082683e4b0fe6941dcc838c0865129ee2adbd33d4"
+      }
+    },
+    "RiemannDynamics.Sphere.SphericalMetric": {
+      "source": "eb5d56e05d73196ad0a6d01600741a26080dd7677ac0656d66549feed6f0bd6f",
+      "olean": "c7dfdbbbf2c582ec56f0da9c1f2f947b17842cae9e9b2844c29160a4ca4bd0ec",
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.PiL2": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "RiemannDynamics.Sphere.Basic": "overlay:c6bbdc959e33beac6066d38082683e4b0fe6941dcc838c0865129ee2adbd33d4"
+      }
+    },
+    "RiemannDynamics.Uniformization.SphereManifold": {
+      "source": "f575f8a16515bc522dbb941b37821cb93dcd0d99859dee2aff6e13bf5a4693fb",
+      "olean": "52ab0b64ac039475f053da351504f3bfb82b34d2e4154b0ecad360112d4b6625",
+      "imports": {
+        "Mathlib.Geometry.Manifold.IsManifold.Basic": "external",
+        "RiemannDynamics.NormalFamilies.Spherical": "overlay:9a77c8e06085b17132c1471013febf0dcf469a43383c626997af9ee8add85e98",
+        "RiemannDynamics.Sphere.Basic": "overlay:c6bbdc959e33beac6066d38082683e4b0fe6941dcc838c0865129ee2adbd33d4",
+        "RiemannDynamics.Sphere.MobiusAction": "overlay:6b3f07b60a3d72d79c427caf3cc022b8e306dcec778d0be52f3171b131ed5dda"
+      }
+    },
+    "KiwiLean.R405.ActualSphereAnalyticity": {
+      "source": "01c09ba8409276153176e3bbeae390bc3d11f394bdf550d987d4c562688b9436",
+      "olean": "6793ef22ea2de4d23d963b07941d93ade7c1fed509604c5d3ab91bb01dffbcf4",
+      "imports": {
+        "KiwiLean.R405.OriginalRationalNeighborhoods": "overlay:62e9f9b3e92a3788c0431936aecac27b6c88523f5920dadcfaf1f553840b0fef",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas": "external",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace": "external",
+        "RiemannDynamics.Uniformization.SphereManifold": "overlay:61039088b11bbc136a5d74b8e9321222d74d3c9cfba694fe329ff488f2af9f47"
+      }
+    }
+  }
+}
