@@ -12,6 +12,13 @@ two independent uniform partitions. Conjugate dominance shares the
 graphicality constant. [Scope and replay](R007-SCOPE.md) give the
 normalizations and both ratio limits.
 
+## Three rays for zeros and one-points (R406)
+
+[The full theorem](KiwiLean/R406/ThreeRayTheorem.lean) classifies the
+angles and gives uniqueness up to positive dilation at 72 degrees.
+[Scope and replay](R406-SCOPE.md) describes the two existence proofs
+and the exceptional functional equation.
+
 ## Real-root avoidance for iid Kac polynomials (R033)
 
 [The full theorem](KiwiLean/R033/KacLeadingConstant.lean) gives a positive
