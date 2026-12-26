@@ -231,6 +231,11 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 
 For the exceptional-angle functional equation, [phase quantization](../../KiwiLean/R406/FactorQuantized.lean) forces the negative value at zero, simple roots and exact odd multiples of π in order. The [counting estimate](../../KiwiLean/R406/CountAverage.lean) controls the error by $5/7$. [Ordered uniqueness](../../KiwiLean/R406/OrderedUniqueness.lean) and [product dilation](../../KiwiLean/R406/ProductDilation.lean) give uniqueness up to a change of scale. These steps assume the pentagonal equation and growth control. The original classification of angles remains open. Run `bash formalization/replays/check-dec25-progress.sh R406` at the repository root.
 
+## Near-full rhombus crossings and pentagonal uniqueness
+
+* **#7**. [Square prices](../../KiwiLean/R404/QuadSquarePrices.lean) gives convergence for every signed pattern on a common rhombus with near-full opposite boundary runs. The tolerance on the two heights is uniform in the width. Arbitrary joint prices remain open.
+* **#36**. [PositivePentagon.unique](../../KiwiLean/R406/PentagonUnique.lean) proves uniqueness up to positive dilation assuming the pentagonal equation, infinitely many positive zeros, no other zeros and minimal exponential type. [Quotient growth](../../KiwiLean/R406/FactorGrowth.lean) uses repeated reflection in a disk. Every reflection of an inner-half zero doubles the central modulus and preserves the boundary modulus. The [first](../../KiwiLean/R406/FactorFirst.lean) and [second](../../KiwiLean/R406/FactorSecond.lean) continuants extend through their apparent poles. [Sector estimates](../../KiwiLean/R406/SecondSector.lean) still require angular growth inputs.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
