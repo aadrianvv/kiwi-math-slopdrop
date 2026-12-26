@@ -1,0 +1,34 @@
+{
+  "scope": "Prove a common real boundary line for commuting free disk maps, cyclicity of a covered flow's actual periods, and the full level of a genuinely nonperiodic rotation",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "DiskDeckCyclic": {
+      "source": "21e45cb8f0c4c5f8db1a0d4db5904aba3aa109936a86a444d80fb05fefbdf65d",
+      "olean": "1d8111e228ca61056b49ae6b4eded5a5dee5b2bbb572d6c6ca9a7c3ff6299509",
+      "imports": {
+        "KiwiLean.R405.DiskDeckAbelian": "overlay:f755e136ee43dcfc26e7b3b47f33747b8094c9dc75ff84552daa5f4694e0235f",
+        "Mathlib.Algebra.QuadraticDiscriminant": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete": "external"
+      }
+    },
+    "NonperiodicRotationLevel": {
+      "source": "374add5147a475337261cb7fb929149c9b775ea2af2e780f441f6ff9ec39afaa",
+      "olean": "79a9641093676f6001f44cdf04b0500313085549840983e0168cc95dfc52c0f5",
+      "imports": {
+        "KiwiLean.R405.RotationJordan": "overlay:d1e009f9d1fedc8b1c7384e1df6b4c2570ec23c4573b7f8c8253aa0aed72afab",
+        "Mathlib.Dynamics.Minimal": "external",
+        "Mathlib.NumberTheory.Real.Irrational": "external"
+      }
+    }
+  }
+}
