@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-26",
+  "base": "0b95b55c61902d3bd521be7a00ec0a2664b28fb4",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The literal compact Riemannian gradient epigraph, restricted to tests vanishing on a neighborhood of the original obstacle, has a compact positive variational resolvent with original-domain weak equation and exact kernel. Separately, moving-center frozen integration lenses have the correct transposed approximate-identity limit. No Brownian killing, parametrix closure or full cover-time assertion.",
+  "terminal_observations": {
+    "ClosedCoreShiftedResolvent": 3.51,
+    "GenuinePhysicalKilledResolvent": 4.59,
+    "GenuineKilledAffineData": 4.86,
+    "FrozenTransposeGaussian": 9.09,
+    "ShiftedPenaltyConvergence": 4.36
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "ClosedCoreShiftedResolvent": {
+      "imports": {
+        "KiwiLean.S0003.ClosedQuadraticDomain": "overlay:64223333527d1c698848dc2d08996b441320daadb9a677a797abe842f48a5cb0",
+        "KiwiLean.S0003.QuadraticProximalResolvent": "overlay:6de385ef60ec130a71b5813c3d55fb8a3a73216fdee0ef800a34c3e26846d70d",
+        "KiwiLean.S0003.ShiftedEnergyMinimum": "overlay:5e9ac91660daafda41dc1380bb3ee7414c89943d44d69089cb6d678dfa62bf50"
+      },
+      "source": "2c1683cea2d2d03f8a286952ef04b1e05c8dd443421c6ab24a910787f566525b",
+      "git_blob": "9c88c326cdb6cc5c6bc07e5bd1d3b976da3ba283",
+      "object_sha256": "813d3a9dc436107088ed701d39c4a689acb9c6ba7e5309e8dfc75afff391aa41",
+      "audited": [
+        "construct_closed_core_resolvent"
+      ]
+    },
+    "GenuinePhysicalKilledResolvent": {
+      "imports": {
+        "KiwiLean.S0003.ClosedCoreShiftedResolvent": "overlay:898a2516e7e8e0b6ad7d9beb49a096a9bf2e8cb468d7be6c2fc9fa794cacfc19",
+        "KiwiLean.S0003.GenuineKilledQuadratic": "overlay:72b93803c6335ab85b0c8db25c2870a9386956637bd183c2dae0aa5205de19ed",
+        "KiwiLean.S0003.RellichGenuineSublevel": "overlay:80e7c987b49d4dd8e0250e004f072ba7748bf74f78980d2de9cbf5a000e7cea3"
+      },
+      "source": "160e74847b71dbad1f9759f3e9eb30141fef1e3dc74b7c286c487b41bf8565c9",
+      "git_blob": "9ba68a77a78da193c36664259e5c8392d7ef3f9f",
+      "object_sha256": "cb64e914562a2a420a23604ec31a5613d9a66625820962bbbd1d22e155f2d6c9",
+      "audited": [
+        "true_physical_killed_resolvent"
+      ]
+    },
+    "GenuineKilledAffineData": {
+      "imports": {
+        "KiwiLean.S0003.GenuineCompactPoincare": "overlay:05f23171f1450ee8ab64c54a5492a7db83f1a643db93ff910391cf955e81e6c2",
+        "KiwiLean.S0003.GenuineKilledQuadratic": "overlay:72b93803c6335ab85b0c8db25c2870a9386956637bd183c2dae0aa5205de19ed",
+        "KiwiLean.S0003.GenuineKilledTrace": "overlay:c6a392d5eac1e4d2a690b7a64db4b8fc72b37a36ca4c5bb5b409576e9b778ba2",
+        "KiwiLean.S0003.KilledAffineForm": "overlay:ea6dd09ee68f72b45e84c55d51847fc4143b7ee79393fe0cad44ee60e80e1502",
+        "KiwiLean.S0003.PhysicalMassOfOne": "overlay:909c277e404cabe4597a3dc36977ea23b1af098b1a4f124fb0f89814297967d9",
+        "KiwiLean.S0003.PoincareLpClosure": "overlay:d9fcb16e832621cf077255fdd549f0e53ac6438d0c1a7e903e40ce2cac5d989b"
+      },
+      "source": "a87d7e763c4c0d877e21f0d5d81cb641c5ecad6c3823f6690b51cf7ab15eaa62",
+      "git_blob": "aaf9b2fe8a2714713daeb9cb220126d93cfd391d",
+      "object_sha256": "3d37a97eaef978a92e0ce2563e8537f162d6901f9a4e6b7ebebb98162be74150",
+      "audited": [
+        "genuine_affine_killed_data",
+        "physical_obstacle_positive"
+      ]
+    },
+    "FrozenTransposeGaussian": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform": "external",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "f5c389a0af397ea3afeee32adda11536b4ef1f3d5fcda967d4ba1f09b51d10ca",
+      "git_blob": "67ca6ffb935540e12399ad423ed5007f0cd70c06",
+      "object_sha256": "036a4c9e9803ac1f1aa7bbf89cbaf1eeb21a43f585ef5e6e3345d4669b6f3d9c",
+      "audited": [
+        "true_frozen_mass",
+        "moving_source_frozen_approximation"
+      ]
+    },
+    "ShiftedPenaltyConvergence": {
+      "imports": {
+        "KiwiLean.S0003.CompactPenaltyLimit": "overlay:1408b408fa3d20c95fe6c81e17e559b1ad3575c7d57b84f19f73f11c8411a3c4",
+        "KiwiLean.S0003.ShiftedEnergySublevel": "overlay:e7f4d0bb0f260f1a1f89cbe53e0a1a7a8cdac24a76d582463fb36811bee1eb94"
+      },
+      "source": "6ce439f8e5defa336c5acfb79a4eade27ac942ce6eeb9bc63d4abcc69a1de938",
+      "git_blob": "05e5d18cc1f0ced89efd022e848ac6b66d25a754",
+      "object_sha256": "d5b2fa353fd0cd741737247092cecb1cf597c14f10c436edfc78f60129627f01",
+      "audited": [
+        "finite_shifted_penalty_minimum",
+        "original_shifted_penalty_converges"
+      ]
+    }
+  }
+}
