@@ -1,0 +1,18 @@
+{
+  "imports": {
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset": "external",
+    "Mathlib.Tactic.Linarith": "external",
+    "Mathlib.Tactic.Positivity": "external",
+    "Mathlib.Tactic.Ring": "external"
+  },
+  "source": "b76accdaea007dc758b93dab5118bd95e5964739ca7661efa3bcff2078872377",
+  "toolchain": "Lean 4.35.0",
+  "terminal": "KiwiLean.S0047.TargetSquareFibers.both_signs",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "object_sha256": "0dc2e45ea213ba2bd50f0a1d2e2e23a280d61f3fa9c49e892c94f6b872e78316",
+  "native_seconds": 1.99
+}
