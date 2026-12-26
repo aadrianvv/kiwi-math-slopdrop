@@ -1,0 +1,32 @@
+{
+  "scope": "Mark the original maximal Fatou component biholomorphic; prove actual recurrent disk-cover deck maps commute",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "ActualComponentBiholomorphism": {
+      "source": "45b3b199ad28bf0a5b5266d8646dae2e12c4aea1417012aa70931c3f2a15aa07",
+      "olean": "35d8130f420b53e59401986314773292db76e979aae22c57174d15cea1974507",
+      "imports": {
+        "KiwiLean.R405.IntrinsicSurfaceReads": "overlay:2c9d10a1df388867ef104f089ca37d46e5c087e2d87da9792143ee375a1b933b",
+        "Mathlib.Geometry.Manifold.Diffeomorph": "external"
+      }
+    },
+    "ActualRecurrentDeckGroup": {
+      "source": "7fb87ee02c8688181be559e5e57ac7b3f329536eceff94ba28a4cd977f72c3d4",
+      "olean": "4742781c76a8f9bbf6212a3ce8df94b563915926fddc02d9ecdbdd6f3655323a",
+      "imports": {
+        "KiwiLean.R405.DiskDeckAbelian": "overlay:f755e136ee43dcfc26e7b3b47f33747b8094c9dc75ff84552daa5f4694e0235f",
+        "KiwiLean.R405.GenuineNonidentityLifts": "overlay:63f6fe29bade3b0af73977d76476fd0291043d04a425e974316e978af830ad09",
+        "KiwiLean.R405.PrescribedCoverBiholomorph": "overlay:5da6010797d01138c7e23dde3543dba9c48f27172e95227ab531d640772384d6"
+      }
+    }
+  }
+}
