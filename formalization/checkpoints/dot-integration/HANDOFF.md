@@ -171,6 +171,10 @@ R033 centered_stationary_upper and centered_stationary_lower now give matching c
 
 The [centered iid exponent](../../R033-CENTERED-EXPONENT.md) is now checked for all centered variance-one laws satisfying the ranked moment hypothesis, including distributions with an atom at zero. The result remains partial. The [R404 rational snapshot](../../KiwiLean/R404/RingRoughRationalSnapshot.lean) reduces the angular input to scalar probabilities for a countable class of fixed rectangular tests. The chart and joint convergence requirements remain. All new targets passed strict checks and kernel replay.
 
+## Split squares through degree 21
+
+The degree 20 and 21 certificates and the three-row and four-row reductions passed strict compilation and kernel replay. The general construction covers degrees at least 65. The finite interval still needs further certificates, particularly for taller shapes. The replay script checks the additional finite reductions against the reconstructed external dependencies.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
