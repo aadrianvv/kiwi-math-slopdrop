@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-26",
+  "base": "531d26b79996b1c98434c064cb19176defa6194e",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual double integral of squared differences of a smooth real test on a Euclidean Haar ball is controlled by its gradient majorant on that same ball; the Riemannian chart density is explicitly the physical tangent differential's absolute determinant and has a true two-sided bound, not a surrogate Hausdorff measure. Neither manifold Laplace gap nor a full Brownian cover-time claim.",
+  "terminal_observations": {
+    "PoincareBallPair": 4.98,
+    "RiemannianVolumePatch": 3.74
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "PoincareBallPair": {
+      "imports": {
+        "KiwiLean.S0003.PoincareHalfAverage": "overlay:16826f358b9f458bd25c48febc195b00d8b0f9c4061cbdb616a3a2905672850e"
+      },
+      "source": "cfb7f8d3b0d1989336e5d73f50f93faf975cb35b0e693b4179b03ef028ad958b",
+      "git_blob": "45cd3208f222e41b1e0d43ddbf5f71d5869a5641",
+      "object_sha256": "ff29abb754aa137f65700554d058ef18987afcd66bdbf670e18ba2d2201bf3f0",
+      "audited": [
+        "ball_pair_poincare"
+      ]
+    },
+    "RiemannianVolumePatch": {
+      "imports": {
+        "KiwiLean.S0003.GenuineChartJacobian": "overlay:d16125c2c89b062ed342babfe7e5a063900bfebeab7910c51ad1d757355957d7"
+      },
+      "source": "73f7b1f1e5612271cda0679d1bd854c7eb88e1b02c2e3a89991ac834a7efd815",
+      "git_blob": "c836453f0d831862bd35c459b3e916ff1bad4544",
+      "object_sha256": "90bf1bc9219df7dddf4ccf109ab4a75cc0436e369369c241d27257159fe47bf9",
+      "audited": [
+        "true_chart_density_window"
+      ]
+    }
+  }
+}
