@@ -483,6 +483,21 @@ a regularized shell potential, its monotonicity and a uniform angular
 gain. All 16 additions passed strict Lean and kernel replay. The full
 manifold theorem remains conditional.
 
+## S0047 — degree 37
+
+The finite cover and the matched splitting plans now prove
+`KiwiLean.S0047.FiniteCore.ThirtySeven.degree_37_optimal` for every
+tableau on the specified shape. Strict checks and kernel replay passed
+for the 28 additional modules. The same matching machinery serves
+several of the larger degrees.
+
+## S0047 — shared reductions for degrees 39, 41 and 43
+
+The next 35 modules give finite splitting plans, their soundness,
+and reusable reductions for middle and tall shapes. Each has passed
+strict checking and kernel replay. The degree-specific certificates
+and their final assembly are tracked separately.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
