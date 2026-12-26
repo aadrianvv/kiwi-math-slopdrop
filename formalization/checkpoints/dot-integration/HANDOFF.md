@@ -225,6 +225,12 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 * **#23**. [The full theorem](../../KiwiLean/R033/KacLeadingConstant.lean) gives one positive constant per iid law. The powers are $3/4$ at zero mean and $3/8$ otherwise. [The finite-grid proof](R033-RATE.md) evaluates the stationary rate at $3/16$. The final theorem and [stationary equivalent](../../KiwiLean/R033/SechExactRate.lean) report only the three standard axioms. The targeted kernel replay passed. Release requires the separate rebuild and fresh replay of the full import closure.
 * **#7**. The [prefix construction](../../KiwiLean/R404/QuadPrefix.lean) extends the geometric estimates for slit quadrilaterals. General crossing prices remain open.
 
+## Three rays · ordered product and phase rigidity
+
+**#36**. [Genus-zero factorization](../../KiwiLean/R406/FactorProduct.lean) enumerates positive roots with multiplicity under minimal exponential type. [Order below one](../../KiwiLean/R406/FactorOrder.lean) suffices. For each partial product the quotient stays bounded on a circle of twice the radius of the next zero. A logarithm of the quotient on the smaller disk controls the remainder and proves reciprocal summability.
+
+For the exceptional-angle functional equation, [phase quantization](../../KiwiLean/R406/FactorQuantized.lean) forces the negative value at zero, simple roots and exact odd multiples of π in order. The [counting estimate](../../KiwiLean/R406/CountAverage.lean) controls the error by $5/7$. [Ordered uniqueness](../../KiwiLean/R406/OrderedUniqueness.lean) and [product dilation](../../KiwiLean/R406/ProductDilation.lean) give uniqueness up to a change of scale. These steps assume the pentagonal equation and growth control. The original classification of angles remains open. Run `bash formalization/replays/check-dec25-progress.sh R406` at the repository root.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
