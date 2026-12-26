@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-26",
+  "base": "cb649e76799c1815fcdd10a57cddb0a75b1448d8",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Genuine Riemannian inverse-chart norm determinant in both directions, physical Lipschitz comparison of a moving short path without requiring geodesic convexity, genuine compact neighborhood with two differential bounds, exact measure gluing of compatible charts, and global compact Poincare assembly from local prices without assuming uniform chart constants. This does not yet identify a killed heat semigroup.",
+  "terminal_observations": {
+    "GenuineChartJacobian": 4.39,
+    "RiemannianCoreLipschitz": 3.56,
+    "RiemannianCoreSelection": 3.46,
+    "VolumeAtlasGlue": 2.78,
+    "PoincareCompactCover": 4.93
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineChartJacobian": {
+      "imports": {
+        "KiwiLean.S0003.MetricChartJacobian": "overlay:8cf36e8be9ca0fd8ced5fe672b38e800277986ea9bcd18baee8f5a5e6681de6e",
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external"
+      },
+      "source": "ddaf7778bfbcf1c9ddedf2ca897834ce2d911f9bfc86e6f13018e733a729fb21",
+      "git_blob": "a09ed4cf0120d8cac14a6a08f4d7f3a855856831",
+      "object_sha256": "10cdf254f0bb5c22afd3a14cb41e98e0ba2cebf30e3042b60ee4cb70a4795a27",
+      "audited": [
+        "true_chart_jacobian_bounds"
+      ]
+    },
+    "RiemannianCoreLipschitz": {
+      "imports": {
+        "KiwiLean.S0003.RiemannianCurveRead": "overlay:3fe35ce3aacc0e81558169b8bb4f6e521392557b4ee9e16b9a10154ccba02863"
+      },
+      "source": "19497349efe7f22d4b58a617e348776cb23f2caebac675a4adac3788a8bb1004",
+      "git_blob": "29e52339c1c81d4e399e0a6e577bc135b662b8de",
+      "object_sha256": "7e04fd23ab612e476e453ff6ec7228471962dc1ea93b152a350c5bda67541422",
+      "audited": [
+        "true_chart_reverse_lipschitz"
+      ]
+    },
+    "RiemannianCoreSelection": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external"
+      },
+      "source": "35c8492c519f6ac47ea6d1126c17de8ffe7a74f9e09382d4960a941fad8e9e4c",
+      "git_blob": "58a44ee1bdf3907e06541ea0f9d05da9c989da70",
+      "object_sha256": "09434ab8d16c31b55cee5c6513104f19601799d8153b3d8b17c532c4c2bcc66a",
+      "audited": [
+        "bounded_physical_chart_core"
+      ]
+    },
+    "VolumeAtlasGlue": {
+      "imports": {
+        "Mathlib.MeasureTheory.MeasurableSpace.Constructions": "external",
+        "Mathlib.MeasureTheory.Measure.Restrict": "external"
+      },
+      "source": "28947ace9f1f41a6cde4421419472e344cbb3661f20510c19def53310e9d2557",
+      "git_blob": "560eec09fa9fce0c1c8f3231893022df35c3afd8",
+      "object_sha256": "7ea159fd89a7f11f9debc1344120e14c4294a809be10f2a15c330885c79e5c97",
+      "audited": [
+        "glued_atlas_patch"
+      ]
+    },
+    "PoincareCompactCover": {
+      "imports": {
+        "KiwiLean.S0003.PoincareAtlasGap": "overlay:23c9905d06ace46cbebad19eaf9e0757db6cdf6a24dd9979eb27efe9609caa5c",
+        "KiwiLean.S0003.PoincareChartNerve": "overlay:7744c9b7f4f7865216f34d53657ae20311b4717d2645a1365de1d8adead87bbc"
+      },
+      "source": "561052cd7f00d97906e6a7dcb829d2b5e39d11ce4551aa28c6f478b7a2e6ba92",
+      "git_blob": "da0bf651dae845b2a5f730419de5ab6fc9063208",
+      "object_sha256": "61a90c102794e6a340bd448d605f1625dcf79edd02612f91d0a3443a6b5f365e",
+      "audited": [
+        "compact_cover_true_gap"
+      ]
+    }
+  }
+}
