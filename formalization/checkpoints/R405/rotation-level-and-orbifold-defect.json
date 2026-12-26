@@ -1,0 +1,44 @@
+{
+  "scope": "Prove the actual irrational rotation level, branched Euler defect and great-circle cancellation",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "RotationJordan": {
+      "source": "5b1bf1b21d9c5264ec657d72eddca159c407d19f041533c0fc2d82569dcbaba2",
+      "olean": "882da8a8d2890d07e6d2a6589b99921bc47c91a4ec8f761d99d1b8f464dbfa15",
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Algebra.Group.SubmonoidClosure": "external",
+        "Mathlib.Topology.Homeomorph.Lemmas": "external",
+        "Mathlib.Topology.Instances.AddCircle.DenseSubgroup": "external",
+        "Mathlib.Topology.Order.IntermediateValue": "external"
+      }
+    },
+    "OrbifoldDefect": {
+      "source": "7e398f8b621859e4b7f51841c69335cf876e61460683a3905c4786d56187ecdb",
+      "olean": "490bc547f48ce512171153179805b58c6a0ff68eb4b013f7592eae60393befff",
+      "imports": {
+        "KiwiLean.R405.GoodWeights": "overlay:0d48f9a83484a72dc1eec432c7baef2909d019bea3ab4c44f71a52faf216a840"
+      }
+    },
+    "GreatCircleCancellation": {
+      "source": "1d12641093f135b45680cbcedd3ca47d182fb9ca48cfc0e7c47b5372913f1740",
+      "olean": "0178a219837ecf4b82b526d9ec00f93dc096c6cfcef93fca6bf11e4addc8e23f",
+      "imports": {
+        "Mathlib.Analysis.Analytic.Uniqueness": "external",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension": "external",
+        "Mathlib.LinearAlgebra.Dimension.Constructions": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
