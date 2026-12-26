@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-26",
+  "base": "63563ec595e0b29e965e76f4fb994c2ec3f42ee5",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "True Banach-valued weak convergence of the normalized, positive regularized Newtonian peak on an arbitrary fixed physical Euclidean chart ball, and a two-sided genuine Riemannian metric distortion from bounds on inverse derivatives on a larger ball. No identification of the killed Brownian process, resolvent Green kernel or full placement.",
+  "terminal_observations": {
+    "SmoothNearInverse": 5.47,
+    "NewtonMollifierWeakLaw": 5.02
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "SmoothNearInverse": {
+      "imports": {
+        "KiwiLean.S0003.GenuineRebasedCurve": "overlay:af71a2f150edbf03aae6d6c85fb5518389cf6cc743cccc6ad90ee7378c0c803b",
+        "KiwiLean.S0003.RiemannianCoreLipschitz": "overlay:ee87c2d6a00d975ce3c459d5d1eb84ebe6dceddd942a0b232e24498fef0c0ef8"
+      },
+      "source": "7060bf696b92f9bd45c654e843fbbb52fc435224936d26c1c734211103f40976",
+      "git_blob": "a13e4c06cea4e4e2acef246d1691cfeebf80e5e5",
+      "object_sha256": "569dcf42b9aca0b047c36645601c1f78bdaf8fd13b345021cff2eebb4473fafe",
+      "audited": [
+        "true_two_smooth_map_path_ratio"
+      ]
+    },
+    "NewtonMollifierWeakLaw": {
+      "imports": {
+        "KiwiLean.S0003.NewtonMollifier": "overlay:1d0e9a9c2d60f63e74292b6f18e7c48919f9e83b5e90c914bf5d3cc593c6fdb7",
+        "Mathlib.MeasureTheory.Integral.PeakFunction": "external"
+      },
+      "source": "9f27468de54da27ef8a3fd348a61f025b535209453b465b4250c1f04829c950a",
+      "git_blob": "03c9c8d6e2442756f82444a52b50c43d73a3fc5e",
+      "object_sha256": "73dc5b4c46322525218dec4b65b4fd7f1a621c3a0deb58ab4d638e81268ba2f2",
+      "audited": [
+        "actual_positive_newton_unit"
+      ]
+    }
+  }
+}
