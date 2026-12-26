@@ -1,0 +1,28 @@
+import KiwiLean.S0047.FiniteSixShort
+
+/-! Small signed packets for decompositions at height six. -/
+namespace KiwiLean.S0047.FiniteCore
+noncomputable section
+open OAI.Saxl OAI.Saxl.Columns YoungDiagram Shape Finset
+set_option maxHeartbeats 0
+set_option maxRecDepth 35000
+
+theorem sixAtom5_3_3x3_3_2_1_1_1 : Both (rowsShape [5,3,3]) (six 3 3 2 1 1 1) :=
+  six_short_double (n:=11) [5,3,3] (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem sixAtom5_4_2x3_2_2_2_1_1 : Both (rowsShape [5,4,2]) (six 3 2 2 2 1 1) :=
+  six_short_double (n:=11) [5,4,2] (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem sixAtom5_5_1x5_2_1_1_1_1 : SomeSign (rowsShape [5,5,1]) (six 5 2 1 1 1 1) :=
+  six_short_single (n:=11) [5,5,1] true (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem sixAtom7_2_2_1x2_2_2_2_2_2 : SomeSign (rowsShape [7,2,2,1]) (six 2 2 2 2 2 2) :=
+  six_short_single (n:=12) [7,2,2,1] true (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide +kernel)
+
+#print axioms sixAtom7_2_2_1x2_2_2_2_2_2
+end
+end KiwiLean.S0047.FiniteCore

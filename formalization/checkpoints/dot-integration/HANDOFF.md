@@ -300,6 +300,10 @@ DrivePercolation transfers kernel convergence to the actual percolation
 components with vanishing exceptional probabilities. Identifying terminal
 times in law and the joint crossing events remains open.
 
+## Finite degrees, stopped drivers and spectral construction
+
+S0047 now covers degrees 10 through 25 and 28, 30, 32, 34, 36, 38, 42, 45, 47, 51, 55, 57, 59, 61 and 63, as well as the existing large-degree range. The finite gap is still open. R404 adds angular balance and stopped occupancy estimates. R406 solves the infinite quantization equations by finite subsolutions and a limit, and derives the acute-angle examples from spectral data. These are intermediate results on work-lean.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
