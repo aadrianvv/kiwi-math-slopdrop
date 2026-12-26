@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-26",
+  "base": "76f5c4edbae6523bdadb631efdd9a1ba4960dbfc",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Kho: actual derivative bound from Riemannian inverse coordinate map; Borel totalization identical on compact chart cores, true C¹ extension matching f and derivative. Disjoint separated metric collars and two actual target balls. Least-squares original mean and connected overlap nerve; no global volume/Poincaré or Brownian law claimed.",
+  "terminal_observations": {
+    "BallMetricTargets": 4.41,
+    "GeodesicCollarGeometry": 3.48,
+    "GenuineChartDifferential": 4.09,
+    "LocalChartTotalization": 2.72,
+    "GenuinePhysicalChartRead": 3.43,
+    "PoincareVarianceRead": 5.11,
+    "PoincareChartNerve": 3.18
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallMetricTargets": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Module.Basic": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "5c87e8bc643149b9f42475360b9be5ab67a316bbffcba9c1136cf656f3148afa",
+      "git_blob": "b5540d854c69f40f931adb74da2e866059d181e5",
+      "object_sha256": "52b390c6af3a953f3ec024d10a50f9f7c83ec0ab88ff99ba05abd06b8542999c",
+      "audited": [
+        "physical_targets_and_separation"
+      ]
+    },
+    "GeodesicCollarGeometry": {
+      "imports": {
+        "KiwiLean.S0003.BallMetricTargets": "overlay:76b58411c4e66f9270727e87c98e70bee8881ad8f14f4c543e6e7f4d6637b3aa"
+      },
+      "source": "281892034114938a584b6e6f84c937b7e8b043a3d9873324df57cb4d583e4e62",
+      "git_blob": "ba4b6ca60d718d2bab54a8835b13a6bfad672323",
+      "object_sha256": "f77833be7d27430a5789de22f2e920066ac2e60ae892bce8ca814450e520eaca",
+      "audited": [
+        "true_geodesic_collar_disjoint",
+        "twinCollar_mapsTo"
+      ]
+    },
+    "GenuineChartDifferential": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external"
+      },
+      "source": "63e98801c18f82e335452239eff1d8f8dab1ede76a867df9a943eb1d14b8d612",
+      "git_blob": "a7b55eb54e803987860f47b524625e2ed1189067",
+      "object_sha256": "6cf0f5b2a26017356295599722191cb2b9e1d5d5be7a39a0546a7a30ba05e13f",
+      "audited": [
+        "true_chart_dirichlet_density"
+      ]
+    },
+    "LocalChartTotalization": {
+      "imports": {
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic": "external",
+        "Mathlib.MeasureTheory.Measure.WithDensity": "external"
+      },
+      "source": "9f3191e2dfd80cad5ded996779f93755fad13f72c3643999bd70445d548d5e6e",
+      "git_blob": "90b3f3b1d0b8473386e340b44ff44cff7df12c0a",
+      "object_sha256": "cb2d6923671c10f0a79335487a969ebfe02bb0ba3942704d35974a0b506818a4",
+      "audited": [
+        "local_chart_totalization"
+      ]
+    },
+    "GenuinePhysicalChartRead": {
+      "imports": {
+        "KiwiLean.S0003.GenuineChartDifferential": "overlay:f081bc14aab4d60b2d03f63dae91c18ac6c98795f7255e4e1b5bc47ce514110e",
+        "KiwiLean.S0003.GenuineRiemannianChart": "overlay:4a100c6cf3df9a7f68f6e48c2d55c19d5fc6eec0712e9f82194a1e9fbfa21d63",
+        "KiwiLean.S0003.LocalChartCutoff": "overlay:73ee9fd0e0ff67843416362c03a606c412a8321dc156b2c3a18a0cf9244af4d3",
+        "KiwiLean.S0003.LocalChartTotalization": "overlay:f0134b1548d96bae805bd2ba10313a71cfb521112dbeb354b1fdde97e84da9e0"
+      },
+      "source": "e2c6e5ba4ff0dbfe1a7ae5a6bea61f623d84e9d97da2445fa7ac231f76262d6c",
+      "git_blob": "aba05fb3a138718cc9f463f3281e08343381a5c0",
+      "object_sha256": "e205db0efbdd0dc96148809f3498da1c582b18d15f19c4860bc3031c3a3039d6",
+      "audited": [
+        "true_local_riemannian_chart"
+      ]
+    },
+    "PoincareVarianceRead": {
+      "imports": {
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "3716bc1abf76fbfdf2c297cbf4c13f9ea1f7233310533369bff892171dbe382e",
+      "git_blob": "925c0e2bdd1ba3e16d550974d536115808e81001",
+      "object_sha256": "50d0f09df2e921f4ee8fe5875b33e5899453c09a311bffd178a35eae86fba50c",
+      "audited": [
+        "actual_mean_minimizes"
+      ]
+    },
+    "PoincareChartNerve": {
+      "imports": {
+        "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": "external",
+        "Mathlib.MeasureTheory.Measure.OpenPos": "external",
+        "Mathlib.MeasureTheory.Measure.Real": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Connected.Clopen": "external"
+      },
+      "source": "f39d3257dd6baa83069d2b3a1dfe4399fdd233cb35787cf5ce3c6bed59d4f4c5",
+      "git_blob": "df29c49362a37f4db877b80f2b612ddcff0e7151",
+      "object_sha256": "ccb9ca753e0ac720615d770fae5f94fe6609c1a892ae4d5be3ace2422cfad431",
+      "audited": [
+        "chart_nerve_connected",
+        "finite_overlap_volume"
+      ]
+    }
+  }
+}

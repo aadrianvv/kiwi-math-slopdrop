@@ -1,0 +1,46 @@
+{
+  "scope": "Prove compact Schwarz trace algebraicity and exclude a planar fixed Jordan oval",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "CompactSchwarzAlgebraic": {
+      "source": "829314d8f4d33387714f5c9772b79a35d2d7f553e8e0ccca186d201be6388964",
+      "olean": "1c649b0c248af9dd8b8ecee23a6441993827aa89e204c567a9b93371373d7798",
+      "imports": {
+        "Mathlib.Algebra.MvPolynomial.Eval": "external",
+        "Mathlib.Algebra.Polynomial.Eval.Degree": "external",
+        "Mathlib.Analysis.Analytic.Basic": "external",
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Calculus.DSlope": "external",
+        "Mathlib.Analysis.Complex.AbsMax": "external",
+        "Mathlib.Analysis.Complex.Polynomial.Basic": "external",
+        "Mathlib.Analysis.Meromorphic.Basic": "external",
+        "Mathlib.LinearAlgebra.Dimension.Constructions": "external",
+        "Mathlib.LinearAlgebra.Dimension.Finite": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Compactification.OnePoint.Basic": "external",
+        "Mathlib.Topology.Connected.Clopen": "external",
+        "Mathlib.Topology.DiscreteSubset": "external"
+      }
+    },
+    "EntireRealOval": {
+      "source": "0142575c44e9dddd0bd3c39a70f7f8553c6f3bc81b0b0ae4df013a3a869219a2",
+      "olean": "520a704f292ff89c3039bb41825d57fda8b522418bd8e4cba8d17a17c8a78bb4",
+      "imports": {
+        "KiwiLean.R405.AntiAffineJordan": "overlay:185c388f9b7672b4e5e1d1d99b06f0563be8661db0fc004a6d30705f2751bba7",
+        "KiwiLean.R405.FiniteValentEnd": "overlay:5671128d5e2b22c0728d4417bff13e75f2ee876266ef76a216af014d7b8bce56",
+        "KiwiLean.R405.PolarPolynomial": "overlay:7b2d978ea8422a520df6c337ac516cb8ad9c762aaa9065eb11e0f48f8563d732",
+        "KiwiLean.R405.SchwarzAnalyticTrace": "overlay:8c5ee77680750ea0343abf0bb646643d6d2e1e8fee82bfb63818167ce08c2a6c",
+        "Mathlib.Algebra.Polynomial.Degree.SmallDegree": "external"
+      }
+    }
+  }
+}
