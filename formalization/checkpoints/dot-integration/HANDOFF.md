@@ -216,6 +216,10 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 
 * **#33**. [Radius optimality](../../KiwiLean/S0047/FiniteRadiusOptimal.lean) proves degrees 57 and 59 unconditionally. The [donor chain](../../KiwiLean/S0047/FiniteDonorChain.lean) and [reachability argument](../../KiwiLean/S0047/FiniteDonorReach.lean) permit repeated transfers instead of a single transposition.
 
+## Degree 23 and the remaining tall diagrams
+
+* **#33**. [The degree-23 atlas](../../KiwiLean/S0047/FiniteAtlas23.lean) certifies the next finite case. [The four-row exclusion](../../KiwiLean/S0047/FiniteThirdTall.lean) reduces the remaining finite verification to diagrams of height at least six and at most the degree minus four.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
