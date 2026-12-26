@@ -236,6 +236,10 @@ For the exceptional-angle functional equation, [phase quantization](../../KiwiLe
 * **#7**. [Square prices](../../KiwiLean/R404/QuadSquarePrices.lean) gives convergence for every signed pattern on a common rhombus with near-full opposite boundary runs. The tolerance on the two heights is uniform in the width. Arbitrary joint prices remain open.
 * **#36**. [PositivePentagon.unique](../../KiwiLean/R406/PentagonUnique.lean) proves uniqueness up to positive dilation assuming the pentagonal equation, infinitely many positive zeros, no other zeros and minimal exponential type. [Quotient growth](../../KiwiLean/R406/FactorGrowth.lean) uses repeated reflection in a disk. Every reflection of an inner-half zero doubles the central modulus and preserves the boundary modulus. The [first](../../KiwiLean/R406/FactorFirst.lean) and [second](../../KiwiLean/R406/FactorSecond.lean) continuants extend through their apparent poles. [Sector estimates](../../KiwiLean/R406/SecondSector.lean) still require angular growth inputs.
 
+## Split squares · degree 24 and six-row paths
+
+**#33**. [Degree 24](../../KiwiLean/S0047/FiniteOff24.lean) and [the range through 24](../../KiwiLean/S0047/FiniteOffPrefix.lean) extend the finite checks. The [six-row classifier](../../KiwiLean/S0047/FiniteSixClassifier.lean) and [path certificates through degree 40](../../KiwiLean/S0047/FiniteSixPaths40.lean) handle a separate part of the remaining shapes. Both batches passed kernel replay. The full finite interval remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
