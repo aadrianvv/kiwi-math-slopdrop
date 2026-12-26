@@ -1,0 +1,60 @@
+import KiwiLean.S0047.FiniteFastCharacter
+import KiwiLean.S0047.IndexedMNCache
+import KiwiLean.S0047.FiniteMemoReplay
+
+/-! Locally replayable finite character certificates. Each recorded value is checked against the
+literal rim-endpoint recursion with strictly shorter cycle tail. Lookups may be incomplete
+or unsorted: a miss evaluates the original character rather than supplying a numeric hypothesis. -/
+
+namespace KiwiLean.S0047
+namespace EndpointOracle
+
+def step (F : RowEvaluator) (u c : List ℕ) : ℤ :=
+  if c.sum ≤ 10 then tenChar u c else
+  if c = List.replicate c.sum 1 then listDimension u else
+  match c with
+  | [] => if u = [] then 1 else 0
+  | k :: s => listRim (fun v => F v s) u k
+
+theorem step_direct (u c : List ℕ) : step directEndpoint u c = directEndpoint u c := by
+  exact (directEndpoint.eq_def u c).symm
+
+def read (T : MNCache) (u c : List ℕ) : ℤ :=
+  (T u c).getD (directEndpoint u c)
+
+/-- Self-checking table soundness, by induction on the original cycle partition.
+No sorting, uniqueness, completeness, validity of a row list or degree bound is needed. -/
+theorem read_eq (T : MNCache)
+    (checked : ∀ u c z, T u c = some z → step (read T) u c = z) :
+    read T = directEndpoint := by
+  change FiniteMemoReplay.read T directEndpoint = directEndpoint
+  apply FiniteMemoReplay.sound T directEndpoint step step_direct
+  · intro G a
+    simp [step]
+  · intro G a k c ih
+    simp only [step,ih]
+  · exact checked
+
+/-- A cheaper one-level variant, for tables split by cycle degree or independent chunks. -/
+theorem extend_eq (T : MNCache) (F : RowEvaluator) (correct : F = directEndpoint)
+    (checked : ∀ u c z, T u c = some z → step F u c = z) : read T = directEndpoint := by
+  subst F
+  funext u c
+  unfold read
+  cases h : T u c with
+  | none => rfl
+  | some z => exact (checked u c z h).symm.trans (step_direct u c)
+
+theorem table_eq (T : MNCache) (rows : Array MNEntry)
+    (cited : ∀ u c z, T u c = some z → ∃ e ∈ rows,
+        e.shape = u ∧ e.cycles = c ∧ e.value = z)
+    (tested : rows.toList.all (fun e => decide (step (read T) e.shape e.cycles = e.value)) = true) :
+    read T = directEndpoint := by
+  apply read_eq
+  intro u c z hz
+  obtain ⟨e,he,rfl,rfl,rfl⟩ := cited u c z hz
+  exact of_decide_eq_true (List.all_eq_true.mp tested e (by simpa using he))
+
+#print axioms table_eq
+end EndpointOracle
+end KiwiLean.S0047
