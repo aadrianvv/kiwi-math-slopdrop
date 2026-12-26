@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/will1491/RiemannDynamics",
+  "commit": "b3fa37cc0f18a23ea66b654ea3f73eb472129010",
+  "files": {
+    "LICENSE": {
+      "upstream_blob": "b54a2563359462bb2ef6db66e0c80ff9f55876a4",
+      "ported_sha256": "44d4b40bd7b0907652947950e63b9aa4379eda788e89eb098fd21e1925612d0d",
+      "modified": false
+    },
+    "RiemannDynamics/NormalFamilies/Basic.lean": {
+      "upstream_blob": "ce42ec07bbde55b07609e4c1a953756f96ed0202",
+      "ported_sha256": "fd9d7c9364a3e48f5f67b6a1b168e757af94fe9916d009e321ad3addac382e99",
+      "modified": false
+    },
+    "RiemannDynamics/NormalFamilies/Spherical.lean": {
+      "upstream_blob": "4574fcb0d4c4c8bfba280a3cdc2f3a4533799f87",
+      "ported_sha256": "a2996b6da461b2504a8d8e843f9ea40a22812f71bb80cc812acdc97b3c1eab79",
+      "modified": false
+    },
+    "RiemannDynamics/Sphere/Basic.lean": {
+      "upstream_blob": "b756df95eccacbd1f63d9e017ebd8337168c74e8",
+      "ported_sha256": "2ac40c4250277c88c104652f7917384ec31b13066193310e9b6da231bc5229ee",
+      "modified": false
+    },
+    "RiemannDynamics/Sphere/MobiusAction.lean": {
+      "upstream_blob": "cf6ba5497cb0f7272872bfbc1c14c68d0e9f226a",
+      "ported_sha256": "779e183cc0245128000d38df4b453a1e4155fa9b4f91cc02cf9332f7805df94a",
+      "modified": true
+    },
+    "RiemannDynamics/Sphere/SphericalMetric.lean": {
+      "upstream_blob": "4b5b089c284bf0498dd8e061ce3a5e0462a8f230",
+      "ported_sha256": "eb5d56e05d73196ad0a6d01600741a26080dd7677ac0656d66549feed6f0bd6f",
+      "modified": false
+    },
+    "RiemannDynamics/Uniformization/SphereManifold.lean": {
+      "upstream_blob": "6a018e3aee363980099c3324ccaf180c41aabd05",
+      "ported_sha256": "f575f8a16515bc522dbb941b37821cb93dcd0d99859dee2aff6e13bf5a4693fb",
+      "modified": true
+    }
+  }
+}
