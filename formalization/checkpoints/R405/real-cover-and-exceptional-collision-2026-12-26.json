@@ -1,0 +1,59 @@
+{
+  "scope": "Derive genuine regular covering, reflected monodromy transport, common degree and the explicit real conjugate-ramification collision",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "RegularRationalCover": {
+      "source": "8818ce8cebf63f98a3ed0c1518ee863ce2e2cc19fee294865f5319c5b1558aa7",
+      "olean": "0ad1f1140efb3c83860f24881d58515cc79652c44ab4302c4679232de8c25ddd",
+      "imports": {
+        "KiwiLean.R405.OriginalRationalNeighborhoods": "overlay:62e9f9b3e92a3788c0431936aecac27b6c88523f5920dadcfaf1f553840b0fef",
+        "KiwiLean.R405.RationalRegularFibers": "overlay:26d47b3fcd764f4f711a3fe41cac83bfef2a3244cacf12556c93a6a619e341f0",
+        "Mathlib.Analysis.Normed.Module.Connected": "external",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional": "external",
+        "Mathlib.Topology.Covering.Basic": "external"
+      }
+    },
+    "RealCoverTransport": {
+      "source": "d07196ee2b7db00e8853b1f49e849b7b97877732350db6f80c071b1b5a360dcc",
+      "olean": "a6802c1b18ff900b0b6b5794ba4273177c5e3bcc59dff1f08defda4fbab17709",
+      "imports": {
+        "KiwiLean.R405.MullerRealMonodromy": "overlay:28b94c20eb4fe257702f37c147e804d858b191b223df20fdec614547a60c4abe",
+        "Mathlib.Topology.Connected.Clopen": "external",
+        "Mathlib.Topology.Homotopy.Lifting": "external"
+      }
+    },
+    "RealExceptionalFiber": {
+      "source": "cde689af0412f198177b7c54a0f412a20a95cb58da1b9db46da79885814ff507",
+      "olean": "81f62b70e798749d54a1c262fa2e762a1d5f0d72f14809401643cba794931a88",
+      "imports": {
+        "KiwiLean.R405.GenuineExceptionalPoints": "overlay:c25eea4b42821bc54fd3edd247e90e6b44495fcb18f7e28276762e7e6365eacc"
+      }
+    },
+    "SemiconjugacyDegree": {
+      "source": "9acacb6a6d965ffd6a441ef8457fe5d8dce52f5589e19f1e99abc9307ba5174f",
+      "olean": "7569d25fb640c50fc32a33e5611f4da16a6ca6edcb3fc3b0f42bd1e873e10fb3",
+      "imports": {
+        "KiwiLean.R405.GenuineExceptionalPoints": "overlay:c25eea4b42821bc54fd3edd247e90e6b44495fcb18f7e28276762e7e6365eacc"
+      }
+    },
+    "ConjugateRamificationCollision": {
+      "source": "1511c852e0e295a8b411b0ce07428627abd5715ba0e6eeee40364047b885bdb1",
+      "olean": "06cfd637592820b59a50757604e657d2dc9fa647f4bc76446694e1466453304e",
+      "imports": {
+        "KiwiLean.R405.RationalSphereCharts": "overlay:3ab3b04b50742cfcf518c974befda4059bd7fe028ccc5adfbc9302a5dea0f25d",
+        "Mathlib.Algebra.Polynomial.Div": "external",
+        "Mathlib.Analysis.Normed.Ring.Finite": "external",
+        "Mathlib.RingTheory.RootsOfUnity.Complex": "external"
+      }
+    }
+  }
+}
