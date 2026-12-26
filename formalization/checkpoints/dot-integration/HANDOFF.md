@@ -448,6 +448,14 @@ pair inequalities. The spectral and local hypotheses still need to
 be supplied for the Brownian process. All 23 additions passed strict
 Lean checking and kernel replay.
 
+## S0047 — degree 44
+
+The finite cover and split reduction now give
+`KiwiLean.S0047.FiniteCore.Eight.Four.degree_44_optimal`.
+The argument accepts any tableau on the stated source shape. The
+kernel replay covered the 45 new modules and the shared tree module.
+This advances the finite residual only. The full ranked entry stays open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
