@@ -1,0 +1,11 @@
+{
+  "binary_semigroup_nodes": 1741,
+  "independent_class_formula": "Jacobi-Trudi determinant of Young permutation characters, evaluated by labelled cycle assignment",
+  "max_noncolumn_leaf_degree": 12,
+  "nodes": 1828,
+  "raw_table_sha256": "1d3e2bebcfe1107676be3f542220b98ac98a1267cc927d5376d2561d99ace0d6",
+  "signed_leaves": 87,
+  "signed_root_occurrences": 892,
+  "single_column_leaves": 21,
+  "target_rows": 446
+}
