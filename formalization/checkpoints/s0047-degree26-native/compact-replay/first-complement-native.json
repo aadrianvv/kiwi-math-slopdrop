@@ -1,0 +1,136 @@
+{
+  "canonical_pin": "901802aa44bd2666f1bb168f94a367f88b36299f",
+  "dependency_bound_objects": 9,
+  "external_imports": [
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.GroupTheory.Perm.Centralizer"
+  ],
+  "format": 1,
+  "module_receipts": {
+    "KiwiLean.S0047.Finite26SuffixBlock0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:a26a0e1a01d0834b86c535a498281c69cf2afe8e95bc3ca13e3bbcedbbf179cf",
+      "object_sha256": {
+        ".olean": "722ea125175464868bf39c6f69fa3a55e02da2164f193aa14b8e54c49c4c9538"
+      },
+      "source_sha256": "a5bddfc449e1276bc816b20395fd2648f80bf7bd8a468f54dd43e900e05e6984"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:5190a6709798250da241789e71dd92415b60cc91eef9acb081f8a93ad90ad1c1",
+      "object_sha256": {
+        ".olean": "3874b36572f90ed78b89d72cfcab962fd6702b0e10d26b0826cfcd30ea8df5f9"
+      },
+      "source_sha256": "8f2e8a66cc87c43ff0399c8123867168397af83787c50f2b9bfd756d63583351"
+    },
+    "KiwiLean.S0047.Finite26SuffixInputs": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle",
+        "KiwiLean.S0047.FiniteOracle26NativeWeights"
+      ],
+      "key": "overlay:6a6c1fe86fb43c7c2981038e16569872578bb038f6fd340f397d414de8457f41",
+      "object_sha256": {
+        ".olean": "42007b4161f846dc61b10f6a62fa4d3bd19fc4c2482f2bff12d321c45e390ad1"
+      },
+      "source_sha256": "e79adc3fc99632d9d69afaab1e000307fdef7fb808d2eba12f04732c644eecf4"
+    },
+    "KiwiLean.S0047.Finite26SuffixOracle": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixRows0",
+        "KiwiLean.S0047.Finite26SuffixRows1"
+      ],
+      "key": "overlay:8812deaf2cf4cacfc0cd1b51721fe7235ae491e8e707981c845c8c34672250c7",
+      "object_sha256": {
+        ".olean": "d6cff7abdc515cafde9958ac8d341bedaee64e4a6f3ce9827eae8f3b71b471dc"
+      },
+      "source_sha256": "94a6ca0247c616d3dff0c1d7cfe39e102abcf7f3c515500558e816ceaa58ed94"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows0": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:1705cae8e855808dfeeb01f247bece622a81efa6c06948b83a8a607c5968190a",
+      "object_sha256": {
+        ".olean": "66f14d5e116fa2c8d0ace501a49b484f6c7a8d4bcbcf19c624a8c77cc7f93a60"
+      },
+      "source_sha256": "8d4b26a40377467ecc5d85c2bd3120c65c8d2b35624d5349a24fcb9653358b43"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows1": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:58de2718e00c1a11d7363f8c940e6b4edfb6bc506f515376abd3b0be44c4e247",
+      "object_sha256": {
+        ".olean": "b60df74dff59e2658106e9c3db016c5b0aa4a03bd58460162d88d5d481a24e1c"
+      },
+      "source_sha256": "41afa156e05687734e767ea182e0c2aedba16d0be966a5830edc1778ae3d4eb1"
+    },
+    "KiwiLean.S0047.FiniteMemoReplay": {
+      ".imports": [
+        "Mathlib.Data.List.Basic"
+      ],
+      "key": "overlay:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+      "object_sha256": {
+        ".olean": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d"
+      },
+      "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeChars": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteMemoReplay",
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.GroupTheory.Perm.Centralizer"
+      ],
+      "key": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe",
+      "object_sha256": {
+        ".olean": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba"
+      },
+      "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeWeights": {
+      ".imports": [
+        "Mathlib.GroupTheory.Perm.Centralizer",
+        "Mathlib.Data.List.Sort"
+      ],
+      "key": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b",
+      "object_sha256": {
+        ".olean": "e4e8d7527d66bf6cdddea195dbe5ee82ed41a77418b75d0cdf9a0ad69b5adf3b"
+      },
+      "source_sha256": "6bc77a46afdeb07ef9a70ca68d57cf0e56a3dc19548d962f75ad491c7aa38889"
+    }
+  },
+  "roots": [
+    "KiwiLean.S0047.Finite26SuffixBlock0",
+    "KiwiLean.S0047.Finite26SuffixChecks0P0"
+  ],
+  "scope": {
+    "nontrivial_target_bounds": 32,
+    "nonzero_source_reads": 17,
+    "source_and_both_target_predicates": 32,
+    "specific_checked_sparse_cache_segments": [
+      [
+        0,
+        0
+      ]
+    ],
+    "suffix_atlas_blocks": [
+      0
+    ],
+    "target_class_reads": 69,
+    "whole_degree_checked": false,
+    "whole_suffix_checked": false
+  },
+  "source_layout": "thin compatible S0047 prefix as described in README-SUFFIX.md",
+  "standard_native_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ]
+}

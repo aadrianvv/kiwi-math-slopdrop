@@ -33,3 +33,7 @@ Remove `--plan-only` and add a separate `--objects "$W/output"` directory for a 
 ## Verified numerical normalization
 
 The [native normalization receipt](degree26-weights-native.json) covers all 2,436 rows of the source norm and both twice-signed energies, and records the exact earlier candidate source/target predicate scope separately. The source norm is 26!. This checks the numerical table, not by itself its identification with the genuine irreducible character or the two signed multiplicities at every target.
+
+## First disjoint native block
+
+The [first complement receipt](first-complement-native.json) covers the next 32 catalogue partitions **after the full 287-shape Work prefix**. All 32 require actual spectral tests: both numerical inequalities passed, using 69 target character reads and 17 nonzero candidate-source reads. The same receipt verifies the first 24 cache consistency equations; the complete 2,309-equation recurrence certificate and the representation-theoretic endpoint remain separately required. The released checker explicitly audits the final theorem’s axiom set before declaring success.
