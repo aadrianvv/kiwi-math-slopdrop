@@ -1,0 +1,7 @@
+# Degree 39 and 41 numerical coverage replay, 26 December
+
+`source-overlay-deg39-41-coverage.tar.gz` SHA-256 `10e0d75cd0dc4fe5abd5aa8f346505a3000b58152378ed336b95b7e0b116b077`. Extract only into a separate source overlay; this does not change canonical sources. Base upstream source is work-lean handoff 901802aa. The archive includes earlier optional pure-leaf extraction and the exact list/certificate partitions used in this run.
+
+All 11 original degree-39 block endpoints and `FiniteCore.ThirtyNine.covered : Covered` replayed with warning-as-error and sorry rejection on Lean 4.35.0, Mathlib 56a00585 (337 reachable modules including external imports). Subsequently all 11 degree-41 block endpoints and `FiniteCore.FortyOne.covered : Covered` passed under the same settings (285 reachable modules). Both have only propext, Classical.choice, Quot.sound. The compressed JSON receipt contains 615 exact local source/object records for this numerical branch, excluding live degree 43 numeric certificates. Long original finite lists split using the native `scan_take_drop` identity, not replaced by different witnesses.
+
+This closes the complete numerical coverage conditions of `FiniteThirtyNine.degree_39_optimal` and `FiniteFortyOne.degree_41_optimal`; it does not assert Specht representation-theoretic soundness or its prior degree dependencies have been replayed on this overlay. No new degree or ranked-entry badge is claimed.
