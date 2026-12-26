@@ -1,0 +1,34 @@
+{
+  "scope": "R405: identify the actual lifted generator and logarithmic annulus chart",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "CyclicLiftNormalizer": {
+      "source": "c4aff8d7efbdbf0b2a18efc46f363db321b78bf3ebde2a394961d3e83ddd332f",
+      "olean": "a122e250f29d05ffef403112ea6517d361a0bb8589ec63d752335b807091e1ff",
+      "imports": {
+        "Mathlib.Algebra.Group.Int.Units": "external",
+        "Mathlib.GroupTheory.GroupAction.ConjAct": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Homeomorph.Lemmas": "external",
+        "Mathlib.Topology.Homotopy.Lifting": "external"
+      }
+    },
+    "HalfPlaneLogStrip": {
+      "source": "dd77e9f9e1c0e210b78bbce353eb57cc914465ce9159785cbdba7dec1efd8c92",
+      "olean": "12f8e6d6de2b1d97a5123319e212ae4089d0ddd716e15a3496ccd617eb91e67a",
+      "imports": {
+        "KiwiLean.R405.RoundPeriodicDomains": "overlay:46c5a0dc9ca6382f9007bd98c2c926ba25cc82e82b9b3add4741c139c9a4599c",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic": "external"
+      }
+    }
+  }
+}
