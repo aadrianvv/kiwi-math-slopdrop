@@ -1,6 +1,6 @@
 # One untransposed trace forces both actual transposed exchange signs
 
-**Scope.** This is an ordinary mathematical derivation and a finite exact-arithmetic cross-check, not an end-to-end Lean theorem. It does not declare any degree of S0047 newly complete. The companion program applies the same fixed choice of source partitions as the main entry. Its 897 tests are families inside that single entry, not 897 new results.
+**Scope.** For genuine symmetric-group Specht modules, the universal inequality below is now [kernel-checked in Lean](../../KiwiLean/S0047/SplitAssociatorSigns.lean), with [the exact 54-module audit](../../audit/s0047-middle27/UniversalTransposedMultiplicity-2026-12-26.json). The finite small-block applications below are independent exact-arithmetic cross-checks, not yet kernel-checked applications of that inequality. This note does not declare any degree of S0047 newly complete. The companion program applies the same fixed choice of source partitions as the main entry. Its 897 tests are families inside that single entry, not 897 new results.
 
 ## General inequality
 
@@ -41,7 +41,7 @@ This follows from the actual flip trace $\chi_\lambda(g^2)$, followed by averagi
 
 * Across the supported degrees 26 through 64 and depths 4, 5 and 6, all **897/897** targets pass the gate. The absolute-value cap for every such $W$, even allowing the empty or any infeasible small-cycle pattern, is at most **1**. The least value of $|t(W)|-C$ is **13**.
 * At $n=27$, $\lambda=(8,6,4,3,2,2,1,1)$, $W=(14,13)$, the untouched full $S_{27}$ class sum and the small-block computation independently give $t(W)=2067$. Over all 14 distinct-odd types at 27, $\max |\chi_W|=1$ (the simpler unrestricted small-pattern upper bound is 2). Thus the desired two-column $(2^{13},1)$ appears at least **1,033 times in each actual exchange sign**. This is a sufficient lower bound, not an assertion of the exact multiplicities; the independent full signed sums give 22,705 and 22,660.
-* The checked source-side route using the 336 retained entries remains separate. These numerical finite checks should not be mistaken for kernel verification of the full associator argument.
+* The checked source-side route using the 336 retained entries remains separate. The universal associator bound has passed the kernel separately. The finite inputs for this particular route must still be bound to genuine Specht characters before these 897 applications can count as formalized.
 
 Reproduce: `python near-column-associator-gate.py --cross-check --formalization /path/to/kiwi/formalization --output near-column-associator-gate.json` with `near-column-lr.py` in the same directory.
 
