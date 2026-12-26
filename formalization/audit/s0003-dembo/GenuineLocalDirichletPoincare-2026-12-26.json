@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-26",
+  "base": "51b905064ba293656b1859a3a74d4d204642fa22",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual Riemannian Gram measure: local physical chart pullback and uniqueness on compact manifolds, and a genuine local Poincare gap for squared derivatives or an integrable majorant, derived from true curve and Jacobian estimates. This is not a Brownian heat-flow identification or a global Green kernel.",
+  "terminal_observations": {
+    "GenuineGramPatchRead": 3.93,
+    "GenuineVolumeUniqueness": 4.79,
+    "PoincareVolumeTransfer": 5.18,
+    "GenuineLocalPoincare": 4.45
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineGramPatchRead": {
+      "imports": {
+        "KiwiLean.S0003.LocalChartTotalization": "overlay:f0134b1548d96bae805bd2ba10313a71cfb521112dbeb354b1fdde97e84da9e0",
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899"
+      },
+      "source": "c714445f26a9ebcc9e2b1b4b1939bf5ebd5312817efc9da6d1986917105be1a3",
+      "git_blob": "238489fe30bb44d5acff38e03cd7bcfab3441b74",
+      "object_sha256": "dfd54a0c748e0341ce4e97e1a9fa3f244d817e93939a16dd5947bc394e63a57f",
+      "audited": [
+        "true_compact_patch_read"
+      ]
+    },
+    "GenuineVolumeUniqueness": {
+      "imports": {
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899"
+      },
+      "source": "39278b31dc6bb431a4af8d5cddd9199acb62728b3a24f38a7f15a64436d32aac",
+      "git_blob": "3e4e500702562b0a9c8c245b3d578da0e083dbcd",
+      "object_sha256": "983c747001563a22ebddc5ec63ce68d08798b518798911f1eda70ac4210e4628",
+      "audited": [
+        "chart_volume_unique"
+      ]
+    },
+    "PoincareVolumeTransfer": {
+      "imports": {
+        "KiwiLean.S0003.PoincareChartUpperRead": "overlay:abc2fe4050461b84136dcf35955827e04583b484b0544a4b5568d4ae4942f1fe",
+        "KiwiLean.S0003.PoincareLocalChart": "overlay:d8579569e904e185a89eabd5884e325aafa6cd30b36e47bb79a620b10622bd0c"
+      },
+      "source": "64a7da4e8bdbb121db785d956da72e47c3c4770c020345ddea9374fa1d184ead",
+      "git_blob": "c0ecfd30b99e5efadd005fd51b4cdb1ff47649d0",
+      "object_sha256": "08f112c19a757ebf292b70738d6a8870c86fc4c3725a5c6c2db26427147e4331",
+      "audited": [
+        "actual_chart_poincare_transfer"
+      ]
+    },
+    "GenuineLocalPoincare": {
+      "imports": {
+        "KiwiLean.S0003.GenuinePhysicalChartRead": "overlay:8f5e4ca42303a9a088947a448b2b1b61af1d6cbc746fda840f177a603480832b",
+        "KiwiLean.S0003.PoincareVolumeTransfer": "overlay:6281c3a52d9d7c9330e6bd453a18b73973b632a389f76788b2fcfbb6f7cd2864",
+        "KiwiLean.S0003.RiemannianCoreSelection": "overlay:a427c776923cfdcaa89eaacd47a6b291ec51bd69f82fde33f0579b2164c77ec8",
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899"
+      },
+      "source": "87ce03abfc603a7acc0c21b9d3aa081bc090f5210101a049ca858f9dca88efc0",
+      "git_blob": "fc4df10bea91197d96ac5965e8ce1a90f8f84acd",
+      "object_sha256": "814410941f4f874533386e6f4b1c1de4505b7282b80e7cd06d4d6ae24a98c5a3",
+      "audited": [
+        "genuine_local_smooth_majorant_gap",
+        "genuine_local_smooth_volume_gap"
+      ]
+    }
+  }
+}
