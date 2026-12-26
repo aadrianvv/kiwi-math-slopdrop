@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-26",
+  "base": "51e213bc4e75129e079c628eb27a07adeb032e42",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Weak annular flux defect bounded using the genuine Haar mass, all test covectors; yields O(ε^α) with no removable-singularity premise. Closed smooth epigraph builds a Rayleigh Form with gap from any genuine smooth lower-bound proof; this isolated constructor does not by itself identify a manifold Green or Brownian semigroup. The unchanged upstream RayleighForm is included for a self-contained branch.",
+  "terminal_observations": {
+    "SobolevRayleighRead": 4.6,
+    "WeakChargeSeam": 3.85
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "RayleighForm": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Basic": "external",
+        "Mathlib.Tactic.FieldSimp": "external",
+        "Mathlib.Tactic.Linarith": "external"
+      },
+      "source": "1b01d8534053f7f9e2e74843a373444db1fe94fc30b558249dd2fca057259eef",
+      "git_blob": "6b484aa72b0a372f58d60e2af2564288a7c2f9d2",
+      "object_sha256": "ac06aa745ebc0c0481774909818ad1a53c0aefd1d8a41d310488f72438ce082e",
+      "audited": []
+    },
+    "SobolevRayleighRead": {
+      "imports": {
+        "KiwiLean.S0003.RayleighForm": "overlay:b76b8a2435fbd3d9c70028cf62bd108cb106b4703c99a2f57efa64ed7418b81a",
+        "KiwiLean.S0003.SobolevCoreClosure": "overlay:2a6096f290fbbb32501b76ed19c5d5aa7a864c2b0615072cf93e858bb11cc545",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap": "external"
+      },
+      "source": "d2df989e7264d754f19fe08ca603988d04f261c78f856e7e350ccc1a6d94959c",
+      "git_blob": "79fa9cb8422b019866f6ba06707c2314d2a1719d",
+      "object_sha256": "7a46e79b770ab2d250004f9f4211ef823924972e592a46ed8e71ede58cfc3eb4",
+      "audited": [
+        "closed_energy_gap",
+        "coreRayleigh"
+      ]
+    },
+    "WeakChargeSeam": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "fe6be5c7a8935ea4c8d69346648b79e64ebd3274160d5e76b2f8a7e08ce633c3",
+      "git_blob": "97d0199ef9c0a4699d3cc6ffc4f386ef9d58c99c",
+      "object_sha256": "743f6562821d79aed512ced365e24116dae8fc31995e635bd401004d99150bd7",
+      "audited": [
+        "annular_flux_defect"
+      ]
+    }
+  }
+}
