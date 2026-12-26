@@ -1,0 +1,40 @@
+{
+  "scope": "Prove genuine finite positive cone length, real covering-factor descent, and three critical marks by the second iterate",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "RealOpenRefinement": {
+      "source": "fa572b426a9feaad3b0e6c105bea893c3a447d784c80c3495d2374536684b93a",
+      "olean": "ea56f279940a0be28f7de0b75fae8469ede072819c51f11d871f86efe11771e6",
+      "imports": {
+        "KiwiLean.R405.RealCoverTransport": "overlay:c4dfee95746302066da16333944ef4505af31111aa339598c5ca67b111b78a02",
+        "Mathlib.Topology.Maps.Basic": "external",
+        "Mathlib.Topology.Separation.Hausdorff": "external"
+      }
+    },
+    "SecondCriticalTriple": {
+      "source": "221da4db7c19be4ccbf57dc32af5e315f6128eb56f2e6d14cdb084f3b5d419e5",
+      "olean": "3f52323464a96e20d0bc2abbe1009e01525d5e7bf11c99edf06b0ed5f3fd4593",
+      "imports": {
+        "KiwiLean.R405.GenuineExceptionalPoints": "overlay:c25eea4b42821bc54fd3edd247e90e6b44495fcb18f7e28276762e7e6365eacc"
+      }
+    },
+    "RealPhysicalConeMass": {
+      "source": "90d80d2d9a50a3221860c3a54fb35cb10812b5805f8ec45ad72cbfeafa2d560e",
+      "olean": "c544efb05b851bd9d6907747af48c00de449e9978edde840d9d8093912eea20e",
+      "imports": {
+        "KiwiLean.R405.ConeDensityLocal": "overlay:cfd05ac2d41d3741f744772c871cb291637f2ef63af8925b9ed50d96cc221e95",
+        "KiwiLean.R405.FlatConeChartGlue": "overlay:d1d92285f5c6d830ef4efe488cd947c4beeb9e679efe9bb5b98684bfdf76ddc0",
+        "KiwiLean.R405.FlatConeLocalBounds": "overlay:b9f543f792d77c374e249eba5e731376ce404aa61a7195f32162fd83d564dc04",
+        "KiwiLean.R405.RealInversionMass": "overlay:1406a8be1546c4fb18ee93cfe07ec164bcbf77145e8ef1d60b2033351c628ad5"
+      }
+    }
+  }
+}
