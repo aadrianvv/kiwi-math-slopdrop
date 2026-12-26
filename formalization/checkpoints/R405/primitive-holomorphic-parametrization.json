@@ -1,0 +1,48 @@
+{
+  "scope": "R405: extract actual primitive complex power charts and affine iterate limits",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "AffineNormality": {
+      "source": "88c0774c20dddae5137926fa871f0f1d62703e6c910154d6c90c96756b6abae5",
+      "olean": "169f4f7f0082d37ef79c87e3df41dfa5898c8182c8e421bceed4699cfb30e2d6",
+      "imports": {
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.MetricSpace.Sequences": "external",
+        "Mathlib.Topology.UniformSpace.LocallyUniformConvergence": "external"
+      }
+    },
+    "PrimitiveParametrization": {
+      "source": "4a869eb4e64477fd52f5c6060545a80ca6a5db10583c1e77b18d0cb6a0892c68",
+      "olean": "c3ce1e2e239d8d0d27f71be93e1ddaa76c691369bd9e81c466f9e877f413ccb0",
+      "imports": {
+        "Mathlib.Algebra.Polynomial.Roots": "external",
+        "Mathlib.Analysis.Analytic.Constructions": "external",
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Analytic.Uniqueness": "external",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.GroupTheory.OrderOfElement": "external",
+        "Mathlib.Tactic": "external"
+      }
+    },
+    "NormalizeGerm": {
+      "source": "c754b0c686a8a751628e226bf944f25643eba4c90f875b713a44249ffd00fb7d",
+      "olean": "3edd038d7c3001c6ae62d4af0aef4b4aad25434803a1bf4542d99e69e09748f0",
+      "imports": {
+        "KiwiLean.R405.PrimitiveParametrization": "overlay:322b78d545cbb4ff30ce8eb0f16174b58e2b0de47f226000a9013b348ef139a3",
+        "Mathlib.Analysis.Analytic.OfScalars": "external",
+        "Mathlib.Analysis.Complex.Polynomial.Basic": "external",
+        "Mathlib.Data.Nat.Find": "external"
+      }
+    }
+  }
+}

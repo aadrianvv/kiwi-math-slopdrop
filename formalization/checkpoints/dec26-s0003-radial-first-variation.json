@@ -1,0 +1,27 @@
+{
+  "scope": "Exact radial first-variation coefficient of the pulled-back energy. Not full Euclidean capacity shape derivative or Brownian theorem.",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "165e84cee871601ef7b6f29cfb38ac999a968a7f65637d1eb53cda6ba207cb88",
+  "native_olean_sha256": "3820912199784e9605cc45e39bfd07006a7b4d4ef58f36805a4edeabffd84173",
+  "receipt": {
+    "imports": {
+      "Mathlib.Analysis.Calculus.Deriv.Inv": "external",
+      "Mathlib.Analysis.Calculus.Deriv.Pow": "external",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "external",
+      "Mathlib.Tactic": "external"
+    },
+    "source": "165e84cee871601ef7b6f29cfb38ac999a968a7f65637d1eb53cda6ba207cb88"
+  }
+}
