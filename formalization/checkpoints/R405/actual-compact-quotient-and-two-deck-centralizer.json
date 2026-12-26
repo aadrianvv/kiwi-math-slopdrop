@@ -1,0 +1,31 @@
+{
+  "scope": "Use original finite-fiber stage coordinates for compact algebraicity; pin simultaneous deck tests by genuine covering lifts. Partial R405.",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "CompactActualSurface": {
+      "source": "3619514a1b4c70c428f9e99d337e295a0ae23b773975895f4494a9a1d531aa49",
+      "olean": "65f25949a368bdf3ec10afcfa3a69ecb0ccdf0e38f118a781720d9b69d0e9015",
+      "imports": {
+        "KiwiLean.R405.CompactSchwarzAlgebraic": "overlay:cff9d2cfe376b0ba0e99d682839cf8c38d4d3c47a89ec710d75a1460c2fe2508",
+        "KiwiLean.R405.ForwardStageDynamics": "overlay:199d744f6a0540dec5bc4b2fa6ea9280ca44e62c3539c0ead5a42deaacd21679"
+      }
+    },
+    "DeckCentralizer": {
+      "source": "7d6a4766a4574a5a6940cb6c472022d11cdd94436a78c8e945d37c8b32044d83",
+      "olean": "8480cb880dd88ac719853deb6aff870eeaeaab52e02379b6568d3eb9bcc6e077",
+      "imports": {
+        "Mathlib.Topology.Covering.Deck": "external",
+        "Mathlib.Topology.Homotopy.Lifting": "external"
+      }
+    }
+  }
+}
