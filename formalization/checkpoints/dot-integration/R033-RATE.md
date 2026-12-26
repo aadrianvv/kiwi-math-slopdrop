@@ -1,7 +1,6 @@
 # A finite-grid route to the sech exponent
 
-This is an informal proof plan. The exact exponent still needs the arguments
-below. Write $p(T)$ for stationary zero-wall survival on $[0,T]$, with
+This note describes both checked steps and the remaining work for the exact exponent. Write $p(T)$ for stationary zero-wall survival on $[0,T]$, with
 covariance $r(t)=\operatorname{sech}(t/2)$. Let $p_N(h)$ be the orthant
 probability on $0,h,\ldots,(N-1)h$. All matrix indices start at zero.
 
@@ -9,7 +8,7 @@ probability on $0,h,\ldots,(N-1)h$. All matrix indices start at zero.
 
 For even $N$ put $S_{ij}=\operatorname{sgn}(j-i)$,
 $\alpha_j=(2/\pi)\arcsin r(jh)$, and
-$A_{ij}=S_{ij}\alpha_{|i-j|}$. The proposed identity is
+$A_{ij}=S_{ij}\alpha_{|i-j|}$. The [checked finite identity](../../KiwiLean/R033/SechGridDet.lean) is
 
 $$
 4^N p_N(h)^2=\det(I-SA).
@@ -44,7 +43,7 @@ Set $B_{ij}=(-1)^{i+j+1}S_{ij}$. Expanding the negative orthant indicator
 and using symmetry gives $2^Np_N=\operatorname{Pf}(B+A)$ by the
 principal-minor expansion. The alternating signs in $B$ compensate the
 shuffle signs. Since $B^{-1}=-S$ and $\det B=1$, squaring gives the identity.
-The sign differentiation and all Pfaffian algebra require formal proofs.
+The [sign recursion](../../KiwiLean/R033/SpinRecursion.lean) and [Pfaffian square](../../KiwiLean/R033/PfaffianSquare.lean) are checked.
 
 ## Reducing to a killed symmetric random walk
 
@@ -78,12 +77,11 @@ $$
 \frac{1}{2N}\log\det(I-K_I)+O(\log N/N).
 $$
 
-The row identities, reflection argument and determinant estimates remain
-to be checked formally. They avoid a general Toeplitz determinant theorem.
+The [interior rows](../../KiwiLean/R033/SignGridRows.lean) and [strict row-sum bound](../../KiwiLean/R033/JumpMatrix.lean) are checked. The determinant comparison still needs its boundary argument. They avoid a general Toeplitz determinant theorem.
 
 ## Traces and the shrinking mesh
 
-For fixed mesh, expansion of $\log(1-x)$ gives
+For fixed mesh, the [checked expansion](../../KiwiLean/R033/JumpLogTrace.lean) of $\log(1-x)$ gives
 
 $$
 -\log\det(I-K_I)=\sum_{m\ge1}\operatorname{tr}(K_I^m)/m.
@@ -131,8 +129,7 @@ Near zero, use a fixed physical interval of jumps with positive mass
 to bound $1-\phi_h(x)\ge c x^2$. Away from zero on compact frequencies
 use uniform convergence. These estimates also bound the absolute
 power-series tail after integration, or one may sum the series before
-taking the mesh limit. The Fourier transform, summation by parts, and
-dominated-convergence estimates require formalization.
+taking the mesh limit. The [checked proof](../../KiwiLean/R033/JumpLogRate.lean) instead subtracts the linear term before dominated convergence. Its [integral](../../KiwiLean/R033/JumpLinearLimit.lean) tends to $1/2$. One [summation by parts](../../KiwiLean/R033/JumpSymbolDecay.lean) controls the nonlinear remainder by an integrable multiple of $x^{-2}$ at infinity. For $0<x\le1$, lifting to frequency $\lceil1/x\rceil x$ yields the [uniform bound](../../KiwiLean/R033/JumpSymbolGap.lean) $1-\phi_h(x)\ge x^2/8$ for $0<h\le1$.
 
 On the positive half-line
 $\log(1-\operatorname{sech}(\pi x))=
