@@ -1,0 +1,50 @@
+{
+  "scope": "derive second-countability of the connected covering, actual finite germ valence, and regular rational local sections",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "CountableCoveredSurface": {
+      "source": "285f154cc0a2805e0235428c47aafd937a22c7e6b18740beb4c7705f4d03d2b8",
+      "olean": "9d561d0ef63cf8a7d63c268811570c093167ea455d9a0ddfed8ea6c9e80e18b5",
+      "imports": {
+        "Mathlib.Data.Set.Countable": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Bases": "external",
+        "Mathlib.Topology.Connected.Clopen": "external",
+        "Mathlib.Topology.Covering.Basic": "external",
+        "Mathlib.Topology.Homeomorph.Lemmas": "external"
+      }
+    },
+    "ActualGermValence": {
+      "source": "e52c53e0ec4dab7b1d2dcfd08d3d7a8d7c9cec98b309d8dc33c4bcfbcb5b8ddd",
+      "olean": "f23462bea718d516970a0010c3befa3fac0aca15107cf2cdd5eaf5cb99999d85",
+      "imports": {
+        "KiwiLean.R405.FiniteEndOmission": "overlay:acbdb709b8b43984ae7ae30773055394b0c16c0bc8de246a030038a7b306b895",
+        "KiwiLean.R405.StageCoordinateTransport": "overlay:534ffc6d55ce65bee73e5b296289cdf453d4dfa90c9d3c4d50d6cff8e3f009b3",
+        "Mathlib.Data.Set.Card": "external",
+        "Mathlib.Tactic": "external"
+      }
+    },
+    "RationalRegularFibers": {
+      "source": "a93859e474c362e87f842ae52dd1d033a8f594aa0d580f7299f39d23936a0cf5",
+      "olean": "1823cb8e5c97eabbc1e09b6e42303729793a8cef37a2b3458f6f9f01ecb040df",
+      "imports": {
+        "KiwiLean.R405.RationalSphereCharts": "overlay:3ab3b04b50742cfcf518c974befda4059bd7fe028ccc5adfbc9302a5dea0f25d",
+        "Mathlib.Analysis.Calculus.Deriv.Inv": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Polynomial": "external",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv": "external",
+        "Mathlib.Analysis.Calculus.MeanValue": "external",
+        "Mathlib.Data.Set.Card": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
