@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-26",
+  "base": "88975f42e41d195619e7ff55096532617e2ff99d",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "For every pair of genuine translated obstacles in every dimension d=β+2≥3, all radii ρ>0, all directions and all distances s≥0, the actual half-Dirichlet infimum over admissible compactly supported smooth tests is at least ρ^β β S_{d-1}/2 times [1+c_d min(s/ρ,1)], with c_d>0 dimension-only. Finite-chart true ray soft-trace estimates are separate preparatory inputs. Does not identify the manifold killed Brownian law or its upper energy asymptotics.",
+  "terminal_observations": {
+    "BallTwoCap": 5.8,
+    "BallPhysicalCap": 4.74,
+    "BallRayTrace": 3.35,
+    "BallSoftFarRay": 4.44
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallTwoCap": {
+      "imports": {
+        "KiwiLean.S0003.BallCompactHorizon": "overlay:79f2c172618f2f22caabf44e50b6eb9aaf820550790ae78136fd24c9f0a743e9",
+        "KiwiLean.S0003.BallFarEnergy": "overlay:5a67c46845d07eb90b8f5f928ce1620ea8ca099dd358c60be5ada5f22bfdc227",
+        "KiwiLean.S0003.BallNearEnergy": "overlay:89be50ba9689bdc0df397eb6c9fbaec25d2873bca249e82bccc9a82728fbc535",
+        "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension": "external"
+      },
+      "source": "7ca18da489c6635e17e7d47b7bc73fcec6cb76b42055797167d045af4aa69d0b",
+      "git_blob": "ae7a1af6df4064aea6fc9a6e39e55c714c59275f",
+      "object_sha256": "bae334f9690855697f3fe0686d99842893c998e1af178e12b5f0d918d45b1296",
+      "audited": [
+        "actual_bump_cost",
+        "actual_two_ball_capacity"
+      ]
+    },
+    "BallPhysicalCap": {
+      "imports": {
+        "KiwiLean.S0003.BallSimilarity": "overlay:194bd64fc71c0ec23ce9b56035f2afacfef789201f07cc8c4f241b03b5355fe3",
+        "KiwiLean.S0003.BallTwoCap": "overlay:c2ce74346f17a54d0942166076e8ab33f83726526fc33ade90ce92e8da41f135"
+      },
+      "source": "8b226aff5d0b19799239a554ce7f0a41589ded08052c80989abb11c406fe887e",
+      "git_blob": "e8dd48034e76c200717bae8ae23580cce2cd8202",
+      "object_sha256": "0075d18d27d49062ca76de42b8c426bf55a92e3f9e3ae31525b181b7d82bce16",
+      "audited": [
+        "physical_two_ball_image",
+        "physical_two_ball_capacity"
+      ]
+    },
+    "BallRayTrace": {
+      "imports": {
+        "KiwiLean.S0003.BallAverageTrace": "overlay:584019ca27aa787e614045ea07c1e9a78fc1cf6648dfa1cd7c9d3ae4cf5b220d",
+        "KiwiLean.S0003.BallRayTest": "overlay:7c04ae802f874d120e3dcf623fafeecb375e6f5abb580e3091391624c8acdcb3"
+      },
+      "source": "8be629a098175ce290244bf09fcc4f645d738388ff8ab27c6ebfbc743591df23",
+      "git_blob": "9d2bd38900ccf7c69eebdee87e07988060026f1f",
+      "object_sha256": "92071da1c7b66c6a1ef701c4e453908b59739ea61c36706faa5e9251786b5330",
+      "audited": [
+        "actual_ray_soft_price"
+      ]
+    },
+    "BallSoftFarRay": {
+      "imports": {
+        "KiwiLean.S0003.BallRayTrace": "overlay:7fabb98b3fd2e69d82e1e81ce91a8ea69491b96d3fec58a756be65e678f7c32d"
+      },
+      "source": "fcd8a8e4242fedcb5b040a20816b42b1660cf236c426195f08d93dbd76afcbd4",
+      "git_blob": "d4d321987627e2cfd4dc824428bc088cea0eb4c0",
+      "object_sha256": "9688673e7f0cdb502bc5b79a953ea63b421d4e1fd54c1fb2198c5387fecad2a8",
+      "audited": [
+        "far_pair_contrast",
+        "far_soft_trace_budget"
+      ]
+    }
+  }
+}
