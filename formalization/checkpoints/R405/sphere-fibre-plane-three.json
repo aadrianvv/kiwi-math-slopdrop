@@ -1,0 +1,39 @@
+{
+  "scope": "Derive full finite-fibre surjectivity from generic separation, exclude unequal two-mark source inertias, and obtain the genuine affine antiholomorphic lift",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "GenericFibreSurjectivity": {
+      "source": "9aff9ca5faa24a0e0fd2b8f7614a04d8dc4c064954dadb15785ab16eb0d53da8",
+      "olean": "ba479cc77023ca4aa3a26e9c3569d101ec5ab451f69cf2b5b7f70e7106610cf4",
+      "imports": {
+        "Mathlib.Data.Set.Finite.Lattice": "external",
+        "Mathlib.Topology.Constructions.SumProd": "external",
+        "Mathlib.Topology.Covering.Basic": "external",
+        "Mathlib.Topology.Separation.Hausdorff": "external"
+      }
+    },
+    "FibreInertiaTwoValues": {
+      "source": "419589075f8b1f2097efa087a2a0e3e028dae419a03fd3a768717830d0771857",
+      "olean": "21701a110ea596fd0b0b5bfedf3362258b4aae32c0518658bea762a017dd04c1",
+      "imports": {
+        "KiwiLean.R405.FibreInertiaTransfer": "overlay:c424d0550148ac59c6bb4f204f24aad59424569fa1f11b308b2455887d1cb554"
+      }
+    },
+    "ActualPlaneReflection": {
+      "source": "8fb45b3a561afcdff581f22612a74b0db05b3e82c2161887216afd7fb17dcc7e",
+      "olean": "7cf03c576dbe763c7759bce05b4961481d512cf9c7d46dca974d661e65c5bb0f",
+      "imports": {
+        "KiwiLean.R405.ActualPlaneDeck": "overlay:3dd87e38f17ecb8cc70722668fd0993e2c549f5c0bdca889d934dfd8557852db",
+        "KiwiLean.R405.IntrinsicStageReflection": "overlay:9e04b8581bca5ef1fd25540340769330ce97bd56644e3381119ca582a443c301"
+      }
+    }
+  }
+}
