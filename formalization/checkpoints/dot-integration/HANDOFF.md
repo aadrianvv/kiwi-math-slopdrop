@@ -186,6 +186,12 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 * **#23**. [The centered no-root probability](../../R033-CENTERED-EXPONENT.md) divided by the fourth power of stationary survival tends to a strictly positive constant. The proof covers arbitrary iid realizations, both signs and leading zeros. The absolute stationary equivalent and nonzero-mean case remain open.
 * **#7**. [The segment criterion](../../KiwiLean/R404/RingRoughExactResult.lean) reduces the snapshot and sharp disk prefactor to domain charts and joint probabilities of ordinary path tests along exact integer dilations. These convergence inputs remain open.
 
+## Single-sign conditioning and the degree-22 check
+
+* **#23**. [Single-sign mark limits](../../KiwiLean/R033/SecondMarkLimits.lean) follow by adjoining an independent experiment. The extra survival probability cancels, retaining even the marks dependent on the unused noise. The [escape bound](../../KiwiLean/R033/SecondEscapeBound.lean) controls the part outside the softened window in the presence of drift.
+* **#7**. The [average probability criterion](../../KiwiLean/R404/RingRoughMeanResult.lean) allows Cesàro averages in the joint segment tests. The proof still requires convergence of those averages and domain charts.
+* **#33**. [Degree 22](../../KiwiLean/S0047/FiniteAtlas22.lean) passed strict checks and kernel replay with its seven certificate blocks.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
