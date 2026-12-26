@@ -163,6 +163,10 @@ PhysicalInteriorBound covers the middle annulus at every exponent γ > 3. Negati
 
 For arbitrary iid centered, variance-one coefficients with a logarithmic second moment of order γ > 3, iid_centered_lower proves a lower bound of n^(-(4β+ε)) along even degrees for every positive ε. Here β is the persistence rate of the stationary sech process. CenteredStationaryLower compares to the actual fourth power of stationary survival with no prefactor assumption. The value 3/16 is still open in Lean. In R404 the two angular reductions now use literal rectangular tests. All new targets passed strict checks and kernel replay.
 
+## Two-sided centered comparison
+
+R033 centered_stationary_upper and centered_stationary_lower now give matching constant-factor upper and lower comparisons to the fourth power of stationary sech survival for strict negativity with full degree. The upper proof adds an independent Gaussian field above the cutoff and compensates it using the finite-window barrier bound. PhysicalEscapeBound controls samples missed by the softened reference wall. UniversalCenteredLower supplies a direct n^(-1-ε) bound for no roots on arbitrary iid spaces. All new targets passed strict checks and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
