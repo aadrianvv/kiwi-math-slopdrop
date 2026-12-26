@@ -1,0 +1,5 @@
+# Degree-27 original-character bindings (source-stage only)
+
+`UNVERIFIED-BINDINGS.patch` records the ten handwritten Lean files for the exact degree-27 endpoint, including the shared degree-26 recurrence adapter as it stood when staged. It is not a checked proof or a ranking change. If an independently checked byte-identical file is already present, skip that file. Apply the remaining new files from the repository root, and run the three generators from the accompanying middle27 directory to fill the numerical sheets; see `RESUME_SPARSE.md`.
+
+The missing signed edge has its own check `Middle27SparseEdge.true_two_column`, separate from the much larger `Middle27SparseComplete.degree_27_optimal` that imports the donor catalogue. First test `Middle27SparseReads`, `Middle27SparseChargeTotal`, `Middle27SparseDistribution`, `SparseFibreSpecht`, and `Middle27GenuineRead`; then the original edge and full theorem. The exact numerical test never needs a nonidentity source Specht character. The rest of entry #33 is separate.

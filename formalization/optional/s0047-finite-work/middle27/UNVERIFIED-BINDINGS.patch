@@ -1,0 +1,670 @@
+diff --git a/formalization/KiwiLean/S0047/TargetSquareSpecht.lean b/formalization/KiwiLean/S0047/TargetSquareSpecht.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/TargetSquareSpecht.lean
+@@ -0,0 +1,92 @@
++import KiwiLean.S0047.TargetSquareSelective
++import KiwiLean.S0047.SpechtCertificate
++import KiwiLean.S0047.SignTransfer
++
++/-! A selected-class criterion for genuine complex Specht square multiplicities.
++Only the values of the source on the selected classes, its irreducible norm,
++and its self-conjugacy enter the two integer inequalities. -/
++namespace KiwiLean.S0047.TargetSquareFibers
++open Finset OAI.Saxl
++noncomputable section
++
++def squareClass (u : Multiset ℕ) := u.bind (reducedPowerPiece 2)
++
++theorem square_inside {n : ℕ} (u : Multiset ℕ) (hu : u ∈ reducedCycleTypes n) :
++    squareClass u ∈ reducedCycleTypes n := by
++  have H := cycleType_mem ((cycleRep n u)^2)
++  simpa only [reducedCycleType_sq, cycleRep_realizes hu, squareClass] using H
++
++theorem self_odd_zero {n : ℕ} {α : YoungDiagram} (a : Tableau n α)
++    (sc : α.transpose = α) (g : Equiv.Perm (Fin n)) (odd : signC g = -1) :
++    (spechtRep a).character g = 0 := by
++  have T := congrFun (specht_char_shape sc (transposeTableau a) a) g
++  have E := char_specht_transpose a g
++  rw [odd, T] at E
++  linear_combination E / 2
++
++def pricedFloor {n : ℕ} (t : Finset (Multiset ℕ)) (x y : Multiset ℕ → ℤ) (L : ℤ) : ℤ :=
++  pair t (classSize n) (fun i => (x i)^2) y + L * ((n.factorial : ℤ) - norm t (classSize n) x)
++
++theorem true_positive_from_two {n : ℕ} {α μ : YoungDiagram}
++    (a : Tableau n α) (t : Tableau n μ) (x y : Multiset ℕ → ℤ)
++    (hx : ∀ g : Equiv.Perm (Fin n), (x g.cycleType : ℂ) = (spechtRep a).character g)
++    (hy : ∀ g : Equiv.Perm (Fin n), (y g.cycleType : ℂ) = (spechtRep t).character g)
++    (P : 0 < pair (reducedCycleTypes n) (classSize n) (fun u => (x u)^2) y +
++              pair (reducedCycleTypes n) (classSize n) (x ∘ squareClass) y ∧
++         0 < pair (reducedCycleTypes n) (classSize n) (fun u => (x u)^2) y -
++              pair (reducedCycleTypes n) (classSize n) (x ∘ squareClass) y) :
++    ∀ p : Bool, 0 < signedMultiplicity a t p := by
++  intro p
++  have full : 0 < correlation (reducedCycleTypes n) (classSize n) (twiceSignedRow p x) y := by
++    cases p with
++    | false =>
++      apply (lt_of_lt_of_eq P.2)
++      unfold pair correlation
++      rw [← Finset.sum_sub_distrib]
++      apply Finset.sum_congr rfl
++      intro i _
++      simp only [Function.comp_apply, twiceSignedRow, squareClass, Bool.false_eq_true, ite_false]
++      ring
++    | true =>
++      apply (lt_of_lt_of_eq P.1)
++      unfold pair correlation
++      rw [← Finset.sum_add_distrib]
++      apply Finset.sum_congr rfl
++      intro i _
++      simp only [Function.comp_apply, twiceSignedRow, squareClass, ite_true]
++      ring
++  apply signedMultiplicity_pos_of_class_certificate a t p x y hx hy (reducedCycleTypes n) (by rfl) full
++  simpa only [sub_self, zero_mul] using sq_pos_of_pos full
++
++theorem actual_signed_both {n : ℕ} {α μ : YoungDiagram} (a : Tableau n α) (t : Tableau n μ)
++    (sc : α.transpose = α) (x y b : Multiset ℕ → ℤ)
++    (hx : ∀ g : Equiv.Perm (Fin n), (x g.cycleType : ℂ) = (spechtRep a).character g)
++    (hy : ∀ g : Equiv.Perm (Fin n), (y g.cycleType : ℂ) = (spechtRep t).character g)
++    (kept : Finset (Multiset ℕ)) (hk : kept ⊆ reducedCycleTypes n) (L : ℤ)
++    (tail : ∀ u ∈ reducedCycleTypes n \ kept, signC (cycleRep n u) = -1 ∨ L ≤ y u)
++    (push : Pushes (reducedCycleTypes n) (classSize n) squareClass y b)
++    (hp : 0 < pricedFloor (n := n) kept x y L)
++    (gap : (n.factorial : ℤ) * norm (reducedCycleTypes n) (classSize n) b <
++      (pricedFloor (n := n) kept x y L)^2) :
++    ∀ p : Bool, 0 < signedMultiplicity a t p := by
++  let _ := specht_irreducible a
++  have nx : norm (reducedCycleTypes n) (classSize n) x = (n.factorial : ℤ) := by
++    apply irreducible_integer_energy (spechtRep a)
++    intro u hu
++    simpa only [cycleRep_realizes hu] using hx (cycleRep n u)
++  have cut : cutFloor (reducedCycleTypes n) kept (classSize n) x y L = pricedFloor (n := n) kept x y L := by
++    simp only [cutFloor, pricedFloor, nx]
++  have z (u : Multiset ℕ) (hu : u ∈ reducedCycleTypes n \ kept) : x u = 0 ∨ L ≤ y u := by
++    rcases tail u hu with odd | ge
++    · left
++      have H := hx (cycleRep n u)
++      rw [cycleRep_realizes (Finset.mem_sdiff.mp hu).1, self_odd_zero a sc _ odd] at H
++      exact_mod_cast H
++    · exact Or.inr ge
++  have P := selective_both hk z (square_inside (n := n)) push
++    (by simpa only [cut] using hp) (by simpa only [cut, nx] using gap)
++  exact true_positive_from_two a t x y hx hy P
++
++#print axioms actual_signed_both
++end
++end KiwiLean.S0047.TargetSquareFibers
+diff --git a/formalization/KiwiLean/S0047/SourceSquareSpecht.lean b/formalization/KiwiLean/S0047/SourceSquareSpecht.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/SourceSquareSpecht.lean
+@@ -0,0 +1,40 @@
++import KiwiLean.S0047.TargetSquareSpecht
++import KiwiLean.S0047.SourceSquareColumnFloor
++import KiwiLean.S0047.SupportCatalogue
++
++/-! Source-only omitted-class bounds for actual irreducible complex Specht
++targets. Neither the centralizer envelope nor the target norm is a hypothesis.
++This variant does not need the source shape to be self-conjugate. -/
++namespace KiwiLean.S0047.TargetSquareFibers
++open Finset OAI.Saxl
++noncomputable section
++
++def centralizerFloor (n : ℕ) (u : Multiset ℕ) : ℤ := Nat.sqrt (centralizerDen n u)
++
++theorem true_source_envelope {n : ℕ} {α μ : YoungDiagram}
++    (a : Tableau n α) (t : Tableau n μ) (x y : Multiset ℕ → ℤ)
++    (hx : ∀ g : Equiv.Perm (Fin n), (x g.cycleType : ℂ) = (spechtRep a).character g)
++    (hy : ∀ g : Equiv.Perm (Fin n), (y g.cycleType : ℂ) = (spechtRep t).character g)
++    (kept : Finset (Multiset ℕ)) (hk : kept ⊆ reducedCycleTypes n)
++    (hp : 0 < lowerBudget (reducedCycleTypes n) kept (classSize n) x y (centralizerFloor n))
++    (gap : norm (reducedCycleTypes n) (classSize n) (x ∘ squareClass) * (n.factorial : ℤ) <
++      (lowerBudget (reducedCycleTypes n) kept (classSize n) x y (centralizerFloor n))^2) :
++    ∀ p : Bool, 0 < signedMultiplicity a t p := by
++  let _ := specht_irreducible t
++  have E : norm (reducedCycleTypes n) (classSize n) y = (n.factorial : ℤ) := by
++    apply irreducible_integer_energy (spechtRep t)
++    intro u hu
++    simpa only [cycleRep_realizes hu] using hy (cycleRep n u)
++  have prices (u : Multiset ℕ) (hu : u ∈ reducedCycleTypes n) :
++      0 < classSize n u ∧ classSize n u * centralizerDen n u = n.factorial := by
++    have H := weight_mul_centralizerDen hu
++    refine ⟨?_, H⟩
++    by_contra! h
++    have h0 : classSize n u = 0 := by omega
++    rw [h0, zero_mul] at H
++    exact (Nat.factorial_ne_zero n) H.symm
++  exact true_positive_from_two a t x y hx hy (exact_source_envelope hk prices E hp gap)
++
++#print axioms true_source_envelope
++end
++end KiwiLean.S0047.TargetSquareFibers
+diff --git a/formalization/KiwiLean/S0047/OneFibreSpecht.lean b/formalization/KiwiLean/S0047/OneFibreSpecht.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/OneFibreSpecht.lean
+@@ -0,0 +1,63 @@
++import KiwiLean.S0047.SquareFiberOneCut
++import KiwiLean.S0047.SourceSquareSpecht
++import KiwiLean.S0047.IdentityCut
++
++/-! A literal signed Specht-square test that reads the source only at identity:
++cancel all involution classes together, and price every other square by its centralizer. -/
++namespace KiwiLean.S0047.TargetSquareFibers
++open Finset OAI.Saxl
++noncomputable section
++
++def classSign (u : Multiset ℕ) : ℤ := (-1)^(u.sum+u.card)
++
++theorem classSign_correct {n : ℕ} (g : Equiv.Perm (Fin n)) : (classSign g.cycleType : ℂ) = signC g := by
++  rw [signC_def, Equiv.Perm.sign_of_cycleType]
++  simp [classSign]
++
++def invCharge (n : ℕ) (y : Multiset ℕ → ℤ) : ℤ :=
++  ∑ i ∈ (reducedCycleTypes n).filter (fun i => squareClass i = 0), (classSize n i:ℤ) * y i
++
++def otherCharge (n : ℕ) (y : Multiset ℕ → ℤ) : ℤ :=
++  ∑ i ∈ (reducedCycleTypes n) \ (reducedCycleTypes n).filter (fun i => squareClass i = 0),
++    (classSize n i:ℤ) * |y i| * centralizerFloor n (squareClass i)
++
++theorem actual_one_fibre {n : ℕ} {α μ : YoungDiagram} (a : Tableau n α) (t : Tableau n μ)
++    (sc : α.transpose = α) (x y : Multiset ℕ → ℤ)
++    (hx : ∀ g : Equiv.Perm (Fin n), (x g.cycleType : ℂ) = (spechtRep a).character g)
++    (hy : ∀ g : Equiv.Perm (Fin n), (y g.cycleType : ℂ) = (spechtRep t).character g) (L : ℤ)
++    (lo : ∀ i ∈ reducedCycleTypes n, i≠0 → classSign i = -1 ∨ L ≤ y i)
++    (gap : |x 0| * |invCharge n y| + otherCharge n y < (x 0)^2*(y 0 - L) + L*(n.factorial:ℤ)) :
++    ∀ p : Bool, 0 < signedMultiplicity a t p := by
++  let _ := specht_irreducible a
++  have nx : norm (reducedCycleTypes n) (classSize n) x = (n.factorial : ℤ) := by
++    apply irreducible_integer_energy (spechtRep a)
++    intro u hu
++    simpa only [cycleRep_realizes hu] using hx (cycleRep n u)
++  have e0 : (0 : Multiset ℕ) ∈ reducedCycleTypes n := by
++    simpa only [Equiv.Perm.cycleType_one] using cycleType_mem (1 : Equiv.Perm (Fin n))
++  apply true_positive_from_two a t x y hx hy
++  apply one_fibre_both (D:=centralizerFloor n) e0
++  · intro i hi hne
++    rcases lo i hi hne with neg | ge
++    · left
++      have z := classSign_correct (cycleRep n i)
++      rw [cycleRep_realizes hi,neg] at z
++      have H := hx (cycleRep n i)
++      rw [cycleRep_realizes hi,self_odd_zero a sc _ (by simpa using z.symm)] at H
++      exact_mod_cast H
++    · exact Or.inr ge
++  · intro i hi _
++    have h := square_inside (n:=n) i hi
++    have pr := weight_mul_centralizerDen h
++    have po : 0 < classSize n (squareClass i) := by
++      by_contra! hn
++      have E : classSize n (squareClass i) = 0 := by omega
++      rw [E,zero_mul] at pr
++      exact (Nat.factorial_ne_zero n) pr.symm
++    exact row_entry_abs h po pr nx
++  · unfold oneCharge floor
++    simpa only [classSize_empty, Nat.cast_one, one_mul, nx,invCharge,otherCharge] using gap
++
++#print axioms actual_one_fibre
++end
++end KiwiLean.S0047.TargetSquareFibers
+diff --git a/formalization/KiwiLean/S0047/OneFibreOrdered.lean b/formalization/KiwiLean/S0047/OneFibreOrdered.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/OneFibreOrdered.lean
+@@ -0,0 +1,65 @@
++import KiwiLean.S0047.OneFibreSpecht
++import KiwiLean.S0047.FiniteClassListEnergy
++
++/-! Bring a single exact test on the ordered original class list all the way to
++both true signed multiplicities. Only the identity source dimension is read. -/
++namespace KiwiLean.S0047.TargetSquareFibers
++open Finset OAI.Saxl
++noncomputable section
++
++def classTriple (n : ℕ) (L : ℤ) (y : Multiset ℕ→ℤ) (u : Multiset ℕ) : ℤ × ℤ × ℤ :=
++  (if classSign u ≠ -1 ∧ y u < L then 1 else 0,
++   if squareClass u=0 then (classSize n u:ℤ)*y u else 0,
++   if squareClass u=0 then 0 else (classSize n u:ℤ) * |y u| * centralizerFloor n (squareClass u))
++
++private theorem threeSums {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι→ℤ×ℤ×ℤ) :
++  (∑ i ∈ s, f i) = (∑ i ∈ s, (f i).1,∑ i ∈ s, (f i).2.1,∑ i ∈ s, (f i).2.2) := by
++  induction s using Finset.induction_on with
++  | empty => rfl
++  | insert j u hu ih => simp only [Finset.sum_insert hu,ih];rfl
++
++theorem ordered_class_sum {A : Type*} [AddCommMonoid A] (n : ℕ) (f : Multiset ℕ→A) :
++    ∑ i ∈ reducedCycleTypes n, f i = ((quickPartitionRows n n).map (fun r => f (rowCutType r))).sum := by
++  rw [←quickClassCatalogue_eq n]
++  unfold quickClassCatalogue
++  rw [List.sum_toFinset _ (quickCut_nodup n),List.map_map]
++  rfl
++
++theorem honest_ordered_fibre {n : ℕ} {α μ : YoungDiagram} (a : Tableau n α) (t : Tableau n μ)
++    (sc : α.transpose = α) (x y : Multiset ℕ → ℤ)
++    (hx : ∀ g : Equiv.Perm (Fin n), (x g.cycleType : ℂ) = (spechtRep a).character g)
++    (hy : ∀ g : Equiv.Perm (Fin n), (y g.cycleType : ℂ) = (spechtRep t).character g)
++    (L F R : ℤ)
++    (checked : ((quickPartitionRows n n).map (fun r => classTriple n L y (rowCutType r))).sum = (0,F,R))
++    (gap : |x 0| * |F| + R < (x 0)^2*(y 0 - L) + L*(n.factorial:ℤ)) :
++    ∀ p : Bool, 0 < signedMultiplicity a t p := by
++  have H := (ordered_class_sum n (classTriple n L y)).trans checked
++  rw [threeSums] at H
++  have H0 := congrArg Prod.fst H
++  have HF := congrArg (fun v : ℤ×ℤ×ℤ => v.2.1) H
++  have HR := congrArg (fun v : ℤ×ℤ×ℤ => v.2.2) H
++  change (∑ i ∈ reducedCycleTypes n, if classSign i ≠ -1 ∧ y i<L then (1:ℤ) else 0) = 0 at H0
++  change (∑ i ∈ reducedCycleTypes n, if squareClass i=0 then (classSize n i:ℤ)*y i else 0) = F at HF
++  change (∑ i ∈ reducedCycleTypes n, if squareClass i=0 then 0 else (classSize n i:ℤ) * |y i| * centralizerFloor n (squareClass i)) = R at HR
++  apply actual_one_fibre a t sc x y hx hy L
++  · intro j hj _
++    by_contra! h
++    have b : ∀ i ∈ reducedCycleTypes n, (0:ℤ) ≤ if classSign i ≠ -1 ∧ y i<L then 1 else 0 := by
++      intro i _;split <;> decide
++    have z := Finset.single_le_sum (f:=fun i => if classSign i ≠ -1 ∧ y i<L then (1:ℤ) else 0) b hj
++    rw [H0,if_pos h] at z
++    omega
++  · have F' : invCharge n y = F := by simpa only [invCharge,Finset.sum_filter] using HF
++    have E : reducedCycleTypes n \ (reducedCycleTypes n).filter (fun i => squareClass i=0) =
++        (reducedCycleTypes n).filter (fun i => squareClass i≠0) := by
++      ext i
++      by_cases h : squareClass i=0 <;> simp [h]
++    have R' : otherCharge n y = R := by
++      unfold otherCharge
++      rw [E,Finset.sum_filter]
++      simpa only [ite_not] using HR
++    simpa only [F',R'] using gap
++
++#print axioms honest_ordered_fibre
++end
++end KiwiLean.S0047.TargetSquareFibers
+diff --git a/formalization/KiwiLean/S0047/SparseFibreSpecht.lean b/formalization/KiwiLean/S0047/SparseFibreSpecht.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/SparseFibreSpecht.lean
+@@ -0,0 +1,93 @@
++import KiwiLean.S0047.OneFibreSpecht
++import KiwiLean.S0047.SquareSparseFibre
++
++/-! Sparse certificate needing no nonidentity source value and only the retained
++true target values. Unread target values and all nonidentity source values are
++priced by the true irreducible row norms and the literal centralizers. -/
++namespace KiwiLean.S0047.TargetSquareFibers
++open Finset OAI.Saxl
++noncomputable section
++
++def unpaid (n : ℕ) (t : Finset (Multiset ℕ)) : ℤ :=
++  ∑ i ∈ reducedCycleTypes n \ t, (classSize n i:ℤ)*(centralizerFloor n (squareClass i))^2
++
++def dimFloor (n : ℕ) (a b L : ℤ) := a^2*(b-L)+L*(n.factorial:ℤ)
++
++private theorem cut_congr {ι : Type*} [DecidableEq ι] {t : Finset ι} {w : ι→ℕ}
++    {sq : ι→ι} {y z D : ι→ℤ} (shared : ∀ i∈t, y i=z i) :
++    sparseCharge t w sq y D = sparseCharge t w sq z D ∧ norm t w y=norm t w z := by
++  constructor
++  · unfold sparseCharge
++    apply Finset.sum_congr rfl
++    intro j _
++    have E : (∑ i ∈ t with sq i=j, (w i:ℤ)*y i) = ∑ i ∈ t with sq i=j, (w i:ℤ)*z i :=
++      Finset.sum_congr rfl fun i hi => by rw [shared i (Finset.mem_filter.mp hi).1]
++    rw [E]
++  · unfold norm
++    exact Finset.sum_congr rfl fun i hi => by rw [shared i hi]
++
++private theorem trueEntry {n : ℕ} {u : Multiset ℕ} {z : Multiset ℕ → ℤ}
++    (hu : u ∈ reducedCycleTypes n) (nor : norm (reducedCycleTypes n) (classSize n) z = (n.factorial:ℤ)) :
++    |z u| ≤ centralizerFloor n u := by
++  have p := weight_mul_centralizerDen hu
++  have w : 0 < classSize n u := by
++    by_contra! h
++    have E : classSize n u=0 := by omega
++    rw [E,zero_mul] at p
++    exact (Nat.factorial_ne_zero n) p.symm
++  exact row_entry_abs hu w p nor
++
++theorem true_sparse_fibres {n : ℕ} {α μ : YoungDiagram} (a : Tableau n α) (tgt : Tableau n μ)
++    (sc : α.transpose=α) (x y z : Multiset ℕ→ℤ)
++    (hx : ∀ g : Equiv.Perm (Fin n), (x g.cycleType:ℂ)=(spechtRep a).character g)
++    (hy : ∀ g : Equiv.Perm (Fin n), (y g.cycleType:ℂ)=(spechtRep tgt).character g)
++    (t : Finset (Multiset ℕ)) (ht : t ⊆ reducedCycleTypes n) (shared : ∀ i∈t, y i=z i) (L : ℤ)
++    (floorChecks : ∀ i ∈ reducedCycleTypes n, i≠0 → classSign i = -1 ∨
++        (i ∈ t ∧ L≤z i) ∨ centralizerFloor n i ≤ -L)
++    (hp : sparseCharge t (classSize n) squareClass z (centralizerFloor n) < dimFloor n (x 0) (y 0) L)
++    (gap : unpaid n t*((n.factorial:ℤ)-norm t (classSize n) z) <
++      (dimFloor n (x 0) (y 0) L - sparseCharge t (classSize n) squareClass z (centralizerFloor n))^2) :
++    ∀ p : Bool, 0 < signedMultiplicity a tgt p := by
++  let _ := specht_irreducible a
++  let _ := specht_irreducible tgt
++  have nx : norm (reducedCycleTypes n) (classSize n) x = (n.factorial:ℤ) := by
++    apply irreducible_integer_energy (spechtRep a)
++    intro u hu;simpa only [cycleRep_realizes hu] using hx (cycleRep n u)
++  have ny : norm (reducedCycleTypes n) (classSize n) y = (n.factorial:ℤ) := by
++    apply irreducible_integer_energy (spechtRep tgt)
++    intro u hu;simpa only [cycleRep_realizes hu] using hy (cycleRep n u)
++  obtain ⟨ce,ee⟩ := cut_congr (w:=classSize n) (D:=centralizerFloor n) (sq:=squareClass) shared
++  have e0 : (0 : Multiset ℕ) ∈ reducedCycleTypes n := by
++    simpa only [Equiv.Perm.cycleType_one] using cycleType_mem (1 : Equiv.Perm (Fin n))
++  have lo : ∀ i∈reducedCycleTypes n, i≠0 → x i=0 ∨ L≤y i := by
++    intro i hi hne
++    rcases floorChecks i hi hne with neg | ⟨hit,hl⟩ | cent
++    · left
++      have zc := classSign_correct (cycleRep n i)
++      rw [cycleRep_realizes hi,neg] at zc
++      have H := hx (cycleRep n i)
++      rw [cycleRep_realizes hi,self_odd_zero a sc _ (by simpa using zc.symm)] at H
++      exact_mod_cast H
++    · exact Or.inr (by rwa [shared i hit])
++    · have b := trueEntry hi ny
++      have d := neg_abs_le (y i)
++      exact Or.inr (by omega)
++  have ordinary := ordinary_floor (w:=classSize n) e0 lo
++  simp only [floor,classSize_empty,Nat.cast_one,one_mul,nx] at ordinary
++  apply true_positive_from_two a tgt x y hx hy
++  apply sparse_fibres_both (D:=centralizerFloor n) (U:=unpaid n t) (K:=dimFloor n (x 0) (y 0) L) ht _ ny _ ordinary
++  · intro j hj
++    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hj
++    exact trueEntry (square_inside i (ht hi)) nx
++  · apply Finset.sum_le_sum
++    intro i hi
++    have E := trueEntry (square_inside i (Finset.mem_sdiff.mp hi).1) nx
++    have P := pow_le_pow_left₀ (abs_nonneg _) E 2
++    rw [sq_abs] at P
++    exact mul_le_mul_of_nonneg_left P (by positivity)
++  · rwa [ce]
++  · rwa [ce,ee]
++
++#print axioms true_sparse_fibres
++end
++end KiwiLean.S0047.TargetSquareFibers
+diff --git a/formalization/KiwiLean/S0047/Finite26DirectAgrees.lean b/formalization/KiwiLean/S0047/Finite26DirectAgrees.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/Finite26DirectAgrees.lean
+@@ -0,0 +1,22 @@
++import KiwiLean.S0047.FiniteFastCharacter
++import KiwiLean.S0047.FiniteOracle26NativeChars
++
++namespace KiwiLean.S0047.FiniteAtlas26.Compact
++
++noncomputable section
++set_option maxHeartbeats 0
++set_option maxRecDepth 35000
++
++/-- The portable integer recursion is the canonical checked character recursion. -/
++theorem direct_agrees : NativeChars.directEndpoint = directEndpoint := by
++  funext u c
++  induction c generalizing u with
++  | nil => rfl
++  | cons k c ih =>
++    rw [NativeChars.directEndpoint.eq_def u (k :: c), directEndpoint.eq_def u (k :: c)]
++    simp only [ih]
++
++#print axioms direct_agrees
++
++end
++end KiwiLean.S0047.FiniteAtlas26.Compact
+diff --git a/formalization/KiwiLean/S0047/Middle27GenuineRead.lean b/formalization/KiwiLean/S0047/Middle27GenuineRead.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/Middle27GenuineRead.lean
+@@ -0,0 +1,47 @@
++import KiwiLean.S0047.Finite26DirectAgrees
++import KiwiLean.S0047.FiniteShortPrefix
++import KiwiLean.S0047.Middle27TrueArithmetic
++import KiwiLean.S0047.FiniteClassListEnergy
++
++/-! The two-row rim-hook read on a literal partition represents the genuine
++two-column irreducible at the original 27-letter conjugacy class. -/
++namespace KiwiLean.S0047.Middle27Genuine
++open Finset YoungDiagram OAI.Saxl Shape
++noncomputable section
++
++theorem nativeRows (t n k : ℕ) : KiwiLean.S0047.rowsFuel t n k = Middle27Single.rowsFuel t n k := by
++  induction t generalizing n k with
++  | zero => cases n <;> rfl
++  | succ t ih =>
++    cases n with
++    | zero => rfl
++    | succ n =>
++      cases k with
++      | zero => rfl
++      | succ k => simp only [KiwiLean.S0047.rowsFuel,Middle27Single.rowsFuel,ih]
++
++theorem actual_rows : quickPartitionRows 27 27 = Middle27Single.rowsFuel 54 27 27 := nativeRows _ _ _
++
++def sourceRows : List ℕ := [8,6,4,3,2,2,1,1]
++def targetRows : List ℕ := [2,2,2,2,2,2,2,2,2,2,2,2,2,1]
++
++def y : Multiset ℕ→ℤ := shortTarget 27 directEndpoint targetRows
++def toy (u : Multiset ℕ) : ℤ := Middle27Single.edgeRow (quickFullRows 27 u)
++
++theorem row_of {v : List ℕ} (hv : v ∈ quickPartitionRows 27 27) : quickFullRows 27 (rowCutType v) = v := by
++  rw [quickPartitionRows_eq] at hv
++  exact quickFullRows_cut _ _ ((mem_partitionRows _ _ _).mp hv)
++
++theorem valued (v : List ℕ) (hv : v ∈ quickPartitionRows 27 27) :
++    y (rowCutType v) = Middle27True.value v := by
++  have short : readRow targetRows 0 < targetRows.length := by decide
++  have turned : turnedRows targetRows=[14,13] := by decide
++  unfold y shortTarget Middle27True.value
++  rw [if_pos short,turned,row_of hv,FiniteAtlas26.Compact.direct_agrees]
++  rfl
++
++theorem toy_at {v : List ℕ} (hv : v ∈ quickPartitionRows 27 27) :
++    toy (rowCutType v) = Middle27Single.edgeRow v := by simp only [toy,row_of hv]
++
++end
++end KiwiLean.S0047.Middle27Genuine
+diff --git a/formalization/KiwiLean/S0047/Middle27SparseBind.lean b/formalization/KiwiLean/S0047/Middle27SparseBind.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/Middle27SparseBind.lean
+@@ -0,0 +1,139 @@
++import KiwiLean.S0047.Middle27GenuineRead
++import KiwiLean.S0047.Middle27SparseReads
++import KiwiLean.S0047.Middle27SparseChargeTotal
++import KiwiLean.S0047.Middle27SparseDistribution
++import KiwiLean.S0047.SparseFibreSpecht
++import KiwiLean.S0047.OneFibreOrdered
++
++/-! Original side, coordinate, and class list of the true 336-value witness.
++Class filters and cancelled fibres are identified before doing any arithmetic. -/
++namespace KiwiLean.S0047.Middle27Sparse
++open Finset OAI.Saxl Middle27Genuine TargetSquareFibers
++noncomputable section
++set_option maxHeartbeats 0
++set_option maxRecDepth 35000
++
++def kept : Finset (Multiset ℕ) := (reducedCycleTypes 27).filter fun u => active u
++
++theorem selected_rows : selected=(quickPartitionRows 27 27).filter (active ∘ rowCutType) := by
++  rw [actual_rows]
++  exact selected_exact.symm
++
++theorem kept_array : kept = (selected.map rowCutType).toFinset := by
++  rw [selected_rows,←List.filter_map,List.toFinset_filter]
++  exact congrArg (fun s : Finset (Multiset ℕ) => s.filter fun u => active u) (quickClassCatalogue_eq 27).symm
++
++theorem selected_unique : (selected.map rowCutType).Nodup := by
++  rw [selected_rows,←List.filter_map]
++  exact (quickCut_nodup 27).filter _
++
++theorem original_of_selected {r : List ℕ} (hr : r∈ selected) : r ∈ quickPartitionRows 27 27 := by
++  rw [selected_rows] at hr
++  exact (List.mem_filter.mp hr).1
++
++theorem kept_sum {A : Type*} [AddCommMonoid A] (f : Multiset ℕ→A) :
++    ∑ i ∈ kept, f i = (selected.map fun r => f (rowCutType r)).sum := by
++  rw [kept_array,List.sum_toFinset _ selected_unique,List.map_map]
++  rfl
++
++theorem paid_row : ∀ i∈kept, y i=toy i := by
++  intro i hi
++  rw [kept_array,List.mem_toFinset,List.mem_map] at hi
++  obtain ⟨r,hr,rfl⟩:=hi
++  have H := of_decide_eq_true (List.all_eq_true.mp all_true_reads r hr)
++  have Hv := original_of_selected hr
++  exact (valued r Hv).trans (H.trans (toy_at Hv).symm)
++
++theorem lower_test : ∀ i ∈ reducedCycleTypes 27, i≠0 →
++    classSign i = -1 ∨ (i∈kept ∧ -25194≤toy i) ∨ centralizerFloor 27 i ≤ 25194 := by
++  intro i hi _
++  by_cases inside : i ∈ kept
++  · have eq := inside
++    rw [kept_array,List.mem_toFinset,List.mem_map] at eq
++    obtain ⟨r,hr,rfl⟩:=eq
++    have H := of_decide_eq_true (List.all_eq_true.mp lower_paid r hr)
++    change Middle27True.eps (Middle27True.cutType r) = -1 ∨ -25194 ≤ Middle27Single.edgeRow r at H
++    rcases H with neg|pos
++    · exact Or.inl neg
++    · exact Or.inr (Or.inl ⟨inside,(toy_at (original_of_selected hr)).symm ▸ pos⟩)
++  · by_cases odd : classSign i = -1
++    · exact Or.inl odd
++    · have off : active i ≠ true := fun act => inside (Finset.mem_filter.mpr ⟨hi,act⟩)
++      have small : cap i ≤ 25194 := by
++        by_contra! h
++        exact off (decide_eq_true (Or.inl ⟨h,odd⟩))
++      exact Or.inr (Or.inr (by exact_mod_cast small))
++
++theorem true_paid_energy : norm kept (classSize 27) toy = 13730289044810384093126400 := by
++  unfold norm
++  rw [kept_sum]
++  apply Eq.trans _ known_energy
++  apply congrArg List.sum
++  apply List.map_congr_left
++  intro r hr
++  rw [toy_at (original_of_selected hr)]
++  rfl
++
++private theorem castSum {α : Type*} (r : List α) (f : α→ℕ) :
++    (r.map (fun x => (f x:ℤ))).sum = ((r.map f).sum : ℕ) := by
++  induction r with
++  | nil => rfl
++  | cons _ s h => simp [h]
++
++theorem true_unpaid : unpaid 27 kept = 2189511335484075233533856620498403337 := by
++  have eq : reducedCycleTypes 27 \ kept = (reducedCycleTypes 27).filter (fun i => active i ≠ true) := by
++    ext i
++    by_cases h : active i = true <;> simp [kept,h]
++  unfold unpaid
++  rw [eq,Finset.sum_filter,ordered_class_sum]
++  calc
++    _ = ((quickPartitionRows 27 27).map fun r => (unseenTerm r:ℤ)).sum := by
++      apply congrArg List.sum
++      apply List.map_congr_left
++      intro r _
++      by_cases h : want r = true
++      · change (if ¬want r=true then _ else 0) = ((if want r then 0 else _:ℕ):ℤ)
++        simp only [h,not_true_eq_false,ite_false,ite_true,Nat.cast_zero]
++      · change (if ¬want r=true then _ else 0) = ((if want r then 0 else _:ℕ):ℤ)
++        simp only [h,not_false_eq_true,ite_true,ite_false,Nat.cast_mul,Nat.cast_pow]
++        rfl
++    _ = _ := by rw [castSum,actual_rows,unpaid_energy];norm_num
++
++theorem true_fibre (q : Multiset ℕ) :
++    (∑ i ∈ kept with squareClass i=q, (classSize 27 i:ℤ)*toy i) = signedCharge q := by
++  rw [Finset.sum_filter,kept_sum]
++  apply congrArg List.sum
++  apply List.map_congr_left
++  intro r hr
++  rw [toy_at (original_of_selected hr)]
++  rfl
++
++theorem true_charge_le : sparseCharge kept (classSize 27) squareClass toy (centralizerFloor 27)
++    ≤ 9792669058287848556542080211520 := by
++  let f (q : Multiset ℕ) := (cap q:ℤ)*|signedCharge q|
++  have inc : kept.image squareClass ⊆ tags.toFinset := by
++    intro q hq
++    obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hq
++    rw [kept_array,List.mem_toFinset,List.mem_map] at hi
++    obtain ⟨r,hr,rfl⟩:=hi
++    exact List.mem_toFinset.mpr (of_decide_eq_true (List.all_eq_true.mp tags_cover r hr))
++  calc
++    _ = ∑ q ∈ kept.image squareClass, f q := by
++      unfold sparseCharge
++      exact Finset.sum_congr rfl fun q _ => by rw [true_fibre];rfl
++    _ ≤ ∑ q ∈ tags.toFinset, f q := Finset.sum_le_sum_of_subset_of_nonneg inc fun q _ _ => by dsimp [f];positivity
++    _ = (fibres.map priceTerm).sum := by
++      rw [List.sum_toFinset _ tags_distinct]
++      unfold tags
++      rw [List.map_map]
++      apply congrArg List.sum
++      apply List.map_congr_left
++      intro v hv
++      have E : signedCharge (v.1:Multiset ℕ)=v.2 := of_decide_eq_true (List.all_eq_true.mp all_charges v hv)
++      change (cap (v.1:Multiset ℕ):ℤ)*|signedCharge (v.1:Multiset ℕ)|=(cap (v.1:Multiset ℕ):ℤ)*|v.2|
++      rw [E]
++    _ = _ := charge_total
++
++#print axioms true_charge_le
++end
++end KiwiLean.S0047.Middle27Sparse
+diff --git a/formalization/KiwiLean/S0047/Middle27SparseEdge.lean b/formalization/KiwiLean/S0047/Middle27SparseEdge.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/Middle27SparseEdge.lean
+@@ -0,0 +1,32 @@
++import KiwiLean.S0047.Middle27SparseBind
++
++/-! Degree 27 using the true 336-value sparse target bill and the degree-21
++rectangle donor. No nonidentity source character is requested. -/
++namespace KiwiLean.S0047.Middle27Sparse
++open Finset YoungDiagram OAI.Saxl Shape Middle27Genuine TargetSquareFibers
++noncomputable section
++set_option maxHeartbeats 0
++set_option maxRecDepth 35000
++
++theorem true_two_column {α μ : YoungDiagram} (a : Tableau 27 α) (t : Tableau 27 μ)
++    (hs : α.rowLens=sourceRows) (sc : α.transpose=α) (ht : μ.rowLens=targetRows)
++    (p : Bool) : 0 < signedMultiplicity a t p := by
++  let x := shortTarget 27 directEndpoint sourceRows
++  have hx (g : Equiv.Perm (Fin 27)) : (x g.cycleType : ℂ)=(spechtRep a).character g := by
++    simpa only [hs,x] using shortTarget_genuine a le_rfl directEndpoint (directEndpoint_correct 27) g
++  have hy (g : Equiv.Perm (Fin 27)) : (y g.cycleType : ℂ)=(spechtRep t).character g := by
++    simpa only [ht,y] using shortTarget_genuine t le_rfl directEndpoint (directEndpoint_correct 27) g
++  have X : x 0=12760912164000 := by decide +kernel
++  have Y : y 0=2674440 := by decide +kernel
++  have ordinary : dimFloor 27 (x 0) (y 0) (-25194) = 165276597299124395203191072000000 := by rw [X,Y];decide +kernel
++  let F : ℤ := 9792669058287848556542080211520
++  have lo : F < dimFloor 27 (x 0) (y 0) (-25194) := by rw [ordinary];decide
++  apply true_sparse_fibres a t sc x y toy hx hy kept
++    (Finset.filter_subset _ _) paid_row (-25194) lower_test (true_charge_le.trans_lt lo) _ p
++  rw [true_unpaid,true_paid_energy,ordinary]
++  refine lt_of_lt_of_le (b:=(165276597299124395203191072000000-F)^2) (by decide +kernel) ?_
++  exact pow_le_pow_left₀ (by dsimp [F];decide) (sub_le_sub_left true_charge_le _) 2
++
++#print axioms true_two_column
++end
++end KiwiLean.S0047.Middle27Sparse
+diff --git a/formalization/KiwiLean/S0047/Middle27SparseComplete.lean b/formalization/KiwiLean/S0047/Middle27SparseComplete.lean
+new file mode 100644
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/Middle27SparseComplete.lean
+@@ -0,0 +1,27 @@
++import KiwiLean.S0047.Middle27SparseEdge
++import KiwiLean.S0047.FiniteTwentySevenEdges
++import KiwiLean.S0047.FinitePair21Complete
++
++/-! Degree 27 using the true 336-value sparse target bill and the degree-21
++rectangle donor. No nonidentity source character is requested. -/
++namespace KiwiLean.S0047.Middle27Sparse
++open Finset YoungDiagram OAI.Saxl Shape Middle27Genuine FiniteCore.TwentySeven TargetSquareFibers
++noncomputable section
++set_option maxHeartbeats 0
++set_option maxRecDepth 35000
++
++theorem true_edge : Edge := by
++  intro μ t eq p
++  let a := canonicalTableau _ (finiteSource_card 17)
++  have shape : (finiteSource 17).rowLens=sourceRows := by
++    change (ofRowLens (finiteSourceRows 17) _).rowLens = sourceRows
++    rw [rowLens_ofRowLens_eq_self (by decide : ∀ x ∈ finiteSourceRows 17, 0 < x)]
++    rfl
++  exact Occurs.from_one a t (true_two_column a t shape (finiteSource_self_conjugate 17) eq p)
++
++theorem degree_27_optimal (a : Tableau 27 (finiteSource 17)) : OptimalSplitSource a :=
++  degree_27_of_edges FiniteCore.Pieces.Rect21.rectangle true_edge a
++
++#print axioms degree_27_optimal
++end
++end KiwiLean.S0047.Middle27Sparse
