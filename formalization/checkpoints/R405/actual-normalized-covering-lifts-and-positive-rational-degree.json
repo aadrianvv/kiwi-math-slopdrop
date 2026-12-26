@@ -1,0 +1,35 @@
+{
+  "scope": "R405: normalize actual covering lifts and exclude injectivity in degree at least two",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "NormalizedCoveringLifts": {
+      "source": "7391efa6cdd794c23dedf0ec89ae2c6a46a43440032a02d00bd5a24520dc51e4",
+      "olean": "9a4a507bf693b85e3c47bb355d6a25f3ca1cc566e663667b6e7d29eaec47df44",
+      "imports": {
+        "KiwiLean.R405.DeckCentralizer": "overlay:5216051a62b470b73c3e4f1102c5b5034f0a7ac2dd02955560fe7ed8f1aa9ece",
+        "Mathlib.Topology.CompactOpen": "external",
+        "Mathlib.Topology.Compactification.OnePoint.Basic": "external",
+        "Mathlib.Topology.Homotopy.Lifting": "external"
+      }
+    },
+    "RationalDegreeNoninjective": {
+      "source": "3d92a163b9ff69b08152e467d7cb22b429219bd91130beb7e3720c14a6e1e3f9",
+      "olean": "dca2738e6b27141a74c7a92cdb85e8ed3b44f44c5271438414b4b855e3ffdce9",
+      "imports": {
+        "KiwiLean.R405.RationalSphereCharts": "overlay:3ab3b04b50742cfcf518c974befda4059bd7fe028ccc5adfbc9302a5dea0f25d",
+        "Mathlib.Analysis.Complex.Polynomial.Basic": "external",
+        "Mathlib.RingTheory.RootsOfUnity.Complex": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
