@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-26",
+  "base": "ffa5defbee1735590a2b9dc4b92cb208507b5541",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual compact smooth trial and variational upper for a finite union of displaced radius-shrunk balls; physical positive chart-cell lower mass for a Nash mesh; compact positive self-adjoint proximal resolvent from true weak attainment and compact sublevels; abstract strong infinite-potential subsequence control. Does not assert the full cover law or the path/heat identification.",
+  "terminal_observations": {
+    "FiniteObstacleTrial": 3.83,
+    "QuadraticProximalResolvent": 4.15,
+    "GenuineNashCellMass": 3.8,
+    "CompactPenaltyLimit": 3.83
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "FiniteObstacleTrial": {
+      "imports": {
+        "KiwiLean.S0003.SharpTrialCapacity": "overlay:fcc586945eb77a22217594848c206064a054b0540d4b6a33910e6767746b5124",
+        "KiwiLean.S0003.StarFiniteRadius": "overlay:b16e8b3785a6edaeaa94c4fa97ee5d3c9c392cf0e0c54b38a7057cc5b89827ab"
+      },
+      "source": "6f283805dcc58b8105760d7639e73704f9cf4235e8ac2dc1a41b265b50f25870",
+      "git_blob": "c396a328d0282cbe9f276774309a278bc3b32774",
+      "object_sha256": "540015d7d55ba0af517db8dd870c39c154bed17bb5ec5489c4d8090c5d794573",
+      "audited": [
+        "actual_finite_obstacle_trial",
+        "actual_finite_obstacle_capacity_upper"
+      ]
+    },
+    "QuadraticProximalResolvent": {
+      "imports": {
+        "KiwiLean.S0003.ShiftedWeakEquation": "overlay:2df2bcffe602363946e6ba0dfb400b2ca7b23893c517d799e4c39871e0bd2da3",
+        "Mathlib.Analysis.Normed.Operator.Basic": "external",
+        "Mathlib.Analysis.Normed.Operator.Compact.Basic": "external"
+      },
+      "source": "d750b3ae1bc943b47092450af8fe8812568888d178bf8a525e76b0bdfb282bdd",
+      "git_blob": "86febef4dcebf19e75ebc9989952c9518eaa2c4c",
+      "object_sha256": "dd5ae9c9c158e74a481208549d49d1907cb12694f1b2e9b334c0448d02e83856",
+      "audited": [
+        "construct_proximal_resolvent"
+      ]
+    },
+    "GenuineNashCellMass": {
+      "imports": {
+        "KiwiLean.S0003.GenuineChartPatchMass": "overlay:fd2e8e3ea2b4358e1ca950105295307480bc3b77f71d90baaf239d1e774f4d39",
+        "KiwiLean.S0003.RiemannianCoreSelection": "overlay:a427c776923cfdcaa89eaacd47a6b291ec51bd69f82fde33f0579b2164c77ec8",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar": "external"
+      },
+      "source": "4a9bf4a0b45673984e429dc6fd924af5633fbeece6d62aaa609a31233509832e",
+      "git_blob": "bab8fd8e8fc62c6df53a6583ad39787892c47449",
+      "object_sha256": "86db2d9617313e3d71aaea51180156b4af3e4a38ef89ef588275c637a446d2b2",
+      "audited": [
+        "true_chart_cell_volume_floor"
+      ]
+    },
+    "CompactPenaltyLimit": {
+      "imports": {
+        "Mathlib.Analysis.SpecificLimits.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Algebra.Order.Field": "external",
+        "Mathlib.Topology.Sequences": "external"
+      },
+      "source": "78b153dcdbeb7ff7a6cd7d18f103e0f09b72bcfe458b6c879cca61bef628868a",
+      "git_blob": "112cd78a4234ba7dfd4d3f442585708c0944408d",
+      "object_sha256": "68867075849f7eba4cf9bea2d02283488caeb899ce57ce6473e1ff307c554749",
+      "audited": [
+        "compact_finite_penalty_limit"
+      ]
+    }
+  }
+}
