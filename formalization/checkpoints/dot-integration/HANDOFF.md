@@ -456,6 +456,15 @@ The argument accepts any tableau on the stated source shape. The
 kernel replay covered the 45 new modules and the shared tree module.
 This advances the finite residual only. The full ranked entry stays open.
 
+## S0003 — scaled capacities and initial hits (160 modules)
+
+`Green.green_groups` derives the finite relative vacancy test from
+the separated-target hypotheses, including the empty layer.
+`Green.heat_targets` supplies the required one-unit estimate for
+distant starts under deterministic-time heat-kernel and volume bounds.
+The eleven new modules passed strict compilation and kernel replay.
+The analytic identification with the killed process still has to be proved.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
