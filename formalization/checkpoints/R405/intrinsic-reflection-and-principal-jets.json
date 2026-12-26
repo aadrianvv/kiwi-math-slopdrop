@@ -1,0 +1,34 @@
+{
+  "scope": "R405: descend the actual reflection across ramified charts and cancel finite principal jets",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "RealPrimitiveCharts": {
+      "source": "b3cbe7f7bbc954ed55453abd9dc296db707b4eb08b6c2729e5180dc1b96016ee",
+      "olean": "f5f8581ffed38aec3e59c3afc415aeadb0a65abdf2b926496970e2c1085a2c2a",
+      "imports": {
+        "KiwiLean.R405.RamifiedHolomorphicDescent": "overlay:27a96172c5b8d4a33a22f04306e3d30133c26c8f6825f0797559f19ad0b43152",
+        "KiwiLean.R405.SchwarzAnalyticTrace": "overlay:8c5ee77680750ea0343abf0bb646643d6d2e1e8fee82bfb63818167ce08c2a6c"
+      }
+    },
+    "PrincipalJets": {
+      "source": "83384f28dea16737784ad984f36129e18da9afab94fce1056c66ba74f274fd76",
+      "olean": "f1dc1f206d55a912d011d42450bd2eeaf47d665ffa8e80e7ca32a97035ace69f",
+      "imports": {
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "external",
+        "Mathlib.Analysis.Calculus.DSlope": "external",
+        "Mathlib.LinearAlgebra.Dimension.Constructions": "external",
+        "Mathlib.LinearAlgebra.Dimension.Finite": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
