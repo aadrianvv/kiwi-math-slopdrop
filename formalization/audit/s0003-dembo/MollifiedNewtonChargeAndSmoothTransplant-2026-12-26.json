@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-26",
+  "base": "629c79c3f26468e04318388669b4e133a615e9c5",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Exact integrated positive Newton source on Euclidean physical balls, including moving regularization and fixed-ball mass limit. Independently, genuine C1 zero extension of a compact obstacle test on the manifold and exact one values. No killed Green law or full cover-time assertion.",
+  "terminal_observations": {
+    "NewtonMollifier": 4.25,
+    "SmoothTrialTransplant": 3.06
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "NewtonMollifier": {
+      "imports": {
+        "KiwiLean.S0003.BallAngularRead": "overlay:ec490c53e933fc321240ce83eb44310f9fe440389f0ab356663557beff21a642",
+        "Mathlib.Analysis.Calculus.Deriv.Pow": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv": "external",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "external"
+      },
+      "source": "8e79675ac7e904dd7243de5485f5c30b8ede035330da6294eacb1077d3f5afbd",
+      "git_blob": "fca16adee0301f4a8e7ef25c33565cea0d20f926",
+      "object_sha256": "d2ebffa797885f5d311b7f1f67c2f4e11a9559d3c5cc208e0e4b27dbf8e93839",
+      "audited": [
+        "newton_mass_fraction_derivative",
+        "actual_newton_mollifier_ball",
+        "newton_mass_fraction_limit"
+      ]
+    },
+    "SmoothTrialTransplant": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas": "external",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace": "external",
+        "Mathlib.Topology.Algebra.Support": "external"
+      },
+      "source": "8959c7969ee8f78f8d69783a688dd0fd308f2aef1bfc2620c90b69777fb5ab99",
+      "git_blob": "b942ef4794714fb719e8e23359e9c4bf5550e40d",
+      "object_sha256": "60b08abc2160d6c3d05b8869c8c8905203939b7bf43e4d1d0604bebd9c22941d",
+      "audited": [
+        "chartTrial_smooth",
+        "chartTrial_exact"
+      ]
+    }
+  }
+}
