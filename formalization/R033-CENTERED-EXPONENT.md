@@ -1,4 +1,15 @@
-# R033 centered iid exponent and relative asymptotics for both means
+# R033 leading constants at the stationary rate
+
+The [universal equivalent](KiwiLean/R033/IIDUniversalEquivalent.lean) gives one $\beta\in[1/8,1/4]$ for all variance-one iid laws satisfying the logarithmic moment below. For each such law there is a $b>0$ such that, along even degrees,
+
+$$
+\Pr(P_n\text{ has no real root})\sim b n^{-\alpha},\qquad
+\alpha=\begin{cases}4\beta&\text{for zero mean},\\2\beta&\text{for nonzero mean}.\end{cases}
+$$
+
+The leading constant is unconditional. The remaining step for the ranked theorem is to prove $\beta=3/16$.
+
+## Centered exponent estimates
 
 Theorem [centered_iid_exponent](KiwiLean/R033/CenteredIIDExponent.lean) gives one stationary Gaussian persistence rate $\beta\in[1/8,1/4]$ that works for every centered iid law of variance one satisfying
 $\mathbb E[X^2\log^\gamma(2+|X|)]<\infty$ for some $\gamma>3$.
@@ -40,8 +51,14 @@ $$
 
 The [initial mark limits](KiwiLean/R033/SecondMarkLimits.lean) and [terminal mixing](KiwiLean/R033/SecondTerminalMixing.lean) use a [coupling of two independent copies](KiwiLean/R033/TwinLift.lean) to reuse the four-channel experiment. The [interior estimate](KiwiLean/R033/SecondInteriorBound.lean) excludes additional roots between these tests. The [splice lower bound](KiwiLean/R033/SecondSpliceLower.lean) ensures positivity in the [full-degree negative-mean equivalent](KiwiLean/R033/SecondNegativeEquivalent.lean). Sign reversal and renewal then cover either mean sign and atoms at zero.
 
+## Absolute stationary asymptotic
+
+[Double restoration](KiwiLean/R033/DoubleRestoration.lean) represents survival on $[-T,T]$ by two independent windows and a free stationary path. A [fixed cap](KiwiLean/R033/DoubleCapLimit.lean) on each window gives a convergent normalized probability. [Exponential moments](KiwiLean/R033/ReverseWindowExp.lean) control large contributions from one window to the other. The [geometric bound](KiwiLean/R033/DoubleShellGeometric.lean) on successive cap increments makes the [error uniform in the window length](KiwiLean/R033/DoubleUniformCap.lean).
+
+Consequently [the joining ratio](KiwiLean/R033/SechAbsoluteEquivalent.lean) $S(2T)/S(T)^2$ converges to a finite $c\geq1$. For $f(T)=\log S(T)+\beta T+\log c$, the rate gives $f(T)=o(T)$ and the ratio gives $f(2T)-2f(T)\to0$. [Telescoping](KiwiLean/R033/SublinearDoubling.lean) along dyadic multiples gives $f(T)\to0$. Thus $S(T)\sim c^{-1}e^{-\beta T}$.
+
 ## Scope and replay
 
-This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The [combined theorem](KiwiLean/R033/IIDPrefactor.lean) gives the ranked powers $3/4$ and $3/8$ with positive constants conditional on a single absolute stationary asymptotic $S(T)\sim A e^{-3T/16}$ with $A>0$. Proving this asymptotic in Lean, including identifying the rate as $3/16$, remains open.
+This is partial progress on [the ranked statement](../self-posed/r033-real-root-avoidance-with-iid-coefficients/PROOF.md). The [combined theorem](KiwiLean/R033/IIDPrefactor.lean) and [stationary prefactor](KiwiLean/R033/SechAbsoluteEquivalent.lean) give the ranked powers $3/4$ and $3/8$ once the rate is identified. The [finite-grid plan](checkpoints/dot-integration/R033-RATE.md) records the remaining argument.
 
 From the repository root, run `bash formalization/replays/check-dec25-progress.sh R033` for the campaign replay. The combined theorem prints its axiom dependencies. They are `propext`, `Classical.choice`, and `Quot.sound`.
