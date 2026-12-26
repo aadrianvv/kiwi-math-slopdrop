@@ -368,6 +368,14 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [CenterShift](../../KiwiLean/S0003/CenterShift.lean) gives the large centering root, its expansion and the change in intensity when the detection radius shrinks. [Fluctuation](../../KiwiLean/S0003/Fluctuation.lean) proves the Gumbel limit for the infimum of covering times in either ball convention given the finite mesh estimates. [CoverMoments](../../KiwiLean/S0003/CoverMoments.lean) gives the absolute moments from the window bounds. [SliceCount](../../KiwiLean/S0003/SliceCount.lean) counts chambers of finite hyperplane arrangements. The Brownian vacancy and tail estimates on the manifold remain open.
 
+## S0009 · Both Shi–Tóth results
+
+[The joint Lean entry point](../../KiwiLean/S0009/FavouriteSites.lean) checks the
+walk integral test on arbitrary probability spaces for all choices at ties,
+and the two-sided Brownian tail with the sharp inverse cubic power under the
+continuous occupation density assumptions. The independent strict build
+covered all 124 modules. See [the scope and replay instructions](../../S0009-SCOPE.md).
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
