@@ -37,3 +37,9 @@ The [native normalization receipt](degree26-weights-native.json) covers all 2,43
 ## First disjoint native block
 
 The [first complement receipt](first-complement-native.json) covers the next 32 catalogue partitions **after the full 287-shape Work prefix**. All 32 require actual spectral tests: both numerical inequalities passed, using 69 target character reads and 17 nonzero candidate-source reads. The same receipt verifies the first 24 cache consistency equations; the complete 2,309-equation recurrence certificate and the representation-theoretic endpoint remain separately required. The released checker explicitly audits the final theorem’s axiom set before declaring success.
+
+## First 128 disjoint shapes
+
+The [native object-and-dependency receipt](first-128-complement-native.json) covers positions **288–415** of the literal degree-26 catalogue (one-based): 128 shapes outside the upstream prefix. The checked source and target predicates include **127 nontrivial two-sign spectral tests**, 300 target character reads and 52 nonzero proposed source values. All 140 entries in cache bucket 0 passed their defining recurrence checks. The target checks use the proposed cached evaluator; truth of the whole fitted evaluator and identification of the genuine Specht character are separate proof gates.
+
+The actual checked sources for these four blocks, their data and their complete bucket-0 consistency proof are provided under [the S0047 module directory](../../../KiwiLean/S0047). The generator still reproduces all 195 planned suffix modules, including those not yet claimed as checked here. The full aggregate explicitly parenthesizes its dropped catalogue before taking `List.all`; this only changes the uncompiled join source, not a single checked input row.
