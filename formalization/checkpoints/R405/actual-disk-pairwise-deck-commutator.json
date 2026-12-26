@@ -1,0 +1,26 @@
+{
+  "scope": "Prove pairwise commutativity of actual free disk deck actions from near-identity lifts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "DiskDeckAbelian": {
+      "source": "d7508378f50bb3d2e74fa3890ba7d8be937ea76721c20ff2a725dbbd4e17b495",
+      "olean": "1c569606c94a01cced3bdb5e9b8ea5bd6b2539b1a5342ae4fe1a59af90c1d19f",
+      "imports": {
+        "KiwiLean.R405.DeckCentralizer": "overlay:5216051a62b470b73c3e4f1102c5b5034f0a7ac2dd02955560fe7ed8f1aa9ece",
+        "Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints": "external",
+        "Mathlib.Analysis.Complex.UpperHalfPlane.Topology": "external",
+        "Mathlib.LinearAlgebra.Matrix.Trace": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
