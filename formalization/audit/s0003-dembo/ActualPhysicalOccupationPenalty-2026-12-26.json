@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-26",
+  "base": "2be855d8af6ec4e0847d41e3393bccee39464b25",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "On an original compact Riemannian manifold with its actual volume, every genuine restriction observation U has compact positive shifted resolvents for all soft n ||1_U u||² and the zero-on-U-a.e. hard form; soft resolvents converge strongly to the genuine hard observation resolvent in physical L² (110-source closure). Past occupation is actually measurable and its bounded original terminal mark has the conditional-expectation identity. This is not a Feynman–Kac identification with manifold Brownian motion or the cover-time law.",
+  "terminal_observations": {
+    "GenuineAvoidingBump": 4.48,
+    "GenuineCompactSmoothSlope": 4.44,
+    "MeasurableInspectionClock": 3.51,
+    "AdaptedPathInspection": 4.65,
+    "ClosedObservationEpigraph": 6.64,
+    "OriginalShiftedObservation": 4.22,
+    "StrongObservationResolvent": 3.31,
+    "OriginalOccupationPenalty": 3.66,
+    "GenuineOccupationResolvent": 4.64,
+    "NestedObstacleRecovery": 5.31
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineAvoidingBump": {
+      "imports": {
+        "KiwiLean.S0003.LocalChartCutoff": "overlay:73ee9fd0e0ff67843416362c03a606c412a8321dc156b2c3a18a0cf9244af4d3",
+        "KiwiLean.S0003.RiemannianCoreSelection": "overlay:a427c776923cfdcaa89eaacd47a6b291ec51bd69f82fde33f0579b2164c77ec8",
+        "KiwiLean.S0003.RiemannianTrialEnergy": "overlay:7e775c1dd0b5d5714d813cd65e9355b313eb3caacc801deaada38957797b5d76",
+        "KiwiLean.S0003.SmoothAvoidingCore": "overlay:fdb48acbd793630377c323aee2e6f99f8ab4804cab4796d7735a2295900040c5",
+        "Mathlib.MeasureTheory.Measure.OpenPos": "external"
+      },
+      "source": "50f754cd8622025300285a4cd77d289788c614a275ccfa656e001cba152e7349",
+      "git_blob": "b444b19bab70da61a3ec08381d5f1908472a5b6f",
+      "object_sha256": "81c8213d66ba88bdb91ce40b37acd165069bbdbd7f0ff569ec179b53059560e5",
+      "audited": [
+        "genuine_avoiding_finite_bump"
+      ]
+    },
+    "GenuineCompactSmoothSlope": {
+      "imports": {
+        "KiwiLean.S0003.LocalChartCutoff": "overlay:73ee9fd0e0ff67843416362c03a606c412a8321dc156b2c3a18a0cf9244af4d3",
+        "KiwiLean.S0003.RiemannianCoreSelection": "overlay:a427c776923cfdcaa89eaacd47a6b291ec51bd69f82fde33f0579b2164c77ec8",
+        "KiwiLean.S0003.RiemannianTrialEnergy": "overlay:7e775c1dd0b5d5714d813cd65e9355b313eb3caacc801deaada38957797b5d76"
+      },
+      "source": "af3821286dc01e5af2d4be184dcc1f24ae37061bfdcdfd28a642377d60ff7c7d",
+      "git_blob": "793bcf0a210a762618c2a8e632853b4fa86b718e",
+      "object_sha256": "917734d9c4074b0e159756f92a337216371e2d1240feb2f13752cf0ee0cca9ac",
+      "audited": [
+        "true_local_smooth_slope",
+        "true_global_smooth_slope"
+      ]
+    },
+    "MeasurableInspectionClock": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Exponential": "external",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic": "external",
+        "Mathlib.MeasureTheory.Integral.Prod": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external"
+      },
+      "source": "f6ceaae7166c120c95f517ca15695d66c929bcd0534aa64673d389e80bec0197",
+      "git_blob": "7f6fcbc230774590ad487ab4e0a872df8b9ce25e",
+      "object_sha256": "d5908455923b50ae9dbc1649aaa4626c519465aad9266cd97ce001842c6790b6",
+      "audited": [
+        "inspectionClock_measurable",
+        "inspectionClock_open_set"
+      ]
+    },
+    "AdaptedPathInspection": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Exponential": "external",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut": "external",
+        "Mathlib.MeasureTheory.Integral.Prod": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external"
+      },
+      "source": "0d1c6dd2e6631f8f86b9a038d5dc92b12a92bdd62aad47e207a9e81d9110d926",
+      "git_blob": "2ebd191683bea26e11fa45918c0427346c69d5af",
+      "object_sha256": "b5ef4b01b2a81f743ffe3ab765b8c0c2176dd8aa5afdc0838c5bcd21ff618c3c",
+      "audited": [
+        "measurable_past_occupation",
+        "bounded_past_markov_read"
+      ]
+    },
+    "ClosedObservationEpigraph": {
+      "imports": {
+        "KiwiLean.S0003.ClosedQuadraticDomain": "overlay:64223333527d1c698848dc2d08996b441320daadb9a677a797abe842f48a5cb0",
+        "Mathlib.Analysis.InnerProductSpace.Subspace": "external",
+        "Mathlib.Analysis.Normed.Operator.ContinuousLinearMap": "external"
+      },
+      "source": "3e6aad8e9faea53ad0a8a0e02207b433458b2347fce27a5a02970a9c7562d84a",
+      "git_blob": "366245aec573052c58c0fb0deb8990124b7fef65",
+      "object_sha256": "9fc7998ac28c18c4240d52e4c3255940f5acdf4ece07de230c49b842949634b9",
+      "audited": [
+        "hardObservationCore",
+        "softObservationCore"
+      ]
+    },
+    "OriginalShiftedObservation": {
+      "imports": {
+        "KiwiLean.S0003.ClosedCoreShiftedResolvent": "overlay:898a2516e7e8e0b6ad7d9beb49a096a9bf2e8cb468d7be6c2fc9fa794cacfc19",
+        "KiwiLean.S0003.ClosedObservationEpigraph": "overlay:b888e520f6ad92eaa9ea2c5fa4dd31d2dd657b86cf5d629dad369b558fc5537c",
+        "KiwiLean.S0003.ShiftedPenaltyConvergence": "overlay:03dca800fb05ff092ba70add765a5adaf3985b4443a3db77456c50cfb0d0c14b"
+      },
+      "source": "bccc5b475d4d07c94c74e6d83f0cfcbcbd53a6e38177b667f245381f1540eb8b",
+      "git_blob": "eba834bc31730b8cbb76ccba3e7e9f0c9e68e3f6",
+      "object_sha256": "7311468ff400927eb8507d1ed7a39e537c532c562103e5f3a2f8876bc3a00bbd",
+      "audited": [
+        "graph_shifted_minimizer_read",
+        "observation_resolvents_exist"
+      ]
+    },
+    "StrongObservationResolvent": {
+      "imports": {
+        "KiwiLean.S0003.OriginalShiftedObservation": "overlay:fcad98bdd5c7fd15ea789c7a5f9c1850c6cde3851032d2ba0d8f2b7917e0446b"
+      },
+      "source": "bd580aa0afeee8be3bdbadaa5321acca8a9a7e57edb116870cd4f4b86c53094c",
+      "git_blob": "184af7f35d17b9164067c1f90c88c17ec4c8703e",
+      "object_sha256": "b1092dc974de7343364e8b010804deedf89b456daf2a3dff504c6b626eaa74c8",
+      "audited": [
+        "observed_strong_resolvent_limit"
+      ]
+    },
+    "OriginalOccupationPenalty": {
+      "imports": {
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "f8f4d8f0a3be02baf94f9dde830361ba797c07c5d4cfe35811f248085f3406c0",
+      "git_blob": "7de555eece3b345ee7b42d83e1f293900fe235bc",
+      "object_sha256": "cf91039d87dd4cfd032b2443495f3723ed14028cf7b0b908ef6d34526c2fcdbe",
+      "audited": [
+        "physical_occupation_quadratic",
+        "physical_penalty_continuous",
+        "physical_penalty_zero_iff"
+      ]
+    },
+    "GenuineOccupationResolvent": {
+      "imports": {
+        "KiwiLean.S0003.GenuineKilledQuadratic": "overlay:72b93803c6335ab85b0c8db25c2870a9386956637bd183c2dae0aa5205de19ed",
+        "KiwiLean.S0003.OriginalOccupationPenalty": "overlay:eec943fb9898e294ee6ad7d00ff4f1dbe589caede905e3dc7310db6fcf87daf0",
+        "KiwiLean.S0003.RellichGenuineSublevel": "overlay:80e7c987b49d4dd8e0250e004f072ba7748bf74f78980d2de9cbf5a000e7cea3",
+        "KiwiLean.S0003.StrongObservationResolvent": "overlay:85ac39fa177b05516b159f51166e4ca620f6b1d7e326ad0da829cc8193d90274"
+      },
+      "source": "986ab089d6797cd25fbd6eac6f1da753c051837555eccf3a3a9de70336d40d1a",
+      "git_blob": "0988a14c221449a903707fc3a437ebe07c7e8783",
+      "object_sha256": "e6b86cc1fa299b7216ff0234b5f563f8181972859eab761752dc7e4759e0b5a4",
+      "audited": [
+        "genuine_occupation_resolvent_limit"
+      ]
+    },
+    "NestedObstacleRecovery": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Group.Continuity": "external",
+        "Mathlib.Analysis.SpecificLimits.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Sequences": "external"
+      },
+      "source": "2cf65f90946efa1af55a42909b210b943107b83d8adf29bf86f07d8d69bd2b38",
+      "git_blob": "547212c063166690a4ea7c152a8779fa6466cb9f",
+      "object_sha256": "e7db7561250292c7b7fcbcc4ec3920c986ddb1f7d5ca9708eae55dd1a6792454",
+      "audited": [
+        "nested_epigraph_recovery"
+      ]
+    }
+  }
+}
