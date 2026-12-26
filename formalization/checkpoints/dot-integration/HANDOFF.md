@@ -284,6 +284,22 @@ driver. DriveCharts and DriveRound track actual chart transitions.
 DriveCompare compares with the radial Loewner solution on compact subdisks.
 Further geometric work is required to identify the joint crossing events.
 
+## R406 full necessity and R404 percolation cores
+
+ThreeRays.necessity and ThreeRays.classification now cover every angle between
+zero and pi, using only the two infinite value sets, their ray constraints and
+entireness. RightAngle excludes the endpoint through a linear approximation of
+the product tails, sector enlargement and reflection. The Broad modules and
+WideContradiction exclude obtuse angles using a quadratic barrier in a thin
+rectangle. Combined with the preceding checkpoint, this gives necessity,
+rigidity and the exact exceptional-angle identities. Existence is still open.
+
+DriveTheorem gives a joint increment limit, control of the stopped driver and
+deterministic convergence of its chart for convergent stopped samples.
+DrivePercolation transfers kernel convergence to the actual percolation
+components with vanishing exceptional probabilities. Identifying terminal
+times in law and the joint crossing events remains open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
