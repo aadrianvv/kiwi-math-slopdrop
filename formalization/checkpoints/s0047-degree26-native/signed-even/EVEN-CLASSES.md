@@ -1,0 +1,9 @@
+# Even-class reflection: 1,438 actual two-sign targets at degree 26
+
+The prescribed source has shape **(7,6,4,4,2,2,1)**. Its symmetric square and its exterior square both contain each of the **1,438 distinct irreducibles** in the [exact target roster](even-targets.csv.gz). There are 2,432 nonexceptional degree-26 labels; this is not a full-degree result.
+
+Why the reflection works: on an even permutation, a Specht character is equal to the character of the transposed partition. The first seven class records used here all have positive sign. For those prefixes, transposing the target therefore changes neither its signed correlation nor its prefix energy. The proof uses the genuine transposed character on *all* conjugacy classes, not an assumption that signed multiplicities are always invariant under transposition.
+
+The [original theorem](../signed/suffix-result.md) covers 830 labels. Exactly 821 of their witnesses use at most the first seven classes. Transposing those labels returns 213 labels already counted and **608 further labels**: 417 with a first-row strip and 191 of heights three through six. Thus 830 + 821 − 213 = 1,438. The overlap is counted once. [Recreate the roster](covered-even26.py) using `python3 covered-even26.py --formalization ../../..`.
+
+The native [Lean theorem](../../../KiwiLean/S0047/Finite26PhysicalEvenTurns.lean) is `Physical.suffix_with_even_turns`. Its standard-axiom [receipt](even-native.json.gz) binds 757 project/external modules (492 KiwiLean, 217 TauCeti, 48 OpenAI). [Replay](replay-even26.py) with the pinned sources as for the original checkpoint, optionally passing `--objects /path/to/clean-output` for fresh native compilation. The CSV identifies scope, not the exact multiplicity of each target. Its uncompressed SHA-256 is `8b9dee26aa2f595113a4489dcec6efefc1d2db3ecd41dc6affb44202f202a21d`.
