@@ -1,0 +1,37 @@
+{
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/R405/ActualFlatOrbitAgreement.lean",
+      "imports": {
+        "KiwiLean.R405.FlatPhysicalDifferential": "overlay:e8f9a19226c21ca41f7010a31dcb0dc3eab22a29e7587ac36e7b8817aafec030",
+        "KiwiLean.R405.OriginalRationalNeighborhoods": "overlay:62e9f9b3e92a3788c0431936aecac27b6c88523f5920dadcfaf1f553840b0fef"
+      },
+      "source": "f3008503ee7e3db4cd4151e42e14394b301edc51259c0292e71f71e1bcb6009d"
+    },
+    {
+      "path": "formalization/KiwiLean/R405/FiniteOrbitExclusions.lean",
+      "imports": {
+        "Mathlib.Data.Set.Finite.Basic": "external",
+        "Mathlib.Logic.Function.Iterate": "external",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": "external"
+      },
+      "source": "5c8f85d37a0c988d39d41684d84e95102a8a48a64c6177bc8b32fe069ef010cf"
+    },
+    {
+      "path": "formalization/KiwiLean/R405/FlatIterateScaleRegular.lean",
+      "imports": {
+        "Mathlib.Analysis.Calculus.Deriv.Basic": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Comp": "external",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "76b8cf9c36d9ae6de9c387045257ec845329729eb1ffb7f65c641b63f1c6f513"
+    }
+  ],
+  "status": "strict native replay"
+}
