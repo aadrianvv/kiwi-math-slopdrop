@@ -1,0 +1,29 @@
+{
+  "scope": "Nine retained genuine two-row rim-hook readings at degree 27, not overall degree or placement.",
+  "terminal": "KiwiLean.S0047.Middle27Sparse.block_ok_0",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "elapsed_seconds": 4.93,
+  "lean": "4.35.0",
+  "provenance": "The literal character recurrence is defined in FiniteOracle26NativeChars from ad686634f9a35312cb2ed54f5a8657b689a19a33; its canonical signed-Specht bridge is tracked separately.",
+  "modules": [
+    {
+      "module": "KiwiLean.S0047.Middle27SparseData",
+      "imports": {
+        "KiwiLean.S0047.Middle27TrueArithmetic": "overlay:a758df0c673b4020592d091485e2c8ae2289f89f897e6768374dc747cf5fa356"
+      },
+      "source": "80a0c4e9ff25a6e155f08531a3a83a4e8a5da26fcfb5214359b4b4b020cb7bb8",
+      "object_sha256": "dce0ed226f5d4fe4d9dbb559c5cde4220c45c7b75b26e6e49efa293f5c58d236"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseTest00",
+      "imports": {
+        "KiwiLean.S0047.Middle27SparseData": "overlay:d3f205b6e2843b4b5519b71ba726d675fc1f856428bca902081ad89160674b80"
+      },
+      "source": "ca707cfc72618235277e1aec6d1425c15def9a6fec81fa82bb5532391be506ed",
+      "object_sha256": "cec14696071f545d3c83493151688e3af17810575f1f44f414e429cce979e8d0"
+    }
+  ]
+}
