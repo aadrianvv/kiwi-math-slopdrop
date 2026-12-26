@@ -1,0 +1,2061 @@
+--- a/formalization/KiwiLean/S0047/EnlargedTwistedIntermediateCutCheck.lean
++++ b/formalization/KiwiLean/S0047/EnlargedTwistedIntermediateCutCheck.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.EnlargedTwistedIntermediateDemand
+ import KiwiLean.S0047.EnlargedTwistedIntermediateTail
+ namespace KiwiLean.S0047.ShortTail
+@@ -5,21 +6,6 @@
+ 
+ /-! Fully constructive reduction: use explicit descending insertion.
+ The bound is valid for any threshold, so no correctness axiom about sorting enters. -/
+-def insertHigh (x : ℕ) : List ℕ → List ℕ
+-  | [] => [x]
+-  | y::ys => if y≤x then x::y::ys else y::insertHigh x ys
+-
+-def sortHigh : List ℕ → List ℕ
+-  | [] => []
+-  | x::xs => insertHigh x (sortHigh xs)
+-
+-def exactCutThreshold (ds : List ℕ) (k : ℕ) : ℕ :=
+-  (sortHigh ds).getD (k-1) 0
+-
+-def exactCutBound (ds : List ℕ) (k : ℕ) : ℕ :=
+-  let b := exactCutThreshold ds k
+-  b*k + (ds.map (· - b)).sum
+-
+ open Finset
+ open scoped BigOperators
+ 
+--- a/formalization/KiwiLean/S0047/EnlargedTwistedSlimAllocation.lean
++++ b/formalization/KiwiLean/S0047/EnlargedTwistedSlimAllocation.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.EnlargedTwistedSlimPalette
+ import KiwiLean.S0047.EnlargedTwistedSlimColours
+ import KiwiLean.S0047.EnlargedColumnSource
+@@ -9,8 +10,6 @@
+ open OAI.Saxl OAI.Saxl.Columns ShortTail Shape Finset
+ open scoped BigOperators
+ 
+-def slimA (K:ℕ):ℕ:=if K=2 then 2 else 3
+-def slimB (K:ℕ):ℕ:=if K=2 then 1 else 0
+ def slimCap (x y:ℕ) (xs:List ℕ):Fin (xs.length+2)→ℕ:=Fin.cases x (Fin.cases y xs.get)
+ 
+ theorem slim_cap_eq (μ:YoungDiagram) {x y:ℕ} (xs:List ℕ) (h:μ.rowLens=x::y::xs):
+--- a/formalization/KiwiLean/S0047/FiniteDonorReach.lean
++++ b/formalization/KiwiLean/S0047/FiniteDonorReach.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteDonorChain
+ 
+ /-! Any certified list of column patterns can be excluded from a degree
+@@ -59,17 +60,6 @@
+   obtain ⟨w,A,B⟩ := H
+   exact routed_of_base (k:=i.val) (fun j lo hi _ => prior j lo hi) t A (by omega) B
+ 
+-def patternFits (w v : List ℕ) : Prop :=
+-  (∀ i ∈ List.range w.sum, readRow v (i+1) + w.countP (fun n => decide (i < n)) ≤
+-    readRow v i + w.countP (fun n => decide (i+1 < n))) ∧
+-  w.countP (fun n => decide (0 < n)) + 2 ≤ readRow v 0 ∧
+-  (w.countP (fun n => decide (2 < n)) < readRow v 2 ∨
+-    w.countP (fun n => decide (1 < n)) + 3 ≤ readRow v 1)
+-
+-instance (w v : List ℕ) : Decidable (patternFits w v) := by
+-  unfold patternFits
+-  infer_instance
+-
+ theorem pattern_removable {w : List ℕ} {μ : YoungDiagram}
+     (H : patternFits w μ.rowLens) : Removable (columnShape w) μ := by
+   unfold patternFits at H
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/FiniteNumericData.lean
+@@ -0,0 +1,569 @@
++import KiwiLean.S0047.FiniteSevenListData
++import Mathlib.Data.List.Sort
++
++namespace KiwiLean.S0047
++
++def readRow (rows : List ℕ) (i : ℕ) : ℕ := rows[i]?.getD 0
++
++
++end KiwiLean.S0047
++
++namespace KiwiLean.S0047
++
++def rowsFuel : ℕ → ℕ → ℕ → List (List ℕ)
++  | _, 0, _ => [[]]
++  | 0, _+1, _ => []
++  | _+1, _+1, 0 => []
++  | t+1, n+1, k+1 =>
++      rowsFuel t (n+1) k ++
++        (if k≤n then (rowsFuel t (n-k) (k+1)).map (fun p => (k+1)::p) else [])
++
++
++end KiwiLean.S0047
++
++namespace KiwiLean.S0047
++
++def quickPartitionRows (n k : ℕ) := rowsFuel (n+k) n k
++
++
++end KiwiLean.S0047
++
++namespace KiwiLean.S0047
++
++private def sourceTable : List (List ℕ) :=
++  [
++    [4,3,2,1],
++    [4,3,3,1],
++    [5,3,2,1,1],
++    [5,3,3,1,1],
++    [5,4,2,2,1],
++    [5,4,3,2,1],
++    [6,4,2,2,1,1],
++    [6,4,3,2,1,1],
++    [7,4,2,2,1,1,1],
++    [6,5,3,2,2,1],
++    [7,5,2,2,2,1,1],
++    [7,5,3,2,2,1,1],
++    [6,5,4,4,2,1],
++    [7,5,4,3,2,1,1],
++    [7,5,4,4,2,1,1],
++    [8,5,4,3,2,1,1,1],
++    [7,6,4,4,2,2,1],
++    [8,6,4,3,2,2,1,1],
++    [7,6,5,4,3,2,1],
++    [8,6,5,3,3,2,1,1],
++    [8,6,5,4,3,2,1,1],
++    [9,6,5,3,3,2,1,1,1],
++    [9,6,5,4,3,2,1,1,1],
++    [9,7,5,3,3,2,2,1,1],
++    [9,7,5,4,3,2,2,1,1],
++    [10,7,5,3,3,2,2,1,1,1],
++    [9,7,6,4,3,3,2,1,1],
++    [10,7,6,3,3,3,2,1,1,1],
++    [9,7,6,5,4,3,2,1,1],
++    [9,7,6,5,5,3,2,1,1],
++    [10,7,6,5,4,3,2,1,1,1],
++    [10,7,6,5,5,3,2,1,1,1],
++    [10,8,6,5,4,3,2,2,1,1],
++    [10,8,6,5,5,3,2,2,1,1],
++    [11,8,6,5,4,3,2,2,1,1,1],
++    [10,8,7,5,5,3,3,2,1,1],
++    [11,8,7,5,4,3,3,2,1,1,1],
++    [10,8,7,6,5,4,3,2,1,1],
++    [11,9,7,5,4,3,3,2,2,1,1],
++    [11,8,7,6,5,4,3,2,1,1,1],
++    [11,9,7,6,4,4,3,2,2,1,1],
++    [11,9,7,6,5,4,3,2,2,1,1],
++    [12,9,7,6,4,4,3,2,2,1,1,1],
++    [12,9,7,6,5,4,3,2,2,1,1,1],
++    [12,9,8,6,4,4,3,3,2,1,1,1],
++    [12,9,8,6,5,4,3,3,2,1,1,1],
++    [12,10,8,6,4,4,3,3,2,2,1,1],
++    [12,10,8,6,5,4,3,3,2,2,1,1],
++    [13,10,8,6,4,4,3,3,2,2,1,1,1],
++    [12,10,8,7,5,4,4,3,2,2,1,1],
++    [12,9,8,7,6,6,4,3,2,1,1,1],
++    [12,10,8,7,6,5,4,3,2,2,1,1],
++    [12,10,8,7,6,6,4,3,2,2,1,1],
++    [13,10,8,7,6,5,4,3,2,2,1,1,1],
++    [13,10,8,7,6,6,4,3,2,2,1,1,1]]
++
++def finiteSourceRows (i : Fin 55) : List ℕ := sourceTable[i.val]!
++
++
++end KiwiLean.S0047
++
++namespace KiwiLean.S0047.ShortTail
++
++def insertHigh (x : ℕ) : List ℕ → List ℕ
++  | [] => [x]
++  | y::ys => if y≤x then x::y::ys else y::insertHigh x ys
++
++def sortHigh : List ℕ → List ℕ
++  | [] => []
++  | x::xs => insertHigh x (sortHigh xs)
++
++def exactCutThreshold (ds : List ℕ) (k : ℕ) : ℕ :=
++  (sortHigh ds).getD (k-1) 0
++
++def exactCutBound (ds : List ℕ) (k : ℕ) : ℕ :=
++  let b := exactCutThreshold ds k
++  b*k + (ds.map (· - b)).sum
++
++
++end KiwiLean.S0047.ShortTail
++
++namespace KiwiLean.S0047.ColumnLR
++
++def slimA (K:ℕ):ℕ:=if K=2 then 2 else 3
++def slimB (K:ℕ):ℕ:=if K=2 then 1 else 0
++
++end KiwiLean.S0047.ColumnLR
++
++namespace KiwiLean.S0047.FiniteCore.TripleCap
++
++def pad (r b : List ℕ) := b ++ List.replicate (r.length - b.length) 0
++
++
++end KiwiLean.S0047.FiniteCore.TripleCap
++
++namespace KiwiLean.S0047.FiniteCore.TripleCap
++open ShortTail
++def listSlots (ds b r : List ℕ) : Bool :=
++  decide (b.length ≤ r.length) &&
++  ((r.zip (pad r b)).all fun p => decide (p.2 ≤ p.1)) &&
++  (List.range (ds.length+1)).all fun t => decide (exactCutBound ds t ≤
++      ((r.zip (pad r b)).map fun p => min (p.1-p.2) t).sum)
++
++
++end KiwiLean.S0047.FiniteCore.TripleCap
++
++namespace KiwiLean.S0047.FiniteCore
++
++def patternFits (w v : List ℕ) : Prop :=
++  (∀ i ∈ List.range w.sum, readRow v (i+1) + w.countP (fun n => decide (i < n)) ≤
++    readRow v i + w.countP (fun n => decide (i+1 < n))) ∧
++  w.countP (fun n => decide (0 < n)) + 2 ≤ readRow v 0 ∧
++  (w.countP (fun n => decide (2 < n)) < readRow v 2 ∨
++    w.countP (fun n => decide (1 < n)) + 3 ≤ readRow v 1)
++
++instance (w v : List ℕ) : Decidable (patternFits w v) := by
++  unfold patternFits
++  infer_instance
++
++
++end KiwiLean.S0047.FiniteCore
++
++namespace KiwiLean.S0047.FiniteCore
++
++def routeTable39 : List (List ℕ) := [
++  [5,4,4,4],
++  [5,5,4,3],
++  [6,4,4,3],
++  [6,5,3,3],
++  [6,5,4,2],
++  [6,6,3,2],
++  [3,3,3,3,3],
++  [4,3,3,3,2],
++  [4,4,3,2,2],
++  [4,4,3,3,1],
++  [4,4,3,3,2],
++  [4,4,4,2,2],
++  [4,4,4,3,1],
++  [4,4,3,3,3],
++  [4,4,4,3,2],
++  [4,4,4,4,1],
++  [5,3,3,3,3],
++  [5,4,3,3,2],
++  [5,4,4,2,2],
++  [5,4,4,3,1],
++  [5,5,3,2,2],
++  [5,5,3,3,1],
++  [5,5,4,2,1],
++  [6,3,3,3,2],
++  [6,4,3,2,2],
++  [6,4,3,3,1],
++  [6,4,4,2,1],
++  [6,5,2,2,2],
++  [6,5,3,2,1],
++  [6,5,4,1,1],
++  [6,6,2,2,1],
++  [6,6,3,1,1],
++  [3,3,3,2,2,2],
++  [3,3,3,3,2,1],
++  [4,3,2,2,2,2],
++  [4,3,3,2,2,1],
++  [4,3,3,3,1,1],
++  [4,4,2,2,2,1],
++  [4,4,3,2,1,1],
++  [3,3,3,3,2,2],
++  [4,3,3,2,2,2],
++  [4,4,2,2,2,2],
++  [4,4,4,2,1,1],
++  [4,3,3,3,3,1],
++  [5,3,3,2,2,2],
++  [5,3,3,3,2,1],
++  [5,4,2,2,2,2],
++  [5,4,3,2,2,1],
++  [5,4,3,3,1,1],
++  [5,4,4,2,1,1],
++  [5,5,2,2,2,1],
++  [5,5,3,2,1,1],
++  [5,5,4,1,1,1],
++  [6,3,2,2,2,2],
++  [6,3,3,2,2,1],
++  [6,3,3,3,1,1],
++  [6,4,2,2,2,1],
++  [6,4,3,2,1,1],
++  [6,4,4,1,1,1],
++  [6,5,2,2,1,1],
++  [6,5,3,1,1,1],
++  [6,6,2,1,1,1],
++  [2,2,2,2,1,1,1],
++  [3,2,2,1,1,1,1],
++  [3,3,1,1,1,1,1],
++  [3,2,2,2,2,2,2],
++  [3,3,2,2,2,2,1],
++  [3,3,3,2,2,1,1],
++  [3,3,3,3,1,1,1],
++  [4,2,2,2,2,2,1],
++  [4,3,2,2,2,1,1],
++  [4,3,3,2,1,1,1],
++  [4,4,2,2,1,1,1],
++  [4,4,3,1,1,1,1],
++  [3,3,2,2,2,2,2],
++  [4,2,2,2,2,2,2],
++  [4,4,4,1,1,1,1],
++  [5,2,2,2,2,2,2],
++  [5,3,2,2,2,2,1],
++  [5,3,3,2,2,1,1],
++  [5,3,3,3,1,1,1],
++  [5,4,2,2,2,1,1],
++  [5,4,3,2,1,1,1],
++  [5,4,4,1,1,1,1],
++  [5,5,2,2,1,1,1],
++  [5,5,3,1,1,1,1],
++  [6,2,2,2,2,2,1],
++  [6,3,2,2,2,1,1],
++  [6,3,3,2,1,1,1],
++  [6,4,2,2,1,1,1],
++  [6,4,3,1,1,1,1],
++  [6,5,2,1,1,1,1],
++  [6,6,1,1,1,1,1],
++  [2,2,2,1,1,1,1,1],
++  [3,2,1,1,1,1,1,1],
++  [2,2,2,2,2,2,2,1],
++  [3,2,2,2,2,2,1,1],
++  [3,3,2,2,2,1,1,1],
++  [3,3,3,2,1,1,1,1],
++  [4,4,2,1,1,1,1,1],
++  [2,2,2,2,2,2,2,2],
++  [5,2,2,2,2,2,1,1],
++  [5,3,2,2,2,1,1,1],
++  [5,3,3,2,1,1,1,1],
++  [5,4,2,2,1,1,1,1],
++  [5,4,3,1,1,1,1,1],
++  [5,5,2,1,1,1,1,1],
++  [6,4,2,1,1,1,1,1],
++  [6,5,1,1,1,1,1,1],
++  [1,1,1,1,1,1,1,1,1],
++  [2,2,1,1,1,1,1,1,1],
++  [3,1,1,1,1,1,1,1,1],
++  [4,4,1,1,1,1,1,1,1],
++  [5,4,2,1,1,1,1,1,1],
++  [5,5,1,1,1,1,1,1,1],
++  [6,4,1,1,1,1,1,1,1],
++  [8,4,4,1,1,1,1,1,1],
++  [9,4,2,2,1,1,1,1,1],
++  [9,4,3,1,1,1,1,1,1],
++  [9,5,4,1,1,1,1,1,1],
++  [9,6,3,1,1,1,1,1,1],
++  [5,4,1,1,1,1,1,1,1,1],
++  [8,4,2,2,1,1,1,1,1,1],
++  [8,4,3,1,1,1,1,1,1,1],
++  [9,4,2,1,1,1,1,1,1,1],
++  [8,5,4,1,1,1,1,1,1,1],
++  [8,6,3,1,1,1,1,1,1,1],
++  [9,5,2,2,1,1,1,1,1,1],
++  [9,5,3,1,1,1,1,1,1,1],
++  [9,6,2,1,1,1,1,1,1,1],
++  [8,4,2,1,1,1,1,1,1,1,1],
++  [8,6,2,1,1,1,1,1,1,1,1],
++  [9,5,2,1,1,1,1,1,1,1,1]]
++
++
++end KiwiLean.S0047.FiniteCore
++
++namespace KiwiLean.S0047.FiniteCore
++
++def routeTable41 : List (List ℕ) := [
++  [1,1],
++  [5,4,4,4],
++  [5,5,4,3],
++  [6,4,4,3],
++  [6,5,3,3],
++  [6,5,4,2],
++  [6,6,3,2],
++  [5,5,4,4],
++  [6,5,4,3],
++  [6,6,3,3],
++  [3,3,3,3,1],
++  [4,3,3,2,1],
++  [4,4,2,2,1],
++  [4,4,3,3,2],
++  [4,4,4,2,2],
++  [4,4,4,3,1],
++  [4,4,3,3,3],
++  [4,4,4,3,2],
++  [4,4,4,4,1],
++  [5,3,3,3,3],
++  [5,4,3,3,2],
++  [5,4,4,2,2],
++  [5,4,4,3,1],
++  [5,5,3,2,2],
++  [5,5,3,3,1],
++  [5,5,4,2,1],
++  [6,3,3,3,2],
++  [6,4,3,2,2],
++  [6,4,3,3,1],
++  [6,4,4,2,1],
++  [6,5,2,2,2],
++  [6,5,3,2,1],
++  [6,6,2,2,1],
++  [5,4,3,3,3],
++  [5,4,4,3,2],
++  [5,5,4,2,2],
++  [6,3,3,3,3],
++  [6,4,3,3,2],
++  [6,5,3,2,2],
++  [7,5,4,2,1],
++  [7,6,3,2,1],
++  [3,3,2,2,2,1],
++  [4,2,2,2,2,1],
++  [3,3,3,3,2,2],
++  [4,3,3,2,2,2],
++  [4,4,2,2,2,2],
++  [3,3,3,3,3,2],
++  [4,3,3,3,2,2],
++  [4,4,3,2,2,2],
++  [5,3,3,2,2,2],
++  [5,3,3,3,2,1],
++  [5,4,2,2,2,2],
++  [5,4,3,2,2,1],
++  [5,5,2,2,2,1],
++  [6,3,2,2,2,2],
++  [6,3,3,2,2,1],
++  [6,4,2,2,2,1],
++  [3,3,3,3,3,3],
++  [4,3,3,3,3,2],
++  [5,3,3,3,2,2],
++  [5,4,3,2,2,2],
++  [5,5,2,2,2,2],
++  [6,3,3,2,2,2],
++  [7,3,3,3,2,1],
++  [7,4,3,2,2,1],
++  [7,5,2,2,2,1],
++  [2,2,2,2,2,2,1],
++  [3,3,2,2,2,2,2],
++  [4,2,2,2,2,2,2],
++  [3,3,3,2,2,2,2],
++  [4,3,2,2,2,2,2],
++  [5,2,2,2,2,2,2],
++  [5,3,2,2,2,2,1],
++  [6,2,2,2,2,2,1],
++  [5,3,2,2,2,2,2],
++  [7,3,2,2,2,2,1],
++  [2,2,2,2,2,2,2,2],
++  [3,2,2,2,2,2,2,2]]
++
++
++end KiwiLean.S0047.FiniteCore
++
++namespace KiwiLean.S0047.FiniteCore
++
++def routeTable43 : List (List ℕ) := [
++  [1,1,1,1],
++  [4,4,4,3],
++  [5,4,3,3],
++  [5,4,4,2],
++  [5,5,3,2],
++  [6,4,4,1],
++  [6,5,3,1],
++  [5,4,4,4],
++  [5,5,4,3],
++  [6,4,4,3],
++  [6,5,3,3],
++  [6,5,4,2],
++  [6,6,3,2],
++  [3,3,3,2,2],
++  [3,3,3,3,1],
++  [4,3,3,3,2],
++  [4,4,3,2,2],
++  [4,4,3,3,1],
++  [4,4,4,2,1],
++  [5,3,3,2,2],
++  [5,3,3,3,1],
++  [5,4,2,2,2],
++  [5,4,3,2,1],
++  [5,4,4,1,1],
++  [5,5,2,2,1],
++  [5,5,3,1,1],
++  [6,3,3,2,1],
++  [6,4,2,2,1],
++  [6,4,3,1,1],
++  [6,5,2,1,1],
++  [6,6,1,1,1],
++  [4,4,3,3,2],
++  [4,4,4,2,2],
++  [4,4,3,3,3],
++  [4,4,4,4,1],
++  [5,3,3,3,3],
++  [5,4,4,3,1],
++  [5,5,3,3,1],
++  [5,5,4,2,1],
++  [6,3,3,3,2],
++  [6,4,3,2,2],
++  [6,4,3,3,1],
++  [6,5,2,2,2],
++  [6,5,4,1,1],
++  [6,6,2,2,1],
++  [6,6,3,1,1],
++  [3,3,2,2,2,1],
++  [3,3,3,2,1,1],
++  [4,3,2,2,1,1],
++  [4,3,3,1,1,1],
++  [4,3,2,2,2,2],
++  [4,3,3,2,2,1],
++  [4,3,3,3,1,1],
++  [4,4,2,2,2,1],
++  [4,4,3,2,1,1],
++  [4,4,4,1,1,1],
++  [5,2,2,2,2,2],
++  [5,3,2,2,2,1],
++  [5,3,3,2,1,1],
++  [5,4,2,2,1,1],
++  [5,4,3,1,1,1],
++  [5,5,2,1,1,1],
++  [6,2,2,2,2,1],
++  [6,3,2,2,1,1],
++  [6,3,3,1,1,1],
++  [6,4,2,1,1,1],
++  [4,3,3,2,2,2],
++  [4,4,2,2,2,2],
++  [3,3,3,3,3,2],
++  [5,5,4,1,1,1],
++  [6,3,2,2,2,2],
++  [6,3,3,3,1,1],
++  [6,3,3,3,3,3],
++  [7,3,3,3,3,2],
++  [3,2,2,2,2,1,1],
++  [3,3,2,2,1,1,1],
++  [4,2,2,2,1,1,1],
++  [3,2,2,2,2,2,2],
++  [4,2,2,2,2,2,1],
++  [4,4,2,2,1,1,1],
++  [5,2,2,2,2,1,1],
++  [5,3,2,2,1,1,1],
++  [6,2,2,2,1,1,1],
++  [3,3,2,2,2,2,2],
++  [4,2,2,2,2,2,2],
++  [7,3,3,2,2,1,1],
++  [7,4,2,2,2,1,1],
++  [7,4,3,2,1,1,1],
++  [8,3,3,2,1,1,1],
++  [8,4,2,2,1,1,1],
++  [3,3,3,3,3,3,3],
++  [7,3,3,2,2,2,2],
++  [7,4,3,2,2,2,1],
++  [7,4,3,3,2,1,1],
++  [7,5,4,2,1,1,1],
++  [7,6,3,2,1,1,1],
++  [4,4,4,4,4,4,4],
++  [6,4,4,4,4,4,2],
++  [6,6,4,3,3,3,3],
++  [2,2,2,2,2,1,1,1],
++  [2,2,2,2,2,2,2,1],
++  [2,2,2,2,2,2,2,2],
++  [7,2,2,2,2,2,1,1],
++  [7,3,2,2,2,1,1,1],
++  [8,2,2,2,2,1,1,1],
++  [7,2,2,2,2,2,2,2],
++  [7,3,2,2,2,2,2,1],
++  [7,5,2,2,2,1,1,1],
++  [8,2,2,2,2,2,2,1]]
++
++
++end KiwiLean.S0047.FiniteCore
++
++namespace KiwiLean.S0047.FiniteCore.Twist
++
++structure Frame where
++  top : List ℕ
++  mid : List ℕ
++  bot : List ℕ
++  extra : List ℕ
++  upper : List ℕ
++  lower : List ℕ
++  lo : ℕ
++  hi : ℕ
++  start : ℕ
++  stop : ℕ
++
++namespace Frame
++
++def ds (f : Frame) := f.upper ++ f.lower
++
++end Frame
++
++end KiwiLean.S0047.FiniteCore.Twist
++
++namespace KiwiLean.S0047.FiniteCore.Twist
++
++structure Scheme where
++  index : Fin 55
++  pair : Frame
++  split : Frame
++
++namespace Scheme
++
++def useAt (s : Scheme) (x : ℕ) : Frame := if x=2 then s.pair else s.split
++
++end Scheme
++
++end KiwiLean.S0047.FiniteCore.Twist
++
++namespace KiwiLean.S0047.FiniteCore.Twist
++
++def table39 : Scheme := ⟨29,
++  ⟨[9,7],[6,5,5,3],[2,1,1],[1],[16],[6,10,3],2,6,6,9⟩,
++  ⟨[9,7],[6,5,5,3],[2,1,1],[1],[9,7],[6,10,3],2,6,6,9⟩⟩
++
++
++end KiwiLean.S0047.FiniteCore.Twist
++
++namespace KiwiLean.S0047.FiniteCore.Twist
++
++def table41 : Scheme := ⟨31,
++  ⟨[10,7],[6,5,5,3],[2,1,1,1],[1,1],[17],[6,10,3],2,6,6,10⟩,
++  ⟨[10,7],[6,5,5,3],[2,1,1,1],[1,1],[10,7],[6,10,3],2,6,6,10⟩⟩
++
++
++end KiwiLean.S0047.FiniteCore.Twist
++
++namespace KiwiLean.S0047.FiniteCore.Twist
++
++def table43 : Scheme := ⟨33,
++  ⟨[10,8],[6,5,5,3],[2,2,1,1],[2,1],[18],[6,10,3],2,6,7,10⟩,
++  ⟨[10,8],[6,5,5,3],[2,2,1,1],[2,1],[10,8],[6,10,3],2,6,7,10⟩⟩
++
++
++end KiwiLean.S0047.FiniteCore.Twist
++
++namespace KiwiLean.S0047.FiniteCore.Seven
++
++def suffixes (n x y : ℕ) :=
++  (quickPartitionRows (n-x-y) y).filter (fun l => 5 ≤ l.length)
++
++
++end KiwiLean.S0047.FiniteCore.Seven
++
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block10.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block10.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block11.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block11.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block12.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block12.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block13.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block13.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block15.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block15.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block2.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block2.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block5.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block5.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block6.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block6.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block7.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block7.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block8.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block8.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Block9.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Block9.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Plans.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Plans.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Predicate.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Predicate.lean
+@@ -1,12 +1,8 @@
+ import KiwiLean.S0047.FinitePiece39Plans
+-import KiwiLean.S0047.FiniteTripleListSlots
+-import KiwiLean.S0047.FiniteSevenScan
+-import KiwiLean.S0047.FiniteTwistTable34
+-import KiwiLean.S0047.FiniteRoutes39
++import KiwiLean.S0047.FiniteNumericData
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Reduction.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Reduction.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FiniteDonorSize
+ import KiwiLean.S0047.FiniteThirty
+ import KiwiLean.S0047.FiniteTwentyEight
+--- a/formalization/KiwiLean/S0047/FinitePiece39Sound.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Sound.lean
+@@ -1,3 +1,8 @@
++import KiwiLean.S0047.FiniteSevenScan
++import KiwiLean.S0047.FiniteTripleListSlots
++import KiwiLean.S0047.FiniteRoutes39
++import KiwiLean.S0047.FiniteTwistTable34
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FinitePiece39Predicate
+ import KiwiLean.S0047.FinitePiece39Stock
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39Tiles.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39Tiles.lean
+@@ -1,8 +1,7 @@
+-import KiwiLean.S0047.FinitePieceTree
++import KiwiLean.S0047.FinitePieceTreeData
+ 
+ namespace KiwiLean.S0047.FiniteCore.ThirtyNine
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece39TilesGood.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece39TilesGood.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FinitePiece39Tiles
+ import KiwiLean.S0047.FinitePiece27Low
+ import KiwiLean.S0047.FinitePiece29Low
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block10.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block10.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block11.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block11.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block12.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block12.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block13.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block13.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block15.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block15.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block2.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block2.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block5.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block5.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block6.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block6.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block7.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block7.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block8.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block8.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Block9.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Block9.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Plans.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Plans.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Predicate.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Predicate.lean
+@@ -1,12 +1,8 @@
+ import KiwiLean.S0047.FinitePiece41Plans
+-import KiwiLean.S0047.FiniteTripleListSlots
+-import KiwiLean.S0047.FiniteSevenScan
+-import KiwiLean.S0047.FiniteTwistTable34
+-import KiwiLean.S0047.FiniteRoutes41
++import KiwiLean.S0047.FiniteNumericData
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Reduction.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Reduction.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FiniteDonorSize
+ import KiwiLean.S0047.FiniteThirtyNine
+ import KiwiLean.S0047.FiniteTwentyEight
+--- a/formalization/KiwiLean/S0047/FinitePiece41Sound.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Sound.lean
+@@ -1,3 +1,8 @@
++import KiwiLean.S0047.FiniteSevenScan
++import KiwiLean.S0047.FiniteTripleListSlots
++import KiwiLean.S0047.FiniteRoutes41
++import KiwiLean.S0047.FiniteTwistTable34
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FinitePiece41Predicate
+ import KiwiLean.S0047.FinitePiece41Stock
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41Tiles.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41Tiles.lean
+@@ -1,8 +1,7 @@
+-import KiwiLean.S0047.FinitePieceTree
++import KiwiLean.S0047.FinitePieceTreeData
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyOne
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece41TilesGood.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece41TilesGood.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FinitePiece41Tiles
+ import KiwiLean.S0047.FiniteMore41Long
+ import KiwiLean.S0047.FiniteMore41Short
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block10.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block10.lean
+@@ -3,7 +3,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block11.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block11.lean
+@@ -3,7 +3,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block12.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block12.lean
+@@ -3,7 +3,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block13.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block13.lean
+@@ -3,7 +3,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block15.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block15.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block2.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block2.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block5.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block5.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block6.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block6.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block7.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block7.lean
+@@ -4,7 +4,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block8.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block8.lean
+@@ -4,7 +4,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Block9.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Block9.lean
+@@ -5,7 +5,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Plans.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Plans.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Predicate.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Predicate.lean
+@@ -1,12 +1,8 @@
+ import KiwiLean.S0047.FinitePiece43Plans
+-import KiwiLean.S0047.FiniteTripleListSlots
+-import KiwiLean.S0047.FiniteSevenScan
+-import KiwiLean.S0047.FiniteTwistTable43
+-import KiwiLean.S0047.FiniteRoutes43
++import KiwiLean.S0047.FiniteNumericData
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Reduction.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Reduction.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FiniteDonorSize
+ import KiwiLean.S0047.FiniteThirtyNine
+ import KiwiLean.S0047.FiniteThirty
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice10x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice10x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice11x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice11x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice12x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice12x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice13x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice13x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice7x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice7x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice7x1.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice7x1.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice8x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice8x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice8x1.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice8x1.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice9x0.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice9x0.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice9x1.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice9x1.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Slice9x2.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Slice9x2.lean
+@@ -2,7 +2,6 @@
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Sound.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Sound.lean
+@@ -1,3 +1,8 @@
++import KiwiLean.S0047.FiniteSevenScan
++import KiwiLean.S0047.FiniteTripleListSlots
++import KiwiLean.S0047.FiniteRoutes43
++import KiwiLean.S0047.FiniteTwistTable43
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FinitePiece43Predicate
+ import KiwiLean.S0047.FinitePiece43Stock
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43Tiles.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43Tiles.lean
+@@ -1,8 +1,7 @@
+-import KiwiLean.S0047.FinitePieceTree
++import KiwiLean.S0047.FinitePieceTreeData
+ 
+ namespace KiwiLean.S0047.FiniteCore.FortyThree
+ noncomputable section
+-open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape
+ set_option maxHeartbeats 0
+ set_option maxRecDepth 35000
+ 
+--- a/formalization/KiwiLean/S0047/FinitePiece43TilesGood.lean
++++ b/formalization/KiwiLean/S0047/FinitePiece43TilesGood.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTree
+ import KiwiLean.S0047.FinitePiece43Tiles
+ import KiwiLean.S0047.FiniteMore41Long
+ import KiwiLean.S0047.FiniteMore41Short
+--- a/formalization/KiwiLean/S0047/FinitePieceTree.lean
++++ b/formalization/KiwiLean/S0047/FinitePieceTree.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FinitePieceTreeData
+ import KiwiLean.S0047.FiniteSevenPeak
+ import KiwiLean.S0047.FiniteDirectPieces
+ 
+@@ -8,11 +9,6 @@
+ noncomputable section
+ open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram Shape Seven
+ set_option maxHeartbeats 1500000
+-
+-structure Tile where
+-  src : List ℕ
+-  cols : List ℕ
+-  both : Bool
+ 
+ def Tile.Valid (x : Tile) : Prop :=
+   if x.both then Both (rowsShape x.src) (columnShape x.cols)
+@@ -25,8 +21,6 @@
+   · exact ⟨true,h true⟩
+   exact h
+ 
+-def Tile.join (x y : Tile) : Tile := ⟨x.src++y.src,x.cols++y.cols,x.both⟩
+-
+ lemma Tile.Valid.join {x y : Tile} (hx : x.Valid) (hy : y.Valid) :
+     (x.join y).Valid := by
+   simp only [Valid,Tile.join] at hx ⊢
+@@ -35,10 +29,6 @@
+     exact pair hx hy.any (Or.inl (List.Perm.refl _)) (List.Perm.refl _)
+   erw [ite_eq_right h]
+   exact single hx hy.any (Or.inl (List.Perm.refl _)) (List.Perm.refl _)
+-
+-def Tile.turn (x : Tile) (h : ℕ) : Option Tile :=
+-  if h=0 then some x else
+-    if Peak x.src h then some ⟨profile x.src h,x.cols,x.both⟩ else none
+ 
+ lemma Tile.Valid.turn {x y : Tile} (hx : x.Valid) (h : ℕ) (e : x.turn h = some y) :
+     y.Valid := by
+@@ -62,17 +52,6 @@
+     exact ⟨p,hp.source_transpose⟩
+   contradiction
+ 
+-inductive Recipe where
+-  | leaf (i : ℕ)
+-  | link (height : ℕ) (left right : Recipe)
+-
+-def Recipe.eval (lib : List Tile) : Recipe → Option Tile
+-  | .leaf i => lib[i]?
+-  | .link h l r => do
+-    let x ← eval lib l
+-    let y ← eval lib r
+-    (x.join y).turn h
+-
+ theorem Recipe.valid {lib : List Tile} (good : ∀ a ∈ lib, Tile.Valid a)
+     (p : Recipe) {a : Tile} (eq : p.eval lib = some a) : a.Valid := by
+   induction p generalizing a with
+@@ -87,11 +66,6 @@
+       | some y =>
+         rw [e,f] at eq
+         exact ((il e).join (ir f)).turn h eq
+-
+-def Recipe.verify (lib : List Tile) (u v : List ℕ) (p : Recipe) : Bool :=
+-  match p.eval lib with
+-  | none => false
+-  | some a => a.both && decide (a.src.Perm u ∧ Peak a.cols v.length ∧ profile a.cols v.length = v)
+ 
+ theorem Recipe.sound {lib : List Tile} (good : ∀ a ∈ lib, Tile.Valid a)
+     {p : Recipe} {u : List ℕ} {μ : YoungDiagram}
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/FinitePieceTreeData.lean
+@@ -0,0 +1,34 @@
++import KiwiLean.S0047.FiniteSevenListData
++
++namespace KiwiLean.S0047.FiniteCore.Pieces
++open Seven
++
++structure Tile where
++  src : List ℕ
++  cols : List ℕ
++  both : Bool
++
++def Tile.join (x y : Tile) : Tile := ⟨x.src++y.src,x.cols++y.cols,x.both⟩
++
++def Tile.turn (x : Tile) (h : ℕ) : Option Tile :=
++  if h=0 then some x else
++    if Peak x.src h then some ⟨profile x.src h,x.cols,x.both⟩ else none
++
++inductive Recipe where
++  | leaf (i : ℕ)
++  | link (height : ℕ) (left right : Recipe)
++
++def Recipe.eval (lib : List Tile) : Recipe → Option Tile
++  | .leaf i => lib[i]?
++  | .link h l r => do
++    let x ← eval lib l
++    let y ← eval lib r
++    (x.join y).turn h
++
++def Recipe.verify (lib : List Tile) (u v : List ℕ) (p : Recipe) : Bool :=
++  match p.eval lib with
++  | none => false
++  | some a => a.both && decide (a.src.Perm u ∧ Peak a.cols v.length ∧ profile a.cols v.length = v)
++
++
++end KiwiLean.S0047.FiniteCore.Pieces
+--- a/formalization/KiwiLean/S0047/FiniteRoutes39.lean
++++ b/formalization/KiwiLean/S0047/FiniteRoutes39.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteRouteAtoms27
+ import KiwiLean.S0047.FiniteRouteAtoms30
+ import KiwiLean.S0047.FiniteRouteAtoms37
+@@ -1136,141 +1137,6 @@
+   have H3 := Route.step (v:=[9,7,6,5,5,3,2,1,1]) (y:=[9,5,2,1,1,1,1,1,1,1,1]) H2
+     routeAtom1x1 routeMove39x13 (by decide +kernel)
+   exact Route.reach H3 (by decide)
+-
+-def routeTable39 : List (List ℕ) := [
+-  [5,4,4,4],
+-  [5,5,4,3],
+-  [6,4,4,3],
+-  [6,5,3,3],
+-  [6,5,4,2],
+-  [6,6,3,2],
+-  [3,3,3,3,3],
+-  [4,3,3,3,2],
+-  [4,4,3,2,2],
+-  [4,4,3,3,1],
+-  [4,4,3,3,2],
+-  [4,4,4,2,2],
+-  [4,4,4,3,1],
+-  [4,4,3,3,3],
+-  [4,4,4,3,2],
+-  [4,4,4,4,1],
+-  [5,3,3,3,3],
+-  [5,4,3,3,2],
+-  [5,4,4,2,2],
+-  [5,4,4,3,1],
+-  [5,5,3,2,2],
+-  [5,5,3,3,1],
+-  [5,5,4,2,1],
+-  [6,3,3,3,2],
+-  [6,4,3,2,2],
+-  [6,4,3,3,1],
+-  [6,4,4,2,1],
+-  [6,5,2,2,2],
+-  [6,5,3,2,1],
+-  [6,5,4,1,1],
+-  [6,6,2,2,1],
+-  [6,6,3,1,1],
+-  [3,3,3,2,2,2],
+-  [3,3,3,3,2,1],
+-  [4,3,2,2,2,2],
+-  [4,3,3,2,2,1],
+-  [4,3,3,3,1,1],
+-  [4,4,2,2,2,1],
+-  [4,4,3,2,1,1],
+-  [3,3,3,3,2,2],
+-  [4,3,3,2,2,2],
+-  [4,4,2,2,2,2],
+-  [4,4,4,2,1,1],
+-  [4,3,3,3,3,1],
+-  [5,3,3,2,2,2],
+-  [5,3,3,3,2,1],
+-  [5,4,2,2,2,2],
+-  [5,4,3,2,2,1],
+-  [5,4,3,3,1,1],
+-  [5,4,4,2,1,1],
+-  [5,5,2,2,2,1],
+-  [5,5,3,2,1,1],
+-  [5,5,4,1,1,1],
+-  [6,3,2,2,2,2],
+-  [6,3,3,2,2,1],
+-  [6,3,3,3,1,1],
+-  [6,4,2,2,2,1],
+-  [6,4,3,2,1,1],
+-  [6,4,4,1,1,1],
+-  [6,5,2,2,1,1],
+-  [6,5,3,1,1,1],
+-  [6,6,2,1,1,1],
+-  [2,2,2,2,1,1,1],
+-  [3,2,2,1,1,1,1],
+-  [3,3,1,1,1,1,1],
+-  [3,2,2,2,2,2,2],
+-  [3,3,2,2,2,2,1],
+-  [3,3,3,2,2,1,1],
+-  [3,3,3,3,1,1,1],
+-  [4,2,2,2,2,2,1],
+-  [4,3,2,2,2,1,1],
+-  [4,3,3,2,1,1,1],
+-  [4,4,2,2,1,1,1],
+-  [4,4,3,1,1,1,1],
+-  [3,3,2,2,2,2,2],
+-  [4,2,2,2,2,2,2],
+-  [4,4,4,1,1,1,1],
+-  [5,2,2,2,2,2,2],
+-  [5,3,2,2,2,2,1],
+-  [5,3,3,2,2,1,1],
+-  [5,3,3,3,1,1,1],
+-  [5,4,2,2,2,1,1],
+-  [5,4,3,2,1,1,1],
+-  [5,4,4,1,1,1,1],
+-  [5,5,2,2,1,1,1],
+-  [5,5,3,1,1,1,1],
+-  [6,2,2,2,2,2,1],
+-  [6,3,2,2,2,1,1],
+-  [6,3,3,2,1,1,1],
+-  [6,4,2,2,1,1,1],
+-  [6,4,3,1,1,1,1],
+-  [6,5,2,1,1,1,1],
+-  [6,6,1,1,1,1,1],
+-  [2,2,2,1,1,1,1,1],
+-  [3,2,1,1,1,1,1,1],
+-  [2,2,2,2,2,2,2,1],
+-  [3,2,2,2,2,2,1,1],
+-  [3,3,2,2,2,1,1,1],
+-  [3,3,3,2,1,1,1,1],
+-  [4,4,2,1,1,1,1,1],
+-  [2,2,2,2,2,2,2,2],
+-  [5,2,2,2,2,2,1,1],
+-  [5,3,2,2,2,1,1,1],
+-  [5,3,3,2,1,1,1,1],
+-  [5,4,2,2,1,1,1,1],
+-  [5,4,3,1,1,1,1,1],
+-  [5,5,2,1,1,1,1,1],
+-  [6,4,2,1,1,1,1,1],
+-  [6,5,1,1,1,1,1,1],
+-  [1,1,1,1,1,1,1,1,1],
+-  [2,2,1,1,1,1,1,1,1],
+-  [3,1,1,1,1,1,1,1,1],
+-  [4,4,1,1,1,1,1,1,1],
+-  [5,4,2,1,1,1,1,1,1],
+-  [5,5,1,1,1,1,1,1,1],
+-  [6,4,1,1,1,1,1,1,1],
+-  [8,4,4,1,1,1,1,1,1],
+-  [9,4,2,2,1,1,1,1,1],
+-  [9,4,3,1,1,1,1,1,1],
+-  [9,5,4,1,1,1,1,1,1],
+-  [9,6,3,1,1,1,1,1,1],
+-  [5,4,1,1,1,1,1,1,1,1],
+-  [8,4,2,2,1,1,1,1,1,1],
+-  [8,4,3,1,1,1,1,1,1,1],
+-  [9,4,2,1,1,1,1,1,1,1],
+-  [8,5,4,1,1,1,1,1,1,1],
+-  [8,6,3,1,1,1,1,1,1,1],
+-  [9,5,2,2,1,1,1,1,1,1],
+-  [9,5,3,1,1,1,1,1,1,1],
+-  [9,6,2,1,1,1,1,1,1,1],
+-  [8,4,2,1,1,1,1,1,1,1,1],
+-  [8,6,2,1,1,1,1,1,1,1,1],
+-  [9,5,2,1,1,1,1,1,1,1,1]]
+ 
+ theorem routeTable39_valid : ∀ w ∈ routeTable39, Reach 29 w := by
+   simp only [routeTable39,List.forall_mem_cons]
+--- a/formalization/KiwiLean/S0047/FiniteRoutes41.lean
++++ b/formalization/KiwiLean/S0047/FiniteRoutes41.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteRouteAtoms27
+ import KiwiLean.S0047.FiniteRouteAtoms30
+ import KiwiLean.S0047.FiniteRouteAtoms37
+@@ -626,86 +627,6 @@
+   have H1 := Route.step (v:=[10,7,6,5,5,3,2,1,1,1]) (y:=[3,2,2,2,2,2,2,2]) H0
+     routeAtom521x2222 routeMove41x3 (by decide +kernel)
+   exact Route.reach H1 (by decide)
+-
+-def routeTable41 : List (List ℕ) := [
+-  [1,1],
+-  [5,4,4,4],
+-  [5,5,4,3],
+-  [6,4,4,3],
+-  [6,5,3,3],
+-  [6,5,4,2],
+-  [6,6,3,2],
+-  [5,5,4,4],
+-  [6,5,4,3],
+-  [6,6,3,3],
+-  [3,3,3,3,1],
+-  [4,3,3,2,1],
+-  [4,4,2,2,1],
+-  [4,4,3,3,2],
+-  [4,4,4,2,2],
+-  [4,4,4,3,1],
+-  [4,4,3,3,3],
+-  [4,4,4,3,2],
+-  [4,4,4,4,1],
+-  [5,3,3,3,3],
+-  [5,4,3,3,2],
+-  [5,4,4,2,2],
+-  [5,4,4,3,1],
+-  [5,5,3,2,2],
+-  [5,5,3,3,1],
+-  [5,5,4,2,1],
+-  [6,3,3,3,2],
+-  [6,4,3,2,2],
+-  [6,4,3,3,1],
+-  [6,4,4,2,1],
+-  [6,5,2,2,2],
+-  [6,5,3,2,1],
+-  [6,6,2,2,1],
+-  [5,4,3,3,3],
+-  [5,4,4,3,2],
+-  [5,5,4,2,2],
+-  [6,3,3,3,3],
+-  [6,4,3,3,2],
+-  [6,5,3,2,2],
+-  [7,5,4,2,1],
+-  [7,6,3,2,1],
+-  [3,3,2,2,2,1],
+-  [4,2,2,2,2,1],
+-  [3,3,3,3,2,2],
+-  [4,3,3,2,2,2],
+-  [4,4,2,2,2,2],
+-  [3,3,3,3,3,2],
+-  [4,3,3,3,2,2],
+-  [4,4,3,2,2,2],
+-  [5,3,3,2,2,2],
+-  [5,3,3,3,2,1],
+-  [5,4,2,2,2,2],
+-  [5,4,3,2,2,1],
+-  [5,5,2,2,2,1],
+-  [6,3,2,2,2,2],
+-  [6,3,3,2,2,1],
+-  [6,4,2,2,2,1],
+-  [3,3,3,3,3,3],
+-  [4,3,3,3,3,2],
+-  [5,3,3,3,2,2],
+-  [5,4,3,2,2,2],
+-  [5,5,2,2,2,2],
+-  [6,3,3,2,2,2],
+-  [7,3,3,3,2,1],
+-  [7,4,3,2,2,1],
+-  [7,5,2,2,2,1],
+-  [2,2,2,2,2,2,1],
+-  [3,3,2,2,2,2,2],
+-  [4,2,2,2,2,2,2],
+-  [3,3,3,2,2,2,2],
+-  [4,3,2,2,2,2,2],
+-  [5,2,2,2,2,2,2],
+-  [5,3,2,2,2,2,1],
+-  [6,2,2,2,2,2,1],
+-  [5,3,2,2,2,2,2],
+-  [7,3,2,2,2,2,1],
+-  [2,2,2,2,2,2,2,2],
+-  [3,2,2,2,2,2,2,2]]
+ 
+ theorem routeTable41_valid : ∀ w ∈ routeTable41, Reach 31 w := by
+   simp only [routeTable41,List.forall_mem_cons]
+--- a/formalization/KiwiLean/S0047/FiniteRoutes43.lean
++++ b/formalization/KiwiLean/S0047/FiniteRoutes43.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteRouteAtoms27
+ import KiwiLean.S0047.FiniteRouteAtoms30
+ import KiwiLean.S0047.FiniteRouteAtoms37
+@@ -957,117 +958,6 @@
+   have H2 := Route.step (v:=[10,8,6,5,5,3,2,2,1,1]) (y:=[8,2,2,2,2,2,2,1]) H1
+     routeAtom31x22 routeMove43x33 (by decide +kernel)
+   exact Route.reach H2 (by decide)
+-
+-def routeTable43 : List (List ℕ) := [
+-  [1,1,1,1],
+-  [4,4,4,3],
+-  [5,4,3,3],
+-  [5,4,4,2],
+-  [5,5,3,2],
+-  [6,4,4,1],
+-  [6,5,3,1],
+-  [5,4,4,4],
+-  [5,5,4,3],
+-  [6,4,4,3],
+-  [6,5,3,3],
+-  [6,5,4,2],
+-  [6,6,3,2],
+-  [3,3,3,2,2],
+-  [3,3,3,3,1],
+-  [4,3,3,3,2],
+-  [4,4,3,2,2],
+-  [4,4,3,3,1],
+-  [4,4,4,2,1],
+-  [5,3,3,2,2],
+-  [5,3,3,3,1],
+-  [5,4,2,2,2],
+-  [5,4,3,2,1],
+-  [5,4,4,1,1],
+-  [5,5,2,2,1],
+-  [5,5,3,1,1],
+-  [6,3,3,2,1],
+-  [6,4,2,2,1],
+-  [6,4,3,1,1],
+-  [6,5,2,1,1],
+-  [6,6,1,1,1],
+-  [4,4,3,3,2],
+-  [4,4,4,2,2],
+-  [4,4,3,3,3],
+-  [4,4,4,4,1],
+-  [5,3,3,3,3],
+-  [5,4,4,3,1],
+-  [5,5,3,3,1],
+-  [5,5,4,2,1],
+-  [6,3,3,3,2],
+-  [6,4,3,2,2],
+-  [6,4,3,3,1],
+-  [6,5,2,2,2],
+-  [6,5,4,1,1],
+-  [6,6,2,2,1],
+-  [6,6,3,1,1],
+-  [3,3,2,2,2,1],
+-  [3,3,3,2,1,1],
+-  [4,3,2,2,1,1],
+-  [4,3,3,1,1,1],
+-  [4,3,2,2,2,2],
+-  [4,3,3,2,2,1],
+-  [4,3,3,3,1,1],
+-  [4,4,2,2,2,1],
+-  [4,4,3,2,1,1],
+-  [4,4,4,1,1,1],
+-  [5,2,2,2,2,2],
+-  [5,3,2,2,2,1],
+-  [5,3,3,2,1,1],
+-  [5,4,2,2,1,1],
+-  [5,4,3,1,1,1],
+-  [5,5,2,1,1,1],
+-  [6,2,2,2,2,1],
+-  [6,3,2,2,1,1],
+-  [6,3,3,1,1,1],
+-  [6,4,2,1,1,1],
+-  [4,3,3,2,2,2],
+-  [4,4,2,2,2,2],
+-  [3,3,3,3,3,2],
+-  [5,5,4,1,1,1],
+-  [6,3,2,2,2,2],
+-  [6,3,3,3,1,1],
+-  [6,3,3,3,3,3],
+-  [7,3,3,3,3,2],
+-  [3,2,2,2,2,1,1],
+-  [3,3,2,2,1,1,1],
+-  [4,2,2,2,1,1,1],
+-  [3,2,2,2,2,2,2],
+-  [4,2,2,2,2,2,1],
+-  [4,4,2,2,1,1,1],
+-  [5,2,2,2,2,1,1],
+-  [5,3,2,2,1,1,1],
+-  [6,2,2,2,1,1,1],
+-  [3,3,2,2,2,2,2],
+-  [4,2,2,2,2,2,2],
+-  [7,3,3,2,2,1,1],
+-  [7,4,2,2,2,1,1],
+-  [7,4,3,2,1,1,1],
+-  [8,3,3,2,1,1,1],
+-  [8,4,2,2,1,1,1],
+-  [3,3,3,3,3,3,3],
+-  [7,3,3,2,2,2,2],
+-  [7,4,3,2,2,2,1],
+-  [7,4,3,3,2,1,1],
+-  [7,5,4,2,1,1,1],
+-  [7,6,3,2,1,1,1],
+-  [4,4,4,4,4,4,4],
+-  [6,4,4,4,4,4,2],
+-  [6,6,4,3,3,3,3],
+-  [2,2,2,2,2,1,1,1],
+-  [2,2,2,2,2,2,2,1],
+-  [2,2,2,2,2,2,2,2],
+-  [7,2,2,2,2,2,1,1],
+-  [7,3,2,2,2,1,1,1],
+-  [8,2,2,2,2,1,1,1],
+-  [7,2,2,2,2,2,2,2],
+-  [7,3,2,2,2,2,2,1],
+-  [7,5,2,2,2,1,1,1],
+-  [8,2,2,2,2,2,2,1]]
+ 
+ theorem routeTable43_valid : ∀ w ∈ routeTable43, Reach 33 w := by
+   simp only [routeTable43,List.forall_mem_cons]
+--- /dev/null
++++ b/formalization/KiwiLean/S0047/FiniteSevenListData.lean
+@@ -0,0 +1,22 @@
++import Mathlib.Data.List.Perm.Basic
++import Mathlib.Data.Nat.Basic
++
++namespace KiwiLean.S0047.FiniteCore.Seven
++
++def see (l : List ℕ) (i : ℕ) := l.countP (fun n => decide (i < n))
++
++def profile (l : List ℕ) (h : ℕ) := (List.range h).map (see l)
++
++def Peak (l : List ℕ) (h : ℕ) : Prop := h ∈ l ∧ ∀ j ∈ l, j ≤ h
++
++instance (l : List ℕ) (h : ℕ) : Decidable (Peak l h) := by unfold Peak;infer_instance
++
++abbrev Hint := ℕ × ℕ × List (ℕ×ℕ)
++
++def scan (p : List ℕ → Hint → Bool) : List (List ℕ) → List Hint → Bool
++  | [], _ => true
++  | _::_, [] => false
++  | l::ls, h::hs => p l h && scan p ls hs
++
++
++end KiwiLean.S0047.FiniteCore.Seven
+--- a/formalization/KiwiLean/S0047/FiniteSevenPredicate.lean
++++ b/formalization/KiwiLean/S0047/FiniteSevenPredicate.lean
+@@ -1,3 +1,5 @@
++import KiwiLean.S0047.FiniteNumericData
++import KiwiLean.S0047.FiniteSevenListData
+ import KiwiLean.S0047.FiniteSevenBand
+ import KiwiLean.S0047.FiniteTwistTable26
+ import KiwiLean.S0047.PackedEnumeration
+@@ -9,16 +11,6 @@
+ noncomputable section
+ open OAI.Saxl OAI.Saxl.Columns Adaptive Marked YoungDiagram ColumnLR ShortTail Twist Shape
+ set_option maxHeartbeats 300000
+-
+-def see (l : List ℕ) (i : ℕ) := l.countP (fun n => decide (i < n))
+-
+-def profile (l : List ℕ) (h : ℕ) := (List.range h).map (see l)
+-
+-def Peak (l : List ℕ) (h : ℕ) : Prop := h ∈ l ∧ ∀ j ∈ l, j ≤ h
+-
+-instance (l : List ℕ) (h : ℕ) : Decidable (Peak l h) := by unfold Peak;infer_instance
+-
+-abbrev Hint := ℕ × ℕ × List (ℕ×ℕ)
+ 
+ def total (L : List (ℕ×ℕ)) := L.map (fun p=>p.1+p.2)
+ 
+@@ -34,14 +26,6 @@
+ instance (r : ℕ) (rows : List ℕ) (d h : ℕ) (L : List (ℕ×ℕ)) :
+     Decidable (Check r rows d h L) := by unfold Check;dsimp only;infer_instance
+ 
+-def suffixes (n x y : ℕ) :=
+-  (quickPartitionRows (n-x-y) y).filter (fun l => 5 ≤ l.length)
+-
+-def scan (p : List ℕ → Hint → Bool) : List (List ℕ) → List Hint → Bool
+-  | [], _ => true
+-  | _::_, [] => false
+-  | l::ls, h::hs => p l h && scan p ls hs
+-
+ def rank1 (x y : ℕ) (l : List ℕ) : Bool :=
+   match l with
+   | z::zs => (List.range x).all fun t => decide (exactCutBound table30.split.ds t ≤
+--- a/formalization/KiwiLean/S0047/FiniteSources.lean
++++ b/formalization/KiwiLean/S0047/FiniteSources.lean
+@@ -1,69 +1,10 @@
++import KiwiLean.S0047.FiniteNumericData
+ import Mathlib.Combinatorics.Young.YoungDiagram
+ import Mathlib.Tactic
+ 
+ /-! The 55 simultaneous candidate diagrams are finite witness data. Both their sizes and their
+ self-conjugacy are kernel-checked independently of any character calculation. -/
+ namespace KiwiLean.S0047
+-
+-private def sourceTable : List (List ℕ) :=
+-  [
+-    [4,3,2,1],
+-    [4,3,3,1],
+-    [5,3,2,1,1],
+-    [5,3,3,1,1],
+-    [5,4,2,2,1],
+-    [5,4,3,2,1],
+-    [6,4,2,2,1,1],
+-    [6,4,3,2,1,1],
+-    [7,4,2,2,1,1,1],
+-    [6,5,3,2,2,1],
+-    [7,5,2,2,2,1,1],
+-    [7,5,3,2,2,1,1],
+-    [6,5,4,4,2,1],
+-    [7,5,4,3,2,1,1],
+-    [7,5,4,4,2,1,1],
+-    [8,5,4,3,2,1,1,1],
+-    [7,6,4,4,2,2,1],
+-    [8,6,4,3,2,2,1,1],
+-    [7,6,5,4,3,2,1],
+-    [8,6,5,3,3,2,1,1],
+-    [8,6,5,4,3,2,1,1],
+-    [9,6,5,3,3,2,1,1,1],
+-    [9,6,5,4,3,2,1,1,1],
+-    [9,7,5,3,3,2,2,1,1],
+-    [9,7,5,4,3,2,2,1,1],
+-    [10,7,5,3,3,2,2,1,1,1],
+-    [9,7,6,4,3,3,2,1,1],
+-    [10,7,6,3,3,3,2,1,1,1],
+-    [9,7,6,5,4,3,2,1,1],
+-    [9,7,6,5,5,3,2,1,1],
+-    [10,7,6,5,4,3,2,1,1,1],
+-    [10,7,6,5,5,3,2,1,1,1],
+-    [10,8,6,5,4,3,2,2,1,1],
+-    [10,8,6,5,5,3,2,2,1,1],
+-    [11,8,6,5,4,3,2,2,1,1,1],
+-    [10,8,7,5,5,3,3,2,1,1],
+-    [11,8,7,5,4,3,3,2,1,1,1],
+-    [10,8,7,6,5,4,3,2,1,1],
+-    [11,9,7,5,4,3,3,2,2,1,1],
+-    [11,8,7,6,5,4,3,2,1,1,1],
+-    [11,9,7,6,4,4,3,2,2,1,1],
+-    [11,9,7,6,5,4,3,2,2,1,1],
+-    [12,9,7,6,4,4,3,2,2,1,1,1],
+-    [12,9,7,6,5,4,3,2,2,1,1,1],
+-    [12,9,8,6,4,4,3,3,2,1,1,1],
+-    [12,9,8,6,5,4,3,3,2,1,1,1],
+-    [12,10,8,6,4,4,3,3,2,2,1,1],
+-    [12,10,8,6,5,4,3,3,2,2,1,1],
+-    [13,10,8,6,4,4,3,3,2,2,1,1,1],
+-    [12,10,8,7,5,4,4,3,2,2,1,1],
+-    [12,9,8,7,6,6,4,3,2,1,1,1],
+-    [12,10,8,7,6,5,4,3,2,2,1,1],
+-    [12,10,8,7,6,6,4,3,2,2,1,1],
+-    [13,10,8,7,6,5,4,3,2,2,1,1,1],
+-    [13,10,8,7,6,6,4,3,2,2,1,1,1]]
+-
+-def finiteSourceRows (i : Fin 55) : List ℕ := sourceTable[i.val]!
+ 
+ private def sourceOK (m : ℕ) (rows : List ℕ) : Prop :=
+   rows.SortedGE ∧ (∀ x ∈ rows, 0 < x ∧ x ≤ rows.length) ∧ rows.sum = m ∧
+--- a/formalization/KiwiLean/S0047/FiniteTripleListSlots.lean
++++ b/formalization/KiwiLean/S0047/FiniteTripleListSlots.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteTripleMiddle
+ 
+ /-! List-based allocation certificates for three adjacent bands. -/
+@@ -6,12 +7,6 @@
+ open OAI.Saxl OAI.Saxl.Columns Adaptive ShortTail YoungDiagram ColumnLR Contraction Shape Finset Twist
+ set_option maxHeartbeats 1500000
+ 
+-
+-def listSlots (ds b r : List ℕ) : Bool :=
+-  decide (b.length ≤ r.length) &&
+-  ((r.zip (pad r b)).all fun p => decide (p.2 ≤ p.1)) &&
+-  (List.range (ds.length+1)).all fun t => decide (exactCutBound ds t ≤
+-      ((r.zip (pad r b)).map fun p => min (p.1-p.2) t).sum)
+ 
+ theorem list_slots_sound {ds b r : List ℕ} (H : listSlots ds b r = true) : Slots ds b r := by
+   simp only [listSlots,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at H
+--- a/formalization/KiwiLean/S0047/FiniteTripleSlots.lean
++++ b/formalization/KiwiLean/S0047/FiniteTripleSlots.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteTripleLayout
+ 
+ /-! Arbitrary lower bands, padded with empty columns, and cut inequalities for the upper colours. -/
+@@ -6,8 +7,6 @@
+ open OAI.Saxl OAI.Saxl.Columns Adaptive ShortTail YoungDiagram ColumnLR Contraction Shape Finset Twist
+ set_option maxHeartbeats 1500000
+ 
+-
+-def pad (r b : List ℕ) := b ++ List.replicate (r.length - b.length) 0
+ 
+ def bottom (r b : List ℕ) (j : Fin r.length) := (pad r b)[j.val]!
+ 
+--- a/formalization/KiwiLean/S0047/FiniteTwistFrame.lean
++++ b/formalization/KiwiLean/S0047/FiniteTwistFrame.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteTwistEnds
+ 
+ /-! A finite diagram is split into its two largest columns, the
+@@ -7,21 +8,7 @@
+ open OAI.Saxl OAI.Saxl.Columns YoungDiagram ColumnLR Contraction Shape Finset
+ set_option maxHeartbeats 1500000
+ 
+-structure Frame where
+-  top : List ℕ
+-  mid : List ℕ
+-  bot : List ℕ
+-  extra : List ℕ
+-  upper : List ℕ
+-  lower : List ℕ
+-  lo : ℕ
+-  hi : ℕ
+-  start : ℕ
+-  stop : ℕ
+-
+ namespace Frame
+-
+-def ds (f : Frame) := f.upper ++ f.lower
+ 
+ def Ordered (s : List ℕ) : Prop := s.SortedGE ∧ ∀ j ∈ s, 0 < j
+ 
+--- a/formalization/KiwiLean/S0047/FiniteTwistScheme.lean
++++ b/formalization/KiwiLean/S0047/FiniteTwistScheme.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteTwistTransfer
+ import KiwiLean.S0047.FiniteRadiusDonor
+ 
+@@ -18,14 +19,7 @@
+ 
+ instance (n x y : ℕ) : Decidable (Small n x y) := by unfold Small;infer_instance
+ 
+-structure Scheme where
+-  index : Fin 55
+-  pair : Frame
+-  split : Frame
+-
+ namespace Scheme
+-
+-def useAt (s : Scheme) (x : ℕ) : Frame := if x=2 then s.pair else s.split
+ 
+ def Accepts (s : Scheme) (x y : ℕ) : Prop :=
+   let f := s.useAt x
+--- a/formalization/KiwiLean/S0047/FiniteTwistTable34.lean
++++ b/formalization/KiwiLean/S0047/FiniteTwistTable34.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteTwistScheme
+ 
+ namespace KiwiLean.S0047.FiniteCore.Twist
+@@ -50,10 +51,6 @@
+   · exact (rectangle (h:=9) (b:=1) (by decide) (by decide)).stack (rectangle (h:=7) (b:=1) (by decide) (by decide)) (by decide) (by decide) (by decide)
+   · exact (adjacent (h:=5) (by decide) (by decide)).stack (adjacent (h:=3) (by decide) (by decide)) (by decide) (by decide) (by decide)
+ 
+-def table39 : Scheme := ⟨29,
+-  ⟨[9,7],[6,5,5,3],[2,1,1],[1],[16],[6,10,3],2,6,6,9⟩,
+-  ⟨[9,7],[6,5,5,3],[2,1,1],[1],[9,7],[6,10,3],2,6,6,9⟩⟩
+-
+ theorem valid39 : table39.Valid := by
+   refine ⟨⟨by decide +kernel,?_,?_⟩,⟨by decide +kernel,?_,?_⟩,by decide +kernel⟩
+   · exact merged (x:=9) (y:=7) (by decide) (by decide) (by decide)
+@@ -71,10 +68,6 @@
+   · exact (adjacent (h:=5) (by decide) (by decide)).stack (adjacent (h:=3) (by decide) (by decide)) (by decide) (by decide) (by decide)
+   · exact (rectangle (h:=10) (b:=1) (by decide) (by decide)).stack (rectangle (h:=7) (b:=1) (by decide) (by decide)) (by decide) (by decide) (by decide)
+   · exact (adjacent (h:=5) (by decide) (by decide)).stack (adjacent (h:=3) (by decide) (by decide)) (by decide) (by decide) (by decide)
+-
+-def table41 : Scheme := ⟨31,
+-  ⟨[10,7],[6,5,5,3],[2,1,1,1],[1,1],[17],[6,10,3],2,6,6,10⟩,
+-  ⟨[10,7],[6,5,5,3],[2,1,1,1],[1,1],[10,7],[6,10,3],2,6,6,10⟩⟩
+ 
+ theorem valid41 : table41.Valid := by
+   refine ⟨⟨by decide +kernel,?_,?_⟩,⟨by decide +kernel,?_,?_⟩,by decide +kernel⟩
+--- a/formalization/KiwiLean/S0047/FiniteTwistTable43.lean
++++ b/formalization/KiwiLean/S0047/FiniteTwistTable43.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.FiniteTwistScheme
+ 
+ namespace KiwiLean.S0047.FiniteCore.Twist
+@@ -5,10 +6,6 @@
+ open OAI.Saxl OAI.Saxl.Columns Adaptive YoungDiagram ColumnLR Contraction Shape
+ set_option maxHeartbeats 2500000
+ set_option maxRecDepth 10000
+-
+-def table43 : Scheme := ⟨33,
+-  ⟨[10,8],[6,5,5,3],[2,2,1,1],[2,1],[18],[6,10,3],2,6,7,10⟩,
+-  ⟨[10,8],[6,5,5,3],[2,2,1,1],[2,1],[10,8],[6,10,3],2,6,7,10⟩⟩
+ 
+ theorem valid43 : table43.Valid := by
+   refine ⟨⟨by decide +kernel,?_,?_⟩,⟨by decide +kernel,?_,?_⟩,by decide +kernel⟩
+--- a/formalization/KiwiLean/S0047/PackedEnumeration.lean
++++ b/formalization/KiwiLean/S0047/PackedEnumeration.lean
+@@ -1,15 +1,8 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.RimRows
+ 
+ /-! A structurally recursive, kernel-normalizable evaluator for the largest-part enumeration. -/
+ namespace KiwiLean.S0047
+-
+-def rowsFuel : ℕ → ℕ → ℕ → List (List ℕ)
+-  | _, 0, _ => [[]]
+-  | 0, _+1, _ => []
+-  | _+1, _+1, 0 => []
+-  | t+1, n+1, k+1 =>
+-      rowsFuel t (n+1) k ++
+-        (if k≤n then (rowsFuel t (n-k) (k+1)).map (fun p => (k+1)::p) else [])
+ 
+ theorem rowsFuel_sufficient (t n k : ℕ) (h : n+k ≤ t) :
+     rowsFuel t n k = partitionRows n k := by
+@@ -30,8 +23,6 @@
+         · rw [ih (n-k) (k+1) (by omega)]
+         · rfl
+ 
+-def quickPartitionRows (n k : ℕ) := rowsFuel (n+k) n k
+-
+ theorem quickPartitionRows_eq (n k : ℕ) : quickPartitionRows n k = partitionRows n k :=
+   rowsFuel_sufficient _ _ _ le_rfl
+ 
+--- a/formalization/KiwiLean/S0047/RimRows.lean
++++ b/formalization/KiwiLean/S0047/RimRows.lean
+@@ -1,3 +1,4 @@
++import KiwiLean.S0047.FiniteNumericData
+ import KiwiLean.S0047.PartitionCodes
+ import Mathlib.Order.Interval.Finset.Nat
+ 
+@@ -5,8 +6,6 @@
+ enumerate a permutation group, and all their inputs are ordinary lists of natural numbers. -/
+ namespace KiwiLean.S0047
+ open Finset
+-
+-def readRow (rows : List ℕ) (i : ℕ) : ℕ := rows[i]?.getD 0
+ 
+ @[simp] theorem readRow_rowLens (μ : YoungDiagram) (i : ℕ) :
+     readRow μ.rowLens i = μ.rowLen i := by
