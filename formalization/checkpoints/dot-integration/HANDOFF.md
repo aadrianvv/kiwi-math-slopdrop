@@ -328,6 +328,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [DrivePanelPatterns](../../KiwiLean/R404/DrivePanelPatterns.lean) gives joint hit and avoidance limits for overlapping connected networks of interior horizontal and vertical segments through zero, paired with the four walls of a rhombus. General boundary panels remain open. [SpatialBlock](../../KiwiLean/S0009/SpatialBlock.lean) proves the spatial chaining bound for one block using the tilted return probabilities.
 
+## Degree 29 and reusable lower bands
+
+[FiniteTwentyNine](../../KiwiLean/S0047/FiniteTwentyNine.lean) proves optimality in degree 29, taking the finite range to 35 of 55. The upper three columns can be treated separately from a compressed lower diagram. [FiniteTripleLayout](../../KiwiLean/S0047/FiniteTripleLayout.lean) also supports general lower column lists for later degrees. The remaining cases use earlier donors or a checked library of signed pieces.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
