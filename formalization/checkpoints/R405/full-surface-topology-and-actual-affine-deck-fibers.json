@@ -1,0 +1,32 @@
+{
+  "scope": "R405: build the true ramified sheet surface and classify actual affine covering fibers",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "OriginalSheetTopology": {
+      "source": "bcca80bf4376aac6bb3da0995f3fb641c41585fd5dcfcf0fd31d88131db4e8f7",
+      "olean": "1e026c5a8f1c803622b7e5e761016f7b00f5769f3989c911a6086dfbea66c877",
+      "imports": {
+        "KiwiLean.R405.ActualStageManifold": "overlay:476d4f27f00348da49d74d182df73403c864c6d853ad78bda977f62902e382ea"
+      }
+    },
+    "AffineDeckFibers": {
+      "source": "de8528092260d139d888330bd5897435c396a0c658a9ece23eafa193abcc42be",
+      "olean": "af628d19e74fc338e1c8e082a89e9e8a519448f800af82ff46b36da91e101f73",
+      "imports": {
+        "KiwiLean.R405.UniversalFlowFibers": "overlay:0ff9816190a9f2619ad8e7c50c5cdaf8142d7fd31c245d1cc4dccaedfdc390c1",
+        "Mathlib.Analysis.Complex.UpperHalfPlane.Topology": "external",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic": "external",
+        "Mathlib.Tactic": "external"
+      }
+    }
+  }
+}
