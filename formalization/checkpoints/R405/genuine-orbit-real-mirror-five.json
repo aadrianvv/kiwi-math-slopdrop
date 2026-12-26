@@ -1,0 +1,58 @@
+{
+  "scope": "exclude all actual exceptional orbits from real oval sections; replace metric averaging by one-return separating-mirror trapping; homogeneous power passport",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "PhysicalExceptionalElimination": {
+      "source": "d5ffaa7e03ce2d404c54cecfcf2d94a2a13c0889876ee5732b399aaede13a356",
+      "olean": "85f1d48f6a37183b6e3e68ea6e11670033fca9dad18aefb37f2e89200f68a9a7",
+      "imports": {
+        "KiwiLean.R405.ActualSphereBranchData": "overlay:9077ad97f8013217eaf86b6df2b6ef50b3180ad141e26d1e77b8c969e841b9ad",
+        "KiwiLean.R405.ConjugateRamificationCollision": "overlay:7418c97d7d8db238960d6b971496b14ef9f8df5ba7121f151e779452bfcbb863",
+        "KiwiLean.R405.RealExceptionalFiber": "overlay:62eb4899192eef30f8589afb580b845e786475ba014c80f69cb38ed5653c6fd1",
+        "KiwiLean.R405.SemiconjugacyDegree": "overlay:88621937d62a981f03dd30edf92883ab1b4e276e9aa6ac9c3dff23c7d3c7c782"
+      }
+    },
+    "GenuineRationalExceptionalElimination": {
+      "source": "6f1fab9c8c31def24fc833af093fcee4bbd18323d20b6eb02ea491921f050c9c",
+      "olean": "3826c7ca8b1f5d69a453e92e34f58409f177a002699657f92b6c0f30858d5e10",
+      "imports": {
+        "KiwiLean.R405.ActualSphericalComposition": "overlay:da6e95c9058db5dde04216ef293994ab6d443bdaf4ed014e897652461d9b10a2",
+        "KiwiLean.R405.PhysicalExceptionalElimination": "overlay:ab1c9e8b46a6368c155a8ea90f99e04009d4c2461af0f9b253569ca55f1fea96",
+        "KiwiLean.R405.SphericalTargetCoordinates": "overlay:66519eefdbe8118284b2c124a29351ef12bd320a129a7177aca0e19cc920d120"
+      }
+    },
+    "GenuineRealLocalDegree": {
+      "source": "0558ec61db3c5a519a133807e1e4f8e317bfc8244b55b5cab90ad9018d1aab72",
+      "olean": "6d6f2f446c16ae47e4e4f342ca9c0a8a99499b8763a4f3fda24d908c96ea6b96",
+      "imports": {
+        "KiwiLean.R405.ActualSphericalComposition": "overlay:da6e95c9058db5dde04216ef293994ab6d443bdaf4ed014e897652461d9b10a2",
+        "KiwiLean.R405.SchwarzAnalyticTrace": "overlay:8c5ee77680750ea0343abf0bb646643d6d2e1e8fee82bfb63818167ce08c2a6c"
+      }
+    },
+    "PeriodicSeparatingMirrors": {
+      "source": "63303ff1f887f18ef923e7af0b57cb75f003f17605c46fc2bc5acdbab8e727a5",
+      "olean": "27bf955c58f1d8d6579fb8e27e554543222b60762cc1cb064632d8196142f291",
+      "imports": {
+        "Mathlib.Logic.Function.Iterate": "external",
+        "Mathlib.Topology.Connected.Basic": "external",
+        "Mathlib.Topology.Homeomorph.Lemmas": "external"
+      }
+    },
+    "PowerFibrePassport": {
+      "source": "3ac96b166b0686726a671cbd7e433475a43c426cf8386874bf7c908a76d54609",
+      "olean": "cba156b1b161619a19bf9754894aca1a4799be3551c93e8fc6a4e7eca694a87f",
+      "imports": {
+        "KiwiLean.R405.ActualSphericalComposition": "overlay:da6e95c9058db5dde04216ef293994ab6d443bdaf4ed014e897652461d9b10a2",
+        "KiwiLean.R405.ExactQuotientPassport": "overlay:c8c5564ffbe8f29c88b3bdaa0765e1aad55d096a04d0f5418128ff51a9ab2dd1"
+      }
+    }
+  }
+}
