@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-26",
+  "base": "0fca01f71fb4d6385280ae768a6395a2af57c91e",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual intrinsic geodesic distance distortion on every convex subchart with the given differential norm bound, two-sided normalized Hausdorff volume distortion, sharp star-capacity lower tangent and actual local two-ball energy read. The Hausdorff comparison alone does not identify a separately specified Riemannian volume.",
+  "terminal_observations": {
+    "GenuineRiemannianChart": 4.25,
+    "MetricChartVolume": 3.12,
+    "PoincareChartUpperRead": 3.64,
+    "BallPolarFirstOrder": 3.6,
+    "BallChartCost": 7.75
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineRiemannianChart": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external"
+      },
+      "source": "3501ac7f7f566f52a59b36277753b17db925b76354904852e1ba369f43f68bda",
+      "git_blob": "0636a3a10ea571fbea833954d5fea6878c0a1a9d",
+      "object_sha256": "92b9c575b8e2b251f9b70205515b50817419f78c4fe8858c442a536763b945be",
+      "audited": [
+        "true_chart_geodesic_lipschitz"
+      ]
+    },
+    "MetricChartVolume": {
+      "imports": {
+        "Mathlib.Geometry.Euclidean.Volume.Measure": "external"
+      },
+      "source": "0ba82ac32e1399ee13a3542901c54601bbdc19c09afee652089ba63151d8590d",
+      "git_blob": "e9e524508b8bc8b9224bcf2bc8896e571e3f394d",
+      "object_sha256": "bcf12bda5d524ca535ea830d38c4dd826752d4c25a2396f7b34cc8369db3b774",
+      "audited": [
+        "normalized_image_price",
+        "metric_chart_volume",
+        "euclidean_chart_volume"
+      ]
+    },
+    "PoincareChartUpperRead": {
+      "imports": {
+        "KiwiLean.S0003.BallChartDensityRead": "overlay:6680c98c08657926507aecdcba0fe77111fc8ee65a1e47121d8b4a8ede326b47"
+      },
+      "source": "4293c4676fdb056ddaff44e20efd3b82d56e96953032a6f6ca4819e1aa219a52",
+      "git_blob": "10ef22b0c252fad433d54e1db57f9ef4b4151cea",
+      "object_sha256": "3b4acfc11838d396d7eeb69854560708d84c0b69737a5baeebbf1fe4f41678eb",
+      "audited": [
+        "chart_upper_mass"
+      ]
+    },
+    "BallPolarFirstOrder": {
+      "imports": {
+        "KiwiLean.S0003.BallPolarObstacle": "overlay:0b830ca6f049d354d3e08aa9a35eedf9f692c8188cce69aefbe17b01a44fd448",
+        "KiwiLean.S0003.BallShellTangent": "overlay:8c52bd0f0dc3694ae2680a4ee7eb55b520741c49911838c3768e7cd10dd7c5a1"
+      },
+      "source": "04fe2e8c5044b20510448a164afe1d2a72aac9bce36fe5119b0f241ae965916b",
+      "git_blob": "975a901bda655cf92b715059bdab0ecba65980ef",
+      "object_sha256": "f62e5fe50b14bf8a322a0c8f90d258ee7c89bb53541dabedcbb84875fe2757d2",
+      "audited": [
+        "actual_star_collar_tangent"
+      ]
+    },
+    "BallChartCost": {
+      "imports": {
+        "KiwiLean.S0003.BallSoftFarIntegral": "overlay:71c535819213bcadca4bb789777450f3085e239dd0d1e93d9422fee458a89ba4",
+        "KiwiLean.S0003.BallTwoCap": "overlay:c2ce74346f17a54d0942166076e8ab33f83726526fc33ade90ce92e8da41f135"
+      },
+      "source": "a93cc8419d8ccf1f059a4dfe300f9f0f30f3cd5b2321a91915809a0e8676d1bd",
+      "git_blob": "32a59eb5c2f37e69774f5c96014eb57514649c97",
+      "object_sha256": "3ef6dd842268e1bc04d52ef18aa6b9c2d42964ab6f46efda5f7c0db0c3c62718",
+      "audited": [
+        "actual_local_two_ball_energy"
+      ]
+    }
+  }
+}
