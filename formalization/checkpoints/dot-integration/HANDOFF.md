@@ -167,6 +167,10 @@ For arbitrary iid centered, variance-one coefficients with a logarithmic second 
 
 R033 centered_stationary_upper and centered_stationary_lower now give matching constant-factor upper and lower comparisons to the fourth power of stationary sech survival for strict negativity with full degree. The upper proof adds an independent Gaussian field above the cutoff and compensates it using the finite-window barrier bound. PhysicalEscapeBound controls samples missed by the softened reference wall. UniversalCenteredLower supplies a direct n^(-1-ε) bound for no roots on arbitrary iid spaces. All new targets passed strict checks and kernel replay.
 
+## Universal centered exponent
+
+The [centered iid exponent](../../R033-CENTERED-EXPONENT.md) is now checked for all centered variance-one laws satisfying the ranked moment hypothesis, including distributions with an atom at zero. The result remains partial. The [R404 rational snapshot](../../KiwiLean/R404/RingRoughRationalSnapshot.lean) reduces the angular input to scalar probabilities for a countable class of fixed rectangular tests. The chart and joint convergence requirements remain. All new targets passed strict checks and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
