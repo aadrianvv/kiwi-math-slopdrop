@@ -1,0 +1,17 @@
+{
+  "imports": {
+    "KiwiLean.S0047.SourceSquareEnvelope": "overlay:7c80b776cc3442fabdb6b5f8ed208e8f91379d01764af49ec5bdd0f174ac4f99",
+    "Mathlib.Algebra.Order.Group.Unbundled.Int": "external",
+    "Mathlib.Data.Nat.Sqrt": "external"
+  },
+  "source": "9c84c20b153e99ad0b64da711bc94b8ee4d3eacbe15e725ba68220e16bb6c0ce",
+  "toolchain": "Lean 4.35.0",
+  "terminal": "KiwiLean.S0047.TargetSquareFibers.exact_source_envelope",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "object_sha256": "27d8fdc0d3a35fddf91ede214e3cd2c0d0b9249f19c71a6548bb5c79ae9f6727",
+  "native_seconds": 1.68
+}

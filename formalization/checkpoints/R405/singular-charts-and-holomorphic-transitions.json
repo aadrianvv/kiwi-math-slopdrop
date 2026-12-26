@@ -1,0 +1,40 @@
+{
+  "scope": "Normalize arbitrary analytic pairs and prove the singular-chart transition dichotomy",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "SeparateGerms": {
+      "source": "dacd92a1c6c3495e2839a9186e1ef24a5a6227846a6316e9dc5ed3df2406e42d",
+      "olean": "ed506e802e35c2b1b947067260717bdd95242dbc2fd07da220209df65ce66ee5",
+      "imports": {
+        "KiwiLean.R405.PrimitiveParametrization": "overlay:322b78d545cbb4ff30ce8eb0f16174b58e2b0de47f226000a9013b348ef139a3",
+        "Mathlib.Analysis.Complex.Polynomial.Basic": "external",
+        "Mathlib.RingTheory.RootsOfUnity.Complex": "external"
+      }
+    },
+    "PrimitiveTransitions": {
+      "source": "3759f5295b08659ee5432dc6e3c33b0b9d7b3e5f327c17e96cc1294bda650d1f",
+      "olean": "02593ec99b510a8c8949a4768bc3e8beb7f9de926ff9d49a4437d5054fbacfff",
+      "imports": {
+        "KiwiLean.R405.SeparateGerms": "overlay:c2fdd77a1e1a48503861cf426ae30a0e0b9132315941a01a04daf79f960cb8cd"
+      }
+    },
+    "AnalyticPairNormalization": {
+      "source": "213d959682ad3c3a3bd3c9a94dd0483d4731833b14217ec1782ee1bb8bd4e867",
+      "olean": "abfa6e7e7e913c99788a7fb849d3b383881f21bd1ec219dc503713b8247fdbb2",
+      "imports": {
+        "KiwiLean.R405.NormalizeGerm": "overlay:7e0afe95469bfa726e7a3b4589096126f1de969ba663bda26d6e4a35b645dfd3",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic": "external",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic": "external"
+      }
+    }
+  }
+}
