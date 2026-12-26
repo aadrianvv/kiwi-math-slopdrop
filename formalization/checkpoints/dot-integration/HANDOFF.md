@@ -141,6 +141,12 @@ extends the index-10 proof through radius 15.
 
 For #33 the full [degree 18](../../KiwiLean/S0047/FiniteAtlas18.lean) and [degree 19](../../KiwiLean/S0047/FiniteAtlas19.lean) character checks have passed strict compilation and kernel replay. [FiniteSourceNorm](../../KiwiLean/S0047/FiniteSourceNorm.lean) justifies omitting zero entries from the source character certificate.
 
+## Graphical partitions published and terminal mixing checked
+
+R007 is on main at 3bf9da300. All 1,040 new modules passed the isolated strict build against the 118 unchanged project dependencies. The endpoint passed fresh kernel replay. The release includes the full 1,158-module manifest and hash audit.
+
+For R033, physical_terminal_mixing permits arbitrary measurable decisions on the first k blocks in both orientations. It proves asymptotic factorization for the four actual compact polynomial tests. InitialPrefixMark covers finite coefficient events with atoms. SignedTerminalFloor gives a lower bound for the signed limiting test. For R404, the rail induction now supplies access and leaf observations. All new modules in this checkpoint passed strict compilation and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on

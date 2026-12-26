@@ -9,15 +9,15 @@ namespace KiwiLean.R033
 open Set ProbabilityTheory MeasureTheory Filter Real KiwiLean.P4b KiwiLean.P4b.FBM
 open scoped ENNReal NNReal MeasureTheory Topology
 
-theorem twiceEvent_mixing_of_prices {X : Type} [MeasurableSpace X]
-    {P : ℕ → ProbabilityMeasure X} {A : ℕ → Set X} {B : Set X} (mb : MeasurableSet B)
-    {b : ℝ} (tz : Tendsto (fun n => (P n : Measure X).real B) atTop (𝓝 b))
-    (ty : Tendsto (fun n => (twiceEvent (P n) (A n) : Measure X).real B) atTop (𝓝 b)) :
-    Tendsto (fun n => (P n : Measure X).real (B ∩ A n) -
+theorem twiceEvent_moving_mixing {X : Type} [MeasurableSpace X]
+    {P : ℕ → ProbabilityMeasure X} {A : ℕ → Set X} {B : ℕ → Set X} (mb : ∀ n, MeasurableSet (B n))
+    {b : ℝ} (tz : Tendsto (fun n => (P n : Measure X).real (B n)) atTop (𝓝 b))
+    (ty : Tendsto (fun n => (twiceEvent (P n) (A n) : Measure X).real (B n)) atTop (𝓝 b)) :
+    Tendsto (fun n => (P n : Measure X).real (B n ∩ A n) -
       b * (P n : Measure X).real (A n)) atTop (𝓝 0) := by
   let a n := (P n : Measure X).real (A n)
-  let y n := (twiceEvent (P n) (A n) : Measure X).real B
-  let z n := (P n : Measure X).real B
+  let y n := (twiceEvent (P n) (A n) : Measure X).real (B n)
+  let z n := (P n : Measure X).real (B n)
   change Tendsto y atTop (𝓝 b) at ty
   change Tendsto z atTop (𝓝 b) at tz
   have mul : Tendsto (fun n => (y n - b) * (1+a n)) atTop (𝓝 0) := by
@@ -33,11 +33,19 @@ theorem twiceEvent_mixing_of_prices {X : Type} [MeasurableSpace X]
     simpa using mul.sub (tz.sub_const b)
   apply lim.congr
   intro n
-  have eq : y n * (1+a n) = z n + (P n : Measure X).real (B ∩ A n) := by
+  have eq : y n * (1+a n) = z n + (P n : Measure X).real (B n ∩ A n) := by
     have nn : 0 ≤ a n := measureReal_nonneg
-    exact (eq_div_iff (by positivity : 1 + a n ≠ 0)).mp (twiceEvent_real (P n) (A n) mb)
+    exact (eq_div_iff (by positivity : 1 + a n ≠ 0)).mp (twiceEvent_real (P n) (A n) (mb n))
   change _ = _ - b * a n
   linarith only [eq]
+
+theorem twiceEvent_mixing_of_prices {X : Type} [MeasurableSpace X]
+    {P : ℕ → ProbabilityMeasure X} {A : ℕ → Set X} {B : Set X} (mb : MeasurableSet B)
+    {b : ℝ} (tz : Tendsto (fun n => (P n : Measure X).real B) atTop (𝓝 b))
+    (ty : Tendsto (fun n => (twiceEvent (P n) (A n) : Measure X).real B) atTop (𝓝 b)) :
+    Tendsto (fun n => (P n : Measure X).real (B ∩ A n) -
+      b * (P n : Measure X).real (A n)) atTop (𝓝 0) :=
+  twiceEvent_moving_mixing (B:=fun _ => B) (fun _ => mb) tz ty
 
 theorem twiceEvent_mixing {X : Type} [MeasurableSpace X] [TopologicalSpace X]
     [OpensMeasurableSpace X] [HasOuterApproxClosed X]
