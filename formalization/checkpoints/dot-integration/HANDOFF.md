@@ -427,6 +427,17 @@ arc lemmas and affected descendants were rebuilt independently. All 57
 modules in this replay passed the kernel check. The full near-critical
 profile remains open.
 
+## S0003 — path events, polar clusters and the Dirichlet form (126 modules)
+
+The conditional cover theorem now applies to measurable random continuous paths.
+The exponent calculation for finite offset tests is reduced to a relative
+probability estimate in terms of additive polar capacities. The variational
+development proves the existence of the equilibrium potential, the dual
+capacity identity and spectral comparisons under the stated form hypotheses.
+The geometric identification of the form, the Green kernel and the killed
+process on the manifold remains open. All 18 additions passed strict Lean
+checking and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
