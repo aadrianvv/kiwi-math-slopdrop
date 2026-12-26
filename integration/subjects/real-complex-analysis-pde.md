@@ -9,7 +9,7 @@
 | # | Result | ID | Status | Rev. | Primary MSC | Secondary MSC | Classification |
 |---:|:---|:---:|:---:|:---:|:---:|:---|:---:|
 | **16.** | [Goldberg’s exact holomorphic constant and extremizers](../../results/analysis-probability-and-optimization/r400-goldberg-holomorphic-constant/PROOF.md) | R400 | ✅ | [✓](../../review/reports/r400.md#5-prior-work) | 30D | - | assigned |
-| **36.** | [Three rays for the zeros and one-points of an entire function](../../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) | R406 | ⬜ | [✓](../../review/reports/r406.md#5-prior-work) | 30D | - | assigned |
+| **36.** | [Three rays for the zeros and one-points of an entire function](../../results/analysis-probability-and-optimization/r406-eremenko-three-rays/PROOF.md) | R406 | ✅ | [✓](../../review/reports/r406.md#5-prior-work) | 30D | - | assigned |
 | **41.** | [Karlin’s endpoint conjecture for the finite-interval Landau–Kolmogorov problem](../../results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md) | R411 | ✅ | [✓](../../review/reports/r411.md#5-prior-work) | 26D | 41A | assigned |
 | **47.** | [The critical summability spectrum for Eremenko’s deficiencies](../../results/analysis-probability-and-optimization/r417-eremenko-deficiency-spectrum/PROOF.md) | R417 | ⬜ | [✓](../../review/reports/r417.md#5-prior-work) | 30D | - | assigned |
 | **53.** | [Sharp frequency-cutoff bounds for Ornstein’s mixed derivative and Korn’s inequality](../../results/analysis-probability-and-optimization/r194-ornstein-korn-cutoff/PROOF.md) | R194 | ⬜ | [✓](../../review/reports/r194.md#5-prior-work) | 26D | 42A 35A | assigned |
