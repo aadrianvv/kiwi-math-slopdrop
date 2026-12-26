@@ -1,0 +1,261 @@
+{
+  "batch_checks": [
+    {
+      "module": "KiwiLean.S0047.Middle27SparseRun04",
+      "strict_seconds": 7.55,
+      "transitive_axiom_sets": "propext, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseRun07",
+      "strict_seconds": 9.87,
+      "transitive_axiom_sets": "propext, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseRun10",
+      "strict_seconds": 8.91,
+      "transitive_axiom_sets": "propext, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseRun13",
+      "strict_seconds": 11.18,
+      "transitive_axiom_sets": "propext, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseRun16",
+      "strict_seconds": 9.22,
+      "transitive_axiom_sets": "propext, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseRun19",
+      "strict_seconds": 9.55,
+      "transitive_axiom_sets": "propext, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseCharges00",
+      "strict_seconds": 5.09,
+      "transitive_axiom_sets": "propext, Classical.choice, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseCharges01",
+      "strict_seconds": 5.05,
+      "transitive_axiom_sets": "propext, Classical.choice, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseCharges02",
+      "strict_seconds": 4.24,
+      "transitive_axiom_sets": "propext, Classical.choice, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseCharges03",
+      "strict_seconds": 4.24,
+      "transitive_axiom_sets": "propext, Classical.choice, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseCharges04",
+      "strict_seconds": 5.0,
+      "transitive_axiom_sets": "propext, Classical.choice, Quot.sound"
+    },
+    {
+      "module": "KiwiLean.S0047.Middle27SparseCharges05",
+      "strict_seconds": 5.03,
+      "transitive_axiom_sets": "propext, Classical.choice, Quot.sound"
+    }
+  ],
+  "scope": "119 of 336 true portable target-character reads, 48 of 76 exact signed fibre subtotals. Arithmetic progress, not the independent original Specht binding or a verified degree. Earlier runs are already in the preceding immutable checkpoints.",
+  "signature_census": {
+    "failed": {},
+    "local_modules": 18,
+    "modules": {
+      "KiwiLean.S0047.FiniteMemoReplay": {
+        "dependency_key": "canonical:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+        "imports": [
+          "Mathlib.Data.List.Basic"
+        ],
+        "object_sha256": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d",
+        "readback": "current",
+        "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+      },
+      "KiwiLean.S0047.FiniteOracle26NativeChars": {
+        "dependency_key": "canonical:514317bd69bc012ac73fac7f037080e58189f9b2d72f15fd5025cfb2ad6e0826",
+        "imports": [
+          "KiwiLean.S0047.FiniteMemoReplay",
+          "Mathlib.Data.Nat.Pairing",
+          "Mathlib.GroupTheory.Perm.Centralizer"
+        ],
+        "object_sha256": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba",
+        "readback": "current",
+        "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+      },
+      "KiwiLean.S0047.Middle27SingleArithmetic": {
+        "dependency_key": "canonical:d04a28e86233e1f75153f0f51e1faaca4a6cc5c327586f68463b036700743531",
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Group.List.Basic",
+          "Mathlib.Algebra.Group.Prod",
+          "Mathlib.Algebra.Order.Ring.Abs",
+          "Mathlib.Data.Nat.Factorial.Basic",
+          "Mathlib.Data.Nat.Sqrt"
+        ],
+        "object_sha256": "7e6a764f82ef431fe07109009951832705d0b4844321a1dd2e836f4ae5f027f7",
+        "readback": "current",
+        "source_sha256": "1bd319dc06ed4f7eead60755d284f1e48fcf4c372b9bb5873779113faef0de35"
+      },
+      "KiwiLean.S0047.Middle27SparseCensus": {
+        "dependency_key": "canonical:c12c586616110d5e903ee1089d7df3cb8e612bb1b06905e4fa1191b2cef7c4e7",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "dc83395dd63c6dc892ed194097129926874a81cb39c0487bb477ef929ad09adc",
+        "readback": "current",
+        "source_sha256": "05a5414c35f8a31e144d0678a79a1c755fc740d01309cfee760d07632ad3b3dd"
+      },
+      "KiwiLean.S0047.Middle27SparseCharges00": {
+        "dependency_key": "canonical:36a82c220d183be1376a0de14827a84c60f9c8bc9d8656db07f3e2daa82aa31d",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseCensus"
+        ],
+        "object_sha256": "9056077e058d68607b091347b094dfb112abeb34de56fb50fb2082b6f337929a",
+        "readback": "current",
+        "source_sha256": "370133d566b62b1c57e05781a7675af9ba2bd6a05adc9e4a42282110d76fffc2"
+      },
+      "KiwiLean.S0047.Middle27SparseCharges01": {
+        "dependency_key": "canonical:dc1ee6ad3f39e9773e27d6834adb4dcbb2866cd06d8ac235ba2759ba44126294",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseCensus"
+        ],
+        "object_sha256": "e109f5284874dc84a5e3dd1bfee6babee42cda6f4da2cf3fb5da25b6fed8b3f7",
+        "readback": "current",
+        "source_sha256": "e402a88bd8f27a89d6e88816ea4c650508506ee7cf43a2abaee81b4a7d2d2830"
+      },
+      "KiwiLean.S0047.Middle27SparseCharges02": {
+        "dependency_key": "canonical:3e7c6a14d706bb95a0314de15e245faa2805c1244fd48361fe49f067d98113ea",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseCensus"
+        ],
+        "object_sha256": "c3dd4e8b46c095773a985196e832aaaf7704a7416a3fe7a8cf4354b36bbb6ca8",
+        "readback": "current",
+        "source_sha256": "12d272b2500faf318fb34534b34df678fcc83b47eba6c9bfffb941ec283c50fc"
+      },
+      "KiwiLean.S0047.Middle27SparseCharges03": {
+        "dependency_key": "canonical:de36a3434a30771242bb1dc80c59b631b47bef48db296be954b3d09b857f390f",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseCensus"
+        ],
+        "object_sha256": "2c967ad1fd23d1d96a06c4f7281c0b29f4f251f498a00d74254c3ecdbc100c9e",
+        "readback": "current",
+        "source_sha256": "d3fc2f1bb0d3b02e092e215f3846a94a5f42067f5db08cc98833788a59bb7078"
+      },
+      "KiwiLean.S0047.Middle27SparseCharges04": {
+        "dependency_key": "canonical:a105256c5d05133b931e590119511ae306e9570058bdd06e2996dc64fa4a7060",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseCensus"
+        ],
+        "object_sha256": "41c133743fda6c248b9fc4ab20d18cd0521e30664c1b5023a9ca0ea18855946f",
+        "readback": "current",
+        "source_sha256": "31f78462237749bce5ee6edd45932d6b8e9dfa4df2f775d0cc3744405250f892"
+      },
+      "KiwiLean.S0047.Middle27SparseCharges05": {
+        "dependency_key": "canonical:3de8d7504e97145339ff19397f8a3ab6f9a1a05c03f27f231e30ec4eab1aa4d3",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseCensus"
+        ],
+        "object_sha256": "4541675cb195a81758c57f3bd700fd2fe3791b8eb1a55ca2dfdbe4dfac2527cc",
+        "readback": "current",
+        "source_sha256": "807a676c4beb16695daa5b45ff76dcda0953bba1d0e2efad5ab565b1014016fa"
+      },
+      "KiwiLean.S0047.Middle27SparseData": {
+        "dependency_key": "canonical:2d695293d0a1ac94a1a9c7ea472b5dc6b2b045b87f8ac34d63529a212e69dca8",
+        "imports": [
+          "KiwiLean.S0047.Middle27TrueArithmetic"
+        ],
+        "object_sha256": "dce0ed226f5d4fe4d9dbb559c5cde4220c45c7b75b26e6e49efa293f5c58d236",
+        "readback": "current",
+        "source_sha256": "80a0c4e9ff25a6e155f08531a3a83a4e8a5da26fcfb5214359b4b4b020cb7bb8"
+      },
+      "KiwiLean.S0047.Middle27SparseRun04": {
+        "dependency_key": "canonical:ed7af964372c241512f77d873cf1b72c9cd8c7f286552aa23e5ca97d2f632148",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "fec2197e66032060b73e69f10ed6c52ac06ca5fdb361bc925c16ec11db20cf12",
+        "readback": "current",
+        "source_sha256": "9a9e0a242c90762f5a839332b31a0d01d255988484f730e6482f032626699585"
+      },
+      "KiwiLean.S0047.Middle27SparseRun07": {
+        "dependency_key": "canonical:23e71d908fa9d023b3d4a38d9d9e414cae69447af3db49066f118c99ee062236",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "262a27305a9f37ca5a1a16f92d76965bdbe5f0e3f9fd08f276de69fd21f02bc6",
+        "readback": "current",
+        "source_sha256": "3c87b485c2748fd4e1db97b706b48c00de954e38a4ca2d27716da2646ba65a79"
+      },
+      "KiwiLean.S0047.Middle27SparseRun10": {
+        "dependency_key": "canonical:33ef806266e91f53cfb39cdd06ad1f4133ea4e2da5a11e6dfcbc92cc1f24f0bc",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "934ccb22e19ef9dbf454efe4e45456c1d3ac2dc7f5c5be20689d16450e22217c",
+        "readback": "current",
+        "source_sha256": "cdd6b481914df0fbd45dd909086744acf5c40c0e8e938cb33fbf855657655164"
+      },
+      "KiwiLean.S0047.Middle27SparseRun13": {
+        "dependency_key": "canonical:a8d622346cce94814a0d66581f13a4d02094954a0a18e4269423867404a0acfc",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "f7ed04f6951e4a5bf92ac188256e41e2b44c22264509b418fb6d422a9eed6516",
+        "readback": "current",
+        "source_sha256": "0b41abb99892aa2fb7c143db0d44c0438622df98508c2eeface5fd0ac2d66574"
+      },
+      "KiwiLean.S0047.Middle27SparseRun16": {
+        "dependency_key": "canonical:a54987af832e4a35031de3867be6016022a58774530d121ead0d4958b081171d",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "372cb3ea1465945e283b733d2c861e342b96af19f4db879540b9a7d7bb37b69c",
+        "readback": "current",
+        "source_sha256": "d59506de67e15a60c040b0275787048f934e978ee5563fed1752da3ea5c64d92"
+      },
+      "KiwiLean.S0047.Middle27SparseRun19": {
+        "dependency_key": "canonical:c256ca53d61dd8425b18d6b95f0dc4cc836629806a4b0e4c135fd18c1ec84152",
+        "imports": [
+          "KiwiLean.S0047.Middle27SparseData"
+        ],
+        "object_sha256": "ddc1ea0e8daf8aa7059e55ec3c8d6cacaaa20317723080695b439870ac2c8f90",
+        "readback": "current",
+        "source_sha256": "afa54b064c2e0c2b660f9a2f97c30d9920f96d5751d4ef3c424457feb5bf04ae"
+      },
+      "KiwiLean.S0047.Middle27TrueArithmetic": {
+        "dependency_key": "canonical:455912dd8686672446a2b9ccad37f2fb306516c3228765b00583cc47ff54eae8",
+        "imports": [
+          "KiwiLean.S0047.FiniteOracle26NativeChars",
+          "KiwiLean.S0047.Middle27SingleArithmetic",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+        ],
+        "object_sha256": "975bd6f9c28922e5e87be21390b2d0559419a9b5e28b52f25e2dad018d1e7b3a",
+        "readback": "current",
+        "source_sha256": "b4b2417d091e8fffbaf2ea881e802544127a0a7a12dc3d30bb3a3628457bffad"
+      }
+    },
+    "targets": [
+      "KiwiLean.S0047.Middle27SparseRun04",
+      "KiwiLean.S0047.Middle27SparseRun07",
+      "KiwiLean.S0047.Middle27SparseRun10",
+      "KiwiLean.S0047.Middle27SparseRun13",
+      "KiwiLean.S0047.Middle27SparseRun16",
+      "KiwiLean.S0047.Middle27SparseRun19",
+      "KiwiLean.S0047.Middle27SparseCharges00",
+      "KiwiLean.S0047.Middle27SparseCharges01",
+      "KiwiLean.S0047.Middle27SparseCharges02",
+      "KiwiLean.S0047.Middle27SparseCharges03",
+      "KiwiLean.S0047.Middle27SparseCharges04",
+      "KiwiLean.S0047.Middle27SparseCharges05"
+    ]
+  },
+  "strict_flags": [
+    "-DwarningAsError=true",
+    "--error=hasSorry",
+    "-j1"
+  ],
+  "toolchain": "Lean 4.35.0"
+}
