@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-26",
+  "base": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Variational comparison for the actual capacity and Rayleigh infima in a normalized Dirichlet form; finite representative geometry and measurable counts; binomial moments to void convergence; deterministic continuum Gumbel CDF squeeze from grid intensity limits. Does not supply manifold heat kernel/capacity inputs, Poisson hyperplane identification, representative intensity limits, uniform integrability, or complete the ranked theorem.",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "Representatives": {
+      "imports": {
+        "Mathlib.Data.Finset.Max": "external",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic": "external"
+      },
+      "source": "d5b176b53293dd6d32dbd25445a5f7160f95bb4b79e1f5507e50bcfcd1c6daf6",
+      "git_blob": "49d41d4b8d20486faec7c25db13f34d670120351",
+      "object_sha256": "ec4d01ff82a6594ac1276b3d26d89c27342d660a3221a91869ee903b3fe00d4b",
+      "seconds": 1.73,
+      "audited": [
+        "representatives_eq_empty_iff",
+        "representatives_separated",
+        "grid_cover_sandwich"
+      ]
+    },
+    "Bonferroni": {
+      "imports": {
+        "Mathlib.Analysis.SpecialFunctions.Exponential": "external",
+        "Mathlib.Data.Nat.Choose.Sum": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": "external"
+      },
+      "source": "4b997111482cc27b8d08778d000a39d7ca3f08ade269bb9258c1803da5de4d25",
+      "git_blob": "d5d0c436878c4a7a54b456a4b509c8ab76c51ce4",
+      "object_sha256": "49a71972334b658d8da8ad542797c9533ff35773026d548344e5e4a3988fb555",
+      "seconds": 3.34,
+      "audited": [
+        "genuine_bonferroni",
+        "poisson_void_of_binom_moments"
+      ]
+    },
+    "GridMoments": {
+      "imports": {
+        "KiwiLean.S0003.Bonferroni": "overlay:c6ca05ad8cb4c3b86628f155b5d441c673fcc7977f41cc99fa53a4a69ed59fa7",
+        "KiwiLean.S0003.Representatives": "overlay:5e1d5ca0a62dec2a0947fcfe15fbd3a57ea6df659e271b86fd299ce4eb1271fc",
+        "Mathlib.Data.Finset.Powerset": "external"
+      },
+      "source": "b4133c3123ece249823b0a526be130a3d0ef1919a72cbc630b7a897b441c9c86",
+      "git_blob": "33eb3c69f5cda412c5dc12d427649d025852da80",
+      "object_sha256": "9c83f767d5257c5419039950cd42736046080300b4bdfe89847777d21fada624",
+      "seconds": 3.03,
+      "audited": [
+        "genuine_joint_moment",
+        "genuine_joint_void_limit"
+      ]
+    },
+    "GridGumbel": {
+      "imports": {
+        "KiwiLean.S0003.GridMoments": "overlay:024a7bbe00d85eb38bdd18ee58645c26e7209dafdf70fa8ba478714682b0f14b"
+      },
+      "source": "946e8bdcfb9ce79cddb74ad633cddf87710ec932976167032b7f5c398d4f8e7f",
+      "git_blob": "a898b46c20b8a194ad728d2252dd6c594e3e21a5",
+      "object_sha256": "4c109d5a994a11cc43d38dd7a8af817445b1805c665af3939b57aef517b2bcd9",
+      "seconds": 2.48,
+      "audited": [
+        "actual_rep_void_limit",
+        "continuum_gumbel_from_grid_limits"
+      ]
+    },
+    "SpectralCapacity": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Basic": "external",
+        "Mathlib.Tactic.Linarith": "external"
+      },
+      "source": "332adfb31a6ee16a64f155282b791ce9a10cb8f01d05b1ecb23ede637d273bb5",
+      "git_blob": "3b6a966d82b2eb2020ccedf8a8add4f1b5994be5",
+      "object_sha256": "eb2168ce1690dd0369a2c2523a91612558ae9312d2a1846fc9506ba8bfc58603",
+      "seconds": 2.61,
+      "audited": [
+        "killed_rayleigh_capacity"
+      ]
+    }
+  }
+}
