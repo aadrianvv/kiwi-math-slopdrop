@@ -202,6 +202,11 @@ The degree 20 and 21 certificates and the three-row and four-row reductions pass
 * **#23**. The [stationary equivalent](../../KiwiLean/R033/SechAbsoluteEquivalent.lean) is unconditional. The [iid equivalent](../../KiwiLean/R033/IIDUniversalEquivalent.lean) proves positive leading constants for both means at powers four and two times one universal rate in the interval from 1/8 to 1/4. The [remaining rate argument](R033-RATE.md) targets 3/16. See the [proof guide](../../R033-CENTERED-EXPONENT.md) for precise hypotheses.
 * **#7**. The [generic panel criterion](../../KiwiLean/R404/RingRoughFreeMean.lean) separates terminal coordinates from the domain walls and from one another. The joint crossing estimates still need proof.
 
+## Fourier integrals and slit crossings
+
+* **#23**. [Logarithmic integration](../../KiwiLean/R033/SechTraceIntegral.lean) gives $3π/8$ on the positive half-line. The [cosine transform](../../KiwiLean/R033/SechCosine.lean) follows from the complex beta integral in logistic coordinates. The [discrete jump weights](../../KiwiLean/R033/JumpKernel.lean) sum to one. The [scalar decomposition](../../KiwiLean/R033/SechScalarSplit.lean) and [Gaussian column differentiation](../../KiwiLean/R033/GaussianColumnDerivative.lean) address the sign moments separately. The relation between the finite determinant and the rate remains open.
+* **#7**. The [connected panel equivalence](../../KiwiLean/R404/RingRoughFreeEquivalent.lean) uses exact factorization on disjoint components. The [joint law for slits](../../KiwiLean/R404/QuadLaw.lean) gives a special case using the common lowest crossing. The general joint crossing input is still required.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
