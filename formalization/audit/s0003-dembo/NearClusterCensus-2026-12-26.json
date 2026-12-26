@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-26",
+  "base": "2b587fc2efc96e49dfd6f54dea08cda47228fb2c",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The true metric proximity graph has separated connected components with diameter ≤ kD. Explicit rooted fiber injectivity gives at most k^k N^q B^(k−q) ordered tuples in a q-component class on any finite labelled mesh, including coincident sites. For a strict q+δ joint-vacancy price on nontrivial clusters, every class contributes o(1) even with polynomial local packing. The ordered factorial sum is computed on the true potentially dependent sample, with no charge on repeated indices. The Brownian spectral estimates giving the per-cluster price are separate; no completion claim.",
+  "terminal_observations": {
+    "ClusterGeometry": 1.95,
+    "ClusterCensus": 2.09,
+    "ClusterPrice": 2.54,
+    "OrderedFactorial": 2.99
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "ClusterGeometry": {
+      "imports": {
+        "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": "external",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic": "external"
+      },
+      "source": "75136105a40115892d3526a5016eaa9aac7d5f799a48f1001e329c616099dedd",
+      "git_blob": "c0647587efc3a5da4445f0ee82d08b2bc9758545",
+      "object_sha256": "547064337ffed7366b9d2d6a75911618686e5c9fa479cd02044e8510e9e16323",
+      "audited": [
+        "component_diameter",
+        "components_separated",
+        "fewer_groups_of_near_pair"
+      ]
+    },
+    "ClusterCensus": {
+      "imports": {
+        "KiwiLean.S0003.ClusterGeometry": "overlay:6ec3aa26e16c6406e7db2850e17ab83f2b3bb2a9b3d75cd9faa6cd5ce91206cb",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise": "external",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset": "external",
+        "Mathlib.Data.Fintype.BigOperators": "external"
+      },
+      "source": "c0eb1bc97f5b6879eb9090aeab583622b1869b7791f30202d255eee0373411fb",
+      "git_blob": "1abc9510127d053668a1b3d10be5f15f5170fc8a",
+      "object_sha256": "f20ff6135621c334d626b4cc16ddb670210307492128271b9addda8d02bfed17",
+      "audited": [
+        "anchored_count",
+        "cluster_tuple_count"
+      ]
+    },
+    "ClusterPrice": {
+      "imports": {
+        "KiwiLean.S0003.ClusterCensus": "overlay:8e43747080b62ce1e64b7457799b26354d55aa1850d57a05ccde99af1cd0f8b4",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "277805d752685c0df6c5f10a6e6b4a411ada1ecc76efb9bf7779ab4ffba77fbb",
+      "git_blob": "5e8e9d62089d229cca0f3b29ead581390f575061",
+      "object_sha256": "1dc713dbc5f005c61c5e3bc58f4fb3fe551bb5f61d3e83264d7d51f360405aab",
+      "audited": [
+        "cluster_price_bound",
+        "negligible_cluster_class"
+      ]
+    },
+    "OrderedFactorial": {
+      "imports": {
+        "KiwiLean.S0003.GridMoments": "overlay:024a7bbe00d85eb38bdd18ee58645c26e7209dafdf70fa8ba478714682b0f14b",
+        "Mathlib.Data.Fintype.CardEmbedding": "external"
+      },
+      "source": "7eb4377f53f982fd7cc6ac2632dfbc93ebe5506965b3f2db045784a14bb3bba1",
+      "git_blob": "37efa5318219d81f896b33225fd762fe42c9f1e7",
+      "object_sha256": "bafd678cacb8012ae2ae43275204f388d009f8b44c7da6cb328ed60905c6ce4c",
+      "audited": [
+        "ordered_sample_census",
+        "genuine_ordered_factorial"
+      ]
+    }
+  }
+}
