@@ -155,6 +155,10 @@ The R033 theorem polynomial_endpoint_cluster provides a single subsequence and a
 
 R033 four_disk_approx replaces both actual small-disk polynomial tests at once by one common Borel cylinder for all sufficiently large degrees, even with an atom at zero. The proof combines a geometric tail, a reflected iid anti-contact bound on compact annuli, and control of the punctured interval at zero. The new physical_compact_cluster gives simultaneous convergence along a single subsequence for every compact cutoff at both ends. PhysicalSpliceLower reduces positivity to the outer annulus. R404 now removes diagonal pinches in the rail snapshot. All additions passed strict checks and kernel replay.
 
+## Interior error and conditional convergence
+
+PhysicalInteriorBound covers the middle annulus at every exponent γ > 3. NegativeLimitInitial reduces convergence for the actual negative-degree event to one-order finite coefficient probabilities and the interior estimate. CenteredLowerInterior supplies the lower comparison using the uniform terminal floor. In R404, the elbow argument reduces the snapshot to a moving Cartesian box. All additions passed strict checks and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
