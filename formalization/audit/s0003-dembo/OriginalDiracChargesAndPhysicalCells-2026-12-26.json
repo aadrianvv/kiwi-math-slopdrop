@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-26",
+  "base": "eab980edaca0254b762f3488cbdd9f3cd6402505",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual true Gram-volume approximate Dirac charges on chart cores: unit total mass and weak convergence, with true positive and continuous chart Jacobian at the charge. Uniform moving inner physical-cell Poincaré at its genuine squared radius; intrinsic algebra for the constant/direct killed-domain affine sum. Does not assert heat-path identification or compactness of the entire embedding.",
+  "terminal_observations": {
+    "KilledAffineCoordinates": 3.99,
+    "RellichGenuineCell": 4.45,
+    "GenuineNewtonCharge": 4.2,
+    "GenuineNormalizedCharge": 4.4
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "KilledAffineCoordinates": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.LinearMap": "external",
+        "Mathlib.Tactic.Abel": "external",
+        "Mathlib.Tactic.Module": "external"
+      },
+      "source": "166d09b958a7d6c1942438f3d814bca34fb354558afaf80e0b402baae2cc9cc0",
+      "git_blob": "eb6f29c9f41ecd43b0ab8182546cffe288341457",
+      "object_sha256": "1ee8852ec90e9340888eaa2b3f364d6193f9d0207b500b54f507b411fc245f28",
+      "audited": [
+        "killedAffineSpace.unique_const",
+        "killedAffineSpace.decompose",
+        "killedAffineSpace.residueLinear",
+        "killedAffineSpace.residue_killed"
+      ]
+    },
+    "RellichGenuineCell": {
+      "imports": {
+        "KiwiLean.S0003.GenuinePhysicalChartRead": "overlay:8f5e4ca42303a9a088947a448b2b1b61af1d6cbc746fda840f177a603480832b",
+        "KiwiLean.S0003.PoincareVolumeTransfer": "overlay:6281c3a52d9d7c9330e6bd453a18b73973b632a389f76788b2fcfbb6f7cd2864",
+        "KiwiLean.S0003.RiemannianCoreSelection": "overlay:a427c776923cfdcaa89eaacd47a6b291ec51bd69f82fde33f0579b2164c77ec8",
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899"
+      },
+      "source": "0e1203a33a5000821d315f39ec47df7c8fffa3798ba5a2f8bd9d0b7ed5ece4ee",
+      "git_blob": "945e71a0fd89370ae84e159bb1875c0028015b91",
+      "object_sha256": "3baefcdbe6e899739771d45d949cbb950876f3e331770761797ff64cf93b249f",
+      "audited": [
+        "genuine_uniform_cell_gap"
+      ]
+    },
+    "GenuineNewtonCharge": {
+      "imports": {
+        "KiwiLean.S0003.BallChartImage": "overlay:9d6c7949aaeca5bfc202b2ed14b9520f8257c620945a0b7e4039c75bc70ad636",
+        "KiwiLean.S0003.GenuineGramIntegral": "overlay:b11ff7b46bd04ac4c66ddfdf1e6d329a1c58e5d88c7217329fbc7e6191f8ab3a",
+        "KiwiLean.S0003.NewtonMollifierWeakLaw": "overlay:15511bb8b33f080135f6c1eff8ca6b9512bd59903a2cfe606d054ee8fc0b101b"
+      },
+      "source": "1c845fb9270192f1ea6015bf2eb71b721309474b061cd27813f8344cc5f49643",
+      "git_blob": "2e8a522e22faed184b6e0fccfd694b59cbb4eeee",
+      "object_sha256": "93063fd03c9fa5044ec05a91702f27838d42bbe1527792811b21f2a5b9de62c1",
+      "audited": [
+        "true_positive_newton_charge"
+      ]
+    },
+    "GenuineNormalizedCharge": {
+      "imports": {
+        "KiwiLean.S0003.GenuineNewtonCharge": "overlay:b9fdaff314c35523cdf06a987c985d9ebc078025e12f25a455cf3a79a3f14c84"
+      },
+      "source": "4c56c6f427b918d6142c73330eb7f8e1576ca5a7b526683a0b5b90f49f205cae",
+      "git_blob": "542b7fb5a8066a0550f0571a47da6997b52cc9b8",
+      "object_sha256": "65ad2b661624710761a41f2a90b9ee4b818f911808127832b76de11dda450f56",
+      "audited": [
+        "physical_probability_newton_charge"
+      ]
+    }
+  }
+}
