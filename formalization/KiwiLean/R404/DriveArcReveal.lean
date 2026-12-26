@@ -1,7 +1,7 @@
 import KiwiLean.R404.DriveArcPair
 
-/-! A physical reveal with a common driver and a second transported
-endpoint, up to the loss of its last tile of angular clearance. -/
+/-! A physical reveal with a common driver and several transported
+endpoints, up to the loss of its last tile of angular clearance. -/
 namespace KiwiLean.R404.Triangular.Drive
 open KiwiLean.R398.Arm KiwiLean.R398.Arm.Transform.Stop
 open Peel Cardy Set MeasureTheory Filter Real
@@ -13,7 +13,7 @@ namespace Shadow
 
 open Boundary
 namespace Pair
-variable {U : Set Site} (J : Pair U)
+variable {ι : Type} {U : Set Site} (J : Pair ι U)
     {p : Site} {G : Gap J.main.chart p} (S : Splice G)
 
 def step (dom : Domain (keep J.main.sites p)) (room : S.u < J.main.width)
@@ -28,10 +28,10 @@ def step (dom : Domain (keep J.main.sites p)) (room : S.u < J.main.width)
     t.valid,t.change,t.other,t.reg,t.sk⟩
 
 def updates {Q R : Quad} (t : PhysicalStep view chart marked J Q R) (r : ℝ) :=
-  2*r < J.mark.width →
-  (∀ c, MarkOrder J.chart (chart (t.next c)) t.site J.mark.angle
-    (mark (t.next c)).angle ((t.first c).offsets 0)) ∧
-  ∀ ω : Config, (mark (t.next (ω t.site))).body ω = J.mark.body ω
+  ∀ j, 2*r < (J.mark j).width →
+  (∀ c, MarkOrder J.chart (chart (t.next c)) t.site (J.mark j).angle
+    (mark (t.next c) j).angle ((t.first c).offsets 0)) ∧
+  ∀ ω : Config, (mark (t.next (ω t.site)) j).body ω = (J.mark j).body ω
 
 theorem reveal (charts : DomainCharts) {r h : ℝ} (mesh : J.main.chart.Mesh r) (rp : 0 < r)
     (sm : Small r h) (wide : 32*r ≤ J.main.width) {Q R : Quad} (m : J.marked Q R)
@@ -49,15 +49,15 @@ theorem reveal (charts : DomainCharts) {r h : ℝ} (mesh : J.main.chart.Mesh r) 
   have exp : Exposed J.main.sites s.x s.y := ⟨s.inside,s.outside,s.adj⟩
   have close : J.main.chart.offset (middle s.x s.y) ≤ 2*splice.r := by rwa [eq]
   refine ⟨J.step splice dom room legal exp close A B near.reg near.sk,?_⟩
-  intro long
+  intro j long
   rw [← eq] at long
-  refine ⟨?_,J.kept splice dom room exp close long⟩
+  refine ⟨?_,J.kept splice dom room j exp close long⟩
   intro c
-  have avail : splice.u < J.aux.width := splice.old_left.trans_lt long
-  change MarkOrder J.main.chart (g.next c) s.x J.aux.angle
-    (J.next splice dom room c).aux.angle (splice.carry c (a 0))
-  simp only [next,update_wide J splice _ _ avail]
-  exact J.aux.order splice avail c (central_near regular_central near.reg 0) (first_low near.reg)
+  have avail : splice.u < (J.aux j).width := splice.old_left.trans_lt long
+  change MarkOrder J.main.chart (g.next c) s.x (J.aux j).angle
+    ((J.next splice dom room c).aux j).angle (splice.carry c (a 0))
+  simp only [next,update_wide J splice j _ _ avail]
+  exact (J.aux j).order splice avail c (central_near regular_central near.reg 0) (first_low near.reg)
 
 end Pair
 #print axioms Pair.reveal

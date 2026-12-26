@@ -28,9 +28,9 @@ include dom ctl large qp bp kp cp init
 
 open Polygon
 
-theorem observation {G : Set ℂ → ℝ} {H : ℕ → Set ℂ → ℝ} (g : VariableTest H G) {h : ℝ} (hp : 0 < h) :
-    ∃ (m : ℕ) (δ e : ℝ) (F : EuclideanSpace ℝ (Fin m) → ℝ),
-      0 < δ ∧ 0 < e ∧ (∀ y, F y ∈ Icc (0:ℝ) 1) ∧
+theorem fine_observation {G : Set ℂ → ℝ} {H : ℕ → Set ℂ → ℝ} (g : VariableTest H G) {h : ℝ} (hp : 0 < h) :
+    ∀ᶠ δ : ℝ in 𝓝[>] 0, ∀ᶠ m : ℕ in atTop,
+    ∃ (e : ℝ) (F : EuclideanSpace ℝ (Fin m) → ℝ), 0 < e ∧ (∀ y, F y ∈ Icc (0:ℝ) 1) ∧
       ∀ᶠ n in atTop, ∃ E : Set Config, MeasurableSet E ∧ (crit).real E < 4*h ∧
         ∀ ω ∉ E, ∀ z : Fin m → ℝ, ∀ y : EuclideanSpace ℝ (Fin m),
           dist y (sampleGrid (P n) m δ (ω,z)) ≤ e →
@@ -55,8 +55,15 @@ theorem observation {G : Set ℂ → ℝ} {H : ℕ → Set ℂ → ℝ} (g : Var
   obtain ⟨r,rp,rs,rw',sm,ss,price⟩ := width_choice bp wp hp
   let u := r/40
   have up : 0 < u := by unfold u;positivity
-  obtain ⟨δ,dp,calm⟩ := modulus (fun n => (P n).toPlan) fin ap ep tiny L up hp
-  obtain ⟨m,mg⟩ := exists_nat_gt ((L:ℝ)/δ)
+  obtain ⟨δ₀,pos₀,calm₀⟩ := modulus (fun n => (P n).toPlan) fin ap ep tiny L up hp
+  have positive : ∀ᶠ δ : ℝ in 𝓝[>] 0, 0 < δ := self_mem_nhdsWithin
+  filter_upwards [positive,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds pos₀)] with δ dp smallδ
+  have calm : ∀ᶠ n in atTop, (crit).real (bad (P n).toPlan L u δ) < h := by
+    filter_upwards [calm₀] with n cheap
+    apply lt_of_le_of_lt (measureReal_mono ?_) cheap
+    rintro ω ⟨x,hx,y,hy,xy,step⟩
+    exact ⟨x,hx,y,hy,xy.trans (le_of_lt smallδ),step⟩
+  filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop ((L:ℝ)/δ))] with m mg
   have wide : L ≤ line δ m := (div_lt_iff₀ dp).mp mg |>.le
   have mp' : 0 < (m:ℝ) := lt_of_le_of_lt (by positivity) mg
   let e := u/m
@@ -67,7 +74,7 @@ theorem observation {G : Set ℂ → ℝ} {H : ℕ → Set ℂ → ℝ} (g : Var
     simpa using ((tiny.pow 2).const_mul 2).const_mul (m*u/δ)
   let a := fun y : EuclideanSpace ℝ (Fin m) => path u δ y
   let F := fun y => V (moment (a y) (f y) c L r) (a y)
-  refine ⟨m,δ,e,F,dp,by unfold e;positivity,fun y => unit _ _,?_⟩
+  refine ⟨e,F,by unfold e;positivity,fun y => unit _ _,?_⟩
   filter_upwards [calm,cost,fit,small.eventually_lt_const up,eventually_ge_atTop N]
     with n good fee ok low high
   obtain ⟨E,mE,cheap,safe⟩ := ok
@@ -92,6 +99,19 @@ theorem observation {G : Set ℂ → ℝ} {H : ℕ → Set ℂ → ℝ} (g : Var
     (a y) (f y) (ref y).1 (ref y).2 control
   exact approx n high ω out _ _ _ i hi
 
+theorem observation {G : Set ℂ → ℝ} {H : ℕ → Set ℂ → ℝ} (g : VariableTest H G) {h : ℝ} (hp : 0 < h) :
+    ∃ (m : ℕ) (δ e : ℝ) (F : EuclideanSpace ℝ (Fin m) → ℝ),
+      0 < δ ∧ 0 < e ∧ (∀ y, F y ∈ Icc (0:ℝ) 1) ∧
+      ∀ᶠ n in atTop, ∃ E : Set Config, MeasurableSet E ∧ (crit).real E < 4*h ∧
+        ∀ ω ∉ E, ∀ z : Fin m → ℝ, ∀ y : EuclideanSpace ℝ (Fin m),
+          dist y (sampleGrid (P n) m δ (ω,z)) ≤ e →
+          |F y - H n ((T n).actual ω)| ≤ h := by
+  have pos : ∀ᶠ δ : ℝ in 𝓝[>] 0, 0 < δ := self_mem_nhdsWithin
+  obtain ⟨δ,dp,alt⟩ := (pos.and (fine_observation P T dom ctl large qp bp kp cp init g hp)).exists
+  obtain ⟨m,e,F,p,ok⟩ := alt.exists
+  exact ⟨m,δ,e,F,dp,p,ok⟩
+
+#print axioms fine_observation
 #print axioms observation
 
 end Shadow

@@ -1,6 +1,6 @@
 import KiwiLean.R404.DriveArcPhysical
 
-/-! Initialize any auxiliary white arc starting at the chosen
+/-! Initialize all auxiliary white arcs starting at the chosen
 corner of the physical chart. The ordinary full-wiring estimates
 continue to hold simultaneously. -/
 namespace KiwiLean.R404.Triangular.Drive
@@ -13,13 +13,13 @@ open Metric
 namespace Shadow
 
 open Boundary
-theorem corner_charts :
+theorem corner_charts (ι : Type) [Nonempty ι] :
     ∃ A β L p : ℝ, 0 < A ∧ 0 < β ∧ 0 < p ∧ p < 1 ∧
-      ∀ U : Set Site, Domain U → ∀ D : Pointed U, ∀ M : Mark D,
+      ∀ U : Set Site, Domain U → ∀ D : Pointed U, ∀ M : ι → Mark D,
         ∃ P : Physical U A β L, P.TileMesh ∧ P.CardyEstimate ∧ P.RingEstimate p ∧
           (P.maps P.first).relative = D.relative ∧
-          ∃ T : ∀ i, Mark (P.maps i), Binds P T ∧ (∀ i, (P.view i).state.angle ≤ (T i).angle) ∧
-            (T P.first).width = M.width ∧ (T P.first).body = M.body := by
+          ∃ T : ∀ i, ι → Mark (P.maps i), Binds P T ∧ (∀ i j, (P.view i).state.angle ≤ (T i j).angle) ∧
+            ∀ j, (T P.first j).width = (M j).width ∧ (T P.first j).body = (M j).body := by
   obtain ⟨A,β,L,ap,bp,test⟩ := markedCardy
   obtain ⟨B,γ,M,p,bpos,gp,pp,lt,ring⟩ := ringGap
   let C := max (max A B) tileConstant
@@ -34,16 +34,17 @@ theorem corner_charts :
   have eg : η ≤ γ := (min_le_left _ _).trans (min_le_right _ _)
   refine ⟨C,η,N,p,ap.trans_le ac,ep,pp,lt,?_⟩
   intro U dom D M
-  let J : Pair U :=
-    ⟨⟨U,Uᶜ,2*π,dom.1,Subset.rfl,dom,D,Painting.initial _ M.paint.tip⟩,M,M.paint.range.2⟩
+  let J : Pair ι U :=
+    ⟨⟨U,Uᶜ,2*π,dom.1,Subset.rfl,dom,D,Painting.initial _ (M (Classical.arbitrary ι)).paint.tip⟩,M,
+      fun j => (M j).paint.range.2⟩
   have starts : J.view.state = initial := by simp [J,Pair.view,Scene.view,initial]
   refine ⟨Pair.physical TileDomain.Mapping.domain_charts (le_max_right _ _) (min_le_right _ _) one small
-    J rfl rfl starts,?_,?_,?_,rfl,Pair.mark,Pair.binds _ _ _ _ _ J _ _ _,Pair.order,rfl,rfl⟩
+    J rfl rfl starts,?_,?_,?_,rfl,Pair.mark,Pair.binds _ _ _ _ _ J _ _ _,Pair.order,fun _ => ⟨rfl,rfl⟩⟩
   · intro K large
-    change Pair U at K
+    change Pair ι U at K
     exact K.main.chart_mesh (le_max_right _ _) (min_le_right _ _) (one.trans large)
   · intro K Q R marked near large
-    change Pair U at K
+    change Pair ι U at K
     change K.main.marked Q R at marked
     change N ≤ radius K.main.sites at large
     obtain ⟨a,b,t,u,rfl,rfl⟩ := marked
@@ -51,7 +52,7 @@ theorem corner_charts :
     have cmp := error_mono (one.trans large) ap ac eb
     exact ⟨(est a t (Or.inl near.reg)).trans cmp,(est b u (Or.inr near.sk)).trans cmp⟩
   · intro K large r low high
-    change Pair U at K
+    change Pair ι U at K
     change N ≤ radius K.main.sites at large
     have cmp := error_mono (one.trans large) bpos bc eg
     exact ring K.main.sites K.main.dom K.main.chart (((max_le_iff.mp both).2).trans large)
