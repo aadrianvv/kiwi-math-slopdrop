@@ -151,6 +151,10 @@ For R033, physical_terminal_mixing permits arbitrary measurable decisions on the
 
 The R033 theorem polynomial_endpoint_cluster provides a single subsequence and a single initial law for every measurable pair of finite coefficient tests and every compact terminal interval. The terminal law is invariant and has no contact. This does not yet identify a unique initial law. PhysicalTerminalFloor and the first splicing bounds address positivity. For R404, the rail snapshot now reduces to joint leaf prices and a stable quadrant pattern. The new files passed strict checks and kernel replay.
 
+## Actual compact Kac tests
+
+R033 four_disk_approx replaces both actual small-disk polynomial tests at once by one common Borel cylinder for all sufficiently large degrees, even with an atom at zero. The proof combines a geometric tail, a reflected iid anti-contact bound on compact annuli, and control of the punctured interval at zero. The new physical_compact_cluster gives simultaneous convergence along a single subsequence for every compact cutoff at both ends. PhysicalSpliceLower reduces positivity to the outer annulus. R404 now removes diagonal pinches in the rail snapshot. All additions passed strict checks and kernel replay.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
