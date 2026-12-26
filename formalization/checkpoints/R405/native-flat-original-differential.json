@@ -1,0 +1,54 @@
+{
+  "scope": "Original rational flat differential and positive length multiplier in both projective charts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "FlatDivisorPolynomial": {
+      "source": "3aea9f3a841ddddb858f49cec96afcc4d4fc1a239f38cf1f56d97e3081b82c11",
+      "olean": "4283695365ba9b1a23ea2ea30eea8dd1c949f3baae65cb5b45f481c02b2021d1",
+      "imports": {
+        "KiwiLean.R405.ActualSphericalComposition": "overlay:da6e95c9058db5dde04216ef293994ab6d443bdaf4ed014e897652461d9b10a2",
+        "Mathlib.Algebra.BigOperators.Field": "external",
+        "Mathlib.Algebra.Polynomial.Splits": "external"
+      }
+    },
+    "FlatDivisorMultiplier": {
+      "source": "ee2708c86d77f7b5e03f56b4161a4b66c3642f30cc73c93e2985c3c4c97213d0",
+      "olean": "d93ef9e0fe542e1bcc2dfd0eebd55702062b92892c7a8d4d790f6ededf117102",
+      "imports": {
+        "KiwiLean.R405.FlatDivisorPolynomial": "overlay:39725c8eb8e7debd1f6eec9f780375960cf8b631843cc95a50652ce4951291e6",
+        "KiwiLean.R405.OrbifoldDefect": "overlay:19fce119caea8725ff01b8dc83f4a939eddc98a0363650913545d25183bc1173",
+        "KiwiLean.R405.RationalRegularFibers": "overlay:26d47b3fcd764f4f711a3fe41cac83bfef2a3244cacf12556c93a6a619e341f0"
+      }
+    },
+    "FlatPhysicalDifferential": {
+      "source": "115bfa27a6fe98756bd3ca83f7651928fc42805fbf625e351e339d4f90725073",
+      "olean": "23b368bafe20fb969f348f6349f67d713ceb0bdffd882611634c3e9b7c85f294",
+      "imports": {
+        "KiwiLean.R405.FlatDivisorMultiplier": "overlay:8b65077105cc0cc1d1916fbf9d4d47382c00443652abf15eea1f5f36a30792c2"
+      }
+    },
+    "FlatLengthMultiplier": {
+      "source": "0dea905e09f754895bb5c3dbcca03ac72a3b3e594c10f4225506cc6f5215defb",
+      "olean": "1ba57bf65542edf4161973af6645492ebe495af481c70a4dfd3b533e96bf00eb",
+      "imports": {
+        "KiwiLean.R405.FlatPhysicalDifferential": "overlay:e8f9a19226c21ca41f7010a31dcb0dc3eab22a29e7587ac36e7b8817aafec030",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external"
+      }
+    },
+    "FlatConeTwoCharts": {
+      "source": "b6e63b8f20e733249e1900ea7084ebf7c5e4315d532a9062ee1a50e8c231a09a",
+      "olean": "30223982747ec35377b8c2eccb7eaf644383e444ef62a592c576f2c57b26a647",
+      "imports": {
+        "KiwiLean.R405.FlatDivisorPolynomial": "overlay:39725c8eb8e7debd1f6eec9f780375960cf8b631843cc95a50652ce4951291e6"
+      }
+    }
+  }
+}
