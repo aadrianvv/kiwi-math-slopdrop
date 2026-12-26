@@ -1,0 +1,30 @@
+{
+  "scope": "R405: actual singular surface atlas and both cyclic normalizers",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "HalfPlaneCyclicNormalizers": {
+      "source": "14b4df1c11088cbcff751a72df22e39f9a1ac87dc7b7efedb3918648f698615d",
+      "olean": "b13ffec23d7d1c54877a5c45b065b518fc696ee743a634d05e5eaba57a3a2540",
+      "imports": {
+        "Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction": "external",
+        "Mathlib.Tactic": "external"
+      }
+    },
+    "ActualStageManifold": {
+      "source": "b44573a81658d663a87f844e273fd8ac6acac2b815ceb542b1af4ef5d8c6491b",
+      "olean": "237f686599590cada8204f7a7b8eb412dca459137ff1c6bb69bece063f72f250",
+      "imports": {
+        "KiwiLean.R405.StageCoordinateTransport": "overlay:534ffc6d55ce65bee73e5b296289cdf453d4dfa90c9d3c4d50d6cff8e3f009b3"
+      }
+    }
+  }
+}
