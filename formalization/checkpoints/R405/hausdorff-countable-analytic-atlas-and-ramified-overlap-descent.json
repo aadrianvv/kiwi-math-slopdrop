@@ -1,0 +1,42 @@
+{
+  "scope": "R405: construct actual Hausdorff germ charts and analytic transitions across ramification",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "AnalyticSurfaceAtlas": {
+      "source": "b681768ab36be7b05289f566db586ef705f463a6652afac307cc0a84973c178d",
+      "olean": "ed64657a904513d07a8f17a275b59719f6e980b9e4f8e4e72fa9f4627c879f10",
+      "imports": {
+        "KiwiLean.R405.ForwardStageDynamics": "overlay:199d744f6a0540dec5bc4b2fa6ea9280ca44e62c3539c0ead5a42deaacd21679",
+        "KiwiLean.R405.GeneralPointedGerms": "overlay:81b0962f46d7afb5f27937a70a058e8f44473f058acff830628ce5834cc553af",
+        "KiwiLean.R405.RamifiedHolomorphicDescent": "overlay:27a96172c5b8d4a33a22f04306e3d30133c26c8f6825f0797559f19ad0b43152",
+        "KiwiLean.R405.SchwarzAnalyticTrace": "overlay:8c5ee77680750ea0343abf0bb646643d6d2e1e8fee82bfb63818167ce08c2a6c",
+        "KiwiLean.R405.SingularGermSeparation": "overlay:db1ec0e72a0b51ebfdf91f46c3765816f97f769fceebe023e235f8ff35dd3ded",
+        "Mathlib.Geometry.Manifold.ChartedSpace": "external",
+        "Mathlib.Topology.Bases": "external",
+        "Mathlib.Topology.Connected.Basic": "external",
+        "Mathlib.Topology.Connected.Clopen": "external",
+        "Mathlib.Topology.Constructions": "external",
+        "Mathlib.Topology.Covering.Basic": "external",
+        "Mathlib.Topology.Homeomorph.Lemmas": "external",
+        "Mathlib.Topology.Maps.Strict.Basic": "external"
+      }
+    },
+    "CommonSheetManifold": {
+      "source": "7b7c87751257341d031fae22677c4f564cb67c1ee86b7f6f4c0a518d97479b90",
+      "olean": "5c321c90fcf9687f143b1820011c443b1fc73317b1a27f0972dc7a29e05125d5",
+      "imports": {
+        "KiwiLean.R405.RamifiedHolomorphicDescent": "overlay:27a96172c5b8d4a33a22f04306e3d30133c26c8f6825f0797559f19ad0b43152",
+        "Mathlib.Geometry.Manifold.IsManifold.Basic": "external"
+      }
+    }
+  }
+}

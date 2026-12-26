@@ -71,6 +71,16 @@ for mod in order:
  if ole.is_file() and old.get('signature')==sig and old.get('olean_sha256')==sha(ole.read_bytes()):finger[mod]=key;continue
  print('CHECK',mod,flush=True);subprocess.run([lean,'-j1','-M4200','-DwarningAsError=true','--error=hasSorry','-R',str(rt),'-o',str(ole),str(src)],cwd=formal,env=env,check=True)
  tmp=rec.with_suffix('.tmp');tmp.write_text(json.dumps({'signature':sig,'olean_sha256':sha(ole.read_bytes())},sort_keys=True)+'\n');tmp.replace(rec);finger[mod]=key;built+=1
+# Printing is not an axiom check by itself: reject every nonstandard dependency.
+decl='KiwiLean.S0047.FiniteAtlas26.NativeSuffixJoin.degree_26_optimal'
+audit=subprocess.run([lean,'--stdin','-j1','-M4200','-DwarningAsError=true','--error=hasSorry'],cwd=formal,env=env,input='import '+target+'\n#print axioms '+decl+'\n',text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=True)
+print(audit.stdout.strip(),flush=True)
+mat=re.search(r"'" + re.escape(decl) + r"' depends on axioms:\s*\[([^\]]*)\]",audit.stdout)
+if mat:
+ used={v.strip() for v in mat[1].split(',') if v.strip()};allowed={'propext','Classical.choice','Quot.sound'}
+ if not used<=allowed:raise RuntimeError('Nonstandard axiom dependencies: '+str(sorted(used-allowed)))
+elif not re.search(r"'" +re.escape(decl)+r"' does not depend on any axioms",audit.stdout):
+ raise RuntimeError('Missing axiom report for literal degree-26 endpoint')
 print('Degree-26 endpoint passed full native source replay:',target,';',built,'rebuilt,',len(order),'verified input receipts.',flush=True)
 if a.kernel or a.fresh_kernel:
  kernel=lake_info('sh','-c','command -v leanchecker');subprocess.run([kernel,'--verbose']+(['--fresh'] if a.fresh_kernel else [])+[target],cwd=formal,env=env,check=True)
