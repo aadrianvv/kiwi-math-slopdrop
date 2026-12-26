@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-26",
+  "base": "adb1d4c45ac5a0f286b633d39a7171bf414a4c74",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The original compact connected manifold admits a global Poincare bound for true gradient energy against its Gram chart volume; actual Riemannian overlap derivative factor, compact global growth transfer, exact smooth weighted weak divergence, and the original finite-duration error budget under Hölder near and separately scaled far hypotheses. Does not identify killed Brownian laws or assert a cover-time theorem.",
+  "terminal_observations": {
+    "GenuineCompactPoincare": 5.16,
+    "GenuineVolumeTransition": 4.79,
+    "CompactBallGrowth": 3.44,
+    "GreenWeakDivergence": 3.48,
+    "GreenHolderDuration": 3.74
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineCompactPoincare": {
+      "imports": {
+        "KiwiLean.S0003.GenuineLocalPoincare": "overlay:0352c423eb30d888f35de9ea7e80ca39c097ac204b6fd3c5fd6a840745749892",
+        "KiwiLean.S0003.GenuineVolumeSupport": "overlay:719f10dbb4400ef1353c683b14030546045795d3783fa9622dd7785468105d05",
+        "KiwiLean.S0003.PoincareCompactCover": "overlay:1c79bc3412aa0d4bd273f391a660bae386297156ab5007b9fed6d9cf27dd2e30"
+      },
+      "source": "9eca9320e0a7af749a8452ae22f8cf9dafbf84bd11aa567c44fa878d29819fb3",
+      "git_blob": "9a8d796ad29960d66d07ae99f693d866cb6f5531",
+      "object_sha256": "839145b0fca25fe762eff8a44c933f067ce717c905b7afea916212fe1db5f106",
+      "audited": [
+        "true_compact_majorant_poincare",
+        "true_compact_manifold_poincare"
+      ]
+    },
+    "GenuineVolumeTransition": {
+      "imports": {
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899",
+        "KiwiLean.S0003.VolumeChartTransitionRead": "overlay:34515a2a0bd55c944705dec8fd5e10c35b04ae015d2e6415d56e36994ea9002a"
+      },
+      "source": "383cabbc8aa7e55777ded0d994590dfd95bcee1fbad4f7e646d3ba533174bf61",
+      "git_blob": "690f4c88bd3912e9dd800aca8ac06cc8f0f1bfec",
+      "object_sha256": "09eae81c822d9ca33ae67b2711923a93fc4b352ae98169b1e0ab70062e4964aa",
+      "audited": [
+        "true_chart_density_frame",
+        "true_transition_derivative",
+        "true_transition_density"
+      ]
+    },
+    "CompactBallGrowth": {
+      "imports": {
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Finite": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.MetricSpace.Isometry": "external"
+      },
+      "source": "9f2a0bc9e076a00f306b492d0ed600e39079e889fd0fcc37dac50d51f19e1f93",
+      "git_blob": "397b68994e06e356f44835c5c8f6c0b1969c2fcb",
+      "object_sha256": "4e66b2c019b75d3567b21d39fe885f3b2e206ecb94c90dea7276fc275f1a4abe",
+      "audited": [
+        "compact_ball_growth"
+      ]
+    },
+    "GreenWeakDivergence": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.ContDiff.Operations": "external",
+        "Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts": "external",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable": "external"
+      },
+      "source": "e1c081ccdcbb65d645f2789a9d517d875e7dec2acd88da56c001b212e892ced4",
+      "git_blob": "afe71bfa6d3d330c1cd5ba7f451fe628eae40dca",
+      "object_sha256": "02656872b5bc836c14b64cb586496c1a23d64e480f16066ae55acc078ce00510",
+      "audited": [
+        "smooth_test_ibp",
+        "smooth_flux_weak_divergence"
+      ]
+    },
+    "GreenHolderDuration": {
+      "imports": {
+        "KiwiLean.S0003.GreenHolderRates": "overlay:630d78520e2fde7dfbeaf31f2b2126c976b5a85d55ff55a5d812944625d2351e",
+        "KiwiLean.S0003.GreenHolderScale": "overlay:612381a80347d5bbbc8ac28c5bcb8bdc749a5f94fac8a43f65b9ddf5c879a6b1"
+      },
+      "source": "2a0b1bf4bd01fe741a3180999174e52c6bded307a0f0926de7c8b2c0f90700ab",
+      "git_blob": "d6ecf1746eb16b44139bdfc047de934dc148e34f",
+      "object_sha256": "e93b389a1a546549c6c8240b056bbd4f1b32e897d04375c981280ee33d96bd95",
+      "audited": [
+        "holder_duration_bound"
+      ]
+    }
+  }
+}
