@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-26",
+  "base": "81f02e20e2555f43fa8a01f06e84c600279fd49f",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "True finite separated geodesic target energy lower bound in arbitrary separate genuine coordinate pushforwards, with enough separation to derive disjoint inner collars, full allowance for k overlapping outer collars and explicit Jacobian/diameter losses. Actual L2 variance and gap transfer to the lower-relaxed energy on its finite effective domain. This is not a Brownian path or full Gumbel closure.",
+  "terminal_observations": {
+    "BallArbitraryCenters": 4.38,
+    "BallGeodesicChart": 4.84,
+    "PoincareLpClosure": 5.23
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallArbitraryCenters": {
+      "imports": {
+        "KiwiLean.S0003.BallChartedFloor": "overlay:bbfae36d91677bde85c845d74e13416317d409af83bd59608e4f4fae5f41235f",
+        "Mathlib.Analysis.Normed.Module.RCLike.Real": "external"
+      },
+      "source": "314e6a352f0c6c4c391135e0887460f30dbde665da093ed3c9e8a069fb34c0f1",
+      "git_blob": "26bec8f4aa9b817292f2f3be8abaa5e67a52b6d8",
+      "object_sha256": "39d8506aaeb9f97fe37518dd8155713cb76915086d6d0f1a9ae4caf9c91464e3",
+      "audited": [
+        "center_as_ray",
+        "actual_center_chart_floor"
+      ]
+    },
+    "BallGeodesicChart": {
+      "imports": {
+        "KiwiLean.S0003.BallArbitraryCenters": "overlay:45cb6ffcdb0b71be3c3531828dcc7258a5294a36be42c12f584477ddc103a6c7",
+        "KiwiLean.S0003.BallPhysicalChartInputs": "overlay:b96d33dd3dea5bb74facf500eb054bcfaab57519fac879578e44725bf7e5e2c4",
+        "KiwiLean.S0003.GeodesicCollarGeometry": "overlay:e69a9372c7102223fbbfb9939e5006ac29b97aabacbdc0ba3cf7d07022d1f382"
+      },
+      "source": "9564f4886024770794e94062714f5e308ecaef062eee505994831cf456ac0fe6",
+      "git_blob": "9c6794d7babe5647d7ed3696e37d286a800c5a4f",
+      "object_sha256": "a088a46a3adb4c14268d328be3533f6f1ffdf7a1ecf4ad0db7eef34949417f44",
+      "audited": [
+        "actual_geodesic_target_energy"
+      ]
+    },
+    "PoincareLpClosure": {
+      "imports": {
+        "KiwiLean.S0003.PoincareVarianceRead": "overlay:28c45e82193a8339dae4e2a773b9bf0f6f05d59cd09aeb40aee33d131c9be3a1",
+        "Mathlib.MeasureTheory.Function.L2Space": "external"
+      },
+      "source": "66aca0b100cf896e360963c69b4ed4febb6137208652bdf0cd601faef9816c27",
+      "git_blob": "073a10b0f146c575418643c2d419cd25d6f7e1e2",
+      "object_sha256": "81c89a94bf955203fbcf6152660ced7eccd8d16ab6f81888f6d469a1b892beac",
+      "audited": [
+        "true_l2_variance",
+        "actual_closed_core_gap"
+      ]
+    }
+  }
+}
