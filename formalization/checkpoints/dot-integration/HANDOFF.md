@@ -344,6 +344,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [DriveArcUniversal](../../KiwiLean/R404/DriveArcUniversal.lean) gives a common limit for the expected tests of the surviving component on expanding tile domains. The limit depends on the limiting angular width of a single painted boundary arc and the limiting test. General joint panel events still need work. [GoodKilled](../../KiwiLean/S0009/GoodKilled.lean) adds endpoint, duration and parity control to the lower witness.
 
+## Degree 33 and double staircases
+
+[FiniteThirtyThree](../../KiwiLean/S0047/FiniteThirtyThree.lean) proves optimality in degree 33, taking the finite range to 37 of 55. Two independent staircase factors can now share the lower band with arbitrary padding. The finite scan invokes that construction on 196 targets and uses only 36 individually listed exceptions.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
