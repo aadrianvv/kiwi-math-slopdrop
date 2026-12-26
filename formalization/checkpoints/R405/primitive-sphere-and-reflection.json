@@ -1,0 +1,41 @@
+{
+  "scope": "R405: primitive pointed Schwarz sphere, chart-level reflection, and reduced rational representation",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "PointedSpherePrimitivity": {
+      "source": "2ce0b288b3644f1bc8a63d022d09d323b6d685457ad9a8d266a1361331ec5c68",
+      "olean": "0f5f4b226d2322851ebd3398a58cbbf9505bdb1641886323583f7de972999387",
+      "imports": {
+        "KiwiLean.R405.RationalDegreeNoninjective": "overlay:d8173ef4ed130127d2aeec85d68a389780b5abb436d781694f91ff2827e30e8b",
+        "KiwiLean.R405.StageCoordinateTransport": "overlay:534ffc6d55ce65bee73e5b296289cdf453d4dfa90c9d3c4d50d6cff8e3f009b3"
+      }
+    },
+    "IntrinsicStageReflection": {
+      "source": "fb4127a184198916dfd557837f97b36fda7075d58270974c33fe3195c860a27d",
+      "olean": "5687fc8eb7c7d14fe7c07be5c2cb0e9379ed8ef4564ac64f0057cd47325af166",
+      "imports": {
+        "KiwiLean.R405.OriginalSheetTopology": "overlay:ef544050b28d2a4dbc813ba0935f9b4f1d480c9aefaae391950610919b2a3885",
+        "KiwiLean.R405.SchwarzAnalyticTrace": "overlay:8c5ee77680750ea0343abf0bb646643d6d2e1e8fee82bfb63818167ce08c2a6c",
+        "KiwiLean.R405.SurfaceReflection": "overlay:fd017cc0ed3aa4363ce7ae30526d1836c5c0bbf27fd4b945d3337ca5c0e031b0"
+      }
+    },
+    "CompactSphereRationalPair": {
+      "source": "46683c451211c6039f8206f79551983c30226b5dee1ebfea59d135c56009d5f1",
+      "olean": "412fcf339a57701e9aba8d7af38c892ca2416a181a512b76c9fdf6713be2f76a",
+      "imports": {
+        "KiwiLean.R405.PolarPolynomial": "overlay:7b2d978ea8422a520df6c337ac516cb8ad9c762aaa9065eb11e0f48f8563d732",
+        "KiwiLean.R405.RationalSphereCharts": "overlay:3ab3b04b50742cfcf518c974befda4059bd7fe028ccc5adfbc9302a5dea0f25d",
+        "Mathlib.RingTheory.EuclideanDomain": "external"
+      }
+    }
+  }
+}
