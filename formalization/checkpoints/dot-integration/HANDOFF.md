@@ -406,6 +406,17 @@ identifies the limiting integrated density in a finite atlas.
 [WindowFinite](../../KiwiLean/S0003/WindowFinite.lean) derives almost-sure
 finiteness from a net and singleton decay. These are intermediate results.
 
+## S0003 · From chart samples to continuum cover limits
+
+[AtlasCoverLimits](../../KiwiLean/S0003/AtlasCoverLimits.lean) assembles the
+two mesh comparisons, sparse vacancy law, atlas quadrature and cover-time
+moments. Its inputs include the raw vacancy tests, mesh bounds and window
+estimates in [AtlasSample](../../KiwiLean/S0003/AtlasSample.lean) and
+[WindowBounds](../../KiwiLean/S0003/WindowBounds.lean).
+[FirstVariation](../../KiwiLean/S0003/FirstVariation.lean) bounds the
+quadratic remainder in the polar variational model. Identifying that model
+with the local Green capacity and establishing the manifold inputs remain open.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
