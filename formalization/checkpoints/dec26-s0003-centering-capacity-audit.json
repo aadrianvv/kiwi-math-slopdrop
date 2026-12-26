@@ -1,0 +1,68 @@
+{
+  "scope": "Dembo Brownian continuum cover-time: scalar centering and finite mass variational optimization only. No stochastic or geometric source theorem is established.",
+  "base_commit": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/S0003/CapacitySplit.lean",
+      "source_sha256": "13152a10ecc66605e4636d876af0073661860e2607da93108e4729822c723ba1",
+      "native_olean_sha256": "9510e5b67ac490c3488449a3f33d2315d8421dfeac6c6002b6212349e1d77718",
+      "receipt": {
+        "imports": {
+          "Mathlib.Algebra.BigOperators.Ring.Finset": "external",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "13152a10ecc66605e4636d876af0073661860e2607da93108e4729822c723ba1"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/CoverCentering.lean",
+      "source_sha256": "f153285444951fe7ddea0bffe664d9043f7084fa5864a5354a150fbdb750769e",
+      "native_olean_sha256": "1c9b6fd71c41ed804d67d684a7fceb93964b1426315cfb2a7566f2f555037df5",
+      "receipt": {
+        "imports": {
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic": "external",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "f153285444951fe7ddea0bffe664d9043f7084fa5864a5354a150fbdb750769e"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/CoverCenteringRoot.lean",
+      "source_sha256": "238a1c11c2007d9461312ebc65c388e719bcba919f2fd24006df14b80bd32c47",
+      "native_olean_sha256": "69272c982f4574e4dd911db0298a5a2ccdafd8f1daab858694ccf7e0bc1f5d60",
+      "receipt": {
+        "imports": {
+          "Mathlib.Analysis.Calculus.Deriv.MeanValue": "external",
+          "Mathlib.Analysis.SpecialFunctions.Log.Deriv": "external",
+          "Mathlib.Tactic": "external"
+        },
+        "source": "238a1c11c2007d9461312ebc65c388e719bcba919f2fd24006df14b80bd32c47"
+      }
+    },
+    {
+      "path": "formalization/KiwiLean/S0003/CoverIntensity.lean",
+      "source_sha256": "13ed121a310b5fcfcca3f2b461604efc8bd7a27409da767be091786144486f69",
+      "native_olean_sha256": "48dc793ede52bca1666cd7098f1de03b7864abf6311ad3e882538a589aade56c",
+      "receipt": {
+        "imports": {
+          "KiwiLean.S0003.CoverCentering": "overlay:30203a28aef0adabe3e628e1ab1ffccac36bf95ddb9c12fe472e2743c94a252f",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external"
+        },
+        "source": "13ed121a310b5fcfcca3f2b461604efc8bd7a27409da767be091786144486f69"
+      }
+    }
+  ]
+}
