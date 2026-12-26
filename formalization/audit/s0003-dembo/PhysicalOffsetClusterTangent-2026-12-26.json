@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-26",
+  "base": "0cabb5c016de9ca167528349a5168a96d3456369",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual variational smooth capacity of a finite union of translated, optionally uniformly shrunk physical balls has the integrated support-function tangent from below, with the displayed uniform second-order error. It includes coincident shifts, any finite nonempty family, and every d≥3. Three exact dependencies reused byte-identically from canonical dot-lean 82dacb47a45f0c94e3374aafd6dd329d6aeb0ff0 (their sources and existing native objects both independently verified). No Brownian vacancy law or matching upper is assumed.",
+  "terminal_observations": {
+    "BallFiniteOffsetFloor": 5.42
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "OffsetBallRadial": {
+      "imports": {
+        "Mathlib.Analysis.Real.Sqrt": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "8e0016a1c924573b21936b47826dd4e3b826c8a8678a78afcf3a333fe24bdc70",
+      "git_blob": "7572540637582b5a0c2c48c6d5821537b46a6e5b",
+      "object_sha256": "a004c8b6bf1fc6363b5b56767edf9bbed35d809645168eae5a3056bf73581e3d",
+      "audited": [
+        "radialRoot_error",
+        "ray_mem_ball_iff",
+        "microscopic_radial_error"
+      ]
+    },
+    "OffsetBallGeometry": {
+      "imports": {
+        "KiwiLean.S0003.OffsetBallRadial": "canonical:5a4d7741b2923a62d2665ddf8299a20af276869acfec0fd042ec2b22abcfc046",
+        "Mathlib.Analysis.InnerProductSpace.Basic": "external",
+        "Mathlib.Data.Finset.Lattice.Fold": "external"
+      },
+      "source": "f0d4954617c12019ce7ce8b32dd25b7daff8b98506886abfc419f088042ea17b",
+      "git_blob": "159edf572f99ee1a382ab4ed208f7dfb5d9a5396",
+      "object_sha256": "623a750591c8a1926a9199cf0d7ce7c5f457bc42027bbd76bba8a2dec8115206",
+      "audited": [
+        "actual_ray_square",
+        "ray_mem_actual_ball",
+        "actual_microscopic_radial",
+        "union_ray_read"
+      ]
+    },
+    "OffsetBallUnion": {
+      "imports": {
+        "KiwiLean.S0003.OffsetBallGeometry": "canonical:f961660b40f8d2309f4b63f73176e63ad53dc82d03c480e6dd1d74b6c61d94e0"
+      },
+      "source": "53fd1a2aac963ba214fa993d74492633300a914c6ad6cdf1ae95965cd5fc5bc9",
+      "git_blob": "584827bb0ac2e5530e96b9a4ca6e525373b83a2c",
+      "object_sha256": "2ea05cc1bc8cfffabc7a6e0a520ffd5f6c6ef2a074091d014d6d3ee17375bae2",
+      "audited": [
+        "union_microscopic_radial",
+        "union_contains_origin_projection"
+      ]
+    },
+    "BallFiniteOffsetFloor": {
+      "imports": {
+        "KiwiLean.S0003.BallPolarCapacity": "overlay:f128e59f6f32fc0e03326ba9c8d180b2ae322eb6020d9d4f6560cf7f658dad45",
+        "KiwiLean.S0003.OffsetBallUnion": "canonical:fb43ff012806765d1584e333127c56a5ce544b2072179f0a885e765bf3897eff",
+        "Mathlib.Topology.Order.Lattice": "external"
+      },
+      "source": "37419581b7ee546be3743897194cb2690d206a76b233d8f506197c24698cbb52",
+      "git_blob": "5a5031a2d3a2f4ad3fec261600a0187d9e7a99d6",
+      "object_sha256": "4132d0beeacc749cf8a9c5cf722d1d98e3b267fcea06020fc37c2ae6f4c25d8a",
+      "audited": [
+        "actual_offset_union_tangent"
+      ]
+    }
+  }
+}
