@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-26",
+  "base": "c1c8431278149f45f20aaade00374e55074a40d5",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "The original smooth Riemannian cotangent energies of f+g and f−g are jointly attainable and obey their exact paired norm law. A separate simultaneous-closure argument preserves the correct parallelogram for effective finite energies. The original L² limit of the killed core vanishes on the obstacle almost everywhere; constants are excluded for positive obstacle volume. No stochastic killing identification is claimed here.",
+  "terminal_observations": {
+    "GenuineKilledTrace": 4.23,
+    "ClosedPairedHeights": 4.18,
+    "GenuineSmoothPolarization": 5.95
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineKilledTrace": {
+      "imports": {
+        "KiwiLean.S0003.SmoothAvoidingCore": "overlay:fdb48acbd793630377c323aee2e6f99f8ab4804cab4796d7735a2295900040c5",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure": "external",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator": "external",
+        "Mathlib.Topology.Sequences": "external"
+      },
+      "source": "0a0d746120392678ed710c8a24c26681eccc33c92078c9a3d73eca8f5267dfef",
+      "git_blob": "514b06a84f6391b09dcf834945fe5deed0476956",
+      "object_sha256": "0bd135f8e085661f0b7c6143a9a0f72470543546f763fd5dc1cc57dae3faeb07",
+      "audited": [
+        "closed_vanishing_set",
+        "true_killed_ae_trace",
+        "true_killed_constant_excluded"
+      ]
+    },
+    "ClosedPairedHeights": {
+      "imports": {
+        "KiwiLean.S0003.ClosedEpigraphMinimizer": "overlay:6929ec256cfaf8a5e17fbe0c986c55819e4efc4595cd4a2fd04364275733d203",
+        "Mathlib.Analysis.Normed.Module.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Order.LiminfLimsup": "external",
+        "Mathlib.Topology.Sequences": "external"
+      },
+      "source": "19e01fc54fc1f6821cd51ead81188f8f358d632c2f28a5c01f4de649275b082d",
+      "git_blob": "0c4390b2ed2875b2b4ac76f1c27cca01a61dc493",
+      "object_sha256": "3ea138e709834f55a45a0dabfbab36a5696ec21cc4bb01568618990236dee989",
+      "audited": [
+        "paired_heights_closure",
+        "closed_paired_energy_eq"
+      ]
+    },
+    "GenuineSmoothPolarization": {
+      "imports": {
+        "KiwiLean.S0003.GenuineCovectorMeasure": "overlay:920173e210702e2158a85ee5dd3694d7b508d47e54a95900d0da4667b5fd848f",
+        "KiwiLean.S0003.SmoothCoreMajorant": "overlay:a3c3d19b540d89bb5737ec90280c46b8ae7cd8115d2e96091f58d0bcc3bb3700",
+        "Mathlib.Analysis.InnerProductSpace.Dual": "external"
+      },
+      "source": "43ebd00840a032cd2009d223fde77f5cda196707b7cab9aee604a35de92d2557",
+      "git_blob": "2f1168984d603ad86c4cb4414c77f8732299d6e0",
+      "object_sha256": "c6870bd7c62f9d1f7370856d72db28218a1da76baa7716a8b0eb21f106c0022f",
+      "audited": [
+        "covector_parallelogram",
+        "true_two_smooth_heights",
+        "genuine_smooth_paired_heights"
+      ]
+    }
+  }
+}
