@@ -498,6 +498,15 @@ and reusable reductions for middle and tall shapes. Each has passed
 strict checking and kernel replay. The degree-specific certificates
 and their final assembly are tracked separately.
 
+## S0003 — singular Newton kernel and ball capacity (192 modules)
+
+The singular energy now has a proved capacity formula for a closed
+Euclidean ball and a uniform two-ball increment. The argument includes
+positivity, scaling and the equilibrium shell. The Green comparison
+also has pointwise distortion and integrated bounds. The 16 new modules
+passed strict checking and replay. These Euclidean statements do not
+yet identify the killed Brownian form on a manifold.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
