@@ -1,0 +1,24 @@
+{
+  "scope": "R405: every sufficiently late normalized recurrent lift genuinely moves a point",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "GenuineNonidentityLifts": {
+      "source": "271d50da58a8f9b1538aa70a77aa274dc82fe0bc5c8592d92c736e2d156ad160",
+      "olean": "3d45576b38fa37829b53b3879807492decd0e36ad74e7bb967abb192830427e6",
+      "imports": {
+        "KiwiLean.R405.NormalizedCoveringLifts": "overlay:823821ab829c650affeec61ed419d4b6a96e4a091c20956bdff34a58327bc61b",
+        "KiwiLean.R405.RationalDegreeNoninjective": "overlay:d8173ef4ed130127d2aeec85d68a389780b5abb436d781694f91ff2827e30e8b",
+        "KiwiLean.R405.TrueFatouAutomorphism": "overlay:a8fb16ba05987b530cd5e9f58cc9a3644cab0d6991f2c1a1ad261c90fd3bd650"
+      }
+    }
+  }
+}
