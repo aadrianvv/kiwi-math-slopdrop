@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-26",
+  "base": "1141ec941b993c6ddddad6977c5841eb11a00cbc",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual compact original manifold with true volume, arbitrary obstacle. Its physical compact self-adjoint shifted resolvent on the correct form-domain closure gives a genuine contractive heat semigroup; every strictly positive time lies in the TRUE, not presumed closed, original energy domain and has the literal variational velocity pairing. The authentic bounded-penalty weak equations give a right-inspection resolvent identity, operator uniqueness, and a free norm bound. Eleven canonical spectral and Laplace helper modules are copied byte-identically from dot-lean for self-contained replay and are not new mathematical results of this checkpoint. The starting Brownian process, covering law and pointwise heat kernel have NOT been identified here.",
+  "terminal_observations": {
+    "GenuinePhysicalHeatEquation": 4.97,
+    "PhysicalClosedResolventHeat": 4.28,
+    "OccupationResolventRenewal": 3.79
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuinePhysicalHeatEquation": {
+      "imports": {
+        "KiwiLean.S0003.GenuinePhysicalKilledResolvent": "overlay:39a10961d879436d6d7ebdb5446f028918fa84d77a0536626c7abb6592125041",
+        "KiwiLean.S0003.PhysicalClosedResolventHeat": "overlay:2cc953106d2a1237f4f7d2a357f8ba4808829edb2f309bf4d3d961bbdd4358bb",
+        "KiwiLean.S0003.ResolventHeatRange": "overlay:3fe3ab6ee8531db95ba79fd6363e6bdf2cbbf6f750ed779fb6c232e00fdfe4be"
+      },
+      "source": "bd13cdf9855512d272a10945152002c429dead333d228528e947489bf76bf50a",
+      "git_blob": "4b84a7a07105b018616d0cdecb04ae750f69ccd7",
+      "object_sha256": "75c7c76bf3a4978876e5ae5e8a7ebcdbf827b9db81797880503faa77f9220aa6",
+      "audited": [
+        "genuine_weak_heat_off_obstacle",
+        "ActualShiftedResolvent.physical_positive_weak"
+      ]
+    },
+    "PhysicalClosedResolventHeat": {
+      "imports": {
+        "KiwiLean.S0003.QuadraticProximalResolvent": "overlay:6de385ef60ec130a71b5813c3d55fb8a3a73216fdee0ef800a34c3e26846d70d",
+        "KiwiLean.S0003.ResolventDiagonalHeat": "overlay:41b36982c59fa68f38d8e4ac3e1f5b4dd396b471facab81f2db57f0cdeccc53d"
+      },
+      "source": "5e983ba648a33502d16a2da9cf9fd4475a987f9254772962987446d2da8b1cfb",
+      "git_blob": "84c2a9ae2f7d91346504481ea7cedc535777ae74",
+      "object_sha256": "cc9658787fa5de9bd872ca417ea92defef1e134199748874c0547b93304a2b89",
+      "audited": [
+        "closedR_compact",
+        "closedR_injective",
+        "physical_heat_semigroup",
+        "physical_heat_true_eigenspace"
+      ]
+    },
+    "OccupationResolventRenewal": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Subspace": "external",
+        "Mathlib.Analysis.Normed.Operator.Basic": "external",
+        "Mathlib.Tactic.Abel": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.Positivity": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "9c35ce6acc993334eeb070728292938eb83017d97eafd08efa11a1063745de3b",
+      "git_blob": "d0d1a72bc17ddbc9cc8407ca90d76d00522f881c",
+      "object_sha256": "e325e7f2b94eabd76e6616052ba8b3aca35c5cdcea30eff03285f1aa0d957a15",
+      "audited": [
+        "variational_last_inspection",
+        "inspection_resolvent_unique",
+        "inspection_free_norm"
+      ]
+    },
+    "ResolventHeatRange": {
+      "imports": {
+        "KiwiLean.S0003.ResolventHeatDerivative": "overlay:78c07bd39ed38f7b92618f952f85683ac9300a9433d14eb4b0f5a9ce3a2da605"
+      },
+      "source": "ccda8a0299d902484b5ed204b382eef94aee3cb877c64fcd60b547d5499347a3",
+      "git_blob": "dfb626bfe1ffdedd9217de2612f026d946a3282d",
+      "object_sha256": "949350f48e0e60409dcc5d2be842e0a2371aee5172d36fa698a6494b089a5602",
+      "audited": [
+        "resolvent_heat_range",
+        "resolvent_heat_weak"
+      ]
+    },
+    "ResolventHeatDerivative": {
+      "imports": {
+        "KiwiLean.S0003.DiagonalHeatDerivative": "overlay:043d452053dc49f35a9313abd3dd2311527dac100e0087f8d09ed4745f9907e3",
+        "Mathlib.Analysis.Calculus.Deriv.Comp": "external",
+        "Mathlib.Analysis.Calculus.FDeriv.Linear": "external"
+      },
+      "source": "0007ab930a436155c01352aa7343931ce7d72fcceeac5efb7faff6e22f0d7a66",
+      "git_blob": "35a2870f8f806afb463f53f3cd96044f7aecc5c1",
+      "object_sha256": "95f8a944cfe93e5db90263b72fa9cd474e785b03975779d7cc33b04ce3099075",
+      "audited": [
+        "resolventHeat_hasDerivAt",
+        "resolventHeatVelocity_norm"
+      ]
+    },
+    "DiagonalHeatDerivative": {
+      "imports": {
+        "KiwiLean.S0003.DiagonalHeatRateBound": "overlay:4d3ff4aacccd854240f43b6f369c31226ae81de9155e5888fbed1ed3efdc55e8",
+        "Mathlib.Analysis.Calculus.Deriv.Slope": "external",
+        "Mathlib.Analysis.Normed.Group.Tannery": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "external"
+      },
+      "source": "eda0c8ef524292df78b05dba849d9dcaf834591cb13f0f5fb30337817caec294",
+      "git_blob": "d938e922e56b5cf99d23a4e4493a939243741491",
+      "object_sha256": "c5e403be9c520e563bb25226f0958dbcf6d4a876ce196a7fa276836854ba0a55",
+      "audited": [
+        "diagonalHeat_hasDerivAt"
+      ]
+    },
+    "DiagonalHeatRateBound": {
+      "imports": {
+        "KiwiLean.S0003.ResolventDiagonalHeat": "overlay:41b36982c59fa68f38d8e4ac3e1f5b4dd396b471facab81f2db57f0cdeccc53d",
+        "Mathlib.Analysis.Calculus.MeanValue": "external",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv": "external"
+      },
+      "source": "a265169beb1767928d052b2459b6c0c351477ae0b16bc61a7343bd69916de139",
+      "git_blob": "388d6b96a383d82e28f46e7647d1a2a76332c3c6",
+      "object_sha256": "0b7495869b9cf71c2bdcdb1d8762ceeb860ce83f7549f24b4d270f6cee680d9b",
+      "audited": [
+        "heat_rate_bound",
+        "diagonalHeatVelocity_norm",
+        "heat_factor_lipschitz"
+      ]
+    },
+    "ResolventDiagonalHeat": {
+      "imports": {
+        "KiwiLean.S0003.ActualResolventSpectrum": "overlay:87b325072c05b9e41904c0e19a31f1024418633d5a743324ce84d035eae81a0a",
+        "Mathlib.Analysis.InnerProductSpace.l2Space": "external",
+        "Mathlib.Analysis.SpecialFunctions.Exp": "external",
+        "Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap": "external",
+        "Mathlib.Tactic.NormNum": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "3728d3a44e310b30f42df71b1a045ca489db6d06a83d675adaef951e086680ec",
+      "git_blob": "92f2202bb375a9149a3f3d2591f0174defbfeb39",
+      "object_sha256": "6d59e690e94d836de56315060b0d2e45ceb2153b0c4d430154242c84a5998a2b",
+      "audited": [
+        "resolvent_hilbert_sum",
+        "diagonalHeat_add",
+        "resolventHeat_add",
+        "resolventHeat_eigen"
+      ]
+    },
+    "ActualResolventSpectrum": {
+      "imports": {
+        "Mathlib.Analysis.InnerProductSpace.Adjoint": "external",
+        "Mathlib.Analysis.InnerProductSpace.Spectrum": "external",
+        "Mathlib.Tactic.FieldSimp": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.Ring": "external"
+      },
+      "source": "7ba8571ea3af7c5a85cb01e27a21a19b7b076eca313dbdaefa6567f1045b2a9d",
+      "git_blob": "15354dc8468f87abfcedc1febcd5c7764f850e7f",
+      "object_sha256": "5150950aa25ebcfc98e22d281e83aa11a6e54d4e0c0c8e71a135f2e4862c0466",
+      "audited": [
+        "killed_resolvent_injective",
+        "killed_resolvent_spectral_complete",
+        "killed_resolvent_eigenvalue_bounds",
+        "killed_resolvent_eigen_energy"
+      ]
+    },
+    "ResolventHeatContinuity": {
+      "imports": {
+        "KiwiLean.S0003.DiagonalHeatContinuity": "overlay:88e4b8a4fbcb3ff330a3c5d08adec77355d2e36371bc3ef8e543dc6dd1e078d4"
+      },
+      "source": "f8aae3a3b8b2680c3daf1691dd8f9e3bf353ce5afa8efece5a23daeba231d6a6",
+      "git_blob": "3ae2a4b2b1acb9d37061d82105bb54ff330016dc",
+      "object_sha256": "d9303c653a113b593cde8076e709334eb5022d4ce4415e03adb0f26f7da76e2f",
+      "audited": [
+        "diagonalHeat_continuous",
+        "resolventHeat_continuous"
+      ]
+    },
+    "DiagonalHeatContinuity": {
+      "imports": {
+        "KiwiLean.S0003.ResolventDiagonalHeat": "overlay:41b36982c59fa68f38d8e4ac3e1f5b4dd396b471facab81f2db57f0cdeccc53d",
+        "Mathlib.Analysis.Normed.Group.Continuity": "external",
+        "Mathlib.Analysis.Normed.Group.Tannery": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": "external"
+      },
+      "source": "740ac3deed91038c6782eccc05cf61cd8c064ab8a380c6b2d910a7e8441af00b",
+      "git_blob": "c412941896a573402e8dcfc9642aad26a2d361e4",
+      "object_sha256": "1de66a093582d9cb0d2e4f6d95a63dfeb2ba0a3e80ad5a43866984ed130cd526",
+      "audited": [
+        "diagonalHeat_at_zero"
+      ]
+    },
+    "ResolventHeatLaplace": {
+      "imports": {
+        "KiwiLean.S0003.ResolventHeatContinuity": "overlay:79f5edb4c285f383007c999fdf90eb0a6452750e51aa7fe00b9ba639fbe62194",
+        "KiwiLean.S0003.ResolventHeatRange": "overlay:3fe3ab6ee8531db95ba79fd6363e6bdf2cbbf6f750ed779fb6c232e00fdfe4be",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap": "external",
+        "Mathlib.MeasureTheory.Integral.ExpDecay": "external",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper": "external",
+        "Mathlib.Tactic.Module": "external"
+      },
+      "source": "9367695d44a1ca9734934f7adfc4607645c3216a559f6fa2bc7424544597e1ba",
+      "git_blob": "6fff08aa18d318577385d5ed5d8dc2c2dba53809",
+      "object_sha256": "ea210ccf6a02cf089d556791c6d47f404e571f5072482e583ae7e74d98081f6a",
+      "audited": [
+        "resolvent_heat_laplace_relation"
+      ]
+    },
+    "IntegerLaplaceHalfLine": {
+      "imports": {
+        "KiwiLean.S0003.IntegerLaplaceUniqueness": "overlay:2518e3e971667f05c2a6065ffd4fd8edf60eb40cdc3c71cac36079e64aad20af"
+      },
+      "source": "6729138606113ff9921502c8fc5e895a5b51d0a1194e403850328e10785fedce",
+      "git_blob": "0129ea113bb1b490744691fc8cd2f393ab9309ec",
+      "object_sha256": "6738cf850046862ba5f40b925c45ef098169d03a6527916bee5102040dc821c3",
+      "audited": [
+        "bounded_halfline_laplace_eq"
+      ]
+    },
+    "IntegerLaplaceUniqueness": {
+      "imports": {
+        "Mathlib.Algebra.Polynomial.Eval.Degree": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic": "external",
+        "Mathlib.MeasureTheory.Integral.ExpDecay": "external",
+        "Mathlib.MeasureTheory.Measure.OpenPos": "external",
+        "Mathlib.Tactic.Linarith": "external",
+        "Mathlib.Tactic.Positivity": "external",
+        "Mathlib.Tactic.Ring": "external",
+        "Mathlib.Topology.ContinuousMap.Weierstrass": "external"
+      },
+      "source": "d65bafc0b8949cc912f3778fe447f214a2ba13880a91ebaf87723651fdb2e6b1",
+      "git_blob": "9352be412c3c841d73f1aa3de245ed1a311874ed",
+      "object_sha256": "a4209512cf50c88685f7fc50c951d47f5999b64dd2aa0d737bd391f732921db2",
+      "audited": [
+        "continuous_test_from_moments",
+        "bounded_continuous_integer_laplace_unique"
+      ]
+    }
+  }
+}
