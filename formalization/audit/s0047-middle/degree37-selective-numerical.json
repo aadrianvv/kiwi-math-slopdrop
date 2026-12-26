@@ -1,0 +1,36 @@
+{
+  "degree": 37,
+  "source": [
+    10,
+    7,
+    6,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+  ],
+  "classes": 21637,
+  "source_support": 2646,
+  "residual_superset": 4283,
+  "universal_envelope_passes": 3972,
+  "exact_remaining_passes": 311,
+  "cutoff_counts": {
+    "None": 311,
+    "20": 81,
+    "15": 65,
+    "12": 263,
+    "10": 300,
+    "8": 347,
+    "6": 229,
+    "5": 1696,
+    "3": 991
+  },
+  "minimum_exact_split_multiplicity": 225,
+  "source_row_digest": "0133657b595c0cf88a1fea2f3326891e66370d2ea8559ef40cc00e5962c81035",
+  "envelope_result_digest": "00a9520b0e6a73369b4ab6665fd0e774b6fd4dc9c3b4cc3c150ea25da3497706",
+  "exact_result_digest": "bdd3c4dafe6ceabfe8a05c93e5cef78d2dd2c7b8b259e8063a76b153823152b1",
+  "scope": "Numerical residual superset only; not a new Lean degree certificate."
+}
