@@ -336,6 +336,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [KilledPeak](../../KiwiLean/S0009/KilledPeak.lean) and [PeakLower](../../KiwiLean/S0009/PeakLower.lean) give matching bounds of order $x e^{-x}$ for the maximum at geometric killing when $x ≥ 128$ and the drift speed times $x$ is at most $1/8$. Transfer to the original fixed-time problem remains open. The R404 exploration now also tracks a second painted arc in the same realization, including its [physical domain](../../KiwiLean/R404/DriveArcPhysical.lean).
 
+## Degree 31
+
+[FiniteThirtyOne](../../KiwiLean/S0047/FiniteThirtyOne.lean) uses degree 29 for the strip step and checks three lower-band patterns against the taller first column. This closes 36 of the 55 finite degrees.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
