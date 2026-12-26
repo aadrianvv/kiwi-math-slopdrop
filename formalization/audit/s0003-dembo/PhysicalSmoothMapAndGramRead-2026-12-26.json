@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-26",
+  "base": "33124a3e201b6685a87151c7a4b1e5a96f6d9abb",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Physical chart map from a convex Euclidean region is Lipschitz for the true length distance under an actual derivative bound. Under the genuine defining Gram chart-volume formula, each compact chart carries precisely its weighted physical mass and every locally integrable real test obeys the corresponding change of variables. No heat/Green kernel or Brownian cover-time endpoint assumed.",
+  "terminal_observations": {
+    "GenuineRebasedCurve": 3.62,
+    "GenuineChartPatchMass": 4.12,
+    "GenuineGramIntegral": 3.66
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineRebasedCurve": {
+      "imports": {
+        "KiwiLean.S0003.GenuineRiemannianChart": "overlay:4a100c6cf3df9a7f68f6e48c2d55c19d5fc6eec0712e9f82194a1e9fbfa21d63"
+      },
+      "source": "f757d928a3d28bf31a2c85231f33190ff32b76faf3290b794cb2e2d7f82031b2",
+      "git_blob": "9c7a0fd232b17da82237b897d796610dd7b1b5d0",
+      "object_sha256": "864afdfe647ac77240eaa8a7d88d92501c3ca936cfdf942617f01644aaa20bb3",
+      "audited": [
+        "actual_smooth_param_lipschitz"
+      ]
+    },
+    "GenuineChartPatchMass": {
+      "imports": {
+        "KiwiLean.S0003.LocalChartTotalization": "overlay:f0134b1548d96bae805bd2ba10313a71cfb521112dbeb354b1fdde97e84da9e0",
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899"
+      },
+      "source": "3e44f864516a4d6bf265e1c832c7e9fc56896380e1070bba079deda634f09644",
+      "git_blob": "bfecddd11ab75f96a8cebc8e85ff89e16e60ded0",
+      "object_sha256": "93435ee53c71f15c232fa64f5af1b844e22a528f994a5a0f9152b6d735c4c41c",
+      "audited": [
+        "true_chart_patch_mass"
+      ]
+    },
+    "GenuineGramIntegral": {
+      "imports": {
+        "KiwiLean.S0003.LocalChartTotalization": "overlay:f0134b1548d96bae805bd2ba10313a71cfb521112dbeb354b1fdde97e84da9e0",
+        "KiwiLean.S0003.RiemannianVolumePatch": "overlay:3ac47bf6ec3c736bc310fdd99de6edda47a54b59ed47f55dd577634a0f6d9899",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap": "external"
+      },
+      "source": "5f6213e830d075e698af7db3ce7cb8d0c71325f5e5cf3646ff8913f215566981",
+      "git_blob": "6a4b66f3088e50390c9d226159049aac66a51240",
+      "object_sha256": "a79530ee710a0aeac939f2ba7b6bac8cc8636d39d26989961a75bf2988d38dc5",
+      "audited": [
+        "true_chart_integral_price"
+      ]
+    }
+  }
+}
