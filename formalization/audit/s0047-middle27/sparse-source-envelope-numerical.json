@@ -36,5 +36,43 @@
       "10": 1667
     },
     "scope": "Numerical selective sufficient condition only. Unresolved are not counterexamples."
+  },
+  "41": {
+    "n": 41,
+    "root_class_reads": 12,
+    "ordinary_class_read_cap": 500,
+    "source_row_bound": 16704241386354737181400417723539267888205224373639730688681769864632729600,
+    "residual_superset": 5877,
+    "pass": 5575,
+    "unresolved": 302,
+    "cutoffs": {
+      "None": 302,
+      "500": 105,
+      "200": 383,
+      "100": 562,
+      "50": 1739,
+      "20": 1980,
+      "10": 806
+    },
+    "scope": "Numerical selective sufficient condition only. Unresolved are not counterexamples."
+  },
+  "43": {
+    "n": 43,
+    "root_class_reads": 12,
+    "ordinary_class_read_cap": 500,
+    "source_row_bound": 1916022714761475628503009143159519209854908902262476265972823285404961956659200,
+    "residual_superset": 10638,
+    "pass": 10116,
+    "unresolved": 522,
+    "cutoffs": {
+      "None": 522,
+      "500": 283,
+      "200": 645,
+      "100": 1113,
+      "50": 2944,
+      "20": 3387,
+      "10": 1744
+    },
+    "scope": "Numerical selective sufficient condition only. Unresolved are not counterexamples."
   }
 }
