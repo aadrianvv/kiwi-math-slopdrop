@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-26",
+  "base": "64cd2833dcec546c82383baee808e16f676323ad",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Full actual finite-dimensional Haar polar disintegration for arbitrary integrable densities (not only radial); its true finite closed-ball Jacobian; all endpoint ray resistance contrasts; a translated target lies on each narrow cap ray out to separation fifty, and compactly supported tests vanish on one common exterior horizon. No full Brownian-law claim.",
+  "terminal_observations": {
+    "RadialContrast": 3.32,
+    "AngularDirichlet": 2.94,
+    "BallAngularRead": 2.57,
+    "BallRayGeometry": 2.89,
+    "BallCompactHorizon": 3.01
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "RadialContrast": {
+      "imports": {
+        "KiwiLean.S0003.RadialRayPrice": "overlay:215d5749ca63d7d3dfd4c67237635523b877025538f2f9d24a5b8762418d9afd"
+      },
+      "source": "15c97a4b97cb0921724649e411b81a94a8982dee8506f32e507e9639cd366a48",
+      "git_blob": "d0082e722b706700664827433593447139ad9cb1",
+      "object_sha256": "96ad9775ae85dec8153e80f7aa25febddd73642f79a0a63749b6f5e6694ab511",
+      "audited": [
+        "radial_contrast"
+      ]
+    },
+    "AngularDirichlet": {
+      "imports": {
+        "Mathlib.MeasureTheory.Constructions.HaarToSphere": "external",
+        "Mathlib.MeasureTheory.Integral.Prod": "external"
+      },
+      "source": "44fc98859105f105e00b1c357935594babcf7f2283a8fece36b69be8f3059e63",
+      "git_blob": "873b555e66b144c29e5f941920d42f4e99589a30",
+      "object_sha256": "b121da4e644b0ffca9109c643de170e65b997d8a85477f70a50db398f52c6490",
+      "audited": [
+        "actual_angular_disintegration"
+      ]
+    },
+    "BallAngularRead": {
+      "imports": {
+        "KiwiLean.S0003.AngularDirichlet": "overlay:a45ff12c772fd3ac95b569b59947419cb134f1ded85ec84997c2b519df4d102b",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic": "external"
+      },
+      "source": "7d2b6c0c28753492beed4020caa5aaccdbe7d3f1fdcf5b4f6045121d062015e6",
+      "git_blob": "febafc9463f49bce6080069acf0cd6f0aea1605b",
+      "object_sha256": "dbecf9f506aba7c92b630dd3752a45c75b1acddb2f15cd5659b4c0bbbdfe0836",
+      "audited": [
+        "actual_ball_angular_read"
+      ]
+    },
+    "BallRayGeometry": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Module.Basic": "external",
+        "Mathlib.Tactic": "external"
+      },
+      "source": "f07579801c9cf04f6e3f32d451b2178b61fb2377c5171ab80b33fd0cb6f3299f",
+      "git_blob": "c7b0aad4ab561e6c2eeb99810f9b934defdf0ece",
+      "object_sha256": "7d4b548cb4d327141a1d9eab30aceb622983a6ff0853f514bb4af3df07a8d620",
+      "audited": [
+        "cap_ray_hits_second_ball",
+        "separated_unit_kernel_bound"
+      ]
+    },
+    "BallCompactHorizon": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Module.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Algebra.Support": "external"
+      },
+      "source": "d58b8815c046ece0ccad464f0c9ddf04bef2fe8d27864eb08864d242e763d952",
+      "git_blob": "c3b68aba327ed3506d4492d562fe1fbd928c5dcf",
+      "object_sha256": "00a3e02e8baf177891373a0ff0a4e1e45a4e39a12e70c54dc61bd0946d21495d",
+      "audited": [
+        "compact_two_horizon"
+      ]
+    }
+  }
+}
