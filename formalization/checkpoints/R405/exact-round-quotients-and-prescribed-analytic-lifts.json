@@ -1,0 +1,41 @@
+{
+  "scope": "Establish original universal-flow fibers, full punctured-disk and annular coordinates, and analyticity of the very same prescribed lifts",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "RoundPeriodicDomains": {
+      "source": "475810c906d45488da5fe73e9904db8c9e32c2bf1b846528922785336c209c84",
+      "olean": "35d0350f8b8b9a94d2755b6c30bbb64405c066d5b35062644c1088231fac8b1c",
+      "imports": {
+        "KiwiLean.R405.AnalyticSurfaceAtlas": "overlay:774f87fb217156d0c4d44a574bf43fc724d0cebcb2137fc54341a3a05ac2ab55",
+        "Mathlib.Analysis.Complex.UpperHalfPlane.Exp": "external",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv": "external"
+      }
+    },
+    "UniversalFlowFibers": {
+      "source": "e2cfc1dbd196a3d800dc0077d01e1ca1e45a7eb9fadc2ae19986eedabd646822",
+      "olean": "dc839de2972be51f29eea7006f44c90d9c4a0e16d523615b8b1cb2469eb74c57",
+      "imports": {
+        "KiwiLean.R405.DiskDeckCyclic": "overlay:86940b4b0cb8c6bda08615035b31f9e3a1c9ce24e060c4256671d38b77a58581",
+        "KiwiLean.R405.ParabolicSurfaceLifts": "overlay:698f16fd597cf37081eada5069e71cca8de2b6796cab37697a8335b8ed093940"
+      }
+    },
+    "PrescribedCoverBiholomorph": {
+      "source": "fc5a2a96f729aa19de0af9a216a78ed70b6196f2442e3716d6be4fad1127082d",
+      "olean": "63c09fbdacf04c601a4543296e2fbb69afbada9c0e6d6a9fe6a9751b4b03198c",
+      "imports": {
+        "KiwiLean.R405.ParabolicSurfaceLifts": "overlay:698f16fd597cf37081eada5069e71cca8de2b6796cab37697a8335b8ed093940",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas": "external",
+        "Mathlib.Geometry.Manifold.Diffeomorph": "external"
+      }
+    }
+  }
+}
