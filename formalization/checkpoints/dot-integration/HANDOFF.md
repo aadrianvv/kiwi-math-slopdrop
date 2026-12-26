@@ -332,6 +332,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [FiniteTwentyNine](../../KiwiLean/S0047/FiniteTwentyNine.lean) proves optimality in degree 29, taking the finite range to 35 of 55. The upper three columns can be treated separately from a compressed lower diagram. [FiniteTripleLayout](../../KiwiLean/S0047/FiniteTripleLayout.lean) also supports general lower column lists for later degrees. The remaining cases use earlier donors or a checked library of signed pieces.
 
+## Two-sided local-time estimates and boundary arcs
+
+[KilledPeak](../../KiwiLean/S0009/KilledPeak.lean) and [PeakLower](../../KiwiLean/S0009/PeakLower.lean) give matching bounds of order $x e^{-x}$ for the maximum at geometric killing when $x ≥ 128$ and the drift speed times $x$ is at most $1/8$. Transfer to the original fixed-time problem remains open. The R404 exploration now also tracks a second painted arc in the same realization, including its [physical domain](../../KiwiLean/R404/DriveArcPhysical.lean).
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
