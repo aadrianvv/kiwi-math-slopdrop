@@ -1,0 +1,32 @@
+{
+  "scope": "R405: identify genuine plane deck translations and descend analytic equivalences through both projections",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "ActualPlaneDeck": {
+      "source": "9567f874f3f36ec14f974dcd3e53a464c711c841b8de63e9c32f506016194b09",
+      "olean": "ed6067ba5316bf726b3de86bc0aa0ad7a8410e8c61dc1c29c036653432d5149f",
+      "imports": {
+        "KiwiLean.R405.EntireRealOval": "overlay:e0e0649e29a3b577f352613bf61ced5fffe451ccde80d4eda94de9248d49f8e5",
+        "KiwiLean.R405.PrescribedCoverBiholomorph": "overlay:5da6010797d01138c7e23dde3543dba9c48f27172e95227ab531d640772384d6",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace": "external"
+      }
+    },
+    "AnalyticProjectionSections": {
+      "source": "cc2e8c69608a77f50d86f66ae2986f7039c177343b7d64bdddce675875f3c476",
+      "olean": "94f2a05e24deeef1a1655e23063d012a502087d077a8f50e377491575af7910f",
+      "imports": {
+        "KiwiLean.R405.PrescribedCoverBiholomorph": "overlay:5da6010797d01138c7e23dde3543dba9c48f27172e95227ab531d640772384d6",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace": "external"
+      }
+    }
+  }
+}
