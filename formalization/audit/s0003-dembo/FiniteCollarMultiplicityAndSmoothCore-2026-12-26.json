@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-26",
+  "base": "311b7cb263705f92cec2a6cc51a2a6be8c9ebe2f",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "True disjoint inner-chart sum of actual smooth two-obstacle capacity bills with all outer overlap charged at multiplicity at most k; exact half-prefix Haar average of C1 chart functions and algebra of lower-relaxed shift-stable smooth energy epigraph. The physical atlas and Brownian killed-flow identification are not assumed as proved here.",
+  "terminal_observations": {
+    "BallChartedFloor": 5.46,
+    "PoincareHalfAverage": 5.79,
+    "SobolevCoreClosure": 5.03
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "BallChartedFloor": {
+      "imports": {
+        "KiwiLean.S0003.BallTwoCollarLocal": "overlay:859773809038b34aa1fff22e4b6123cf80e4034adb1d7aabb1b39c335c44c911"
+      },
+      "source": "15f1c1b36dd78ee2f730b3715311e1941205cda9bb2b662a7e3cd12fb281a28b",
+      "git_blob": "9b95121eaba1e86c844fc4c45fe107eb868b78c3",
+      "object_sha256": "1ff2ce8fa8d94216309f3d00b4810f4bc41a41c35634b0d6de5649975e5f9c40",
+      "audited": [
+        "actual_charted_capacity_floor"
+      ]
+    },
+    "PoincareHalfAverage": {
+      "imports": {
+        "KiwiLean.S0003.PoincareHalfSlice": "overlay:5d8d74ddd8224be39646c360ee74502c595ff23460c2aa2140d464bacf5e13aa"
+      },
+      "source": "b3d138bb2e27ee4bec0c6a4d9cc16195db4dd1ee3412afa90020fcbcbadadf61",
+      "git_blob": "3c46469adac80ef17dfb22be1ccf29eda1b1566b",
+      "object_sha256": "4fbb2abdb0817c13925fc62feff89b210531d1eaaf84b2d791632172fb7424c1",
+      "audited": [
+        "half_ball_average"
+      ]
+    },
+    "SobolevCoreClosure": {
+      "imports": {
+        "Mathlib.Analysis.Normed.Module.Basic": "external",
+        "Mathlib.Tactic": "external",
+        "Mathlib.Topology.Constructions.SumProd": "external"
+      },
+      "source": "110b3c388a62d144b3d6985a60915c4c9ef92b5dc5401f948f1450d04648df81",
+      "git_blob": "6db477998cd8df6f0605d9fec62571ac7852dbbe",
+      "object_sha256": "91a6f233565fc992cc6b3c463ee4c9312ceb215557fb764efe816d413668027f",
+      "audited": [
+        "CoreEpigraph.closed_rules",
+        "CoreEpigraph.energy_one_minus",
+        "CoreEpigraph.energy_smul"
+      ]
+    }
+  }
+}
