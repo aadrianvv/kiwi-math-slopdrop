@@ -316,6 +316,10 @@ The finite proofs now cover 33 of the 55 degrees from 10 through 64. This checkp
 
 R404 now proves uniform convergence for bounded kernel-continuous tests across normalized Riemann maps, physical domains and rotations in [DriveCoreUniversal](../../KiwiLean/R404/DriveCoreUniversal.lean). S0009 adds a weighted second moment argument, stability under finite changes and [the divergent test under one-window probability estimates](../../KiwiLean/S0009/WitnessTrials.lean). The probability estimates are still hypotheses at this checkpoint.
 
+## R406 three-ray theorem
+
+[ThreeRayTheorem](../../KiwiLean/R406/ThreeRayTheorem.lean) proves the attainable angles, transcendence, and rigidity and origin formula at the exceptional angle. All 239 modules passed strict compilation and the endpoint passed a fresh kernel replay. The sector criterion and the separate counting refinement are outside this ranked statement.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
