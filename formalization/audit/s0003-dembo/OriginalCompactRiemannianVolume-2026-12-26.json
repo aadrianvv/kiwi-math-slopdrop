@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-26",
+  "base": "525ddf474057c49a79b83d467a32673023eaed4e",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Original Gram-density Riemannian measure now exists and is unique on an actual compact manifold, not a supplied surrogate; the constant-one L² mass and original open-neighborhood Dirichlet core are explicit. This does not yet identify a Brownian path law.",
+  "terminal_observations": {
+    "GenuineGramOverlap": 3.41,
+    "GenuineVolumeExists": 3.33,
+    "PhysicalMassOfOne": 4,
+    "SmoothAvoidingCore": 4.51
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineGramOverlap": {
+      "imports": {
+        "KiwiLean.S0003.GenuineGramPatchRead": "overlay:b04a73d4b3f0dc1d5e777df093374e79f703c63512a0e1caa2843c8e527ac446",
+        "KiwiLean.S0003.GenuineVolumeTransition": "overlay:7a1ad7f9acc5a6f80307a47e9778574cc06a19b796c0b50da8b950b88d40edd9"
+      },
+      "source": "6f47d10484ffe09b8b2ac64946ed460d7d2fdea7c6ae604eaccff9e07ee06023",
+      "git_blob": "e6a9c47a63efc01b9f98bf77a107be23a62e3b4a",
+      "object_sha256": "664a4db5721ebb818952b381b49186bb766e3c06abed3a14a2cb3fd94e72872f",
+      "audited": [
+        "true_compact_gram_overlap"
+      ]
+    },
+    "GenuineVolumeExists": {
+      "imports": {
+        "KiwiLean.S0003.GenuineGramOverlap": "overlay:61fb0f2c2911560f014d619dbf370d3f44dade601e1ba0096ad542df8f988165",
+        "KiwiLean.S0003.GenuineVolumeUniqueness": "overlay:8dcfa339aa7065c771215723c0c6b39aca1cb602033f76a84f085e84f5b1b01b",
+        "KiwiLean.S0003.VolumeAtlasGlue": "overlay:e01a527ea0b7ec792f59c1b300a6e3cb6b32d771dd2c7d94a1bc3832e6277958"
+      },
+      "source": "e31ee826dca1cd3cd6298bbbac275f9e30fc05b5db4e4bbf5fccb5efb6bd8c45",
+      "git_blob": "6751937b388f914735204f36386c635aed1965e2",
+      "object_sha256": "9096c99787af5a0d1b8c8c20e9920d35b69eb2cb5708c9930ce4535a6544ccb0",
+      "audited": [
+        "true_compact_chart_volume_exists_unique"
+      ]
+    },
+    "PhysicalMassOfOne": {
+      "imports": {
+        "Mathlib.MeasureTheory.Function.L2Space": "external",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator": "external"
+      },
+      "source": "9591a7a13bcc4da8b739ee1472815e9f350bee746d248d0cf8b550ecf3b36f26",
+      "git_blob": "d8dd90d4e6ae3c10b6405360da312f435a5b6ce3",
+      "object_sha256": "0fa7a52bbb483cee8b565592090ea0b925766f3938e8aa1b3e857b9bc6ee4578",
+      "audited": [
+        "mass_of_one"
+      ]
+    },
+    "SmoothAvoidingCore": {
+      "imports": {
+        "KiwiLean.S0003.SmoothCoreMajorant": "overlay:a3c3d19b540d89bb5737ec90280c46b8ae7cd8115d2e96091f58d0bcc3bb3700"
+      },
+      "source": "daf3e79c3c46911f1595a64f79672900235a690ebb2f8ecd9ac3e6258e23b887",
+      "git_blob": "13e5a146be9ae96371fdc3fa2fef294294cacf45",
+      "object_sha256": "ef150655689184d4a8c9ab647105a6334ae301158cf3538b67be7654c1e40f51",
+      "audited": []
+    }
+  }
+}
