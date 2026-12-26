@@ -4,4 +4,8 @@ Imported proof source from the work-lean handoff (5b48474608f90cdcacc73cd3c8ca74
 
 The Brownian statement is the sharp order with exponent 3, not an exact multiplicative asymptotic constant. The random-walk integral test holds across all maximizing selections.
 
-An additional standalone `leanchecker --fresh` replay was queued independently, then deliberately deferred after approximately eight minutes without an output to avoid blocking all ongoing formalization lanes. No result from that supplemental check is claimed in this audit; the complete strict native Lean source replay had already succeeded. The badge is based on the completed strict source-level kernel replay of every proof module and both exact endpoints.
+The initial standalone replay was deferred. A separate run of
+`leanchecker --fresh --verbose KiwiLean.S0009.FavouriteSites` completed
+successfully on the same 124 sources. The [fresh kernel audit](../audits/S0009-FINAL-CONE.json)
+records the replayed objects and an independent strict rebuild. All 124 Git
+blob IDs and SHA-256 source hashes agree with the [native replay](s0009-independent-replay-2026-12-26.json).
