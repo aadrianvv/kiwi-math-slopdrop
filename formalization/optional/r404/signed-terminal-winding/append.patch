@@ -1,0 +1,56 @@
+--- a/KiwiLean/R404/TriangularShortcutSeparator.lean
++++ b/KiwiLean/R404/TriangularShortcutSeparator.lean
+@@ -195,3 +195,53 @@
+ #print axioms exists_shortcut_separator_crossing_annulus
+ 
+ end KiwiLean.R404.Triangular
++
++/-! Additive API: expose the signed two-tip observable already present in
++the separator argument.  The native old theorem above is unchanged.
++Both tips and the forbidden-color walk are actual lattice sites. -/
++namespace KiwiLean.R404.Triangular
++open Set
++open scoped Classical
++noncomputable section
++
++theorem finite_board_differential_separator {U B:Set Site}(finite:U.Finite)
++    (touch:∀a∈U,∀b,adjacent a b→b∈B){x y:Site}(hx:x∈U)(hy:y∈U):
++    (¬Walk U x y) ↔ ∃a:Site,∃p:latticeWalkGraph.Walk a a,
++      (∀z∈p.support,z∈B\U) ∧ LatticeWalkGraph.differenceScan p x y≠0:=by
++  constructor
++  · intro no
++    let A:Set Site:={z|Walk U x z}
++    have fin:A.Finite:=finite.subset fun _ hw=>hw.target_mem
++    let F:=fin.toFinset
++    have same:(F:Set Site)=A:=fin.coe_toFinset
++    have get (a:Site)(ha:a∈(F:Set Site)):Walk U x a:=by
++      change a∈A
++      rw [←same]
++      exact ha
++    have add (a:Site)(ha:Walk U x a):a∈(F:Set Site):=by
++      rw [same]
++      exact ha
++    have hxF:x∈F:=add x (Walk.refl hx)
++    have hyF:y∉F:=fun yy=>no (get y yy)
++    have yn:y∉exteriorNeighbors (F:Set Site):=by
++      rintro ⟨_,u,hu,uy⟩
++      exact no ((get u hu).tail uy hy)
++    obtain ⟨a,p,near,winding⟩:=exists_exteriorNeighbors_different_scan F hxF hyF yn
++    refine ⟨a,p,?_,winding⟩
++    intro z hz
++    obtain ⟨notF,u,hu,edge⟩:=near z hz
++    have w:=get u hu
++    exact ⟨touch u w.target_mem z edge,fun h=>notF (add z (w.tail edge h))⟩
++  rintro ⟨a,p,near,nonzero⟩ walk
++  obtain ⟨C,b,q,_,vertices,trace,_,neq⟩:=
++    LatticeWalkGraph.exists_differential_winding_simple_trace p near nonzero
++  have off:Disjoint U C.vertices:=disjoint_left.mpr fun _ h cv=>(vertices cv).2 h
++  have same:=C.inside_of_walk_disjoint_vertices
++    (C.center_mem_inside (fun v=>(vertices v).2 hx)) walk off
++  have scan:=LatticeWalkGraph.scan_eq_of_inside q trace same
++  exact neq (sub_eq_zero.mpr scan)
++
++#print axioms finite_board_differential_separator
++end
++end KiwiLean.R404.Triangular
++
