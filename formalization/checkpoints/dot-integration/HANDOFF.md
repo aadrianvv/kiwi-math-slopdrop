@@ -320,6 +320,10 @@ R404 now proves uniform convergence for bounded kernel-continuous tests across n
 
 [ThreeRayTheorem](../../KiwiLean/R406/ThreeRayTheorem.lean) proves the attainable angles, transcendence, and rigidity and origin formula at the exceptional angle. All 239 modules passed strict compilation and the endpoint passed a fresh kernel replay. The sector criterion and the separate counting refinement are outside this ranked statement.
 
+## Degree 53, probe regularity and random-walk estimates
+
+[FiniteFiftyThree](../../KiwiLean/S0047/FiniteFiftyThree.lean) closes degree 53, taking the finite range to 34 of 55. [DriveProbeRegular](../../KiwiLean/R404/DriveProbeRegular.lean) continues the passage to probe events. S0009 now has the exact two-site return probabilities and convergence and divergence reductions. The sharp single-window bounds are still required.
+
 ## Historical handoff at 514ca2d7a
 
 Start from this commit on `work-lean`. Its parent `30a76ae4a` on
