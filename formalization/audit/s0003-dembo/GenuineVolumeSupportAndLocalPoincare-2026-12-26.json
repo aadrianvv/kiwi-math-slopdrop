@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-26",
+  "base": "3d8179e65b5467b990ae1a8e4e19377ddde723be",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "From the defining unnormalized Riemannian Gram volume on a boundaryless manifold, every given neighbourhood contains a physical compact neighbourhood of strictly positive finite mass. Consequently the volume is locally finite and gives every nonempty open set positive mass. The original additive-Haar Euclidean Dirichlet integral gives the sharp-scale local smooth L2 Poincare estimate. No heat process or stochastic cover-time closure is asserted.",
+  "terminal_observations": {
+    "GenuineVolumeSupport": 4.77,
+    "PoincareLocalChart": 3.67
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineVolumeSupport": {
+      "imports": {
+        "KiwiLean.S0003.GenuineChartPatchMass": "overlay:fd2e8e3ea2b4358e1ca950105295307480bc3b77f71d90baaf239d1e774f4d39",
+        "KiwiLean.S0003.RiemannianCoreSelection": "overlay:a427c776923cfdcaa89eaacd47a6b291ec51bd69f82fde33f0579b2164c77ec8"
+      },
+      "source": "f467ddc4cd99bce25d21a00a5eb09401ec1a46481a16d2a874ae4208f695f36e",
+      "git_blob": "c9d0815b9f974da6c76a898361ad17cce864273f",
+      "object_sha256": "65fed69e72794449bfdb5f59d82dab0dd3467f3189347d0751fc26f8ada2f4fb",
+      "audited": [
+        "finite_positive_volume_core",
+        "true_volume_regular"
+      ]
+    },
+    "PoincareLocalChart": {
+      "imports": {
+        "KiwiLean.S0003.PoincareBallPair": "overlay:fcd94c4d86f1585e321508680fdf4cb3ed8c676917a0298e260ad7d680b58930",
+        "KiwiLean.S0003.PoincareVarianceRead": "overlay:28c45e82193a8339dae4e2a773b9bf0f6f05d59cd09aeb40aee33d131c9be3a1"
+      },
+      "source": "eacafc3a06bf2ee5103190341961aed5669171f84125119fcd744c0d6f3a063b",
+      "git_blob": "7e2a2b8dc3519aeded88fbb55d79a3a9e65f20bc",
+      "object_sha256": "754379b81587dd5ee80f999952bd21c1898e9ca11c3d2c18656c9cfe212cba5c",
+      "audited": [
+        "actual_ball_poincare"
+      ]
+    }
+  }
+}
