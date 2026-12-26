@@ -1,0 +1,928 @@
+{
+  "degrees": [
+    [
+      26,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 166,
+          "min_ordinary_minus_direct_unsigned_cap": 189,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 375,
+          "min_ordinary_minus_direct_unsigned_cap": 582,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 1000,
+          "min_ordinary_minus_direct_unsigned_cap": 1568,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      27,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 373,
+          "min_ordinary_minus_direct_unsigned_cap": 422,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 1441,
+          "min_ordinary_minus_direct_unsigned_cap": 1552,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 3189,
+          "min_ordinary_minus_direct_unsigned_cap": 4584,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      28,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 600,
+          "min_ordinary_minus_direct_unsigned_cap": 648,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 1913,
+          "min_ordinary_minus_direct_unsigned_cap": 2261,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 5406,
+          "min_ordinary_minus_direct_unsigned_cap": 6606,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      29,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 388,
+          "min_ordinary_minus_direct_unsigned_cap": 436,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 1627,
+          "min_ordinary_minus_direct_unsigned_cap": 1679,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 3835,
+          "min_ordinary_minus_direct_unsigned_cap": 5242,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      30,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 756,
+          "min_ordinary_minus_direct_unsigned_cap": 807,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 2829,
+          "min_ordinary_minus_direct_unsigned_cap": 3203,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 9354,
+          "min_ordinary_minus_direct_unsigned_cap": 10833,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      31,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 388,
+          "min_ordinary_minus_direct_unsigned_cap": 436,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 1643,
+          "min_ordinary_minus_direct_unsigned_cap": 1695,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 3981,
+          "min_ordinary_minus_direct_unsigned_cap": 5404,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      32,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 758,
+          "min_ordinary_minus_direct_unsigned_cap": 809,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 2893,
+          "min_ordinary_minus_direct_unsigned_cap": 3261,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 9992,
+          "min_ordinary_minus_direct_unsigned_cap": 11424,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      33,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 462,
+          "min_ordinary_minus_direct_unsigned_cap": 513,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 2103,
+          "min_ordinary_minus_direct_unsigned_cap": 2158,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 5811,
+          "min_ordinary_minus_direct_unsigned_cap": 7470,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      34,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 870,
+          "min_ordinary_minus_direct_unsigned_cap": 924,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 3691,
+          "min_ordinary_minus_direct_unsigned_cap": 4085,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 14108,
+          "min_ordinary_minus_direct_unsigned_cap": 15800,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      35,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 462,
+          "min_ordinary_minus_direct_unsigned_cap": 513,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 2121,
+          "min_ordinary_minus_direct_unsigned_cap": 2176,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 5987,
+          "min_ordinary_minus_direct_unsigned_cap": 7662,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      36,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 872,
+          "min_ordinary_minus_direct_unsigned_cap": 926,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 3746,
+          "min_ordinary_minus_direct_unsigned_cap": 4128,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 14466,
+          "min_ordinary_minus_direct_unsigned_cap": 16203,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      37,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 388,
+          "min_ordinary_minus_direct_unsigned_cap": 436,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 1672,
+          "min_ordinary_minus_direct_unsigned_cap": 1720,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 4236,
+          "min_ordinary_minus_direct_unsigned_cap": 5671,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      38,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1515,
+          "min_ordinary_minus_direct_unsigned_cap": 1603,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 7805,
+          "min_ordinary_minus_direct_unsigned_cap": 7985,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 30098,
+          "min_ordinary_minus_direct_unsigned_cap": 33565,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      39,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 888,
+          "min_ordinary_minus_direct_unsigned_cap": 941,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 3790,
+          "min_ordinary_minus_direct_unsigned_cap": 4240,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 15472,
+          "min_ordinary_minus_direct_unsigned_cap": 17111,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      40,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1515,
+          "min_ordinary_minus_direct_unsigned_cap": 1603,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 7837,
+          "min_ordinary_minus_direct_unsigned_cap": 8017,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 30897,
+          "min_ordinary_minus_direct_unsigned_cap": 34290,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      41,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 888,
+          "min_ordinary_minus_direct_unsigned_cap": 941,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 3814,
+          "min_ordinary_minus_direct_unsigned_cap": 4264,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 15770,
+          "min_ordinary_minus_direct_unsigned_cap": 17425,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      42,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1679,
+          "min_ordinary_minus_direct_unsigned_cap": 1770,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 9315,
+          "min_ordinary_minus_direct_unsigned_cap": 9498,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 40313,
+          "min_ordinary_minus_direct_unsigned_cap": 44103,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      43,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1006,
+          "min_ordinary_minus_direct_unsigned_cap": 1062,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 4722,
+          "min_ordinary_minus_direct_unsigned_cap": 5198,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 21136,
+          "min_ordinary_minus_direct_unsigned_cap": 23050,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      44,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1679,
+          "min_ordinary_minus_direct_unsigned_cap": 1770,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 9349,
+          "min_ordinary_minus_direct_unsigned_cap": 9532,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 40835,
+          "min_ordinary_minus_direct_unsigned_cap": 44641,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      45,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1036,
+          "min_ordinary_minus_direct_unsigned_cap": 1092,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 5032,
+          "min_ordinary_minus_direct_unsigned_cap": 5508,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 23464,
+          "min_ordinary_minus_direct_unsigned_cap": 25449,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      46,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1681,
+          "min_ordinary_minus_direct_unsigned_cap": 1772,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 9395,
+          "min_ordinary_minus_direct_unsigned_cap": 9578,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 41425,
+          "min_ordinary_minus_direct_unsigned_cap": 45231,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      47,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 2786,
+          "min_ordinary_minus_direct_unsigned_cap": 2881,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 16109,
+          "min_ordinary_minus_direct_unsigned_cap": 16803,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 82718,
+          "min_ordinary_minus_direct_unsigned_cap": 86733,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      48,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1849,
+          "min_ordinary_minus_direct_unsigned_cap": 1943,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 10951,
+          "min_ordinary_minus_direct_unsigned_cap": 11137,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 51883,
+          "min_ordinary_minus_direct_unsigned_cap": 56085,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      49,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 2786,
+          "min_ordinary_minus_direct_unsigned_cap": 2881,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 16153,
+          "min_ordinary_minus_direct_unsigned_cap": 16847,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 83644,
+          "min_ordinary_minus_direct_unsigned_cap": 87564,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      50,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1870,
+          "min_ordinary_minus_direct_unsigned_cap": 1963,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 11319,
+          "min_ordinary_minus_direct_unsigned_cap": 11416,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 54427,
+          "min_ordinary_minus_direct_unsigned_cap": 58611,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      51,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3012,
+          "min_ordinary_minus_direct_unsigned_cap": 3110,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 18535,
+          "min_ordinary_minus_direct_unsigned_cap": 19255,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 102610,
+          "min_ordinary_minus_direct_unsigned_cap": 106950,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      52,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1870,
+          "min_ordinary_minus_direct_unsigned_cap": 1963,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 11355,
+          "min_ordinary_minus_direct_unsigned_cap": 11452,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 55009,
+          "min_ordinary_minus_direct_unsigned_cap": 59209,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      53,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3012,
+          "min_ordinary_minus_direct_unsigned_cap": 3110,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 18581,
+          "min_ordinary_minus_direct_unsigned_cap": 19301,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 103466,
+          "min_ordinary_minus_direct_unsigned_cap": 107822,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      54,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 1870,
+          "min_ordinary_minus_direct_unsigned_cap": 1963,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 11355,
+          "min_ordinary_minus_direct_unsigned_cap": 11452,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 55019,
+          "min_ordinary_minus_direct_unsigned_cap": 59219,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      55,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3014,
+          "min_ordinary_minus_direct_unsigned_cap": 3112,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 18637,
+          "min_ordinary_minus_direct_unsigned_cap": 19357,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 104340,
+          "min_ordinary_minus_direct_unsigned_cap": 108696,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      56,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 2044,
+          "min_ordinary_minus_direct_unsigned_cap": 2140,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 13041,
+          "min_ordinary_minus_direct_unsigned_cap": 13141,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 67299,
+          "min_ordinary_minus_direct_unsigned_cap": 71895,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      57,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3244,
+          "min_ordinary_minus_direct_unsigned_cap": 3345,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 21113,
+          "min_ordinary_minus_direct_unsigned_cap": 21859,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 124836,
+          "min_ordinary_minus_direct_unsigned_cap": 129612,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      58,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 2044,
+          "min_ordinary_minus_direct_unsigned_cap": 2140,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 13079,
+          "min_ordinary_minus_direct_unsigned_cap": 13179,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 67939,
+          "min_ordinary_minus_direct_unsigned_cap": 72551,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      59,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3246,
+          "min_ordinary_minus_direct_unsigned_cap": 3347,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 21188,
+          "min_ordinary_minus_direct_unsigned_cap": 21922,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 125756,
+          "min_ordinary_minus_direct_unsigned_cap": 130577,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      60,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3036,
+          "min_ordinary_minus_direct_unsigned_cap": 3133,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 18804,
+          "min_ordinary_minus_direct_unsigned_cap": 19611,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 107394,
+          "min_ordinary_minus_direct_unsigned_cap": 111619,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      61,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 4945,
+          "min_ordinary_minus_direct_unsigned_cap": 5092,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 36077,
+          "min_ordinary_minus_direct_unsigned_cap": 36347,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 224285,
+          "min_ordinary_minus_direct_unsigned_cap": 232416,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      62,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3268,
+          "min_ordinary_minus_direct_unsigned_cap": 3368,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 21342,
+          "min_ordinary_minus_direct_unsigned_cap": 22175,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 128974,
+          "min_ordinary_minus_direct_unsigned_cap": 133619,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      63,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 4945,
+          "min_ordinary_minus_direct_unsigned_cap": 5092,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 36137,
+          "min_ordinary_minus_direct_unsigned_cap": 36407,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 225597,
+          "min_ordinary_minus_direct_unsigned_cap": 233744,
+          "targets": 11
+        }
+      ]
+    ],
+    [
+      64,
+      [
+        {
+          "depth": 4,
+          "min_ordinary_minus_crude_dimension_path_cap": 3268,
+          "min_ordinary_minus_direct_unsigned_cap": 3368,
+          "targets": 5
+        },
+        {
+          "depth": 5,
+          "min_ordinary_minus_crude_dimension_path_cap": 21390,
+          "min_ordinary_minus_direct_unsigned_cap": 22223,
+          "targets": 7
+        },
+        {
+          "depth": 6,
+          "min_ordinary_minus_crude_dimension_path_cap": 129902,
+          "min_ordinary_minus_direct_unsigned_cap": 134563,
+          "targets": 11
+        }
+      ]
+    ]
+  ],
+  "detailed_small_layer_sha256": "676add1dfb42d2266942941190a4d7260b0d98c2c6ef071cd030e1d85f978ee3",
+  "n27_two_column": {
+    "alternating": 22660,
+    "crude_dimension_path_cap": 28635992,
+    "ordinary": 45365,
+    "small_blocks": {
+      "12": [
+        313527,
+        -139,
+        1495,
+        4648028
+      ],
+      "13": [
+        358892,
+        -94,
+        2450,
+        23987964
+      ]
+    },
+    "symmetric": 22705,
+    "twisted": 45,
+    "uncancelled_direct_twist_cap": 3945
+  },
+  "overlap_with_independent_LR_Pieri_calculation": true,
+  "scope": "Exact numerical audit and native-proof roadmap; not a new fully checked degree theorem.",
+  "small_layer_targets": 897,
+  "source_table_sha256": "1d3044363fd5290155fd1bab10a76c2fd8c18a1b3d0351bfa617be08d9deb10a"
+}
