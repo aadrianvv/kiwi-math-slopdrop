@@ -67,7 +67,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><th>⬜</th><th>🟡</th><th>🟢</th><th>✅</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">12</td><td align="right">0</td><td align="right">0</td><td align="right">39</td></tr>
+<tr><td><a href="#t1-signature-results">1.&nbsp;Signature&nbsp;results</a></td><td align="right"><b>51</b></td><td align="right">11</td><td align="right">0</td><td align="right">0</td><td align="right">40</td></tr>
 <tr><td><a href="#t2-landmark-results">2.&nbsp;Landmark&nbsp;results</a></td><td align="right"><b>126</b></td><td align="right">120</td><td align="right">1</td><td align="right">0</td><td align="right">5</td></tr>
 <tr><td><a href="#t3-distinguished-results">3.&nbsp;Distinguished&nbsp;results</a></td><td align="right"><b>672</b></td><td align="right">665</td><td align="right">1</td><td align="right">0</td><td align="right">6</td></tr>
 <tr><td><a href="#t4-flagships">4.&nbsp;Flagships</a></td><td align="right"><b>697</b></td><td align="right">689</td><td align="right">1</td><td align="right">0</td><td align="right">7</td></tr>
@@ -81,7 +81,7 @@ Ten selected results from across the collection, chosen for their mathematical i
 <tr><td><a href="#t12-focused-refinements">12.&nbsp;Focused&nbsp;refinements</a></td><td align="right"><b>28</b></td><td align="right">27</td><td align="right">1</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t13-narrow-exact-results">13.&nbsp;Narrow&nbsp;exact&nbsp;results</a></td><td align="right"><b>16</b></td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
 <tr><td><a href="#t14-companions-and-limited-advances">14.&nbsp;Companions&nbsp;and&nbsp;limited&nbsp;advances</a></td><td align="right"><b>18</b></td><td align="right">18</td><td align="right">0</td><td align="right">0</td><td align="right">0</td></tr>
-<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2247</td><td align="right">23</td><td align="right">5</td><td align="right">95</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>2370</b></td><td align="right">2246</td><td align="right">23</td><td align="right">5</td><td align="right">96</td></tr>
 </tbody>
 </table>
 <!-- generated:rank-bands:end -->
@@ -148,7 +148,7 @@ Showing ranks 1–50; [complete detailed ranking](RANKING.md).
 | **39.** | [Boundary-sampled polytope flags and fluctuations](results/discrete-geometry-and-tilings/s0008-boundary-polytope-fluctuations/PROOF.md) | S0008 | ⬜ | [✓](review/reports/s0008.md#5-prior-work) |
 | **40.** | [Exceptional percolation local time, full support and Minkowski content](results/analysis-probability-and-optimization/r410-exceptional-percolation-local-time/PROOF.md) | R410 | ⬜ | [✓](review/reports/r410.md#5-prior-work) |
 | **41.** | [Karlin’s endpoint conjecture for the finite-interval Landau–Kolmogorov problem](results/analysis-probability-and-optimization/r411-karlin-endpoint/PROOF.md) | R411 | ✅ | [✓](review/reports/r411.md#5-prior-work) |
-| **42.** | [Shi–Tóth favourite-site integral test and sharp Brownian tail](results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/PROOF.md) | S0009 | ⬜ | [✓](review/reports/s0009.md#5-prior-work) |
+| **42.** | [Shi–Tóth favourite-site integral test and sharp Brownian tail](results/analysis-probability-and-optimization/s0009-shi-toth-favourite-sites/PROOF.md) | S0009 | ✅ | [✓](review/reports/s0009.md#5-prior-work) |
 | **43.** | [Sharp fastest intrinsic-volume approximation by random hulls](projects/random-convex-hulls/r550-random-hull-intrinsic-deficit/SECOND-LOG.md) | R550 | ⬜ | [✓](review/reports/r550.md#5-prior-work) |
 | **44.** | [Infinite-time Wiener-sausage intersection](results/analysis-probability-and-optimization/s0010-infinite-wiener-intersection/PROOF.md) | S0010 | ⬜ | [✓](review/reports/s0010.md#5-prior-work) |
 | **45.** | [A power-saving asymptotic for one-sided fractional Brownian survival](projects/fractional-brownian-persistence-and-conditioning/p4a-one-sided-survival.md) | P4a | ✅ | [✓](review/reports/r020.md#5-prior-work) |
