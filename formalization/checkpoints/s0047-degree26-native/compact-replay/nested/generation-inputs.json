@@ -1,0 +1,57 @@
+{
+  "canonical_pin": "901802aa44bd2666f1bb168f94a367f88b36299f",
+  "files": {
+    "KiwiLean/S0047/Finite26SuffixInputs.lean": {
+      "checksum": "0fa96a59308eb6fe73d2320636e57262cde6db77",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixJoin.lean": {
+      "checksum": "b8d904d72e6c504a474285aed20d5a19095df50d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixPhysicalFirst128.lean": {
+      "checksum": "5576d6dd81da1a3315fa6be99e9ce875d3f2013d",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixPhysicalSource.lean": {
+      "checksum": "0741cf6207be95347bef88303683b991db8dff8e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixRows0.lean": {
+      "checksum": "9220243b04df406d0bbb71d4b679980e1b3b502e",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/Finite26SuffixRows1.lean": {
+      "checksum": "8178e8f0cba94c6803ebceef57418dd2eff57cff",
+      "type": "suffix"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block0.lean": {
+      "checksum": "180e43024eca67032b470d01ff2fd6ca65c9eb55",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block1.lean": {
+      "checksum": "23ed31a9db24d40a06cdda1f60f7180a588fecc6",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block2.lean": {
+      "checksum": "3d7aabfacb67afcb6073d512ef7670b3bc6ed74e",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block3.lean": {
+      "checksum": "c6766347b242da1c0fd396852c5b4aefd8043daa",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block4.lean": {
+      "checksum": "df2b92920383df0b68c519cd76e8efa9627c05d7",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block5.lean": {
+      "checksum": "fbe297144d582e7679e1c5f912eeebb08106964d",
+      "type": "canonical"
+    },
+    "KiwiLean/S0047/FiniteAtlas26Block6.lean": {
+      "checksum": "94e9395df92fbb07bfbc47b2c59f00c983859c5c",
+      "type": "canonical"
+    }
+  }
+}

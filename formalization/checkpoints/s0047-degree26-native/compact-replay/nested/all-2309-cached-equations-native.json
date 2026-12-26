@@ -1,0 +1,1494 @@
+{
+  "canonical_pin": "901802aa44bd2666f1bb168f94a367f88b36299f",
+  "dependency_bound_objects": 132,
+  "external_imports": [
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.GroupTheory.Perm.Centralizer",
+    "Mathlib.Tactic.IntervalCases"
+  ],
+  "format": 1,
+  "module_receipts": {
+    "KiwiLean.S0047.Finite26SuffixBlock0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:a26a0e1a01d0834b86c535a498281c69cf2afe8e95bc3ca13e3bbcedbbf179cf",
+      "object_sha256": {
+        ".olean": "722ea125175464868bf39c6f69fa3a55e02da2164f193aa14b8e54c49c4c9538"
+      },
+      "source_sha256": "a5bddfc449e1276bc816b20395fd2648f80bf7bd8a468f54dd43e900e05e6984"
+    },
+    "KiwiLean.S0047.Finite26SuffixBlock1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:339682cdf73e7819182d8722301d1b1a0fd821000937a1fffa26ffa6cadbeef2",
+      "object_sha256": {
+        ".olean": "fd4f10e171d47aaddeffdfe83164687642a251e29746ac676fca3615165a25da"
+      },
+      "source_sha256": "75a2fdc5041862ba37b06d4b382f45c97c1968b66895e2853e97524738a64c60"
+    },
+    "KiwiLean.S0047.Finite26SuffixBlock2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:772f3723c2d05d61d2f84c375fdf78d6604f48b9e7eeb82a4d2bc95e8852a255",
+      "object_sha256": {
+        ".olean": "7cde5135a085b185da47649810d5d4cbbaa4701502736aa9245972a95244c9cc"
+      },
+      "source_sha256": "63650d5a91f3fd9720191b935abbdf1a6827f5eae3d2320d1ef9510c81811d4b"
+    },
+    "KiwiLean.S0047.Finite26SuffixBlock3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixInputs"
+      ],
+      "key": "overlay:66bd06738178a45771e94171781fa9e02e6b3a76d2890f0daa88559ea3d71353",
+      "object_sha256": {
+        ".olean": "7994a47a73ba8fb4e84d8b89a7650c373a38a28100ee5a94df62823f57c6e9b1"
+      },
+      "source_sha256": "e7c92653eef65a6033f61c2abd9f3786b682dc997823535079080955ec0eed6d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:5190a6709798250da241789e71dd92415b60cc91eef9acb081f8a93ad90ad1c1",
+      "object_sha256": {
+        ".olean": "3874b36572f90ed78b89d72cfcab962fd6702b0e10d26b0826cfcd30ea8df5f9"
+      },
+      "source_sha256": "8f2e8a66cc87c43ff0399c8123867168397af83787c50f2b9bfd756d63583351"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:24bc6fb76d29432d451be4f575f629012130dde9bf7b0498931aa41c14179e43",
+      "object_sha256": {
+        ".olean": "c8a23bf9b462a3325b6b1ce323a3f0dd899397360e0895581ce1bc301da36bce"
+      },
+      "source_sha256": "a12bc723557af35c4a74df91816539160382da6764f84a5b0c20e15ab755c209"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f6eb9972e7fcfadd1fb749b5ee0ba750157cabd4391b2acf2f915d2bb17612fa",
+      "object_sha256": {
+        ".olean": "bf87eef3aad31dcf472aae18d8cfa9d95e22a741d46abca73bc82b784908cea0"
+      },
+      "source_sha256": "d1c84061de73731f62b34ab8205a7c4432960ab9524246547c355e2789f62ae5"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:17503018cc277148cb6d47c3b4d5bd14182878b111b6d3059c41c38994a72d95",
+      "object_sha256": {
+        ".olean": "e61fe5381d24438425c01c3f439a91bb33494a402173faac929dfcb8ad3342a9"
+      },
+      "source_sha256": "635091e9e61774f1826a93b4c17357f156af095954eec4d33239e28a9d955229"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:2b05470e56e5494b5212e96f79782bebe63cc757de99c9a3f19ac441a6776d44",
+      "object_sha256": {
+        ".olean": "fc9f1321e7293da36e67e1170b6a0ca2738d9f3b7c6e779445d6d5c456f06b62"
+      },
+      "source_sha256": "2731ea865bb364120e49f13c333dcc1ec1d9444ca5333c1f074bb4958a5313a0"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks0P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:4f3f3a9896a91e091b584da9bda342337d931d47890f5f7498a97888380587b6",
+      "object_sha256": {
+        ".olean": "338c14fcef37365155601ac6a9dbd9ba4a924ede946a242047da698943040516"
+      },
+      "source_sha256": "52488dd4eb7f1a71381e22851fb6f078cc0cca99229c3b95797962c8086bd8b0"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks10P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:79cb29151892db86c3819a3ec960ff3865112588f6f5590bfe4a8a39253d39b0",
+      "object_sha256": {
+        ".olean": "e0b7ff18ebd97334489b72a2ab58d0e7b5527416ce627f5961d019cd58dd934e"
+      },
+      "source_sha256": "deb2d18e20be765f399a627cebe22ef846ce569cd5750e0bb168be1ff23a1d5a"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks10P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:cf707e66d509a2d10c2a944917c9b4beb66db7eea6b9c79cdc98361acb4acdb0",
+      "object_sha256": {
+        ".olean": "1153d58d6479f427e13de0b34a47d0e55368578b5641cad669deeb10e5461402"
+      },
+      "source_sha256": "6558710dca7b3fe3fb05211c10609d8a173aeaa42a9a4022c9e402450f6ad385"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks10P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:667d6fc10589cf75ea37ea4493bdce1755bb47caa8378e8fd8f573f0d5ac0453",
+      "object_sha256": {
+        ".olean": "65dd4753cba382c789c57c4a40acc8dbe223e37b2dfac7352367860bc5ac5a56"
+      },
+      "source_sha256": "6263b9eb544b749942bee02eefd284c14b66776348b89d0789aaad6ae49573e3"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks10P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:d8269def97e9bd8484df31f23a498fcb4df9ec5b364d5dad58c01e63a3a65396",
+      "object_sha256": {
+        ".olean": "d9c1f85bc1f5986fa33a38fe0ded0a91239efda97fd43d8a3293b4ba851e89f4"
+      },
+      "source_sha256": "edca0b0e97b8f1e7ec7986324ae945c2cd3c69b1d958186827dc37100e1d8e96"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks10P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f03781d528433062d3c2a57ccf535a6ecdc5dacf6743c2a26d00433c2499cada",
+      "object_sha256": {
+        ".olean": "2d02ec5e8790d3d22c71e31768aa0fa2da6df130e2dbe1f1bed14617cd1f8816"
+      },
+      "source_sha256": "93c4f7fb8b676d2e71e298de991ba1845f42855419bf114844ca316c6e0179e6"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks10P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:6cffc6d120fbc6d36fef39e850dec90679daf5422cb44fa1e96b21af59856597",
+      "object_sha256": {
+        ".olean": "32e96f427a10c0af47224e4eb97b0bfb9853177cdbf94275d4caffe5a9052198"
+      },
+      "source_sha256": "ca753ca5aacdc203f480c82246f59da154e67906de22cf5b305d702ed7b217ca"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:42349131967fd8784bcad6fd4026dc481072d7555dea809c64c0b6cb78106814",
+      "object_sha256": {
+        ".olean": "a62e539982bc196a8b270183ca5ecc39f44264776da4109d8f8201277f4574fb"
+      },
+      "source_sha256": "6ad951980664a7746a84a8fad102d3e2d1ffece58d2639eb220f6c147c542631"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:170ca6a2b54c7244edab918ab48d9f01652d6075d7ffe4e75ef2f4b11487c98b",
+      "object_sha256": {
+        ".olean": "d95f3d6722ff23b3234418f255ad46d5ef0c6f23cf82ff7d178b09b62e11e9a9"
+      },
+      "source_sha256": "4232e5a5f83d7320dcb7ffc47675b4d7b59f4b49c1bf734b8a209816405f6338"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:90c64f510af577725ab8f60404f6e0324b018eee4ff00ff1871a34e9a98bd551",
+      "object_sha256": {
+        ".olean": "36148d0e61baa0145b4677861f563965b08e7f3b0e2af63105f3b39f569a1f9f"
+      },
+      "source_sha256": "27ddced8572463184f74afff2326f42e102f88c48997b97b7d936312907ac03e"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:36bc6c26a71567129da8d19583e01fcb568263ee52e46d0ad163e3a88649c263",
+      "object_sha256": {
+        ".olean": "bb96d93135d4b3dd66677c00ba232835460374a082ca316b77c39b0f54964170"
+      },
+      "source_sha256": "5becde6933bbf522c5dcecf7ae2a82d01fc166afd408b3207975d4518f222dec"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:a3ad441a143adb1590308679518652b6033ba2991ce120ad822a5ede0c5dbcef",
+      "object_sha256": {
+        ".olean": "a6499d0ce256e85e8caf3b5beef9f0cd2ca746eedc49b0b008c4df1def982c66"
+      },
+      "source_sha256": "08d9d3108f46340a3fb634c7ace55e95b37bf32dcadc60da35d0d76a8bb4cfe5"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:6925ce60bd6d1e4b27b458384371e5acdc6faff2acd66a37ecffdfabdc11a4c4",
+      "object_sha256": {
+        ".olean": "046a95ba32845d7a48efa13675235a60d5665d88b0725cae9c2b91cef677a84b"
+      },
+      "source_sha256": "25e0ba59c70b2e3315db9fdd578a573495a1336a836bf6683b8bdf8e663ab5d6"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks11P6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:3e5dce2246ecebd1bf67db0cf6119ab856955462f7593bee369d8ae2748b52bd",
+      "object_sha256": {
+        ".olean": "afccc75a6af531e58202b158dc0e97a5d93566afdf024e141e6a1baac235f952"
+      },
+      "source_sha256": "0950a23e29ef89a64bd95db920c3079b19bb8d60ae9f9f602b89f3ca0bf29874"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks12P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:8cf17189665482ae1644bd58c9892289bd375d1378bdbaf72de75057638cc444",
+      "object_sha256": {
+        ".olean": "edeb3ce5b00c485ea221d6a6988cbf3b3cfd4e95c44e24589739fc3b480aa1c3"
+      },
+      "source_sha256": "1ffb26b77b85bf6e35182d28f959ec905d858451c095681d304a9c85e150acea"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks12P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:9ca4fb87c9480434e4922ad3dc39f59b94cb992812b241108e35b193a0b0fd20",
+      "object_sha256": {
+        ".olean": "87d1d8a5ee87617761047391e919c0751908d55e3b92535a766cf55c997b324b"
+      },
+      "source_sha256": "47f064b30ae707520f87e55bc4d9239e3c0c70e29951717bebb925a45c667402"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks12P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:77b2102f61a50ac4dc5f037b61e928099e28c0547d769b52beb550205ecdb8dc",
+      "object_sha256": {
+        ".olean": "9192603907c1ea84a1956f84807715ae517b46abe9eaf29ab5624688978ff1b2"
+      },
+      "source_sha256": "436f718ff9076e00081ebcf39a457c7e28ee26be9705badbc19f76caf36fdead"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks12P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:3aa0ce1019b40c3947e737c66e340e5a255c060bb2a3306e88dae0917e767522",
+      "object_sha256": {
+        ".olean": "65e3abd4882d5c402337af238d4d4b1ca118efdb87893aab55e3199250654dc2"
+      },
+      "source_sha256": "46d2248096b095d21919eb02121c75d02ed8d48b6915124fa5743ee9d4d2b954"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks12P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:97047734a185f387fe6dbfe52273273428bfaa603ce1c24e5d659674be380b11",
+      "object_sha256": {
+        ".olean": "524820b70389de0017b717535c3fc51457452314710411cca7ba0b3e83ffcba1"
+      },
+      "source_sha256": "bed06b5ca84f29a9487020e104d237cd36e5bfeb3d62b778d1d67b5b5cf6ec20"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks12P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:5aa7b8266a13ba9bcd701a6344071cdd5c50cbe0a383622cc034909630e56eb5",
+      "object_sha256": {
+        ".olean": "d7e5953c590b28f317498e1048484993661cee47e1b97b1fffa2224046a4e305"
+      },
+      "source_sha256": "26dfb65d4fd74b9ee2974ea7df9735e7492c101bb52ceb6ae7ffb659a4d2d349"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:9f55cfd75e3c23b94cc0253fdc36d4fd62605d0cf6315fbe1b3d407f8f1e365c",
+      "object_sha256": {
+        ".olean": "7acbdda4b84d536df2ea1c64ad32870058c413a0f1ce924f151b45b1ff255c45"
+      },
+      "source_sha256": "f8bca6b285c4f37678d89345aff4fc4818d091c17c9571b8fc89e5b3ce444a22"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:9131ceddd90f17bb6b333821b69aa2588f20ba4a5ebaa07a1f13c9e09b2a3e0d",
+      "object_sha256": {
+        ".olean": "c85300504521bc9bb4267ebfead243df2ae77637b573744f38763b6f4befa6ba"
+      },
+      "source_sha256": "d4d5667c2b888f6d148e417dbff8388a3dba46f2c0657b31fcc57f99a71d97a5"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:9ae0cf3a104efed40ac1074f38ec45abc1254842c5cebfbc9533df154d8df00e",
+      "object_sha256": {
+        ".olean": "81daa10e412085000e04c798163aa031becf2389028456390fb443c46123c65c"
+      },
+      "source_sha256": "8a04ea2c1b5560be22599b3103c088edbf5da8cbb1b688a1e7b1aa0d4b14deb7"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:348817103d70d44775cd5d8fe0d636f1ae7d0f937f45f31ddf13d1ba4b454960",
+      "object_sha256": {
+        ".olean": "6a54c8147b6e49be5c33a1d0819f1c55bf8f13ac563294d505e44f4326611285"
+      },
+      "source_sha256": "ae7eb6f9bc4ab4141088bc0b8f9d1e5ecb3e1235de9cdf1865265b672912a81e"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:97b7e89f4055369d9227b4943939cd9a5dbbde366edb7fce58d211111aff457b",
+      "object_sha256": {
+        ".olean": "f5c9f01b57556c65c9260cc6a758f9dac851dbdad793aef6f6f1f42c4669b475"
+      },
+      "source_sha256": "265a01162a35e4b3fbd653963a8ab44669a054791b19a39f4bc9ace434520e69"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:79b4956355f4534432fa210010db19a5cb7018c619fbb513b1e2a6d1ff5f3d77",
+      "object_sha256": {
+        ".olean": "a129ab2ecf8d26a3acacb194e64909ffd562ff449ea6559ea004be0a1b085b24"
+      },
+      "source_sha256": "263db12838be59af6bc7feab21f45549d35e3134b2aaa6b397b033c967a09060"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks13P6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:039af06f1b380475e8c9a145ff9667e3a9ef88d06e80fed16495fe83922f418f",
+      "object_sha256": {
+        ".olean": "c0db88d9addac35390ae03630355de004f087848e2870b885ad1d5ceb3070ac5"
+      },
+      "source_sha256": "ef625ee881ccd5fb0fd4fe9ec62386d317fd7a025ea9456fb8f960c734bd4a7a"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks14P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:626d451fb3b1b6ef5be7dfedde79919a062876699b77ca7c496edfda2e58bb39",
+      "object_sha256": {
+        ".olean": "76f16d84b29c6161190d16fa8ae0b6b1e9eb6ecc05e7a8445b4115bbe75fbf4e"
+      },
+      "source_sha256": "ed9a72b5e6f534b2616c7b8195839d23ee878a5891b012eebd15aa924b844161"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks14P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:6cda42fd4c9f6f45052d1e0c379a48fbc3f4bfd7a619881044859c770f6f58e3",
+      "object_sha256": {
+        ".olean": "45704cb7297fab769ae62d4a97a9f61a03ec4a54d770b3399dcb97a618a8436a"
+      },
+      "source_sha256": "a28d8b78d93c78e045252b3393394210431b9399170594e7dcfcf22d18112430"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks14P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:4c10e55a61ad7f541afcc4f101e5e12552be3a60ef790f72000c481d63bbc599",
+      "object_sha256": {
+        ".olean": "349505a08ec165fb1bbc2ad9407b630c33aaf27f28029d9f88475580ee0039da"
+      },
+      "source_sha256": "66d619b8e9fe82c8f6247cd560fe039aa017e50e02827796199b31134bfe2df7"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks14P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:03eaf75c810a3bd976195eac6cbd6d0ce9262119aad924e2d156298e28497f65",
+      "object_sha256": {
+        ".olean": "278e4cd7aa8debc218978ce2ef0f7345ab5314bb630ec06f5c90ffc70bc635ee"
+      },
+      "source_sha256": "fd0599a0dae2f101bb26e5fa480da7ffe8f1ab09ae9ae5e73f9741193cbd8621"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks14P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:6f69640faee2c0b74f2949451ae1bfb193a725c98f5ab6e2fe115d6103612e5f",
+      "object_sha256": {
+        ".olean": "632ef568a874e0a783be106c8829871e68f0e5ba6cc80b73ecc91fbec1da4891"
+      },
+      "source_sha256": "2ba5a1f55712eade235ec4cef2ce9cbc10d24a8d29ed639050c26293f66eb89d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks14P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:37d5d4d4dd0bc7ef8e5b4c171ccf80ae4ef7bc44ecf5cd6b0885fcd008beedde",
+      "object_sha256": {
+        ".olean": "2603e28b32d4f006a8b0f0f83880c36a2e87fcd7596a239f39acbf017b18df5d"
+      },
+      "source_sha256": "57a7478ae3407b4bed286a4641ead7c95f1c17e2b49920928e98021a04d1aae7"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks15P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:b68cddfd44d10506a28891a0d88eb91f615878b3333a6be9b5fce2f63847e8cd",
+      "object_sha256": {
+        ".olean": "556cf4e0d2ec40c41cfa14240f18125339901ca6d7cceff7c0ba40da19d52a56"
+      },
+      "source_sha256": "73bfba47b67791655416ce605cc14906b284a41c6cc76f01729a448b4b9d0df0"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks15P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:d0c32fac86b8de6e635fdff130eca61896b3732471e23e16bd3eb08330ef0dc4",
+      "object_sha256": {
+        ".olean": "2fa0d15324c5f2af424d02d1a7e693e32b8cdfc8be0d27c7d2143221e2b2c030"
+      },
+      "source_sha256": "2f093f7c2de4147c5329674d8a13eb90d7eed5817b946aec7ed4365e9f4ec9be"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks15P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:834044040e9cebdaa90b350304408269eab711b2c3e55b4273c05b9dd49c8c6d",
+      "object_sha256": {
+        ".olean": "ef9e60738d251491a3738beda50e9d03b2ef87f42a565c1b950960b85e5aa117"
+      },
+      "source_sha256": "e4ce11096b0dc90c45a5910b87204286a55e4de2b588ab59fc296e88232355c8"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks15P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:158b3a7d584d97ead1e7b6ca70f2f35347829fba21af6198fc4e6853589f0760",
+      "object_sha256": {
+        ".olean": "9b4a4e0398b960adb92fa0fb2aaef705c428668926d40c27dc9a3df6fd02a68a"
+      },
+      "source_sha256": "e38085aff906bdfce454c2125c2315a2863aa922c5c5d6f4f786b3f4edf13507"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks15P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:2dd4737558d85e083648cff1746d0b392e84431352acb2944b679c221123016b",
+      "object_sha256": {
+        ".olean": "4598f49607d963a8c2e9b970246397c5dc8970788ff1f1185faa262d5c31c285"
+      },
+      "source_sha256": "60a169edc380fa404479ff45dd979728d71677e0d23b021c73b3ca49858a632d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks15P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:ef5b9cd4aeee7b703fb7cf08ace40926d916faba402d6e862ef60985b53f3f94",
+      "object_sha256": {
+        ".olean": "309cdadc300fb9a5812f5f5ce5118ea63732065b8e05f0398084c91f501f6cb8"
+      },
+      "source_sha256": "e0c6254a96fb0e94984dcb842d99c4901a7aefc3bbfdbb087ad18b1a152626bb"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks1P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f785a196133b85a8e913ae89b5742b4776d108c235b203a01ce811f8e5b4fc62",
+      "object_sha256": {
+        ".olean": "e133003609fce34e9e836c54d1617478ebc457ffde12e95dea34c011c53b2659"
+      },
+      "source_sha256": "87c5d9ebb182a1d4a502292c824542b6fd2036e9e8837a2e620f32f05b4b427c"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks1P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:6b151b8449683097ff07244523f2990ca83082324741e5ea1773fab22a0dda27",
+      "object_sha256": {
+        ".olean": "236ec86f8247aa04422327f1bb23bcd12a4c60d6bff6b80db0f40eb6b5c8d4de"
+      },
+      "source_sha256": "b6c1ccc5536f2ae0b0b04f0c510e627587f018683413c2703832e6d71739259f"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks1P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:80cf5dc88aa0bb8608cba44724b07951fb339aa9e4872a8ccc0e09b3477d3378",
+      "object_sha256": {
+        ".olean": "305f39f498692fdd47c0f7e87313979541d6246dd5060b928a105a694471f480"
+      },
+      "source_sha256": "8a44c707cdc9174d0744626b948d6e89984bfa79680326a3cb67a66cc713aa7b"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks1P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:ffe49d4cfe009eea80d21b24081b5aac994a5f18980b8402877286c68ba2c404",
+      "object_sha256": {
+        ".olean": "25649b76917dc660ae3f5fa879cbc60e51443331cac56b76e1196896b2b7b5cf"
+      },
+      "source_sha256": "10dc4f9e597561a54d81ed5440481742b4cafbbc1faf6f3251d950b12026bfca"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks1P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:4d03763d75cbb58dd960a2dbda880c0c236845a434d87a984f5511298ae51acd",
+      "object_sha256": {
+        ".olean": "d5e6ae5895dbdf0bcd38b7245ec2dfdeddc658f54a3bd9a3d3420b64cef29948"
+      },
+      "source_sha256": "4a47fec0e0427927ab00a14750baa0adbad372b57adaaab73927614a294435e1"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks1P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:a162219b90bb3604b669ed1eac9c121ab09fc7df73c9e559138570956f2f867a",
+      "object_sha256": {
+        ".olean": "a3303b7e305aaa1895cd086e8f6f9ce201fc81c50c5e17af1754897a0e1db341"
+      },
+      "source_sha256": "2c7524d2dcecf0a93720768d68c82d1e0f4f0926da2a4e583565fc830a60b61d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:226b7467394d453acc6326556b7e06d27169b23b7a5045e2c946d58256a10902",
+      "object_sha256": {
+        ".olean": "aaf380851dacb0ef7a5880d884490766a59503afdbeeeb6b3187425c5a8dabc1"
+      },
+      "source_sha256": "129e8df0bacc35139e1e45d4f695229de27728affc6126162749b9b7ae9d9b6a"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:63b1421abe0d8553ec7c12fd0cdee5bfded2f5dd2fb10bb61d318f7fbc16030c",
+      "object_sha256": {
+        ".olean": "f94497d0adfd7e5d0c5665725420aad9f2c4c0d2dc37cba754733652f8b53d05"
+      },
+      "source_sha256": "cc55741e29b697cb8eb84bc232dbde48e7e932802ebfa80e4533de0e5dd3e6fc"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:c6c52aa2ff34c1fd995cf236e512125e0f4dbca5282e37edc6f5da0ddba371c9",
+      "object_sha256": {
+        ".olean": "766e3132a0dbf9e88bbb8c710c3dafb15a21202a39d1ed989f071feb8f8cd95b"
+      },
+      "source_sha256": "6122151c9c38d1f5f9c44d23682573613250f7a0d7ce9759ebebb601500bb352"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:3d346375f61f27c09da09e1183da8e338805eda37c5755c443a8b9cbe0d97447",
+      "object_sha256": {
+        ".olean": "fa70e1858ac9594b619de14748611fd63b7fd40fd8095aa59b06cd1ab06080a6"
+      },
+      "source_sha256": "16c5f3d276d648d324d6da2c1510b44372b1a7c1cbfbb007f8903d36c9fcdb01"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:28a1782fa8a2a1094d1a8ff8528c30a85d6fa313f2a20c52bf340cdd1071bdb9",
+      "object_sha256": {
+        ".olean": "c9351065a5f118b01db1a5327bfc5fa7a5fbb42a26e4d276238abdc23d5d3552"
+      },
+      "source_sha256": "7633646150f86d6a4b66e22411532ddceb54938f3cb6036e27accc076171e0e9"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:c2728a473df8ebbc22e6e902665975ca21e64649b2b529e4e656325a850bdd6f",
+      "object_sha256": {
+        ".olean": "0477a1697d711c91dfe8ff8fbb83b54364c206b63327ab21b59d94a51a5c3fd7"
+      },
+      "source_sha256": "0521d955b64d12d60b3e24394d81ba384cd6f06975ae4fd31a24690956d79dc9"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:1c3b3c09a574ed8fea1d9dcfd112b058d604c54034780ce538e47769b5f2cdfe",
+      "object_sha256": {
+        ".olean": "08f9406e6b4973bb42086f6d33038fa932e37ad7a54315e78104ce38d5782667"
+      },
+      "source_sha256": "3ab565fb4548da0e61a5223dd8c60c6573859e1db3b3b3d132434968f2e561d1"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks2P7": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:67130336676a9c5dbbe09d4e2d3d0d0312c0a1fa949c8d3e242294b7c5f650ee",
+      "object_sha256": {
+        ".olean": "1b870b2816b45cddc88851d6d1a381528a19494aba39e017e6b704a4b08d5a85"
+      },
+      "source_sha256": "878660dcd38d44376097e36968a7f8d866a24ff1bc2d25a5d9fb0f69d02452e5"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:23334f6d5e1c3038def02b695821c8c33a6b4d2fc8861936ee7dc4c2649a814f",
+      "object_sha256": {
+        ".olean": "085505db0b50a33eafb3a4b9f10d25608185695d0b545457bf0c893e3b0ea04e"
+      },
+      "source_sha256": "c544483f072b8ca295681ab5b42529d81ccca0d24aef3891a034171ae25cfec0"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:31ecf71ef3abef2d72fe45b635bdee269baf5170dac7eeb87a1a2ae8d607b63a",
+      "object_sha256": {
+        ".olean": "4fa7e146f662566f5d278f658aae554822dba248169d4fe5a87a9bc944cbe4cf"
+      },
+      "source_sha256": "68b555b1b792487f71b7eaf261e37ff9ae6151b2df5d400ab9cb22067e3073cc"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:edadef610f74231b96ed4ab3d4cddd9edfbf85e92fd9763ccb773b45a7f4b469",
+      "object_sha256": {
+        ".olean": "f40efbfcbb6db3570dc1987159c83198e056e80d70ff413b07f68b17e1e07db9"
+      },
+      "source_sha256": "a0628934b4454cc9317a860863f366b1468e1bb0964324e4a7e0d24223abe305"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:b047f272acc95dd3946187fcc583270e25841bd29f6623b7e5c7b77123b9997e",
+      "object_sha256": {
+        ".olean": "2ff7c0d33fde5a3ff43e552a14457734f0e5ae0db9c311b73d752f85b932cc4e"
+      },
+      "source_sha256": "f532e466e6293e777e1fc1000538e5b87425e08c7ea50cb254d295e72d7482e0"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:9ffa08d9fd65e606965653930258c4ab44e1090970a8ec53214d6c9d1519c940",
+      "object_sha256": {
+        ".olean": "263f4f1dbfdd18595f94cd6b3f023c72cc96eab53785fe307372ae7514febb13"
+      },
+      "source_sha256": "cc79fe983427bb8c7d3fd23d23de45cf23bd2bf71dc9b9851575eff40098105d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:1972a12fcf5cf98a6865622cfacc745289a5c45258d9cf91f2b843ca1a03e401",
+      "object_sha256": {
+        ".olean": "24ca1e5cad56f5b5002d47a9d103785ce02fe9779e1be6593c1b62817aa4bedb"
+      },
+      "source_sha256": "60f46ada19432fbc8b9465f700037bae19453c312f51037149542cba32f788d4"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks3P6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:47e4f9c12c712941baf6eba703aeac4df0ac42caf3896ed24b6f2257b8596745",
+      "object_sha256": {
+        ".olean": "6e1c437fbab14203b1013081597c4e4243c5ad61caf03eb5cfd6ae05429ec10f"
+      },
+      "source_sha256": "5b96f179879f130565972a9be90746040040ae8f42dbf7336458670199fe6cfc"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks4P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:43f99c3e12bf86139ff10a2f1ffa49452a6e799320eb0d2b7ee28425e7cc1f8b",
+      "object_sha256": {
+        ".olean": "6765b9512f8ef7925ad0360414bc5bd08ca80ee1179705eec1f4b6623d223496"
+      },
+      "source_sha256": "76a064847b26c8db9e8dfbb6ffff440415f569e91a1116ab4305d6bd272166fe"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks4P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:b37038e16804986c9d377420b594499d4c7d97f62dd6319c15c5e0c3bb92a42c",
+      "object_sha256": {
+        ".olean": "ef4bdaebcf80fdc6c3b4ae0f16fe62bf759b12646c65a7239a511112e0dd27a3"
+      },
+      "source_sha256": "9708854ad5c772e01d3045e655c386b2fc10bf8d64a7b1936a1a77c73ab28067"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks4P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:3094aa034e99007882242b259772df1f5b266361122692c654f6ab6632e3ceb0",
+      "object_sha256": {
+        ".olean": "4570eaebabe99e68b1a3be4ea934cf899def29b384aa7e8911b052e1dbb3da7a"
+      },
+      "source_sha256": "c99e872688c6b9d9595f637293dc938481080b708013e381a109c06e3657da99"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks4P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:521927554d22e1b15974425aac2aaabeea5022440f6c45792a344360fcf58e0b",
+      "object_sha256": {
+        ".olean": "c6c016c7a19c004ea209e9496ffcecf1e3bed1599317f80baa1c05c5c434fc3c"
+      },
+      "source_sha256": "976648bfa86bc4880fc257ce8a76726f88d6e4dd00cf4453afb582acbf2af300"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks4P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:e3112eb573fb37b9ac4718ed7c50b26192c1fde5ffd51640c8777a1b7996c66f",
+      "object_sha256": {
+        ".olean": "bda8b7f121c0ef097ae74f30e62baf1e10ab9902bef71b0410eab2264615d0e0"
+      },
+      "source_sha256": "b2c68c20a41f33d1cad98c6037f950f2d1d78ab902a0c050326017274dde9641"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks4P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:7335b5e45ab83f408ccaeed48de4aff0539222f3e1b2694d8e6b8213cb6a55aa",
+      "object_sha256": {
+        ".olean": "f2351ceb04db8778b37482552264716b182c7b0f02c4f6a4b191ee6a71ba1c10"
+      },
+      "source_sha256": "e3c17d781e9716d11f5b26720971b66c808d2bb0110f76dcad1dbbf448912f28"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks5P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:d5f43afdf7b60d95095acba77b90cc4f8bc64a1af5b21c8bdc2de098d06f09b5",
+      "object_sha256": {
+        ".olean": "ee9c041a4258fd4b7c112326362ceaa467e935001bad71abcf30fa4e1a7f8192"
+      },
+      "source_sha256": "06cedb64153bb43ea73fff91b95b30676f6d9308dd2679327609e99dbd588d32"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks5P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:c4dd5c51a86fed992402eb3d860386fb7fe961a97dd041dc36058bc12ccc57b8",
+      "object_sha256": {
+        ".olean": "b6d6d58b89aa29e654ee0a895fdb9baf85edd3a694fe5a6e45243edf2a5702d3"
+      },
+      "source_sha256": "d8fba250824497eec9d05026ebd19f29ce851e21eedbebc55573c5bd1f515c10"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks5P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:342d004cbfac21c6de04cc59893721c1fa2d1470b9180673257d29430324d2f1",
+      "object_sha256": {
+        ".olean": "7eaf4cd375bb969d8284922cbd150d362135fe4029c3ceceae36247a4e39dc2c"
+      },
+      "source_sha256": "f0fc499342d14ce524bdeefa7249473da68de65acd3c61f5b3913d92d18e51c2"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks5P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:508db30ce524a87d0131220f2754577dc3271298946babbff358cfcb4b839c89",
+      "object_sha256": {
+        ".olean": "654224ed6994d8142c0985041b144f4fecc5033cd13f8342a2449ced27019d30"
+      },
+      "source_sha256": "3c2e0e03482b9f5a515ca443549983d57e6cb9577ec0ee957de40898612926cf"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks5P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:5a70c6b28332a9ea7b3889d4a84d367729d7d2be70142fad17af8d462c6dc64e",
+      "object_sha256": {
+        ".olean": "db9e22c042414687be2c2788303b42df550dec50d25b2bc54b55997ae0211661"
+      },
+      "source_sha256": "24c83e66e98d7e521bf9c29d11d140266000a4c6abc7bc827752d324e6de3559"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks5P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:0e376914744a63281c9c8d1f95addbb8f49f579cfcfdc05ec683c2e4f06ee8f7",
+      "object_sha256": {
+        ".olean": "28901cf8e6c58ea1a958145227f24d3846583afbc7d70792e13d4a2c11d2d56f"
+      },
+      "source_sha256": "6e788de6b75eff6fc6bcc0550d681c6b67b4b9b66ff559bbdf485399ed7985fa"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks6P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:ee44b5d559a471438ac3d8f5457abc56408ebb6f95b7723bc2aa997c36566400",
+      "object_sha256": {
+        ".olean": "03fd67d95fe1b0ef551a4dfdbefb0996acf9e4ec54d2721a46c0d84cc50c728d"
+      },
+      "source_sha256": "25fdb8be9f2b2255fdc13f2fa1b929fb3d58b8a9c6d6371ddc3c172591740346"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks6P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:77eb4ed2542d7bbf93e492eb0f134917a1754c2ad959942d7c32202041f92a22",
+      "object_sha256": {
+        ".olean": "6caec22ca235b84ea39d958fab09a21bb28f3b33c7b460ab8cc3bbb589cc7a7b"
+      },
+      "source_sha256": "78e3637151e50961f8fff14584c21088dd682f132bf3b327a41594917b1dd718"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks6P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:c0c31d5212e318fc30e30e7fcc1a3ea0060252f855b85d661b25a400b6b7135b",
+      "object_sha256": {
+        ".olean": "a3ba4f2d930fbfc1d86777bbedc5463013113c334464319839d4c1762407e1cf"
+      },
+      "source_sha256": "f770465fe5ba75a8a21705f0364d0496f13bfb79519b845aedfef982bf29ce13"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks6P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:a285479d12077a05893563c874b439e4c78561aaff802cae4119e50a5e72cae4",
+      "object_sha256": {
+        ".olean": "a0b4f3d374189b559c968d3502b9be4c517b8fc8d82a3eafae56e93dd5d6a6ab"
+      },
+      "source_sha256": "27bfcd04b7ec961940dd160fe97b45b0beba133206dd860f73ece3867e648727"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks6P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:88fa63c188ee152eb17065d9bc37059fe4fb333622d9e2f68bbbac0505ffe1dd",
+      "object_sha256": {
+        ".olean": "eb2d29c0a6fd9248d31988eae37d291577b194c4a4723a15e59097f709128ed8"
+      },
+      "source_sha256": "7bbb7f06e017a4a696acb7cc27f02f509a78ed07e99bebaee6219be5a1450a6b"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks6P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f0aa1b3cde096c26b18d19c64a1ca513d5d05c555916c4ccc500e248e3b42364",
+      "object_sha256": {
+        ".olean": "7d563f99f317f7051cd8939ab95a80d57e26ce83278d8952ad9b25a012dff49c"
+      },
+      "source_sha256": "f39028dce8952b4cdbb08cd13fc6114c9f32187608af8706de5d682f3e059258"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:a3f8f3e389302636a5d5f4a23d29698370339939fa0bed94b1745ec74b732fc4",
+      "object_sha256": {
+        ".olean": "78b2d20e45ee14ec75148154e0a878ebef5bbf583e110f5a64bf4242faba0146"
+      },
+      "source_sha256": "07fefcc9ed582b6c207dc809d3f8bf01a29d1e895146ee441a3fbe65e37e4317"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:505904705992b0f5b34cb9425b95db3f1862e0716db2a26129a268c640be2a54",
+      "object_sha256": {
+        ".olean": "4c9da2da6472be1a89c000679302b0ac2c9a7e38c9c736c88d3b80d3842911f4"
+      },
+      "source_sha256": "d501db431682785d223c1b4b47c6df10c6459c499ef540f21d3923ff70360cc6"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:c4911c559bc54e3a8b4f274f7f859326e6b0be7b0d9608079a791a4696288b58",
+      "object_sha256": {
+        ".olean": "a67738c2dc6abb9686209d5c5a46cc4fa889a6560d7bfe696db5343b399ef289"
+      },
+      "source_sha256": "a73b6ba6a23b608dd89c80983c5800c32b1a0207b4e06d26533f6cd497f18e86"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:0b9c2e24c9192e631aa7e8f0826ddf4e0a97026da8cd25e73aaa391b1e2e9bf2",
+      "object_sha256": {
+        ".olean": "11942e81cc60037b20613e307f36734cf6c6ace7673e9141a0d2456168d815cd"
+      },
+      "source_sha256": "ec2d154fe7f43a23e11858083db4fc8cdca17c47b3a510fdc4852fbeefeda5ac"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:ffd4493a418a767559509c0ebda751f850a450c76905c2540c01699dce9d05f2",
+      "object_sha256": {
+        ".olean": "b39b541cbef94b95e90a5fd0702ad10e5923053e03624301ba577cfab66caaa5"
+      },
+      "source_sha256": "2bb11526a600d1b1fc810f92adfcd059835cf2e151ead3356835503a8b3a843a"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:6c544925f11b80f40130a292640f8d0efc6066aec2986e7902d50acd4ec65d7e",
+      "object_sha256": {
+        ".olean": "0a725d6cf485fc32ac498f0b0b8c984c5b75b180d48cf288841a184a2905d9a2"
+      },
+      "source_sha256": "49c894501399692a3ac6ff15dc38b502cc318185386e0f5de7481ab2796c9e6d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks7P6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:b47e83da754ee8d60124c91f08b081c08eab7f003802be3d99d0f364eea748b5",
+      "object_sha256": {
+        ".olean": "44362dfd836a880a163233229d34b63e3579c848edf50892ec9a3125b8511e9c"
+      },
+      "source_sha256": "9f8815c94c29280f1b875ae247c78277486cea6c264ea1d89f0f6784e07a2d6e"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks8P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:39372ce474db0a276a2bf245e4025fa925259d2353cfc699af69c721342459cc",
+      "object_sha256": {
+        ".olean": "c698b2b2fcc0bbee689c7a0d3d1983ef750a5735ae2549a8d4a7c027892f0254"
+      },
+      "source_sha256": "574b1f722bfd650a622f67f3bd625bf4f51a4d32ba02c8ec1bfccdf55da49ab4"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks8P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:d0dc4bd4eeda2bd318fe2446f060d45e6abc302a11ad9a84f6105af00350a2ef",
+      "object_sha256": {
+        ".olean": "aa45b0c0e5dc986cc276fbeb1b9329d4a670ca7814bf7be039d97fb648d45c29"
+      },
+      "source_sha256": "599c6ad6f38d54917deaf2b42b792fce8207515c8114d5d916c215affe085d3d"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks8P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:2436ba7ed9864baab442b5b68e11690cc5ebc2c453680c356d0bb687c979d801",
+      "object_sha256": {
+        ".olean": "f3f7a9beaf45915511febe4c81c642f9580564024598fbfcfdbd204f7b98892e"
+      },
+      "source_sha256": "2d514c3118fdcda51e92bf7516baac95f919e0aea3526365df37b0f2a2f5f266"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks8P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:74667afa35ee07a7cc7165013c37527ad58d9cfd271bec6c10bddf11ddc5994e",
+      "object_sha256": {
+        ".olean": "04743f95940eec975cb9f96849e5df82bb6e24db258db5e23b0aa2d58bc2c2a3"
+      },
+      "source_sha256": "b050a87d74cd4888912dcfef85b964f894aa587e4556c6227d34ada5ea414727"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks8P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:330bf3e2faf7164c1a8680af3884224383e4a985d765e6fdaf4408eb91281ace",
+      "object_sha256": {
+        ".olean": "6e3306e15019ed39bb2505aa32b3b144a143bf42d988f09b4c9ea1b697b094db"
+      },
+      "source_sha256": "0da037599e18cdf74a2ed582d886c894d8cf55724ac13a8c8ceb81f55672584e"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks8P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:8cb9cb3a84b389de62c4f69711c222cfd5a0803464087e5f273de218c1ce1b7f",
+      "object_sha256": {
+        ".olean": "24ce126037c7c4c36e7d378ab20db7f552dbb8b2c8a7910ae1a91368276b44ff"
+      },
+      "source_sha256": "2279e620433c0e1f54ab64d6c6ac6cf41335592bb7b94a0126496573b58a2608"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:20f90a36f6b693ed0883c5eac83d3530c3735fdf4074cbf977b348c3c4ada3c7",
+      "object_sha256": {
+        ".olean": "502191bcaf0c5580f8e9f2344ba20dd31b8aaa42b37a88d55398d5e5fad7b0c5"
+      },
+      "source_sha256": "95031a61442664002754f0ad592b622bfa9fc33db0a0a8890db1807df163a2c4"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:9a537435f15247e0340fbf2a75dd044f5efb563a1dc64d4a0367f9f20f5fb8be",
+      "object_sha256": {
+        ".olean": "5528f1fb3587015e3401b189bbfdaf919c2b9aee0a442f396bbdf6afb9245657"
+      },
+      "source_sha256": "e998b611b67fc398b4d82d9830438874e262b94b46f0c605f8efc2b689394f29"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f260c2ab8cc338956ba71290cd26885afab52070106ac9ab2c7fb9bab9802ceb",
+      "object_sha256": {
+        ".olean": "0920d689c3e478818087fa1ac1448c81276f39d7ce1ef72428c7f50b733bd211"
+      },
+      "source_sha256": "b66f65ba1b40e81856e329d1c9c3edb2fb20084f60b89b7566b75aa3593a8426"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:d3077c632e2c3d61524fdbb91efdbe0ada98cf95a92711bed49d08adc07035e6",
+      "object_sha256": {
+        ".olean": "fd35d433edfaae66c97b21bbdf7526f6632b9b0ff017244b210c637cb9b79f3a"
+      },
+      "source_sha256": "c9a32c91ec73f6bb6ad4cfc6b848bd48d9af760b489b5d0015258d30e5479049"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:4b89c93280bf5e36b7c78f6da5e5c7fd8b18b36c938c359c4cfd36b0d06abbe2",
+      "object_sha256": {
+        ".olean": "a1be51da994486e3a70fc7b9eb53ca9ba5506b627b316a373a0e1fcfd502441d"
+      },
+      "source_sha256": "5e7139d89f64bf0ff2b65a28c46162c2db9d919f9b0a5b823ebe638c9433dadb"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:f4a72c01a08dbb4843bd1d77d875fc5022cd6e37ae76585e906d6b82c9f7cf25",
+      "object_sha256": {
+        ".olean": "453a599ff962b7780604f378469c87a1520633c456101c0d548c7a65b9bde192"
+      },
+      "source_sha256": "bd7d556e9573da7d9fb5381d147a73d6a732c3e5da0b549d01a604ed16e6df86"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:e0e6aad8e61f4e3190a527aca668aad4aa23b9c3029821ceb354945727a2ec4f",
+      "object_sha256": {
+        ".olean": "22b5db7810a15d69a1974ea26eb814f37037397c7f33002064316864c409bad1"
+      },
+      "source_sha256": "43c73f0b3ac172b4bb2fb52a04efc5aadc34205c3c2e6a18ab0a366192accb52"
+    },
+    "KiwiLean.S0047.Finite26SuffixChecks9P7": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:8fd9eabbea65b0a27494dd5fb10cb19bd7e72b5a4f32b63336237a7453d5b03d",
+      "object_sha256": {
+        ".olean": "cbf791495cced8ba82dc25c86ffc38ac719b2afd177d5b7d0860e2c119f2a674"
+      },
+      "source_sha256": "a4bcb7d3c2b9c64068bccc1ef18af605b05dfeea0d3f552ddacabb755d2b973a"
+    },
+    "KiwiLean.S0047.Finite26SuffixCorrect": {
+      ".imports": [
+        "Mathlib.Tactic.IntervalCases",
+        "KiwiLean.S0047.Finite26SuffixValidated0",
+        "KiwiLean.S0047.Finite26SuffixValidated1",
+        "KiwiLean.S0047.Finite26SuffixValidated2",
+        "KiwiLean.S0047.Finite26SuffixValidated3",
+        "KiwiLean.S0047.Finite26SuffixValidated4",
+        "KiwiLean.S0047.Finite26SuffixValidated5",
+        "KiwiLean.S0047.Finite26SuffixValidated6",
+        "KiwiLean.S0047.Finite26SuffixValidated7",
+        "KiwiLean.S0047.Finite26SuffixValidated8",
+        "KiwiLean.S0047.Finite26SuffixValidated9",
+        "KiwiLean.S0047.Finite26SuffixValidated10",
+        "KiwiLean.S0047.Finite26SuffixValidated11",
+        "KiwiLean.S0047.Finite26SuffixValidated12",
+        "KiwiLean.S0047.Finite26SuffixValidated13",
+        "KiwiLean.S0047.Finite26SuffixValidated14",
+        "KiwiLean.S0047.Finite26SuffixValidated15"
+      ],
+      "key": "overlay:3257cbb871ff28ea015790134098c099dbeceea5124b87d2e7058610a62b3eee",
+      "object_sha256": {
+        ".olean": "765383c8e0454956ce012f82f0eac2ebcd7929ae9063c1b1ef24ec6605d7c92a"
+      },
+      "source_sha256": "72570e802bd3c590652c7daf381318f20367556db1eb1c2b72f9815c54ffb907"
+    },
+    "KiwiLean.S0047.Finite26SuffixInputs": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixOracle",
+        "KiwiLean.S0047.FiniteOracle26NativeWeights"
+      ],
+      "key": "overlay:6a6c1fe86fb43c7c2981038e16569872578bb038f6fd340f397d414de8457f41",
+      "object_sha256": {
+        ".olean": "42007b4161f846dc61b10f6a62fa4d3bd19fc4c2482f2bff12d321c45e390ad1"
+      },
+      "source_sha256": "e79adc3fc99632d9d69afaab1e000307fdef7fb808d2eba12f04732c644eecf4"
+    },
+    "KiwiLean.S0047.Finite26SuffixOracle": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixRows0",
+        "KiwiLean.S0047.Finite26SuffixRows1"
+      ],
+      "key": "overlay:8812deaf2cf4cacfc0cd1b51721fe7235ae491e8e707981c845c8c34672250c7",
+      "object_sha256": {
+        ".olean": "d6cff7abdc515cafde9958ac8d341bedaee64e4a6f3ce9827eae8f3b71b471dc"
+      },
+      "source_sha256": "94a6ca0247c616d3dff0c1d7cfe39e102abcf7f3c515500558e816ceaa58ed94"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows0": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:1705cae8e855808dfeeb01f247bece622a81efa6c06948b83a8a607c5968190a",
+      "object_sha256": {
+        ".olean": "66f14d5e116fa2c8d0ace501a49b484f6c7a8d4bcbcf19c624a8c77cc7f93a60"
+      },
+      "source_sha256": "8d4b26a40377467ecc5d85c2bd3120c65c8d2b35624d5349a24fcb9653358b43"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows1": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:58de2718e00c1a11d7363f8c940e6b4edfb6bc506f515376abd3b0be44c4e247",
+      "object_sha256": {
+        ".olean": "b60df74dff59e2658106e9c3db016c5b0aa4a03bd58460162d88d5d481a24e1c"
+      },
+      "source_sha256": "41afa156e05687734e767ea182e0c2aedba16d0be966a5830edc1778ae3d4eb1"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated0": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks0P0",
+        "KiwiLean.S0047.Finite26SuffixChecks0P1",
+        "KiwiLean.S0047.Finite26SuffixChecks0P2",
+        "KiwiLean.S0047.Finite26SuffixChecks0P3",
+        "KiwiLean.S0047.Finite26SuffixChecks0P4",
+        "KiwiLean.S0047.Finite26SuffixChecks0P5"
+      ],
+      "key": "overlay:2f20039dd39bd24853c7307a7dc6db5bf8399cd2e384983b5ea7e42ff66e589d",
+      "object_sha256": {
+        ".olean": "629fdba4b7959c07d3eeaf0ceeb6c78bdf5fba79d3ced807218cee1654f6cbe7"
+      },
+      "source_sha256": "75e1beefa2981bf22874049a6874e60dd319e9fa764ddf9a016be83bfa7df459"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated1": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks1P0",
+        "KiwiLean.S0047.Finite26SuffixChecks1P1",
+        "KiwiLean.S0047.Finite26SuffixChecks1P2",
+        "KiwiLean.S0047.Finite26SuffixChecks1P3",
+        "KiwiLean.S0047.Finite26SuffixChecks1P4",
+        "KiwiLean.S0047.Finite26SuffixChecks1P5"
+      ],
+      "key": "overlay:b3e5553c4d99608362067548becbfbd00491cbfafad41e516da7247803464995",
+      "object_sha256": {
+        ".olean": "eb7333fe8330ac02ef99f447f2ad4fe38d8bc65f6d2f6123ed3b004259eb3010"
+      },
+      "source_sha256": "a8f4a549a0ffad433e8e82ee86a4df0df3310645bfed450b1cb9bc01b7c90fd5"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated10": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks10P0",
+        "KiwiLean.S0047.Finite26SuffixChecks10P1",
+        "KiwiLean.S0047.Finite26SuffixChecks10P2",
+        "KiwiLean.S0047.Finite26SuffixChecks10P3",
+        "KiwiLean.S0047.Finite26SuffixChecks10P4",
+        "KiwiLean.S0047.Finite26SuffixChecks10P5"
+      ],
+      "key": "overlay:b9e0347bb334f56eaf7ced7f78269ee397601a5709118616964ed217df615fcc",
+      "object_sha256": {
+        ".olean": "03c8186b13b810001680acc91a3d9ded5a009427e65027e735340c07fb582217"
+      },
+      "source_sha256": "e1b475beb985f70436cc5093063e31f1d5fcf722c997e30055a271c1574c7de8"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated11": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks11P0",
+        "KiwiLean.S0047.Finite26SuffixChecks11P1",
+        "KiwiLean.S0047.Finite26SuffixChecks11P2",
+        "KiwiLean.S0047.Finite26SuffixChecks11P3",
+        "KiwiLean.S0047.Finite26SuffixChecks11P4",
+        "KiwiLean.S0047.Finite26SuffixChecks11P5",
+        "KiwiLean.S0047.Finite26SuffixChecks11P6"
+      ],
+      "key": "overlay:c53eb62b92361a45821701088bc56a5769e35af5de14a96371dbaa569651e4a7",
+      "object_sha256": {
+        ".olean": "3433269f6c55bd5544358b3568a0425669dc2c321c5edfb8866f1693f17cbb33"
+      },
+      "source_sha256": "28adbc600cc23abc5f45da3d3be80314fe64aedabefbc46a127d274ada9d45d3"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated12": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks12P0",
+        "KiwiLean.S0047.Finite26SuffixChecks12P1",
+        "KiwiLean.S0047.Finite26SuffixChecks12P2",
+        "KiwiLean.S0047.Finite26SuffixChecks12P3",
+        "KiwiLean.S0047.Finite26SuffixChecks12P4",
+        "KiwiLean.S0047.Finite26SuffixChecks12P5"
+      ],
+      "key": "overlay:f19da15c7eef51d56c28ea08a130f5b7e7f5610e5734544a88cd81c20c1f66c6",
+      "object_sha256": {
+        ".olean": "4e7c15b83e5765b45af3701d75e1e61d711b783ec9ce4d8c1807a8b101a5e74e"
+      },
+      "source_sha256": "99083a0e11dbe51849d261b5a40dc68560b7226274f625447e9c3acbbc042ee9"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated13": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks13P0",
+        "KiwiLean.S0047.Finite26SuffixChecks13P1",
+        "KiwiLean.S0047.Finite26SuffixChecks13P2",
+        "KiwiLean.S0047.Finite26SuffixChecks13P3",
+        "KiwiLean.S0047.Finite26SuffixChecks13P4",
+        "KiwiLean.S0047.Finite26SuffixChecks13P5",
+        "KiwiLean.S0047.Finite26SuffixChecks13P6"
+      ],
+      "key": "overlay:23e611c66389fb64defeb530ab65293c2cc13c7bea8b9947d71154ca9fae782a",
+      "object_sha256": {
+        ".olean": "e40d5dd63b5a8360d8f3466b330505d95506ae961cb26cedcb2efb01585fe52d"
+      },
+      "source_sha256": "069982c210479188b769e00fcea1a55b07c148fc3c82b95bd388a88c9bf40259"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated14": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks14P0",
+        "KiwiLean.S0047.Finite26SuffixChecks14P1",
+        "KiwiLean.S0047.Finite26SuffixChecks14P2",
+        "KiwiLean.S0047.Finite26SuffixChecks14P3",
+        "KiwiLean.S0047.Finite26SuffixChecks14P4",
+        "KiwiLean.S0047.Finite26SuffixChecks14P5"
+      ],
+      "key": "overlay:e666248ed572f68c7d324388b1d82a79eda60bb9c8a7a2fb34e2588911050a81",
+      "object_sha256": {
+        ".olean": "07dbd8ca00a4effacffd1d081a2faec47d55170f49519f2ca323d68a0af9350d"
+      },
+      "source_sha256": "514c8217bbdebe25aeb2cbb353dcbc55d076555a959ed1bccfc72855f97216ff"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated15": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks15P0",
+        "KiwiLean.S0047.Finite26SuffixChecks15P1",
+        "KiwiLean.S0047.Finite26SuffixChecks15P2",
+        "KiwiLean.S0047.Finite26SuffixChecks15P3",
+        "KiwiLean.S0047.Finite26SuffixChecks15P4",
+        "KiwiLean.S0047.Finite26SuffixChecks15P5"
+      ],
+      "key": "overlay:850ea058661074336f9e4bbe50560e11ab6993259d3bfc0a45916649ba443220",
+      "object_sha256": {
+        ".olean": "cf83b8fa416f55e899e1f29c0af868b1f0a4bf404fe57242fe37b83961ee7071"
+      },
+      "source_sha256": "07103bf192bc08fb58f00a6ef465c617831eca7d3a4da01286fcbbc3cfcf3747"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated2": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks2P0",
+        "KiwiLean.S0047.Finite26SuffixChecks2P1",
+        "KiwiLean.S0047.Finite26SuffixChecks2P2",
+        "KiwiLean.S0047.Finite26SuffixChecks2P3",
+        "KiwiLean.S0047.Finite26SuffixChecks2P4",
+        "KiwiLean.S0047.Finite26SuffixChecks2P5",
+        "KiwiLean.S0047.Finite26SuffixChecks2P6",
+        "KiwiLean.S0047.Finite26SuffixChecks2P7"
+      ],
+      "key": "overlay:9868f6430eea5192d0b283b7117e857059c8fa0b3a755a10545e3b18cdb6477d",
+      "object_sha256": {
+        ".olean": "f01d834614fa6ce274218bf0757f53b9693f5ef8c51e417defe0d5af264f3cd0"
+      },
+      "source_sha256": "7e23228cad8a76b8953c78d700168ea148d559cab6f3e5b2e639215e922a8ae9"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated3": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks3P0",
+        "KiwiLean.S0047.Finite26SuffixChecks3P1",
+        "KiwiLean.S0047.Finite26SuffixChecks3P2",
+        "KiwiLean.S0047.Finite26SuffixChecks3P3",
+        "KiwiLean.S0047.Finite26SuffixChecks3P4",
+        "KiwiLean.S0047.Finite26SuffixChecks3P5",
+        "KiwiLean.S0047.Finite26SuffixChecks3P6"
+      ],
+      "key": "overlay:d34c83ef10be55b6a6306b3e14fa675a1d09904a9737590ec050422fa58a08c6",
+      "object_sha256": {
+        ".olean": "fba5b0583f5379df470997a78f25be060647d660a1da339c954ab90c3cd3d4e3"
+      },
+      "source_sha256": "632a1245f450f2ce7e5f1eb81490510710aa898421f7a214276ac6fb64ea36af"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated4": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks4P0",
+        "KiwiLean.S0047.Finite26SuffixChecks4P1",
+        "KiwiLean.S0047.Finite26SuffixChecks4P2",
+        "KiwiLean.S0047.Finite26SuffixChecks4P3",
+        "KiwiLean.S0047.Finite26SuffixChecks4P4",
+        "KiwiLean.S0047.Finite26SuffixChecks4P5"
+      ],
+      "key": "overlay:42fa10c9360d051d89e6a2edf820449251fa0046a57c7c159b7c20877ad5c117",
+      "object_sha256": {
+        ".olean": "0b400e3250e28595e5b8450009339fc4d78f474aeb24c3fc34dd062f6d0475cf"
+      },
+      "source_sha256": "3533ae16ef013c3ea20039b5a0115525d2ecc227a4c2c7e4422348e5d07e99d0"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated5": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks5P0",
+        "KiwiLean.S0047.Finite26SuffixChecks5P1",
+        "KiwiLean.S0047.Finite26SuffixChecks5P2",
+        "KiwiLean.S0047.Finite26SuffixChecks5P3",
+        "KiwiLean.S0047.Finite26SuffixChecks5P4",
+        "KiwiLean.S0047.Finite26SuffixChecks5P5"
+      ],
+      "key": "overlay:036cbb10983cc235362d39375ce7afce483f70f867c271cecc1a0a97797b5ac0",
+      "object_sha256": {
+        ".olean": "83cbba143646b31e554cab479e45b04cff58d34597c925886ae542dd0c7ce2f0"
+      },
+      "source_sha256": "1b21351145b2ec4262d2f376732d834c4b9381411bfdcfb1f2a069cd8aa12cbe"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated6": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks6P0",
+        "KiwiLean.S0047.Finite26SuffixChecks6P1",
+        "KiwiLean.S0047.Finite26SuffixChecks6P2",
+        "KiwiLean.S0047.Finite26SuffixChecks6P3",
+        "KiwiLean.S0047.Finite26SuffixChecks6P4",
+        "KiwiLean.S0047.Finite26SuffixChecks6P5"
+      ],
+      "key": "overlay:0eaece3df76c1242ac1037f63b794b09c9e4ca76309ea831e24f0193f4408a65",
+      "object_sha256": {
+        ".olean": "5fbc95b3ffb83f7a4dd60919db17ad89213108498b1a54b7e5eddc14834d0d65"
+      },
+      "source_sha256": "001e7425f857da7ff476198fd67955af3f9897fc43febf60e7cafaeda6899c4e"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated7": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks7P0",
+        "KiwiLean.S0047.Finite26SuffixChecks7P1",
+        "KiwiLean.S0047.Finite26SuffixChecks7P2",
+        "KiwiLean.S0047.Finite26SuffixChecks7P3",
+        "KiwiLean.S0047.Finite26SuffixChecks7P4",
+        "KiwiLean.S0047.Finite26SuffixChecks7P5",
+        "KiwiLean.S0047.Finite26SuffixChecks7P6"
+      ],
+      "key": "overlay:03677ee8f7ba2c7270b781b2a4d5d428f214bd7fd0e2e75d6e16b437b1c11d9b",
+      "object_sha256": {
+        ".olean": "fbebae6cb22a4212b1e7bbc79674066f23e154d8b8802f093720f1270a99cc1b"
+      },
+      "source_sha256": "408a433dec842f7da600adc76530702450c2dcc9437ab41e99670075ad72e9b4"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated8": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks8P0",
+        "KiwiLean.S0047.Finite26SuffixChecks8P1",
+        "KiwiLean.S0047.Finite26SuffixChecks8P2",
+        "KiwiLean.S0047.Finite26SuffixChecks8P3",
+        "KiwiLean.S0047.Finite26SuffixChecks8P4",
+        "KiwiLean.S0047.Finite26SuffixChecks8P5"
+      ],
+      "key": "overlay:ab45a70d54f71a41dc2363255098a9ea23984443e692d7ef1e8e4c22020ac868",
+      "object_sha256": {
+        ".olean": "1640b2df13f51ced6f05e2e5080d130441c6b035483c37c0be08805c083dcf6a"
+      },
+      "source_sha256": "fd1296388723fdc8db0b23b2de3993f06e981ba126479dd75603c55ddaa77e88"
+    },
+    "KiwiLean.S0047.Finite26SuffixValidated9": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixChecks9P0",
+        "KiwiLean.S0047.Finite26SuffixChecks9P1",
+        "KiwiLean.S0047.Finite26SuffixChecks9P2",
+        "KiwiLean.S0047.Finite26SuffixChecks9P3",
+        "KiwiLean.S0047.Finite26SuffixChecks9P4",
+        "KiwiLean.S0047.Finite26SuffixChecks9P5",
+        "KiwiLean.S0047.Finite26SuffixChecks9P6",
+        "KiwiLean.S0047.Finite26SuffixChecks9P7"
+      ],
+      "key": "overlay:91ac8f343730b5352dd97c54319b2074d4bcc66d157f5210f71785c1d4d45d4a",
+      "object_sha256": {
+        ".olean": "b7e656f080b660026b945027d1936e2dc844c6f9b1bf920985078e4d538eebe3"
+      },
+      "source_sha256": "d7ba954d893ad35160dbd18a2956fdfbe5438319d2a0ebdaf0b359b3f4c5c940"
+    },
+    "KiwiLean.S0047.FiniteMemoReplay": {
+      ".imports": [
+        "Mathlib.Data.List.Basic"
+      ],
+      "key": "overlay:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+      "object_sha256": {
+        ".olean": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d"
+      },
+      "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeChars": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteMemoReplay",
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.GroupTheory.Perm.Centralizer"
+      ],
+      "key": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe",
+      "object_sha256": {
+        ".olean": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba"
+      },
+      "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeWeights": {
+      ".imports": [
+        "Mathlib.GroupTheory.Perm.Centralizer",
+        "Mathlib.Data.List.Sort"
+      ],
+      "key": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b",
+      "object_sha256": {
+        ".olean": "e4e8d7527d66bf6cdddea195dbe5ee82ed41a77418b75d0cdf9a0ad69b5adf3b"
+      },
+      "source_sha256": "6bc77a46afdeb07ef9a70ca68d57cf0e56a3dc19548d962f75ad491c7aa38889"
+    }
+  },
+  "roots": [
+    "KiwiLean.S0047.Finite26SuffixCorrect",
+    "KiwiLean.S0047.Finite26SuffixBlock0",
+    "KiwiLean.S0047.Finite26SuffixBlock1",
+    "KiwiLean.S0047.Finite26SuffixBlock2",
+    "KiwiLean.S0047.Finite26SuffixBlock3"
+  ],
+  "scope": {
+    "actual_first128_spectral_slice": false,
+    "checked_recurrence_equations": 2309,
+    "full_native_recurrence_buckets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "genuine_2436_class_source_character": false,
+    "nontrivial_target_bounds": 127,
+    "nonzero_source_reads": 52,
+    "source_and_both_target_predicates": 128,
+    "specific_checked_sparse_cache_segments": [],
+    "suffix_atlas_blocks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "target_class_reads": 300,
+    "total_sparse_recurrence_equations": 2309,
+    "whole_degree_checked": false,
+    "whole_suffix_checked": false
+  },
+  "source_layout": "thin compatible S0047 prefix as described in README-SUFFIX.md",
+  "standard_native_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ]
+}

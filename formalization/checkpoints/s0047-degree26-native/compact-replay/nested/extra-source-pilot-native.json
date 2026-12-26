@@ -1,0 +1,121 @@
+{
+  "canonical_pin": "901802aa44bd2666f1bb168f94a367f88b36299f",
+  "dependency_bound_objects": 8,
+  "external_imports": [
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.GroupTheory.Perm.Centralizer"
+  ],
+  "format": 1,
+  "module_receipts": {
+    "KiwiLean.S0047.Finite26RecursiveSourceOracle": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteRecursiveEndpointOracle",
+        "KiwiLean.S0047.Finite26SuffixOracle"
+      ],
+      "key": "overlay:c05e6c7fa59cb72c3d35ebfa763ecbf61ccbedb49e465aa9f7df7326d1c4379a",
+      "object_sha256": {
+        ".olean": "dbc0e40a631b0e257bcfc91d93e249d726aa938d8c515fb32f9a2b2510e903cb"
+      },
+      "source_sha256": "741a990016cda7ca6d1a9b951d7f39f5299914dc01c5e1294d681c1a9888fc3b"
+    },
+    "KiwiLean.S0047.Finite26RecursiveSourcePilot": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26RecursiveSourceOracle"
+      ],
+      "key": "overlay:30d934140f7d76f3c461631af6c0c4f7d7f44c8c6f99198f93f7c81063139d81",
+      "object_sha256": {
+        ".olean": "b7bcf24af7dd772c236e68a718fcd4b1d1e4ca47e66c06aefc633c46d7f9d8a9"
+      },
+      "source_sha256": "797f4a4ce81559b789b77d7dcbf0e0231a00a08ccac0315ecd3ecfd822ac970a"
+    },
+    "KiwiLean.S0047.Finite26SuffixOracle": {
+      ".imports": [
+        "KiwiLean.S0047.Finite26SuffixRows0",
+        "KiwiLean.S0047.Finite26SuffixRows1"
+      ],
+      "key": "overlay:8812deaf2cf4cacfc0cd1b51721fe7235ae491e8e707981c845c8c34672250c7",
+      "object_sha256": {
+        ".olean": "d6cff7abdc515cafde9958ac8d341bedaee64e4a6f3ce9827eae8f3b71b471dc"
+      },
+      "source_sha256": "94a6ca0247c616d3dff0c1d7cfe39e102abcf7f3c515500558e816ceaa58ed94"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows0": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:1705cae8e855808dfeeb01f247bece622a81efa6c06948b83a8a607c5968190a",
+      "object_sha256": {
+        ".olean": "66f14d5e116fa2c8d0ace501a49b484f6c7a8d4bcbcf19c624a8c77cc7f93a60"
+      },
+      "source_sha256": "8d4b26a40377467ecc5d85c2bd3120c65c8d2b35624d5349a24fcb9653358b43"
+    },
+    "KiwiLean.S0047.Finite26SuffixRows1": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:58de2718e00c1a11d7363f8c940e6b4edfb6bc506f515376abd3b0be44c4e247",
+      "object_sha256": {
+        ".olean": "b60df74dff59e2658106e9c3db016c5b0aa4a03bd58460162d88d5d481a24e1c"
+      },
+      "source_sha256": "41afa156e05687734e767ea182e0c2aedba16d0be966a5830edc1778ae3d4eb1"
+    },
+    "KiwiLean.S0047.FiniteMemoReplay": {
+      ".imports": [
+        "Mathlib.Data.List.Basic"
+      ],
+      "key": "overlay:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+      "object_sha256": {
+        ".olean": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d"
+      },
+      "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeChars": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteMemoReplay",
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.GroupTheory.Perm.Centralizer"
+      ],
+      "key": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe",
+      "object_sha256": {
+        ".olean": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba"
+      },
+      "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+    },
+    "KiwiLean.S0047.FiniteRecursiveEndpointOracle": {
+      ".imports": [
+        "KiwiLean.S0047.FiniteOracle26NativeChars"
+      ],
+      "key": "overlay:911dcdc0f492abccaaed88977ad02db82052653768e7023a7c194c1f16207ed4",
+      "object_sha256": {
+        ".olean": "d9ea5cdfcb31bf504784d79ac7c039609a7dbdc8f844c6806146b2a30906295a"
+      },
+      "source_sha256": "50162ad83421ce6cc9b79a2ec882b0ef07901501194e1289a2ceea8901b5c8f2"
+    }
+  },
+  "roots": [
+    "KiwiLean.S0047.Finite26RecursiveSourcePilot"
+  ],
+  "scope": {
+    "actual_first128_spectral_slice": false,
+    "checked_recurrence_equations": 0,
+    "full_native_recurrence_buckets": [],
+    "genuine_2436_class_source_character": false,
+    "nontrivial_target_bounds": 0,
+    "nonzero_source_reads": 0,
+    "source_and_both_target_predicates": 0,
+    "specific_checked_sparse_cache_segments": [],
+    "suffix_atlas_blocks": [],
+    "target_class_reads": 0,
+    "total_sparse_recurrence_equations": 2309,
+    "whole_degree_checked": false,
+    "whole_suffix_checked": false
+  },
+  "source_layout": "thin compatible S0047 prefix as described in README-SUFFIX.md",
+  "standard_native_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ]
+}
