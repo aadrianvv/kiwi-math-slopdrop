@@ -1,0 +1,38 @@
+{
+  "scope": "Push weights on whole fibres, saturate prescribed local orders by exact Hurwitz accounting, and check Klein's polynomial identities",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "FibreInertiaTransfer": {
+      "source": "7e89a854a6c0ff9e45e5fb65944640cab44c730d2f21f563af8189818210d554",
+      "olean": "929edd39d38cb1129ac6fb7b2d4a82046d8014b84956daf3bf106770842ad0fa",
+      "imports": {
+        "KiwiLean.R405.GenuineExceptionalPoints": "overlay:c25eea4b42821bc54fd3edd247e90e6b44495fcb18f7e28276762e7e6365eacc",
+        "Mathlib.Algebra.GCDMonoid.Finset": "external"
+      }
+    },
+    "ExactQuotientPassport": {
+      "source": "84b5bfde510de4017eb0b28b9873e083e6936ae873d4dbd94bea442ddf56efd2",
+      "olean": "dfbce3d4bf738cd9c965ee9566f73febff1e67aa1c257b5481e247ab7d5d5a68",
+      "imports": {
+        "KiwiLean.R405.OrbifoldDefect": "overlay:19fce119caea8725ff01b8dc83f4a939eddc98a0363650913545d25183bc1173"
+      }
+    },
+    "KleinInvariantIdentities": {
+      "source": "cabb677b14600680d1874f392577a0fdf074fb1e4324cb5148083d2bf64ae4fa",
+      "olean": "c776f52a3b35117837a9130b391ab8a5b702ed343515c7720bccf82155e9985b",
+      "imports": {
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Tactic.Ring": "external"
+      }
+    }
+  }
+}

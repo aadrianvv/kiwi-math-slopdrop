@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-26",
+  "base": "0abc0c5288deafe60cf6debaa5751d613c2ae1e1",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Actual moving chart metric oscillation, closed physical quadratic-energy domain and original killed/full Dirichlet form parallelogram, plus the sharp squared gradient norm and genuine radial energy integral of the smooth finite-cloud obstacle competitor. No limit vacancy theorem or completed finite-cloud upper is claimed.",
+  "terminal_observations": {
+    "GenuineMetricOscillation": 7.68,
+    "ClosedQuadraticDomain": 4.09,
+    "GenuineKilledQuadratic": 5.68,
+    "StarTrialGradient": 4.77,
+    "StarTrialAngular": 5.97
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineMetricOscillation": {
+      "imports": {
+        "Mathlib.Analysis.Calculus.ContDiff.RCLike": "external",
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external",
+        "Mathlib.Geometry.Manifold.VectorBundle.Riemannian": "external"
+      },
+      "source": "da6e77f26c67a8b1c270523b2119b51842d71527c05f66fac38e53dc7fbaf7e6",
+      "git_blob": "43ab3eb184b82d0c7f8a293f6b702d34e403cc9e",
+      "object_sha256": "990d21dbca53151dd318d39b74c4e047732f9def782ad97cfcb1e3c261f056f9",
+      "audited": [
+        "true_chart_metric_oscillation"
+      ]
+    },
+    "ClosedQuadraticDomain": {
+      "imports": {
+        "KiwiLean.S0003.ClosedPairedHeights": "overlay:42273c3b5cd2a7a7260a6e5641df99016b424960a1241715c7a4ae3768741256"
+      },
+      "source": "be258e0366d2ee903cf17af86c4a50dfdc32a1e806e285307a234d34f21258e6",
+      "git_blob": "dadb2d0190377a3e3baa20c8c849d25af31e32b6",
+      "object_sha256": "bfe4f86c059032082767e4c25a8c178c28ffd900b36bb73d5e949041236376ab",
+      "audited": [
+        "QuadraticCore.closed",
+        "QuadraticCore.energy_smul",
+        "QuadraticCore.energy_par"
+      ]
+    },
+    "GenuineKilledQuadratic": {
+      "imports": {
+        "KiwiLean.S0003.ClosedQuadraticDomain": "overlay:64223333527d1c698848dc2d08996b441320daadb9a677a797abe842f48a5cb0",
+        "KiwiLean.S0003.GenuineSmoothPolarization": "overlay:4eaae8aadf01fc17e7124384e526fcb0ba45357ebdcd5ce59dbe991b74f0a5a3",
+        "KiwiLean.S0003.SmoothAvoidingCore": "overlay:fdb48acbd793630377c323aee2e6f99f8ab4804cab4796d7735a2295900040c5"
+      },
+      "source": "d094aaabd417c15d5a211ba84eeebac1820a9cd495396b2c0e773c1aa746e766",
+      "git_blob": "f4591d59543aa506cccd81acf18fa0ad6dd61649",
+      "object_sha256": "df888d3bc1a44d2d3758586a0a38e60ed640a08da5c2f9745110bf618c08f4d8",
+      "audited": [
+        "full_smooth_quadratic_core",
+        "true_killed_paired_heights",
+        "true_killed_quadratic_core"
+      ]
+    },
+    "StarTrialGradient": {
+      "imports": {
+        "KiwiLean.S0003.SharpStarGradient": "overlay:b8c33b6ac4469f76eb654981d9b38dbc3f3610f2e8c7800fef6ecfd0929c035b",
+        "KiwiLean.S0003.StarDirectionRead": "overlay:dd7f5838f7ce1213e0030a0a8e77f21440d195ee4031a9407a1422f9cc77b63d",
+        "KiwiLean.S0003.StarTrialProfile": "overlay:9cb55d172f79f6e4ff873ff4b880e101388b62bcffa7264ae2a7cd7816c8ec08"
+      },
+      "source": "57e47a44b5f98dd22e11a9ffec99f3080197c1b941ea83e5dddbbd11e61b1a1b",
+      "git_blob": "89a00a749fab406d9787266ced901168d48a212e",
+      "object_sha256": "aac429199ec69596881f17bf6df44b42e5eddb5fc872695d4b12e422538f817d",
+      "audited": [
+        "starTrial_gradient_ray",
+        "starTrial_zero_gradient_inside"
+      ]
+    },
+    "StarTrialAngular": {
+      "imports": {
+        "KiwiLean.S0003.StarRayEnergy": "overlay:6026900254b2b8517eb602b442c200781409eed29e3a30d6ad9d2e7ea7eb1158",
+        "KiwiLean.S0003.StarTrialGradient": "overlay:10a4a84baee1c72a0928a8e402e942a82b28272e940560a785e79c5a7c4d7d77"
+      },
+      "source": "7a32a28cb4cca2e97ffe2e18801906575ea6327bee334059a49950e62aeb9347",
+      "git_blob": "63b0f8efc0814ee3eb310504fdd9ffa63448bcf5",
+      "object_sha256": "93198ebef4f1341c44d758feb22cdb5a9446585678589e238fcecab71661122e",
+      "audited": [
+        "star_weighted_charge",
+        "actual_star_ray_price"
+      ]
+    }
+  }
+}
