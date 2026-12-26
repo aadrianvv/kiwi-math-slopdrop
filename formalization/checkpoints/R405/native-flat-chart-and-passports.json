@@ -1,0 +1,39 @@
+{
+  "scope": "Prove exact overlap of finite and reciprocal cone charts, and certify the geometric passport criterion on three physical projective fibers",
+  "full_ranked_statement": false,
+  "lean": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_check_flags": [
+    "-j1",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "baseline": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "native_modules": {
+    "FlatConeChartGlue": {
+      "source": "1539d8dfb777966fba395e1da57e3ea96a2f6df1ecd98b93840a260eb358abcb",
+      "olean": "632d5969ac6606698aee3acc36249293e40f76fd1da85247291f6cf99817d567",
+      "imports": {
+        "KiwiLean.R405.FlatConeTwoCharts": "overlay:c2609ca91032ae63d8d7913c5035c064b92d4d757d803480ab5dfd65e3c046d5",
+        "KiwiLean.R405.FlatLengthMultiplier": "overlay:c1f29f55257d5be42694e84d17ad68f1271a54ba814495fb463b45bcecdb645a"
+      }
+    },
+    "TrianglePassport": {
+      "source": "d699807962128e6bd03c7e0d637c91c2cbbf0da0fc505f9371874a5fbb8dc404",
+      "olean": "6bac44de1161e813bbfd193cafe4ee3ad0fee27a9a1b040c9f2ab166ded07f18",
+      "imports": {
+        "KiwiLean.R405.PowerFibrePassport": "overlay:d4860f7fe6a8263cc710769691ed2941a836108f61c304e1743b236aed536067"
+      }
+    },
+    "KleinPassportData": {
+      "source": "267a0c6a71bac39bcf0a4b81fdaf8f5a8a009b3c563d9c286495588aa9fb60da",
+      "olean": "94e30c8f08cb576166ee68b1a829c33fcd5c7cb8c64e59906aa61808bd5d0008",
+      "imports": {
+        "KiwiLean.R405.KleinInvariantIdentities": "overlay:20013c22f59e5ac0f2f9cef0ccea0a571930c9a897e81fff01176baba50d750c",
+        "KiwiLean.R405.TrianglePassport": "overlay:5d5cb373a4e64c99aaafc036522f6c3a9ac29b7d2855d6aedfdab09ea0277ab6",
+        "Mathlib.Tactic.ComputeDegree": "external",
+        "Mathlib.Tactic.LinearCombination": "external"
+      }
+    }
+  }
+}

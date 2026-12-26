@@ -1,0 +1,32 @@
+{
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "path": "formalization/KiwiLean/R405/ActualChartIterateDisplacement.lean",
+      "imports": {
+        "KiwiLean.R405.CompactLocalIterates": "overlay:77b49fa3e04446aec99a7b3ac60f9c7ffcebbe1b0b6a2de317efd20e322c0409",
+        "KiwiLean.R405.ConePowerDisplacement": "overlay:056eb3a20dfe4eb8ee3a59df4dcf533703cb167e4fc9865d086d96db94fc3e87",
+        "Mathlib.Analysis.Complex.Basic": "external",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "external"
+      },
+      "source": "aeface3005e77b651c1b379cc3dbbf185b48bdf8e4d0d8942b6d8bd1eadc17e4"
+    },
+    {
+      "path": "formalization/KiwiLean/R405/ChordalVelocity.lean",
+      "imports": {
+        "KiwiLean.R405.ActualChordalCoordinates": "overlay:f1663bd5e0ef38193a7103550de45960dccc8c1486f316fbe408706d8bb37ef5",
+        "Mathlib.Analysis.Calculus.Deriv.Add": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Inv": "external",
+        "Mathlib.Analysis.Calculus.Deriv.Prod": "external",
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "external",
+        "Mathlib.Tactic.Linarith": "external"
+      },
+      "source": "179a99790a2d3d28bf79bcce8c40e3b19be9623a5b8115c54841c54ea11e7e8e"
+    }
+  ],
+  "status": "strict local replay"
+}
