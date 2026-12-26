@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-26",
+  "base": "cdcd11bdf8422e4cc731a078803cbafcaeabc128",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "scope": "Original Gram volume obeys uniform C r^d ball growth. In each true physical manifold chart the arbitrary fine Euclidean-maximal-net cells cover, support the physical local Poincare estimate, and have multiplicity at most 3^d; true gradient norm is lower semicontinuous/measurable. No global finite-rank or Brownian endpoint is implied.",
+  "terminal_observations": {
+    "GenuineBallVolumeGrowth": 5.19,
+    "RellichChartNet": 3.88,
+    "RellichGenuineChartNet": 3.93,
+    "GenuineCovectorMeasure": 3.75
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "GenuineBallVolumeGrowth": {
+      "imports": {
+        "KiwiLean.S0003.CompactBallGrowth": "overlay:11df745585f2d927faf8beb6eee027625549dc20438dae91f3a7eca76f44d06b",
+        "KiwiLean.S0003.GenuineVolumeSupport": "overlay:719f10dbb4400ef1353c683b14030546045795d3783fa9622dd7785468105d05",
+        "KiwiLean.S0003.RiemannianCoreLipschitz": "overlay:ee87c2d6a00d975ce3c459d5d1eb84ebe6dceddd942a0b232e24498fef0c0ef8"
+      },
+      "source": "61cc4104286951b46c1fca0790f9808f3e0ebea2c044363c4c90a9bcb1cf10bb",
+      "git_blob": "35db2e8b24eb7915a33f3f8b096f2f6282bc15d4",
+      "object_sha256": "b0867e5030ff2dafa2bd0925c843c0d170230ab130ed9499d49c33aac05d8aaa",
+      "audited": [
+        "true_local_ball_volume_growth",
+        "true_uniform_ball_volume_growth"
+      ]
+    },
+    "RellichChartNet": {
+      "imports": {
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar": "external",
+        "Mathlib.MeasureTheory.Measure.Real": "external",
+        "Mathlib.Topology.MetricSpace.CoveringNumbers": "external"
+      },
+      "source": "ae725ace4efdeee11f373a7f5c1748dfa2d68fbd59b4bb5a24d7028791cbe173",
+      "git_blob": "2d14a0bb338bf4dbe7032375aafa9b144c833ccd",
+      "object_sha256": "c9e008dc105e7132d7f186c4c5c387f550dcc2e068fb1d45272a46d3a1c3170d",
+      "audited": [
+        "finite_separated_compact_net",
+        "separated_net_overlap"
+      ]
+    },
+    "RellichGenuineChartNet": {
+      "imports": {
+        "KiwiLean.S0003.RellichChartNet": "overlay:e20711815c9526a56afabbf369c50572f7e8bd1b408a13dbe34fb959631b9dc9",
+        "KiwiLean.S0003.RellichGenuineCell": "overlay:23fb50467c066cd962e08223d90a0ce11a9a8cf38e6406fbb9ff5b38c35d2896"
+      },
+      "source": "e6ab96e06397f0f084fcb4a039913ce6c3afbefd35819ec401490ad2b2c8fd26",
+      "git_blob": "067fabec8e75a47b27d8ac3a734b8a00ba2f55a3",
+      "object_sha256": "05962967af29bfcda4c4d0e94bcdaa7c04b8025932223a0c347bef56133e738b",
+      "audited": [
+        "true_chart_rank_mesh"
+      ]
+    },
+    "GenuineCovectorMeasure": {
+      "imports": {
+        "Mathlib.Geometry.Manifold.ContMDiffMFDeriv": "external",
+        "Mathlib.Geometry.Manifold.Riemannian.Basic": "external",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Order": "external",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic": "external",
+        "Mathlib.Topology.Semicontinuity.Basic": "external"
+      },
+      "source": "de128c5a186269064d8b84314c0133286a621031d5a6a68ba594240c4c4ae15f",
+      "git_blob": "0f11b11f14c044318c38bcf7160d0899893307e9",
+      "object_sha256": "9017422dfecf773b2596d310679df91f5a0ec7e9f16dec5d3f7c4f8a38b7557c",
+      "audited": [
+        "true_covector_norm_lsc",
+        "true_covector_density_integrable"
+      ]
+    }
+  }
+}
