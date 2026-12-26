@@ -1,0 +1,1143 @@
+{
+  "canonical_source_pin": "53bbc4553b900fb20db009d9fdcb1aa7691473f6",
+  "dependency_checked_native_objects": 220,
+  "external_lean_mathlib_imports": [
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.GroupTheory.Perm.Centralizer"
+  ],
+  "flags": [
+    "-j1",
+    "-M4200",
+    "-DwarningAsError=true",
+    "--error=hasSorry"
+  ],
+  "format": "s0047-degree26-scoped-receipt-v1",
+  "limitation": "The checked arithmetic alone neither identifies the numeric source with the Specht character nor certifies the degree until the complete signed endpoint has passed.",
+  "native_dependency_objects": {
+    "KiwiLean.S0047.Finite26Input0Pair0": {
+      "olean_sha256": "1cae4e3c05c31db2f37d902e550dc3dd53f3c4ee74ec27ce7f0b40b045da5e65",
+      "receipt": "overlay:322c04376a373591f91c73901f74df464a479830ddf8bea1affe83c52ef83ce9",
+      "source_sha256": "03eab5568a4c0507ee42692697583649aaa801c704870633b908a2d621f48dbb"
+    },
+    "KiwiLean.S0047.Finite26Input0Pair1": {
+      "olean_sha256": "26f28346af2c99636d0eedd070b5b6ada192667e855b1aee3eebce9b4d78a7a4",
+      "receipt": "overlay:bd19e06542e7b5162d612d2443e4dd85abf5076aa84f71d65edfe75453b0bf4e",
+      "source_sha256": "fc86e47b20fe253d8dd21de89ff18fe86b3fcb2c3f60b0968b3c97540bb0bcab"
+    },
+    "KiwiLean.S0047.Finite26Input0Pair2": {
+      "olean_sha256": "31af0d3b6a9d540f4c781e3a7183ff6311f70c0a8326bde0969e21f814b8ade3",
+      "receipt": "overlay:fdb9948f4bec38cf8c78486f93c36dd7584f74b1896109132c836886c4a4d0e3",
+      "source_sha256": "3bd7e20af8d0348c79b11ef143959fa260b2b3b0cbfd9e40203515cdcee1d5b2"
+    },
+    "KiwiLean.S0047.Finite26Input0Pair3": {
+      "olean_sha256": "7b911565a673b107933f971276fc4379db855e401a0379d8dbe21abcec63f49f",
+      "receipt": "overlay:269d697b94b3a6259e81bc78be6db68966b49823883befc134dfd9370c2de9f4",
+      "source_sha256": "71fa03da0174d691d6a85c1fa4597348f61017dbe6c96b910c3269aa36478a77"
+    },
+    "KiwiLean.S0047.Finite26PrefixMoments": {
+      "olean_sha256": "edcbf1599b41d77d172ffde8138e004ed4f6a5946c3943dc67bae71ffaab4564",
+      "receipt": "overlay:2c83a1b90fe6c9878af7c4f07b03e9748164575d5fe128b41430c605eea20e4d",
+      "source_sha256": "7c4d91fc6d6646b244ee7f4004c4a86b3532875c604d1d9eff9e26100a846458"
+    },
+    "KiwiLean.S0047.Finite26Shape10": {
+      "olean_sha256": "aa181fc883c26cd53fb1648e722f039fa6889f6f4d5b16fccef449202257dd05",
+      "receipt": "overlay:b7a75e8c1f5722d1ca58bca1ed59b65475ac7206cc3c839d16dc9325dd5575f8",
+      "source_sha256": "7f979b1d6a2731d0168670470338089ca884b067a46ffb495352f0835d473e5b"
+    },
+    "KiwiLean.S0047.Finite26Shape11": {
+      "olean_sha256": "00dc3dd3def9b54e735c03dbd0a418b1a1501dcd6435a7ce644a677f99604c11",
+      "receipt": "overlay:9e2805374eb70dd9afad19b48d86a05c17d45166c29ed070dc0ca3f41272597c",
+      "source_sha256": "87dd71197226d36ee700cf8d95987fc5699870a4ecd95de8133393c7dd840ea9"
+    },
+    "KiwiLean.S0047.Finite26Shape12": {
+      "olean_sha256": "06861e7604c28ce0133b5b28e947c2b3219e7911806e1ef18c93df3681f46923",
+      "receipt": "overlay:70468b278049da341134221b89c48b6b7855e4352856fb246f6f89e9067fc84a",
+      "source_sha256": "790e8d50e80cd065b356479d3d44842dea051a02c78cd13087d235baf9d8fde8"
+    },
+    "KiwiLean.S0047.Finite26Shape13": {
+      "olean_sha256": "8e76023366ea928957e8b38ac8a05c18804296be7edadc185a5c530f89821168",
+      "receipt": "overlay:8213c930586daa1ba702fde6c27cd3994fe9ddd51566c48a726b1de2cf4a7d42",
+      "source_sha256": "a56eb85e6bc827cb99f5616d1417bf6e800ef3eed05c0cf8e6148f6e635f19af"
+    },
+    "KiwiLean.S0047.Finite26Shape16": {
+      "olean_sha256": "a0f8ac2ef9afb614d02d70a3efe5ced0b48ae490024361d7fa220f8fd4cddac2",
+      "receipt": "overlay:bbc7da25d82405e41058c195d8d6d52c518cf81e3f6a9f976823364bd37490da",
+      "source_sha256": "3685d969577611eb0a8c3edea09e843f9c819a9904e53ce4cd918deeb5f46edc"
+    },
+    "KiwiLean.S0047.Finite26Shape17": {
+      "olean_sha256": "b4617255543a6d6f0def5a827aae17ad78a11e78e11caca5b6356d6549580c6a",
+      "receipt": "overlay:7a1aedf2b82253cd654dd8d8ef67182884ec8cd6473c1ecd1b2ff223db4afa96",
+      "source_sha256": "c4e772b49216d90f6ca57cd2695834f4536660e4c7650992abef071b187f239b"
+    },
+    "KiwiLean.S0047.Finite26Shape18": {
+      "olean_sha256": "5c7f759a6855c85f84aa553654bb6cbadbcfbcb9b975cab7c8dc70536bcd6c85",
+      "receipt": "overlay:9fdab9ef8d947cdfa359e5fb6ab4786d7f174a7c6ad5bcfa9d0627dc79201eac",
+      "source_sha256": "12ac079958e2f54f088a5c270c2fa30e1e9d164f4f813daac04e9080f976becc"
+    },
+    "KiwiLean.S0047.Finite26Shape19": {
+      "olean_sha256": "a28e60bf550818a6f28002bb6dbdf73aa70c9c7b28294498e74b027e7d0cf0fc",
+      "receipt": "overlay:716f9ab0b03f93be8827576a768db8931f016f75ccc1ba24d5ec1a8b3e1e5ca7",
+      "source_sha256": "c8375fe392070acd2fd058d6c87f49ede6a4610529eb2cdfb9a3c1c82f5af1e8"
+    },
+    "KiwiLean.S0047.Finite26Shape20": {
+      "olean_sha256": "6c29c63d158c869296e079731b59754947b8d5c163fce48659b22390695cb32f",
+      "receipt": "overlay:48d55cd75279fbd8083ee8570263a0b602a7616d04cf50c19f18c8dbbe9d67a8",
+      "source_sha256": "cab690779864e29e7af3bea033b0539ca12048187d560e67510d4e64c9e3f31f"
+    },
+    "KiwiLean.S0047.Finite26Shape21": {
+      "olean_sha256": "521e99f0334d881410fcdb20dbeaf3cde3391a1f1e2bacd6799561cc5d0ffb9a",
+      "receipt": "overlay:07cf120b4244ff39831d84337b33ba4fa2712738592cdbfebe33edf999ef1638",
+      "source_sha256": "541dc53d405807e0a2078c14837204984270e0ccfd8d97772b07e3ed6cf8c793"
+    },
+    "KiwiLean.S0047.Finite26Shape22": {
+      "olean_sha256": "9bb9e00c9758df23916707044f5d94f07ab6d6e7bcf6c7d3a507cda35907519b",
+      "receipt": "overlay:fc781d7fb870c216ce1f47c3dab63b71c197cd7f442f2aae75edc7e300ae024c",
+      "source_sha256": "0543e23a2e7e47487ed4c10d69f3fd5aeebd9fd876f7245c0e8562794f26af9d"
+    },
+    "KiwiLean.S0047.Finite26Shape23": {
+      "olean_sha256": "bbcdaf552fd7707e2b2a438cf8841fbe468223e0916bf4b11d7e9ee665daffc4",
+      "receipt": "overlay:4ee9a3b07dda01ee22e9cfaabc0ece3ac55369a6324b21109ef23039191d7b1c",
+      "source_sha256": "383f78255e8a8f1821ba24a3412c5cb9c6f91bd6fef6ddce8c1612313c94e185"
+    },
+    "KiwiLean.S0047.Finite26Shape24": {
+      "olean_sha256": "0da292c47ddd531b31855ba6297044aea64942fe4b38cc95ac4013a762c4bd91",
+      "receipt": "overlay:d6513d5f4de9f677f91b392a29925ecc4c8e61169c7c7d333ee2d497f7ff0689",
+      "source_sha256": "f4104326befbc47d0126e21215007f01bf73ae4cb925d096343b7560e77f465c"
+    },
+    "KiwiLean.S0047.Finite26Shape25": {
+      "olean_sha256": "2c576849fdbd7db82b3262b675e14ea5f041c5849f4b84f05a7dff2ab8fafea6",
+      "receipt": "overlay:eb841f5e94f9494bd5f72ea70d3291312f04e04ed0bcaf7b3269edc8bef3d9df",
+      "source_sha256": "95db6cc9fae3ba652076f7b9212f08a1ebe59eaed171887d5fb64856be52b773"
+    },
+    "KiwiLean.S0047.Finite26Shape26": {
+      "olean_sha256": "2f95c267cf21f8d94ab3ddf2e3fd187ce05cf820d13c330dd64a2e4fae37ed98",
+      "receipt": "overlay:e484fa5e3cdf72d3371a5a64b60ce82044df7135147ea92ce3ec053388629a3b",
+      "source_sha256": "3692ad647fcdc8d3ddb2daa2353e047b29f2782dccf48ec1164f9de9da4cfef1"
+    },
+    "KiwiLean.S0047.Finite26Shape27": {
+      "olean_sha256": "d0dff29949f65ee78ea2276f2c90ec1f38e49d7853ff5dcae100dd51656c6651",
+      "receipt": "overlay:4f55400b3e1201bb68fb36ad45b0d88b7109b2feb4bcdd6331de37aa49f7d41c",
+      "source_sha256": "f766c6d144e01275fd0f1ac2661f6ea7234b93f243bb91cba5f7dc85b9bdda53"
+    },
+    "KiwiLean.S0047.Finite26Shape28": {
+      "olean_sha256": "3cdd7b9c30b592af8075e61d72742687f996bc151a7fc9f1829ef4734a3cfdca",
+      "receipt": "overlay:4394b8f1e802cb9e053efed74f01f56438893cdfe8fba17fea47af3d0b8e16e5",
+      "source_sha256": "19f7dbb22b040abffbc49dd39a8948958a72636fbbb4350597153feb63107dd5"
+    },
+    "KiwiLean.S0047.Finite26Shape29": {
+      "olean_sha256": "a8400c731fe06ec40fc0e4a1a16faa3580824e32c643bcbb7b60734116a20712",
+      "receipt": "overlay:0201c25cd35df0973c83961050bd455861e106526a4979dbf2b6fed9ba7cf1b2",
+      "source_sha256": "4fd9dc95f62b732b4235ef859965bdab19009166d25ea8beab9b7c9dd14d65ef"
+    },
+    "KiwiLean.S0047.Finite26Shape30": {
+      "olean_sha256": "4161274576b47e08db5e00e2fa7e4099fce38a5dd6fbba995271e962920cf16d",
+      "receipt": "overlay:1f40ec95fa9c803973b86e087ee3059c34e624e0d08063e2b597c2370b103a30",
+      "source_sha256": "53eb658ceadf19ac83c67330728fbfac13cb2baa59854c6057d9d3edf01d8c2f"
+    },
+    "KiwiLean.S0047.Finite26Shape31": {
+      "olean_sha256": "36ef906c246bf7fa11ebd6d97666ff3c0b648c69bef515f1aea945e50adfaf28",
+      "receipt": "overlay:cbf7a83a026e8e1ead63e2b964a5a163b389e163ca38d6bdd4e15f5b35606b77",
+      "source_sha256": "7f28cd5d8c9dd9213193a65063fc134e4ff84985e63afdb4d7eb85d32b53de29"
+    },
+    "KiwiLean.S0047.Finite26Shape32": {
+      "olean_sha256": "b91c97ec8888f006405e6ce0c890fb5d105056bb9c85ef560ba3b374afc3b810",
+      "receipt": "overlay:fd31a2bf712f11b7654a3c4eb22ee52cd065b1d0521207f36c28715e71eec2b4",
+      "source_sha256": "bb9418cddf8a056ee91dc134440eaf16bf1b3f6da196854628f351384456085a"
+    },
+    "KiwiLean.S0047.Finite26Shape33": {
+      "olean_sha256": "140e84cde2a750c2d1732a21ece0f2b178fb7015e40c792dc2481779deb15970",
+      "receipt": "overlay:0eeeafb3a5a3e81caa9cccd5a80def29a57b6c76d5ce9a614885c38b6f6f2d89",
+      "source_sha256": "3e58d119de5891f9b0fa941f4a16d3ba50dc5fe4a139924ae524b07b98966739"
+    },
+    "KiwiLean.S0047.Finite26Shape34": {
+      "olean_sha256": "4a93172226c16cb4680ec206133479fc3adeca1d45403def67e37baefe3c7f9b",
+      "receipt": "overlay:0ee44d79a0812b8225b6febb48a5b17cca27fc63bd1e0ba427f62938b14d69c8",
+      "source_sha256": "d34055f15d50e88adbbc8a180083090ddd096fc6d00df724758e63ae66b26bbd"
+    },
+    "KiwiLean.S0047.Finite26Shape35": {
+      "olean_sha256": "c66b0192dfff712bf18c75dcc5fa3d62ffb4bfa4920f7beebd269019458be7b2",
+      "receipt": "overlay:3119fb8e64cb3266b579b6dcfb1927acf93ad61578f16a08d2c3652f71f9bea4",
+      "source_sha256": "6c6a4f697b57346a0082273b101ec27b59d2fbc0e75ac3261247f3242c4a4f39"
+    },
+    "KiwiLean.S0047.Finite26Shape36": {
+      "olean_sha256": "c2761581d6d7056fc047d23044482ffa5609a1ada75a3523b3715b9762125c76",
+      "receipt": "overlay:b4e326cbc6064f9f45f9e010d87f7a571618051ee7066529ada0d9833920e8cc",
+      "source_sha256": "eab806512bc1227748bd90893fd26d5038739956dafcb276e8f7923f01bebf88"
+    },
+    "KiwiLean.S0047.Finite26Shape37": {
+      "olean_sha256": "df6e0ce1a5d57e8c17263b2150cb8ec7e4722abe97480fa8730fc6f0b21f003d",
+      "receipt": "overlay:2ac5b5636af61b8e56de7c9ebb438c2439ec80b8458510cade1acff237a01f5b",
+      "source_sha256": "9d42de92f643cd8726f20d42832c47b7e38c640d5d5d1c9f4254736c3f6f2205"
+    },
+    "KiwiLean.S0047.Finite26Shape38": {
+      "olean_sha256": "ccf21ddce762d10381c298ec78484e5aa7b79d0656bb02c4bfbdc528f2c36c27",
+      "receipt": "overlay:a7b97c617e7dd0a1630ba947125e813b2e816a092bd7be86d3803b0facdaab7c",
+      "source_sha256": "db4a7fcbbcbca860467207187626837f5ce499c3353e8a439ec2f6dc5099bc87"
+    },
+    "KiwiLean.S0047.Finite26Shape39": {
+      "olean_sha256": "56888edf0f1e98e5c03d413ad765e9b332fb6a4ab29f10584c875f3fe769439b",
+      "receipt": "overlay:3cd536670f600343cbaa100e0f8e95c4f1edf05f85e2ebbb3ddaad95870c7b29",
+      "source_sha256": "27f518b21507775ccf09e22aa8e7d226889f2258a2de48ccb34b7458d99de0f2"
+    },
+    "KiwiLean.S0047.Finite26Shape4": {
+      "olean_sha256": "164ad2a5568b6f1cddbb0da07280d7e470b5f33feef7071ffa1dfc74d061c98c",
+      "receipt": "overlay:7572e6347552006608479abf8fc45c8a0872aded72730c2b0b62ed93b3a09185",
+      "source_sha256": "23c8b3ce421585254cc2fee158ff817bd2c311c65489989d55feddd1cb635f37"
+    },
+    "KiwiLean.S0047.Finite26Shape40": {
+      "olean_sha256": "d129d2f6fbd5a0ea0ec77fc1ef77dcd823b369e9c311364ec1c3b40fe0297af2",
+      "receipt": "overlay:73aaf77efa607326262ed2cbc88f44b815ef55c4e570d218c7f683e2042e590c",
+      "source_sha256": "23aca3ade3a0b7dfd98562bb1d6f8f39f5db14163e08022ce1076bfc74b918ef"
+    },
+    "KiwiLean.S0047.Finite26Shape41": {
+      "olean_sha256": "e429683af9332105ada1ad54c1032e6427ce4a034a411fa3edeac36cd5af7888",
+      "receipt": "overlay:b24318225d20fdd5ff884d83fe9c90574ffe044cdc690b06b08f4636cb6ac555",
+      "source_sha256": "e5fa56a8c845da03283d992e39a90fb6b22de05adc9c24f4dcc93c55d40768b4"
+    },
+    "KiwiLean.S0047.Finite26Shape46": {
+      "olean_sha256": "edc5009713a6e816e33676cab25881b74588297de52842b17a86a11dd50fbc5b",
+      "receipt": "overlay:b7b2781651f25aa7e212ad9cbf12f69c80833392f17a39e5e88c72a0c9c4d23f",
+      "source_sha256": "e2ad09b1eeaea407edd212eb30250a416d3f5ae5a07276e9a57f0b0139907e61"
+    },
+    "KiwiLean.S0047.Finite26Shape47": {
+      "olean_sha256": "b37309dc878a4016fd562848869e5bcf6dfe54b7a67bb4d83e6b9e5964c65011",
+      "receipt": "overlay:50b85fc93974f1383b191642aac8edf32437306dd475f79ac61bfed0c24f161c",
+      "source_sha256": "e782bbb44d95f19aabdfbdffef05ce7abcd5ceeaefaae61f4515c42794262f64"
+    },
+    "KiwiLean.S0047.Finite26Shape48": {
+      "olean_sha256": "1909b54b8543f8fd2d73f795c457ed36428393ea511b73e984557eebcc6a8f55",
+      "receipt": "overlay:16ff377baf26f9e7fffa2e21c115e695fac12ab323143f95f94710bb4554e2be",
+      "source_sha256": "6a56dcdb0ce82b2de59210abfd175faa4ae09a31a03374487d8c46640fe1947f"
+    },
+    "KiwiLean.S0047.Finite26Shape5": {
+      "olean_sha256": "7144317055b8249c814ef1c2b814dcafb647d9deaa4530588995e2ba929074d1",
+      "receipt": "overlay:302de6ac82ddf0f0b1c2726e91f016660e8645de5935e8cb1a953a193fd501e6",
+      "source_sha256": "58fb4e5270e095f6d6d5736e6c151018575ece3d7320f61f491f9e7e24310199"
+    },
+    "KiwiLean.S0047.Finite26Shape54": {
+      "olean_sha256": "a218b54726006a84b984e3d8be33d85943b7063b8f01c5f053fee0ac5b21f50d",
+      "receipt": "overlay:12218dac634b95f11258a13eda5e2471fc7cdf1d2ee81c7629fc61942312a378",
+      "source_sha256": "6cfe92d2de84df52b85eb751702041e1edcd1e2a1cbdd85a3507ebe343d452d6"
+    },
+    "KiwiLean.S0047.Finite26Shape6": {
+      "olean_sha256": "431150329b8b1cca1799e0ef9a2f7106191e201a94ba34bcc911d884ebc561ba",
+      "receipt": "overlay:5369fe8e0434b118e43eb31f6b5652497c94f6aec7342bda7f31a28fa2d6ce80",
+      "source_sha256": "447684e2564b1ec08611a1f8390f8171ddc70e2144c878abd7f9a8a079282bc3"
+    },
+    "KiwiLean.S0047.Finite26Shape7": {
+      "olean_sha256": "e2e54f19638c9bf66ace3b6ffc95e3a75e60a3a9bc16df414bc08c92f33a8c82",
+      "receipt": "overlay:a43c6297c7fd2d634ce0c708d228360760d4b9713305f5311a2fd88f18c04137",
+      "source_sha256": "7db2c95756e81bb0fc047b8f254f5fce6ad8153adbf140dbcef4f9513b29c4c5"
+    },
+    "KiwiLean.S0047.Finite26Shape8": {
+      "olean_sha256": "f54e3c2d24f02e5e5f9d05301ad09e13c683a8ffbbc2543366e080554ece085a",
+      "receipt": "overlay:a89f4328dd96588c98af0ef1cfb709af795a8ad1f4f9a4459b14e58050868606",
+      "source_sha256": "0a8cbbce2022b0a328d0149dab1f649bca49884230f661196ed46288c794bc10"
+    },
+    "KiwiLean.S0047.Finite26Shape9": {
+      "olean_sha256": "df42e3ee726f0f958c7ecf2bb8cf102c2e4a04615c183a118b039f911a12d4ed",
+      "receipt": "overlay:dfd2994eb474ebff4f5cac465c0e5158cf6577f958a6495b34aca956516be8fc",
+      "source_sha256": "0ebf538595ab8fd53373327ee751a72f7454fb733e6acc9a49da2d4e37c81347"
+    },
+    "KiwiLean.S0047.Finite26Trace10Part0": {
+      "olean_sha256": "a37c2a61a3bffc2eb6820c08fb961ca76297951bb43d57ad048f12797f577ada",
+      "receipt": "overlay:e37b90b00958f35e968d4123fe718022ec343c0d47a87b1b439a1f95b037fb75",
+      "source_sha256": "498acbed34a3977c18f8c2fc6bfc699168eda6ddd87e44f5c2097286303ae137"
+    },
+    "KiwiLean.S0047.Finite26Trace10Part1": {
+      "olean_sha256": "f23cae16e7b1934c074dc7411c705c6b5df3a77c38ecc2d0ef7805c067023a06",
+      "receipt": "overlay:ec0b7fc78a52fcc58a82c99a85bea23d512fb9e857fe60027c93cea7b35aaae8",
+      "source_sha256": "20270899dac1c8029167c6894589691643558b808881d1b59c9546832979ac33"
+    },
+    "KiwiLean.S0047.Finite26Trace11Part0": {
+      "olean_sha256": "9816e4e8633e4368a9fc82df4934e2cf9f2bb052b77fb858a8589657e2b9cfc8",
+      "receipt": "overlay:f2aecc1219355c96ca0ecf6ae0c73e910a180f9080aa6b25f56b6a984651e5eb",
+      "source_sha256": "1d2198db5c340a0cfe02c6fb6fa3564bb60d0708ec09316e4c4884c4f879d54d"
+    },
+    "KiwiLean.S0047.Finite26Trace11Part1": {
+      "olean_sha256": "c5b741f97cdfe9693f225ad5b6033c620e942f1e5831b01a859a78a074931c0b",
+      "receipt": "overlay:711b229b42f11bab6cf2191ca45ef387af93ec150d8acc59622fe4b52577d8b6",
+      "source_sha256": "a94dd444fd7e02d5bb1dd767e7922bbe1661fa75bcd2704bee76a4fffca6b27b"
+    },
+    "KiwiLean.S0047.Finite26Trace12Part0": {
+      "olean_sha256": "4da811fb10ae7555a9f5e9b25be3a817c349d5bc1ecfc396adfe191794c8892e",
+      "receipt": "overlay:be3dd9994753338750900322d1a2040f366619e731cb9f02f9fb20f4f4d4e029",
+      "source_sha256": "614a79049685bd5ffc82904cbe92d234ec42ca5176a28779a46d1d958185fd5a"
+    },
+    "KiwiLean.S0047.Finite26Trace12Part1": {
+      "olean_sha256": "2c265a95b54462d4a492281fe0eb48365599462f75fc168a35e3c2cac38d08a1",
+      "receipt": "overlay:08f825a41bb501d4458a4d1d6bc605ae4f65bb4d7657efd061179a8ef8e1cac7",
+      "source_sha256": "780a767466ada409ef1cdf50947e1ff2c628a4ebc822017b6509585d5b18da55"
+    },
+    "KiwiLean.S0047.Finite26Trace13Part0": {
+      "olean_sha256": "0164ce8615ec1bf571aa39889265408673b9974823241a2ca058e695b2588625",
+      "receipt": "overlay:3ebece540883d1cf8108f0d9efd6ea3c059c382eed94e11f195bc72fcae074d2",
+      "source_sha256": "b6aa6c57aa085fd1784f17fd2dfea16e20709c09febf3089979f9564fd4ef1d2"
+    },
+    "KiwiLean.S0047.Finite26Trace13Part1": {
+      "olean_sha256": "6f291eccd71087a98a5c2fe7e205b0002da54ea2bf53e07a42aa92b63afbf36b",
+      "receipt": "overlay:3bee0dfb0b03db3ca48ebe112c2b510dd5653ae4730d4056f4cd1ad9c0f30dcf",
+      "source_sha256": "bfb4b1ad66b51db2139aee6d3c93f1498047c0e6c4312df39052c4413983be5c"
+    },
+    "KiwiLean.S0047.Finite26Trace13Part2": {
+      "olean_sha256": "b21fd6547e6073d6ddbe43a31316f54aaccd246006e16121fdf9169be3052b61",
+      "receipt": "overlay:00c83f3db17a84c6471f9e6bcf158507456d63b06d7b865854a658be8c991f15",
+      "source_sha256": "dcdf53898d87bf3b4b59ac540b65a9e85cb360577c54e6016e745133ff61ef51"
+    },
+    "KiwiLean.S0047.Finite26Trace16Part0": {
+      "olean_sha256": "2ee7d69055fa1e1aeb7901c5c04d369cbd4b9d55d4b56da7f9936e4d384e6fd0",
+      "receipt": "overlay:7152ccb47b2fc0018843018ed1c098da499aac663a1bf4a958c28f140c4bb7a3",
+      "source_sha256": "d0bc2eaf2969dd3b925589c663f97c7979c94b780e700bf54a62b1848e5a5c31"
+    },
+    "KiwiLean.S0047.Finite26Trace16Part1": {
+      "olean_sha256": "914f4304651307bc5ba9808a751b3358b7a67c96a105e8be48e4cdb765b6b384",
+      "receipt": "overlay:312a10bfd7f6388f9b40d174bf74bb3e6548a1628bc4f672aa29ad575651103b",
+      "source_sha256": "02fd5602a18487d12f189bf63f11e2029719aa96722f81d63b2f06ff1644be46"
+    },
+    "KiwiLean.S0047.Finite26Trace16Part2": {
+      "olean_sha256": "a1be2ee464c2b0f05b650edbd6201b14288ea5ac63cfe3c21da3d6327f52c1c9",
+      "receipt": "overlay:fd67e4ac662ec6181a7fa3754882655466189d21c88d90670f49c18915db6c4d",
+      "source_sha256": "eb8dac8c2ed3c35037ae99f3e1e4d89fd571ecf213d893d016caaa5d8887de92"
+    },
+    "KiwiLean.S0047.Finite26Trace16Part3": {
+      "olean_sha256": "241bd3e49768fca807f5679286c091d425c4cb3bc0952809ffd6b1ce92eaa2ab",
+      "receipt": "overlay:4ecd0e75a22a94bd0436a4e54979df55401ef70c9f01f6a3a3e2ce604400a1b0",
+      "source_sha256": "78f557aeda03b97accd9b7928d9a7d1dd1d63dc726b7d0189e0cdbc51848b86e"
+    },
+    "KiwiLean.S0047.Finite26Trace16Part4": {
+      "olean_sha256": "cfd171b3ab85078c18f0c1ece7d578319728df18f47c815955061dfe411bae7d",
+      "receipt": "overlay:f60a6ff2c56313344e5b1d946c71bb8bde75e31e64fae39b3367205a6175c89d",
+      "source_sha256": "c210c84609a04c6a3adf41c2e17582b0e454831df2ee479e1573a6bf6dc0313f"
+    },
+    "KiwiLean.S0047.Finite26Trace17Part0": {
+      "olean_sha256": "4ba7f156be418c7b54d679a4a3d331a5f53adafa2501e5c8620eff218021b860",
+      "receipt": "overlay:96219a311e9756cdad95d3c703303b5ad267230851a2f36e660ed1f583d2248b",
+      "source_sha256": "f7427d829d07839b5f077173ae2cea7a8ffeff253c7b30ed6acaba2f82e24ac0"
+    },
+    "KiwiLean.S0047.Finite26Trace17Part1": {
+      "olean_sha256": "cc74c744e5a0f1d45d6f0996f59e7faea0d14146a166be65362877ce03a06f9e",
+      "receipt": "overlay:186016a696945514f11fb7cf4bf382c887c38ca1f52fbe017eda4a036ff6a079",
+      "source_sha256": "585503422edb10a9963f72e3c690be0364194a4b2d91605bead299778384f987"
+    },
+    "KiwiLean.S0047.Finite26Trace17Part2": {
+      "olean_sha256": "a5b5fc0a4ab8ac6ad947c3a01afbee809e4894f78e2cedb615ea8b57e15a07c3",
+      "receipt": "overlay:99094cfc140e7acd8ad772b03ff3d941d20adbd98815980fc5eb76027fc17b76",
+      "source_sha256": "7b777659e17a05f72833059ebeeced84afa0f3c64c0b72ca176028b82211e620"
+    },
+    "KiwiLean.S0047.Finite26Trace18Part0": {
+      "olean_sha256": "478155304f22c0817c3f88b9036ad83c3c72f9bfba179949b8f9253c9287ba36",
+      "receipt": "overlay:9c39bc654c366092697e2fc45147557a830c61fd789c877558f0530b67c13fc6",
+      "source_sha256": "81e2fb55640611f21408c8b582e8f2068ab474951cfdc03745b97b1e2d33a6ea"
+    },
+    "KiwiLean.S0047.Finite26Trace18Part1": {
+      "olean_sha256": "b6b8d7da67bf6d006cb67511c09dc2ed47a7fec81e1cc178cc725ac005920d3b",
+      "receipt": "overlay:9a4128cf72a8960ad51f23f912cd2c64d3feb5c2ca8557022fc1177fe87b6143",
+      "source_sha256": "eb179e33bb686c24184a31028bf6300a7a2ee3b29f06fb616cd9040ebc81bf58"
+    },
+    "KiwiLean.S0047.Finite26Trace19Part0": {
+      "olean_sha256": "ffc03d69730304d5d48fa6b8ce8ebdfeea444a90dcd01ed2076fd0d61dac39f5",
+      "receipt": "overlay:0173e651b720f96272caa45f8ded0768ee9e5295ff9a365db95c551971a905bf",
+      "source_sha256": "65ba0ca085c88662812956f187a62b23a38e6d3691e55b43a09fbe4382358854"
+    },
+    "KiwiLean.S0047.Finite26Trace19Part1": {
+      "olean_sha256": "f44b151a6deb052d5fc5ae69391b82e4233e6574b852e7592b21f2f701888ad9",
+      "receipt": "overlay:9550f7b6d209ff327a2e3d55ec85ace7129709746df9b4e355b739f1792af98e",
+      "source_sha256": "37f50113292546fc8235a623f67e7aac8474ed8216bce83e5088a754cd87dcd2"
+    },
+    "KiwiLean.S0047.Finite26Trace20Part0": {
+      "olean_sha256": "95a90dd481f00e48faa5d0387cba3eab17aa52feb8c1b644c3cf441d36880fdb",
+      "receipt": "overlay:f8e286206d0aa6a5d15ec99885c754108bccb03cfc50a0e725fda8961766a190",
+      "source_sha256": "8de71a7beddd9d761464afcf022ae55e0d2a22503eafca2c3cd94a17842b24c0"
+    },
+    "KiwiLean.S0047.Finite26Trace21Part0": {
+      "olean_sha256": "0eab1bf3c06b84cdee64e5069e907a22acecf99a436d776b4c56d6470dd2407f",
+      "receipt": "overlay:275c85fc3ea9a4499c22215e3e6f291973d22a3ee94d98ccb5563518ebfc24e6",
+      "source_sha256": "1291c94c9b84c9f2499bb41e24327c952fa0d6179f90a33fde799f518e1da502"
+    },
+    "KiwiLean.S0047.Finite26Trace22Part0": {
+      "olean_sha256": "2d95c629bfb4ae6a5bdaec9b761e39587ed6ca649b2cb2940829c7542ba212f6",
+      "receipt": "overlay:148fe38d17d43b41052927f82b23f791940184efa6801668ebc83b94ac8aef24",
+      "source_sha256": "c37967070076fa08715dc588abb23f80154c82c482728531e81d9a43e7f015ac"
+    },
+    "KiwiLean.S0047.Finite26Trace23Part0": {
+      "olean_sha256": "7a626a5ba23869c3fc839b5e8a7d4829565312a505a909894cb5852880bf0a50",
+      "receipt": "overlay:a8c2205732d96f604178efb1343ab8f890dd0d7d4208afc1b440926508a27079",
+      "source_sha256": "9e71a4e3f3ba4c7e69b41472156c62c5e8016b52635362abfef1dd2cc3909d9a"
+    },
+    "KiwiLean.S0047.Finite26Trace24Part0": {
+      "olean_sha256": "2782f50227bf899788ae8ac52e5a11f4820cd0bd076b7ab75959074bc1385bd4",
+      "receipt": "overlay:759cd58039ff22f03335eec9aaed32e6ddc575c4d50d1fe563d82d3f6cb1d19d",
+      "source_sha256": "a3bc120f9e23056555966d09801dca5bb5e1d55f1de0ab2b76f0c760677394b3"
+    },
+    "KiwiLean.S0047.Finite26Trace25Part0": {
+      "olean_sha256": "9a951563db6416f283ec3cbc160d3ceffa24ad7be45f09ab6b4ab154a510117a",
+      "receipt": "overlay:3daa4da74b7db615bee07a9ee8ebe744435f9ca1b6e4d185aaf2f91c7e676e85",
+      "source_sha256": "030738644bd5a2f6d84548af8086ff044c8fe928053417a58d0a2e6dc1baf794"
+    },
+    "KiwiLean.S0047.Finite26Trace26Part0": {
+      "olean_sha256": "d96772d848ad332817965eecba0fb18a55fb3b80f609876f784740990594b9c0",
+      "receipt": "overlay:6901cff628b087f4a6ae6fe4eb04ebab70ecd6c21c9e5dbe7d5da821b52bd1ae",
+      "source_sha256": "52a013498aaa691229f2fd032a92b256385f0802df36f2dd7840646186a558b3"
+    },
+    "KiwiLean.S0047.Finite26Trace26Part1": {
+      "olean_sha256": "854f77903e8f1f91c9f148c557049ccec711129510d32e8ebd60485f51bd4817",
+      "receipt": "overlay:f753b8ea27603588398d1bcb97096462fb0802a3c3681bff186f5b32330a77f4",
+      "source_sha256": "99ca8d273d957e583af8c8c49fbc5d3d3fb22a3c2e816bb0cdb2c60b5c6f47b8"
+    },
+    "KiwiLean.S0047.Finite26Trace26Part2": {
+      "olean_sha256": "dcd10e8bec48bb32ca4a2bc0c50a454f3b9953029b5d0aa9f5d87f8093cb2b4d",
+      "receipt": "overlay:c860ff5092fc599b124f597c9340cd47ba7ee7378d9064cddbb88707262ae722",
+      "source_sha256": "5597419984151b7255cbe82f1e44639c74e860574205964af0d233fe03b66444"
+    },
+    "KiwiLean.S0047.Finite26Trace26Part3": {
+      "olean_sha256": "521c7e3d2d76289a8b1ea92b59e2c178b3e52c829e9278396e6acb8c6728e90e",
+      "receipt": "overlay:e0a070ea179d8e13388b44ccf7593e68d6fc16677aab0d2ceb9ce21fa5bab1f1",
+      "source_sha256": "05c6cfa6c7632ff1c346a5c6015bbe97354a10d9dd8ec9ca46eeda4f122231f7"
+    },
+    "KiwiLean.S0047.Finite26Trace26Part4": {
+      "olean_sha256": "a925773388984e03248f16fc578d46f42a97024f75d48d385325b6d40549ae89",
+      "receipt": "overlay:f6398acf0058d29aec5faa698a7d8522e0a5db0287d1fabcfd8bb8bc0e90b9e6",
+      "source_sha256": "e7204c092a4a2475b346f7ff49377943c296aa3d87a7b0c0d9a12d94d5654b70"
+    },
+    "KiwiLean.S0047.Finite26Trace26Part5": {
+      "olean_sha256": "96b19bc7938c4303a40eda9f93cc186e6c84118668bf48988102bfc56bc3b287",
+      "receipt": "overlay:2ef524e1ba78d92e26df89048b1e8007fac8fd04ebacfac50b6f097dee1997bd",
+      "source_sha256": "811032d5793bd01fca43645fc76d217e082d70ec3ac3ad08d06c90c8909de39c"
+    },
+    "KiwiLean.S0047.Finite26Trace27Part0": {
+      "olean_sha256": "1a4d6ea19000532ee954a33e7a38c065f805fcfb08131bbedad4aaa1d43071d9",
+      "receipt": "overlay:5acfc2e405f1fd96e97df27194f67ca2df5bd04036dc0c8365dd2948c7746933",
+      "source_sha256": "6c1739281bcdbee1100dbdd34e0b05f5d05eb205c55a3dbf6b9e628fdf7c247c"
+    },
+    "KiwiLean.S0047.Finite26Trace27Part1": {
+      "olean_sha256": "eff32515336aaad95a2ddfc37462d99c139ed71d2fd0db444833697ec1c6c081",
+      "receipt": "overlay:a47706289508b5fa31976910aa27800195794649ffa07e6646ff23d00aff27e5",
+      "source_sha256": "81006f1714229bce46a8f7172aaf5dac179829a970f2c55cb061951620ba1cb1"
+    },
+    "KiwiLean.S0047.Finite26Trace27Part2": {
+      "olean_sha256": "e9ebd43cf4f54f95bfec28767a85e010040100da6a21c03c2d1ed739e32c76e2",
+      "receipt": "overlay:5cf4305dfdb7035700025cb53d9b51e51dc259e893c783b249f887c3172c331d",
+      "source_sha256": "2268d3573ddafacb66baccc50eece81d49e38eb29321d2c0891ca08618095896"
+    },
+    "KiwiLean.S0047.Finite26Trace28Part0": {
+      "olean_sha256": "f4250cec15cd0a052319dac14abe8d6ebc116af16be833f2ad635093360c1e40",
+      "receipt": "overlay:8aa6985f4e8f7ea3c4eece13a1931cadcb31d8735a18849cfcfda8f6b9818d6a",
+      "source_sha256": "13fbdc88d4cd278b5e16b0d1254bda720a66d22fe95487320009a04039a12510"
+    },
+    "KiwiLean.S0047.Finite26Trace28Part1": {
+      "olean_sha256": "1b336268400a9e0d0fa65fa0dd8afc5f0c3dda20eac8b4baee2e8fccc9e71700",
+      "receipt": "overlay:ac0c6d58853cd71412a81d1b56d6ccc43af2c53304a608317026623daa03c4df",
+      "source_sha256": "02aaf7f1cbaa0a0ea34c962326ccb124c57ddc2837598e421edb34d660dbb9ae"
+    },
+    "KiwiLean.S0047.Finite26Trace29Part0": {
+      "olean_sha256": "76d220fd75391e94aea39ee1f51ee92eaf9c86dca3b03c7b9b01578d743731d2",
+      "receipt": "overlay:80fe8e3cbe5d0696b0878482394143dac8b0a3c1397f6bdd654ce15c56ebe477",
+      "source_sha256": "ccc99794b6b6e1b56da725902d7c5c4cfb452b3a980df38cf84387ebddac83bb"
+    },
+    "KiwiLean.S0047.Finite26Trace30Part0": {
+      "olean_sha256": "67a3da8cab75209430629fe97064b013e5bf234139437e152ccddebd9f5046cc",
+      "receipt": "overlay:a8e9be6906fa415f61c92bd452e380002bd174824e1c8f05cc54361441aae6f9",
+      "source_sha256": "80ac30c1037e609f82471fa7016fd4ea61daefba106efd683ee467acf64e6d20"
+    },
+    "KiwiLean.S0047.Finite26Trace31Part0": {
+      "olean_sha256": "e56631a74e17745ed14ddabad2100720cd3be1e3be47c91a9f4dc2d2d660d9a1",
+      "receipt": "overlay:856084e42bd6e07bc46f0eb5c17ac63c167a12f78b13f273acad466d0e909cee",
+      "source_sha256": "573cb76f2fa541eaa54c8542cbf4b0693dca723472fa82c617eaefa34a385e7e"
+    },
+    "KiwiLean.S0047.Finite26Trace32Part0": {
+      "olean_sha256": "3cb163d9967d583b85b9be8f62129ee2885d53040ff1011956575495d1a7d9df",
+      "receipt": "overlay:c8c0b3a1861bc0e604a9e069506e5b9fd626eb0ca5ea731eabd21e70e7919571",
+      "source_sha256": "424aceb857ace5c7f2afd1a7e9546890a7d7169bf363f953ee4381df0e39afae"
+    },
+    "KiwiLean.S0047.Finite26Trace33Part0": {
+      "olean_sha256": "8580c43006e9a17f7bbaca8897eb058c8bf2893b9a9d7b7b7e2964b16d44fa68",
+      "receipt": "overlay:91adaf248fbd0359fec102cc61a4b8da54c6e4eb46a139a853009030edacc438",
+      "source_sha256": "7f1761d5feb87fc53071aa2f891f9590df6cc01c16cf23a8c6756359ab1395a4"
+    },
+    "KiwiLean.S0047.Finite26Trace34Part0": {
+      "olean_sha256": "3d8d87b57d0a4d233f1478508c591992e950bc99508693c3fb0583875d4344c7",
+      "receipt": "overlay:235b551bb9e8023ad9222bacbff11f5e517fcb7e22025ead805317dd46c1306a",
+      "source_sha256": "6b7c022c8d8ec932a066e9fed9aab45fc8d59c84a138fc8b3e3a5b6742664c9b"
+    },
+    "KiwiLean.S0047.Finite26Trace35Part0": {
+      "olean_sha256": "4422b834e14d37d94cb175f9be080e37570586de28a72d6693afdef19ef044a7",
+      "receipt": "overlay:8cb455eda977036027b25439a08b5c9051205bf9320f7ce2f30166e08c4a1914",
+      "source_sha256": "2628f1718268b192900eb3f660e65b66655b44766b55888f3518dc69155a2357"
+    },
+    "KiwiLean.S0047.Finite26Trace36Part0": {
+      "olean_sha256": "4f11cb7d2567e71821a89732deee6830aed27e5062ee34649adf2b686a3edea0",
+      "receipt": "overlay:d5bea54822117e47a9412958ca1d5b6c86d6d28dca037febada0b8f55798b97b",
+      "source_sha256": "2ec2b7d0b315d8b9ae90ae1cb5f9a4d8ca48767adead03d8338a998c3a5a819c"
+    },
+    "KiwiLean.S0047.Finite26Trace37Part0": {
+      "olean_sha256": "18e4917bba4c54489baa94f5e739b25b52e91f1905cef8c0f435847fae3d13d1",
+      "receipt": "overlay:bde9bbdbb7326563259958cb600c3062cd68be80f3f6eb040b5a070ea07ef0f5",
+      "source_sha256": "c5d468b128e4ad8fbd44eace157e517c496f8a5c92af49f5255145df98489330"
+    },
+    "KiwiLean.S0047.Finite26Trace37Part1": {
+      "olean_sha256": "a50b6f11c6109a1e721f47c93eb6e5c5fc1a234299d549f34edaa36b8a98b134",
+      "receipt": "overlay:707cf9aac26e824747eaf7e21cb8c32af03a0fced302d4afe62230354d9a5bb3",
+      "source_sha256": "85f056c583537fc787780ab3d28943dcb147fb5f7340c9f43324f73fbaaef89b"
+    },
+    "KiwiLean.S0047.Finite26Trace38Part0": {
+      "olean_sha256": "9c78837a6207982f1d8ca75d7cb85d8f27e985bef4a0201789ca268ad1c30fc1",
+      "receipt": "overlay:f6a74b28d4d40fde4368e8af4f26a3131d855206d6ae7b01be769964acce4669",
+      "source_sha256": "58311a5ff27e23c848c48fa808f463a6d2528d1a58ea73a95f3d8801be3f5a4e"
+    },
+    "KiwiLean.S0047.Finite26Trace39Part0": {
+      "olean_sha256": "7b56e1f98cde1df6776b4b8112c154e03cd688cb2e25f27b4ee473ef7a47293d",
+      "receipt": "overlay:88cbf744d906a56e80c9864374c8c978a85feaedc1f4829a3279e4c9571609b9",
+      "source_sha256": "bdfc54da76e3ad28093b3ddc39ae4b6beea49767b942537d783634f13385f352"
+    },
+    "KiwiLean.S0047.Finite26Trace40Part0": {
+      "olean_sha256": "a3145aa6ef9405c6c07fdf54638bf435b29adc56896b16298e1fd482d17ad7b8",
+      "receipt": "overlay:859d4fdc98bd5846475cedbdcafc78053b4d977a9a4e5a1bd2f03c99cb2aa9f9",
+      "source_sha256": "34a3b50c256321732b2c8f88c72a482dee1a1453489e76a8e970766f429164c8"
+    },
+    "KiwiLean.S0047.Finite26Trace41Part0": {
+      "olean_sha256": "49e94fc8b0a477279243306ddce120ad9f3f9a7b1b2f8c21291198072eab7e01",
+      "receipt": "overlay:8127588c8e58353aee9897a0a9f4ed30d135c650f04e478a41ce66a5b38bc67c",
+      "source_sha256": "43fbd5b360919ae2efdaef253d48d4c3ec7ea9c42dd3d8e0789be291caf47d49"
+    },
+    "KiwiLean.S0047.Finite26Trace46Part0": {
+      "olean_sha256": "b0eb9a19484f7239cfea30ce9737f98fa170328b7b6759071c705b288bbf2dc1",
+      "receipt": "overlay:1ec3bb6364a79b2e9cda66651fe6dd81ed825398d685a4542c04c4a9fe203c38",
+      "source_sha256": "d26db40ef9f4a09280bebc6312cea5932cefbb7a848a406ca874bfaac637810b"
+    },
+    "KiwiLean.S0047.Finite26Trace47Part0": {
+      "olean_sha256": "55b7996ffb3543b32c808b44523d2b3f16962ef802de7fab1bfca53436626cf1",
+      "receipt": "overlay:e3610c0e04d3b2804af7e05a53463471e19b2604528b06ab236323bd5c90edd9",
+      "source_sha256": "daa2db08ee2f36132492eaaa17415fccd373424af551f60e65ec08da82e6d6c8"
+    },
+    "KiwiLean.S0047.Finite26Trace48Part0": {
+      "olean_sha256": "16eaa53fe21dc3666eb13a9ac89d5e0931f67fc1655cfd0b972b39467b4cf1af",
+      "receipt": "overlay:79d3984b41911ba3aa6add6f449496d3cc86a07eb816d4521ab483230ccbceb6",
+      "source_sha256": "1d6d8d210704871e580e77d1e04a2488772cbd485b8b0604a08fca19b7e720c2"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part0": {
+      "olean_sha256": "381aad190bd8e1d7dc7e346f5684bff823b2439300caf0163bc671118c7ea419",
+      "receipt": "overlay:fc904a6c346dd4a64bc586391f876d3fcc35426e374d28bf8f624429dfa3e83d",
+      "source_sha256": "e59162a421ed77d85a8f91e8e1ff63f9e6bedd8ddd9a2707a5f12995fe55d65f"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part1": {
+      "olean_sha256": "51efffb76f65aef3741be09eda78163b8d1342711ed4d58136079f8c7782388a",
+      "receipt": "overlay:e26a08874ae766b76683dba2d0999bb37ca5822bb87c08329e3c2f2ac6ea57da",
+      "source_sha256": "67234c9cb42e67175a5a54ed73dd482cf88671eaed04f7c03e5e4e6475faf3fb"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part2": {
+      "olean_sha256": "addc17b63f3c37b02ec363525e6fbbaf8d397881c5f4b042dbe92b6c153d238a",
+      "receipt": "overlay:289fc31d87e68775c3c0a35629a21241c635a77721aada655a7242b495d65f4d",
+      "source_sha256": "b684d096bc270e5679ebbade20a28abf174337d364360e8823024fde28458ca5"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part3": {
+      "olean_sha256": "025c3f1c71b6d8b83aaac2832313a14d6af2a9bd373d3f46d2e8c9e482f4a6e2",
+      "receipt": "overlay:becde8e28f1ef815854a2ff9aba0cfe2d2f65b3cf7fd9d83274327f4078162c0",
+      "source_sha256": "02ea7ce03eb9debeda25ce92a4053c1a05d755d772a6c5116dfe13ff328c2f13"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part4": {
+      "olean_sha256": "a9010f11de09fd9cbbdaf5d12b9235fd4d2530c384cffd3194363d0c8ae06a41",
+      "receipt": "overlay:dbb7f2c471c2fe1f9d7535c02ca9a0d1c855691ea71bfcc7c27d3695e7576887",
+      "source_sha256": "6a0ff4c2d61b3c97fb7afa648b9eb4ca4ee45c1e27f5541ca3a0704e9741ef7e"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part5": {
+      "olean_sha256": "c962b3bd8e8d929f7e144302a87ad58198c24a066b9ea6c792e844869e9347c7",
+      "receipt": "overlay:baa787f4930c1d0dda515ca1ef13eba88aeef3a391e1d5d8e2ef36eae0e9b424",
+      "source_sha256": "52db60c623525cffa834812e6b72af2b678bc5627a2177054789dfd1e5c749f6"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part6": {
+      "olean_sha256": "856cbbb47d0cdaeaf22d1435aae573c0fdbd68157ab404504ad6564dfc204d2a",
+      "receipt": "overlay:5f2f11c7740528baba4a12c8f5b92d1f716ffa642da8418667b6ac8473f8d77a",
+      "source_sha256": "b1630e05039efec351177f39206dd439957ed81b722e603d1ea69f0fed799a36"
+    },
+    "KiwiLean.S0047.Finite26Trace4Part7": {
+      "olean_sha256": "624601eaaf08dfe868e3b4eafeb882ae321926ab35a05a36f2af5f99c6260465",
+      "receipt": "overlay:8c6af7c349a3f3c29d760e4cd7f7d79efe2fbbf53c416f3b9298c4ac6759c50e",
+      "source_sha256": "d0f33d3e6e6ef767abde4f03bc86fd23c2fd50c1d3886f5959567cb068c4cbe9"
+    },
+    "KiwiLean.S0047.Finite26Trace54Part0": {
+      "olean_sha256": "cb48e0fe0194d2de0d6f56549f8ef0c98079c7dfaba9698f5b8f248d4c59dd9b",
+      "receipt": "overlay:6f815958589936fc7f891ef8d84022283755dc1ccc48ff0b4824d19d9d292f5b",
+      "source_sha256": "22d5736656711442ce7d68387f97225ab8e50bad48ab785ba85e687617dca4aa"
+    },
+    "KiwiLean.S0047.Finite26Trace5Part0": {
+      "olean_sha256": "7f6c7f6f6b1a7ffb4901958ca249e9f4767998b5eb375eb1a0f2af3a9b455692",
+      "receipt": "overlay:e18f60ae86d0564b998bec49d546fad086d9183d3cea3dde625642f1b2df3cb8",
+      "source_sha256": "17e9a0c8a890eff758faa45fcf0a7eb83efe0df2bce0320ea55fbe6d907fc23e"
+    },
+    "KiwiLean.S0047.Finite26Trace5Part1": {
+      "olean_sha256": "9bdbebbd6018e09e1f6509d1e6bdebcc9a932dfb94e585002258505d8028bf3c",
+      "receipt": "overlay:472defa78e90f43593c85bc4c9080a8a0497b5af6565719dc1e343abdfd563a3",
+      "source_sha256": "4b7b0621b0f1e7014262d4ec52056927dd3a82e398aa2895da07fda471e716c2"
+    },
+    "KiwiLean.S0047.Finite26Trace5Part2": {
+      "olean_sha256": "cc72fdf004acc35b174ef7f916ece9f311d148342226a3bd90d6009c59de7526",
+      "receipt": "overlay:2b8ab33d98aa5a8d069be6a6b80197e90f021dcd74d167d63e2295596e15a278",
+      "source_sha256": "c629b85a704cb4262eaf68d96f03175fd6b9fa55ad1485e241858770077518a8"
+    },
+    "KiwiLean.S0047.Finite26Trace5Part3": {
+      "olean_sha256": "32dc230977f86bfc68c9011229c911e04a34dafbb738c478027df2b0848c1a63",
+      "receipt": "overlay:f32d676287dfc09f98c136ba8c6a725bbd2e57c76e0255cfe12f2fb5bd9a094a",
+      "source_sha256": "33f6aa49126a1d85d23ab4090e65a8c51b3fd693f7592da5e37ebf07c8665406"
+    },
+    "KiwiLean.S0047.Finite26Trace5Part4": {
+      "olean_sha256": "8af7867fe540a6c7d5b937fa90467b9efd91a91b66abbe4670e2b4b8b39a195b",
+      "receipt": "overlay:7e971c65165af5ef57c83d3856a8adf17990b4c620fff82d65bf86f4050a8910",
+      "source_sha256": "1244e02acfc4b3888e957ae1946d882723496b45be4d38384fff862c00446f7b"
+    },
+    "KiwiLean.S0047.Finite26Trace6Part0": {
+      "olean_sha256": "56cb8749c7d1b4b5963446bc588e894f5164476bbb23d1628299c9c904e33099",
+      "receipt": "overlay:04b87c2d7ab78e25319e14dd5f40aaa8ecf50192712c3221e9ab448760e36582",
+      "source_sha256": "a27bdb3d5305aa6b77ae436e9bb485b530688a8f01ee88535b36674965fe4cc1"
+    },
+    "KiwiLean.S0047.Finite26Trace6Part1": {
+      "olean_sha256": "6802ba2de6e35325352fbe26f61d0d56e8a5b36f567d950787b237117391ad53",
+      "receipt": "overlay:21ebcf4056e8cedd066f4a5c0d07f62c55f98300b34a9ffd987afe9cdaeeb78c",
+      "source_sha256": "01742ace7736db3e5af1270bcab1d56cdb9474604f3c41b782b6ddf777a2e59a"
+    },
+    "KiwiLean.S0047.Finite26Trace6Part2": {
+      "olean_sha256": "5163adb173b156ad27c27880e5e36e667980a27d8154a6bbc5f51cdb2a7c275b",
+      "receipt": "overlay:a5dce51f269bd350808078cb75ab6d92fd6d2a2e6f3b8cd2192a415e8cc7adff",
+      "source_sha256": "1cc19f546ea3fb79cbbea6a9cdb945f1813c33b55b19b1d6e80cf7bdb899ab5d"
+    },
+    "KiwiLean.S0047.Finite26Trace6Part3": {
+      "olean_sha256": "a0ead8b3ebdfd365ecd636ade18f85eda912941eba7e15ad729f007e9ae2a9e7",
+      "receipt": "overlay:a28a3f47695781a4e5325b72106d14bea8fe93ad03382da664a441b67bd9a3b0",
+      "source_sha256": "a9d680dfae7fd5ad5b20ae562b5c69ab96129cda7786be4afa0b85626c438b7c"
+    },
+    "KiwiLean.S0047.Finite26Trace7Part0": {
+      "olean_sha256": "d09a76a8f3679d6d31c0f236c1b4a6cf7b51d149526090b33da9767d64ddebd8",
+      "receipt": "overlay:9855935643215ef946366a76e63f560a2924a3dc582138c65094309a560e4df9",
+      "source_sha256": "23088e0c7a83eb8d75f3f6b5bba9e05eab63a023a72bb7b19846c6a44d4f9415"
+    },
+    "KiwiLean.S0047.Finite26Trace7Part1": {
+      "olean_sha256": "8f23598d6f4722bf52d9b5bcb5943fecfa7aac2974dad058c4ccb47df05bcfaa",
+      "receipt": "overlay:12ba52a0c24967a8f90d833dd5b23aca69ebe5d9fbd05a77d39133f7fcffa320",
+      "source_sha256": "a93d050a87082cf8cf59223dafa1b971f36fe4b2ff80d2db8d0e1d5c1a540f49"
+    },
+    "KiwiLean.S0047.Finite26Trace7Part2": {
+      "olean_sha256": "fea9a97f1c3c57c9aa01761a4c7aeb450c1bff236e8f73791e2282871e3d4ab8",
+      "receipt": "overlay:cf6a1282f29cd6bf35c28009ab40eae939610b4387f32465be49f1d1501718f2",
+      "source_sha256": "7d50a07104c0d23e9e92d9217d39a85e44e0d0b44710342d3830f79fb2bf179f"
+    },
+    "KiwiLean.S0047.Finite26Trace8Part0": {
+      "olean_sha256": "7531d7fc5f3b4295fb570d277331b144d398718018272db24e23157c88524e15",
+      "receipt": "overlay:b5b9043a30a589de98576b1853c0e74d982a34791feb74410d0e5ee7c62a0785",
+      "source_sha256": "872922f605e7b18a08843d96b8622a5fa85af8cb3e2270ec5f1272ee0c1a98c5"
+    },
+    "KiwiLean.S0047.Finite26Trace8Part1": {
+      "olean_sha256": "ad7a0470b4d332c421764bb00f8f2690059ca89b14d86d82ecb4421f21d32e03",
+      "receipt": "overlay:6448c74deeb390c5a64c6e8370f91b845e367cde2752cb978022d008279998e5",
+      "source_sha256": "15c83fd3967c7537b001884292a5e6524e81b0dce9da9fd79f4820c6b9bb94f6"
+    },
+    "KiwiLean.S0047.Finite26Trace9Part0": {
+      "olean_sha256": "16c0824efac4de6ceb6807eaaf3fd496d0c22ad13e7e2bf610a9894cbec13401",
+      "receipt": "overlay:a0805ae5fccef7e8e07b6161addd8c26f2143bd82b86bfdf8289c7747e18c6ea",
+      "source_sha256": "c2b2a494fbca5a1932d0414d524c09168d775dc49b149dd5411090f016f977ff"
+    },
+    "KiwiLean.S0047.Finite26Trace9Part1": {
+      "olean_sha256": "2f16652c9f048f4c4d9bd822f38fbe5cdd7dfe17410fbc3e5a7bade165c23ab5",
+      "receipt": "overlay:d1b557ccba509f9bd670e744549b98229ce7c15567680d0775ad4d3f5f40d0c6",
+      "source_sha256": "7114b7676fcb64c80c50c7a963ebddf57e5484f7e8ef95a97e5ad5f8bd9a0a4a"
+    },
+    "KiwiLean.S0047.Finite26Weight18Part0": {
+      "olean_sha256": "f7d647f90f0cf52190ca2a5d1dcf24eb57626bb9cc343350680b56b4bc4b73d8",
+      "receipt": "overlay:a040fd65906bf13e1847f8a64cca0b32af73bd9b2a1a1dd1957557f771e96474",
+      "source_sha256": "881762e4ceeff2cc1d281c81d37936c11b0bcb18dc1bd9fd8cb659f32a36f8d6"
+    },
+    "KiwiLean.S0047.Finite26Weight18Part1": {
+      "olean_sha256": "6dba28850417f493eb508bbf30451913ae4f861d332484807eee76a070285e40",
+      "receipt": "overlay:1f1f9407812aa6e11140611f3a157a35082b30956adb214590a819b84a84caa7",
+      "source_sha256": "26ed5d19f2dc0f0b735bd03746302b6ced85ff2c5ef73a1d3173ff5ee9fefdcb"
+    },
+    "KiwiLean.S0047.Finite26Weight18Part2": {
+      "olean_sha256": "c65c18ff75fce7a9529093acdd50a636ab3360265435dce48badbbc7b9cbc8e3",
+      "receipt": "overlay:7c2460b1c134df3344669ba802639db416d6ee7427493a69bf4f7cdd70d73a4e",
+      "source_sha256": "cfd00ba372ded164e2572c093f12fd113533b6ff94eefa60c73259dece99b5a8"
+    },
+    "KiwiLean.S0047.Finite26Weight18Part3": {
+      "olean_sha256": "1e90074e7f5b5293b91e120089e219cccccdfe06fb4eb27f8f75850d1980f0e2",
+      "receipt": "overlay:8de0e67c7d8f65055b6bf0e083421d0a86e14790da65fd7cc7bc01c9856d37b7",
+      "source_sha256": "41f491461063b20f79f95f1d46360fce73a6bf6e8344fe9e8901ff7b72dc79ec"
+    },
+    "KiwiLean.S0047.Finite26Weight19Part0": {
+      "olean_sha256": "a250c4c51ec74548374dfe152ef3d48647e040eca6768cb4941571180b6f62cc",
+      "receipt": "overlay:29f96d1cd909c65b3f3855d4ff27166bc742e1f60acc92b43eee5d69bdd536d0",
+      "source_sha256": "d4b03e3734673220d0c281745e655308db1143d920b1a202dd9c23f6496c8122"
+    },
+    "KiwiLean.S0047.Finite26Weight19Part1": {
+      "olean_sha256": "25fee40a7b4ac1e522f5257e2eef479db15f416fa9cd5499b6356b5a6cd1e3c5",
+      "receipt": "overlay:d1f1e1eb74590642ed78e89582fe486a5d87cec8ae4409e856141b559a6910e7",
+      "source_sha256": "b661fe3a6c267fbbf3d89ce62a917cb5d04cf6264b88cc04858798692214a7fd"
+    },
+    "KiwiLean.S0047.Finite26Weight19Part2": {
+      "olean_sha256": "fd5bc939836656f99d39fc6d9d20949894a3eaa44fee2476bcf62517c249d09e",
+      "receipt": "overlay:e1f72194b07b7384bcab9e51799359ea9af2b546967f34936363ae3dc6e830e2",
+      "source_sha256": "57c09b78fbfc2ad5e97022381ee5df9d233bfe36c2fb2210d0d2c9c29c9cd91f"
+    },
+    "KiwiLean.S0047.Finite26Weight19Part3": {
+      "olean_sha256": "758ebcb69f6217d50c46e01109683b0098bfdbddbc6fed5dba87ffa0f7e9ae14",
+      "receipt": "overlay:25d4ac21945c22c6d7da2b9d53587575685add41e15b5b22fb55b3c88bc39374",
+      "source_sha256": "f58cc1a0572b89971ad7f5d2ca17dd7dabd8e614746edcca96b9064ef3ca6159"
+    },
+    "KiwiLean.S0047.Finite26Weight20Part0": {
+      "olean_sha256": "79e1df2e6cc06b54ffecd0993efd4e428a9f42cd1a3b3d50b6c9d449a3172104",
+      "receipt": "overlay:662c471673d98f01c056037397882528b338f170839aceeae3db25efc2376afa",
+      "source_sha256": "9850aaba2dfee2fa1b741ce0d3ff5a0ebcf6be3f0c4c5eb0861054a7c5bf8bb4"
+    },
+    "KiwiLean.S0047.Finite26Weight20Part1": {
+      "olean_sha256": "87f7c05e2de191bcc607807d0df06f420a57c02d97fd9c3166b6387b9d6c7188",
+      "receipt": "overlay:ba164ff511e482d1a87ed2171fb04998e70271615c876858103bb3239e3d8330",
+      "source_sha256": "98e6e41b89d1077f96f3236d9d8d44e4247f841bb206dbf544a59d04e2e0c2d1"
+    },
+    "KiwiLean.S0047.Finite26Weight20Part2": {
+      "olean_sha256": "7f1ef9d1a196dcac90e8e4d2e4b58530419a5753f6c5fc16ce654820fcb79170",
+      "receipt": "overlay:6faf656ce684812036b6264ef2a42a3679453282f10b68c650df24243f9a50ca",
+      "source_sha256": "8095920ae9cbd62c4179b3467ee578b61d0d72a729860c9c243e24fcca757d62"
+    },
+    "KiwiLean.S0047.Finite26Weight20Part3": {
+      "olean_sha256": "9a956173119ad762b2b4225be3731d3f664ef1b8c14f63ccdc7901677631cdb7",
+      "receipt": "overlay:928add5fd0d1fa399fecfdf40460b550608508beb355d7e6f8d0e1fb03f340b7",
+      "source_sha256": "4965baf8fb2229d5bcf4774184f2804377c798a14adcdd98e9eb9abdb4745b98"
+    },
+    "KiwiLean.S0047.Finite26Weight21Part0": {
+      "olean_sha256": "923c69259e43cbccd82ff057d10053ad991af885c1f92cd305191eb771d32323",
+      "receipt": "overlay:51ba12b06a10cf609d126b7ae4bebae649325943500b13690b80b3cc49a0e73d",
+      "source_sha256": "8b1c29f52703d832614a79286bb375b1ed326dc12839ee71b694af1565e55002"
+    },
+    "KiwiLean.S0047.Finite26Weight21Part1": {
+      "olean_sha256": "b5da6c48ddf46a61933b2e34d48a32a3a0efeea22168f1adfac8876733b930c1",
+      "receipt": "overlay:207fd599dde09751eed2f3ac9221462044dece97902cb0ed685fc383f2012d33",
+      "source_sha256": "8757880f2d3fa347d344d2964012ae8b3f7428593971e0f840ed1d0d32ed8d17"
+    },
+    "KiwiLean.S0047.Finite26Weight21Part2": {
+      "olean_sha256": "6976c129912e1bb3aaadfe8f04c599b4424559dcea48ab84ce42e62002753107",
+      "receipt": "overlay:c4b976eba9adf59b6dc4d968e7281168f4b02f15eb2f3d1bbaf52a6fd649645c",
+      "source_sha256": "6747d505366a6c7b7ba3bcdf6470ae2409d5e4987b3871d4aacf79daf0701fa5"
+    },
+    "KiwiLean.S0047.Finite26Weight21Part3": {
+      "olean_sha256": "7a44ff19f2cb08ae743f2113b92e8497a12b728b321b1b58156a021df3b1b296",
+      "receipt": "overlay:67be4d603148846516b1fd7f2983f747d6de18230f2d8a04cb6ec4a135a92c55",
+      "source_sha256": "9230a4cd5e08ec6eebcb1e0092b7be30f8371ec6fd99ca5a791babe41f709800"
+    },
+    "KiwiLean.S0047.Finite26Weight22Part0": {
+      "olean_sha256": "964a9a8d57d1a72ce24549808eb81551fd7b70f55505b43f26136456c3cd63f5",
+      "receipt": "overlay:564cde94e7db853efacdbd529d0c19e14f09ef30ba3b3d2e87f1d2e4812e97c9",
+      "source_sha256": "f863f26b9ca268f6c9b36664a1a19d362795dcfb2512cd8cc956fa515a16dfef"
+    },
+    "KiwiLean.S0047.Finite26Weight22Part1": {
+      "olean_sha256": "79de0377e5453876741a30f00273d889b75833feb0fc669e658babdff7c8ec69",
+      "receipt": "overlay:b745e112c783a04aadaf088a4b78861509b9aa0db28acf19f57d8262ebcaf9ee",
+      "source_sha256": "06901f40cefc94ef450672c36f0974c9a6601194551cbcdc1eda91be2c1d3e77"
+    },
+    "KiwiLean.S0047.Finite26Weight22Part2": {
+      "olean_sha256": "4e43fc61ed5d8a984b27a1bb4121b9a5a3db5b45153a21ce8826d4ddf1674033",
+      "receipt": "overlay:0aa723311c5d31f29a39986f440095ff3b1cccb19fde7ef0165b23b0e6d9249c",
+      "source_sha256": "f4a5562f292a6ee683516ffa0846eb9ec2fe735ed26ca98a70ca6a7d9a76d49e"
+    },
+    "KiwiLean.S0047.Finite26Weight22Part3": {
+      "olean_sha256": "8b24e342b2ab226ae470e4e04a354ca0b332ca763020b36c15232c5594abd72b",
+      "receipt": "overlay:a593401d5026726f0d0b3589a8096e5e8264ba8af31c2a3e58edbd97809b133a",
+      "source_sha256": "8c65e22bf3c5ddfd3a9aeff38544ab43fc8636b937fc4459d2e4d75997cc5c90"
+    },
+    "KiwiLean.S0047.Finite26Weight23Part0": {
+      "olean_sha256": "ea3c244bfad0cb116b34bb668ca15eb227aed7d9741e0b9a0e07f25b7a8573a6",
+      "receipt": "overlay:c9a2fcf0c7383e6fbf91f79f757cd10e68d7443a357169998d76b6fca2f55c86",
+      "source_sha256": "1388ced8af50c1189426a877409785935ed4c4d2238ceccb01f0a1934a47739d"
+    },
+    "KiwiLean.S0047.Finite26Weight23Part1": {
+      "olean_sha256": "4f185ba61f9ba1298581d746c7f53fe0f261042e9e35e9941aab90bcf53ee2dc",
+      "receipt": "overlay:8a623d47beeff8cc3391f65cf77a3ca0a811320f2ecc19c7cba41649f8d966ca",
+      "source_sha256": "15ab953bf11b3764531b76cf3236ce8070cc8abaffb497a6f99901bd74518fe0"
+    },
+    "KiwiLean.S0047.Finite26Weight23Part2": {
+      "olean_sha256": "58d718d01f62b391f402c97a1360cf9a5b412c03b61143696fc834bbf21bb261",
+      "receipt": "overlay:ef232d3780dd56b37f4ad9eda268cb28a20365bb06b6eabd3d03a2eedfbd0685",
+      "source_sha256": "8f4d9ddca021c6dec3095769bcc92189b573c77812ed5e48657259248ee9d50e"
+    },
+    "KiwiLean.S0047.Finite26Weight23Part3": {
+      "olean_sha256": "69054bf5146156a1e43ac651c3cb5701a30143072f7e3e89a19de74a036a04b6",
+      "receipt": "overlay:2007b27c9bbc776c0ed3d9cb9b3c62d050f444d7bed2d99805c7bb45e830212e",
+      "source_sha256": "fd27ea0366adcf826a455735aa99ef9db6decc1639eb8d06d86fae9eccdecaee"
+    },
+    "KiwiLean.S0047.Finite26Weight24Part0": {
+      "olean_sha256": "5938603750f367abe83631383c7fb6e25ae181ae2645d7369a2d8d2e62291c5b",
+      "receipt": "overlay:3d664de7a02c55e4ffa76564de90f78180b2fbeb46c7be97d482dfa212ac20fc",
+      "source_sha256": "0759ba2c1653ec8a6016d04090cb288854e2d31853aec1d22295f72c4eb05ed4"
+    },
+    "KiwiLean.S0047.Finite26Weight24Part1": {
+      "olean_sha256": "6068bbafe8e83dbf372cc70a501f53d30384b646697ade2c57a882d210971500",
+      "receipt": "overlay:4c9b071a45c2a69eb5e551546f1712d6a51b8c6ca70b24261689f0f8fb99732f",
+      "source_sha256": "4d449d33d707042bcce236c54666eefb7886584332f0f629531c9d774ec1131b"
+    },
+    "KiwiLean.S0047.Finite26Weight24Part2": {
+      "olean_sha256": "f2d64462c555a8f300e98ea2ea300ec18fd9484695b0539e623028eebd03694e",
+      "receipt": "overlay:7c06840bc87fc539fee795112b5cd4637a9061f8bac488636190fc77152e6946",
+      "source_sha256": "775191b7a22a9c72fd897945024aef48176b4fdf37330afbee2cd95a09e25564"
+    },
+    "KiwiLean.S0047.Finite26Weight24Part3": {
+      "olean_sha256": "f6f9388b728f6de9e52eb9f42b7adad6ec74292186b37063ac7a9d55be6b4d32",
+      "receipt": "overlay:255d3e2d36ac255a03daa7191f9634bbf65b630a6c7c9afc73a28a943c8c8a0b",
+      "source_sha256": "90326ea51ae94c8a260380cd41ed33596192be17eb17a49667111565c9472c84"
+    },
+    "KiwiLean.S0047.Finite26Weight25Part0": {
+      "olean_sha256": "859c5869fff9507b7e92118baed5e8c60a7a18d8c5f418d928e96246a5c2aeb7",
+      "receipt": "overlay:0001652cde1944d733bd020d34e41457e4d4ae5fe8738e7c8f2deaf20e7e8396",
+      "source_sha256": "ea2d8c08ed9035caf53a821caa2a8e41a2f1e5cebb8b3d06cbb23577ef0734b2"
+    },
+    "KiwiLean.S0047.Finite26Weight25Part1": {
+      "olean_sha256": "66fb0e1efb8a90d46693aad45099607bb385cc067320d4f9bd1284e608313a13",
+      "receipt": "overlay:d273d0455ee8d61d8f834c2302efb6bd72a211a38d5225fe51007f28cb6f88b9",
+      "source_sha256": "8997874282edf06b77054b267a69ffe7edee25660bbb8645fface632731c4634"
+    },
+    "KiwiLean.S0047.Finite26Weight25Part2": {
+      "olean_sha256": "345f49f65cb9ca8c88a2ffd4b000d8f4fd030d39dbb7a0d8909fc42cdf68d9a0",
+      "receipt": "overlay:dbf098a043ad30996da6cf530d5b1d5c197e0c2610a71f92039dc282cfd23e5a",
+      "source_sha256": "3300fc5b293eb95254f0f9b06a7c0174a54bb8827f16419004487f108baee5bd"
+    },
+    "KiwiLean.S0047.Finite26Weight25Part3": {
+      "olean_sha256": "ed86cadeb447362d0ea21a340f4c79f5f9dab88c96bf24ab84805f8c9d4b640d",
+      "receipt": "overlay:d4551bd1c87225284cc811352bfc07f909b77cacfafc8840f9329e5122554e3a",
+      "source_sha256": "49feb08ded17b8bdf6646f65cef531bc611ac9965cbff26e630a82f838479c77"
+    },
+    "KiwiLean.S0047.Finite26Weight26Part0": {
+      "olean_sha256": "fb0e7e476167ae4477149368ed672e9364e38658f6e3d152ed64858040a16589",
+      "receipt": "overlay:326b4ae3661f936153bbe1809cd0b169b9e66ed997476339880d85f3d214a820",
+      "source_sha256": "606f47baa82486bf38cb7452833cfbddd638fff1021d535c92ef83769bf491fc"
+    },
+    "KiwiLean.S0047.Finite26Weight26Part1": {
+      "olean_sha256": "c1542297a15c66542e8df852676a5ddfff7696e4b0ddc341bbb88a19d4c926c9",
+      "receipt": "overlay:79a5e71a7219b7974bfce21b665759dfd35b935c817d0588a7ea91a0c453c6a3",
+      "source_sha256": "2e345afdebfe010b7e91350ced47d4aad4367ba2c5a51bd8a619008e57a25e47"
+    },
+    "KiwiLean.S0047.Finite26Weight26Part2": {
+      "olean_sha256": "fed5bbb73199cab50a42081baa44d571185d34af96f372213db3479fa0192dc4",
+      "receipt": "overlay:79f59dd65ca6ddf7f1972b5f6204431de41258e35661a404d508a1682c7714c9",
+      "source_sha256": "ae7a13a801d631ff3ad9d28433b05196f3e5b882b827325dc761a8305a9a5d40"
+    },
+    "KiwiLean.S0047.Finite26Weight26Part3": {
+      "olean_sha256": "f265dfa2bf01ca61abd7b7d0edc50cf315918afe1ae4e91c8299c5be3dbad0f9",
+      "receipt": "overlay:e5401406ca5185ffa24c48b51363fed8a5b6bfa696625f43f91f58738077e5ad",
+      "source_sha256": "e567af78a6b07995149c70e10ab1a585683d88cecaa951218c1bb8a81f1efa8e"
+    },
+    "KiwiLean.S0047.Finite26Weight27Part0": {
+      "olean_sha256": "596931af04f1c93bd8795c77be96f61fa8215cc083e1021b9f807d56151f09e7",
+      "receipt": "overlay:03b533b7c0ee13acd5bc461cf4238cd95f8eb5b786863e96089b4020b113689b",
+      "source_sha256": "9e95a3e3bdc71dacb78ba56dac3bd89d8e1a4dfb716125db077df62a14d88979"
+    },
+    "KiwiLean.S0047.Finite26Weight27Part1": {
+      "olean_sha256": "7510fd006ee26facb44516743819d6dcbcf05b3847cdc0be52621f466a50a3e6",
+      "receipt": "overlay:8d0bdfeb072425528ef1663e55898a89d4955126699c0f499c2869ee1d845710",
+      "source_sha256": "a6ff1c894254dcfaf391945b7a7162bda07f5b6674c201cdd477219435c3f5da"
+    },
+    "KiwiLean.S0047.Finite26Weight27Part2": {
+      "olean_sha256": "d15c9fb012ca9f3554f395becb8f2326105e30ca0d304c6923ebd5c8b95fcc79",
+      "receipt": "overlay:d73f3bab7eb04c4425fb543f08249366d9b8b9458cd513f72c733b5f2c6ae15e",
+      "source_sha256": "41123537df6184c3ae917ec09822c59b3c1a9feb0f3161783f54902be74a5717"
+    },
+    "KiwiLean.S0047.Finite26Weight27Part3": {
+      "olean_sha256": "7530f6497d8259686efcec202b6eb6d3e07883701d644f7ad561e1f89ab8c9d4",
+      "receipt": "overlay:ede656c4996f9f88a4c5246a4292e7281b952fa3fdd8265c4956321e96f63b34",
+      "source_sha256": "5819df62f8fd203f1972aa5635b5ef4f7b2a1fdb11068bfe4c260e812cc3e2ba"
+    },
+    "KiwiLean.S0047.Finite26Weight28Part0": {
+      "olean_sha256": "6afde0268857ef00d17b7e1455b9088397b8d43fb340605e848e99997516e430",
+      "receipt": "overlay:d386166755ea37feab6238ce0ecddbe086a9af231aaa6f14e79d5fc94a10b8f3",
+      "source_sha256": "d81cda617309fd9be09279983fe314882ce1721baf37836a79e3840fd0747e70"
+    },
+    "KiwiLean.S0047.Finite26Weight28Part1": {
+      "olean_sha256": "c1d9c2d3a4b5c9ad4f0ace2ce79a01569c29d3c1201f190026370e3aea3739a1",
+      "receipt": "overlay:307a90051f572bd36d7feeb27374ed03049841f5ae200f9d74e7378e9ce4c80b",
+      "source_sha256": "b8d2514236a9f2e18686d926abc7ee95a97b265d7ead84a159c6e05c1a0fc94e"
+    },
+    "KiwiLean.S0047.Finite26Weight28Part2": {
+      "olean_sha256": "6ae06be78454d116075b5f88cd3fcb81b0ae90832f52d090d29ead630371c070",
+      "receipt": "overlay:5d00e1eba4cc3d62e906013a82c957edb4870285c2d389d9635623ce656e80db",
+      "source_sha256": "6c283191e6208b58790acc100326495df53d07474eaf78c2cb130c91b61d4f20"
+    },
+    "KiwiLean.S0047.Finite26Weight28Part3": {
+      "olean_sha256": "13bc5fe934d13046eba8ad661845fe3a295328635528aa2c8af51121221917b1",
+      "receipt": "overlay:109b33a42ae7fa46828d9eb89e315fea419807beb1ef3fa2ad9b52efa5543934",
+      "source_sha256": "473985d58fb2fe90730134289d1d07335c1783a30f1dd2d96d5aab72c2e155f7"
+    },
+    "KiwiLean.S0047.Finite26Weight29Part0": {
+      "olean_sha256": "d81dd032d95c2be907ee5ec6d56b1e13f0cc2b1ab5046b8aae0c156bc5b46084",
+      "receipt": "overlay:8719893d8f6da0cafcf5d910e44d15c695917ed270ee87e47480dde30f3cd50e",
+      "source_sha256": "d8db8bd378e322bb5ee5d85a7b96ff8c3b35ad2de3c8518ce69c7e73bae4290e"
+    },
+    "KiwiLean.S0047.Finite26Weight29Part1": {
+      "olean_sha256": "fbc234180ba4e8a2020cf2d7ed786cbbcb712a470856e9d364d1b37aa9135659",
+      "receipt": "overlay:e76b90dc548b83c3d8811e93ac2464589f5c58bdb5b4fb35c311100ac0e7235a",
+      "source_sha256": "8f62faf6ab6e2c5e96cc8d7c573ebb18115e7fa6c0d7b3558b728d0d2b86d7e7"
+    },
+    "KiwiLean.S0047.Finite26Weight29Part2": {
+      "olean_sha256": "9121ad88852901367a83450332de622623efabd19ce40361229fb4b37c835045",
+      "receipt": "overlay:3d341b0930eab28443fcc4d5e1bab6f3d56b611749d478e2f8ab295fbe6c694e",
+      "source_sha256": "ae8daf1022a4344bf55c99be79bbab178c0ef76b01fdd53477118a4ab3bcf4b8"
+    },
+    "KiwiLean.S0047.Finite26Weight29Part3": {
+      "olean_sha256": "99bbda939782eede876d5fba675436de01adeb3a92a1c856bc7cf8e4eba39ec6",
+      "receipt": "overlay:4afcbe98285569fe721a643cf9056a25edfd9bece9fbf4768771b1e74f073d2d",
+      "source_sha256": "bb8ab3f12b198787fd40309898e4a89ab8fe5655f86de2699b59566b17a670c5"
+    },
+    "KiwiLean.S0047.Finite26Weight30Part0": {
+      "olean_sha256": "022657a1bdec7c4931f3281a6576b95e6ff93d54ba989e7c252085b7f04be6b2",
+      "receipt": "overlay:dec74363c3a898c72163b8eeea7f38f446d5f0c1e75a7c6d7a10c32ae965f99f",
+      "source_sha256": "c2b38f9fb91f179e068a46ca19bba7899c7d0e15cd8bd967adae9babb1c400c9"
+    },
+    "KiwiLean.S0047.Finite26Weight30Part1": {
+      "olean_sha256": "56f8891cbc23e515d6bc956fb32ebda391ddb80e7b2a9e1f4e06e43673d6d5fc",
+      "receipt": "overlay:725d72ce64e5f8a275628677aa0afc7c2f173754f264827a276f014ba86173af",
+      "source_sha256": "197381da654228d179646a62ca972863e2d9d83a90ad5a66fb32ba47e3bc2ed5"
+    },
+    "KiwiLean.S0047.FiniteMemoReplay": {
+      "olean_sha256": "226db76348bfbd36645f6c98406aaf749510c96106919257bf0ed68f7f9a8f8d",
+      "receipt": "overlay:43fc8a93378df224843822c9f23bdac12016805b02903ab858b52c177b59676d",
+      "source_sha256": "02ec8087ad72e0f3d305859a2c13613c35bc5d4c8dc9afa4bd2b3c4c5cd3e006"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeChars": {
+      "olean_sha256": "a2ca290a1491f2711be52ed434379efda4fefc7aa0a47d93ae4e19214282b3ba",
+      "receipt": "overlay:8a6e6836ad71869922196ef815bfdf3d8153f138e7c9d28daf9ced9efb2dfabe",
+      "source_sha256": "ce3e4d7ccba323f86e60fe5747b3283da81d675d86c8fb8f6263a2e39f2a8317"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeInputs": {
+      "olean_sha256": "4d7524d9a300c52b63f418fd72c8ec2b678f3aef1b5bd133f035d1cc43fac07d",
+      "receipt": "overlay:784cbc40696fe339d145266d29045837c0faf932126a2e8e26cb10393bd3e7f4",
+      "source_sha256": "1553300e743b948a9b87b172ea8ef03f214f67f7cb35e52d99fd330383c70e19"
+    },
+    "KiwiLean.S0047.FiniteOracle26NativeWeights": {
+      "olean_sha256": "e4e8d7527d66bf6cdddea195dbe5ee82ed41a77418b75d0cdf9a0ad69b5adf3b",
+      "receipt": "overlay:74ab91b0d606c4a3b291ab5b5a10a39efcf5d342304e2e564c3d3dd68bf1b73b",
+      "source_sha256": "6bc77a46afdeb07ef9a70ca68d57cf0e56a3dc19548d962f75ad491c7aa38889"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows0": {
+      "olean_sha256": "b4fc18cb2bebb997a8e37d28e0fa337ce3e9da0cc626a7e9482f597aff852cd8",
+      "receipt": "overlay:fe1547c07a0987aeaf3f763d0004c6e75568b645cc9762154538d89298e98267",
+      "source_sha256": "9335cc44472b3c3a2dd29d74f351155f2c1555a7c912417577bace55c72e4d73"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows1": {
+      "olean_sha256": "2a4d56508d6841b06369f86280b5a81a8e0fa07e1f7d702044f59df44ade3af9",
+      "receipt": "overlay:82136dbf30ec42dc5edac3bfd5efd46146b8735fccb4b121724f9a1e9bc603c4",
+      "source_sha256": "2f27166ef84c23e825c687b3bb6e46b575b0d7bbddd0ef7d55ba121f84e7baba"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows2": {
+      "olean_sha256": "be03760fa325afce6819861542574f506b59e399123df124d64b8fefdbf98b33",
+      "receipt": "overlay:4cdf2b96113ca53629327eff004dc44abae271453eb869907e7a551a7aa4fdbf",
+      "source_sha256": "543873f6d37b870dc70055f0db8544b76bd8089e8a226e469192a336d51531cc"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows3": {
+      "olean_sha256": "238414da17d5483fec6fc9ee079d6774d7d2fc2729e0e1bcc41653d07218940d",
+      "receipt": "overlay:09d27561d2973a2241aebe854025eef29f0a5ccf0a1cccefbab2ef4b402da63d",
+      "source_sha256": "59b4e076738a499b9b55483a1659a40ad1ae88b3c2c5a7b0d7ad3a3ecbe954b7"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows4": {
+      "olean_sha256": "1dcaaa9bc12b3a81a0ab59dc81286e0d28365d98863efe908915eac4ae4b3f03",
+      "receipt": "overlay:f25ef5a65f66702bf298afa0c9e480f36fb02848d1d04c26e98de35f243048d6",
+      "source_sha256": "0251d88adc76a8bf44d710617bf7806a9c73cc3c14830ed5f86d4ce20a74727e"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows5": {
+      "olean_sha256": "46b804d964dcf8c247977450e060a8c77e668ba85b683e8bf77d2b60579b6244",
+      "receipt": "overlay:f8057968ceac10fc24e4d37446941ec4705c1a50cabb36858df3a887c5c37cb4",
+      "source_sha256": "f21eb011df6280d903f74928902fef86f2e19f937bf537e5bbe531fc8f1905f8"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows6": {
+      "olean_sha256": "7a565b82026d7b83f798ffbd6e62b22d8a116a895bcc8a6cadcb851538ecea56",
+      "receipt": "overlay:6c4387b1080c9e536da6e7bb9dab474a81e5cbb0696a09563c8da088dcb33034",
+      "source_sha256": "464e66942289c6c034d8d8849d2a2df4597980f8601a9b7e89fbf9dcdd2f103a"
+    },
+    "KiwiLean.S0047.FiniteOracle26Rows7": {
+      "olean_sha256": "6f6cadf222cb123cbdd98e01d0ae30083a78b09c6b5104b750b488089a02d473",
+      "receipt": "overlay:4fe120e1b6de6c4d2196d23164b2b1aedbf0d7c418673441b195a719586f0f49",
+      "source_sha256": "dd314338e879088d283deb011d085ccfcb599c8dc6d84a5f80e1c57d0f415978"
+    },
+    "KiwiLean.S0047.FiniteOracle26Tables": {
+      "olean_sha256": "ead214d5f0963ae9e6d8d6e5be23e234802633a2ed820d0dd1a9a38c82911210",
+      "receipt": "overlay:d2dc107a06fe7b1853b9b9fd16e8a330ad4dac5ba498c9d7a58fb35bdcca76e3",
+      "source_sha256": "1f3cfa60591d8fc39875aab6a2f73fba54474efb9c07f8537327ed452eab18e0"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch0": {
+      "olean_sha256": "5c201376e1015205501c7f875977e176ac8a4164fe40deb465da060b72f4620c",
+      "receipt": "overlay:8eb8b999e728092bd89899c3efa83fb671edb279c33dfba7b7d46b9204e6b1f0",
+      "source_sha256": "12bb31130f5a16d89b16978db6f4d009b48bdd9a8902d5392f53621ba703bc4c"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch1": {
+      "olean_sha256": "ae0f0d25dca16905b112586b3d7189fc5e6a4667b517c3b664b2423b659fa9b7",
+      "receipt": "overlay:2bb6df30a10b92e68f9adaa87449b4252ea35425233b7ddea9b7a2316d830772",
+      "source_sha256": "94eb2bca0bf251a9e2f15c3a91d453dc341218c0de14a02a73552b47884f0e15"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch10": {
+      "olean_sha256": "5a1c593bcbe9eb3667a7a80e63838c70c525e564fcb89877ef8ae53f2ee593df",
+      "receipt": "overlay:884e2b2e5404823039ab644c2cd1a197b792a37b2271ec5963c660111773336b",
+      "source_sha256": "46e6c0eeef3b21d0875056b4b5afe91963babc1aa98f4ca027f9910199754a65"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch11": {
+      "olean_sha256": "a3b6e1650251d65b41712110902897a2f561dcf14421104853c10aa8ccb27d10",
+      "receipt": "overlay:bb8d1a9e39f3698e6c464cba462b6c5c8ac5f806fcde29df508f3b2071677403",
+      "source_sha256": "1d0d01bfcd43a2bfe7115295b17a95f7c78d1c3c70b4ee669221e999555de545"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch12": {
+      "olean_sha256": "75bc6665022e7781f5e531d9fd3badb6d765528292e1ed2a58fb0ebbe2615620",
+      "receipt": "overlay:a2bafa30c76a6173f3756beae9e6ef8a5f9e208ee776cbae841e0b5721cd0899",
+      "source_sha256": "cb990d624e863680cd267997399ed29520badebc76cf5b1dfab6f8f91bd0dd8b"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch13": {
+      "olean_sha256": "e3fdbf2903ec89e1268b23d1378e6fb0450aa2cddb4ff7663f1da30311a8e232",
+      "receipt": "overlay:624ceb6fc6b3ea42543217be703f04da909dacbe97722f1b833f12dfc102f516",
+      "source_sha256": "f2b63852755f3e3dbf25ba253b5a1daeb5b577a7799a1e87c1428c2a1c73259c"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch14": {
+      "olean_sha256": "6fc4bd2e02771baa3e6f94d26c296a5767054cf2af42a5027b8076edae9e761e",
+      "receipt": "overlay:de2a3677e8402cdd917a81b211e4d40b02fe7da53113fe1870061bf94ae8c534",
+      "source_sha256": "c2b0871315a11043b4d3a16a6aa0760f064af02e5a394009c42065090e5bc848"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch15": {
+      "olean_sha256": "3c3405a1dde91d71717fd391b228a7738322f60adcbf1fd07595858a43fcd726",
+      "receipt": "overlay:0d777d9cd6113096159bd1f8454c544838256d74381b9349750ce3b691c95f36",
+      "source_sha256": "251154ac3e49f3e6263469d994592dbf2a69769875c429aceadfee16b5b00f79"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch16": {
+      "olean_sha256": "830e711c3034fae7900f79f1711f31fa69e1c821fd9a386458233f41fba0fa8d",
+      "receipt": "overlay:cdbfde010f8c9cd9b6a9b0d711a8539ea08581f9ccd3295aa34512c6aa9634f7",
+      "source_sha256": "f55813d0ab488d54d60f7060f4259e12361c87c0678452027291b2816a95c284"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch17": {
+      "olean_sha256": "bc20160a563a88aff2a2dcf254b9ae68b18513d98009c8e0494ad9cba59fb8af",
+      "receipt": "overlay:602866b9e0620a65a177504a6b6abde0b5c0137fb76ec9e99b496ab7b515ec0a",
+      "source_sha256": "259d197472871ba39fa86c2c8affc96625c8bf6733fb91f9da39cd6c03f60689"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch18": {
+      "olean_sha256": "eebdea684284d7d86d1857fdc8c0d0e04f1744106011312349f91f2edcff9fd6",
+      "receipt": "overlay:a6e85fdd6a86921324f5240905e94c1ac8d4b999b6b244130cb7b059a3008114",
+      "source_sha256": "074755c1980e7b12efbfe7be30193eb8926d730ea4078d73ac4716651fa3bb7e"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch19": {
+      "olean_sha256": "be736888b21020501be5be3c48cf3ec93b8b019c894f8210a143c4a1a2d34aca",
+      "receipt": "overlay:2b08ef3053348694973ccdb07e0eb27b56f05071a1d54954d26af47732b28f5b",
+      "source_sha256": "17334c5092c98d457b21b39204de23120300370b54649e372a613034f73a2d7c"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch2": {
+      "olean_sha256": "7fae0b5cfee09557d227c7b31016c09c7d6633123dc987bce0c64cc44db331cd",
+      "receipt": "overlay:a182f28e86db8263da92d0bd40f0c82cfb3a98bd19e24e78c69605abf5a0f386",
+      "source_sha256": "e3bcd245c5ae1127f83b767d52cab3b0ce66880b669a97cfe682a3edc4f0d9be"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch20": {
+      "olean_sha256": "f219192a5998cb97b2f2ffc71e6a6a4225d650217c8041fd38e01871f27bb681",
+      "receipt": "overlay:d1cc39fd50961a5d37be1d84ebd209e58d3a59b96536cabf82a2e3e603871a24",
+      "source_sha256": "7727e2f1f285ca996de2346b7f9508d68ae874bb45c833c9aceeb56d7299f5f3"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch21": {
+      "olean_sha256": "5defd65892283fd1cace89884fbc2880b0bf8b9b2dca6ef7bf796d06c520cc71",
+      "receipt": "overlay:5cfb28e6591639657c6aaba35fe1dd828502df59489c95aaee84b3fbbfe59ce0",
+      "source_sha256": "a3dda2638d27a548161c79dd362426036e05be07334d9f660406b6c820ee0624"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch22": {
+      "olean_sha256": "af089f0b886b1f6a95446576d59b032431dc452789aad71d0be17ddf115c4377",
+      "receipt": "overlay:31a7ba0801abb3a3304947e7f74dcb0f598d613d25bb26decafc7e7ec275ef20",
+      "source_sha256": "eece48bccdb5c568b618608d4187450dcd4c8612758e8ecf0e65ea16822af18f"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch23": {
+      "olean_sha256": "17bf69ebd27b5c89588c04180503269b7525636f67c029c9ff21bb7a4469c1f3",
+      "receipt": "overlay:c2361a8ef1fa37d392238a9a2402a33599e4ef8833e019965ee0086ccbb9ef1f",
+      "source_sha256": "30b0583bd2db3ed0926b536dbb8578f2b50dbc2519bec32059ad2215e36b355b"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch24": {
+      "olean_sha256": "e8c0b1e6bc12ce99d6712b8d980b4d160aae8003861485e51db73eab25d04dbf",
+      "receipt": "overlay:646c40fd33d8c6dfda0fc79a58b5c8eba81a49d8519eeeb39ab292d53d536eee",
+      "source_sha256": "f0c647118d6f417fe901108ec15900cd6da1e82ff6f10c1507cf7d66a8fe6268"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch25": {
+      "olean_sha256": "d5015d49409fd5dcd5f10dd5ca7d5426bf4564143da7f9b74756ae53082e8a0c",
+      "receipt": "overlay:e251cc0ab4bd3c3de28ac678efe1ee8520d522e997014a56718bd0d2b951a89e",
+      "source_sha256": "e9c96544d2288e26b5349bff3de24c2b5babe105451268996681362cd5e90930"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch26": {
+      "olean_sha256": "e83bfe0231aa4a40680c9d3a46f675e90e60d19dc8e727285c4ca5d0387a2645",
+      "receipt": "overlay:b5a661f4977c0bc72555ac5a4d9f263db13deeeff2cb00d0129a0946e5453bd7",
+      "source_sha256": "1fc84fb7de36b15613476ecf18511c67ed8c508f1eaa534d080dc6ad4a5b753f"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch27": {
+      "olean_sha256": "7b2170b4e99c7f32cbff2ae292093808e69369749b56859ccac740963ac77aba",
+      "receipt": "overlay:403a8c4f160a70088079c99cb3329921a6e00b79c43532ff0556c32d486c59f1",
+      "source_sha256": "de5ea99a7be0ff42f28e12aee4098ad11170c8a2731874930ba9b308a924f4c6"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch28": {
+      "olean_sha256": "1ac2e8f9c6ea21ae2b7fc08bff2fd16e89ee44c9805a74c36cfab120e410d7ed",
+      "receipt": "overlay:412175786ce7924dda1be1d59c817dc8ce4be88f138de4525f7802d8d7d0b7de",
+      "source_sha256": "f46a89fbe6185690a5a2815388aeffdab007dbad76b2dd9b2ba62fdde8475880"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch29": {
+      "olean_sha256": "2252fd1e9bf4da5b17d2e5a57ac3bf6b2c1043aa7caddf992012160c53137557",
+      "receipt": "overlay:1d9a5bd1a9de7ad5d283289ddfce7307760618fac954ee479559da79b3998eba",
+      "source_sha256": "dc6d1bc49be42cf913b4a7af766ff03f8974a79ca818bff7fb92a456331b80bb"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch3": {
+      "olean_sha256": "0cef79316aa7992ac4643a1006b273b5b6cda1240b6cc2b89522590caffc98e7",
+      "receipt": "overlay:bd2374d9b36ed75fd60ae1683f87663d907d48de145d908f1040f4af329f5288",
+      "source_sha256": "ff9ef2f528d6cfaaf2f8829f6cd0cbdf987b0530a10d076a63fab70ce3b19d9a"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch30": {
+      "olean_sha256": "8212948e1f9464fb4bc57783e67bc1917aa1c720e85c36b41dcf58aa9fd18431",
+      "receipt": "overlay:a7e2cbc68ee580ba9d6aec706ab92c5d5a5b49d97fbb39b6f34a35972041bf49",
+      "source_sha256": "178869449d9ff5eb08aa5f102444f76377813c84811b654134d9ec0a3981fd01"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch4": {
+      "olean_sha256": "8090eb0ced327e94ac0919c06bd8f77c2a20c868e66e49ab7de7ac23ffabf161",
+      "receipt": "overlay:825bd7e8af3e6d42ccf153990fdda0b6b146b7858fa9a3fb6f4467bc2c52d415",
+      "source_sha256": "730e28c2d8702c5ffdafe4b27bdb3cc76d4d4d7f9d70b86baaf283e9c97a04b2"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch5": {
+      "olean_sha256": "9cac6842e4ed9cca46a0f3d724e39a0f974d0e71875d55ad1cf5229727d496b0",
+      "receipt": "overlay:b17abb0dfbc2cb8276c62515f6399cb401b1432b6fbe4c39a9b677b620154220",
+      "source_sha256": "3e94904d8de8136d0c2c8bb0132844acb930a2f505400f3b1eb4109d4e466e22"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch6": {
+      "olean_sha256": "9ea76b439dda50734d52d91855a88271961c4b8256a1b5ef2d22c05321dacc4f",
+      "receipt": "overlay:04d3c03d619768d49ad5587359233aab6208a96ddad90e07a48882ed9bb46b72",
+      "source_sha256": "17398a0eb7e3dda5b620a2624cbdfcb299705a2c196894c13e7f51c6d6b50c93"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch7": {
+      "olean_sha256": "5d4543928ae5992de9d2229ecb4d8fd9ec08a587e56a0ebfcce46a21a70642c4",
+      "receipt": "overlay:6dadccd1aaf60cde6ccd3caf45ca244ea62c45f978800935174aa217adde5895",
+      "source_sha256": "927a1ac4a5f2b93df2bf2c9bb2cf36559ed9c11f9ea10b0579b7d1d80be63699"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch8": {
+      "olean_sha256": "21ce7f7cb8e1efa9bafad3189c438aa9bc16b3226365dff665a6e2a92ae4fa24",
+      "receipt": "overlay:8fc41f3f4ce5b95c739d18e2821c9c28561172f9cf97249a28834f52d36db44b",
+      "source_sha256": "8249e38f7bb39c498cbe03e39a64d6ef097c229bb156c93a41dfd0e80fe65f36"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightBatch9": {
+      "olean_sha256": "c6c0dfdc0bca287d68e47fc6a3fc3589b2bda233a7532784aadf87143d3ac604",
+      "receipt": "overlay:0bbdfb9462dc9a07da03ea060d1267977133a2c5ec1e490670469b8fcf5c70e2",
+      "source_sha256": "1f4145556971114ebb30b9c7c73efd73c1ea2952b35b48efaafec64bed48d2be"
+    },
+    "KiwiLean.S0047.FiniteOracle26WeightsComplete": {
+      "olean_sha256": "1253f178c5f1fb5e90f3fe58ad14ba4263417a1d786095de0b563094a70394e6",
+      "receipt": "overlay:5ba2fb08570487f1921440fe248001be69ed8dd7d1b7b471cb4b1907507b04d4",
+      "source_sha256": "b9f4ef78b5367477f2bf9dadc928de1ddbd1d865f017025c23ca88e596b0689f"
+    }
+  },
+  "scope": {
+    "candidate_character_norm": "403291461126605635584000000",
+    "candidate_signed_energies": {
+      "exterior_twice_row": "4548152241036596391284693071097124033134592000000",
+      "symmetric_twice_row": "4548152241061651982837811800191685384208384000000"
+    },
+    "checked_candidate_source_and_both_target_predicates_on_consecutive_rows": 64,
+    "complete_candidate_norm_and_signed_energies": true,
+    "full_catalogue_classes_for_moments": 2436,
+    "long_prefix_class_reads": 2287,
+    "long_prefixes_among_them": 40,
+    "nontrivial_two_sign_prefixes_among_those_rows": 58,
+    "nonzero_candidate_source_character_reads_among_those_rows": 32,
+    "portable_recursion_equals_canonical_direct_endpoint": false,
+    "target_character_reads_in_those_prefixes": 2389
+  },
+  "scoped_roots": [
+    "KiwiLean.S0047.Finite26Input0Pair0",
+    "KiwiLean.S0047.Finite26Input0Pair1",
+    "KiwiLean.S0047.Finite26Input0Pair2",
+    "KiwiLean.S0047.Finite26Input0Pair3",
+    "KiwiLean.S0047.FiniteOracle26WeightsComplete"
+  ]
+}
